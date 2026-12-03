@@ -5,36 +5,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            include_details?: 'true' | 'false' | undefined
-            include_card?: 'true' | 'false' | undefined
-            category_id?: number | undefined
-            include_subcategories?: 'true' | 'false' | undefined
-            post_id?: number | undefined
-            attending_user?: string | undefined
-            before?: string | undefined
-            after?: string | undefined
-            order?: 'asc' | 'desc' | undefined
-            limit?: number | undefined
-            tags?: string[] | undefined
-            search?: string | undefined
-            status?: 'public' | 'private' | 'standalone' | undefined
+            include_details?: 'true' | 'false'
+            include_card?: 'true' | 'false'
+            category_id?: unknown
+            include_subcategories?: 'true' | 'false'
+            post_id?: unknown
+            attending_user?: string
+            before?: string
+            after?: string
+            order?: 'asc' | 'desc'
+            limit?: unknown
+            tags?: unknown
+            search?: string
+            status?: 'public' | 'private' | 'standalone'
           }
         }
         output: {
           events: {
             id: number
             category_id: number | null
-            name?: (string | null) | undefined
-            recurrence?: (string | null) | undefined
-            recurrence_until?: (string | null) | undefined
+            name?: string | null
+            recurrence?: string | null
+            recurrence_until?: string | null
             starts_at: string | null
             ends_at: string | null
-            rrule?: string | undefined
+            rrule?: string
             show_local_time: boolean
             timezone: string | null
-            duration?: string | undefined
-            all_day?: boolean | undefined
-            custom_fields?: ({ [x: string]: unknown } | null) | undefined
+            duration?: string
+            all_day?: boolean
+            custom_fields?: { [key: string]: unknown } | null
             post: {
               id: number
               post_number: number
@@ -44,62 +44,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 id: number
                 title: string
                 tags: string[]
-                tags_descriptions: { [x: string]: unknown }
+                tags_descriptions: { [key: string]: unknown }
                 slug: string
               }
             }
             occurrences: { starts_at: string | null; ends_at: string | null }[]
             can_act_on_discourse_post_event: boolean | null
             can_update_attendance: boolean | null
-            creator?:
-              | {
-                  id: number
-                  username: string
-                  name?: (string | null) | undefined
-                  avatar_template: string
-                }
-              | undefined
-            hosts?:
-              | {
-                  id: number
-                  username: string
-                  name?: (string | null) | undefined
-                  avatar_template: string
-                  title?: (string | null) | undefined
-                }[]
-              | undefined
+            creator?: {
+              id: number
+              username: string
+              name?: string | null
+              avatar_template: string
+            }
+            hosts?: {
+              id: number
+              username: string
+              name?: string | null
+              avatar_template: string
+              title?: string | null
+            }[]
             is_closed: boolean
             is_expired: boolean
             is_ongoing: boolean
             is_private: boolean
             is_public: boolean
             is_standalone: boolean
-            minimal?: (boolean | null) | undefined
-            raw_invitees?: (string[] | null) | undefined
-            reminders?:
-              | { value: number; unit: string; period: 'before' | 'after'; type: string }[]
-              | undefined
-            sample_invitees?: { [x: string]: unknown }[] | undefined
+            minimal?: boolean | null
+            raw_invitees?: string[] | null
+            reminders?: { value: number; unit: string; period: 'before' | 'after'; type: string }[]
+            sample_invitees?: { [key: string]: unknown }[]
             should_display_invitees: boolean
-            stats?: { [x: string]: unknown } | undefined
+            stats?: { [key: string]: unknown }
             status: 'public' | 'private' | 'standalone'
-            url?: string | undefined
-            description?: (string | null) | undefined
-            description_html?: (string | null) | undefined
-            location?: (string | null) | undefined
-            url_restates_location?: boolean | undefined
-            watching_invitee?: ({ [x: string]: unknown } | null) | undefined
-            chat_enabled?: (boolean | null) | undefined
-            channel?: { [x: string]: unknown } | undefined
-            livestream?: boolean | undefined
+            url?: string
+            description?: string | null
+            description_html?: string | null
+            location?: string | null
+            url_restates_location?: boolean
+            watching_invitee?: { [key: string]: unknown } | null
+            chat_enabled?: boolean | null
+            channel?: { [key: string]: unknown }
+            livestream?: boolean
             allow_anonymous_livestream: boolean
-            livestream_onebox?: (string | null) | undefined
-            is_zoom_livestream?: boolean | undefined
-            recording_url?: string | undefined
-            recording_onebox?: (string | null) | undefined
-            max_attendees?: (number | null) | undefined
+            livestream_onebox?: string | null
+            is_zoom_livestream?: boolean
+            recording_url?: string
+            recording_onebox?: string | null
+            max_attendees?: number | null
             at_capacity: boolean
-            image_upload?: ({ [x: string]: unknown } | null) | undefined
+            image_upload?: { [key: string]: unknown } | null
           }[]
         }
         outputFormat: 'json'
@@ -111,17 +105,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            category_id?: number | undefined
-            include_subcategories?: 'true' | 'false' | undefined
-            attending_user?: string | undefined
-            before?: string | undefined
-            after?: string | undefined
-            order?: 'asc' | 'desc' | undefined
-            limit?: number | undefined
+            category_id?: unknown
+            include_subcategories?: 'true' | 'false'
+            attending_user?: string
+            before?: string
+            after?: string
+            order?: 'asc' | 'desc'
+            limit?: unknown
           }
         }
-        output: File
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -181,7 +175,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             target_posts: boolean
             auto_revoke: boolean
             show_posts: boolean
-            i18n_name?: (string | null) | undefined
+            i18n_name?: string | null
             image_upload_id: number | null
             badge_type_id: number
             show_in_post_header: boolean
@@ -195,7 +189,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             system: boolean
           }[]
           admin_badges: {
-            protected_system_fields: { [x: string]: unknown }[]
+            protected_system_fields: any[]
             triggers: {
               user_change: number
               none: number
@@ -203,9 +197,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               trust_level_change: number
               post_action: number
             }
-            badge_ids: { [x: string]: unknown }[]
-            badge_grouping_ids: { [x: string]: unknown }[]
-            badge_type_ids: { [x: string]: unknown }[]
+            badge_ids: any[]
+            badge_grouping_ids: any[]
+            badge_type_ids: any[]
           }
         }
         outputFormat: 'json'
@@ -248,7 +242,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/badges/:id.json': {
       $put: {
-        input: { param: { id: number } } & { json: { name: string; badge_type_id: number } }
+        input: { param: { id: unknown } } & { json: { name: string; badge_type_id: number } }
         output: {
           badge_types: { id: number; name: string; sort_order: number }[]
           badge: {
@@ -280,7 +274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/categories.json': {
@@ -288,26 +282,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           json: {
             name: string
-            color?: string | undefined
-            text_color?: string | undefined
-            style_type?: string | undefined
-            emoji?: string | undefined
-            icon?: string | undefined
-            parent_category_id?: number | undefined
-            allow_badges?: boolean | undefined
-            slug?: string | undefined
-            topic_featured_links_allowed?: boolean | undefined
-            permissions?: { everyone?: number | undefined; staff?: number | undefined } | undefined
-            search_priority?: number | undefined
-            form_template_ids?: { [x: string]: unknown }[] | undefined
-            category_localizations?:
-              | {
-                  id?: number | undefined
-                  locale: string
-                  name: string
-                  description?: string | undefined
-                }[]
-              | undefined
+            color?: string
+            text_color?: string
+            style_type?: string
+            emoji?: string
+            icon?: string
+            parent_category_id?: number
+            allow_badges?: boolean
+            slug?: string
+            topic_featured_links_allowed?: boolean
+            permissions?: { everyone?: number; staff?: number }
+            search_priority?: number
+            form_template_ids?: any[]
+            category_localizations?: {
+              id?: number
+              locale: string
+              name: string
+              description?: string
+            }[]
           }
         }
         output: {
@@ -320,7 +312,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             emoji: string | null
             icon: string | null
             slug: string
-            locale?: (string | null) | undefined
+            locale?: string | null
             topic_count: number
             post_count: number
             position: number
@@ -334,7 +326,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             can_edit: boolean
             topic_template: string | null
             topic_title_placeholder: string | null
-            form_template_ids?: { [x: string]: unknown }[] | undefined
+            form_template_ids?: any[]
             has_children: boolean | null
             subcategory_count: number | null
             sort_order: string | null
@@ -348,25 +340,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             minimum_required_tags: number
             navigate_to_first_post_after_read: boolean
             custom_fields: {}
-            allowed_tags?: { [x: string]: unknown }[] | undefined
-            allowed_tag_groups?: { [x: string]: unknown }[] | undefined
-            allow_global_tags?: boolean | undefined
+            allowed_tags?: any[]
+            allowed_tag_groups?: any[]
+            allow_global_tags?: boolean
             required_tag_groups: { name: string; min_count: number }[]
-            category_setting?:
-              | {
-                  auto_bump_cooldown_days?: number | undefined
-                  num_auto_bump_daily?: (number | null) | undefined
-                  require_reply_approval?: (boolean | null) | undefined
-                  require_topic_approval?: (boolean | null) | undefined
-                  nested_replies_default?: (boolean | null) | undefined
-                  topic_posting_review_mode?: string | undefined
-                  reply_posting_review_mode?: string | undefined
-                }
-              | undefined
-            category_localizations?: { [x: string]: unknown }[] | undefined
+            category_setting?: {
+              auto_bump_cooldown_days?: number
+              num_auto_bump_daily?: number | null
+              require_reply_approval?: boolean | null
+              require_topic_approval?: boolean | null
+              nested_replies_default?: boolean | null
+              topic_posting_review_mode?: string
+              reply_posting_review_mode?: string
+            }
+            category_localizations?: any[]
             read_only_banner: string | null
-            permission_groups?: { id: number; name: string }[] | undefined
-            available_groups: { [x: string]: unknown }[]
+            permission_groups?: { id: number; name: string }[]
+            available_groups: any[]
             auto_close_hours: string | null
             auto_close_based_on_last_post: boolean
             allow_unlimited_owner_edits_on_first_post: boolean
@@ -386,28 +376,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             uploaded_logo_dark: string | null
             uploaded_background: string | null
             uploaded_background_dark: string | null
-            category_types?: { [x: string]: unknown } | undefined
-            category_type_settings?: { [x: string]: unknown } | undefined
-            available_category_types?:
-              | {
-                  id: string
-                  name: string
-                  title: string
-                  description: string
-                  icon: string
-                  svg_icon: string | null
-                  available: boolean
-                  visible: boolean
-                  configuration_schema: { [x: string]: unknown }
-                }[]
-              | undefined
+            category_types?: { [key: string]: unknown }
+            category_type_settings?: { [key: string]: unknown }
+            available_category_types?: {
+              id: string
+              name: string
+              title: string
+              description: string
+              icon: string
+              svg_icon: string | null
+              available: boolean
+              visible: boolean
+              configuration_schema: { [key: string]: unknown }
+            }[]
           }
         }
         outputFormat: 'json'
         status: 200
       }
       $get: {
-        input: { query: { include_subcategories?: true | undefined } }
+        input: { query: { include_subcategories?: string } }
         output: {
           category_list: {
             can_create_category: boolean
@@ -451,9 +439,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               topics_month: number
               topics_year: number
               topics_all_time: number
-              is_uncategorized?: boolean | undefined
-              subcategory_ids: { [x: string]: unknown }[]
-              subcategory_list?: ({ [x: string]: unknown }[] | null) | undefined
+              is_uncategorized?: boolean
+              subcategory_ids: any[]
+              subcategory_list?: any[] | null
               uploaded_logo: string | null
               uploaded_logo_dark: string | null
               uploaded_background: string | null
@@ -468,29 +456,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/categories/:id.json': {
       $put: {
-        input: { param: { id: number } } & {
+        input: { param: { id: unknown } } & {
           json: {
             name: string
-            color?: string | undefined
-            text_color?: string | undefined
-            style_type?: string | undefined
-            emoji?: string | undefined
-            icon?: string | undefined
-            parent_category_id?: number | undefined
-            allow_badges?: boolean | undefined
-            slug?: string | undefined
-            topic_featured_links_allowed?: boolean | undefined
-            permissions?: { everyone?: number | undefined; staff?: number | undefined } | undefined
-            search_priority?: number | undefined
-            form_template_ids?: { [x: string]: unknown }[] | undefined
-            category_localizations?:
-              | {
-                  id?: number | undefined
-                  locale: string
-                  name: string
-                  description?: string | undefined
-                }[]
-              | undefined
+            color?: string
+            text_color?: string
+            style_type?: string
+            emoji?: string
+            icon?: string
+            parent_category_id?: number
+            allow_badges?: boolean
+            slug?: string
+            topic_featured_links_allowed?: boolean
+            permissions?: { everyone?: number; staff?: number }
+            search_priority?: number
+            form_template_ids?: any[]
+            category_localizations?: {
+              id?: number
+              locale: string
+              name: string
+              description?: string
+            }[]
           }
         }
         output: {
@@ -500,11 +486,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             name: string
             color: string
             text_color: string
-            style_type?: string | undefined
-            emoji?: (string | null) | undefined
-            icon?: (string | null) | undefined
+            style_type?: string
+            emoji?: string | null
+            icon?: string | null
             slug: string
-            locale?: (string | null) | undefined
+            locale?: string | null
             topic_count: number
             post_count: number
             position: number
@@ -518,7 +504,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             can_edit: boolean
             topic_template: string | null
             topic_title_placeholder: string | null
-            form_template_ids: { [x: string]: unknown }[]
+            form_template_ids: any[]
             has_children: boolean | null
             subcategory_count: number | null
             sort_order: string | null
@@ -532,25 +518,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             minimum_required_tags: number
             navigate_to_first_post_after_read: boolean
             custom_fields: {}
-            allowed_tags?: { [x: string]: unknown }[] | undefined
-            allowed_tag_groups?: { [x: string]: unknown }[] | undefined
-            allow_global_tags?: boolean | undefined
+            allowed_tags?: any[]
+            allowed_tag_groups?: any[]
+            allow_global_tags?: boolean
             required_tag_groups: { name: string; min_count: number }[]
-            category_setting?:
-              | {
-                  auto_bump_cooldown_days?: number | undefined
-                  num_auto_bump_daily?: (number | null) | undefined
-                  require_reply_approval?: (boolean | null) | undefined
-                  require_topic_approval?: (boolean | null) | undefined
-                  nested_replies_default?: (boolean | null) | undefined
-                  topic_posting_review_mode?: string | undefined
-                  reply_posting_review_mode?: string | undefined
-                }
-              | undefined
-            category_localizations?: { [x: string]: unknown }[] | undefined
+            category_setting?: {
+              auto_bump_cooldown_days?: number
+              num_auto_bump_daily?: number | null
+              require_reply_approval?: boolean | null
+              require_topic_approval?: boolean | null
+              nested_replies_default?: boolean | null
+              topic_posting_review_mode?: string
+              reply_posting_review_mode?: string
+            }
+            category_localizations?: any[]
             read_only_banner: string | null
-            permission_groups?: { id: number; name: string }[] | undefined
-            available_groups: { [x: string]: unknown }[]
+            permission_groups?: { id: number; name: string }[]
+            available_groups: any[]
             auto_close_hours: string | null
             auto_close_based_on_last_post: boolean
             allow_unlimited_owner_edits_on_first_post: boolean
@@ -570,21 +554,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             uploaded_logo_dark: string | null
             uploaded_background: string | null
             uploaded_background_dark: string | null
-            category_types?: { [x: string]: unknown } | undefined
-            category_type_settings?: { [x: string]: unknown } | undefined
-            available_category_types?:
-              | {
-                  id: string
-                  name: string
-                  title: string
-                  description: string
-                  icon: string
-                  svg_icon: string | null
-                  available: boolean
-                  visible: boolean
-                  configuration_schema: { [x: string]: unknown }
-                }[]
-              | undefined
+            category_types?: { [key: string]: unknown }
+            category_type_settings?: { [key: string]: unknown }
+            available_category_types?: {
+              id: string
+              name: string
+              title: string
+              description: string
+              icon: string
+              svg_icon: string | null
+              available: boolean
+              visible: boolean
+              configuration_schema: { [key: string]: unknown }
+            }[]
           }
         }
         outputFormat: 'json'
@@ -594,17 +576,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/c/:slug/:id.json': {
       $get: {
-        input: { param: { slug: string; id: number } }
+        input: { param: { slug: string; id: unknown } }
         output: {
-          users?:
-            | { id: number; username: string; name: string; avatar_template: string }[]
-            | undefined
-          primary_groups?: { [x: string]: unknown }[] | undefined
+          users?: { id: number; username: string; name: string; avatar_template: string }[]
+          primary_groups?: any[]
           topic_list: {
-            filter?: string | undefined
+            filter?: string
             can_create_topic: boolean
             per_page: number
-            top_tags?: { id: number; name: string; slug: string }[] | undefined
+            top_tags?: { id: number; name: string; slug: string }[]
             topics: {
               id: number
               title: string
@@ -651,7 +631,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/c/:id/show.json': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: {
           category: {
             id: number
@@ -662,7 +642,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             emoji: string | null
             icon: string | null
             slug: string
-            locale?: (string | null) | undefined
+            locale?: string | null
             topic_count: number
             post_count: number
             position: number
@@ -676,7 +656,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             can_edit: boolean
             topic_template: string | null
             topic_title_placeholder: string | null
-            form_template_ids?: { [x: string]: unknown }[] | undefined
+            form_template_ids?: any[]
             has_children: boolean | null
             subcategory_count: number | null
             sort_order: string | null
@@ -690,25 +670,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             minimum_required_tags: number
             navigate_to_first_post_after_read: boolean
             custom_fields: {}
-            allowed_tags?: { [x: string]: unknown }[] | undefined
-            allowed_tag_groups?: { [x: string]: unknown }[] | undefined
-            allow_global_tags?: boolean | undefined
+            allowed_tags?: any[]
+            allowed_tag_groups?: any[]
+            allow_global_tags?: boolean
             required_tag_groups: { name: string; min_count: number }[]
-            category_setting?:
-              | {
-                  auto_bump_cooldown_days?: number | undefined
-                  num_auto_bump_daily?: (number | null) | undefined
-                  require_reply_approval?: (boolean | null) | undefined
-                  require_topic_approval?: (boolean | null) | undefined
-                  nested_replies_default?: (boolean | null) | undefined
-                  topic_posting_review_mode?: string | undefined
-                  reply_posting_review_mode?: string | undefined
-                }
-              | undefined
-            category_localizations?: { [x: string]: unknown }[] | undefined
+            category_setting?: {
+              auto_bump_cooldown_days?: number
+              num_auto_bump_daily?: number | null
+              require_reply_approval?: boolean | null
+              require_topic_approval?: boolean | null
+              nested_replies_default?: boolean | null
+              topic_posting_review_mode?: string
+              reply_posting_review_mode?: string
+            }
+            category_localizations?: any[]
             read_only_banner: string | null
-            permission_groups?: { id: number; name: string }[] | undefined
-            available_groups: { [x: string]: unknown }[]
+            permission_groups?: { id: number; name: string }[]
+            available_groups: any[]
             auto_close_hours: string | null
             auto_close_based_on_last_post: boolean
             allow_unlimited_owner_edits_on_first_post: boolean
@@ -728,21 +706,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             uploaded_logo_dark: string | null
             uploaded_background: string | null
             uploaded_background_dark: string | null
-            category_types?: { [x: string]: unknown } | undefined
-            category_type_settings?: { [x: string]: unknown } | undefined
-            available_category_types?:
-              | {
-                  id: string
-                  name: string
-                  title: string
-                  description: string
-                  icon: string
-                  svg_icon: string | null
-                  available: boolean
-                  visible: boolean
-                  configuration_schema: { [x: string]: unknown }
-                }[]
-              | undefined
+            category_types?: { [key: string]: unknown }
+            category_type_settings?: { [key: string]: unknown }
+            available_category_types?: {
+              id: string
+              name: string
+              title: string
+              description: string
+              icon: string
+              svg_icon: string | null
+              available: boolean
+              visible: boolean
+              configuration_schema: { [key: string]: unknown }
+            }[]
           }
         }
         outputFormat: 'json'
@@ -756,24 +732,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           json: {
             group: {
               name: string
-              full_name?: string | undefined
-              bio_raw?: string | undefined
-              usernames?: string | undefined
-              owner_usernames?: string | undefined
-              automatic_membership_email_domains?: string | undefined
-              visibility_level?: number | undefined
-              primary_group?: boolean | undefined
-              flair_icon?: string | undefined
-              flair_upload_id?: number | undefined
-              flair_bg_color?: string | undefined
-              public_admission?: boolean | undefined
-              public_exit?: boolean | undefined
-              default_notification_level?: number | undefined
-              muted_category_ids?: number[] | undefined
-              regular_category_ids?: number[] | undefined
-              watching_category_ids?: number[] | undefined
-              tracking_category_ids?: number[] | undefined
-              watching_first_post_category_ids?: number[] | undefined
+              full_name?: string
+              bio_raw?: string
+              usernames?: string
+              owner_usernames?: string
+              automatic_membership_email_domains?: string
+              visibility_level?: number
+              primary_group?: boolean
+              flair_icon?: string
+              flair_upload_id?: number
+              flair_bg_color?: string
+              public_admission?: boolean
+              public_exit?: boolean
+              default_notification_level?: number
+              muted_category_ids?: number[]
+              regular_category_ids?: number[]
+              watching_category_ids?: number[]
+              tracking_category_ids?: number[]
+              watching_first_post_category_ids?: number[]
             }
           }
         }
@@ -806,7 +782,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             members_visibility_level: number
             can_see_members: boolean
             can_admin_group: boolean
-            can_edit_group?: boolean | undefined
+            can_edit_group?: boolean
             publish_read_state: boolean
           }
         }
@@ -817,7 +793,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/groups/:id.json': {
       $delete: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: { success: string }
         outputFormat: 'json'
         status: 200
@@ -832,7 +808,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             id: number
             automatic: boolean
             name: string
-            user_count?: number | undefined
+            user_count?: number
             mentionable_level: number
             messageable_level: number
             visibility_level: number
@@ -857,36 +833,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             members_visibility_level: number
             can_see_members: boolean
             can_admin_group: boolean
-            can_edit_group?: boolean | undefined
+            can_edit_group?: boolean
             publish_read_state: boolean
             is_group_owner_display: boolean
             mentionable: boolean
             messageable: boolean
             automatic_membership_email_domains: string | null
-            smtp_updated_at?: (string | null) | undefined
-            smtp_updated_by?: ({ [x: string]: unknown } | null) | undefined
-            smtp_enabled?: boolean | undefined
+            smtp_updated_at?: string | null
+            smtp_updated_by?: { [key: string]: unknown } | null
+            smtp_enabled?: boolean
             smtp_server: string | null
             smtp_port: string | null
             smtp_ssl_mode: number | null
             email_username: string | null
-            email_from_alias?: (string | null) | undefined
+            email_from_alias?: string | null
             email_password: string | null
             message_count: number
             allow_unknown_sender_topic_replies: boolean
-            associated_group_ids?: { [x: string]: unknown }[] | undefined
-            watching_category_ids: { [x: string]: unknown }[]
-            tracking_category_ids: { [x: string]: unknown }[]
-            watching_first_post_category_ids: { [x: string]: unknown }[]
-            regular_category_ids: { [x: string]: unknown }[]
-            muted_category_ids: { [x: string]: unknown }[]
-            watching_tags?: { [x: string]: unknown }[] | undefined
-            watching_first_post_tags?: { [x: string]: unknown }[] | undefined
-            tracking_tags?: { [x: string]: unknown }[] | undefined
-            regular_tags?: { [x: string]: unknown }[] | undefined
-            muted_tags?: { [x: string]: unknown }[] | undefined
+            associated_group_ids?: any[]
+            watching_category_ids: any[]
+            tracking_category_ids: any[]
+            watching_first_post_category_ids: any[]
+            regular_category_ids: any[]
+            muted_category_ids: any[]
+            watching_tags?: any[]
+            watching_first_post_tags?: any[]
+            tracking_tags?: any[]
+            regular_tags?: any[]
+            muted_tags?: any[]
           }
-          extras: { visible_group_names: { [x: string]: unknown }[] }
+          extras: { visible_group_names: any[] }
         }
         outputFormat: 'json'
         status: 200
@@ -895,28 +871,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/groups/:id.json': {
       $put: {
-        input: { param: { id: number } } & {
+        input: { param: { id: unknown } } & {
           json: {
             group: {
               name: string
-              full_name?: string | undefined
-              bio_raw?: string | undefined
-              usernames?: string | undefined
-              owner_usernames?: string | undefined
-              automatic_membership_email_domains?: string | undefined
-              visibility_level?: number | undefined
-              primary_group?: boolean | undefined
-              flair_icon?: string | undefined
-              flair_upload_id?: number | undefined
-              flair_bg_color?: string | undefined
-              public_admission?: boolean | undefined
-              public_exit?: boolean | undefined
-              default_notification_level?: number | undefined
-              muted_category_ids?: number[] | undefined
-              regular_category_ids?: number[] | undefined
-              watching_category_ids?: number[] | undefined
-              tracking_category_ids?: number[] | undefined
-              watching_first_post_category_ids?: number[] | undefined
+              full_name?: string
+              bio_raw?: string
+              usernames?: string
+              owner_usernames?: string
+              automatic_membership_email_domains?: string
+              visibility_level?: number
+              primary_group?: boolean
+              flair_icon?: string
+              flair_upload_id?: number
+              flair_bg_color?: string
+              public_admission?: boolean
+              public_exit?: boolean
+              default_notification_level?: number
+              muted_category_ids?: number[]
+              regular_category_ids?: number[]
+              watching_category_ids?: number[]
+              tracking_category_ids?: number[]
+              watching_first_post_category_ids?: number[]
             }
           }
         }
@@ -934,7 +910,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             id: number
             automatic: boolean
             name: string
-            user_count?: number | undefined
+            user_count?: number
             mentionable_level: number
             messageable_level: number
             visibility_level: number
@@ -959,36 +935,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             members_visibility_level: number
             can_see_members: boolean
             can_admin_group: boolean
-            can_edit_group?: boolean | undefined
+            can_edit_group?: boolean
             publish_read_state: boolean
             is_group_owner_display: boolean
             mentionable: boolean
             messageable: boolean
             automatic_membership_email_domains: string | null
-            smtp_updated_at?: (string | null) | undefined
-            smtp_updated_by?: ({ [x: string]: unknown } | null) | undefined
-            smtp_enabled?: boolean | undefined
+            smtp_updated_at?: string | null
+            smtp_updated_by?: { [key: string]: unknown } | null
+            smtp_enabled?: boolean
             smtp_server: string | null
             smtp_port: string | null
             smtp_ssl_mode: number | null
             email_username: string | null
-            email_from_alias?: (string | null) | undefined
+            email_from_alias?: string | null
             email_password: string | null
             message_count: number
             allow_unknown_sender_topic_replies: boolean
-            associated_group_ids?: { [x: string]: unknown }[] | undefined
-            watching_category_ids: { [x: string]: unknown }[]
-            tracking_category_ids: { [x: string]: unknown }[]
-            watching_first_post_category_ids: { [x: string]: unknown }[]
-            regular_category_ids: { [x: string]: unknown }[]
-            muted_category_ids: { [x: string]: unknown }[]
-            watching_tags?: { [x: string]: unknown }[] | undefined
-            watching_first_post_tags?: { [x: string]: unknown }[] | undefined
-            tracking_tags?: { [x: string]: unknown }[] | undefined
-            regular_tags?: { [x: string]: unknown }[] | undefined
-            muted_tags?: { [x: string]: unknown }[] | undefined
+            associated_group_ids?: any[]
+            watching_category_ids: any[]
+            tracking_category_ids: any[]
+            watching_first_post_category_ids: any[]
+            regular_category_ids: any[]
+            muted_category_ids: any[]
+            watching_tags?: any[]
+            watching_first_post_tags?: any[]
+            tracking_tags?: any[]
+            regular_tags?: any[]
+            muted_tags?: any[]
           }
-          extras: { visible_group_names: { [x: string]: unknown }[] }
+          extras: { visible_group_names: any[] }
         }
         outputFormat: 'json'
         status: 200
@@ -1030,22 +1006,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/groups/:id/members.json': {
       $put: {
-        input: { param: { id: number } } & { json: { usernames?: string | undefined } }
-        output: {
-          success: string
-          usernames: { [x: string]: unknown }[]
-          emails: { [x: string]: unknown }[]
-        }
+        input: { param: { id: unknown } } & { json: { usernames?: string } }
+        output: { success: string; usernames: any[]; emails: any[] }
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { id: number } } & { json: { usernames?: string | undefined } }
-        output: {
-          success: string
-          usernames: { [x: string]: unknown }[]
-          skipped_usernames: { [x: string]: unknown }[]
-        }
+        input: { param: { id: unknown } } & { json: { usernames?: string } }
+        output: { success: string; usernames: any[]; skipped_usernames: any[] }
         outputFormat: 'json'
         status: 200
       }
@@ -1060,7 +1028,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             automatic: boolean
             name: string
             display_name: string
-            user_count?: number | undefined
+            user_count?: number
             mentionable_level: number
             messageable_level: number
             visibility_level: number
@@ -1081,15 +1049,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             full_name: string | null
             default_notification_level: number
             membership_request_template: string | null
-            is_group_user?: boolean | undefined
-            is_group_owner?: boolean | undefined
+            is_group_user?: boolean
+            is_group_owner?: boolean
             members_visibility_level: number
             can_see_members: boolean
             can_admin_group: boolean
-            can_edit_group?: boolean | undefined
+            can_edit_group?: boolean
             publish_read_state: boolean
           }[]
-          extras: { type_filters: { [x: string]: unknown }[] }
+          extras: { type_filters: any[] }
           total_rows_groups: number
           load_more_groups: string
         }
@@ -1102,14 +1070,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: { header: { 'Api-Key': string; 'Api-Username': string } } & {
           json: {
-            email?: string | undefined
-            skip_email?: boolean | undefined
-            custom_message?: string | undefined
-            max_redemptions_allowed?: number | undefined
-            topic_id?: number | undefined
-            group_ids?: string | undefined
-            group_names?: string | undefined
-            expires_at?: string | undefined
+            email?: string
+            skip_email?: boolean
+            custom_message?: string
+            max_redemptions_allowed?: number
+            topic_id?: number
+            group_ids?: string
+            group_names?: string
+            expires_at?: string
           }
         }
         output: {
@@ -1128,8 +1096,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           expired: boolean
           grants_admin: boolean
           grants_moderator: boolean
-          topics: { [x: string]: unknown }[]
-          groups: { [x: string]: unknown }[]
+          topics: { [key: string]: unknown }[]
+          groups: { [key: string]: unknown }[]
         }
         outputFormat: 'json'
         status: 200
@@ -1140,21 +1108,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: { header: { 'Api-Key': string; 'Api-Username': string } } & {
           json: {
-            email?: string | undefined
-            skip_email?: boolean | undefined
-            custom_message?: string | undefined
-            max_redemptions_allowed?: number | undefined
-            topic_id?: number | undefined
-            group_ids?: string | undefined
-            group_names?: string | undefined
-            expires_at?: string | undefined
+            email?: string
+            skip_email?: boolean
+            custom_message?: string
+            max_redemptions_allowed?: number
+            topic_id?: number
+            group_ids?: string
+            group_names?: string
+            expires_at?: string
           }
         }
         output: {
-          num_successfully_created_invitations?: number | undefined
-          num_failed_invitations?: number | undefined
-          failed_invitations?: { [x: string]: unknown }[] | undefined
-          successful_invitations?: unknown[] | undefined
+          num_successfully_created_invitations?: number
+          num_failed_invitations?: number
+          failed_invitations?: any[]
+          successful_invitations?: any[]
         }
         outputFormat: 'json'
         status: 200
@@ -1165,30 +1133,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {}
         output: {
-          notifications?:
-            | {
-                id?: number | undefined
-                user_id?: number | undefined
-                notification_type?: number | undefined
-                read?: boolean | undefined
-                created_at?: string | undefined
-                post_number?: (number | null) | undefined
-                topic_id?: (number | null) | undefined
-                slug?: (string | null) | undefined
-                data?:
-                  | {
-                      badge_id?: number | undefined
-                      badge_name?: string | undefined
-                      badge_slug?: string | undefined
-                      badge_title?: boolean | undefined
-                      username?: string | undefined
-                    }
-                  | undefined
-              }[]
-            | undefined
-          total_rows_notifications?: number | undefined
-          seen_notification_id?: number | undefined
-          load_more_notifications?: string | undefined
+          notifications?: {
+            id?: number
+            user_id?: number
+            notification_type?: number
+            read?: boolean
+            created_at?: string
+            post_number?: number | null
+            topic_id?: number | null
+            slug?: string | null
+            data?: {
+              badge_id?: number
+              badge_name?: string
+              badge_slug?: string
+              badge_title?: boolean
+              username?: string
+            }
+          }[]
+          total_rows_notifications?: number
+          seen_notification_id?: number
+          load_more_notifications?: string
         }
         outputFormat: 'json'
         status: 200
@@ -1197,8 +1161,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/notifications/mark-read.json': {
       $put: {
-        input: { json: { id?: number | undefined } }
-        output: { success?: string | undefined }
+        input: { json: { id?: number } }
+        output: { success?: string }
         outputFormat: 'json'
         status: 200
       }
@@ -1206,7 +1170,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/posts.json': {
       $get: {
-        input: { query: { before?: number | undefined } }
+        input: { query: { before?: unknown } }
         output: {
           latest_posts: {
             id: number
@@ -1239,7 +1203,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             flair_bg_color: string | null
             flair_color: string | null
             flair_group_id: string | null
-            badges_granted: { [x: string]: unknown }[]
+            badges_granted: any[]
             version: number
             can_edit: boolean
             can_delete: boolean
@@ -1275,18 +1239,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: {
           json: {
-            title?: string | undefined
+            title?: string
             raw: string
-            topic_id?: number | undefined
-            category?: number | undefined
-            target_recipients?: string | undefined
-            target_usernames?: string | undefined
-            archetype?: string | undefined
-            created_at?: string | undefined
-            reply_to_post_number?: number | undefined
-            embed_url?: string | undefined
-            external_id?: string | undefined
-            auto_track?: boolean | undefined
+            topic_id?: number
+            category?: number
+            target_recipients?: string
+            target_usernames?: string
+            archetype?: string
+            created_at?: string
+            reply_to_post_number?: number
+            embed_url?: string
+            external_id?: string
+            auto_track?: boolean
           }
         }
         output: {
@@ -1295,7 +1259,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           username: string
           avatar_template: string
           created_at: string
-          raw?: string | undefined
+          raw?: string
           cooked: string
           post_number: number
           post_type: number
@@ -1317,13 +1281,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           flair_url: string | null
           flair_bg_color: string | null
           flair_color: string | null
-          flair_group_id?: (number | null) | undefined
-          badges_granted?: { [x: string]: unknown }[] | undefined
+          flair_group_id?: number | null
+          badges_granted?: any[]
           version: number
           can_edit: boolean
           can_delete: boolean
           can_recover: boolean
-          can_see_hidden_post?: boolean | undefined
+          can_see_hidden_post?: boolean
           can_wiki: boolean
           user_title: string | null
           bookmarked: boolean
@@ -1344,8 +1308,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           reviewable_score_count: number
           reviewable_score_pending_count: number
           post_url: string
-          post_localizations?: { [x: string]: unknown }[] | undefined
-          mentioned_users?: { [x: string]: unknown }[] | undefined
+          post_localizations?: any[]
+          mentioned_users?: any[]
         }
         outputFormat: 'json'
         status: 200
@@ -1380,22 +1344,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           flair_url: string | null
           flair_bg_color: string | null
           flair_color: string | null
-          flair_group_id?: (number | null) | undefined
+          flair_group_id?: number | null
           version: number
           can_edit: boolean
           can_delete: boolean
           can_recover: boolean
-          can_see_hidden_post?: boolean | undefined
+          can_see_hidden_post?: boolean
           can_wiki: boolean
           user_title: string | null
           bookmarked: boolean
           raw: string
           actions_summary: {
             id: number
-            count?: number | undefined
-            acted?: boolean | undefined
-            can_undo?: boolean | undefined
-            can_act?: boolean | undefined
+            count?: number
+            acted?: boolean
+            can_undo?: boolean
+            can_act?: boolean
           }[]
           moderator: boolean
           admin: boolean
@@ -1412,19 +1376,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           reviewable_score_count: number
           reviewable_score_pending_count: number
           post_url: string
-          mentioned_users?: { [x: string]: unknown }[] | undefined
-          name?: (string | null) | undefined
-          display_username?: (string | null) | undefined
+          mentioned_users?: any[]
+          name?: string | null
+          display_username?: string | null
         }
         outputFormat: 'json'
         status: 200
       }
       $put: {
         input: { param: { id: string } } & {
-          json: {
-            post?: { raw: string; edit_reason?: string | undefined } | undefined
-            bypass_bump?: boolean | undefined
-          }
+          json: { post?: { raw: string; edit_reason?: string }; bypass_bump?: boolean }
         }
         output: {
           post: {
@@ -1452,13 +1413,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             flair_url: string | null
             flair_bg_color: string | null
             flair_color: string | null
-            flair_group_id?: (number | null) | undefined
-            badges_granted?: { [x: string]: unknown }[] | undefined
+            flair_group_id?: number | null
+            badges_granted?: any[]
             version: number
             can_edit: boolean
             can_delete: boolean
             can_recover: boolean
-            can_see_hidden_post?: boolean | undefined
+            can_see_hidden_post?: boolean
             can_wiki: boolean
             user_title: string | null
             bookmarked: boolean
@@ -1480,17 +1441,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             reviewable_score_count: number
             reviewable_score_pending_count: number
             post_url: string
-            post_localizations?: { [x: string]: unknown }[] | undefined
-            mentioned_users?: { [x: string]: unknown }[] | undefined
-            name?: (string | null) | undefined
-            display_username?: (string | null) | undefined
+            post_localizations?: any[]
+            mentioned_users?: any[]
+            name?: string | null
+            display_username?: string | null
           }
         }
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { id: number } } & { json: { force_destroy?: boolean | undefined } }
+        input: { param: { id: unknown } } & { json: { force_destroy?: boolean } }
         output: {}
         outputFormat: string
         status: 200
@@ -1527,7 +1488,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           flair_url: string | null
           flair_bg_color: string | null
           flair_color: string | null
-          flair_group_id?: (number | null) | undefined
+          flair_group_id?: number | null
           version: number
           can_edit: boolean
           can_delete: boolean
@@ -1535,12 +1496,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           can_see_hidden_post: boolean
           can_wiki: boolean
           user_title: string | null
-          reply_to_user: {
-            id?: number | undefined
-            username: string
-            name?: string | undefined
-            avatar_template: string
-          }
+          reply_to_user: { id?: number; username: string; name?: string; avatar_template: string }
           bookmarked: boolean
           actions_summary: { id: number; can_act: boolean }[]
           moderator: boolean
@@ -1578,7 +1534,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/post_actions.json': {
       $post: {
         input: { header: { 'Api-Key': string; 'Api-Username': string } } & {
-          json: { id: number; post_action_type_id: number; flag_topic?: boolean | undefined }
+          json: { id: number; post_action_type_id: number; flag_topic?: boolean }
         }
         output: {
           id: number
@@ -1608,7 +1564,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           flair_bg_color: string | null
           flair_color: string | null
           flair_group_id: number | null
-          badges_granted: unknown[]
+          badges_granted: any[]
           version: number
           can_edit: boolean
           can_delete: boolean
@@ -1618,11 +1574,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           user_title: string | null
           bookmarked: boolean
           actions_summary: {
-            id?: number | undefined
-            count?: number | undefined
-            acted?: boolean | undefined
-            can_undo?: boolean | undefined
-            can_act?: boolean | undefined
+            id?: number
+            count?: number
+            acted?: boolean
+            can_undo?: boolean
+            can_act?: boolean
           }[]
           moderator: boolean
           admin: boolean
@@ -1649,76 +1605,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { username: string } }
         output: {
-          users?:
-            | {
-                id?: number | undefined
-                username?: string | undefined
-                name?: string | undefined
-                avatar_template?: string | undefined
+          users?: { id?: number; username?: string; name?: string; avatar_template?: string }[]
+          primary_groups?: any[]
+          topic_list?: {
+            can_create_topic?: boolean
+            draft?: string | null
+            draft_key?: string
+            draft_sequence?: number
+            per_page?: number
+            topics?: {
+              id?: number
+              title?: string
+              fancy_title?: string
+              slug?: string
+              posts_count?: number
+              reply_count?: number
+              highest_post_number?: number
+              image_url?: string | null
+              created_at?: string
+              last_posted_at?: string
+              bumped?: boolean
+              bumped_at?: string
+              archetype?: string
+              unseen?: boolean
+              last_read_post_number?: number
+              unread_posts?: number
+              pinned?: boolean
+              unpinned?: string | null
+              visible?: boolean
+              closed?: boolean
+              archived?: boolean
+              notification_level?: number
+              bookmarked?: boolean
+              liked?: boolean
+              views?: number
+              like_count?: number
+              has_summary?: boolean
+              last_poster_username?: string
+              category_id?: string | null
+              pinned_globally?: boolean
+              featured_link?: string | null
+              allowed_user_count?: number
+              posters?: {
+                extras?: string
+                description?: string
+                user_id?: number
+                primary_group_id?: number | null
               }[]
-            | undefined
-          primary_groups?: { [x: string]: unknown }[] | undefined
-          topic_list?:
-            | {
-                can_create_topic?: boolean | undefined
-                draft?: (string | null) | undefined
-                draft_key?: string | undefined
-                draft_sequence?: number | undefined
-                per_page?: number | undefined
-                topics?:
-                  | {
-                      id?: number | undefined
-                      title?: string | undefined
-                      fancy_title?: string | undefined
-                      slug?: string | undefined
-                      posts_count?: number | undefined
-                      reply_count?: number | undefined
-                      highest_post_number?: number | undefined
-                      image_url?: (string | null) | undefined
-                      created_at?: string | undefined
-                      last_posted_at?: string | undefined
-                      bumped?: boolean | undefined
-                      bumped_at?: string | undefined
-                      archetype?: string | undefined
-                      unseen?: boolean | undefined
-                      last_read_post_number?: number | undefined
-                      unread_posts?: number | undefined
-                      pinned?: boolean | undefined
-                      unpinned?: (string | null) | undefined
-                      visible?: boolean | undefined
-                      closed?: boolean | undefined
-                      archived?: boolean | undefined
-                      notification_level?: number | undefined
-                      bookmarked?: boolean | undefined
-                      liked?: boolean | undefined
-                      views?: number | undefined
-                      like_count?: number | undefined
-                      has_summary?: boolean | undefined
-                      last_poster_username?: string | undefined
-                      category_id?: (string | null) | undefined
-                      pinned_globally?: boolean | undefined
-                      featured_link?: (string | null) | undefined
-                      allowed_user_count?: number | undefined
-                      posters?:
-                        | {
-                            extras?: string | undefined
-                            description?: string | undefined
-                            user_id?: number | undefined
-                            primary_group_id?: (number | null) | undefined
-                          }[]
-                        | undefined
-                      participants?:
-                        | {
-                            extras?: string | undefined
-                            description?: (string | null) | undefined
-                            user_id?: number | undefined
-                            primary_group_id?: (number | null) | undefined
-                          }[]
-                        | undefined
-                    }[]
-                  | undefined
-              }
-            | undefined
+              participants?: {
+                extras?: string
+                description?: string | null
+                user_id?: number
+                primary_group_id?: number | null
+              }[]
+            }[]
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -1729,69 +1670,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { username: string } }
         output: {
-          users?:
-            | {
-                id?: number | undefined
-                username?: string | undefined
-                name?: (string | null) | undefined
-                avatar_template?: string | undefined
+          users?: {
+            id?: number
+            username?: string
+            name?: string | null
+            avatar_template?: string
+          }[]
+          primary_groups?: any[]
+          topic_list?: {
+            can_create_topic?: boolean
+            draft?: string | null
+            draft_key?: string
+            draft_sequence?: number
+            per_page?: number
+            topics?: {
+              id?: number
+              title?: string
+              fancy_title?: string
+              slug?: string
+              posts_count?: number
+              reply_count?: number
+              highest_post_number?: number
+              image_url?: string | null
+              created_at?: string
+              last_posted_at?: string
+              bumped?: boolean
+              bumped_at?: string
+              archetype?: string
+              unseen?: boolean
+              last_read_post_number?: number
+              unread_posts?: number
+              pinned?: boolean
+              unpinned?: string | null
+              visible?: boolean
+              closed?: boolean
+              archived?: boolean
+              notification_level?: number
+              bookmarked?: boolean
+              liked?: boolean
+              views?: number
+              like_count?: number
+              has_summary?: boolean
+              last_poster_username?: string
+              category_id?: string | null
+              pinned_globally?: boolean
+              featured_link?: string | null
+              allowed_user_count?: number
+              posters?: {
+                extras?: string
+                description?: string
+                user_id?: number
+                primary_group_id?: number | null
               }[]
-            | undefined
-          primary_groups?: { [x: string]: unknown }[] | undefined
-          topic_list?:
-            | {
-                can_create_topic?: boolean | undefined
-                draft?: (string | null) | undefined
-                draft_key?: string | undefined
-                draft_sequence?: number | undefined
-                per_page?: number | undefined
-                topics?:
-                  | {
-                      id?: number | undefined
-                      title?: string | undefined
-                      fancy_title?: string | undefined
-                      slug?: string | undefined
-                      posts_count?: number | undefined
-                      reply_count?: number | undefined
-                      highest_post_number?: number | undefined
-                      image_url?: (string | null) | undefined
-                      created_at?: string | undefined
-                      last_posted_at?: string | undefined
-                      bumped?: boolean | undefined
-                      bumped_at?: string | undefined
-                      archetype?: string | undefined
-                      unseen?: boolean | undefined
-                      last_read_post_number?: number | undefined
-                      unread_posts?: number | undefined
-                      pinned?: boolean | undefined
-                      unpinned?: (string | null) | undefined
-                      visible?: boolean | undefined
-                      closed?: boolean | undefined
-                      archived?: boolean | undefined
-                      notification_level?: number | undefined
-                      bookmarked?: boolean | undefined
-                      liked?: boolean | undefined
-                      views?: number | undefined
-                      like_count?: number | undefined
-                      has_summary?: boolean | undefined
-                      last_poster_username?: string | undefined
-                      category_id?: (string | null) | undefined
-                      pinned_globally?: boolean | undefined
-                      featured_link?: (string | null) | undefined
-                      allowed_user_count?: number | undefined
-                      posters?:
-                        | {
-                            extras?: string | undefined
-                            description?: string | undefined
-                            user_id?: number | undefined
-                            primary_group_id?: (number | null) | undefined
-                          }[]
-                        | undefined
-                      participants?: { [x: string]: unknown }[] | undefined
-                    }[]
-                  | undefined
-              }
-            | undefined
+              participants?: any[]
+            }[]
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -1800,13 +1733,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/search.json': {
       $get: {
-        input: { query: { q?: string | undefined; page?: number | undefined } }
+        input: { query: { q?: string; page?: unknown } }
         output: {
-          posts: { [x: string]: unknown }[]
-          users: { [x: string]: unknown }[]
-          categories: { [x: string]: unknown }[]
+          posts: any[]
+          users: any[]
+          categories: any[]
           tags: { id: number; name: string; slug: string }[]
-          groups: { [x: string]: unknown }[]
+          groups: any[]
           grouped_search_result: {
             more_posts: string | null
             more_users: string | null
@@ -1816,12 +1749,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             more_full_page_results: string | null
             can_create_topic: boolean
             error: string | null
-            extra?: { categories?: (unknown[] | null) | undefined } | undefined
-            post_ids: { [x: string]: unknown }[]
-            user_ids: { [x: string]: unknown }[]
-            category_ids: { [x: string]: unknown }[]
-            tag_ids: { [x: string]: unknown }[]
-            group_ids: { [x: string]: unknown }[]
+            extra?: { categories?: any[] | null }
+            post_ids: any[]
+            user_ids: any[]
+            category_ids: any[]
+            tag_ids: any[]
+            group_ids: any[]
           }
         }
         outputFormat: 'json'
@@ -1833,6 +1766,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {}
         output: {
+          tos_url?: string
+          privacy_policy_url?: string
           default_archetype: string
           notification_types: {
             mentioned: number
@@ -1845,8 +1780,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             invitee_accepted: number
             posted: number
             watching_category_or_tag: number
-            new_features?: number | undefined
-            admin_problems?: number | undefined
+            new_features?: number
+            admin_problems?: number
             moved_post: number
             linked: number
             granted_badge: number
@@ -1871,20 +1806,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             chat_message: number
             chat_invitation: number
             chat_group_mention: number
-            chat_quoted?: number | undefined
-            chat_watched_thread?: number | undefined
-            upcoming_change_available?: number | undefined
-            upcoming_change_automatically_promoted?: number | undefined
-            assigned?: number | undefined
-            question_answer_user_commented?: number | undefined
-            following?: number | undefined
-            following_created_topic?: number | undefined
-            following_replied?: number | undefined
-            circles_activity?: number | undefined
-            boost?: number | undefined
-            suggested_edit_created?: number | undefined
-            suggested_edit_accepted?: number | undefined
-            live_invitation?: number | undefined
+            chat_quoted?: number
+            chat_watched_thread?: number
+            upcoming_change_available?: number
+            upcoming_change_automatically_promoted?: number
+            assigned?: number
+            question_answer_user_commented?: number
+            following?: number
+            following_created_topic?: number
+            following_replied?: number
+            circles_activity?: number
+            boost?: number
+            suggested_edit_created?: number
+            suggested_edit_accepted?: number
+            live_invitation?: number
           }
           post_types: {
             regular: number
@@ -1899,32 +1834,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             regular: number
             leader: number
           }
-          user_tips?:
-            | {
-                first_notification: number
-                topic_timeline: number
-                post_menu: number
-                topic_notification_levels: number
-                suggested_topics: number
-              }
-            | undefined
+          user_tips?: {
+            first_notification: number
+            topic_timeline: number
+            post_menu: number
+            topic_notification_levels: number
+            suggested_topics: number
+          }
           groups: {
             id: number
             name: string
-            full_name?: string | undefined
-            display_name?: string | undefined
+            full_name?: string
+            display_name?: string
             flair_url: string | null
             flair_bg_color: string | null
             flair_color: string | null
             automatic: boolean
           }[]
-          filters: { [x: string]: unknown }[]
-          anonymous_list_filters: { [x: string]: unknown }[]
-          homepage_choices: { [x: string]: unknown }[]
+          filters: any[]
+          anonymous_list_filters: any[]
+          homepage_choices: any[]
           homepage_options: { id: string; path: string; server_side: boolean }[]
-          periods: { [x: string]: unknown }[]
-          top_menu_items: { [x: string]: unknown }[]
-          anonymous_top_menu_items: { [x: string]: unknown }[]
+          periods: any[]
+          top_menu_items: any[]
+          anonymous_top_menu_items: any[]
           uncategorized_category_id: number
           user_field_max_length: number
           post_action_types: {
@@ -1936,11 +1869,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             is_flag: boolean
             require_message: boolean
             enabled: boolean
-            applies_to: unknown[]
+            applies_to: any[]
             is_used: boolean
-            position?: number | undefined
+            position?: number
             auto_action_type: boolean
-            system?: boolean | undefined
+            system?: boolean
           }[]
           topic_flag_types: {
             id: number | null
@@ -1951,11 +1884,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             is_flag: boolean
             require_message: boolean
             enabled: boolean
-            applies_to: unknown[]
+            applies_to: any[]
             is_used: boolean
-            position?: number | undefined
+            position?: number
             auto_action_type: boolean
-            system?: boolean | undefined
+            system?: boolean
           }[]
           can_create_tag: boolean
           can_search: boolean
@@ -1963,51 +1896,51 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           can_tag_pms: boolean
           tags_filter_regexp: string
           top_tags: { id: number; name: string; slug: string }[]
-          wizard_required?: boolean | undefined
-          can_associate_groups?: boolean | undefined
+          wizard_required?: boolean
+          can_associate_groups?: boolean
           email_configured: boolean
-          upcoming_changes_with_css?: string[] | undefined
-          topic_featured_link_allowed_category_ids: { [x: string]: unknown }[]
+          upcoming_changes_with_css?: string[]
+          topic_featured_link_allowed_category_ids: any[]
           user_themes: {
             theme_id: number
             name: string
             default: boolean
             color_scheme_id: number | null
-            dark_color_scheme_id?: (number | null) | undefined
-            only_theme_color_schemes?: boolean | undefined
+            dark_color_scheme_id?: number | null
+            only_theme_color_schemes?: boolean
           }[]
           user_color_schemes: {
             id: number
             name: string
             is_dark: boolean
-            theme_id?: (number | null) | undefined
-            colors: unknown[]
+            theme_id?: number | null
+            colors: any[]
           }[]
-          default_light_color_scheme: { [x: string]: unknown } | null
-          default_dark_color_scheme: { [x: string]: unknown } | null
-          censored_regexp: { [x: string]: unknown }[]
+          default_light_color_scheme: { [key: string]: unknown } | null
+          default_dark_color_scheme: { [key: string]: unknown } | null
+          censored_regexp: { [key: string]: unknown }[]
           custom_emoji_translation: {}
           watched_words_replace: string | null
           watched_words_link: string | null
-          markdown_additional_options?: { [x: string]: unknown } | undefined
-          hashtag_configurations?: { [x: string]: unknown } | undefined
-          hashtag_icons?: { [x: string]: unknown } | undefined
-          displayed_about_plugin_stat_groups?: unknown[] | undefined
+          markdown_additional_options?: { [key: string]: unknown }
+          hashtag_configurations?: { [key: string]: unknown }
+          hashtag_icons?: { [key: string]: unknown }
+          displayed_about_plugin_stat_groups?: any[]
           categories: {
             id: number
             name: string
             color: string
             text_color: string
-            style_type?: string | undefined
-            emoji?: (string | null) | undefined
-            icon?: (string | null) | undefined
+            style_type?: string
+            emoji?: string | null
+            icon?: string | null
             slug: string
             topic_count: number
             post_count: number
             position: number
-            description?: (string | null) | undefined
-            description_text?: (string | null) | undefined
-            description_excerpt?: (string | null) | undefined
+            description?: string | null
+            description_text?: string | null
+            description_excerpt?: string | null
             topic_url: string
             read_restricted: boolean
             permission: number
@@ -2034,38 +1967,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             uploaded_background: string | null
             uploaded_background_dark: string | null
             can_edit: boolean
-            custom_fields?: ({ [x: string]: unknown } | null) | undefined
-            parent_category_id?: number | undefined
-            form_template_ids?: { [x: string]: unknown }[] | undefined
-            category_types?: { [x: string]: unknown } | undefined
+            custom_fields?: { [key: string]: unknown } | null
+            parent_category_id?: number
+            form_template_ids?: any[]
+            category_types?: { [key: string]: unknown }
           }[]
-          archetypes: { id: string; name: string; options: { [x: string]: unknown }[] }[]
-          user_fields: { [x: string]: unknown }[]
-          auth_providers: { [x: string]: unknown }[]
-          whispers_allowed_groups_names?: unknown[] | undefined
-          denied_emojis?: unknown[] | undefined
-          valid_flag_applies_to_types?: unknown[] | undefined
-          navigation_menu_site_top_tags?: unknown[] | undefined
+          archetypes: { id: string; name: string; options: any[] }[]
+          user_fields: any[]
+          auth_providers: any[]
+          whispers_allowed_groups_names?: any[]
+          denied_emojis?: any[]
+          valid_flag_applies_to_types?: any[]
+          navigation_menu_site_top_tags?: any[]
           full_name_required_for_signup: boolean
           full_name_visible_in_signup: boolean
-          admin_config_login_routes?: unknown[] | undefined
-          access_control?:
-            | { mandatory_acl: { [x: string]: unknown }; banned_acl: { [x: string]: unknown } }
-            | undefined
-          permanent_upcoming_change_names?: string[] | undefined
-          category_types?:
-            | {
-                id: string
-                name: string
-                title: string
-                description: string
-                icon: string
-                svg_icon: string | null
-                available: boolean
-                visible: boolean
-                configuration_schema: { [x: string]: unknown }
-              }[]
-            | undefined
+          admin_config_login_routes?: any[]
+          access_control?: {
+            mandatory_acl: { [key: string]: unknown }
+            banned_acl: { [key: string]: unknown }
+          }
+          permanent_upcoming_change_names?: string[]
+          category_types?: {
+            id: string
+            name: string
+            title: string
+            description: string
+            icon: string
+            svg_icon: string | null
+            available: boolean
+            visible: boolean
+            configuration_schema: { [key: string]: unknown }
+          }[]
         }
         outputFormat: 'json'
         status: 200
@@ -2104,7 +2036,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             tags: { id: number; name: string; slug: string }[]
             parent_tag: { id: number; name: string; slug: string }[]
             one_per_topic: boolean
-            permissions: { [x: string]: number }
+            permissions: { [key: string]: number }
           }[]
         }
         outputFormat: 'json'
@@ -2119,7 +2051,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             tags: { id: number; name: string; slug: string }[]
             parent_tag: { id: number; name: string; slug: string }[]
             one_per_topic: boolean
-            permissions: { [x: string]: unknown }
+            permissions: { [key: string]: unknown }
           }
         }
         outputFormat: 'json'
@@ -2131,34 +2063,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { id: string } }
         output: {
-          tag_group?:
-            | {
-                id?: number | undefined
-                name?: string | undefined
-                tag_names?: { [x: string]: unknown }[] | undefined
-                parent_tag_name?: { [x: string]: unknown }[] | undefined
-                one_per_topic?: boolean | undefined
-                permissions?: { everyone?: number | undefined } | undefined
-              }
-            | undefined
+          tag_group?: {
+            id?: number
+            name?: string
+            tag_names?: any[]
+            parent_tag_name?: any[]
+            one_per_topic?: boolean
+            permissions?: { everyone?: number }
+          }
         }
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { id: string } } & { json: { name?: string | undefined } }
+        input: { param: { id: string } } & { json: { name?: string } }
         output: {
-          success?: string | undefined
-          tag_group?:
-            | {
-                id?: number | undefined
-                name?: string | undefined
-                tag_names?: { [x: string]: unknown }[] | undefined
-                parent_tag_name?: { [x: string]: unknown }[] | undefined
-                one_per_topic?: boolean | undefined
-                permissions?: { everyone?: number | undefined } | undefined
-              }
-            | undefined
+          success?: string
+          tag_group?: {
+            id?: number
+            name?: string
+            tag_names?: any[]
+            parent_tag_name?: any[]
+            one_per_topic?: boolean
+            permissions?: { everyone?: number }
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -2169,17 +2097,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {}
         output: {
-          tags?:
-            | {
-                id?: number | undefined
-                text?: string | undefined
-                name?: string | undefined
-                count?: number | undefined
-                pm_count?: number | undefined
-                target_tag?: (string | null) | undefined
-              }[]
-            | undefined
-          extras?: { categories?: { [x: string]: unknown }[] | undefined } | undefined
+          tags?: {
+            id?: number
+            text?: string
+            name?: string
+            count?: number
+            pm_count?: number
+            target_tag?: string | null
+          }[]
+          extras?: { categories?: any[] }
         }
         outputFormat: 'json'
         status: 200
@@ -2190,76 +2116,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { name: string } }
         output: {
-          users?:
-            | {
-                id?: number | undefined
-                username?: string | undefined
-                name?: (string | null) | undefined
-                avatar_template?: string | undefined
+          users?: {
+            id?: number
+            username?: string
+            name?: string | null
+            avatar_template?: string
+          }[]
+          primary_groups?: any[]
+          topic_list?: {
+            can_create_topic?: boolean
+            draft?: string | null
+            draft_key?: string
+            draft_sequence?: number
+            per_page?: number
+            tags?: { id?: number; name?: string; topic_count?: number; staff?: boolean }[]
+            topics?: {
+              id?: number
+              title?: string
+              fancy_title?: string
+              slug?: string
+              posts_count?: number
+              reply_count?: number
+              highest_post_number?: number
+              image_url?: string | null
+              created_at?: string
+              last_posted_at?: string
+              bumped?: boolean
+              bumped_at?: string
+              archetype?: string
+              unseen?: boolean
+              last_read_post_number?: number
+              unread_posts?: number
+              pinned?: boolean
+              unpinned?: string | null
+              visible?: boolean
+              closed?: boolean
+              archived?: boolean
+              notification_level?: number
+              bookmarked?: boolean
+              liked?: boolean
+              tags?: any[]
+              views?: number
+              like_count?: number
+              has_summary?: boolean
+              last_poster_username?: string
+              category_id?: number
+              pinned_globally?: boolean
+              featured_link?: string | null
+              posters?: {
+                extras?: string
+                description?: string
+                user_id?: number
+                primary_group_id?: number | null
               }[]
-            | undefined
-          primary_groups?: { [x: string]: unknown }[] | undefined
-          topic_list?:
-            | {
-                can_create_topic?: boolean | undefined
-                draft?: (string | null) | undefined
-                draft_key?: string | undefined
-                draft_sequence?: number | undefined
-                per_page?: number | undefined
-                tags?:
-                  | {
-                      id?: number | undefined
-                      name?: string | undefined
-                      topic_count?: number | undefined
-                      staff?: boolean | undefined
-                    }[]
-                  | undefined
-                topics?:
-                  | {
-                      id?: number | undefined
-                      title?: string | undefined
-                      fancy_title?: string | undefined
-                      slug?: string | undefined
-                      posts_count?: number | undefined
-                      reply_count?: number | undefined
-                      highest_post_number?: number | undefined
-                      image_url?: (string | null) | undefined
-                      created_at?: string | undefined
-                      last_posted_at?: string | undefined
-                      bumped?: boolean | undefined
-                      bumped_at?: string | undefined
-                      archetype?: string | undefined
-                      unseen?: boolean | undefined
-                      last_read_post_number?: number | undefined
-                      unread_posts?: number | undefined
-                      pinned?: boolean | undefined
-                      unpinned?: (string | null) | undefined
-                      visible?: boolean | undefined
-                      closed?: boolean | undefined
-                      archived?: boolean | undefined
-                      notification_level?: number | undefined
-                      bookmarked?: boolean | undefined
-                      liked?: boolean | undefined
-                      tags?: { [x: string]: unknown }[] | undefined
-                      views?: number | undefined
-                      like_count?: number | undefined
-                      has_summary?: boolean | undefined
-                      last_poster_username?: string | undefined
-                      category_id?: number | undefined
-                      pinned_globally?: boolean | undefined
-                      featured_link?: (string | null) | undefined
-                      posters?:
-                        | {
-                            extras?: string | undefined
-                            description?: string | undefined
-                            user_id?: number | undefined
-                            primary_group_id?: (number | null) | undefined
-                          }[]
-                        | undefined
-                    }[]
-                  | undefined
-              }
-            | undefined
+            }[]
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -2272,64 +2183,58 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           header: { 'Api-Key': string; 'Api-Username': string }
         } & { json: { 'post_ids[]': number } }
         output: {
-          post_stream?:
-            | {
-                posts?:
-                  | {
-                      id?: number | undefined
-                      name?: (string | null) | undefined
-                      username?: string | undefined
-                      avatar_template?: string | undefined
-                      created_at?: string | undefined
-                      cooked?: string | undefined
-                      post_number?: number | undefined
-                      post_type?: number | undefined
-                      updated_at?: string | undefined
-                      reply_count?: number | undefined
-                      reply_to_post_number?: (string | null) | undefined
-                      quote_count?: number | undefined
-                      incoming_link_count?: number | undefined
-                      reads?: number | undefined
-                      readers_count?: number | undefined
-                      score?: number | undefined
-                      yours?: boolean | undefined
-                      topic_id?: number | undefined
-                      topic_slug?: string | undefined
-                      display_username?: (string | null) | undefined
-                      primary_group_name?: (string | null) | undefined
-                      flair_name?: (string | null) | undefined
-                      flair_url?: (string | null) | undefined
-                      flair_bg_color?: (string | null) | undefined
-                      flair_color?: (string | null) | undefined
-                      version?: number | undefined
-                      can_edit?: boolean | undefined
-                      can_delete?: boolean | undefined
-                      can_recover?: boolean | undefined
-                      can_wiki?: boolean | undefined
-                      read?: boolean | undefined
-                      user_title?: (string | null) | undefined
-                      actions_summary?:
-                        | { id?: number | undefined; can_act?: boolean | undefined }[]
-                        | undefined
-                      moderator?: boolean | undefined
-                      admin?: boolean | undefined
-                      staff?: boolean | undefined
-                      user_id?: number | undefined
-                      hidden?: boolean | undefined
-                      trust_level?: number | undefined
-                      deleted_at?: (string | null) | undefined
-                      user_deleted?: boolean | undefined
-                      edit_reason?: (string | null) | undefined
-                      can_view_edit_history?: boolean | undefined
-                      wiki?: boolean | undefined
-                      reviewable_id?: number | undefined
-                      reviewable_score_count?: number | undefined
-                      reviewable_score_pending_count?: number | undefined
-                    }[]
-                  | undefined
-              }
-            | undefined
-          id?: number | undefined
+          post_stream?: {
+            posts?: {
+              id?: number
+              name?: string | null
+              username?: string
+              avatar_template?: string
+              created_at?: string
+              cooked?: string
+              post_number?: number
+              post_type?: number
+              updated_at?: string
+              reply_count?: number
+              reply_to_post_number?: string | null
+              quote_count?: number
+              incoming_link_count?: number
+              reads?: number
+              readers_count?: number
+              score?: number
+              yours?: boolean
+              topic_id?: number
+              topic_slug?: string
+              display_username?: string | null
+              primary_group_name?: string | null
+              flair_name?: string | null
+              flair_url?: string | null
+              flair_bg_color?: string | null
+              flair_color?: string | null
+              version?: number
+              can_edit?: boolean
+              can_delete?: boolean
+              can_recover?: boolean
+              can_wiki?: boolean
+              read?: boolean
+              user_title?: string | null
+              actions_summary?: { id?: number; can_act?: boolean }[]
+              moderator?: boolean
+              admin?: boolean
+              staff?: boolean
+              user_id?: number
+              hidden?: boolean
+              trust_level?: number
+              deleted_at?: string | null
+              user_deleted?: boolean
+              edit_reason?: string | null
+              can_view_edit_history?: boolean
+              wiki?: boolean
+              reviewable_id?: number
+              reviewable_score_count?: number
+              reviewable_score_pending_count?: number
+            }[]
+          }
+          id?: number
         }
         outputFormat: 'json'
         status: 200
@@ -2371,7 +2276,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               can_edit: boolean
               can_delete: boolean
               can_recover: boolean
-              can_see_hidden_post?: boolean | undefined
+              can_see_hidden_post?: boolean
               can_wiki: boolean
               link_counts: {
                 url: string
@@ -2399,9 +2304,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               reviewable_score_count: number
               reviewable_score_pending_count: number
             }[]
-            stream: { [x: string]: unknown }[]
+            stream: any[]
           }
-          timeline_lookup: { [x: string]: unknown }[]
+          timeline_lookup: any[]
           suggested_topics: {
             id: number
             title: string
@@ -2469,14 +2374,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           draft_sequence: number
           unpinned: string | null
           pinned: boolean
-          current_post_number?: number | undefined
+          current_post_number?: number
           highest_post_number: number | null
           deleted_by: string | null
           has_deleted: boolean
           actions_summary: { id: number; count: number; hidden: boolean; can_act: boolean }[]
           chunk_size: number
           bookmarked: boolean
-          bookmarks: { [x: string]: unknown }[]
+          bookmarks: any[]
           topic_timer: string | null
           message_bus_last_id: number
           participant_count: number
@@ -2491,9 +2396,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             can_remove_allowed_users: boolean
             can_create_post: boolean
             can_reply_as_new_topic: boolean
-            can_invite_to?: boolean | undefined
-            can_invite_via_email?: boolean | undefined
-            can_flag_topic?: boolean | undefined
+            can_invite_to?: boolean
+            can_invite_via_email?: boolean
+            can_flag_topic?: boolean
             can_convert_topic: boolean
             can_review_topic: boolean
             can_close_topic: boolean
@@ -2502,27 +2407,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             can_edit_staff_notes: boolean
             can_toggle_topic_visibility: boolean
             can_pin_unpin_topic: boolean
-            can_banner_topic?: boolean | undefined
+            can_banner_topic?: boolean
             can_moderate_category: boolean
             can_remove_self_id: number
-            participants?:
-              | {
-                  id: number
-                  username: string
-                  name: string
-                  avatar_template: string
-                  post_count: number
-                  primary_group_name: string | null
-                  flair_name: string | null
-                  flair_url: string | null
-                  flair_color: string | null
-                  flair_bg_color: string | null
-                  flair_group_id?: (number | null) | undefined
-                  admin: boolean
-                  moderator: boolean
-                  trust_level: number
-                }[]
-              | undefined
+            participants?: {
+              id: number
+              username: string
+              name: string
+              avatar_template: string
+              post_count: number
+              primary_group_name: string | null
+              flair_name: string | null
+              flair_url: string | null
+              flair_color: string | null
+              flair_bg_color: string | null
+              flair_group_id?: number | null
+              admin: boolean
+              moderator: boolean
+              trust_level: number
+            }[]
             created_by: { id: number; username: string; name: string; avatar_template: string }
             last_poster: { id: number; username: string; name: string; avatar_template: string }
           }
@@ -2542,21 +2445,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put: {
         input: { param: { id: string } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
-        } & {
-          json: {
-            topic?: { title?: string | undefined; category_id?: number | undefined } | undefined
-          }
-        }
+        } & { json: { topic?: { title?: string; category_id?: number } } }
         output: {
-          basic_topic?:
-            | {
-                id?: number | undefined
-                title?: string | undefined
-                fancy_title?: string | undefined
-                slug?: string | undefined
-                posts_count?: number | undefined
-              }
-            | undefined
+          basic_topic?: {
+            id?: number
+            title?: string
+            fancy_title?: string
+            slug?: string
+            posts_count?: number
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -2567,16 +2464,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: { param: { id: string } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
-        } & { json: { user?: string | undefined; email?: string | undefined } }
+        } & { json: { user?: string; email?: string } }
         output: {
-          user?:
-            | {
-                id?: number | undefined
-                username?: string | undefined
-                name?: string | undefined
-                avatar_template?: string | undefined
-              }
-            | undefined
+          user?: { id?: number; username?: string; name?: string; avatar_template?: string }
         }
         outputFormat: 'json'
         status: 200
@@ -2587,8 +2477,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: { param: { id: string } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
-        } & { json: { group?: string | undefined; should_notify?: boolean | undefined } }
-        output: { group?: { id?: number | undefined; name?: string | undefined } | undefined }
+        } & { json: { group?: string; should_notify?: boolean } }
+        output: { group?: { id?: number; name?: string } }
         outputFormat: 'json'
         status: 200
       }
@@ -2611,10 +2501,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           json: {
             status: 'closed' | 'pinned' | 'pinned_globally' | 'archived' | 'visible'
             enabled: 'true' | 'false'
-            until?: string | undefined
+            until?: string
           }
         }
-        output: { success?: string | undefined; topic_status_update?: (string | null) | undefined }
+        output: { success?: string; topic_status_update?: string | null }
         outputFormat: 'json'
         status: 200
       }
@@ -2622,76 +2512,64 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/latest.json': {
       $get: {
-        input: {
-          query: {
-            order?: string | undefined
-            ascending?: string | undefined
-            per_page?: number | undefined
-          }
-        } & { header: { 'Api-Key': string; 'Api-Username': string } }
+        input: { query: { order?: string; ascending?: string; per_page?: unknown } } & {
+          header: { 'Api-Key': string; 'Api-Username': string }
+        }
         output: {
-          users?:
-            | {
-                id?: number | undefined
-                username?: string | undefined
-                name?: (string | null) | undefined
-                avatar_template?: string | undefined
+          users?: {
+            id?: number
+            username?: string
+            name?: string | null
+            avatar_template?: string
+          }[]
+          primary_groups?: any[]
+          topic_list?: {
+            can_create_topic?: boolean
+            draft?: string | null
+            draft_key?: string
+            draft_sequence?: number
+            per_page?: number
+            topics?: {
+              id?: number
+              title?: string
+              fancy_title?: string
+              slug?: string
+              posts_count?: number
+              reply_count?: number
+              highest_post_number?: number
+              image_url?: string
+              created_at?: string
+              last_posted_at?: string
+              bumped?: boolean
+              bumped_at?: string
+              archetype?: string
+              unseen?: boolean
+              last_read_post_number?: number
+              unread_posts?: number
+              pinned?: boolean
+              unpinned?: string | null
+              visible?: boolean
+              closed?: boolean
+              archived?: boolean
+              notification_level?: number
+              bookmarked?: boolean
+              liked?: boolean
+              views?: number
+              like_count?: number
+              has_summary?: boolean
+              last_poster_username?: string
+              category_id?: number
+              op_like_count?: number
+              pinned_globally?: boolean
+              featured_link?: string | null
+              posters?: {
+                extras?: string
+                description?: string
+                user_id?: number
+                primary_group_id?: number | null
               }[]
-            | undefined
-          primary_groups?: { [x: string]: unknown }[] | undefined
-          topic_list?:
-            | {
-                can_create_topic?: boolean | undefined
-                draft?: (string | null) | undefined
-                draft_key?: string | undefined
-                draft_sequence?: number | undefined
-                per_page?: number | undefined
-                topics?:
-                  | {
-                      id?: number | undefined
-                      title?: string | undefined
-                      fancy_title?: string | undefined
-                      slug?: string | undefined
-                      posts_count?: number | undefined
-                      reply_count?: number | undefined
-                      highest_post_number?: number | undefined
-                      image_url?: string | undefined
-                      created_at?: string | undefined
-                      last_posted_at?: string | undefined
-                      bumped?: boolean | undefined
-                      bumped_at?: string | undefined
-                      archetype?: string | undefined
-                      unseen?: boolean | undefined
-                      last_read_post_number?: number | undefined
-                      unread_posts?: number | undefined
-                      pinned?: boolean | undefined
-                      unpinned?: (string | null) | undefined
-                      visible?: boolean | undefined
-                      closed?: boolean | undefined
-                      archived?: boolean | undefined
-                      notification_level?: number | undefined
-                      bookmarked?: boolean | undefined
-                      liked?: boolean | undefined
-                      views?: number | undefined
-                      like_count?: number | undefined
-                      has_summary?: boolean | undefined
-                      last_poster_username?: string | undefined
-                      category_id?: number | undefined
-                      op_like_count?: number | undefined
-                      pinned_globally?: boolean | undefined
-                      featured_link?: (string | null) | undefined
-                      posters?:
-                        | {
-                            extras?: string | undefined
-                            description?: string | undefined
-                            user_id?: number | undefined
-                            primary_group_id?: (number | null) | undefined
-                          }[]
-                        | undefined
-                    }[]
-                  | undefined
-              }
-            | undefined
+            }[]
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -2700,73 +2578,60 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/top.json': {
       $get: {
-        input: { query: { period?: string | undefined; per_page?: number | undefined } } & {
+        input: { query: { period?: string; per_page?: unknown } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
         }
         output: {
-          users?:
-            | {
-                id?: number | undefined
-                username?: string | undefined
-                name?: string | undefined
-                avatar_template?: string | undefined
+          users?: { id?: number; username?: string; name?: string; avatar_template?: string }[]
+          primary_groups?: any[]
+          topic_list?: {
+            can_create_topic?: boolean
+            draft?: string | null
+            draft_key?: string
+            draft_sequence?: number
+            for_period?: string
+            per_page?: number
+            topics?: {
+              id?: number
+              title?: string
+              fancy_title?: string
+              slug?: string
+              posts_count?: number
+              reply_count?: number
+              highest_post_number?: number
+              image_url?: string | null
+              created_at?: string
+              last_posted_at?: string
+              bumped?: boolean
+              bumped_at?: string
+              archetype?: string
+              unseen?: boolean
+              last_read_post_number?: number
+              unread_posts?: number
+              pinned?: boolean
+              unpinned?: boolean
+              visible?: boolean
+              closed?: boolean
+              archived?: boolean
+              notification_level?: number
+              bookmarked?: boolean
+              liked?: boolean
+              views?: number
+              like_count?: number
+              has_summary?: boolean
+              last_poster_username?: string
+              category_id?: number
+              op_like_count?: number
+              pinned_globally?: boolean
+              featured_link?: string | null
+              posters?: {
+                extras?: string | null
+                description?: string
+                user_id?: number
+                primary_group_id?: number | null
               }[]
-            | undefined
-          primary_groups?: { [x: string]: unknown }[] | undefined
-          topic_list?:
-            | {
-                can_create_topic?: boolean | undefined
-                draft?: (string | null) | undefined
-                draft_key?: string | undefined
-                draft_sequence?: number | undefined
-                for_period?: string | undefined
-                per_page?: number | undefined
-                topics?:
-                  | {
-                      id?: number | undefined
-                      title?: string | undefined
-                      fancy_title?: string | undefined
-                      slug?: string | undefined
-                      posts_count?: number | undefined
-                      reply_count?: number | undefined
-                      highest_post_number?: number | undefined
-                      image_url?: (string | null) | undefined
-                      created_at?: string | undefined
-                      last_posted_at?: string | undefined
-                      bumped?: boolean | undefined
-                      bumped_at?: string | undefined
-                      archetype?: string | undefined
-                      unseen?: boolean | undefined
-                      last_read_post_number?: number | undefined
-                      unread_posts?: number | undefined
-                      pinned?: boolean | undefined
-                      unpinned?: boolean | undefined
-                      visible?: boolean | undefined
-                      closed?: boolean | undefined
-                      archived?: boolean | undefined
-                      notification_level?: number | undefined
-                      bookmarked?: boolean | undefined
-                      liked?: boolean | undefined
-                      views?: number | undefined
-                      like_count?: number | undefined
-                      has_summary?: boolean | undefined
-                      last_poster_username?: string | undefined
-                      category_id?: number | undefined
-                      op_like_count?: number | undefined
-                      pinned_globally?: boolean | undefined
-                      featured_link?: (string | null) | undefined
-                      posters?:
-                        | {
-                            extras?: (string | null) | undefined
-                            description?: string | undefined
-                            user_id?: number | undefined
-                            primary_group_id?: (number | null) | undefined
-                          }[]
-                        | undefined
-                    }[]
-                  | undefined
-              }
-            | undefined
+            }[]
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -2778,7 +2643,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: { param: { id: string } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
         } & { json: { notification_level: '0' | '1' | '2' | '3' } }
-        output: { success?: string | undefined }
+        output: { success?: string }
         outputFormat: 'json'
         status: 200
       }
@@ -2789,7 +2654,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: { param: { id: string } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
         } & { json: { timestamp: string } }
-        output: { success?: string | undefined }
+        output: { success?: string }
         outputFormat: 'json'
         status: 200
       }
@@ -2801,19 +2666,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           header: { 'Api-Key': string; 'Api-Username': string }
         } & {
           json: {
-            time?: string | undefined
-            status_type?: string | undefined
-            based_on_last_post?: boolean | undefined
-            category_id?: number | undefined
+            time?: string
+            status_type?: string
+            based_on_last_post?: boolean
+            category_id?: number
           }
         }
         output: {
-          success?: string | undefined
-          execute_at?: string | undefined
-          duration?: (string | null) | undefined
-          based_on_last_post?: boolean | undefined
-          closed?: boolean | undefined
-          category_id?: (number | null) | undefined
+          success?: string
+          execute_at?: string
+          duration?: string | null
+          based_on_last_post?: boolean
+          closed?: boolean
+          category_id?: number | null
         }
         outputFormat: 'json'
         status: 200
@@ -2839,9 +2704,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'card_background'
               | 'custom_emoji'
               | 'composer'
-            user_id?: number | undefined
-            synchronous?: boolean | undefined
-            file?: File | undefined
+            user_id?: number
+            synchronous?: boolean
+            file?: File
           }
         }
         output: {
@@ -2858,29 +2723,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           short_path: string
           retain_hours: string | null
           human_filesize: string
-          dominant_color?: (string | null) | undefined
-          thumbnail?:
-            | ({
-                id?: number | undefined
-                upload_id?: number | undefined
-                url?: string | undefined
-                extension?: string | undefined
-                width?: number | undefined
-                height?: number | undefined
-                filesize?: number | undefined
-              } | null)
-            | undefined
-          optimized_video?:
-            | ({
-                id?: number | undefined
-                upload_id?: number | undefined
-                url?: string | undefined
-                extension?: string | undefined
-                filesize?: number | undefined
-                sha1?: string | undefined
-                original_filename?: string | undefined
-              } | null)
-            | undefined
+          dominant_color?: string | null
+          thumbnail?: {
+            id?: number
+            upload_id?: number
+            url?: string
+            extension?: string
+            width?: number
+            height?: number
+            filesize?: number
+          } | null
+          optimized_video?: {
+            id?: number
+            upload_id?: number
+            url?: string
+            extension?: string
+            filesize?: number
+            sha1?: string
+            original_filename?: string
+          } | null
         }
         outputFormat: 'json'
         status: 200
@@ -2894,14 +2755,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             type: 'avatar' | 'profile_background' | 'card_background' | 'custom_emoji' | 'composer'
             file_name: string
             file_size: number
-            metadata?: { 'sha1-checksum'?: string | undefined } | undefined
+            metadata?: { 'sha1-checksum'?: string }
           }
         }
         output: {
-          key?: string | undefined
-          url?: string | undefined
-          signed_headers?: { [x: string]: unknown } | undefined
-          unique_identifier?: string | undefined
+          key?: string
+          url?: string
+          signed_headers?: { [key: string]: unknown }
+          unique_identifier?: string
         }
         outputFormat: 'json'
         status: 200
@@ -2913,9 +2774,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           json: {
             unique_identifier: string
-            for_private_message?: string | undefined
-            for_site_setting?: string | undefined
-            pasted?: string | undefined
+            for_private_message?: string
+            for_site_setting?: string
+            pasted?: string
           }
         }
         output: {
@@ -2932,29 +2793,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           short_path: string
           retain_hours: string | null
           human_filesize: string
-          dominant_color?: (string | null) | undefined
-          thumbnail?:
-            | ({
-                id?: number | undefined
-                upload_id?: number | undefined
-                url?: string | undefined
-                extension?: string | undefined
-                width?: number | undefined
-                height?: number | undefined
-                filesize?: number | undefined
-              } | null)
-            | undefined
-          optimized_video?:
-            | ({
-                id?: number | undefined
-                upload_id?: number | undefined
-                url?: string | undefined
-                extension?: string | undefined
-                filesize?: number | undefined
-                sha1?: string | undefined
-                original_filename?: string | undefined
-              } | null)
-            | undefined
+          dominant_color?: string | null
+          thumbnail?: {
+            id?: number
+            upload_id?: number
+            url?: string
+            extension?: string
+            width?: number
+            height?: number
+            filesize?: number
+          } | null
+          optimized_video?: {
+            id?: number
+            upload_id?: number
+            url?: string
+            extension?: string
+            filesize?: number
+            sha1?: string
+            original_filename?: string
+          } | null
         }
         outputFormat: 'json'
         status: 200
@@ -2973,7 +2830,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'composer'
             file_name: string
             file_size: number
-            metadata?: { 'sha1-checksum'?: string | undefined } | undefined
+            metadata?: { 'sha1-checksum'?: string }
           }
         }
         output: { key: string; external_upload_identifier: string; unique_identifier: string }
@@ -2984,8 +2841,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/uploads/batch-presign-multipart-parts.json': {
       $post: {
-        input: { json: { part_numbers: unknown[]; unique_identifier: string } }
-        output: { presigned_urls: { [x: string]: unknown } }
+        input: { json: { part_numbers: any[]; unique_identifier: string } }
+        output: { presigned_urls: { [key: string]: unknown } }
         outputFormat: 'json'
         status: 200
       }
@@ -3002,7 +2859,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/uploads/complete-multipart.json': {
       $post: {
-        input: { json: { unique_identifier: string; parts: unknown[] } }
+        input: { json: { unique_identifier: string; parts: any[] } }
         output: {
           id: number
           url: string
@@ -3017,29 +2874,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           short_path: string
           retain_hours: string | null
           human_filesize: string
-          dominant_color?: (string | null) | undefined
-          thumbnail?:
-            | ({
-                id?: number | undefined
-                upload_id?: number | undefined
-                url?: string | undefined
-                extension?: string | undefined
-                width?: number | undefined
-                height?: number | undefined
-                filesize?: number | undefined
-              } | null)
-            | undefined
-          optimized_video?:
-            | ({
-                id?: number | undefined
-                upload_id?: number | undefined
-                url?: string | undefined
-                extension?: string | undefined
-                filesize?: number | undefined
-                sha1?: string | undefined
-                original_filename?: string | undefined
-              } | null)
-            | undefined
+          dominant_color?: string | null
+          thumbnail?: {
+            id?: number
+            upload_id?: number
+            url?: string
+            extension?: string
+            width?: number
+            height?: number
+            filesize?: number
+          } | null
+          optimized_video?: {
+            id?: number
+            upload_id?: number
+            url?: string
+            extension?: string
+            filesize?: number
+            sha1?: string
+            original_filename?: string
+          } | null
         }
         outputFormat: 'json'
         status: 200
@@ -3047,50 +2900,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/user_badges.json': {
-      $post: {
-        input: { json: { [x: string]: unknown } | { [x: string]: unknown } }
-        output: {}
-        outputFormat: string
-        status: 200
-      }
+      $post: { input: { json: unknown | unknown }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/user-badges/:username.json': {
       $get: {
         input: { param: { username: string } }
         output: {
-          badges?:
-            | {
-                id: number
-                name: string
-                description: string
-                grant_count: number
-                allow_title: boolean
-                multiple_grant: boolean
-                icon: string
-                image_url: string | null
-                listable: boolean
-                enabled: boolean
-                badge_grouping_id: number
-                system: boolean
-                slug: string
-                manually_grantable: boolean
-                badge_type_id: number
-              }[]
-            | undefined
-          badge_types?: { id: number; name: string; sort_order: number }[] | undefined
-          granted_bies?:
-            | {
-                id: number
-                username: string
-                name: string
-                avatar_template: string
-                flair_name: string | null
-                admin: boolean
-                moderator: boolean
-                trust_level: number
-              }[]
-            | undefined
+          badges?: {
+            id: number
+            name: string
+            description: string
+            grant_count: number
+            allow_title: boolean
+            multiple_grant: boolean
+            icon: string
+            image_url: string | null
+            listable: boolean
+            enabled: boolean
+            badge_grouping_id: number
+            system: boolean
+            slug: string
+            manually_grantable: boolean
+            badge_type_id: number
+          }[]
+          badge_types?: { id: number; name: string; sort_order: number }[]
+          granted_bies?: {
+            id: number
+            username: string
+            name: string
+            avatar_template: string
+            flair_name: string | null
+            admin: boolean
+            moderator: boolean
+            trust_level: number
+          }[]
           user_badges: {
             id: number
             granted_at: string
@@ -3114,13 +2958,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             email: string
             password: string
             username: string
-            active?: boolean | undefined
-            approved?: boolean | undefined
-            user_fields?: { '1'?: boolean | undefined } | undefined
-            external_ids?: { [x: string]: unknown } | undefined
+            active?: boolean
+            approved?: boolean
+            user_fields?: { '1'?: boolean }
+            external_ids?: { [key: string]: unknown }
           }
         }
-        output: { success: boolean; active: boolean; message: string; user_id?: number | undefined }
+        output: { success: boolean; active: boolean; message: string; user_id?: number }
         outputFormat: 'json'
         status: 200
       }
@@ -3132,7 +2976,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           header: { 'Api-Key': string; 'Api-Username': string }
         }
         output: {
-          user_badges: { [x: string]: unknown }[]
+          user_badges: any[]
           user: {
             id: number
             username: string
@@ -3143,10 +2987,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             created_at: string
             ignored: boolean
             muted: boolean
+            available_profile_flag_ids?: number[]
+            pending_profile_flag_id?: number
+            pending_profile_report_id?: number
+            pending_profile_report_flag_count?: number
+            can_report_profile_by_email?: boolean
+            can_submit_profile_dsa_notice?: boolean
             can_ignore_user: boolean
-            can_ignore_users?: boolean | undefined
+            can_ignore_users?: boolean
             can_mute_user: boolean
-            can_mute_users?: boolean | undefined
+            can_mute_users?: boolean
             can_send_private_messages: boolean
             can_send_private_message_to_user: boolean
             trust_level: number
@@ -3154,9 +3004,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             admin: boolean
             title: string | null
             badge_count: number
-            second_factor_backup_enabled?: boolean | undefined
-            user_fields?: { '1': string | null; '2': string | null } | undefined
-            custom_fields: { first_name?: (string | null) | undefined }
+            second_factor_backup_enabled?: boolean
+            user_fields?: { '1': string | null; '2': string | null }
+            custom_fields: { first_name?: string | null }
             time_read: number
             recent_time_read: number
             primary_group_id: number | null
@@ -3183,7 +3033,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             uploaded_avatar_id: number | null
             has_title_badges: boolean
             pending_count: number
-            pending_posts_count?: number | undefined
+            pending_posts_count?: number
             profile_view_count: number
             second_factor_enabled: boolean
             can_upload_profile_header: boolean
@@ -3192,16 +3042,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             topic_count: number
             can_be_deleted: boolean
             can_delete_all_posts: boolean
+            staff_only_settings?: string[]
             locale: string | null
-            muted_category_ids: { [x: string]: unknown }[]
-            regular_category_ids: { [x: string]: unknown }[]
-            watched_tags: { [x: string]: unknown }[]
-            watching_first_post_tags: { [x: string]: unknown }[]
-            tracked_tags: { [x: string]: unknown }[]
-            muted_tags: { [x: string]: unknown }[]
-            tracked_category_ids: { [x: string]: unknown }[]
-            watched_category_ids: { [x: string]: unknown }[]
-            watched_first_post_category_ids: { [x: string]: unknown }[]
+            muted_category_ids: any[]
+            regular_category_ids: any[]
+            watched_tags: any[]
+            watching_first_post_tags: any[]
+            tracked_tags: any[]
+            muted_tags: any[]
+            tracked_category_ids: any[]
+            watched_category_ids: any[]
+            watched_first_post_category_ids: any[]
             system_avatar_upload_id: string | null
             system_avatar_template: string
             associated_account_avatars: {
@@ -3211,20 +3062,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               avatar_template: string
             }[]
             selected_user_associated_account_id: number | null
-            muted_usernames: { [x: string]: unknown }[]
-            ignored_usernames: { [x: string]: unknown }[]
-            allowed_pm_usernames: { [x: string]: unknown }[]
+            muted_usernames: any[]
+            ignored_usernames: any[]
+            allowed_pm_usernames: any[]
             mailing_list_posts_per_day: number
             can_change_bio: boolean
             can_change_location: boolean
             can_change_website: boolean
             can_change_tracking_preferences: boolean
             user_api_keys: string | null
-            user_passkeys?: unknown[] | undefined
-            sidebar_tags?: unknown[] | undefined
-            sidebar_category_ids?: unknown[] | undefined
-            display_sidebar_tags?: boolean | undefined
-            can_pick_theme_with_custom_homepage?: boolean | undefined
+            user_passkeys?: any[]
+            sidebar_tags?: any[]
+            sidebar_category_ids?: any[]
+            display_sidebar_tags?: boolean
+            can_pick_theme_with_custom_homepage?: boolean
             user_auth_tokens: {
               id: number
               client_ip: string
@@ -3255,7 +3106,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               day_6_end_time: number
             }
             use_logo_small_as_avatar: boolean
-            featured_user_badge_ids: { [x: string]: unknown }[]
+            featured_user_badge_ids: any[]
             invited_by: string | null
             groups: {
               id: number
@@ -3292,7 +3143,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               group_id: number
               user_id: number
               notification_level: number
-              owner?: boolean | undefined
+              owner?: boolean
             }[]
             user_option: {
               user_id: number
@@ -3302,7 +3153,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               email_level: number
               email_messages_level: number
               external_links_in_new_tab: boolean
-              bookmark_auto_delete_preference?: number | undefined
+              bookmark_auto_delete_preference?: number
               color_scheme_id: string | null
               dark_scheme_id: string | null
               dynamic_favicon: boolean
@@ -3321,7 +3172,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               push_notification_level: string
               enable_upcoming_change_available_notifications: boolean
               include_tl0_in_digests: boolean
-              theme_ids: { [x: string]: unknown }[]
+              theme_ids: any[]
               theme_key_seq: number
               allow_private_messages: boolean
               enable_allowed_pm_users: boolean
@@ -3334,13 +3185,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               title_count_mode: string
               timezone: string | null
               skip_new_user_tips: boolean
-              default_calendar?: string | undefined
-              oldest_search_log_date?: (string | null) | undefined
-              sidebar_link_to_filtered_list?: boolean | undefined
-              sidebar_show_count_of_new_items?: boolean | undefined
-              watched_precedence_over_muted?: boolean | undefined
-              seen_popups?: (unknown[] | null) | undefined
-              composition_mode?: number | undefined
+              default_calendar?: string
+              oldest_search_log_date?: string | null
+              sidebar_link_to_filtered_list?: boolean
+              sidebar_show_count_of_new_items?: boolean
+              watched_precedence_over_muted?: boolean
+              seen_popups?: any[] | null
+              composition_mode?: number
               interface_color_mode: number
               automatically_translate: boolean
               understood_languages: string[]
@@ -3356,10 +3207,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put: {
         input: { param: { username: string } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
-        } & {
-          json: { name?: string | undefined; external_ids?: { [x: string]: unknown } | undefined }
-        }
-        output: { success: string; user: { [x: string]: unknown } }
+        } & { json: { name?: string; external_ids?: { [key: string]: unknown } } }
+        output: { success: string; user: { [key: string]: unknown } }
         outputFormat: 'json'
         status: 200
       }
@@ -3371,7 +3220,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           header: { 'Api-Key': string; 'Api-Username': string }
         }
         output: {
-          user_badges: { [x: string]: unknown }[]
+          user_badges: any[]
           user: {
             id: number
             username: string
@@ -3382,10 +3231,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             created_at: string
             ignored: boolean
             muted: boolean
+            available_profile_flag_ids?: number[]
+            pending_profile_flag_id?: number
+            pending_profile_report_id?: number
+            pending_profile_report_flag_count?: number
+            can_report_profile_by_email?: boolean
+            can_submit_profile_dsa_notice?: boolean
             can_ignore_user: boolean
-            can_ignore_users?: boolean | undefined
+            can_ignore_users?: boolean
             can_mute_user: boolean
-            can_mute_users?: boolean | undefined
+            can_mute_users?: boolean
             can_send_private_messages: boolean
             can_send_private_message_to_user: boolean
             trust_level: number
@@ -3393,9 +3248,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             admin: boolean
             title: string | null
             badge_count: number
-            second_factor_backup_enabled?: boolean | undefined
-            user_fields?: { '1': string | null; '2': string | null } | undefined
-            custom_fields: { first_name?: (string | null) | undefined }
+            second_factor_backup_enabled?: boolean
+            user_fields?: { '1': string | null; '2': string | null }
+            custom_fields: { first_name?: string | null }
             time_read: number
             recent_time_read: number
             primary_group_id: number | null
@@ -3422,7 +3277,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             uploaded_avatar_id: number | null
             has_title_badges: boolean
             pending_count: number
-            pending_posts_count?: number | undefined
+            pending_posts_count?: number
             profile_view_count: number
             second_factor_enabled: boolean
             can_upload_profile_header: boolean
@@ -3431,16 +3286,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             topic_count: number
             can_be_deleted: boolean
             can_delete_all_posts: boolean
+            staff_only_settings?: string[]
             locale: string | null
-            muted_category_ids: { [x: string]: unknown }[]
-            regular_category_ids: { [x: string]: unknown }[]
-            watched_tags: { [x: string]: unknown }[]
-            watching_first_post_tags: { [x: string]: unknown }[]
-            tracked_tags: { [x: string]: unknown }[]
-            muted_tags: { [x: string]: unknown }[]
-            tracked_category_ids: { [x: string]: unknown }[]
-            watched_category_ids: { [x: string]: unknown }[]
-            watched_first_post_category_ids: { [x: string]: unknown }[]
+            muted_category_ids: any[]
+            regular_category_ids: any[]
+            watched_tags: any[]
+            watching_first_post_tags: any[]
+            tracked_tags: any[]
+            muted_tags: any[]
+            tracked_category_ids: any[]
+            watched_category_ids: any[]
+            watched_first_post_category_ids: any[]
             system_avatar_upload_id: string | null
             system_avatar_template: string
             associated_account_avatars: {
@@ -3450,20 +3306,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               avatar_template: string
             }[]
             selected_user_associated_account_id: number | null
-            muted_usernames: { [x: string]: unknown }[]
-            ignored_usernames: { [x: string]: unknown }[]
-            allowed_pm_usernames: { [x: string]: unknown }[]
+            muted_usernames: any[]
+            ignored_usernames: any[]
+            allowed_pm_usernames: any[]
             mailing_list_posts_per_day: number
             can_change_bio: boolean
             can_change_location: boolean
             can_change_website: boolean
             can_change_tracking_preferences: boolean
             user_api_keys: string | null
-            user_passkeys?: unknown[] | undefined
-            sidebar_tags?: unknown[] | undefined
-            sidebar_category_ids?: unknown[] | undefined
-            display_sidebar_tags?: boolean | undefined
-            can_pick_theme_with_custom_homepage?: boolean | undefined
+            user_passkeys?: any[]
+            sidebar_tags?: any[]
+            sidebar_category_ids?: any[]
+            display_sidebar_tags?: boolean
+            can_pick_theme_with_custom_homepage?: boolean
             user_auth_tokens: {
               id: number
               client_ip: string
@@ -3494,7 +3350,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               day_6_end_time: number
             }
             use_logo_small_as_avatar: boolean
-            featured_user_badge_ids: { [x: string]: unknown }[]
+            featured_user_badge_ids: any[]
             invited_by: string | null
             groups: {
               id: number
@@ -3531,7 +3387,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               group_id: number
               user_id: number
               notification_level: number
-              owner?: boolean | undefined
+              owner?: boolean
             }[]
             user_option: {
               user_id: number
@@ -3541,7 +3397,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               email_level: number
               email_messages_level: number
               external_links_in_new_tab: boolean
-              bookmark_auto_delete_preference?: number | undefined
+              bookmark_auto_delete_preference?: number
               color_scheme_id: string | null
               dark_scheme_id: string | null
               dynamic_favicon: boolean
@@ -3560,7 +3416,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               push_notification_level: string
               enable_upcoming_change_available_notifications: boolean
               include_tl0_in_digests: boolean
-              theme_ids: { [x: string]: unknown }[]
+              theme_ids: any[]
               theme_key_seq: number
               allow_private_messages: boolean
               enable_allowed_pm_users: boolean
@@ -3573,13 +3429,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               title_count_mode: string
               timezone: string | null
               skip_new_user_tips: boolean
-              default_calendar?: string | undefined
-              oldest_search_log_date?: (string | null) | undefined
-              sidebar_link_to_filtered_list?: boolean | undefined
-              sidebar_show_count_of_new_items?: boolean | undefined
-              watched_precedence_over_muted?: boolean | undefined
-              seen_popups?: (unknown[] | null) | undefined
-              composition_mode?: number | undefined
+              default_calendar?: string
+              oldest_search_log_date?: string | null
+              sidebar_link_to_filtered_list?: boolean
+              sidebar_show_count_of_new_items?: boolean
+              watched_precedence_over_muted?: boolean
+              seen_popups?: any[] | null
+              composition_mode?: number
               interface_color_mode: number
               automatically_translate: boolean
               understood_languages: string[]
@@ -3600,7 +3456,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           header: { 'Api-Key': string; 'Api-Username': string }
         }
         output: {
-          user_badges: { [x: string]: unknown }[]
+          user_badges: any[]
           user: {
             id: number
             username: string
@@ -3611,10 +3467,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             created_at: string
             ignored: boolean
             muted: boolean
+            available_profile_flag_ids?: number[]
+            pending_profile_flag_id?: number
+            pending_profile_report_id?: number
+            pending_profile_report_flag_count?: number
+            can_report_profile_by_email?: boolean
+            can_submit_profile_dsa_notice?: boolean
             can_ignore_user: boolean
-            can_ignore_users?: boolean | undefined
+            can_ignore_users?: boolean
             can_mute_user: boolean
-            can_mute_users?: boolean | undefined
+            can_mute_users?: boolean
             can_send_private_messages: boolean
             can_send_private_message_to_user: boolean
             trust_level: number
@@ -3622,9 +3484,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             admin: boolean
             title: string | null
             badge_count: number
-            second_factor_backup_enabled?: boolean | undefined
-            user_fields?: { '1': string | null; '2': string | null } | undefined
-            custom_fields: { first_name?: (string | null) | undefined }
+            second_factor_backup_enabled?: boolean
+            user_fields?: { '1': string | null; '2': string | null }
+            custom_fields: { first_name?: string | null }
             time_read: number
             recent_time_read: number
             primary_group_id: number | null
@@ -3651,7 +3513,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             uploaded_avatar_id: number | null
             has_title_badges: boolean
             pending_count: number
-            pending_posts_count?: number | undefined
+            pending_posts_count?: number
             profile_view_count: number
             second_factor_enabled: boolean
             can_upload_profile_header: boolean
@@ -3660,16 +3522,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             topic_count: number
             can_be_deleted: boolean
             can_delete_all_posts: boolean
+            staff_only_settings?: string[]
             locale: string | null
-            muted_category_ids: { [x: string]: unknown }[]
-            regular_category_ids: { [x: string]: unknown }[]
-            watched_tags: { [x: string]: unknown }[]
-            watching_first_post_tags: { [x: string]: unknown }[]
-            tracked_tags: { [x: string]: unknown }[]
-            muted_tags: { [x: string]: unknown }[]
-            tracked_category_ids: { [x: string]: unknown }[]
-            watched_category_ids: { [x: string]: unknown }[]
-            watched_first_post_category_ids: { [x: string]: unknown }[]
+            muted_category_ids: any[]
+            regular_category_ids: any[]
+            watched_tags: any[]
+            watching_first_post_tags: any[]
+            tracked_tags: any[]
+            muted_tags: any[]
+            tracked_category_ids: any[]
+            watched_category_ids: any[]
+            watched_first_post_category_ids: any[]
             system_avatar_upload_id: string | null
             system_avatar_template: string
             associated_account_avatars: {
@@ -3679,20 +3542,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               avatar_template: string
             }[]
             selected_user_associated_account_id: number | null
-            muted_usernames: { [x: string]: unknown }[]
-            ignored_usernames: { [x: string]: unknown }[]
-            allowed_pm_usernames: { [x: string]: unknown }[]
+            muted_usernames: any[]
+            ignored_usernames: any[]
+            allowed_pm_usernames: any[]
             mailing_list_posts_per_day: number
             can_change_bio: boolean
             can_change_location: boolean
             can_change_website: boolean
             can_change_tracking_preferences: boolean
             user_api_keys: string | null
-            user_passkeys?: unknown[] | undefined
-            sidebar_tags?: unknown[] | undefined
-            sidebar_category_ids?: unknown[] | undefined
-            display_sidebar_tags?: boolean | undefined
-            can_pick_theme_with_custom_homepage?: boolean | undefined
+            user_passkeys?: any[]
+            sidebar_tags?: any[]
+            sidebar_category_ids?: any[]
+            display_sidebar_tags?: boolean
+            can_pick_theme_with_custom_homepage?: boolean
             user_auth_tokens: {
               id: number
               client_ip: string
@@ -3723,7 +3586,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               day_6_end_time: number
             }
             use_logo_small_as_avatar: boolean
-            featured_user_badge_ids: { [x: string]: unknown }[]
+            featured_user_badge_ids: any[]
             invited_by: string | null
             groups: {
               id: number
@@ -3760,7 +3623,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               group_id: number
               user_id: number
               notification_level: number
-              owner?: boolean | undefined
+              owner?: boolean
             }[]
             user_option: {
               user_id: number
@@ -3770,7 +3633,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               email_level: number
               email_messages_level: number
               external_links_in_new_tab: boolean
-              bookmark_auto_delete_preference?: number | undefined
+              bookmark_auto_delete_preference?: number
               color_scheme_id: string | null
               dark_scheme_id: string | null
               dynamic_favicon: boolean
@@ -3789,7 +3652,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               push_notification_level: string
               enable_upcoming_change_available_notifications: boolean
               include_tl0_in_digests: boolean
-              theme_ids: { [x: string]: unknown }[]
+              theme_ids: any[]
               theme_key_seq: number
               allow_private_messages: boolean
               enable_allowed_pm_users: boolean
@@ -3802,13 +3665,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               title_count_mode: string
               timezone: string | null
               skip_new_user_tips: boolean
-              default_calendar?: string | undefined
-              oldest_search_log_date?: (string | null) | undefined
-              sidebar_link_to_filtered_list?: boolean | undefined
-              sidebar_show_count_of_new_items?: boolean | undefined
-              watched_precedence_over_muted?: boolean | undefined
-              seen_popups?: (unknown[] | null) | undefined
-              composition_mode?: number | undefined
+              default_calendar?: string
+              oldest_search_log_date?: string | null
+              sidebar_link_to_filtered_list?: boolean
+              sidebar_show_count_of_new_items?: boolean
+              watched_precedence_over_muted?: boolean
+              seen_popups?: any[] | null
+              composition_mode?: number
               interface_color_mode: number
               automatically_translate: boolean
               understood_languages: string[]
@@ -3827,9 +3690,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put: {
         input: { param: { username: string } } & {
           json:
-            | { type?: 'uploaded' | 'custom' | 'gravatar' | 'current' | undefined }
-            | { type?: 'associated_account' | undefined }
-            | { type?: 'system' | undefined }
+            | { type?: 'uploaded' | 'custom' | 'gravatar' | 'current' }
+            | { type?: 'associated_account' }
+            | { type?: 'system' }
         }
         output: { success: string }
         outputFormat: 'json'
@@ -3868,8 +3731,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'topics_entered'
               | 'posts_read'
               | 'days_visited'
-            asc?: 'true' | undefined
-            page?: number | undefined
+            asc?: 'true'
+            page?: unknown
           }
         }
         output: {
@@ -3903,7 +3766,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id.json': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: {
           id: number
           username: string
@@ -3911,6 +3774,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           avatar_template: string
           active: boolean
           admin: boolean
+          interactive_bot?: boolean
           moderator: boolean
           last_seen_at: string | null
           last_emailed_at: string | null
@@ -3927,11 +3791,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           posts_read_count: number
           topics_entered: number
           post_count: number
-          associated_accounts?: { [x: string]: unknown }[] | undefined
+          associated_accounts?: any[]
           can_send_activation_email: boolean
           can_activate: boolean
           can_deactivate: boolean
-          can_change_trust_level?: boolean | undefined
+          can_change_trust_level?: boolean
           ip_address: string
           registration_ip_address: string | null
           can_grant_admin: boolean
@@ -3946,14 +3810,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           flags_received_count: number
           private_topics_count: number
           can_delete_all_posts: boolean
-          can_be_deleted?: boolean | undefined
+          can_be_deleted?: boolean
           can_be_anonymized: boolean
           can_be_merged: boolean
           full_suspend_reason: string | null
-          latest_export?: ({ [x: string]: unknown } | null) | undefined
-          full_silence_reason?: (string | null) | undefined
-          silence_reason?: (string | null) | undefined
-          post_edits_count?: (number | null) | undefined
+          latest_export?: { [key: string]: unknown } | null
+          full_silence_reason?: string | null
+          silence_reason?: string | null
+          post_edits_count?: number | null
           primary_group_id: number | null
           badge_count: number
           warnings_received_count: number
@@ -3963,7 +3827,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           can_disable_second_factor: boolean
           can_delete_sso_record: boolean
           api_key_count: number
-          similar_users_count?: number | undefined
+          similar_users_count?: number
           single_sign_on_record: string | null
           approved_by: {
             id: number
@@ -3973,42 +3837,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           } | null
           suspended_by: string | null
           silenced_by: string | null
-          penalty_counts?: { silenced: number; suspended: number } | undefined
-          next_penalty?: string | undefined
-          tl3_requirements?:
-            | {
-                time_period: number
-                requirements_met: boolean
-                requirements_lost: boolean
-                trust_level_locked: boolean
-                on_grace_period: boolean
-                days_visited: number
-                min_days_visited: number
-                num_topics_replied_to: number
-                min_topics_replied_to: number
-                topics_viewed: number
-                min_topics_viewed: number
-                posts_read: number
-                min_posts_read: number
-                topics_viewed_all_time: number
-                min_topics_viewed_all_time: number
-                posts_read_all_time: number
-                min_posts_read_all_time: number
-                num_flagged_posts: number
-                max_flagged_posts: number
-                num_flagged_by_users: number
-                max_flagged_by_users: number
-                num_likes_given: number
-                min_likes_given: number
-                num_likes_received: number
-                min_likes_received: number
-                num_likes_received_days: number
-                min_likes_received_days: number
-                num_likes_received_users: number
-                min_likes_received_users: number
-                penalty_counts: { silenced: number; suspended: number; total: number }
-              }
-            | undefined
+          penalty_counts?: { silenced: number; suspended: number }
+          next_penalty?: string
+          tl3_requirements?: {
+            time_period: number
+            requirements_met: boolean
+            requirements_lost: boolean
+            trust_level_locked: boolean
+            on_grace_period: boolean
+            days_visited: number
+            min_days_visited: number
+            num_topics_replied_to: number
+            min_topics_replied_to: number
+            topics_viewed: number
+            min_topics_viewed: number
+            posts_read: number
+            min_posts_read: number
+            topics_viewed_all_time: number
+            min_topics_viewed_all_time: number
+            posts_read_all_time: number
+            min_posts_read_all_time: number
+            num_flagged_posts: number
+            max_flagged_posts: number
+            num_flagged_by_users: number
+            max_flagged_by_users: number
+            num_likes_given: number
+            min_likes_given: number
+            num_likes_received: number
+            min_likes_received: number
+            num_likes_received_days: number
+            min_likes_received_days: number
+            num_likes_received_users: number
+            min_likes_received_users: number
+            penalty_counts: { silenced: number; suspended: number; total: number }
+          }
           groups: {
             id: number
             automatic: boolean
@@ -4026,7 +3888,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             flair_url: string | null
             flair_bg_color: string | null
             flair_color: string | null
-            flair_group_id?: (number | null) | undefined
+            flair_group_id?: number | null
             bio_raw: string | null
             bio_cooked: string | null
             bio_excerpt: string | null
@@ -4041,33 +3903,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             can_admin_group: boolean
             publish_read_state: boolean
           }[]
-          external_ids: { [x: string]: unknown }
+          external_ids: { [key: string]: unknown }
           include_ip: boolean
-          upcoming_changes_stats?:
-            | {
-                name: string
-                humanized_name: string
-                description: string
-                enabled: boolean
-                specific_groups: string[]
-                reason:
-                  | 'enabled_for_everyone'
-                  | 'enabled_for_no_one'
-                  | 'in_specific_groups'
-                  | 'not_in_specific_groups'
-              }[]
-            | undefined
+          upcoming_changes_stats?: {
+            name: string
+            humanized_name: string
+            description: string
+            enabled: boolean
+            specific_groups: string[]
+            reason:
+              | 'enabled_for_everyone'
+              | 'enabled_for_no_one'
+              | 'in_specific_groups'
+              | 'not_in_specific_groups'
+          }[]
         }
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { id: number } } & {
+        input: { param: { id: unknown } } & {
           json: {
-            delete_posts?: boolean | undefined
-            block_email?: boolean | undefined
-            block_urls?: boolean | undefined
-            block_ip?: boolean | undefined
+            delete_posts?: boolean
+            block_email?: boolean
+            block_urls?: boolean
+            block_ip?: boolean
           }
         }
         output: { deleted: boolean }
@@ -4078,7 +3938,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id/activate.json': {
       $put: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: { success: string }
         outputFormat: 'json'
         status: 200
@@ -4087,7 +3947,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id/deactivate.json': {
       $put: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: { success: string }
         outputFormat: 'json'
         status: 200
@@ -4096,13 +3956,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id/suspend.json': {
       $put: {
-        input: { param: { id: number } } & {
-          json: {
-            suspend_until: string
-            reason: string
-            message?: string | undefined
-            post_action?: string | undefined
-          }
+        input: { param: { id: unknown } } & {
+          json: { suspend_until: string; reason: string; message?: string; post_action?: string }
         }
         output: {
           suspension: {
@@ -4120,13 +3975,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id/silence.json': {
       $put: {
-        input: { param: { id: number } } & {
-          json: {
-            silenced_till: string
-            reason: string
-            message?: string | undefined
-            post_action?: string | undefined
-          }
+        input: { param: { id: unknown } } & {
+          json: { silenced_till: string; reason: string; message?: string; post_action?: string }
         }
         output: {
           silence: {
@@ -4145,7 +3995,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id/anonymize.json': {
       $put: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: { success: string; username: string }
         outputFormat: 'json'
         status: 200
@@ -4154,7 +4004,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id/merge.json': {
       $post: {
-        input: { param: { id: number } } & {
+        input: { param: { id: unknown } } & {
           header: { 'Api-Key': string; 'Api-Username': string }
         } & { json: { target_username: string } }
         output: { success: string }
@@ -4165,7 +4015,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/admin/users/:id/log_out.json': {
       $post: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: { success: string }
         outputFormat: 'json'
         status: 200
@@ -4197,13 +4047,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'topics_viewed'
               | 'posts'
               | 'read_time'
-              | undefined
-            asc?: 'true' | undefined
-            page?: number | undefined
-            show_emails?: boolean | undefined
-            stats?: boolean | undefined
-            email?: string | undefined
-            ip?: string | undefined
+            asc?: 'true'
+            page?: unknown
+            show_emails?: string
+            stats?: string
+            email?: string
+            ip?: string
           }
         }
         output: {
@@ -4211,8 +4060,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           username: string
           name: string | null
           avatar_template: string
-          email?: string | undefined
-          secondary_emails?: { [x: string]: unknown }[] | undefined
+          email?: string
+          secondary_emails?: any[]
           active: boolean
           admin: boolean
           moderator: boolean
@@ -4255,13 +4104,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'topics_viewed'
               | 'posts'
               | 'read_time'
-              | undefined
-            asc?: 'true' | undefined
-            page?: number | undefined
-            show_emails?: boolean | undefined
-            stats?: boolean | undefined
-            email?: string | undefined
-            ip?: string | undefined
+            asc?: 'true'
+            page?: unknown
+            show_emails?: string
+            stats?: string
+            email?: string
+            ip?: string
           }
         }
         output: {
@@ -4269,8 +4117,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           username: string
           name: string | null
           avatar_template: string
-          email?: string | undefined
-          secondary_emails?: { [x: string]: unknown }[] | undefined
+          email?: string
+          secondary_emails?: any[]
           active: boolean
           admin: boolean
           moderator: boolean
@@ -4297,7 +4145,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/user_actions.json': {
       $get: {
-        input: { query: { offset: number; username: string; filter: string } }
+        input: { query: { offset: unknown; username: string; filter: string } }
         output: {
           user_actions: {
             excerpt: string
@@ -4356,9 +4204,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: { param: { username: string } }
         output: {
           email: string
-          secondary_emails: { [x: string]: unknown }[]
-          unconfirmed_emails: { [x: string]: unknown }[]
-          associated_accounts: { [x: string]: unknown }[]
+          secondary_emails: any[]
+          unconfirmed_emails: any[]
+          associated_accounts: any[]
         }
         outputFormat: 'json'
         status: 200

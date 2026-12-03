@@ -1,21 +1,21 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTemplatesTagsRoute,
-  deleteTemplatesTemplateIDRoute,
-  getTemplatesAliasesAliasRoute,
-  getTemplatesRoute,
-  getTemplatesTemplateIDBuildsBuildIDLogsRoute,
-  getTemplatesTemplateIDBuildsBuildIDStatusRoute,
-  getTemplatesTemplateIDBuildsRoute,
   getTemplatesTemplateIDFilesHashRoute,
+  getTemplatesRoute,
   getTemplatesTemplateIDRoute,
+  deleteTemplatesTemplateIDRoute,
+  patchTemplatesTemplateIDRoute,
+  getTemplatesTemplateIDBuildsRoute,
+  getTemplatesTemplateIDBuildsBuildIDStatusRoute,
+  getTemplatesTemplateIDBuildsBuildIDLogsRoute,
+  postTemplatesTagsRoute,
+  deleteTemplatesTagsRoute,
+  getTemplatesTemplateIDTagsRoute,
+  getTemplatesTemplateIDTagsGroupsRoute,
   getTemplatesTemplateIDTagsCountRoute,
   getTemplatesTemplateIDTagsExistsRoute,
-  getTemplatesTemplateIDTagsGroupsRoute,
-  getTemplatesTemplateIDTagsRoute,
   getTemplatesTemplateIDTagsTagAssignmentsRoute,
-  patchTemplatesTemplateIDRoute,
-  postTemplatesTagsRoute,
+  getTemplatesAliasesAliasRoute,
 } from '../routes'
 
 export const getTemplatesTemplateIDFilesHashRouteHandler: RouteHandler<

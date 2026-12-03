@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getAccountRoute,
-  getAccountSettingsRoute,
   postAccountCreateRoute,
+  getAccountRoute,
+  putAccountRoute,
+  getAccountSettingsRoute,
   postAccountSettingsRoute,
   postAccountVerifyRoute,
-  putAccountRoute,
 } from '../routes'
 
 export const postAccountCreateRouteHandler: RouteHandler<typeof postAccountCreateRoute> = async (

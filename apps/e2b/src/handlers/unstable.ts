@@ -1,52 +1,44 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteUnstableAdminClustersClusterIDRoute,
-  deleteUnstableAdminTeamsTeamIDBanRoute,
-  deleteUnstableAdminTemplatesAliasesAliasIDRoute,
-  deleteUnstableAdminTemplatesDefaultsTemplateIDRoute,
-  deleteUnstableManagementClustersClusterIDRoute,
-  deleteUnstableManagementProjectsProjectIDClusterClusterIDRoute,
-  deleteUnstableManagementProjectsProjectIDRoute,
-  getUnstableAdminClustersClusterIDMetadataRoute,
-  getUnstableAdminClustersClusterIDRoute,
-  getUnstableAdminClustersClusterIDTeamsRoute,
-  getUnstableAdminClustersRoute,
-  getUnstableAdminSandboxesSandboxIDBuildsRoute,
-  getUnstableAdminSandboxesSandboxIDOverviewRoute,
-  getUnstableAdminTeamsTeamIDRoute,
-  getUnstableAdminTemplatesAliasesRoute,
-  getUnstableAdminTemplatesLookupRoute,
-  getUnstableBuildsBuildIDRoute,
+  getUnstableTeamsTeamIDStatusRoute,
+  getUnstableTeamsTeamIDLimitsRoute,
+  getUnstableSandboxesSandboxIDRecordRoute,
+  getUnstableTemplatesSearchRoute,
   getUnstableBuildsRoute,
   getUnstableBuildsStatusesRoute,
-  getUnstableManagementClustersClusterIDDestroyReadinessRoute,
-  getUnstableManagementClustersClusterIDProjectsRoute,
-  getUnstableManagementTelemetryNamesRoute,
-  getUnstableSandboxesSandboxIDRecordRoute,
-  getUnstableTeamsTeamIDLimitsRoute,
-  getUnstableTeamsTeamIDStatusRoute,
-  getUnstableTemplatesSearchRoute,
-  patchUnstableAdminClustersClusterIDRoute,
-  patchUnstableAdminTemplatesDefaultsTemplateIDRoute,
-  postUnstableAdminClustersRoute,
+  getUnstableBuildsBuildIDRoute,
+  getUnstableAdminSandboxesSandboxIDOverviewRoute,
+  getUnstableAdminSandboxesSandboxIDBuildsRoute,
   postUnstableAdminSandboxesSandboxIDBuildsRestoreRoute,
-  postUnstableAdminTeamsBansRoute,
-  postUnstableAdminTeamsQueryRoute,
-  postUnstableAdminTemplatesAliasesRoute,
-  postUnstableAdminTemplatesDefaultsRoute,
-  putUnstableAdminClustersClusterIDTokenRoute,
-  putUnstableAdminTeamsTeamIDBanRoute,
-  putUnstableAdminTeamsTeamIDSchedulingLabelsRoute,
+  getUnstableManagementTelemetryNamesRoute,
+  deleteUnstableManagementClustersClusterIDRoute,
+  deleteUnstableManagementClustersClusterIDRegistrationRoute,
+  getUnstableManagementClustersClusterIDProjectsRoute,
   putUnstableManagementClustersClusterIDDeletionRoute,
-  putUnstableManagementClustersClusterIDRoute,
-  putUnstableManagementClustersClusterIDTelemetryRoute,
-  putUnstableManagementProjectsProjectIDBanRoute,
-  putUnstableManagementProjectsProjectIDBlockRoute,
-  putUnstableManagementProjectsProjectIDClusterClusterIDRoute,
-  putUnstableManagementProjectsProjectIDLimitsRoute,
-  putUnstableManagementProjectsProjectIDMembersUserIDRoute,
+  getUnstableManagementClustersClusterIDDestroyReadinessRoute,
   putUnstableManagementProjectsProjectIDRoute,
+  deleteUnstableManagementProjectsProjectIDRoute,
+  putUnstableManagementProjectsProjectIDMembersUserIDRoute,
+  putUnstableManagementProjectsProjectIDLimitsRoute,
   putUnstableManagementProjectsProjectIDSettingsRoute,
+  putUnstableManagementProjectsProjectIDBlockRoute,
+  putUnstableManagementProjectsProjectIDBanRoute,
+  postUnstableAdminTeamsQueryRoute,
+  postUnstableAdminTeamsBansRoute,
+  getUnstableAdminTeamsTeamIDRoute,
+  putUnstableAdminTeamsTeamIDSchedulingLabelsRoute,
+  putUnstableAdminTeamsTeamIDBanRoute,
+  deleteUnstableAdminTeamsTeamIDBanRoute,
+  getUnstableAdminClustersTeamCountsRoute,
+  getUnstableAdminClustersClusterIDTeamsRoute,
+  getUnstableAdminTemplatesAliasesRoute,
+  postUnstableAdminTemplatesAliasesRoute,
+  postUnstableAdminTemplatesAliasesResolveRoute,
+  deleteUnstableAdminTemplatesAliasesAliasIDRoute,
+  postUnstableAdminTemplatesDefaultsRoute,
+  patchUnstableAdminTemplatesDefaultsTemplateIDRoute,
+  deleteUnstableAdminTemplatesDefaultsTemplateIDRoute,
+  getUnstableAdminTemplatesLookupRoute,
 } from '../routes'
 
 export const getUnstableTeamsTeamIDStatusRouteHandler: RouteHandler<
@@ -115,20 +107,14 @@ export const getUnstableManagementTelemetryNamesRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
-export const putUnstableManagementClustersClusterIDRouteHandler: RouteHandler<
-  typeof putUnstableManagementClustersClusterIDRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
 export const deleteUnstableManagementClustersClusterIDRouteHandler: RouteHandler<
   typeof deleteUnstableManagementClustersClusterIDRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
 
-export const putUnstableManagementClustersClusterIDTelemetryRouteHandler: RouteHandler<
-  typeof putUnstableManagementClustersClusterIDTelemetryRoute
+export const deleteUnstableManagementClustersClusterIDRegistrationRouteHandler: RouteHandler<
+  typeof deleteUnstableManagementClustersClusterIDRegistrationRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -147,18 +133,6 @@ export const putUnstableManagementClustersClusterIDDeletionRouteHandler: RouteHa
 
 export const getUnstableManagementClustersClusterIDDestroyReadinessRouteHandler: RouteHandler<
   typeof getUnstableManagementClustersClusterIDDestroyReadinessRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const putUnstableManagementProjectsProjectIDClusterClusterIDRouteHandler: RouteHandler<
-  typeof putUnstableManagementProjectsProjectIDClusterClusterIDRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const deleteUnstableManagementProjectsProjectIDClusterClusterIDRouteHandler: RouteHandler<
-  typeof deleteUnstableManagementProjectsProjectIDClusterClusterIDRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -241,50 +215,14 @@ export const deleteUnstableAdminTeamsTeamIDBanRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
-export const getUnstableAdminClustersRouteHandler: RouteHandler<
-  typeof getUnstableAdminClustersRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const postUnstableAdminClustersRouteHandler: RouteHandler<
-  typeof postUnstableAdminClustersRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const getUnstableAdminClustersClusterIDRouteHandler: RouteHandler<
-  typeof getUnstableAdminClustersClusterIDRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const patchUnstableAdminClustersClusterIDRouteHandler: RouteHandler<
-  typeof patchUnstableAdminClustersClusterIDRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const deleteUnstableAdminClustersClusterIDRouteHandler: RouteHandler<
-  typeof deleteUnstableAdminClustersClusterIDRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const getUnstableAdminClustersClusterIDMetadataRouteHandler: RouteHandler<
-  typeof getUnstableAdminClustersClusterIDMetadataRoute
+export const getUnstableAdminClustersTeamCountsRouteHandler: RouteHandler<
+  typeof getUnstableAdminClustersTeamCountsRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
 
 export const getUnstableAdminClustersClusterIDTeamsRouteHandler: RouteHandler<
   typeof getUnstableAdminClustersClusterIDTeamsRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const putUnstableAdminClustersClusterIDTokenRouteHandler: RouteHandler<
-  typeof putUnstableAdminClustersClusterIDTokenRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -297,6 +235,12 @@ export const getUnstableAdminTemplatesAliasesRouteHandler: RouteHandler<
 
 export const postUnstableAdminTemplatesAliasesRouteHandler: RouteHandler<
   typeof postUnstableAdminTemplatesAliasesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postUnstableAdminTemplatesAliasesResolveRouteHandler: RouteHandler<
+  typeof postUnstableAdminTemplatesAliasesResolveRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

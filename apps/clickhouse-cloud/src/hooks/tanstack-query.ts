@@ -9951,6 +9951,169 @@ export function useSuspenseV1OrganizationsOrganizationIdUsageCost<
   )
 }
 
+export function getV1OrganizationsOrganizationIdObservabilityUsageCostQueryKey(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+) {
+  return ['v1', '/v1/organizations/:organizationId/observabilityUsageCost', args] as const
+}
+
+export function getV1OrganizationsOrganizationIdObservabilityUsageCostQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1OrganizationsOrganizationIdObservabilityUsageCostQueryKey>
+  >({
+    queryKey: getV1OrganizationsOrganizationIdObservabilityUsageCostQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v1.organizations[':organizationId'].observabilityUsageCost.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useV1OrganizationsOrganizationIdObservabilityUsageCost<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV1OrganizationsOrganizationIdObservabilityUsageCostQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV1OrganizationsOrganizationIdObservabilityUsageCostQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV1OrganizationsOrganizationIdObservabilityUsageCost<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV1OrganizationsOrganizationIdObservabilityUsageCostQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV1OrganizationsOrganizationIdObservabilityUsageCostQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
 export function getV1OrganizationsOrganizationIdInferenceUsageCostQueryKey(
   args: InferRequestType<
     (typeof client.v1.organizations)[':organizationId']['inferenceUsageCost']['$get']
@@ -15920,6 +16083,714 @@ export function useDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstac
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults =
     getDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryKey(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+) {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps',
+    args,
+  ] as const
+}
+
+export function getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryKey>
+  >({
+    queryKey: getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps.$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function useV1OrganizationsOrganizationIdServicesServiceIdClickstackApps<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV1OrganizationsOrganizationIdServicesServiceIdClickstackApps<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsMutationKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps',
+    'POST',
+  ] as const
+}
+
+export function getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePostV1OrganizationsOrganizationIdServicesServiceIdClickstackApps<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryKey(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+) {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/:clickStackAppId',
+    args,
+  ] as const
+}
+
+export function getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryKey
+    >
+  >({
+    queryKey:
+      getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+          ':clickStackAppId'
+        ].$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function useV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryOptions<
+        TData,
+        TError
+      >(args, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdQueryOptions<
+        TData,
+        TError
+      >(args, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getPutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/:clickStackAppId',
+    'PUT',
+  ] as const
+}
+
+export function getPutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+          ':clickStackAppId'
+        ].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/:clickStackAppId',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+          ':clickStackAppId'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateMutationKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/validate',
+    'POST',
+  ] as const
+}
+
+export function getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.organizations[':organizationId'].services[
+          ':serviceId'
+        ].clickstack.apps.validate.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidate<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateMutationOptions<
       TError,
       TOnMutateResult
     >(clientOptions)

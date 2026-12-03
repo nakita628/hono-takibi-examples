@@ -633,6 +633,7 @@ Retrieves a list of orders for the account, filtered by the supplied query param
 |asset_class|crypto|
 |asset_class|crypto_perp|
 |asset_class|treasury|
+|asset_class|event_contract|
 |asset_class|corporate|
 |asset_class|global_equity|
 |asset_class|us_index|
@@ -749,13 +750,15 @@ Places a new order for the given account. An order request may be rejected if th
 |body|body|[CreateOrderRequest](#schemacreateorderrequest)|true|none|
 |» advanced_instructions|body|[AdvancedInstructions](#schemaadvancedinstructions)|false|Advanced instructions for Elite Smart Router: https://docs.alpaca.markets/docs/alpaca-elite-smart-router|
 |» client_order_id|body|string|false|A unique identifier for the order. Automatically generated if not sent. (<= 128 characters)|
-|» extended_hours|body|boolean|false|(default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type `limit` and time_in_force set to either `day` or `gtc`|
+|» event_outcome|body|[EventOutcome](#schemaeventoutcome)|false|Which side of an event contract this order or position is for. Required when placing an event contract order and rejected for other asset classes. Omitted from orders and positions for other asset classes. Use it with `side`:<br>- `buy` and `yes` buys Yes.<br>- `buy` and `no` buys No.<br>- `sell` and `yes` sells Yes contracts you hold.<br>- `sell` and `no` sells No contracts you hold.<br>Yes and No holdings are both returned as `long` positions. `event_outcome` is what tells them apart. You cannot hold Yes and No on the same contract at the same time: an order to buy one outcome is rejected while you hold the other or have an opening order for it, and an order to sell one outcome is rejected while you hold the other.|
+|» expires_at|body|string(date-time)|false|Required when `time_in_force` is `gtd`. Must be in the future. Rejected for every other time in force.|
+|» extended_hours|body|boolean|false|(default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type `limit` and time_in_force set to either `day` or `gtc`. Event contracts do not support extended hours.|
 |» legs|body|[[MLegOrderLeg](#schemamlegorderleg)]|false|list of order legs (<= 4)|
-|» limit_price|body|string|false|Required if type is `limit` or `stop_limit`.<br>In case of `mleg`, the limit_price parameter is expressed with the following notation:<br>- A positive value indicates a debit, representing a cost or payment to be made.<br>- A negative value signifies a credit, reflecting an amount to be received.|
-|» notional|body|string|false|dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force.|
-|» order_class|body|[OrderClass](#schemaorderclass)|false|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").|
+|» limit_price|body|string|false|Required if type is `limit` or `stop_limit`.<br>In case of `mleg`, the limit_price parameter is expressed with the following notation:<br>- A positive value indicates a debit, representing a cost or payment to be made.<br>- A negative value signifies a credit, reflecting an amount to be received.<br>Event contract limit prices must be from 0.01 to 0.99.|
+|» notional|body|string|false|dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force. Event contract orders do not accept `notional`.|
+|» order_class|body|[OrderClass](#schemaorderclass)|false|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").<br>  - Event contract trading: simple (or "").|
 |» position_intent|body|[PositionIntent](#schemapositionintent)|false|Represents the desired position strategy.|
-|» qty|body|string|false|number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy.|
+|» qty|body|string|false|number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy. Event contract orders require a whole number of contracts.|
 |» side|body|[OrderSide](#schemaorderside)|false|Represents which side this order was on:<br>- buy<br>- sell<br>Required for all order classes except for mleg.|
 |» stop_loss|body|object|false|Takes in string/number values for stop_price and limit_price|
 |» » limit_price|body|string(decimal)|false|none|
@@ -764,15 +767,17 @@ Places a new order for the given account. An order request may be rejected if th
 |» symbol|body|string|false|symbol, asset ID, or currency pair to identify the asset to trade, required for all order classes except for `mleg`.|
 |» take_profit|body|object|false|Takes in a string/number value for limit_price|
 |» » limit_price|body|string(decimal)|false|none|
-|» time_in_force|body|[TimeInForce](#schematimeinforce)|true|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.|
+|» time_in_force|body|[TimeInForce](#schematimeinforce)|true|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br>- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.<br><br>- gtd:<br>  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.|
 |» trail_percent|body|string|false|this or `trail_price` is required if type is `trailing_stop`|
 |» trail_price|body|string|false|this or `trail_percent` is required if type is `trailing_stop`|
-|» type|body|[OrderType](#schemaordertype)|true|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.|
+|» type|body|[OrderType](#schemaordertype)|true|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.<br> - Event contract trading: limit.|
 
 #### Enumerated Values
 
 |Parameter|Value|
 |---|---|
+|» event_outcome|yes|
+|» event_outcome|no|
 |» order_class|simple|
 |» order_class|bracket|
 |» order_class|oco|
@@ -791,6 +796,7 @@ Places a new order for the given account. An order request may be rejected if th
 |» time_in_force|cls|
 |» time_in_force|ioc|
 |» time_in_force|fok|
+|» time_in_force|gtd|
 |» type|market|
 |» type|limit|
 |» type|stop|
@@ -922,12 +928,21 @@ Places a new order for the given account. An order request may be rejected if th
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "code": 40310000,
+  "message": "insufficient buying power"
+}
+```
+
 <h3 id="create-an-order-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response|[Order](#schemaorder)|
-|403|Forbidden|Forbidden<br><br>Buying power or shares is not sufficient.|None|
+|403|Forbidden|Forbidden<br><br>Buying power or shares is not sufficient, a new limit would cross an open order on the other side of the same symbol (a potential wash trade), or the order conflicts with an existing position or open order on the other outcome of the same event contract.<br><br>The wash-trade message says to use a complex order. Event contracts cannot. Price the new order so it does not cross, or cancel the open order.|[Error](#schemaerror)|
 |422|Unprocessable Entity|Unprocessable<br><br>Input parameters are not recognized.|None|
 
 <aside class="warning">
@@ -1238,7 +1253,7 @@ Note: IPO indications of interest (`asset_class: "ipo"`) **are** notional and **
 |» notional|body|string|false|New notional (dollar amount) for the order. Only valid for IPO indications of interest (`asset_class: "ipo"`); will be rejected for any other asset class.<br>Mutually exclusive with `qty` on the same replace request.|
 |» qty|body|string|false|number of shares to trade.<br><br>You can only patch full shares for now.<br><br>Qty of equity fractional orders are not allowed to change. Non-IPO notional orders cannot be replaced at all - no fields (qty, limit_price, stop_price, etc.) can be modified; cancel and resubmit instead.|
 |» stop_price|body|string|false|required if original order type is limit or stop_limit|
-|» time_in_force|body|[TimeInForce](#schematimeinforce)|false|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.|
+|» time_in_force|body|[TimeInForce](#schematimeinforce)|false|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br>- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.<br><br>- gtd:<br>  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.|
 |» trail|body|string|false|the new value of the trail_price or trail_percent value (works only for type="trailing_stop")|
 
 #### Enumerated Values
@@ -1251,6 +1266,7 @@ Note: IPO indications of interest (`asset_class: "ipo"`) **are** notional and **
 |» time_in_force|cls|
 |» time_in_force|ioc|
 |» time_in_force|fok|
+|» time_in_force|gtd|
 
 > Example responses
 
@@ -1340,6 +1356,7 @@ Retrieves a single order specified by the client order ID.
   "canceled_at": "1970-01-01T00:00:00Z",
   "client_order_id": "string",
   "created_at": "1970-01-01T00:00:00Z",
+  "event_outcome": "yes",
   "expired_at": "1970-01-01T00:00:00Z",
   "expires_at": "1970-01-01T00:00:00Z",
   "extended_hours": true,
@@ -1663,6 +1680,7 @@ Closes (liquidates) the account's open position for the given symbol. Works for 
   "canceled_at": "1970-01-01T00:00:00Z",
   "client_order_id": "string",
   "created_at": "1970-01-01T00:00:00Z",
+  "event_outcome": "yes",
   "expired_at": "1970-01-01T00:00:00Z",
   "expires_at": "1970-01-01T00:00:00Z",
   "extended_hours": true,
@@ -1852,14 +1870,16 @@ Returns timeseries data about equity and profit/loss (P/L) of the account in req
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|period|query|string|false|The total duration of history being requested defined as `number` + `unit`.<br>Valid units are: `D`, `W`, `M`, and `A` (annum).<br><br>The following restrictions apply:<br>- MUST NOT be included if both `start` and `end` are provided.<br>- Default value is `1M` when `start` or `end` is omitted.<br>|
+|period|query|string|false|The total duration of history being requested defined as `number` + `unit`.<br>Valid units are: `D`, `W`, `M`, `Y` and `A` (annum).<br><br>The following restrictions apply:<br>- MUST NOT be included if both `start` and `end` are provided.<br>- Default value is `1M` when `start` or `end` is omitted.<br>- "all" always returns `1D` intervals and ignores `timeframe`, `start`, `end`, and `cashflow_types`.<br>- "intraday" returns `5Min` intervals from the most recent market or session open until now (the last 24 hours when `intraday_reporting=continuous`), and ignores `timeframe` and `cashflow_types`.<br>|
 |timeframe|query|[PortfolioHistoryTimeframe](#schemaportfoliohistorytimeframe)|false|The resolution of time window. 1Min, 5Min, 15Min, 1H, or 1D. If omitted, 1Min for less than 7 days period,<br>15Min for less than 30 days, or otherwise 1D.<br><br>For queries with longer than 30 days of `period`, the system only accepts 1D as `timeframe`.<br>|
 |intraday_reporting|query|string|false|For intraday resolutions (<1D) this specifies which timestamps to return data points for:<br><br>Allowed values are:<br>- **market_hours**<br><br>  Only timestamps for the core equity trading hours are returned (usually 9:30am to 4:00pm, trading days only).<br><br>- **extended_hours**<br><br>  Returns timestamps for the whole session including extended hours (usually 4:00am to 8:00pm, trading days only).<br><br>- **continuous**<br><br>  Returns price data points 24/7 (for off-session times too). To calculate the equity values we are using the following prices:<br><br>  Between 4:00am and 10:00pm on trading days the valuation will be calculated based on the last trade (extended hours and normal hours respectively).<br><br>  After 10:00pm, until the next session open the equities will be valued at their official closing price on the primary exchange.<br>|
 |start|query|string|false|The first timestamp of the timeseries.<br><br>Defaults to `end - period`.<br><br>When `timeframe=1D`, if `start` occurs any time on a trading day (including outside of market hours), `start` is set to the closing time of the current trading day. Otherwise, `start` is rolled forward to the closing time of the next available trading day.<br><br>When `timeframe != 1D`, one of the following rules is applied.<br>- When `intraday_reporting=continuous`, `start` is rolled back to the nearest `timeframe` interval.<br>- When both `start` and `end` are omitted, `start` is rolled back to the first market/session open that is encountered.<br>- When `intraday_reporting != continuous` and `start` is a trading day:<br>  - roll forward to the first market/session open if `start` is outside of market/session hours, or<br>  - roll back to the nearest `timeframe` interval if `start` occurs during trading hours.<br>- Roll forward to the next market/session open if `start` does not fall on a trading day.<br><br>`start` may be combined with `end` or `period`, but cannot be combined with both.<br>|
 |pnl_reset|query|string|false|`pnl_reset` defines how we are calculating the baseline values for Profit And Loss (pnl) for queries with `timeframe` less than 1D (intraday queries).<br><br>The default behavior for intraday queries is that we reset the pnl value to the previous day's closing equity for each **trading** day.<br><br>In case of crypto (given its continuous nature), this might not be desired: specifying "no_reset" disables this behavior and all pnl values<br>returned will be relative to the closing equity of the previous trading day.<br><br>For 1D resolution all PnL values are calculated relative to the `base_value`, we are not resetting the base value.<br>|
 |end|query|string|false|The last timestamp of the timeseries.<br><br>Defaults to `start + period` when `start` is provided.<br><br>When `start` and `end` are omitted, or if `end` is AFTER the request time, `end` defaults to<br>- The most recent session open timestamp if `intraday_reporting=extended_hours`<br>- The most recent market open timestamp if `intraday_reporting=market_hours`<br>- The current timestamp if `intraday_reporting=continuous`<br><br>`end` may be combined with `start` or `period`, but cannot be combined with both.<br>|
-|extended_hours|query|string|false|**deprecated**: Users are strongly advised to **rely on the `intraday_reporting` query parameter** for better control<br>of the reporting range.<br><br>If true, include extended hours in the result. This is effective only for timeframe less than 1D.<br>|
+|extended_hours|query|string|false|**Deprecated.** **Deprecation notice:**<br>Superseded by `intraday_reporting`.<br><br>Replace:<br>- `extended_hours=true` with `intraday_reporting=extended_hours`<br>- `extended_hours=false` with `intraday_reporting=market_hours`<br><br><br>Since: 2026-01-15<br>Sunset: 2027-05-31<br><br>---<br><br>Compute equity for extended market hours (e.g. 04:00-09:30 and 16:00-20:00 ET).<br>Accepts `true` or `false`. Has no effect when the effective timeframe is `1D`.|
 |cashflow_types|query|string|false|The cashflow activities to include in the report. One of 'ALL', 'NONE', or a comma-separated list of activity types.|
+|date_start|query|string(date)|false|**Deprecated.** **Deprecation notice:**<br>Use `start` with an explicit UTC offset. To match `date_start=2026-03-16`, send New York midnight: `start=2026-03-16T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `start` is parsed as midnight UTC instead.<br><br><br>Since: 2026-01-15<br>Sunset: 2027-05-31<br><br>---<br><br>Legacy date-only start parameter, parsed as midnight in `America/New_York`.|
+|date_end|query|string(date)|false|**Deprecated.** **Deprecation notice:**<br>Use `end` with an explicit UTC offset. To match `date_end=2026-03-17`, send New York midnight: `end=2026-03-17T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `end` is parsed as midnight UTC instead.<br><br><br>Since: 2026-01-15<br>Sunset: 2027-05-31<br><br>---<br><br>Legacy date-only end parameter, parsed as midnight in `America/New_York`.|
 
 #### Enumerated Values
 
@@ -6345,7 +6365,7 @@ Unique characteristic of an asset. Supported values:
 "us_equity"
 ```
 
-This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.
+This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, "event_contract" for prediction-market event contracts (currently available for paper trading only), and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.
 
 <h2 id="tocS_Assets">Assets</h2>
 <!-- backwards compatibility -->
@@ -6378,9 +6398,9 @@ The assets API serves as the master list of assets available for trade and data 
 |---|---|---|---|---|
 |attributes|[[AssetAttribute](#schemaassetattribute)]|false|none|none|
 |borrow_status|string|false|none|Borrow status for US equity assets. This field is omitted for non-US-equity assets.|
-|class|[AssetClass](#schemaassetclass)|true|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
+|class|[AssetClass](#schemaassetclass)|true|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, "event_contract" for prediction-market event contracts (currently available for paper trading only), and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
 |cusip|string \| null|false|none|The CUSIP identifier for the asset (US Equities only).<br>To request a specific CUSIP, please reach out to Alpaca support.<br>|
-|exchange|[Exchange](#schemaexchange)|true|none|Represents the current exchanges Alpaca supports. List is currently:<br><br>US equities:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>Crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.<br><br>Can be empty if not applicable (e.g., for options contracts in a watchlist)|
+|exchange|[Exchange](#schemaexchange)|true|none|Represents the current exchanges Alpaca supports. List is currently:<br><br>US equities:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>Event contracts:<br>- kalshi<br><br>Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>Crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.<br><br>Can be empty if not applicable (e.g., for options contracts in a watchlist)|
 |fractionable|boolean|true|none|Asset is fractionable or not|
 |id|string(uuid)|true|none|Asset ID. In a watchlist, an item with class `us_option` is an option contract and this is the contract ID; look it up with `GET /v2/options/contracts/{symbol_or_id}`.<br>|
 |maintenance_margin_requirement|number|false|none|**Deprecated.** **deprecated**: Please use margin_requirement_long or margin_requirement_short instead. Note that these fields are of type string.<br>Shows the margin requirement percentage for the asset (equities only).<br>|
@@ -6415,6 +6435,7 @@ The assets API serves as the master list of assets available for trade and data 
 |class|crypto|
 |class|crypto_perp|
 |class|treasury|
+|class|event_contract|
 |class|corporate|
 |class|global_equity|
 |class|us_index|
@@ -6433,6 +6454,7 @@ The assets API serves as the master list of assets available for trade and data 
 |exchange|CRXL|
 |exchange|ASCX|
 |exchange|INDEX|
+|exchange|kalshi|
 |exchange|""|
 |status|active|
 |status|inactive|
@@ -7307,6 +7329,8 @@ Request to locate shares for a short sale.
     "display_qty": "100"
   },
   "client_order_id": "5680c4bc-9ac1-4a12-a44c-df427ba53032",
+  "event_outcome": "yes",
+  "expires_at": "2026-12-31T21:00:00Z",
   "extended_hours": false,
   "legs": [
     {
@@ -7346,27 +7370,31 @@ Represents a request to create an order.
 |---|---|---|---|---|
 |advanced_instructions|[AdvancedInstructions](#schemaadvancedinstructions)|false|none|Advanced instructions for Elite Smart Router: https://docs.alpaca.markets/docs/alpaca-elite-smart-router|
 |client_order_id|string|false|none|A unique identifier for the order. Automatically generated if not sent. (<= 128 characters)|
-|extended_hours|boolean|false|none|(default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type `limit` and time_in_force set to either `day` or `gtc`|
+|event_outcome|[EventOutcome](#schemaeventoutcome)|false|none|Which side of an event contract this order or position is for. Required when placing an event contract order and rejected for other asset classes. Omitted from orders and positions for other asset classes. Use it with `side`:<br>- `buy` and `yes` buys Yes.<br>- `buy` and `no` buys No.<br>- `sell` and `yes` sells Yes contracts you hold.<br>- `sell` and `no` sells No contracts you hold.<br>Yes and No holdings are both returned as `long` positions. `event_outcome` is what tells them apart. You cannot hold Yes and No on the same contract at the same time: an order to buy one outcome is rejected while you hold the other or have an opening order for it, and an order to sell one outcome is rejected while you hold the other.|
+|expires_at|string(date-time)|false|none|Required when `time_in_force` is `gtd`. Must be in the future. Rejected for every other time in force.|
+|extended_hours|boolean|false|none|(default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type `limit` and time_in_force set to either `day` or `gtc`. Event contracts do not support extended hours.|
 |legs|[[MLegOrderLeg](#schemamlegorderleg)]|false|none|list of order legs (<= 4)|
-|limit_price|string|false|none|Required if type is `limit` or `stop_limit`.<br>In case of `mleg`, the limit_price parameter is expressed with the following notation:<br>- A positive value indicates a debit, representing a cost or payment to be made.<br>- A negative value signifies a credit, reflecting an amount to be received.|
-|notional|string|false|none|dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force.|
-|order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").|
+|limit_price|string|false|none|Required if type is `limit` or `stop_limit`.<br>In case of `mleg`, the limit_price parameter is expressed with the following notation:<br>- A positive value indicates a debit, representing a cost or payment to be made.<br>- A negative value signifies a credit, reflecting an amount to be received.<br>Event contract limit prices must be from 0.01 to 0.99.|
+|notional|string|false|none|dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force. Event contract orders do not accept `notional`.|
+|order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").<br>  - Event contract trading: simple (or "").|
 |position_intent|[PositionIntent](#schemapositionintent)|false|none|Represents the desired position strategy.|
-|qty|string|false|none|number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy.|
+|qty|string|false|none|number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy. Event contract orders require a whole number of contracts.|
 |side|[OrderSide](#schemaorderside)|false|none|Represents which side this order was on:<br>- buy<br>- sell<br>Required for all order classes except for mleg.|
 |stop_loss|object|false|none|Takes in string/number values for stop_price and limit_price|
 |stop_price|string|false|none|required if type is `stop` or `stop_limit`|
 |symbol|string|false|none|symbol, asset ID, or currency pair to identify the asset to trade, required for all order classes except for `mleg`.|
 |take_profit|object|false|none|Takes in a string/number value for limit_price|
-|time_in_force|[TimeInForce](#schematimeinforce)|true|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.|
+|time_in_force|[TimeInForce](#schematimeinforce)|true|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br>- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.<br><br>- gtd:<br>  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.|
 |trail_percent|string|false|none|this or `trail_price` is required if type is `trailing_stop`|
 |trail_price|string|false|none|this or `trail_percent` is required if type is `trailing_stop`|
-|type|[OrderType](#schemaordertype)|true|none|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.|
+|type|[OrderType](#schemaordertype)|true|none|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.<br> - Event contract trading: limit.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
+|event_outcome|yes|
+|event_outcome|no|
 |order_class|simple|
 |order_class|bracket|
 |order_class|oco|
@@ -7385,6 +7413,7 @@ Represents a request to create an order.
 |time_in_force|cls|
 |time_in_force|ioc|
 |time_in_force|fok|
+|time_in_force|gtd|
 |type|market|
 |type|limit|
 |type|stop|
@@ -7743,6 +7772,24 @@ API error response.
 |---|---|---|---|---|
 |message|string|false|none|none|
 
+<h2 id="tocS_EventOutcome">EventOutcome</h2>
+<!-- backwards compatibility -->
+<a id="schemaeventoutcome"></a>
+<a id="schema_EventOutcome"></a>
+<a id="tocSeventoutcome"></a>
+<a id="tocseventoutcome"></a>
+
+```json
+"yes"
+```
+
+Which side of an event contract this order or position is for. Required when placing an event contract order and rejected for other asset classes. Omitted from orders and positions for other asset classes. Use it with `side`:
+- `buy` and `yes` buys Yes.
+- `buy` and `no` buys No.
+- `sell` and `yes` sells Yes contracts you hold.
+- `sell` and `no` sells No contracts you hold.
+Yes and No holdings are both returned as `long` positions. `event_outcome` is what tells them apart. You cannot hold Yes and No on the same contract at the same time: an order to buy one outcome is rejected while you hold the other or have an opening order for it, and an order to sell one outcome is rejected while you hold the other.
+
 <h2 id="tocS_Exchange">Exchange</h2>
 <!-- backwards compatibility -->
 <a id="schemaexchange"></a>
@@ -7765,6 +7812,9 @@ US equities:
 - NYSEARCA
 - OTC
 - TXSE
+
+Event contracts:
+- kalshi
 
 Crypto:
 - CRYPTO
@@ -7803,6 +7853,9 @@ US equities:
 - NYSEARCA
 - OTC
 - TXSE
+
+Event contracts:
+- kalshi
 
 Crypto:
 - CRYPTO
@@ -9589,6 +9642,7 @@ Paginated list of option contracts.
   "canceled_at": "1970-01-01T00:00:00Z",
   "client_order_id": "string",
   "created_at": "1970-01-01T00:00:00Z",
+  "event_outcome": "yes",
   "expired_at": "1970-01-01T00:00:00Z",
   "expires_at": "1970-01-01T00:00:00Z",
   "extended_hours": true,
@@ -9634,13 +9688,14 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|asset_class|[AssetClass](#schemaassetclass)|false|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
+|asset_class|[AssetClass](#schemaassetclass)|false|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, "event_contract" for prediction-market event contracts (currently available for paper trading only), and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
 |asset_id|string(uuid)|false|none|Asset ID (For options this represents the option contract ID)|
 |canceled_at|string \| null(date-time)|false|none|none|
 |client_order_id|string|false|none|Client unique order ID|
 |created_at|string(date-time)|false|none|none|
+|event_outcome|[EventOutcome](#schemaeventoutcome)|false|none|Which side of an event contract this order or position is for. Required when placing an event contract order and rejected for other asset classes. Omitted from orders and positions for other asset classes. Use it with `side`:<br>- `buy` and `yes` buys Yes.<br>- `buy` and `no` buys No.<br>- `sell` and `yes` sells Yes contracts you hold.<br>- `sell` and `no` sells No contracts you hold.<br>Yes and No holdings are both returned as `long` positions. `event_outcome` is what tells them apart. You cannot hold Yes and No on the same contract at the same time: an order to buy one outcome is rejected while you hold the other or have an opening order for it, and an order to sell one outcome is rejected while you hold the other.|
 |expired_at|string \| null(date-time)|false|none|none|
-|expires_at|string(date-time)|false|none|none|
+|expires_at|string(date-time)|false|none|When the order expires. Set on every order. For `gtd`, this is the `expires_at` from the request. For other time in force values, Alpaca sets it from the time in force and the asset's trading session.|
 |extended_hours|boolean|false|none|If true, eligible for execution outside regular trading hours.|
 |failed_at|string \| null(date-time)|false|none|none|
 |filled_at|string \| null(date-time)|false|none|none|
@@ -9653,7 +9708,7 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 |legs|[[OrderLeg](#schemaorderleg)]|false|none|When querying non-simple order_class orders in a nested style, an array of Order entities associated with this order. Otherwise, null. Required if order class is `mleg`.|
 |limit_price|string \| null|false|none|Limit price|
 |notional|string \| null|true|none|Ordered notional amount. If entered, qty will be null. Can take up to 9 decimal points.|
-|order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").|
+|order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").<br>  - Event contract trading: simple (or "").|
 |order_type|string|false|none|**Deprecated.** Deprecated in favour of the field "type".|
 |position_intent|[PositionIntent](#schemapositionintent)|false|none|Represents the desired position strategy.|
 |qty|string \| null|false|none|Ordered quantity. If entered, notional will be null. Can take up to 9 decimal points. Required if order class is `mleg`.|
@@ -9666,10 +9721,10 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 |stop_price|string \| null|false|none|Stop price|
 |submitted_at|string(date-time)|false|none|none|
 |symbol|string|false|none|Asset symbol, required for all order classes except for `mleg`|
-|time_in_force|[TimeInForce](#schematimeinforce)|true|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.|
+|time_in_force|[TimeInForce](#schematimeinforce)|true|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br>- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.<br><br>- gtd:<br>  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.|
 |trail_percent|string \| null|false|none|The percent value away from the high water mark for trailing stop orders.|
 |trail_price|string \| null|false|none|The dollar value away from the high water mark for trailing stop orders.|
-|type|[OrderType](#schemaordertype)|true|none|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.|
+|type|[OrderType](#schemaordertype)|true|none|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.<br> - Event contract trading: limit.|
 |updated_at|string(date-time)|false|none|none|
 
 #### Enumerated Values
@@ -9681,11 +9736,14 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 |asset_class|crypto|
 |asset_class|crypto_perp|
 |asset_class|treasury|
+|asset_class|event_contract|
 |asset_class|corporate|
 |asset_class|global_equity|
 |asset_class|us_index|
 |asset_class|us_equity_chain|
 |asset_class|ipo|
+|event_outcome|yes|
+|event_outcome|no|
 |group_role|entry|
 |group_role|take_profit|
 |group_role|stop_loss|
@@ -9725,6 +9783,7 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 |time_in_force|cls|
 |time_in_force|ioc|
 |time_in_force|fok|
+|time_in_force|gtd|
 |type|market|
 |type|limit|
 |type|stop|
@@ -9748,6 +9807,7 @@ The order classes supported by Alpaca vary based on the order's security type. T
     - simple (or "")
     - mleg (required for multi-leg complex option strategies)
   - Crypto trading: simple (or "").
+  - Event contract trading: simple (or "").
 
 <h2 id="tocS_OrderGroupRole">OrderGroupRole</h2>
 <!-- backwards compatibility -->
@@ -9820,7 +9880,7 @@ This is copy of Order response schemas as a workaround of displaying issue of ne
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|asset_class|[AssetClass](#schemaassetclass)|false|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
+|asset_class|[AssetClass](#schemaassetclass)|false|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, "event_contract" for prediction-market event contracts (currently available for paper trading only), and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
 |asset_id|string(uuid)|false|none|Asset ID (For options this represents the option contract ID)|
 |canceled_at|string \| null(date-time)|false|none|none|
 |client_order_id|string|false|none|Client unique order ID|
@@ -9838,7 +9898,7 @@ This is copy of Order response schemas as a workaround of displaying issue of ne
 |legs|[object]|false|none|Always null for an order leg; legs are not nested beyond one level. An empty array is accepted for generated-client compatibility.|
 |limit_price|string \| null|false|none|Limit price|
 |notional|string \| null|true|none|Ordered notional amount. If entered, qty will be null. Can take up to 9 decimal points.|
-|order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").|
+|order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").<br>  - Event contract trading: simple (or "").|
 |order_type|string|false|none|**Deprecated.** Deprecated in favour of the field "type".|
 |position_intent|[PositionIntent](#schemapositionintent)|false|none|Represents the desired position strategy.|
 |qty|string \| null|true|none|Ordered quantity. If entered, notional will be null. Can take up to 9 decimal points.|
@@ -9850,10 +9910,10 @@ This is copy of Order response schemas as a workaround of displaying issue of ne
 |stop_price|string \| null|false|none|Stop price|
 |submitted_at|string(date-time)|false|none|none|
 |symbol|string|true|none|Asset symbol|
-|time_in_force|[TimeInForce](#schematimeinforce)|true|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.|
+|time_in_force|[TimeInForce](#schematimeinforce)|true|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br>- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.<br><br>- gtd:<br>  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.|
 |trail_percent|string \| null|false|none|The percent value away from the high water mark for trailing stop orders.|
 |trail_price|string \| null|false|none|The dollar value away from the high water mark for trailing stop orders.|
-|type|[OrderType](#schemaordertype)|true|none|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.|
+|type|[OrderType](#schemaordertype)|true|none|The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:<br> - Equity trading: market, limit, stop, stop_limit, trailing_stop.<br> - Options trading: market, limit, stop, stop_limit.<br> - Multileg Options trading: market, limit.<br> - Crypto trading: market, limit, stop_limit.<br> - Event contract trading: limit.|
 |updated_at|string(date-time)|false|none|none|
 
 #### Enumerated Values
@@ -9865,6 +9925,7 @@ This is copy of Order response schemas as a workaround of displaying issue of ne
 |asset_class|crypto|
 |asset_class|crypto_perp|
 |asset_class|treasury|
+|asset_class|event_contract|
 |asset_class|corporate|
 |asset_class|global_equity|
 |asset_class|us_index|
@@ -9909,6 +9970,7 @@ This is copy of Order response schemas as a workaround of displaying issue of ne
 |time_in_force|cls|
 |time_in_force|ioc|
 |time_in_force|fok|
+|time_in_force|gtd|
 |type|market|
 |type|limit|
 |type|stop|
@@ -10016,6 +10078,7 @@ The order types supported by Alpaca vary based on the order's security type. The
  - Options trading: market, limit, stop, stop_limit.
  - Multileg Options trading: market, limit.
  - Crypto trading: market, limit, stop_limit.
+ - Event contract trading: limit.
 
 <h2 id="tocS_PatchOrderRequest">PatchOrderRequest</h2>
 <!-- backwards compatibility -->
@@ -10055,7 +10118,7 @@ Note: `qty` and `notional` are mutually exclusive on a single replace request. `
 |notional|string|false|none|New notional (dollar amount) for the order. Only valid for IPO indications of interest (`asset_class: "ipo"`); will be rejected for any other asset class.<br>Mutually exclusive with `qty` on the same replace request.|
 |qty|string|false|none|number of shares to trade.<br><br>You can only patch full shares for now.<br><br>Qty of equity fractional orders are not allowed to change. Non-IPO notional orders cannot be replaced at all - no fields (qty, limit_price, stop_price, etc.) can be modified; cancel and resubmit instead.|
 |stop_price|string|false|none|required if original order type is limit or stop_limit|
-|time_in_force|[TimeInForce](#schematimeinforce)|false|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.|
+|time_in_force|[TimeInForce](#schematimeinforce)|false|none|The Time-In-Force values supported by Alpaca vary based on the order's security type. Here is a breakdown of the supported TIFs for each specific security type:<br>- Equity trading: day, gtc, opg, cls, ioc, fok.<br>- Options trading: day, gtc.<br>- Crypto trading: gtc, ioc.<br>- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.<br><br>Below are the descriptions of each TIF:<br>- day:<br>  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.<br><br>- gtc:<br>  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.<br><br>- opg:<br>  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange's auction rules.<br><br>- cls:<br>  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day's closing auction. Only available with API v2.<br><br>- ioc:<br>  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.<br><br>- fok:<br>  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.<br><br>- gtd:<br>  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.|
 |trail|string|false|none|the new value of the trail_price or trail_percent value (works only for type="trailing_stop")|
 
 #### Enumerated Values
@@ -10068,6 +10131,7 @@ Note: `qty` and `notional` are mutually exclusive on a single replace request. `
 |time_in_force|cls|
 |time_in_force|ioc|
 |time_in_force|fok|
+|time_in_force|gtd|
 
 <h2 id="tocS_PortfolioHistory">PortfolioHistory</h2>
 <!-- backwards compatibility -->
@@ -10201,7 +10265,7 @@ The positions API provides information about an account's current open positions
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|asset_class|[AssetClass](#schemaassetclass)|true|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
+|asset_class|[AssetClass](#schemaassetclass)|true|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, "event_contract" for prediction-market event contracts (currently available for paper trading only), and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
 |asset_id|string(uuid)|true|none|Asset ID (For options this represents the option contract ID)|
 |asset_marginable|boolean|true|none|none|
 |avg_entry_price|string|true|none|Average entry price of the position|
@@ -10209,7 +10273,8 @@ The positions API provides information about an account's current open positions
 |change_today|string|true|none|Percent change from last day price (by a factor of 1)|
 |cost_basis|string|true|none|Total cost basis in dollar|
 |current_price|string|true|none|Current asset price per share|
-|exchange|[ExchangeForPosition](#schemaexchangeforposition)|true|none|Represents the current exchanges Alpaca supports. List is currently:<br><br>US equities:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>Crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.<br><br>Can be empty if not applicable (e.g., for options contracts)|
+|event_outcome|[EventOutcome](#schemaeventoutcome)|false|none|Which side of an event contract this order or position is for. Required when placing an event contract order and rejected for other asset classes. Omitted from orders and positions for other asset classes. Use it with `side`:<br>- `buy` and `yes` buys Yes.<br>- `buy` and `no` buys No.<br>- `sell` and `yes` sells Yes contracts you hold.<br>- `sell` and `no` sells No contracts you hold.<br>Yes and No holdings are both returned as `long` positions. `event_outcome` is what tells them apart. You cannot hold Yes and No on the same contract at the same time: an order to buy one outcome is rejected while you hold the other or have an opening order for it, and an order to sell one outcome is rejected while you hold the other.|
+|exchange|[ExchangeForPosition](#schemaexchangeforposition)|true|none|Represents the current exchanges Alpaca supports. List is currently:<br><br>US equities:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>Event contracts:<br>- kalshi<br><br>Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>Crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.<br><br>Can be empty if not applicable (e.g., for options contracts)|
 |lastday_price|string|true|none|Last day's asset price per share based on the closing value of the last trading day|
 |market_value|string|true|none|Total dollar amount of the position|
 |prev_swap_rate|string(decimal)|false|none|The exchange rate as of the previous close (i.e. yesterday's rate)|
@@ -10233,11 +10298,14 @@ The positions API provides information about an account's current open positions
 |asset_class|crypto|
 |asset_class|crypto_perp|
 |asset_class|treasury|
+|asset_class|event_contract|
 |asset_class|corporate|
 |asset_class|global_equity|
 |asset_class|us_index|
 |asset_class|us_equity_chain|
 |asset_class|ipo|
+|event_outcome|yes|
+|event_outcome|no|
 |exchange|AMEX|
 |exchange|ARCA|
 |exchange|BATS|
@@ -10246,6 +10314,7 @@ The positions API provides information about an account's current open positions
 |exchange|NYSEARCA|
 |exchange|OTC|
 |exchange|CRYPTO|
+|exchange|kalshi|
 |exchange|TXSE|
 |exchange|ERSX|
 |exchange|CRXL|
@@ -10708,6 +10777,7 @@ The Time-In-Force values supported by Alpaca vary based on the order's security 
 - Equity trading: day, gtc, opg, cls, ioc, fok.
 - Options trading: day, gtc.
 - Crypto trading: gtc, ioc.
+- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.
 
 Below are the descriptions of each TIF:
 - day:
@@ -10727,6 +10797,9 @@ Below are the descriptions of each TIF:
 
 - fok:
   A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.
+
+- gtd:
+  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.
 
 <h2 id="tocS_TokenizationIssuer">TokenizationIssuer</h2>
 <!-- backwards compatibility -->

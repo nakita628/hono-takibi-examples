@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getTopicsPrivateMessagesSentUsernameJsonRoute,
   getTopicsPrivateMessagesUsernameJsonRoute,
+  getTopicsPrivateMessagesSentUsernameJsonRoute,
 } from '../routes'
 
 export const getTopicsPrivateMessagesUsernameJsonRouteHandler: RouteHandler<

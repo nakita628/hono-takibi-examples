@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFeedsUuidRoute,
   getFeedsRoute,
-  getFeedsUuidRoute,
   postFeedsRoute,
+  deleteFeedsUuidRoute,
+  getFeedsUuidRoute,
   putFeedsUuidRoute,
 } from '../routes'
 

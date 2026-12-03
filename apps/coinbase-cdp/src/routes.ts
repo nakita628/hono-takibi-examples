@@ -2493,6 +2493,128 @@ const CreateEndUserEvmSwapRuleSchema: z.ZodType<CreateEndUserEvmSwapRuleType> = 
   })
   .openapi('CreateEndUserEvmSwapRule')
 
+const NonNegativeDecimalSchema = z
+  .string()
+  .regex(/^(0|[1-9][0-9]*)([.][0-9]+)?$/)
+  .openapi({
+    description:
+      'A non-negative decimal string without scientific notation, whitespace, leading zeros, or a trailing dot. Zero is allowed.',
+    example: '100.00',
+  })
+  .openapi('NonNegativeDecimal')
+
+const TransferAmountCriterionSchema = z
+  .object({
+    type: z
+      .literal('transferAmount')
+      .openapi({
+        description: 'The type of criterion to use. This should be `transferAmount`.',
+        example: 'transferAmount',
+        'x-enum-varnames': ['TransferAmountCriterionTypeTransferAmount'],
+      }),
+    currency: z
+      .enum(['usd', 'eur'])
+      .openapi({
+        description:
+          'The currency of the comparison. `usd` covers `usd`, `usdc`, and custom stablecoins backed by USD. `eur` covers `eur`, `eurc`, and custom stablecoins backed by EUR.',
+        example: 'usd',
+        'x-enum-varnames': [
+          'TransferAmountCriterionCurrencyUsd',
+          'TransferAmountCriterionCurrencyEur',
+        ],
+      }),
+    amount: NonNegativeDecimalSchema.openapi({
+      description:
+        'The amount, as a decimal string in standard units of `currency` (e.g., "10000.00" for 10,000 USD), that the transfer\'s eligible leg should be compared to.',
+      example: '10000.00',
+    }),
+    operator: z
+      .enum(['>', '>=', '<', '<=', '=='])
+      .openapi({
+        description:
+          'The operator to use for the comparison. The larger eligible leg of the transfer will be on the left-hand side of the operator, and the `amount` field will be on the right-hand side.',
+        'x-enum-varnames': [
+          'TransferAmountCriterionOperatorGreaterThan',
+          'TransferAmountCriterionOperatorGreaterThanEqual',
+          'TransferAmountCriterionOperatorLessThan',
+          'TransferAmountCriterionOperatorLessThanEqual',
+          'TransferAmountCriterionOperatorEqualEqual',
+        ],
+        example: '<=',
+      }),
+  })
+  .openapi({
+    'x-audience': 'public',
+    title: 'TransferAmountCriterion',
+    description:
+      "A schema for specifying a criterion for the amount of a custodial transfer in a given currency. The criterion compares the larger of the transfer's quoted legs whose asset belongs to the specified currency, so fees and spread cannot shrink the compared amount. `usd` covers `usd` and `usdc`. `eur` covers `eur` and `eurc`. A custom stablecoin needs no criterion of its own. Its amount counts toward the currency that backs it, so a criterion with `currency: usd` also applies to a custom stablecoin backed by USD. Each covered asset counts 1:1 toward its currency. Legs in other currencies are never converted at an exchange rate. A transfer with no leg in the specified currency does not match.",
+    required: ['type', 'currency', 'amount', 'operator'],
+  })
+  .openapi('TransferAmountCriterion')
+
+const TransferCriteriaSchema = z
+  .array(
+    z
+      .discriminatedUnion('type', [
+        EvmAddressCriterionSchema,
+        EvmNetworkCriterionSchema,
+        SolAddressCriterionSchema,
+        SolNetworkCriterionSchema,
+        TransferAmountCriterionSchema,
+      ])
+      .openapi({
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            evmAddress: '#/components/schemas/EvmAddressCriterion',
+            evmNetwork: '#/components/schemas/EvmNetworkCriterion',
+            solAddress: '#/components/schemas/SolAddressCriterion',
+            solNetwork: '#/components/schemas/SolNetworkCriterion',
+            transferAmount: '#/components/schemas/TransferAmountCriterion',
+          },
+        },
+      }),
+  )
+  .openapi({
+    'x-audience': 'public',
+    description:
+      'A set of criteria that must all match for the transfer rule to apply. The `evmAddress`, `evmNetwork`, `solAddress`, and `solNetwork` criteria apply only to onchain transfer targets. The `transferAmount` criterion applies to every transfer target.',
+    example: [
+      {
+        type: 'evmAddress',
+        addresses: ['0x742d35Cc6634C0532925a3b844Bc454e4438f44e'],
+        operator: 'in',
+      },
+      { type: 'transferAmount', currency: 'usd', amount: '10000.00', operator: '<=' },
+    ],
+  })
+  .openapi('TransferCriteria')
+
+const TransferRuleSchema = z
+  .object({
+    action: z
+      .enum(['reject', 'accept'])
+      .openapi({
+        description: 'Whether matching the rule rejects or accepts the transfer.',
+        example: 'accept',
+        'x-enum-varnames': ['TransferRuleActionReject', 'TransferRuleActionAccept'],
+      }),
+    operation: z
+      .literal('transfer')
+      .openapi({
+        description:
+          'The custodial operation to which the rule applies. Transfer rules are accepted only in policies for custodial wallets.',
+        example: 'transfer',
+      }),
+    criteria: TransferCriteriaSchema,
+  })
+  .openapi({
+    'x-audience': 'public',
+    title: 'TransferRule',
+    required: ['action', 'operation', 'criteria'],
+  })
+  .openapi('TransferRule')
+
 type RuleType =
   | z.infer<typeof SignEvmTransactionRuleSchema>
   | z.infer<typeof SendEvmTransactionRuleSchema>
@@ -2516,6 +2638,7 @@ type RuleType =
   | z.infer<typeof SendEndUserSolAssetRuleSchema>
   | z.infer<typeof SendEndUserOperationRuleSchema>
   | z.infer<typeof CreateEndUserEvmSwapRuleSchema>
+  | z.infer<typeof TransferRuleSchema>
 
 const RuleSchema: z.ZodType<RuleType> = z
   .xor([
@@ -2541,9 +2664,38 @@ const RuleSchema: z.ZodType<RuleType> = z
     SendEndUserSolAssetRuleSchema,
     SendEndUserOperationRuleSchema,
     CreateEndUserEvmSwapRuleSchema,
+    TransferRuleSchema,
   ])
   .openapi({
     description: 'A rule that limits the behavior of an account.',
+    discriminator: {
+      propertyName: 'operation',
+      mapping: {
+        signEvmTransaction: '#/components/schemas/SignEvmTransactionRule',
+        sendEvmTransaction: '#/components/schemas/SendEvmTransactionRule',
+        signEvmMessage: '#/components/schemas/SignEvmMessageRule',
+        signEvmTypedData: '#/components/schemas/SignEvmTypedDataRule',
+        signSolTransaction: '#/components/schemas/SignSolTransactionRule',
+        sendSolTransaction: '#/components/schemas/SendSolTransactionRule',
+        signSolMessage: '#/components/schemas/SignSolMessageRule',
+        signEvmHash: '#/components/schemas/SignEvmHashRule',
+        prepareUserOperation: '#/components/schemas/PrepareUserOperationRule',
+        sendUserOperation: '#/components/schemas/SendUserOperationRule',
+        signEndUserEvmTransaction: '#/components/schemas/SignEndUserEvmTransactionRule',
+        sendEndUserEvmTransaction: '#/components/schemas/SendEndUserEvmTransactionRule',
+        signEndUserEvmMessage: '#/components/schemas/SignEndUserEvmMessageRule',
+        signEndUserEvmTypedData: '#/components/schemas/SignEndUserEvmTypedDataRule',
+        signEndUserEvmHash: '#/components/schemas/SignEndUserEvmHashRule',
+        signEndUserSolTransaction: '#/components/schemas/SignEndUserSolTransactionRule',
+        sendEndUserSolTransaction: '#/components/schemas/SendEndUserSolTransactionRule',
+        signEndUserSolMessage: '#/components/schemas/SignEndUserSolMessageRule',
+        sendEndUserEvmAsset: '#/components/schemas/SendEndUserEvmAssetRule',
+        sendEndUserSolAsset: '#/components/schemas/SendEndUserSolAssetRule',
+        sendEndUserOperation: '#/components/schemas/SendEndUserOperationRule',
+        createEndUserEvmSwap: '#/components/schemas/CreateEndUserEvmSwapRule',
+        transfer: '#/components/schemas/TransferRule',
+      },
+    },
     example: {
       action: 'accept',
       operation: 'signEvmTransaction',
@@ -3858,6 +4010,7 @@ const ErrorTypeSchema = z
     'mandate_canceled',
     'mandate_revoked',
     'mandate_invalid_status',
+    'policy_not_applicable',
   ])
   .openapi({
     description:
@@ -3924,6 +4077,8 @@ const ErrorTypeSchema = z
         'This error occurs when authentication fails.\n\n**Steps to resolve:**\n1. Verify your CDP API credentials:\n   - Check that your API key is valid\n   - Check that your Wallet Secret is properly configured\n2. Validate JWT token:\n   - Not expired\n   - Properly signed\n   - Contains required claims\n3. Check request headers:\n   - Authorization header present\n   - X-Wallet-Auth header included when required\n\n**Security note:** Never share your Wallet Secret or API keys.',
       unsupported_tos_language:
         "A submitted Terms of Service acceptance used a `language` that is not published for the referenced `versionId`.\n\n**Steps to resolve:**\n1. Read `Customer.requirements.tos.tosVersions[]` and find the entry whose `versionId` matches your acceptance.\n2. Choose a `language` from that entry's `languages` list (BCP 47 tags).\n3. Retry with `tosAcceptances[].language` set to a supported tag.",
+      policy_violation:
+        "This error occurs when the request violates at least one configured policy. The rejected request is final. Don't resend a rejected request unchanged as it will fail again.\n\n**Steps to resolve:**\n1. Review the policies that apply to the account or project.\n2. Update the policy or the request, then submit a new request with a new idempotency key.",
       policy_in_use:
         'This error occurs when trying to delete a Policy that is currently in use by at least one project or account.\n\n**Steps to resolve:**\n1. Update project or accounts to remove references to the Policy in question.\n2. Retry your delete request.',
       network_not_tradable:
@@ -4070,6 +4225,8 @@ const ErrorTypeSchema = z
         "This error occurs when the mandate's on-chain spending allowance has been\nremoved (`revokedAt` is set, status `revocation_succeeded`).\n\nAuthorization, approve a mandate, and get wallet approval options return this\nwhen `revokedAt` is set, including when `canceledAt` is also set. Get wallet\nrevocation options and revoke a mandate also return this when the allowance\nwas already removed. Cancel a mandate returns this: a fully revoked mandate\ncannot be canceled. Canceling an already-canceled mandate is a no-op and\nreturns the mandate.\n\n**Steps to resolve:**\n1. Create a new mandate if the customer should continue\n2. Do not retry the request against the revoked mandate",
       mandate_invalid_status:
         "This error occurs when the mandate's status does not satisfy the operation,\nand a more specific code does not apply. `errorMessage` names the status the\noperation expected.\n\nCheck the specific codes first: `mandate_canceled`, `mandate_revoked`,\n`mandate_expired`, and `mandate_action_pending`.\n\nApprove a mandate and get wallet approval options require `created` or\n`approval_failed` after those checks. `approval_succeeded`,\n`revocation_failed`, and any other remaining status return this. Authorize a\npayment session requires `approval_succeeded`.\nRevoke a mandate and get wallet revocation options return this when\n`approvedAt` was never set, so no spending allowance exists. That is separate\nfrom `mandate_revoked`, which applies only after `revokedAt` is set.\n\n**Steps to resolve:**\n1. Read `errorMessage` for the status this operation requires\n2. Move the mandate to that status, or create a new mandate",
+      policy_not_applicable:
+        'This error occurs when a policy cannot be applied to the requested resource. For example, applying a policy to an account fails when the policy does not exist, belongs to another Entity, does not have scope `account`, or has no custodial rules.\n\n**Steps to resolve:**\n1. Read `errorMessage` to see which requirement failed.\n2. Fix the policy or choose a resource that supports it, then retry.',
     },
   })
   .openapi('ErrorType')
@@ -4185,6 +4342,40 @@ const CreateAccountRequestSchema = z
   })
   .openapi({ required: [] })
   .openapi('CreateAccountRequest')
+
+const AccountPolicyIdSchema = z
+  .string()
+  .regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/)
+  .openapi({
+    description: 'The ID of an account-scoped policy.',
+    example: '123e4567-e89b-12d3-a456-426614174000',
+  })
+  .openapi('AccountPolicyId')
+
+const AppliedAccountPolicySchema = z
+  .object({ accountId: AccountIdSchema, accountPolicyId: AccountPolicyIdSchema.exactOptional() })
+  .openapi({
+    description:
+      'The policy applied to an account, if any. `accountPolicyId` is omitted when no policy is applied.',
+    required: ['accountId'],
+  })
+  .openapi('AppliedAccountPolicy')
+
+const UpdateAccountPolicyRequestSchema = z
+  .object({ accountPolicyId: AccountPolicyIdSchema })
+  .openapi({
+    description: 'The request body to apply a policy to an account.',
+    required: ['accountPolicyId'],
+  })
+  .openapi('UpdateAccountPolicyRequest')
+
+const AccountPolicySchema = z
+  .object({ accountId: AccountIdSchema, accountPolicyId: AccountPolicyIdSchema })
+  .openapi({
+    description: 'The policy applied to an account.',
+    required: ['accountId', 'accountPolicyId'],
+  })
+  .openapi('AccountPolicy')
 
 const AssetSchema = z
   .string()
@@ -4493,7 +4684,7 @@ const RequirementSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Required tax attestation forms the Customer has not yet completed.\nThis field appears only under the requirement key `taxAttestation`.\nSubmit each `form` back via `taxAttestations[].form` on\n`Update Customer` (or `Create Customer`) together with the other\nfields required for that form to clear the requirement.\n',
+          'Required tax attestation forms the Customer has not yet completed.\nThis field appears only under the requirement key `taxAttestation`.\nSubmit each `form` back via `taxAttestations[].form` on\n`Update Customer` (or `Create Customer`) together with the other\nfields required for that form to clear the requirement.\n\nA recorded form stays valid while the name and taxpayer identification\nnumber it certified stay the same. Changing `firstName`, `lastName`,\nor `fullSsn` afterwards voids it: this requirement returns as `due`\nwith the form listed again and the capabilities in `impact[]` move\nback to `pending` until a new attestation for that form is recorded.\nSending the new attestation in the same update as the change keeps\nthe capabilities active.\n',
         example: ['us_w9'],
       }),
   })
@@ -4751,6 +4942,95 @@ const PhysicalAddressSchema = z
   })
   .openapi('PhysicalAddress')
 
+const CustomerAddressSchema = PhysicalAddressSchema.and(
+  z
+    .object({
+      line1: z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'string') {
+            if ([...val].length > 35) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .exactOptional()
+        .openapi({
+          description:
+            'Number and street. At most 35 characters. Abbreviate a long\nstreet with a postal suffix (`St`, `Ave`, `Blvd`, `Rd`) and\ndrop periods so the unit number still fits.\n',
+        }),
+      line2: z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'string') {
+            if ([...val].length > 35) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .exactOptional()
+        .openapi({
+          description:
+            'Apartment, suite, or other secondary line. At most 35\ncharacters. Abbreviate the same way as `line1`. Omit this\nfield when there is no second line.\n',
+        }),
+      city: z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'string') {
+            if ([...val].length > 40) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .exactOptional()
+        .openapi({ description: 'City or locality. At most 40 characters.\n' }),
+      postCode: z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'string') {
+            if ([...val].length > 16) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .exactOptional()
+        .openapi({ description: 'Postal or ZIP code. At most 16 characters.\n' }),
+      countryCode: z
+        .literal('US')
+        .exactOptional()
+        .openapi({
+          description:
+            'ISO 3166-1 alpha-2 country code. Only US addresses\nare currently supported.\n',
+        }),
+      state: z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'string') {
+            if ([...val].length < 2) {
+              ctx.addIssue({ code: 'custom' })
+            }
+            if ([...val].length > 2) {
+              ctx.addIssue({ code: 'custom' })
+            }
+            if (!new RegExp('^[A-Z]{2}$').test(val)) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .exactOptional()
+        .openapi({
+          description:
+            'Two-letter US state or territory code (`CA`, `DC`, `PR`),\nwithout a country prefix.\n',
+        }),
+    })
+    .openapi({ required: [] }),
+)
+  .openapi({
+    description:
+      'A US customer address. `line1` and `line2` are each at most 35\ncharacters, `city` is at most 40 characters, and `postCode` is at\nmost 16 characters. `state` is a two-letter US state or territory\ncode. Non-US `countryCode` values are rejected with a 400. A value\nover the maximum is rejected, not truncated.\nShorten a long street the way IRS Publication 4164 shortens\nelectronic `AddressLine1Txt` (35 characters). Use a postal suffix\n(`Street` as `St`, `Avenue` as `Ave`, `Boulevard` as `Blvd`, `Road`\nas `Rd`), write a half as `1/2` with no spaces, replace each period\nwith a single space, and do not use two spaces in a row. Do not\nprefix a house, apartment, route, or PO Box number with `No.`,\n`Num`, `#`, or `Number` (`859 Adams Avenue No 7` fits as\n`859 Adams Ave 7`). Keep the apartment, suite, or box number, and\nput it on `line2` when it does not fit on `line1`.\n',
+  })
+  .openapi('CustomerAddress')
+
 const DateOfBirthLenientSchema = z
   .strictObject({
     day: z
@@ -4810,39 +5090,21 @@ const IndividualInputSchema = z
   .strictObject({
     firstName: z
       .string()
+      .max(60)
       .exactOptional()
-      .openapi({ description: 'First name (given name).', example: 'Jane' }),
+      .openapi({ description: 'First name (given name). At most 60 characters.', example: 'Jane' }),
     lastName: z
       .string()
-      .exactOptional()
-      .openapi({ description: 'Last name (family name/surname).', example: 'Doe' }),
-    address: PhysicalAddressSchema.and(
-      z
-        .object({
-          countryCode: z
-            .literal('US')
-            .exactOptional()
-            .openapi({
-              description:
-                'ISO 3166-1 alpha-2 country code. Only US addresses\nare currently supported.\n',
-            }),
-          state: z
-            .string()
-            .regex(/^[A-Z]{2}$/)
-            .exactOptional()
-            .openapi({
-              description:
-                'Two-letter US state or territory code (`CA`, `DC`, `PR`),\nwithout a country prefix.\n',
-              example: 'CA',
-            }),
-        })
-        .openapi({ required: [] }),
-    )
+      .max(60)
       .exactOptional()
       .openapi({
-        description:
-          'Primary residential address. Only US addresses are currently\nsupported. Non-US `countryCode` values are rejected with a 400.\n',
+        description: 'Last name (family name/surname). At most 60 characters.',
+        example: 'Doe',
       }),
+    address: CustomerAddressSchema.exactOptional().openapi({
+      description:
+        'Primary residential address. Only US addresses are currently\nsupported. Non-US `countryCode` values are rejected with a 400.\n`line1` and `line2` are each at most 35 characters, `city` at\nmost 40, and `postCode` at most 16. Abbreviate a long street\nas described on `CustomerAddress`.\n',
+    }),
     ssnLast4: z
       .string()
       .regex(/^[0-9]{4}$/)
@@ -5073,7 +5335,7 @@ const TaxAttestationSchema = z
   .xor([UsW9AttestationSchema])
   .openapi({
     description:
-      'A single tax attestation recorded for a Customer. Submit one entry per\nrequired form listed in `Customer.requirements.taxAttestation.taxForms[]`\n(returned on `Get Customer`, `Create Customer`, and `Update Customer`\nwhenever a `taxAttestation` requirement is unsatisfied). The `form` field\nselects the variant and determines which additional fields are required.\n',
+      "A single tax attestation recorded for a Customer. Submit one entry per\nrequired form listed in `Customer.requirements.taxAttestation.taxForms[]`\n(returned on `Get Customer`, `Create Customer`, and `Update Customer`\nwhenever a `taxAttestation` requirement is unsatisfied). The `form` field\nselects the variant and determines which additional fields are required.\n\nAn attestation certifies the customer's name and taxpayer identification\nnumber as they are at submission. If `firstName`, `lastName`, or `fullSsn`\nchanges later, the attestation is voided and the `taxAttestation`\nrequirement returns until a new one for the same `form` is submitted;\ninclude it in the same update as the change to avoid an interruption.\n",
     discriminator: {
       propertyName: 'form',
       mapping: { us_w9: '#/components/schemas/UsW9Attestation' },
@@ -5201,6 +5463,7 @@ const PaymentNetworkSchema = z
     'solana',
     'arbitrum',
     'optimism',
+    'polygon',
     'monad',
     'sui',
     'avacchain',
@@ -5251,6 +5514,15 @@ const DepositDestinationTargetAccountSchema = z
   })
   .openapi('DepositDestinationTargetAccount')
 
+const DestinationTagSchema = z
+  .string()
+  .openapi({
+    description:
+      'The destination tag of the onchain address. Destination tags are used by certain networks\n(primarily XRP/Ripple) to identify specific recipients when multiple users share a single address.\nThe tag ensures funds are credited to the correct account within the shared address.\n\nExamples by network:\n- XRP/Ripple: Numeric values like "1234567890" or "123456"\n- Stellar (XLM): Memos which can be text, ID, or hash format\n\nNote: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags.\n',
+    example: '1234567890',
+  })
+  .openapi('DestinationTag')
+
 const OnchainAddressSchema = z
   .object({
     address: BlockchainAddressSchema.openapi({
@@ -5258,16 +5530,10 @@ const OnchainAddressSchema = z
         'The onchain crypto address of the recipient.\n\nExamples:\n- EVM address: 0xabc1234567890abcdef1234567890abcdef123456\n- Solana address: HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT\n- XRP address: rhccc5p23aKiCGFcEqqnjEfLRZ6xEvfy3s\n',
     }),
     network: PaymentNetworkSchema,
-    destinationTag: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The destination tag of the onchain address. Destination tags are used by certain networks\n(primarily XRP/Ripple) to identify specific recipients when multiple users share a single address.\nThe tag ensures funds are credited to the correct account within the shared address.\n\nExamples by network:\n- XRP/Ripple: Numeric values like "1234567890" or "123456"\n- Stellar (XLM): Memos which can be text, ID, or hash format\n\nNote: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags.\n',
-      }),
+    destinationTag: DestinationTagSchema.exactOptional(),
     asset: AssetSchema.openapi({
       description:
-        'Asset symbol of the payment received by the recipient. Supported values are `usdc` and `eurc`.',
+        'Asset symbol of the payment received by the recipient.\n\n- Supported: `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`.\n',
       example: 'usdc',
     }),
   })
@@ -5671,7 +5937,8 @@ const TransfersAccountSchema = z
   .object({
     accountId: AccountIdSchema.openapi({ description: 'The ID of the Account.' }),
     asset: AssetSchema.openapi({
-      description: 'The asset symbol. Supported values are `usdc`, `eurc`, `usd`, and `eur`.',
+      description:
+        'The asset symbol. Supported values are `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`, `usd`, and `eur`.',
       example: 'usdc',
     }),
   })
@@ -5772,7 +6039,7 @@ const FedwireDepositSourceSchema = z
       .max(22)
       .openapi({
         description:
-          'The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message.',
+          'The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message. Returned empty for entity Fedwire deposits.',
         example: '20240101MMQFMP2P000001',
       }),
     accountNumber: z
@@ -5780,14 +6047,16 @@ const FedwireDepositSourceSchema = z
       .min(4)
       .max(17)
       .openapi({
-        description: "The originator's bank account number. Masked on webhook payloads.",
+        description:
+          "The originator's bank account number. Masked on webhook payloads. Returned empty for entity Fedwire deposits.",
         example: '89770098',
       }),
     originatorName: z
       .string()
       .max(35)
       .openapi({
-        description: 'The name of the originator. Masked on webhook payloads.',
+        description:
+          'The name of the originator. Masked on webhook payloads. Returned empty for entity Fedwire deposits.',
         example: 'Acme Corp',
       }),
     originatorToBeneficiary: z
@@ -5796,7 +6065,7 @@ const FedwireDepositSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads.',
+          'The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads. May be absent for entity Fedwire deposits.',
         example: ['Invoice 1234', 'Payment for services rendered'],
       }),
   })
@@ -5804,7 +6073,7 @@ const FedwireDepositSourceSchema = z
     'x-audience': 'public',
     title: 'Fedwire Deposit Source',
     description:
-      'The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination.',
+      'The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination. Sender details (`omad`, `accountNumber`, `originatorName`, and `originatorToBeneficiary`) are not captured for entity-owned Fedwire deposits: the first three are returned empty and `originatorToBeneficiary` may be absent. Match those deposits by deposit destination and reference code rather than by sender.',
     required: ['currency', 'omad', 'accountNumber', 'originatorName'],
     example: {
       currency: 'usd',
@@ -5969,6 +6238,89 @@ const TransferEstimateSchema = z
   })
   .openapi('TransferEstimate')
 
+const TransferFailureCodeSchema = z
+  .enum([
+    'risk_review_rejected',
+    'insufficient_balance',
+    'quote_validation_failed',
+    'validation_failed',
+    'timeout',
+    'reversed',
+    'provider_error',
+    'internal_error',
+    'capability_rejected',
+    'generic_failure',
+  ])
+  .openapi({
+    'x-audience': 'public',
+    description:
+      'A stable, machine-readable code indicating why the transfer reached the terminal `failed` state. New values may be added over time, so clients should tolerate an unrecognized value by falling back to `failureMessage`. See the [failures reference](https://docs.cdp.coinbase.com/api-reference/v2/failures#transfers) for per-code detail, including retry guidance.',
+    example: 'insufficient_balance',
+    'x-enum-descriptions': [
+      'A risk or compliance review rejected the transfer.',
+      'The source account did not have sufficient balance to complete the transfer at execution time.',
+      "The transfer's quote failed re-validation at execution time, for example because market conditions changed.",
+      'A business validation rule failed during execution.',
+      'The transfer timed out waiting for a downstream step to complete within the allotted completion window, and is now terminally `failed`.',
+      'The funding deposit backing this transfer was reversed (for example, an ACH return or chargeback) before the transfer completed.',
+      'A downstream payment provider or rail failed the transfer for a non-retryable reason not otherwise categorized.',
+      'An internal orchestration error caused the failure.',
+      'The account is not permitted to move money this way (for example, a restricted account); retrying the same request will keep failing until the restriction is lifted.',
+      'The transfer failed for a reason that has not been categorized into a specific failure code. Consult `failureMessage` for detail.',
+    ],
+    'x-failure-instructions': {
+      risk_review_rejected:
+        'A risk or compliance review rejected the transfer.\n\n**Steps to resolve:**\n1. The transfer will not complete as submitted; do not retry it unchanged.\n2. Contact CDP support with the `transferId` if you believe this was rejected in error.\n\n**Retryable:** No.',
+      insufficient_balance:
+        'The source account did not have sufficient balance to complete the transfer at execution time, even though it passed validation at creation.\n\n**Steps to resolve:**\n1. Confirm the current balance of the source account.\n2. Once funded, create a new transfer — the failed transfer itself cannot be re-executed.\n\n**Retryable:** No, not until the source account is funded, and only via a new transfer.',
+      quote_validation_failed:
+        "The transfer's quote failed re-validation at execution time, for example because market conditions changed between quoting and execution.\n\n**Steps to resolve:**\n1. Create a new transfer to obtain a fresh quote.\n2. Execute the new transfer promptly, before it expires.\n\n**Retryable:** No, create a new transfer instead of retrying this one.",
+      validation_failed:
+        'A generic business validation rule failed during execution.\n\n**Steps to resolve:**\n1. Review `failureMessage` for the specific rule that failed.\n2. Contact CDP support with the `transferId` if the cause is unclear.\n\n**Retryable:** Depends on the underlying rule; see `failureMessage`.',
+      timeout:
+        'The transfer timed out waiting for a downstream step to complete within the allotted completion window. This is a terminal state: the transfer will not resolve asynchronously once it has reached `failed` with this code.\n\n**Steps to resolve:**\n1. Treat the transfer as terminally failed; it will not transition out of `failed`.\n2. Create a new transfer if you still want to move the funds.\n\n**Retryable:** No, this transfer is terminal; create a new transfer instead of retrying this one.',
+      reversed:
+        'The funding deposit backing this transfer was reversed (for example, an ACH return or chargeback) before the transfer completed.\n\n**Steps to resolve:**\n1. Resupply the source funds through a new, valid deposit.\n2. Create a new transfer once funds are confirmed.\n\n**Retryable:** No, until the source funds are resupplied.',
+      provider_error:
+        'A downstream payment provider or rail failed the transfer for a non-retryable reason not otherwise categorized.\n\n**Steps to resolve:**\n1. Contact CDP support with the `transferId` and `failureMessage`.\n\n**Retryable:** No, unless CDP support indicates otherwise for this specific case.',
+      internal_error:
+        'An internal orchestration error caused the failure. This is not a fault in your request.\n\n**Steps to resolve:**\n1. Create a new transfer.\n2. Contact CDP support with the `transferId` if the error persists.\n\n**Retryable:** No, this transfer is terminal; create a new transfer instead of retrying this one.',
+      capability_rejected:
+        'The account is not permitted to move money this way, for example because it is restricted.\n\n**Steps to resolve:**\n1. Resolve the underlying restriction before attempting another transfer.\n2. Contact CDP support if you believe the restriction is incorrect.\n\n**Retryable:** No, until the restriction is lifted.',
+      generic_failure:
+        'The transfer failed for a reason that has not been categorized into a specific failure code. This is the catch-all used when no more specific `failureCode` applies; `failureMessage` carries the available detail.\n\n**Steps to resolve:**\n1. Read `failureMessage` for the specific reason.\n2. Contact CDP support with the `transferId` and `failureMessage` if the cause is unclear.\n\n**Retryable:** No. Do not retry the same transfer; if `failureMessage` indicates a transient cause, create a new transfer instead.',
+    },
+  })
+  .openapi('TransferFailureCode')
+
+const TransferFailureDetailsSchema = z
+  .object({
+    failureCode: TransferFailureCodeSchema,
+    failureMessage: z
+      .string()
+      .openapi({
+        description: 'A human-readable description of why the transfer failed.',
+        example: 'Insufficient balance to complete this transfer.',
+      }),
+    failureLink: UrlSchema.openapi({
+      description:
+        'A link to documentation with detail on this `failureCode`, including cause, resolution steps, and retry guidance.',
+      example: 'https://docs.cdp.coinbase.com/api-reference/v2/failures#insufficient_balance',
+    }),
+  })
+  .openapi({
+    'x-audience': 'public',
+    description:
+      'Structured, machine-readable information about why a transfer failed. Always present when `status` is `failed` (a `generic_failure` code is used when no more specific code applies), and omitted otherwise.',
+    required: ['failureCode', 'failureMessage', 'failureLink'],
+    example: {
+      failureCode: 'insufficient_balance',
+      failureMessage: 'Insufficient balance to complete this transfer.',
+      failureLink: 'https://docs.cdp.coinbase.com/api-reference/v2/failures#insufficient_balance',
+    },
+  })
+  .openapi('TransferFailureDetails')
+
 const DepositDestinationReferenceSchema = z
   .object({ id: DepositDestinationIdSchema })
   .openapi({
@@ -6117,6 +6469,10 @@ const TransferSchema = z
           'The reason for failure, if the transfer failed. Only present when status is `failed`.',
         example: 'Insufficient balance to complete this transfer.',
       }),
+    failureDetails: TransferFailureDetailsSchema.exactOptional().openapi({
+      description:
+        'Structured, machine-readable failure information. Always present when status is `failed` (a `generic_failure` code is used when no more specific code applies), and omitted otherwise. Prefer this over the free-text `failureReason` for programmatic error handling.',
+    }),
     expiresAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
@@ -6194,10 +6550,71 @@ const IsIntermediarySchema = z
   .boolean()
   .openapi({
     description:
-      "Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.\n\n**Background:**\n\nThe Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.\n\n**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).\n\n**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.\n\n**Impact on required fields:**\n\nWhen `isIntermediary` is `true`, you must provide the `originator` object with the following details:\n- The originator's (i.e. your end customer's) name\n- The originator's address\n- Your organization's VASP information (`virtualAssetServiceProvider` object with `identifier`, `name`, and `address`)\n\nIn certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.\n",
+      "Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.\n\n**Background:**\n\nThe Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.\n\n**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).\n\n**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.\n\n**Impact on required fields:**\n\nWhen `isIntermediary` is `true`, you must provide the `originator` object with the following details:\n- The originator's (i.e. your end customer's) name\n- The originator's address\n- The originating institution (`financialServiceProvider` object with `name`, `address`, and `identifier`)\n- The originator's `accountNumber` at that institution when the originator is not directly custodied; omit otherwise\n\nIn certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.\n",
     example: true,
   })
   .openapi('IsIntermediary')
+
+const FinancialServiceProviderIdentifierSchema = z
+  .object({
+    type: z
+      .enum(['registry_id', 'lei'])
+      .openapi({
+        description:
+          'The identifier scheme used by `value`. Accepted schemes depend on the party; see the `financialServiceProvider` property on each party.',
+        'x-enum-descriptions': [
+          'Registry ID of a registered counterparty VASP. `value` must be a UUID.',
+          'ISO 17442 Legal Entity Identifier (LEI) of an institution that is not a registered VASP. `value` must be 20 characters: 18 uppercase letters or digits followed by 2 check digits.',
+        ],
+      }),
+    value: z
+      .string()
+      .openapi({
+        description:
+          'The identifier value, in the scheme declared by `type`: a UUID for `registry_id`, or a 20-character ISO 17442 LEI for `lei`.',
+        example: '5493001KJTIIGC8Y1R17',
+      }),
+  })
+  .openapi({
+    'x-audience': 'public',
+    description:
+      'Identifier for a financial service provider. The scheme in `type` determines how `value` is interpreted and validated.',
+    required: ['type', 'value'],
+    example: { type: 'lei', value: '5493001KJTIIGC8Y1R17' },
+  })
+  .openapi('FinancialServiceProviderIdentifier')
+
+const FinancialServiceProviderSchema = z
+  .object({
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Display name of the financial service provider.',
+        example: 'Fidelity Digital Asset Services, LLC',
+      }),
+    identifier: FinancialServiceProviderIdentifierSchema.exactOptional(),
+    address: PhysicalAddressSchema.exactOptional(),
+  })
+  .openapi({
+    'x-audience': 'public',
+    description:
+      "A financial service provider associated with a travel rule party: the institution that holds the party's account and moves funds on their behalf. Use this instead of the deprecated `financialInstitution` and `virtualAssetServiceProvider` inputs.",
+    example: {
+      name: 'Fidelity Digital Asset Services, LLC',
+      identifier: { type: 'lei', value: '5493001KJTIIGC8Y1R17' },
+      address: {
+        line1: '123 Market St',
+        line2: 'Suite 400',
+        city: 'San Francisco',
+        state: 'California',
+        postCode: '94105',
+        countryCode: 'US',
+      },
+    },
+    required: [],
+  })
+  .openapi('FinancialServiceProvider')
 
 const TravelRulePartySchema = z
   .object({
@@ -6209,7 +6626,21 @@ const TravelRulePartySchema = z
     financialInstitution: z
       .string()
       .exactOptional()
-      .openapi({ description: 'Name of the financial institution.', example: 'PayPal, Inc.' }),
+      .openapi({
+        deprecated: true,
+        description:
+          'Name of the financial institution.\n\n> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted\n> for backward compatibility; no removal date has been announced. Replacement:\n> `financialServiceProvider.name` with a typed `identifier` — `registry_id` on\n> the beneficiary, `registry_id` or `lei` on the intermediary send originator.\n> Do not send both fields for the same party.',
+        example: 'PayPal, Inc.',
+      }),
+    financialServiceProvider: FinancialServiceProviderSchema.exactOptional().openapi({
+      'x-audience': 'public',
+      description:
+        'Structured financial service provider for this party. On the beneficiary, `identifier.type` must be `registry_id`. On the originator, either `registry_id` or `lei` is accepted, and only when `isIntermediary` is true.',
+      example: {
+        name: 'Fidelity Digital Asset Services, LLC',
+        identifier: { type: 'registry_id', value: '3f2504e0-4f89-41d3-9a0c-0305e82c3301' },
+      },
+    }),
   })
   .openapi({
     description:
@@ -6260,6 +6691,15 @@ const DateOfBirthSchema = z
 const TravelRuleOriginatorSchema = TravelRulePartySchema.and(
   z
     .object({
+      accountNumber: z
+        .string()
+        .exactOptional()
+        .openapi({
+          'x-audience': 'public',
+          description:
+            "The originator's account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.",
+          example: '123456789',
+        }),
       virtualAssetServiceProvider: z
         .object({
           identifier: z
@@ -6267,7 +6707,7 @@ const TravelRuleOriginatorSchema = TravelRulePartySchema.and(
             .exactOptional()
             .openapi({
               description:
-                'The Legal Entity Identifier of the originating Virtual Asset Service Provider (VASP).',
+                'Identifier of the originating Virtual Asset Service Provider (VASP), passed through as provided.',
               example: '5493001KJTIIGC8Y1R17',
             }),
           name: z
@@ -6283,8 +6723,9 @@ const TravelRuleOriginatorSchema = TravelRulePartySchema.and(
         })
         .exactOptional()
         .openapi({
+          deprecated: true,
           description:
-            'Information about the originating Virtual Asset Service Provider (VASP) that handles cryptocurrency or other virtual assets on behalf of customers.',
+            'Information about the originating Virtual Asset Service Provider (VASP) that\nhandles cryptocurrency or other virtual assets on behalf of customers.\n\n> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted\n> for backward compatibility; no removal date has been announced. Replacement:\n> `financialServiceProvider` with the same `name` and `address` and a typed\n> `identifier`. This party, the intermediary send originator, accepts\n> `identifier.type` of `registry_id` (a UUID) or `lei`. The legacy `identifier`\n> string is passed through unchanged and is not converted into a typed\n> identifier. Do not send this field and `financialServiceProvider` for the\n> same party.',
           required: [],
         }),
       personalId: z
@@ -6358,10 +6799,10 @@ const TravelRuleSchema = z
           postCode: '94105',
           countryCode: 'US',
         },
-        financialInstitution: 'PayPal, Inc.',
-        virtualAssetServiceProvider: {
-          identifier: '5493001KJTIIGC8Y1R17',
+        accountNumber: '123456789',
+        financialServiceProvider: {
           name: 'Fidelity Digital Asset Services, LLC',
+          identifier: { type: 'lei', value: '5493001KJTIIGC8Y1R17' },
           address: {
             line1: '123 Market St',
             line2: 'Suite 400',
@@ -6378,6 +6819,10 @@ const TravelRuleSchema = z
         name: 'Jane Smith',
         address: { line1: '456 Oak Ave', city: 'Paris', postCode: '75001', countryCode: 'FR' },
         walletType: 'custodial',
+        financialServiceProvider: {
+          name: 'Example Beneficiary VASP',
+          identifier: { type: 'registry_id', value: '3f2504e0-4f89-41d3-9a0c-0305e82c3301' },
+        },
       },
     },
     required: [],
@@ -6395,7 +6840,7 @@ const TransferRequestSchema = z
     }),
     asset: AssetSchema.openapi({
       description:
-        'The symbol of the asset for the amount. This must be one of the assets of the source or target.',
+        'The symbol of the asset for the amount. It must match the asset of the source when `amountType` is `source` (the default), or the asset of the target when `amountType` is `target`.',
       example: 'usd',
     }),
     amountType: z
@@ -6457,7 +6902,7 @@ const DepositTravelRuleVaspSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The Legal Entity Identifier (LEI) of the Virtual Asset Service Provider (VASP).',
+          'Identifier of the Virtual Asset Service Provider (VASP), passed through as provided.',
         example: '5493001KJTIIGC8Y1R17',
       }),
     name: z
@@ -6469,8 +6914,9 @@ const DepositTravelRuleVaspSchema = z
       }),
   })
   .openapi({
+    deprecated: true,
     description:
-      'Information about the Virtual Asset Service Provider (VASP) for a deposit travel rule submission.',
+      'Information about the Virtual Asset Service Provider (VASP) for a deposit\ntravel rule submission.\n\n> **Deprecation Notice:** Superseded by\n> `DepositTravelRuleOriginator.financialServiceProvider`. Accepted for backward\n> compatibility; no removal date has been announced. The deposit originator\n> accepts `identifier.type: registry_id` only, as a UUID; `lei` is rejected. The\n> legacy `identifier` string is passed through unchanged and is not a substitute\n> for a registry ID. Do not send this field and `financialServiceProvider` for the\n> same party.',
     example: { identifier: '5493001KJTIIGC8Y1R17', name: 'Fidelity Digital Asset Services, LLC' },
     required: [],
   })
@@ -6478,6 +6924,15 @@ const DepositTravelRuleVaspSchema = z
 
 const DepositTravelRuleOriginatorSchema = z
   .object({
+    accountNumber: z
+      .string()
+      .exactOptional()
+      .openapi({
+        'x-audience': 'public',
+        description:
+          "The originator's account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.",
+        example: '123456789',
+      }),
     name: z
       .string()
       .exactOptional()
@@ -6486,8 +6941,22 @@ const DepositTravelRuleOriginatorSchema = z
     financialInstitution: z
       .string()
       .exactOptional()
-      .openapi({ description: 'Name of the financial institution.', example: 'PayPal, Inc.' }),
+      .openapi({
+        deprecated: true,
+        description:
+          'Name of the financial institution.\n\n> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted\n> for backward compatibility; no removal date has been announced. Replacement:\n> `financialServiceProvider.name` with `identifier.type: registry_id`. Do not\n> send both fields for the same party.',
+        example: 'PayPal, Inc.',
+      }),
     virtualAssetServiceProvider: DepositTravelRuleVaspSchema.exactOptional(),
+    financialServiceProvider: FinancialServiceProviderSchema.exactOptional().openapi({
+      'x-audience': 'public',
+      description:
+        'Structured financial service provider for the originator. `identifier.type` must be `registry_id`; `lei` is not accepted on deposit submissions.',
+      example: {
+        name: 'Fidelity Digital Asset Services, LLC',
+        identifier: { type: 'registry_id', value: '3f2504e0-4f89-41d3-9a0c-0305e82c3301' },
+      },
+    }),
     personalId: z
       .string()
       .exactOptional()
@@ -6522,10 +6991,10 @@ const DepositTravelRuleOriginatorSchema = z
         postCode: '94105',
         countryCode: 'US',
       },
-      financialInstitution: 'PayPal, Inc.',
-      virtualAssetServiceProvider: {
-        identifier: '5493001KJTIIGC8Y1R17',
+      accountNumber: '123456789',
+      financialServiceProvider: {
         name: 'Fidelity Digital Asset Services, LLC',
+        identifier: { type: 'registry_id', value: '3f2504e0-4f89-41d3-9a0c-0305e82c3301' },
       },
       personalId: '123-45-6789',
       dateOfBirth: { day: '15', month: '08', year: '1990' },
@@ -6591,10 +7060,10 @@ const DepositTravelRuleRequestSchema = z
           postCode: '94105',
           countryCode: 'US',
         },
-        financialInstitution: 'PayPal, Inc.',
-        virtualAssetServiceProvider: {
-          identifier: '5493001KJTIIGC8Y1R17',
+        accountNumber: '123456789',
+        financialServiceProvider: {
           name: 'Fidelity Digital Asset Services, LLC',
+          identifier: { type: 'registry_id', value: '3f2504e0-4f89-41d3-9a0c-0305e82c3301' },
         },
         personalId: '123-45-6789',
         dateOfBirth: { day: '15', month: '08', year: '1990' },
@@ -7289,9 +7758,36 @@ const RefundWalletSchema = z
   })
   .openapi('RefundWallet')
 
+const RefundCoinbaseSchema = z
+  .object({
+    coinbaseUserId: z
+      .string()
+      .openapi({
+        description: 'The unique identifier of the Coinbase retail account.',
+        example: 'coinbase_user_abc123',
+      }),
+    asset: AssetSchema.openapi({
+      description: 'The asset to refund. Currently only `usdc` is supported.',
+      example: 'usdc',
+    }),
+  })
+  .openapi({
+    title: 'Refund Coinbase',
+    description:
+      "The merchant's Coinbase retail account the refund is paid from, identified by `coinbaseUserId`.",
+    required: ['coinbaseUserId', 'asset'],
+    example: { coinbaseUserId: 'coinbase_user_abc123', asset: 'usdc' },
+  })
+  .openapi('RefundCoinbase')
+
 const RefundSourceSchema = z
-  .xor([TransfersAccountSchema, RefundWalletSchema])
-  .openapi({ description: 'The source from which a refund is funded.' })
+  .xor([TransfersAccountSchema, RefundWalletSchema, RefundCoinbaseSchema])
+  .openapi({
+    'x-oneof-no-discriminator':
+      'Field-presence union: each variant is identified by its own required field; the variants share no discriminator property.',
+    description:
+      'The source from which a refund is funded: a CDP account (`accountId`), an onchain address (`address`), or a Coinbase retail account (`coinbaseUserId`).',
+  })
   .openapi('RefundSource')
 
 const RefundSchema = z
@@ -7306,7 +7802,7 @@ const RefundSchema = z
     }),
     source: RefundSourceSchema.exactOptional().openapi({
       description:
-        'The source from which the refund is funded. Can be a CDP account or an onchain address.',
+        'The source from which the refund is funded. Can be a CDP account, an onchain address, or a Coinbase retail account.',
       example: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usdc' },
     }),
     status: PaymentActionStatusSchema.exactOptional().openapi({
@@ -8458,13 +8954,14 @@ const IneligibleWalletAuthorizationAddressSchema = z
       example: '0xDeF9876543210FeDcBa9876543210FedcBa987654',
     }),
     code: z
-      .enum(['insufficient_funds', 'superseded_by_preferred_option'])
+      .enum(['insufficient_funds', 'superseded_by_preferred_option', 'option_unavailable'])
       .openapi({
         description:
           'A machine-readable code indicating why this address has no eligible authorization option. The enum is closed — any value the server returns must be listed below. Adding a new code is a deliberate, coordinated API change; clients receiving an undocumented value should treat it as a server violating the spec.',
         'x-enum-descriptions': [
           'The address does not hold enough of the session asset on a supported source network to cover the session amount.',
           'The address was superseded because a preferred funding option was selected instead.',
+          'The address holds enough funds on a supported source network, but no quote could be issued for that funding route, for example because the quote rejected the amount. Only the preferred funding route is quoted, so the address is not retried on another funded network. Retrying later, or with a different `network` filter or amount, can succeed.',
         ],
         example: 'insufficient_funds',
       }),
@@ -8480,7 +8977,7 @@ const IneligibleWalletAuthorizationAddressSchema = z
       .exactOptional()
       .openapi({
         description:
-          "The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array.",
+          "The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array. Absent for every other `code`. For `option_unavailable` the address already holds enough funds. For `superseded_by_preferred_option` another option was preferred.",
         example: [
           { asset: 'usdc', network: 'base', currentBalance: '0.40', requiredBalance: '1.00' },
           { asset: 'usdc', network: 'ethereum', currentBalance: '0.00', requiredBalance: '1.00' },
@@ -8776,7 +9273,7 @@ const CreateRefundRequestSchema = z
   .object({
     source: RefundSourceSchema.openapi({
       description:
-        'The source from which to fund the refund. Can be a CDP account or an onchain address.',
+        'The source from which to fund the refund. Can be a CDP account, an onchain address, or a Coinbase retail account.',
       example: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usdc' },
     }),
     amount: z
@@ -11566,6 +12063,240 @@ const PaymasterContextSchema = z
   })
   .openapi('PaymasterContext')
 
+const VaultIdSchema = z
+  .string()
+  .regex(/^vault_[a-f0-9-]{36}$/)
+  .openapi({
+    description:
+      'The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.',
+    example: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+  })
+  .openapi('VaultId')
+
+const LendNetworkSchema = z
+  .literal('base')
+  .openapi({
+    description: 'The network on which the lend resource (catalog vault or vault) is deployed.',
+    example: 'base',
+  })
+  .openapi('LendNetwork')
+
+const LendPositionSchema = z
+  .object({
+    vaultId: VaultIdSchema,
+    network: LendNetworkSchema,
+    underlyingAsset: AssetSchema.openapi({
+      description: "The symbol of the vault's underlying asset.",
+      example: 'usdc',
+    }),
+    vaultShares: NonNegativeDecimalSchema.openapi({
+      description: "The account's vault share balance in standard units of the share token.",
+      example: '1',
+    }),
+    assetBalance: NonNegativeDecimalSchema.openapi({
+      description:
+        'The current underlying asset value of the shares, in standard units of underlyingAsset.',
+      example: '1.025',
+    }),
+  })
+  .openapi({
+    description: "An account's current share balance and underlying asset value in a lend vault.",
+    required: ['vaultId', 'network', 'underlyingAsset', 'vaultShares', 'assetBalance'],
+  })
+  .openapi('LendPosition')
+
+const VaultDepositAmountSchema = PositiveDecimalSchema.openapi({
+  description:
+    'The amount of the vault\'s underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).',
+  example: '25.50',
+}).openapi('VaultDepositAmount')
+
+const VaultDepositReceiverSchema = (() => {
+  const Schema = BlockchainAddressSchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'string') {
+        if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+  .openapi({
+    description:
+      'The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.',
+    example: '0x1234567890123456789012345678901234567890',
+  })
+  .openapi('VaultDepositReceiver')
+
+const VaultDepositRequestSchema = z
+  .object({
+    vaultId: VaultIdSchema.exactOptional(),
+    amount: VaultDepositAmountSchema.exactOptional(),
+    receiver: VaultDepositReceiverSchema.exactOptional(),
+    walletSecretId: z
+      .string()
+      .regex(/^[a-zA-Z0-9-]{1,100}$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.',
+        example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+      }),
+  })
+  .openapi({
+    description:
+      'Fields shared by vault deposit requests. Composed into `EoaVaultDepositRequest` and `SmartAccountVaultDepositRequest`,  which add their account-specific fields on top.',
+    required: [],
+  })
+  .openapi('VaultDepositRequest')
+
+const VaultDepositMaxSlippageBpsSchema = z
+  .int()
+  .min(0)
+  .max(9999)
+  .openapi({
+    description:
+      "The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.",
+    example: 100,
+  })
+  .openapi('VaultDepositMaxSlippageBps')
+
+const EoaVaultDepositRequestSchema = VaultDepositRequestSchema.and(
+  z
+    .object({ maxSlippageBps: VaultDepositMaxSlippageBpsSchema.exactOptional() })
+    .openapi({
+      description:
+        "A request to deposit the vault's underlying asset (e.g. USDC) into a vault from an end user's EVM account (EOA). The end user signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction.",
+      example: {
+        vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+        amount: '25.50',
+        walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+      },
+      required: [],
+    }),
+).openapi('EoaVaultDepositRequest')
+
+const EoaVaultDepositResponseSchema = z
+  .object({
+    transactionHash: z
+      .string()
+      .regex(/^0x[0-9a-fA-F]{64}$/)
+      .openapi({
+        description: 'The hash of the broadcast deposit transaction, as a 0x-prefixed hex string.',
+        example: '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
+      }),
+  })
+  .openapi({
+    description: 'The result of a vault deposit from an EOA after broadcast.',
+    required: ['transactionHash'],
+  })
+  .openapi('EoaVaultDepositResponse')
+
+const VaultWithdrawAmountSchema = PositiveDecimalSchema.openapi({
+  description:
+    'The amount of the vault\'s underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.',
+  example: '25.50',
+}).openapi('VaultWithdrawAmount')
+
+const VaultWithdrawAllSchema = z
+  .boolean()
+  .openapi({
+    description:
+      "Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.",
+    example: true,
+  })
+  .openapi('VaultWithdrawAll')
+
+const VaultWithdrawReceiverSchema = (() => {
+  const Schema = BlockchainAddressSchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'string') {
+        if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+  .openapi({
+    description:
+      'The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.',
+    example: '0x1234567890123456789012345678901234567890',
+  })
+  .openapi('VaultWithdrawReceiver')
+
+const VaultWithdrawMaxSlippageBpsSchema = z
+  .int()
+  .min(0)
+  .max(9999)
+  .openapi({
+    description:
+      'The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.',
+    example: 100,
+  })
+  .openapi('VaultWithdrawMaxSlippageBps')
+
+const VaultWithdrawRequestSchema = z
+  .object({
+    vaultId: VaultIdSchema,
+    amount: VaultWithdrawAmountSchema.exactOptional(),
+    withdrawAll: VaultWithdrawAllSchema.exactOptional(),
+    receiver: VaultWithdrawReceiverSchema.exactOptional(),
+    maxSlippageBps: VaultWithdrawMaxSlippageBpsSchema.exactOptional(),
+    walletSecretId: z
+      .string()
+      .regex(/^[a-zA-Z0-9-]{1,100}$/)
+      .exactOptional()
+      .openapi({
+        description:
+          'The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.',
+        example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+      }),
+  })
+  .openapi({
+    description:
+      'Fields shared by vault withdrawal requests. Composed into `EoaVaultWithdrawRequest` and `SmartAccountVaultWithdrawRequest`, which add their account-specific fields on top.\nProvide either `amount` or `withdrawAll: true`. `withdrawAll: false` is treated as omitted. Requests that set both `amount` and `withdrawAll: true`, or neither, are rejected with `invalid_request`.',
+    required: ['vaultId'],
+  })
+  .openapi('VaultWithdrawRequest')
+
+const EoaVaultWithdrawRequestSchema = VaultWithdrawRequestSchema.openapi({
+  description:
+    "A request to withdraw the vault's underlying asset (e.g. USDC) from a vault position held by an end user's EVM account. The end user signs an EIP-2612 permit over their vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction.",
+  example: {
+    vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+    amount: '25.50',
+    maxSlippageBps: 100,
+    walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+  },
+}).openapi('EoaVaultWithdrawRequest')
+
+const EoaVaultWithdrawResponseSchema = z
+  .object({
+    transactionHash: z
+      .string()
+      .regex(/^0x[0-9a-fA-F]{64}$/)
+      .openapi({
+        description:
+          'The hash of the broadcast withdrawal transaction, as a 0x-prefixed hex string.',
+        example: '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
+      }),
+  })
+  .openapi({
+    description: 'The result of a vault withdrawal from an EOA after broadcast.',
+    required: ['transactionHash'],
+  })
+  .openapi('EoaVaultWithdrawResponse')
+
 const RevokeDelegationRequestSchema = z
   .object({
     walletSecretId: z
@@ -12182,6 +12913,110 @@ const CloseBorrowPositionRequestSchema = z
   })
   .openapi('CloseBorrowPositionRequest')
 
+const VaultDepositUseCdpPaymasterSchema = z
+  .boolean()
+  .openapi({
+    description:
+      'Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.',
+    example: true,
+  })
+  .openapi('VaultDepositUseCdpPaymaster')
+
+const VaultDepositPaymasterUrlSchema = UrlSchema.openapi({
+  description:
+    "Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.",
+  example: 'https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456',
+}).openapi('VaultDepositPaymasterUrl')
+
+const SmartAccountVaultDepositRequestSchema = VaultDepositRequestSchema.and(
+  z
+    .object({
+      useCdpPaymaster: VaultDepositUseCdpPaymasterSchema.exactOptional(),
+      paymasterUrl: VaultDepositPaymasterUrlSchema.exactOptional(),
+      paymasterContext: PaymasterContextSchema.exactOptional(),
+    })
+    .openapi({
+      description:
+        "A request to deposit the vault's underlying asset (e.g. USDC) into a vault from an end user's EVM Smart Account. The token approval and deposit are batched into a single user operation.",
+      example: {
+        vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+        amount: '25.50',
+        useCdpPaymaster: true,
+        walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+      },
+      required: [],
+    }),
+).openapi('SmartAccountVaultDepositRequest')
+
+const SmartAccountVaultDepositResponseSchema = z
+  .object({
+    userOpHash: z
+      .string()
+      .regex(/^0x[0-9a-fA-F]{64}$/)
+      .openapi({
+        description:
+          'The hash of the user operation executing the deposit, as a 0x-prefixed hex string.',
+        example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
+      }),
+  })
+  .openapi({
+    description: 'The result of a vault deposit from an EVM Smart Account after broadcast.',
+    required: ['userOpHash'],
+  })
+  .openapi('SmartAccountVaultDepositResponse')
+
+const VaultWithdrawUseCdpPaymasterSchema = z
+  .boolean()
+  .openapi({
+    description:
+      'Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.',
+    example: true,
+  })
+  .openapi('VaultWithdrawUseCdpPaymaster')
+
+const VaultWithdrawPaymasterUrlSchema = UrlSchema.openapi({
+  description:
+    "Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.",
+  example: 'https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456',
+}).openapi('VaultWithdrawPaymasterUrl')
+
+const SmartAccountVaultWithdrawRequestSchema = VaultWithdrawRequestSchema.and(
+  z
+    .object({
+      useCdpPaymaster: VaultWithdrawUseCdpPaymasterSchema.exactOptional(),
+      paymasterUrl: VaultWithdrawPaymasterUrlSchema.exactOptional(),
+      paymasterContext: PaymasterContextSchema.exactOptional(),
+    })
+    .openapi({
+      description:
+        "A request to withdraw the vault's underlying asset (e.g. USDC) from a vault position held by an end user's EVM Smart Account. The share approval and withdrawal are batched into a single user operation.",
+      example: {
+        vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+        withdrawAll: true,
+        useCdpPaymaster: true,
+        walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+      },
+      required: [],
+    }),
+).openapi('SmartAccountVaultWithdrawRequest')
+
+const SmartAccountVaultWithdrawResponseSchema = z
+  .object({
+    userOpHash: z
+      .string()
+      .regex(/^0x[0-9a-fA-F]{64}$/)
+      .openapi({
+        description:
+          'The hash of the user operation executing the withdrawal, as a 0x-prefixed hex string.',
+        example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
+      }),
+  })
+  .openapi({
+    description: 'The result of a vault withdrawal from an EVM Smart Account after broadcast.',
+    required: ['userOpHash'],
+  })
+  .openapi('SmartAccountVaultWithdrawResponse')
+
 const X402VersionSchema = z
   .union([z.literal(1), z.literal(2)])
   .openapi({ description: 'The version of the x402 protocol.', example: 2 })
@@ -12212,7 +13047,7 @@ const X402V2PaymentRequirementsSchema = z
       .enum(['exact', 'upto', 'batch-settlement'])
       .openapi({
         description:
-          'The scheme of the payment protocol to use. Supported schemes are `exact`, `upto`, and `batch-settlement`.',
+          'The scheme of the payment protocol to use.\n\n- `exact`: pays exactly the amount the payment requirements ask for.\n- `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used.\n- `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction.',
         example: 'exact',
       }),
     network: X402V2NetworkSchema.openapi({
@@ -13869,8 +14704,8 @@ const ApyMetricsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The trailing 30-day net APY, in basis points, after all applicable performance fees. For example, `500` equates to 5%. Only present once sufficient history has been observed.',
-        example: 500,
+          'The trailing 30-day net APY, in basis points, after fees. It includes incentive rewards as well as base yield. For example, `590` equates to 5.9%. Only present once sufficient history has been observed.',
+        example: 590,
       }),
     apyUpdatedAt: z.iso
       .datetime({ offset: true })
@@ -13887,16 +14722,6 @@ const ApyMetricsSchema = z
     required: [],
   })
   .openapi('ApyMetrics')
-
-const NonNegativeDecimalSchema = z
-  .string()
-  .regex(/^(0|[1-9][0-9]*)([.][0-9]+)?$/)
-  .openapi({
-    description:
-      'A non-negative decimal string without scientific notation, whitespace, leading zeros, or a trailing dot. Zero is allowed.',
-    example: '100.00',
-  })
-  .openapi('NonNegativeDecimal')
 
 const VaultMetricsSchema = ApyMetricsSchema.and(
   z
@@ -13920,24 +14745,6 @@ const VaultMetricsSchema = ApyMetricsSchema.and(
   .openapi({ description: 'The current performance metrics of a vault.' })
   .openapi('VaultMetrics')
 
-const VaultIdSchema = z
-  .string()
-  .regex(/^vault_[a-f0-9-]{36}$/)
-  .openapi({
-    description:
-      'The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.',
-    example: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
-  })
-  .openapi('VaultId')
-
-const LendNetworkSchema = z
-  .literal('base')
-  .openapi({
-    description: 'The network on which the lend resource (catalog vault or vault) is deployed.',
-    example: 'base',
-  })
-  .openapi('LendNetwork')
-
 const VaultSchema = z
   .object({
     vaultId: VaultIdSchema,
@@ -13956,7 +14763,7 @@ const VaultSchema = z
       .max(5000)
       .openapi({
         description:
-          'Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee.',
+          'Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee. The fee applies to base yield only and does not apply to incentive rewards. `metrics.apyBps` includes those rewards.',
         example: 2000,
       }),
     feeRecipientAddress: z
@@ -13982,7 +14789,7 @@ const VaultSchema = z
       description:
         "The vault's current metrics. Only present once at least one metrics snapshot has been observed for the vault.",
       example: {
-        apyBps: 500,
+        apyBps: 590,
         apyUpdatedAt: '2026-09-22T00:00:00Z',
         tvl: '1000',
         tvlUpdatedAt: '2026-09-22T00:00:00Z',
@@ -14004,6 +14811,184 @@ const VaultSchema = z
     ],
   })
   .openapi('Vault')
+
+const VaultRedeemFeesRequestSchema = z
+  .object({
+    vaultId: VaultIdSchema,
+    maxSlippageBps: z
+      .int()
+      .min(0)
+      .max(9999)
+      .exactOptional()
+      .openapi({
+        description:
+          'The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.',
+        example: 100,
+      }),
+  })
+  .openapi({
+    description:
+      'Fields shared by vault fee redemption requests. Composed into `EoaVaultRedeemFeesRequest` and `SmartAccountVaultRedeemFeesRequest`, which add their account-specific fields on top.',
+    required: ['vaultId'],
+  })
+  .openapi('VaultRedeemFeesRequest')
+
+const EoaVaultRedeemFeesRequestSchema = VaultRedeemFeesRequestSchema.and(
+  z
+    .looseObject({})
+    .openapi({
+      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', maxSlippageBps: 100 },
+      description:
+        "A request to redeem the fee shares held by the vault's fee recipient EVM account for the vault's underlying asset (e.g. USDC). The account signs an EIP-2612 permit over its vault shares, and the share approval and redemption are executed in a single transaction.",
+    }),
+).openapi('EoaVaultRedeemFeesRequest')
+
+const EoaVaultRedeemFeesResponseSchema = z
+  .object({
+    transactionHash: z
+      .string()
+      .regex(/^0x[0-9a-fA-F]{64}$/)
+      .openapi({
+        description:
+          'The hash of the broadcast fee redemption transaction, as a 0x-prefixed hex string.',
+        example: '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
+      }),
+  })
+  .openapi({
+    description: 'The result of a vault fee redemption from an EVM account after broadcast.',
+    required: ['transactionHash'],
+  })
+  .openapi('EoaVaultRedeemFeesResponse')
+
+const SmartAccountVaultRedeemFeesRequestSchema = VaultRedeemFeesRequestSchema.and(
+  z
+    .object({
+      useCdpPaymaster: z
+        .boolean()
+        .exactOptional()
+        .openapi({
+          description:
+            'Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to redeem fees without holding native gas tokens. Cannot be used together with `paymasterUrl`.',
+          example: true,
+        }),
+      paymasterUrl: UrlSchema.exactOptional().openapi({
+        description:
+          "Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.",
+        example: 'https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456',
+      }),
+      paymasterContext: PaymasterContextSchema.exactOptional(),
+    })
+    .openapi({
+      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', useCdpPaymaster: true },
+      description:
+        "A request to redeem the fee shares held by the vault's fee recipient EVM Smart Account for the vault's underlying asset (e.g. USDC). The share approval and redemption are batched into a single user operation.",
+      required: [],
+    }),
+).openapi('SmartAccountVaultRedeemFeesRequest')
+
+const SmartAccountVaultRedeemFeesResponseSchema = z
+  .object({
+    userOpHash: z
+      .string()
+      .regex(/^0x[0-9a-fA-F]{64}$/)
+      .openapi({
+        description:
+          "The hash of the user operation executing the fee redemption, as a 0x-prefixed hex string. Poll `getUserOperation` for the operation's status.",
+        example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
+      }),
+  })
+  .openapi({
+    description: 'The result of a vault fee redemption from an EVM Smart Account after broadcast.',
+    required: ['userOpHash'],
+  })
+  .openapi('SmartAccountVaultRedeemFeesResponse')
+
+const DepositToVaultBaseRequestSchema = z
+  .object({
+    vaultId: VaultIdSchema.exactOptional(),
+    amount: VaultDepositAmountSchema.exactOptional(),
+    receiver: VaultDepositReceiverSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Fields shared by the API-key requests that deposit into a vault from an EVM account or an EVM Smart Account. Composed into `DepositToVaultWithEvmAccountRequest` and `DepositToVaultWithEvmSmartAccountRequest`.',
+    required: [],
+  })
+  .openapi('DepositToVaultBaseRequest')
+
+const DepositToVaultWithEvmAccountRequestSchema = DepositToVaultBaseRequestSchema.and(
+  z
+    .object({ maxSlippageBps: VaultDepositMaxSlippageBpsSchema.exactOptional() })
+    .openapi({
+      description:
+        "A request to deposit the vault's underlying asset (e.g. USDC) into a vault from an EVM account. The account signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction.",
+      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', amount: '25.50' },
+      required: [],
+    }),
+).openapi('DepositToVaultWithEvmAccountRequest')
+
+const DepositToVaultWithEvmSmartAccountRequestSchema = DepositToVaultBaseRequestSchema.and(
+  z
+    .object({
+      useCdpPaymaster: VaultDepositUseCdpPaymasterSchema.exactOptional(),
+      paymasterUrl: VaultDepositPaymasterUrlSchema.exactOptional(),
+      paymasterContext: PaymasterContextSchema.exactOptional(),
+    })
+    .openapi({
+      description:
+        "A request to deposit the vault's underlying asset (e.g. USDC) into a vault from an EVM Smart Account. The token approval and deposit are batched into a single user operation.",
+      example: {
+        vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+        amount: '25.50',
+        useCdpPaymaster: true,
+      },
+      required: [],
+    }),
+).openapi('DepositToVaultWithEvmSmartAccountRequest')
+
+const WithdrawFromVaultBaseRequestSchema = z
+  .object({
+    vaultId: VaultIdSchema,
+    amount: VaultWithdrawAmountSchema.exactOptional(),
+    withdrawAll: VaultWithdrawAllSchema.exactOptional(),
+    receiver: VaultWithdrawReceiverSchema.exactOptional(),
+    maxSlippageBps: VaultWithdrawMaxSlippageBpsSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Fields shared by the API-key requests that withdraw from a vault with an EVM account or an EVM Smart Account. Composed into `WithdrawFromVaultWithEvmAccountRequest` and `WithdrawFromVaultWithEvmSmartAccountRequest`.\nProvide either `amount` or `withdrawAll: true`. `withdrawAll: false` is treated as omitted. Requests that set both `amount` and `withdrawAll: true`, or neither, are rejected with `invalid_request`.',
+    required: ['vaultId'],
+  })
+  .openapi('WithdrawFromVaultBaseRequest')
+
+const WithdrawFromVaultWithEvmAccountRequestSchema = WithdrawFromVaultBaseRequestSchema.and(
+  z
+    .looseObject({})
+    .openapi({
+      description:
+        "A request to withdraw the vault's underlying asset (e.g. USDC) from a vault position held by an EVM account. The account signs an EIP-2612 permit over its vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction.",
+      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', amount: '25.50' },
+    }),
+).openapi('WithdrawFromVaultWithEvmAccountRequest')
+
+const WithdrawFromVaultWithEvmSmartAccountRequestSchema = WithdrawFromVaultBaseRequestSchema.and(
+  z
+    .object({
+      useCdpPaymaster: VaultWithdrawUseCdpPaymasterSchema.exactOptional(),
+      paymasterUrl: VaultWithdrawPaymasterUrlSchema.exactOptional(),
+      paymasterContext: PaymasterContextSchema.exactOptional(),
+    })
+    .openapi({
+      description:
+        "A request to withdraw the vault's underlying asset (e.g. USDC) from a vault position held by an EVM Smart Account. The share approval and withdrawal are batched into a single user operation.",
+      example: {
+        vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+        withdrawAll: true,
+        useCdpPaymaster: true,
+      },
+      required: [],
+    }),
+).openapi('WithdrawFromVaultWithEvmSmartAccountRequest')
 
 const EvmSwapsNetworkSchema = z
   .enum(['base', 'ethereum', 'arbitrum', 'optimism', 'polygon'])
@@ -14159,148 +15144,160 @@ const CommonSwapResponseIssuesBalanceSchema = z
   })
   .openapi('CommonSwapResponseIssuesBalance')
 
-const CommonSwapResponseSchema = z
-  .object({
-    blockNumber: z
-      .string()
-      .regex(/^[1-9]\d*$/)
-      .exactOptional()
-      .openapi({
-        description: 'The block number at which the liquidity conditions were examined.',
-        example: '17038723',
-      }),
-    toAmount: z
-      .string()
-      .regex(/^(0|[1-9]\d*)$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'The amount of the `toToken` that will be received in atomic units of the `toToken`. For example, `1000000000000000000` when receiving ETH equates to 1 ETH, `1000000` when receiving USDC equates to 1 USDC, etc.',
-        example: '1000000000000000000',
-      }),
-    toToken: z
-      .string()
-      .regex(/^0x[a-fA-F0-9]{40}$/)
-      .exactOptional()
-      .openapi({
-        description: 'The 0x-prefixed contract address of the token that will be received.',
-        example: '0x7F5c764cBc14f9669B88837ca1490cCa17c31607',
-      }),
-    fees: z
-      .object({
-        gasFee: z
-          .xor([TokenFeeSchema, z.null().nullable()])
-          .openapi({
-            'x-go-type': '*TokenFee',
-            description: 'The estimated gas fee for the swap.',
-          }),
-        protocolFee: z
-          .xor([TokenFeeSchema, z.null().nullable()])
-          .openapi({
-            'x-go-type': '*TokenFee',
-            description: 'The estimated protocol fee for the swap.',
-          }),
-      })
-      .exactOptional()
-      .openapi({
-        description: 'The estimated fees for the swap.',
-        required: ['gasFee', 'protocolFee'],
-        example: {
-          gasFee: {
-            amount: '1000000000000000000',
-            token: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+const CommonSwapResponseSchema = (() => {
+  const Schema = z
+    .object({
+      blockNumber: z
+        .string()
+        .regex(/^[1-9]\d*$/)
+        .openapi({
+          description: 'The block number at which the liquidity conditions were examined.',
+          example: '17038723',
+        }),
+      toAmount: z
+        .string()
+        .regex(/^(0|[1-9]\d*)$/)
+        .openapi({
+          description:
+            'The amount of the `toToken` that will be received in atomic units of the `toToken`. For example, `1000000000000000000` when receiving ETH equates to 1 ETH, `1000000` when receiving USDC equates to 1 USDC, etc.',
+          example: '1000000000000000000',
+        }),
+      toToken: z
+        .string()
+        .regex(/^0x[a-fA-F0-9]{40}$/)
+        .openapi({
+          description: 'The 0x-prefixed contract address of the token that will be received.',
+          example: '0x7F5c764cBc14f9669B88837ca1490cCa17c31607',
+        }),
+      fees: z
+        .object({
+          gasFee: z
+            .xor([TokenFeeSchema, z.null().nullable()])
+            .openapi({
+              'x-go-type': '*TokenFee',
+              description: 'The estimated gas fee for the swap.',
+            }),
+          protocolFee: z
+            .xor([TokenFeeSchema, z.null().nullable()])
+            .openapi({
+              'x-go-type': '*TokenFee',
+              description: 'The estimated protocol fee for the swap.',
+            }),
+        })
+        .openapi({
+          description: 'The estimated fees for the swap.',
+          required: ['gasFee', 'protocolFee'],
+          example: {
+            gasFee: {
+              amount: '1000000000000000000',
+              token: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+            },
+            protocolFee: {
+              amount: '1000000000000000000',
+              token: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+            },
           },
-          protocolFee: {
-            amount: '1000000000000000000',
-            token: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+        }),
+      issues: z
+        .object({
+          allowance: z
+            .xor([CommonSwapResponseIssuesAllowanceSchema, z.null().nullable()])
+            .openapi({
+              'x-go-type': '*CommonSwapResponseIssuesAllowance',
+              description:
+                'Details of the allowances that the taker must set in order to execute the swap successfully. Null if no allowance is required.',
+            }),
+          balance: z
+            .xor([CommonSwapResponseIssuesBalanceSchema, z.null().nullable()])
+            .openapi({
+              'x-go-type': '*CommonSwapResponseIssuesBalance',
+              description:
+                'Details of the balance of the `fromToken` that the `taker` must hold. Null if the `taker` has a sufficient balance.',
+            }),
+          simulationIncomplete: z
+            .boolean()
+            .openapi({
+              description:
+                'This is set to true when the transaction cannot be validated. This can happen when the taker has an insufficient balance of the `fromToken`. Note that this does not necessarily mean that the trade will revert.',
+              example: false,
+            }),
+        })
+        .openapi({
+          description:
+            'An object containing potential issues discovered during validation that could prevent the swap from being executed successfully.',
+          required: ['allowance', 'balance', 'simulationIncomplete'],
+          example: {
+            allowance: {
+              currentAllowance: '1000000000',
+              spender: '0x000000000022D473030F116dDEE9F6B43aC78BA3',
+            },
+            balance: {
+              token: '0x6B175474E89094C44Da98b954EedeAC495271d0F',
+              currentBalance: '900000000000000000',
+              requiredBalance: '1000000000000000000',
+            },
+            simulationIncomplete: false,
           },
-        },
-      }),
-    issues: z
-      .object({
-        allowance: z
-          .xor([CommonSwapResponseIssuesAllowanceSchema, z.null().nullable()])
-          .openapi({
-            'x-go-type': '*CommonSwapResponseIssuesAllowance',
-            description:
-              'Details of the allowances that the taker must set in order to execute the swap successfully. Null if no allowance is required.',
-          }),
-        balance: z
-          .xor([CommonSwapResponseIssuesBalanceSchema, z.null().nullable()])
-          .openapi({
-            'x-go-type': '*CommonSwapResponseIssuesBalance',
-            description:
-              'Details of the balance of the `fromToken` that the `taker` must hold. Null if the `taker` has a sufficient balance.',
-          }),
-        simulationIncomplete: z
-          .boolean()
-          .openapi({
-            description:
-              'This is set to true when the transaction cannot be validated. This can happen when the taker has an insufficient balance of the `fromToken`. Note that this does not necessarily mean that the trade will revert.',
-            example: false,
-          }),
-      })
-      .exactOptional()
-      .openapi({
-        description:
-          'An object containing potential issues discovered during validation that could prevent the swap from being executed successfully.',
-        required: ['allowance', 'balance', 'simulationIncomplete'],
-        example: {
-          allowance: {
-            currentAllowance: '1000000000',
-            spender: '0x000000000022D473030F116dDEE9F6B43aC78BA3',
-          },
-          balance: {
-            token: '0x6B175474E89094C44Da98b954EedeAC495271d0F',
-            currentBalance: '900000000000000000',
-            requiredBalance: '1000000000000000000',
-          },
-          simulationIncomplete: false,
-        },
-      }),
-    liquidityAvailable: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          'Whether sufficient liquidity is available to settle the swap. All other fields in the response will be empty if this is false.',
-        example: true,
-      }),
-    minToAmount: z
-      .string()
-      .regex(/^(0|[1-9]\d*)$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'The minimum amount of the `toToken` that must be received for the swap to succeed, in atomic units of the `toToken`.  For example, `1000000000000000000` when receiving ETH equates to 1 ETH, `1000000` when receiving USDC equates to 1 USDC, etc. This value is influenced by the `slippageBps` parameter.',
-        example: '900000000000000000',
-      }),
-    fromAmount: z
-      .string()
-      .regex(/^(0|[1-9]\d*)$/)
-      .exactOptional()
-      .openapi({
-        description:
-          'The amount of the `fromToken` that will be sent in this swap, in atomic units of the `fromToken`. For example, `1000000000000000000` when sending ETH equates to 1 ETH, `1000000` when sending USDC equates to 1 USDC, etc.',
-        example: '1000000000000000000',
-      }),
-    fromToken: z
-      .string()
-      .regex(/^0x[a-fA-F0-9]{40}$/)
-      .exactOptional()
-      .openapi({
-        description: 'The 0x-prefixed contract address of the token that will be sent.',
-        example: '0x6B175474E89094C44Da98b954EedeAC495271d0F',
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .object({ liquidityAvailable: z.literal(false).exactOptional() })
-        .openapi({ required: [] })
-        .safeParse(val).success,
-  )
+        }),
+      liquidityAvailable: z
+        .boolean()
+        .openapi({
+          description:
+            'Whether sufficient liquidity is available to settle the swap. All other fields in the response will be empty if this is false.',
+          example: true,
+        }),
+      minToAmount: z
+        .string()
+        .regex(/^(0|[1-9]\d*)$/)
+        .openapi({
+          description:
+            'The minimum amount of the `toToken` that must be received for the swap to succeed, in atomic units of the `toToken`.  For example, `1000000000000000000` when receiving ETH equates to 1 ETH, `1000000` when receiving USDC equates to 1 USDC, etc. This value is influenced by the `slippageBps` parameter.',
+          example: '900000000000000000',
+        }),
+      fromAmount: z
+        .string()
+        .regex(/^(0|[1-9]\d*)$/)
+        .openapi({
+          description:
+            'The amount of the `fromToken` that will be sent in this swap, in atomic units of the `fromToken`. For example, `1000000000000000000` when sending ETH equates to 1 ETH, `1000000` when sending USDC equates to 1 USDC, etc.',
+          example: '1000000000000000000',
+        }),
+      fromToken: z
+        .string()
+        .regex(/^0x[a-fA-F0-9]{40}$/)
+        .openapi({
+          description: 'The 0x-prefixed contract address of the token that will be sent.',
+          example: '0x6B175474E89094C44Da98b954EedeAC495271d0F',
+        }),
+    })
+    .openapi({
+      required: [
+        'blockNumber',
+        'toAmount',
+        'toToken',
+        'fees',
+        'issues',
+        'liquidityAvailable',
+        'minToAmount',
+        'fromAmount',
+        'fromToken',
+      ],
+    })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .object({ liquidityAvailable: z.literal(false).exactOptional() })
+          .openapi({ required: [] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     required: [
       'blockNumber',
@@ -14373,25 +15370,33 @@ const GetSwapPriceResponseSchema = CommonSwapResponseSchema.and(
   .openapi({ title: 'GetSwapPriceResponse' })
   .openapi('GetSwapPriceResponse')
 
-const SwapUnavailableResponseSchema = z
-  .strictObject({
-    liquidityAvailable: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          'Whether sufficient liquidity is available to settle the swap. All other fields in the response will be empty if this is false.',
-        example: false,
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .object({ liquidityAvailable: z.literal(true).exactOptional() })
-        .openapi({ required: [] })
-        .safeParse(val).success,
-  )
+const SwapUnavailableResponseSchema = (() => {
+  const Schema = z
+    .strictObject({
+      liquidityAvailable: z
+        .boolean()
+        .openapi({
+          description:
+            'Whether sufficient liquidity is available to settle the swap. All other fields in the response will be empty if this is false.',
+          example: false,
+        }),
+    })
+    .openapi({ required: ['liquidityAvailable'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .object({ liquidityAvailable: z.literal(true).exactOptional() })
+          .openapi({ required: [] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     title: 'SwapUnavailableResponse',
     required: ['liquidityAvailable'],
@@ -14572,6 +15577,16 @@ const TokenBalanceSchema = z
   .object({ amount: TokenAmountSchema, token: TokenSchema })
   .openapi({ required: ['amount', 'token'] })
   .openapi('TokenBalance')
+
+const PolicyGroupTypeSchema = z
+  .enum(['project', 'entity'])
+  .default('project')
+  .openapi({
+    description:
+      "Whether policy operations use the entity ID or the project ID from the caller's credential.",
+    'x-enum-varnames': ['PolicyGroupTypeProject', 'PolicyGroupTypeEntity'],
+  })
+  .openapi('PolicyGroupType')
 
 const PolicySchema: z.ZodType<PolicyType> = z
   .object({
@@ -15331,13 +16346,52 @@ const SendEndUserEvmAssetSimulationInputSchema = z
       .string()
       .regex(/^[a-zA-Z0-9-]{1,100}$/)
       .openapi({ description: 'The ID of the end user.' }),
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM account address to send USDC from.',
-    }),
-    asset: AssetSchema.openapi({ description: 'The asset to send.' }),
-    to: BlockchainAddressSchema.openapi({
-      description: 'The 0x-prefixed address of the recipient.',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({ description: 'The EVM account address to send USDC from.' }),
+    asset: (() => {
+      const Schema = AssetSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (!['usdc'].some((e) => JSON.stringify(e) === JSON.stringify(val))) {
+            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ enum: ['usdc'] })
+      .openapi({ description: 'The asset to send.' }),
+    to: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({ description: 'The 0x-prefixed address of the recipient.' }),
     amount: z
       .string()
       .min(1)
@@ -15397,13 +16451,52 @@ const SendEndUserSolAssetSimulationInputSchema = z
       .string()
       .regex(/^[a-zA-Z0-9-]{1,100}$/)
       .openapi({ description: 'The ID of the end user.' }),
-    address: BlockchainAddressSchema.openapi({
-      description: 'The Solana account address to send USDC from.',
-    }),
-    asset: AssetSchema.openapi({ description: 'The asset to send.' }),
-    to: BlockchainAddressSchema.openapi({
-      description: 'The base58 encoded address of the recipient.',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^[1-9A-HJ-NP-Za-km-z]{32,44}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$' })
+      .openapi({ description: 'The Solana account address to send USDC from.' }),
+    asset: (() => {
+      const Schema = AssetSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (!['usdc'].some((e) => JSON.stringify(e) === JSON.stringify(val))) {
+            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ enum: ['usdc'] })
+      .openapi({ description: 'The asset to send.' }),
+    to: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^[1-9A-HJ-NP-Za-km-z]{32,44}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$' })
+      .openapi({ description: 'The base58 encoded address of the recipient.' }),
     amount: z
       .string()
       .min(1)
@@ -16336,7 +17429,8 @@ const UserWebhookResponseLabelsSchema = z
       }),
   })
   .openapi({
-    description: 'Server-injected labels returned for user-scoped subscriptions.',
+    description:
+      'Labels returned for user-scoped subscriptions, including the server-injected user UUID.',
     required: ['user_uuid', 'sandbox'],
   })
   .openapi('UserWebhookResponseLabels')
@@ -16391,6 +17485,9 @@ const EventTypeSchema = z
     'payments.transfers.expired',
     'payments.transfers.travel_rule_incomplete',
     'payments.transfers.travel_rule_completed',
+    'payments.deposit_destinations.initiated',
+    'payments.deposit_destinations.activated',
+    'payments.deposit_destinations.deactivated',
     'onramp.transaction.created',
     'onramp.transaction.updated',
     'onramp.transaction.success',
@@ -16490,7 +17587,7 @@ const WebhookResponseLabelsSchema = z
   .openapi('WebhookResponseLabels')
 
 const WebhookSubscriptionResponseSchema = z
-  .object({
+  .looseObject({
     createdAt: z.iso
       .datetime({ offset: true })
       .openapi({
@@ -16935,67 +18032,80 @@ const OnchainActivityWebhookLabelsSchema = z
   .openapi('OnchainActivityWebhookLabels')
 
 const WalletActivityDetectedWebhookLabelsSchema = (() => {
-  const Schema = z
-    .union([
-      z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'params.to')) {
-              ctx.addIssue({ code: 'custom' })
+  const Schema = (() => {
+    const Schema = z
+      .union([
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'params.to')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
-          }
-        })
-        .openapi({ required: ['params.to'] }),
-      z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'params.from')) {
-              ctx.addIssue({ code: 'custom' })
+          })
+          .openapi({ required: ['params.to'] }),
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'params.from')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
+          })
+          .openapi({ required: ['params.from'] }),
+      ])
+      .and(
+        z
+          .object({
+            network: z
+              .enum(['base-mainnet', 'base-sepolia'])
+              .exactOptional()
+              .openapi({ description: 'Blockchain network to monitor.', example: 'base-mainnet' }),
+            'params.to': z
+              .string()
+              .exactOptional()
+              .openapi({
+                description: 'Transaction recipient address to match.',
+                example: '0x61040E143A77F165Ba44543AF4A079F2C809D14b',
+              }),
+            'params.from': z
+              .string()
+              .exactOptional()
+              .openapi({
+                description: 'Transaction sender address to match.',
+                example: '0x3E16D476D8Df15e3E776EAa5A46f37EC44C830cD',
+              }),
+          })
+          .openapi({ required: [] }),
+      )
+    return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+      ;((ctx) => {
+        const o = ctx.value
+        if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+        for (const k of Object.keys(o)) {
+          if (!['network', 'params.to', 'params.from'].includes(k)) {
+            ctx.issues.push({ code: 'custom', path: [k], input: o })
           }
-        })
-        .openapi({ required: ['params.from'] }),
-    ])
-    .and(
-      z
-        .object({
-          network: z
-            .enum(['base-mainnet', 'base-sepolia'])
-            .exactOptional()
-            .openapi({ description: 'Blockchain network to monitor.', example: 'base-mainnet' }),
-          'params.to': z
-            .string()
-            .exactOptional()
-            .openapi({
-              description: 'Transaction recipient address to match.',
-              example: '0x61040E143A77F165Ba44543AF4A079F2C809D14b',
-            }),
-          'params.from': z
-            .string()
-            .exactOptional()
-            .openapi({
-              description: 'Transaction sender address to match.',
-              example: '0x3E16D476D8Df15e3E776EAa5A46f37EC44C830cD',
-            }),
-        })
-        .openapi({ required: [] }),
-    )
+        }
+      })(ctx)
+      return val
+    }, Schema)
+  })()
   return z.preprocess((val: z.input<typeof Schema>, ctx) => {
     ;((ctx) => {
-      const o = ctx.value
-      if (typeof o !== 'object' || o === null || Array.isArray(o)) return
-      for (const k of Object.keys(o)) {
-        if (!['network', 'params.to', 'params.from'].includes(k)) {
-          ctx.issues.push({ code: 'custom', path: [k], input: o })
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.keys(val).length > 20) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
         }
       }
     })(ctx)
     return val
   }, Schema)
 })()
-  .openapi({ additionalProperties: false })
+  .openapi({ additionalProperties: false, maxProperties: 20 })
   .openapi({
     description: 'Labels accepted for `wallet.activity.detected` subscriptions.',
     example: {
@@ -17049,6 +18159,24 @@ const HealthWebhookLabelsSchema = z
   })
   .openapi('HealthWebhookLabels')
 
+const UserWebhookLabelsSchema = z
+  .strictObject({
+    sandbox: z
+      .enum(['true', 'false'])
+      .exactOptional()
+      .openapi({
+        description: 'Whether to receive sandbox events. Defaults to `"false"` when omitted.',
+        example: 'true',
+      }),
+  })
+  .openapi({
+    description:
+      "Labels accepted for `payment_link.*`, `invoicing.*`, and `checkout.*` subscriptions.\nOmit labels or use an empty object to receive production events by default.\nThe `sandbox` label must be supplied if you'd like to receive sandbox events.\n",
+    example: { sandbox: 'true' },
+    required: [],
+  })
+  .openapi('UserWebhookLabels')
+
 const WebhookMetadataSchema = z
   .record(z.string(), z.string().min(1).max(50))
   .refine((val) => Object.keys(val).length <= 10)
@@ -17085,7 +18213,7 @@ const WebhookRequestLabelsSchema = z
   .openapi('WebhookRequestLabels')
 
 const WebhookSubscriptionRequestSchema = z
-  .object({
+  .looseObject({
     description: WebhookDescriptionSchema.exactOptional(),
     eventTypes: z
       .array(EventTypeSchema)
@@ -17227,27 +18355,78 @@ const WebhookSubscriptionRequestSchema = z
                           }
                         }
                         if (!ifOk) {
-                          const Schema = z
-                            .any()
-                            .refine(
-                              (val) =>
-                                !z
-                                  .unknown()
-                                  .superRefine((val, ctx) => {
-                                    if (
-                                      typeof val === 'object' &&
-                                      val !== null &&
-                                      !Array.isArray(val)
-                                    ) {
-                                      if (!Object.hasOwn(val, 'labels')) {
-                                        ctx.addIssue({ code: 'custom' })
+                          const Schema = z.unknown().superRefine((val, ctx) => {
+                            {
+                              const ifOk = z
+                                .object({
+                                  eventTypes: z
+                                    .unknown()
+                                    .superRefine((val, ctx) => {
+                                      if (Array.isArray(val)) {
+                                        {
+                                          const m = val.filter(
+                                            (i) =>
+                                              z
+                                                .unknown()
+                                                .superRefine((val, ctx) => {
+                                                  if (typeof val === 'string') {
+                                                    if (
+                                                      !new RegExp(
+                                                        '^(payment_link\\.|invoicing\\.|checkout\\.)',
+                                                      ).test(val)
+                                                    ) {
+                                                      ctx.addIssue({ code: 'custom' })
+                                                    }
+                                                  }
+                                                })
+                                                .safeParse(i).success,
+                                          ).length
+                                          if (m < 1) {
+                                            ctx.addIssue({ code: 'custom' })
+                                          }
+                                        }
                                       }
-                                    }
-                                  })
-                                  .openapi({ required: ['labels'] })
-                                  .safeParse(val).success,
-                            )
-                            .openapi({ not: { required: ['labels'] } })
+                                    })
+                                    .exactOptional(),
+                                })
+                                .openapi({ required: [] })
+                                .safeParse(val).success
+                              if (ifOk) {
+                                const Schema = z
+                                  .object({ labels: UserWebhookLabelsSchema.exactOptional() })
+                                  .openapi({ required: [] })
+                                if (!Schema.safeParse(val).success) {
+                                  ctx.addIssue({ code: 'custom' })
+                                }
+                              }
+                              if (!ifOk) {
+                                const Schema = z
+                                  .any()
+                                  .refine(
+                                    (val) =>
+                                      !z
+                                        .unknown()
+                                        .superRefine((val, ctx) => {
+                                          if (
+                                            typeof val === 'object' &&
+                                            val !== null &&
+                                            !Array.isArray(val)
+                                          ) {
+                                            if (!Object.hasOwn(val, 'labels')) {
+                                              ctx.addIssue({ code: 'custom' })
+                                            }
+                                          }
+                                        })
+                                        .openapi({ required: ['labels'] })
+                                        .safeParse(val).success,
+                                  )
+                                  .openapi({ not: { required: ['labels'] } })
+                                if (!Schema.safeParse(val).success) {
+                                  ctx.addIssue({ code: 'custom' })
+                                }
+                              }
+                            }
+                          })
                           if (!Schema.safeParse(val).success) {
                             ctx.addIssue({ code: 'custom' })
                           }
@@ -17284,7 +18463,7 @@ const WebhookSubscriptionRequestSchema = z
   .openapi('WebhookSubscriptionRequest')
 
 const WebhookSubscriptionUpdateRequestSchema = z
-  .object({
+  .looseObject({
     description: WebhookDescriptionSchema.exactOptional(),
     eventTypes: z
       .array(EventTypeSchema)
@@ -17444,27 +18623,78 @@ const WebhookSubscriptionUpdateRequestSchema = z
                           }
                         }
                         if (!ifOk) {
-                          const Schema = z
-                            .any()
-                            .refine(
-                              (val) =>
-                                !z
-                                  .unknown()
-                                  .superRefine((val, ctx) => {
-                                    if (
-                                      typeof val === 'object' &&
-                                      val !== null &&
-                                      !Array.isArray(val)
-                                    ) {
-                                      if (!Object.hasOwn(val, 'labels')) {
-                                        ctx.addIssue({ code: 'custom' })
+                          const Schema = z.unknown().superRefine((val, ctx) => {
+                            {
+                              const ifOk = z
+                                .object({
+                                  eventTypes: z
+                                    .unknown()
+                                    .superRefine((val, ctx) => {
+                                      if (Array.isArray(val)) {
+                                        {
+                                          const m = val.filter(
+                                            (i) =>
+                                              z
+                                                .unknown()
+                                                .superRefine((val, ctx) => {
+                                                  if (typeof val === 'string') {
+                                                    if (
+                                                      !new RegExp(
+                                                        '^(payment_link\\.|invoicing\\.|checkout\\.)',
+                                                      ).test(val)
+                                                    ) {
+                                                      ctx.addIssue({ code: 'custom' })
+                                                    }
+                                                  }
+                                                })
+                                                .safeParse(i).success,
+                                          ).length
+                                          if (m < 1) {
+                                            ctx.addIssue({ code: 'custom' })
+                                          }
+                                        }
                                       }
-                                    }
-                                  })
-                                  .openapi({ required: ['labels'] })
-                                  .safeParse(val).success,
-                            )
-                            .openapi({ not: { required: ['labels'] } })
+                                    })
+                                    .exactOptional(),
+                                })
+                                .openapi({ required: [] })
+                                .safeParse(val).success
+                              if (ifOk) {
+                                const Schema = z
+                                  .object({ labels: UserWebhookLabelsSchema.exactOptional() })
+                                  .openapi({ required: [] })
+                                if (!Schema.safeParse(val).success) {
+                                  ctx.addIssue({ code: 'custom' })
+                                }
+                              }
+                              if (!ifOk) {
+                                const Schema = z
+                                  .any()
+                                  .refine(
+                                    (val) =>
+                                      !z
+                                        .unknown()
+                                        .superRefine((val, ctx) => {
+                                          if (
+                                            typeof val === 'object' &&
+                                            val !== null &&
+                                            !Array.isArray(val)
+                                          ) {
+                                            if (!Object.hasOwn(val, 'labels')) {
+                                              ctx.addIssue({ code: 'custom' })
+                                            }
+                                          }
+                                        })
+                                        .openapi({ required: ['labels'] })
+                                        .safeParse(val).success,
+                                  )
+                                  .openapi({ not: { required: ['labels'] } })
+                                if (!Schema.safeParse(val).success) {
+                                  ctx.addIssue({ code: 'custom' })
+                                }
+                              }
+                            }
+                          })
                           if (!Schema.safeParse(val).success) {
                             ctx.addIssue({ code: 'custom' })
                           }
@@ -17606,6 +18836,291 @@ const WebhookEventListResponseSchema = z
     },
   })
   .openapi('WebhookEventListResponse')
+
+const WebhookMatchStatusSchema = z
+  .enum(['retrying', 'abandoned', 'succeeded', 'failed'])
+  .openapi({
+    description:
+      'Current state of the matched event.\n\n- `retrying`: The event is currently being retried. For when the next attempt will occur, see `nextAttemptAt`.\n- `abandoned`: The event was abandoned. This means the subscription was disabled during the retry lifecycle.\n- `succeeded`: The event was successfully delivered to the `target` URL.\n- `failed`: The event delivery failed due to reaching the maximum number of retry attempts or other non-retryable failure such as a subscription misconfiguration.',
+    example: 'succeeded',
+  })
+  .openapi('WebhookMatchStatus')
+
+const WebhookDeliveryAttemptSchema = z
+  .object({
+    result: z
+      .enum(['success', 'retryable_failure', 'permanent_failure'])
+      .openapi({
+        description:
+          'Outcome of the delivery attempt. The `result` indicates what the webhook system will do next.\n\n- `success`: The delivery succeeded.\n- `retryable_failure`: The delivery encountered a failure that is retryable, such as a timeout, 4xx or 5xx status code, or a transient connection error.\n- `permanent_failure`: The delivery encountered a non-retryable failure, such as a subscription configuration error or a disabled subscription. It will not be retried.\n',
+        example: 'success',
+      }),
+    errorMessage: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Error message describing the failure, when available.',
+        example: 'Connection timed out.',
+      }),
+    attemptedAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'Timestamp when this delivery was attempted.',
+        example: '2025-01-15T10:30:00Z',
+      }),
+    statusCode: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'HTTP status code returned by the webhook target. This is helpful for debugging delivery attempt errors.\n\nThis value is only supplied if there was a completed outgoing request to the `target` URL and a valid HTTP response was received.\n\nIf the delivery attempt experienced a network error, subscription configuration error, or other error that prevented a status code from being received, this field is omitted.\n',
+        example: 200,
+      }),
+    attemptNumber: z
+      .int32()
+      .min(1)
+      .openapi({
+        description:
+          'Monotonically increasing attempt number for this matched event. The initial attempt is 1.\n\nA replayed match will have the same `eventId`, a new `matchId`, and a reset `attemptNumber` to 1.\n',
+        example: 1,
+      }),
+    requestHeaders: z
+      .array(
+        z
+          .object({
+            name: z
+              .string()
+              .openapi({ description: 'Name of the header.', example: 'Authorization' }),
+            value: z
+              .string()
+              .openapi({
+                description:
+                  'Header value. User-supplied headers are always redacted. System-supplied headers are redacted only when sensitive.\n',
+                example: '********',
+              }),
+          })
+          .openapi({ required: ['name', 'value'] }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          "Redacted list of headers sent in the request to the `target` URL.\n\nThis list contains both:\n  * The list of headers supplied by the user in the subscription's `headers` field (redacted).\n  * The headers added by the system, such as `Content-Type`, `X-Webhook-Auth`, etc.\n",
+        example: [
+          { name: 'Content-Type', value: 'application/json' },
+          { name: 'X-Webhook-Auth', value: '********' },
+        ],
+      }),
+    targetUrl: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'URL of the webhook target.',
+        example: 'https://example.com/webhook',
+      }),
+  })
+  .openapi({
+    description: 'Outcome and timing of a single webhook delivery attempt.',
+    required: ['result', 'attemptedAt', 'attemptNumber'],
+  })
+  .openapi('WebhookDeliveryAttempt')
+
+const WebhookMatchResponseSchema = z
+  .object({
+    eventId: z
+      .uuid()
+      .openapi({
+        description: 'Unique identifier for the webhook event.',
+        example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      }),
+    matchId: z
+      .uuid()
+      .openapi({
+        description: 'Unique identifier for the webhook match.',
+        example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      }),
+    subscriptionId: z
+      .uuid()
+      .openapi({
+        description: 'Unique identifier for the webhook subscription.',
+        example: '123e4567-e89b-12d3-a456-426614174000',
+      }),
+    eventType: z
+      .string()
+      .openapi({
+        description: 'The type of event that was delivered (e.g., "onchain.activity.detected").',
+        example: 'onchain.activity.detected',
+      }),
+    status: WebhookMatchStatusSchema,
+    createdAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Timestamp when the underlying event was processed by the webhook system.\n\nIf an event is replayed, a new `createdAt` will be recorded at the time of replay.',
+        example: '2025-01-15T10:30:00Z',
+      }),
+    occurredAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'Timestamp when the underlying event actually occurred.\n\nThis is different from `createdAt`, which is the timestamp the event reached the webhook system and matched the subscription.\n\nIf an event is replayed, the `occurredAt` timestamp will remain the same.',
+        example: '2025-01-15T10:29:58Z',
+      }),
+    succeededAt: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Timestamp when the matched event was successfully delivered to the `target` URL. Only present if `status` is `succeeded`.',
+        example: '2025-01-15T10:30:02Z',
+      }),
+    attemptCount: z
+      .int()
+      .openapi({
+        description:
+          'Number of delivery attempts so far.\n\nIncludes the initial attempt and all retry attempts.',
+        example: 1,
+      }),
+    payload: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({
+        description: 'The payload of the event.',
+        example: {
+          eventId: '00000000-0000-0000-0000-000000000000',
+          eventType: 'onchain.activity.detected',
+          data: { foo: 'bar' },
+        },
+      }),
+    latestAttempt: WebhookDeliveryAttemptSchema.exactOptional(),
+    nextAttemptAt: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          "Timestamp when the matched event will be retried. Only supplied if the matched event's `status` is `retrying`.",
+        example: '2025-01-15T10:30:02Z',
+      }),
+  })
+  .openapi({
+    description: 'Details of an event that matched a webhook subscription.',
+    required: [
+      'eventId',
+      'matchId',
+      'subscriptionId',
+      'eventType',
+      'status',
+      'createdAt',
+      'occurredAt',
+      'attemptCount',
+    ],
+    example: {
+      eventId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      matchId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      subscriptionId: '123e4567-e89b-12d3-a456-426614174000',
+      eventType: 'onchain.activity.detected',
+      createdAt: '2025-01-15T10:30:00Z',
+      occurredAt: '2025-01-15T10:29:58Z',
+      succeededAt: '2025-01-15T10:30:02Z',
+      attemptCount: 1,
+      status: 'succeeded',
+      payload: {
+        eventId: '00000000-0000-0000-0000-000000000000',
+        eventType: 'onchain.activity.detected',
+        data: { foo: 'bar' },
+      },
+      latestAttempt: {
+        result: 'success',
+        attemptedAt: '2025-01-15T10:30:00Z',
+        statusCode: 200,
+        attemptNumber: 1,
+        requestHeaders: [{ name: 'Content-Type', value: 'application/json' }],
+        targetUrl: 'https://example.com/webhook',
+      },
+    },
+  })
+  .openapi('WebhookMatchResponse')
+
+const WebhookMatchListResponseSchema = z
+  .object({
+    matches: z
+      .array(WebhookMatchResponseSchema)
+      .openapi({
+        description:
+          'The list of webhook events that match the `subscriptionId` specified.\n\nEvents are sorted by `createdAt` in descending order (most recent first).',
+      }),
+  })
+  .openapi({ required: ['matches'] })
+  .and(ListResponseSchema)
+  .openapi({
+    description:
+      'Response containing a list of webhook events that match the `subscriptionId` specified.',
+  })
+  .openapi('WebhookMatchListResponse')
+
+const WebhookDeliveryResponseSchema = z
+  .object({
+    deliveryId: z
+      .string()
+      .openapi({
+        description: 'Unique identifier for this delivery attempt.',
+        example: '507f1f77bcf86cd799439011',
+      }),
+    matchId: z
+      .uuid()
+      .openapi({
+        description: 'Unique identifier for the webhook match.',
+        example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      }),
+    eventId: z
+      .uuid()
+      .openapi({
+        description: 'Unique identifier for the matched webhook event.',
+        example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      }),
+    subscriptionId: z
+      .uuid()
+      .openapi({
+        description: 'Unique identifier for the webhook subscription.',
+        example: '123e4567-e89b-12d3-a456-426614174000',
+      }),
+    attempt: WebhookDeliveryAttemptSchema,
+  })
+  .openapi({
+    description: 'Details of a single webhook delivery attempt for an event and subscription.',
+    required: ['deliveryId', 'matchId', 'eventId', 'subscriptionId', 'attempt'],
+    example: {
+      deliveryId: '507f1f77bcf86cd799439011',
+      eventId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      matchId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      subscriptionId: '123e4567-e89b-12d3-a456-426614174000',
+      attempt: {
+        result: 'success',
+        attemptedAt: '2025-01-15T10:30:00Z',
+        statusCode: 200,
+        attemptNumber: 1,
+        requestHeaders: [
+          { name: 'Content-Type', value: 'application/json' },
+          { name: 'X-Webhook-Auth', value: '********' },
+        ],
+        targetUrl: 'https://example.com/webhook',
+      },
+    },
+  })
+  .openapi('WebhookDeliveryResponse')
+
+const WebhookDeliveryListResponseSchema = z
+  .object({
+    deliveries: z
+      .array(WebhookDeliveryResponseSchema)
+      .openapi({
+        description:
+          'The webhook delivery attempts, ordered by attemptedAt in descending order (most recent first).',
+      }),
+  })
+  .openapi({ required: ['deliveries'] })
+  .and(ListResponseSchema)
+  .openapi({ description: 'Response containing a paginated list of webhook delivery attempts.' })
+  .openapi('WebhookDeliveryListResponse')
 
 const X402VerifyInvalidReasonSchema = z
   .enum([
@@ -18118,7 +19633,11 @@ const X402SupportedPaymentKindSchema = z
     x402Version: X402VersionSchema,
     scheme: z
       .enum(['exact', 'upto', 'batch-settlement'])
-      .openapi({ description: 'The scheme of the payment protocol.', example: 'exact' }),
+      .openapi({
+        description:
+          'The scheme of the payment protocol.\n\n- `exact`: pays exactly the amount the payment requirements ask for.\n- `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used.\n- `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction.',
+        example: 'exact',
+      }),
     network: z
       .enum([
         'base-sepolia',
@@ -18145,7 +19664,7 @@ const X402SupportedPaymentKindSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The optional additional scheme-specific payment info.\nCommon scheme-specific fields:\n  - `exact` on Solana: `feePayer` — the base58-encoded Solana address that pays transaction fees.\n  - `upto` on EVM: `name`, `version`, and `facilitatorAddress` — the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload.\n  - `batch-settlement` on EVM: `name`, `version`, `receiverAuthorizer` (the EVM address authorized to sign claim batches), `withdrawDelay` (channel non-cooperative withdraw delay in seconds, 900–2,592,000), and optionally `assetTransferMethod` (e.g., `"eip3009"`).',
+          'The optional additional scheme-specific payment info.\nCommon scheme-specific fields:\n  - `exact` on Solana: `feePayer` (the base58-encoded Solana address that pays transaction fees) and `transactionVersions` (the Solana transaction message versions the facilitator settles, as JSON numbers; currently `[0]`, version 0).\n  - `upto` on EVM: `facilitatorAddress` — the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload.\n  - `batch-settlement` on EVM: `receiverAuthorizer` (the EVM address authorized to sign claim batches) and `delegatedRefund` (`true` when cooperative refunds are bound to the authenticated caller).',
         example: { feePayer: 'HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT' },
       }),
   })
@@ -19170,7 +20689,7 @@ const OnrampPaymentLinkSchema = z
   .openapi('OnrampPaymentLink')
 
 const OnrampQuotePaymentMethodTypeIdSchema = z
-  .enum(['CARD', 'ACH', 'APPLE_PAY', 'PAYPAL', 'FIAT_WALLET', 'CRYPTO_WALLET'])
+  .enum(['CARD', 'ACH', 'APPLE_PAY', 'GOOGLE_PAY', 'PAYPAL', 'FIAT_WALLET', 'CRYPTO_WALLET'])
   .openapi({
     description: 'The type of payment method used to generate the onramp quote.',
     example: 'CARD',
@@ -19360,7 +20879,7 @@ const OnrampMobileChallengeSchema = z
   .object({
     challenge: OnrampMobileChallengeTokenSchema.openapi({
       description:
-        'An opaque server-issued token to be used with platform attestation (iOS App Attest or Android Play Integrity Standard). Treat it as an opaque string — do not attempt to parse its contents. Pass this value along with the attestation payload to the [Create Onramp Mobile Session](#operation/createOnrampMobileSession) endpoint to complete the App2App handoff.\n\n**iOS**: pass this value directly to `DCAppAttestService.generateAssertion(keyId, clientDataHash: SHA256(challenge))`.\n\n**Android**: compute `requestHash = base64url(SHA256(challenge))` and pass it to `StandardIntegrityManager.requestToken(requestHash)`.',
+        'An opaque server-issued token to be used with platform attestation (iOS App Attest or Android Play Integrity Standard). Treat it as an opaque string — do not attempt to parse its contents. Pass this value along with the attestation payload to the [Create Onramp Mobile Session](#operation/createOnrampMobileSession) endpoint to complete the App2App handoff.\n\n**iOS**: pass this value directly to `DCAppAttestService.generateAssertion(keyId, clientDataHash: SHA256(challenge))`.\n\n**Android**: pass this value unchanged as `requestHash` to `StandardIntegrityManager.requestToken(requestHash)`. Do not hash it.',
       example: 'MWYwNWQwODktZTZlYy02OTdlLTgzZTYtMTI3NzcyOWJhNjM3',
     }),
     expiresAt: z.iso
@@ -19407,7 +20926,7 @@ const AndroidIntegrityPayloadSchema = z
       .string()
       .openapi({
         description:
-          'Play Integrity token (JWT) obtained from `StandardIntegrityManager.requestToken()`, proving this request originates from a genuine, unmodified installation of the partner app. The token must have been requested with `requestHash = base64url(SHA256(challenge))`, where `challenge` is the opaque token issued by the [Create Onramp Mobile Challenge](#operation/createOnrampMobileChallenge) endpoint.',
+          'Play Integrity token obtained from `StandardIntegrityManager.requestToken()`, proving this request originates from a genuine, unmodified installation of the partner app. Request the token with `requestHash` set to the challenge string returned by [Create Onramp Mobile Challenge](#operation/createOnrampMobileChallenge). Pass that string through unchanged. Do not hash it.',
         example: 'eyJhbGci...',
       }),
   })
@@ -19771,8 +21290,7 @@ const PaymentMethodBaseSchema = z
     active: z
       .boolean()
       .openapi({
-        description:
-          'Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions.',
+        description: 'Whether the payment method is active and can be used in transfers.',
         example: true,
       }),
     createdAt: z.iso
@@ -20243,10 +21761,25 @@ const WalletActivityMultiEventSchema = WalletActivityEventBaseSchema.and(
 
 const WalletEvmTransactionCreatedPayloadSchema = z
   .object({
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM wallet address that created the transaction.',
-      example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({
+        description: 'The EVM wallet address that created the transaction.',
+        example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+      }),
     network: NetworkSchema.openapi({
       description: 'The blockchain network identifier.',
       example: 'base',
@@ -20265,35 +21798,43 @@ const WalletEvmTransactionCreatedPayloadSchema = z
   })
   .openapi('WalletEvmTransactionCreatedPayload')
 
-const WalletApiKeyEventPayloadSchema = z
-  .looseObject({})
-  .refine(
-    (val) =>
-      !z
-        .union([
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'user_id')) {
-                  ctx.addIssue({ code: 'custom' })
+const WalletApiKeyEventPayloadSchema = (() => {
+  const Schema = z.looseObject({})
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .union([
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'user_id')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['user_id'] }),
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'delegation_id')) {
-                  ctx.addIssue({ code: 'custom' })
+              })
+              .openapi({ required: ['user_id'] }),
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'delegation_id')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['delegation_id'] }),
-        ])
-        .safeParse(val).success,
-  )
+              })
+              .openapi({ required: ['delegation_id'] }),
+          ])
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'Payload for API Key Wallet events. These events carry no end-user payload fields, so neither `user_id` nor `delegation_id` is present.',
@@ -20301,35 +21842,43 @@ const WalletApiKeyEventPayloadSchema = z
   })
   .openapi('WalletApiKeyEventPayload')
 
-const WalletSolanaTransactionCreatedPayloadSchema = z
-  .object({
-    network: NetworkSchema.exactOptional().openapi({
-      description: 'The blockchain network identifier.',
-      example: 'solana',
-    }),
-    created_at: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description: 'When the transaction was created (ISO 8601 format).',
-        example: '2025-06-01T10:00:00Z',
+const WalletSolanaTransactionCreatedPayloadSchema = (() => {
+  const Schema = z
+    .object({
+      network: NetworkSchema.openapi({
+        description: 'The blockchain network identifier.',
+        example: 'solana',
       }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'address')) {
-              ctx.addIssue({ code: 'custom' })
+      created_at: z.iso
+        .datetime({ offset: true })
+        .openapi({
+          description: 'When the transaction was created (ISO 8601 format).',
+          example: '2025-06-01T10:00:00Z',
+        }),
+    })
+    .openapi({ required: ['network', 'created_at'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'address')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
-          }
-        })
-        .openapi({ required: ['address'] })
-        .safeParse(val).success,
-  )
+          })
+          .openapi({ required: ['address'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'Payload for `wallet.transaction.created` on Solana. Solana transaction events do not include an `address`.',
@@ -20338,28 +21887,36 @@ const WalletSolanaTransactionCreatedPayloadSchema = z
   })
   .openapi('WalletSolanaTransactionCreatedPayload')
 
-const WalletUserEventPayloadSchema = z
-  .object({
-    user_id: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The user ID that owns the User Wallet.', example: 'user_12345' }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'delegation_id')) {
-              ctx.addIssue({ code: 'custom' })
+const WalletUserEventPayloadSchema = (() => {
+  const Schema = z
+    .object({
+      user_id: z
+        .string()
+        .openapi({ description: 'The user ID that owns the User Wallet.', example: 'user_12345' }),
+    })
+    .openapi({ required: ['user_id'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'delegation_id')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
-          }
-        })
-        .openapi({ required: ['delegation_id'] })
-        .safeParse(val).success,
-  )
+          })
+          .openapi({ required: ['delegation_id'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'Payload for User Wallet events. The wallet is owned by an end user, identified by `user_id`. User Wallet actions do not include `delegation_id`.',
@@ -20417,10 +21974,25 @@ const WalletTransactionCreatedEventSchema = z
 
 const WalletEvmSigningPayloadSchema = z
   .object({
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM wallet address that performed the signing.',
-      example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({
+        description: 'The EVM wallet address that performed the signing.',
+        example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+      }),
     signed_at: z.iso
       .datetime({ offset: true })
       .openapi({
@@ -20437,10 +22009,25 @@ const WalletEvmSigningPayloadSchema = z
 
 const WalletSolanaSigningPayloadSchema = z
   .object({
-    address: BlockchainAddressSchema.openapi({
-      description: 'The Solana wallet address that performed the signing.',
-      example: 'HN7cABqLq46Es1jh92dQQisAq662SmxELLLsHHe4YWrH',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^[1-9A-HJ-NP-Za-km-z]{32,44}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$' })
+      .openapi({
+        description: 'The Solana wallet address that performed the signing.',
+        example: 'HN7cABqLq46Es1jh92dQQisAq662SmxELLLsHHe4YWrH',
+      }),
     signed_at: z.iso
       .datetime({ offset: true })
       .openapi({
@@ -20491,10 +22078,25 @@ const WalletEvmTransactionBroadcastPayloadSchema = z
         description: 'The onchain transaction hash.',
         example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
       }),
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM wallet address that broadcast the transaction.',
-      example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({
+        description: 'The EVM wallet address that broadcast the transaction.',
+        example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+      }),
     network: NetworkSchema.openapi({
       description: 'The blockchain network identifier.',
       example: 'base',
@@ -20576,10 +22178,25 @@ const WalletTransactionReplacedPayloadSchema = z
         description: 'The onchain transaction hash of the replaced transaction.',
         example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
       }),
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM wallet address whose transaction was replaced.',
-      example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({
+        description: 'The EVM wallet address whose transaction was replaced.',
+        example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+      }),
     network: NetworkSchema.openapi({
       description: 'The blockchain network identifier.',
       example: 'base',
@@ -20625,10 +22242,25 @@ const WalletTransactionPendingPayloadSchema = z
         description: 'The onchain transaction hash.',
         example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
       }),
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM wallet address whose transaction is pending.',
-      example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({
+        description: 'The EVM wallet address whose transaction is pending.',
+        example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+      }),
     network: NetworkSchema.openapi({
       description: 'The blockchain network identifier.',
       example: 'base',
@@ -20687,10 +22319,25 @@ const WalletEvmTransactionConfirmedPayloadSchema = z
         description: 'The onchain transaction hash.',
         example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
       }),
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM wallet address that submitted the transaction.',
-      example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({
+        description: 'The EVM wallet address that submitted the transaction.',
+        example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+      }),
     network: NetworkSchema.openapi({
       description: 'The blockchain network identifier.',
       example: 'base',
@@ -20772,10 +22419,25 @@ const WalletEvmTransactionFailedPayloadSchema = z
         description: 'The onchain transaction hash.',
         example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
       }),
-    address: BlockchainAddressSchema.openapi({
-      description: 'The EVM wallet address that submitted the transaction.',
-      example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-    }),
+    address: (() => {
+      const Schema = BlockchainAddressSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+      .openapi({
+        description: 'The EVM wallet address that submitted the transaction.',
+        example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+      }),
     network: NetworkSchema.openapi({
       description: 'The blockchain network identifier.',
       example: 'base',
@@ -21149,6 +22811,99 @@ const PaymentsTransfersTravelRuleCompletedEventSchema = PaymentsTransfersEventBa
 )
   .openapi({ 'x-event-type': 'payments.transfers.travel_rule_completed' })
   .openapi('PaymentsTransfersTravelRuleCompletedEvent')
+
+const PaymentsDepositDestinationsEventDataSchema = z
+  .strictObject({ depositDestinationId: DepositDestinationIdSchema })
+  .openapi({
+    'x-audience': 'public',
+    description:
+      'The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.',
+    required: ['depositDestinationId'],
+    example: { depositDestinationId: 'depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114' },
+  })
+  .openapi('PaymentsDepositDestinationsEventData')
+
+const PaymentsDepositDestinationsEventBaseSchema = z
+  .object({
+    eventId: z
+      .uuid()
+      .openapi({
+        description: 'Unique identifier for this webhook event. Use this for idempotency.',
+        example: '123e4567-e89b-42d3-a456-426614174000',
+      }),
+    eventType: z
+      .string()
+      .openapi({
+        description: 'The type of webhook event.',
+        example: 'payments.deposit_destinations.initiated',
+      }),
+    timestamp: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.',
+        example: '2026-01-01T00:05:00Z',
+      }),
+    data: PaymentsDepositDestinationsEventDataSchema,
+  })
+  .openapi({
+    'x-audience': 'public',
+    description:
+      'Common envelope fields included in every payments deposit destinations webhook event payload.',
+    required: ['eventId', 'eventType', 'timestamp', 'data'],
+  })
+  .openapi('PaymentsDepositDestinationsEventBase')
+
+const PaymentsDepositDestinationsInitiatedEventSchema =
+  PaymentsDepositDestinationsEventBaseSchema.and(
+    z
+      .object({
+        eventType: z
+          .literal('payments.deposit_destinations.initiated')
+          .openapi({
+            description: 'The type of webhook event.',
+            example: 'payments.deposit_destinations.initiated',
+          }),
+      })
+      .openapi({ required: ['eventType'] }),
+  )
+    .openapi({ 'x-audience': 'public', 'x-event-type': 'payments.deposit_destinations.initiated' })
+    .openapi('PaymentsDepositDestinationsInitiatedEvent')
+
+const PaymentsDepositDestinationsActivatedEventSchema =
+  PaymentsDepositDestinationsEventBaseSchema.and(
+    z
+      .object({
+        eventType: z
+          .literal('payments.deposit_destinations.activated')
+          .openapi({
+            description: 'The type of webhook event.',
+            example: 'payments.deposit_destinations.activated',
+          }),
+      })
+      .openapi({ required: ['eventType'] }),
+  )
+    .openapi({ 'x-audience': 'public', 'x-event-type': 'payments.deposit_destinations.activated' })
+    .openapi('PaymentsDepositDestinationsActivatedEvent')
+
+const PaymentsDepositDestinationsDeactivatedEventSchema =
+  PaymentsDepositDestinationsEventBaseSchema.and(
+    z
+      .object({
+        eventType: z
+          .literal('payments.deposit_destinations.deactivated')
+          .openapi({
+            description: 'The type of webhook event.',
+            example: 'payments.deposit_destinations.deactivated',
+          }),
+      })
+      .openapi({ required: ['eventType'] }),
+  )
+    .openapi({
+      'x-audience': 'public',
+      'x-event-type': 'payments.deposit_destinations.deactivated',
+    })
+    .openapi('PaymentsDepositDestinationsDeactivatedEvent')
 
 const MoneyAmountSchema = z
   .object({
@@ -24000,9 +25755,7 @@ const HealthMaintenanceScheduledEventSchema = MaintenanceEventBaseSchema.and(
           example: 'health.maintenance.scheduled',
         }),
       data: MaintenanceWindowSchema.and(
-        z
-          .object({ status: z.literal('scheduled').exactOptional() })
-          .openapi({ required: ['expectedDurationSeconds'] }),
+        z.object({ status: z.literal('scheduled').exactOptional() }).openapi({ required: [] }),
       ).openapi({
         description:
           "Announces a future maintenance window. Does not change the affected service's or operation's current recorded status.",
@@ -24038,9 +25791,7 @@ const HealthMaintenanceStartedEventSchema = MaintenanceEventBaseSchema.and(
           example: 'health.maintenance.started',
         }),
       data: MaintenanceWindowSchema.and(
-        z
-          .object({ status: z.literal('started').exactOptional() })
-          .openapi({ required: ['expectedDurationSeconds'] }),
+        z.object({ status: z.literal('started').exactOptional() }).openapi({ required: [] }),
       ).openapi({
         description:
           "Fired when a previously scheduled maintenance window begins. The affected service's or operation's effective health status is recomputed and reports `under_maintenance`, unless an organic outage is already in progress, which continues to take priority.",
@@ -24358,360 +26109,6 @@ const CustomersRequirementChangedEventSchema = CustomersEventBaseSchema.and(
   .openapi({ 'x-event-type': 'customers.requirement.changed' })
   .openapi('CustomersRequirementChangedEvent')
 
-const LendPositionSchema = z
-  .object({
-    vaultId: VaultIdSchema,
-    network: LendNetworkSchema,
-    underlyingAsset: AssetSchema.openapi({
-      description: "The symbol of the vault's underlying asset.",
-      example: 'usdc',
-    }),
-    vaultShares: NonNegativeDecimalSchema.openapi({
-      description: "The account's vault share balance in standard units of the share token.",
-      example: '1',
-    }),
-    assetBalance: NonNegativeDecimalSchema.openapi({
-      description:
-        'The current underlying asset value of the shares, in standard units of underlyingAsset.',
-      example: '1.025',
-    }),
-  })
-  .openapi({
-    description: "An account's current share balance and underlying asset value in a lend vault.",
-    required: ['vaultId', 'network', 'underlyingAsset', 'vaultShares', 'assetBalance'],
-  })
-  .openapi('LendPosition')
-
-const VaultRedeemFeesRequestSchema = z
-  .object({
-    vaultId: VaultIdSchema,
-    maxSlippageBps: z
-      .int()
-      .min(0)
-      .max(9999)
-      .exactOptional()
-      .openapi({
-        description:
-          'The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.',
-        example: 100,
-      }),
-  })
-  .openapi({
-    description:
-      'Fields shared by vault fee redemption requests. Composed into `EoaVaultRedeemFeesRequest` and `SmartAccountVaultRedeemFeesRequest`, which add their account-specific fields on top.',
-    required: ['vaultId'],
-  })
-  .openapi('VaultRedeemFeesRequest')
-
-const EoaVaultRedeemFeesRequestSchema = VaultRedeemFeesRequestSchema.and(
-  z
-    .looseObject({})
-    .openapi({
-      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', maxSlippageBps: 100 },
-      description:
-        "A request to redeem the fee shares held by the vault's fee recipient EVM account for the vault's underlying asset (e.g. USDC). The account signs an EIP-2612 permit over its vault shares, and the share approval and redemption are executed in a single transaction.",
-    }),
-).openapi('EoaVaultRedeemFeesRequest')
-
-const SmartAccountVaultRedeemFeesRequestSchema = VaultRedeemFeesRequestSchema.and(
-  z
-    .object({
-      useCdpPaymaster: z
-        .boolean()
-        .exactOptional()
-        .openapi({
-          description:
-            'Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to redeem fees without holding native gas tokens. Cannot be used together with `paymasterUrl`.',
-          example: true,
-        }),
-      paymasterUrl: UrlSchema.exactOptional().openapi({
-        description:
-          "Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.",
-        example: 'https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456',
-      }),
-      paymasterContext: PaymasterContextSchema.exactOptional(),
-    })
-    .openapi({
-      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', useCdpPaymaster: true },
-      description:
-        "A request to redeem the fee shares held by the vault's fee recipient EVM Smart Account for the vault's underlying asset (e.g. USDC). The share approval and redemption are batched into a single user operation.",
-      required: [],
-    }),
-).openapi('SmartAccountVaultRedeemFeesRequest')
-
-const EoaVaultRedeemFeesResponseSchema = z
-  .object({
-    transactionHash: z
-      .string()
-      .regex(/^0x[0-9a-fA-F]{64}$/)
-      .openapi({
-        description:
-          'The hash of the broadcast fee redemption transaction, as a 0x-prefixed hex string.',
-        example: '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
-      }),
-  })
-  .openapi({
-    description: 'The result of a vault fee redemption from an EVM account after broadcast.',
-    required: ['transactionHash'],
-  })
-  .openapi('EoaVaultRedeemFeesResponse')
-
-const SmartAccountVaultRedeemFeesResponseSchema = z
-  .object({
-    userOpHash: z
-      .string()
-      .regex(/^0x[0-9a-fA-F]{64}$/)
-      .openapi({
-        description:
-          "The hash of the user operation executing the fee redemption, as a 0x-prefixed hex string. Poll `getUserOperation` for the operation's status.",
-        example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
-      }),
-  })
-  .openapi({
-    description: 'The result of a vault fee redemption from an EVM Smart Account after broadcast.',
-    required: ['userOpHash'],
-  })
-  .openapi('SmartAccountVaultRedeemFeesResponse')
-
-const VaultDepositAmountSchema = PositiveDecimalSchema.openapi({
-  description:
-    'The amount of the vault\'s underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).',
-  example: '25.50',
-}).openapi('VaultDepositAmount')
-
-const VaultDepositReceiverSchema = BlockchainAddressSchema.openapi({
-  description:
-    'The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.',
-  example: '0x1234567890123456789012345678901234567890',
-}).openapi('VaultDepositReceiver')
-
-const DepositToVaultBaseRequestSchema = z
-  .object({
-    vaultId: VaultIdSchema.exactOptional(),
-    amount: VaultDepositAmountSchema.exactOptional(),
-    receiver: VaultDepositReceiverSchema.exactOptional(),
-  })
-  .openapi({
-    description:
-      'Fields shared by the API-key requests that deposit into a vault from an EVM account or an EVM Smart Account. Composed into `DepositToVaultWithEvmAccountRequest` and `DepositToVaultWithEvmSmartAccountRequest`.',
-    required: [],
-  })
-  .openapi('DepositToVaultBaseRequest')
-
-const VaultDepositMaxSlippageBpsSchema = z
-  .int()
-  .min(0)
-  .max(9999)
-  .openapi({
-    description:
-      "The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.",
-    example: 100,
-  })
-  .openapi('VaultDepositMaxSlippageBps')
-
-const DepositToVaultWithEvmAccountRequestSchema = DepositToVaultBaseRequestSchema.and(
-  z
-    .object({ maxSlippageBps: VaultDepositMaxSlippageBpsSchema.exactOptional() })
-    .openapi({
-      description:
-        "A request to deposit the vault's underlying asset (e.g. USDC) into a vault from an EVM account. The account signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction.",
-      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', amount: '25.50' },
-      required: ['vaultId', 'amount'],
-    }),
-).openapi('DepositToVaultWithEvmAccountRequest')
-
-const VaultDepositUseCdpPaymasterSchema = z
-  .boolean()
-  .openapi({
-    description:
-      'Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.',
-    example: true,
-  })
-  .openapi('VaultDepositUseCdpPaymaster')
-
-const VaultDepositPaymasterUrlSchema = UrlSchema.openapi({
-  description:
-    "Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.",
-  example: 'https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456',
-}).openapi('VaultDepositPaymasterUrl')
-
-const DepositToVaultWithEvmSmartAccountRequestSchema = DepositToVaultBaseRequestSchema.and(
-  z
-    .object({
-      useCdpPaymaster: VaultDepositUseCdpPaymasterSchema.exactOptional(),
-      paymasterUrl: VaultDepositPaymasterUrlSchema.exactOptional(),
-      paymasterContext: PaymasterContextSchema.exactOptional(),
-    })
-    .openapi({
-      description:
-        "A request to deposit the vault's underlying asset (e.g. USDC) into a vault from an EVM Smart Account. The token approval and deposit are batched into a single user operation.",
-      example: {
-        vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
-        amount: '25.50',
-        useCdpPaymaster: true,
-      },
-      required: ['vaultId', 'amount'],
-    }),
-).openapi('DepositToVaultWithEvmSmartAccountRequest')
-
-const EoaVaultDepositResponseSchema = z
-  .object({
-    transactionHash: z
-      .string()
-      .regex(/^0x[0-9a-fA-F]{64}$/)
-      .openapi({
-        description: 'The hash of the broadcast deposit transaction, as a 0x-prefixed hex string.',
-        example: '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
-      }),
-  })
-  .openapi({
-    description: 'The result of a vault deposit from an EOA after broadcast.',
-    required: ['transactionHash'],
-  })
-  .openapi('EoaVaultDepositResponse')
-
-const SmartAccountVaultDepositResponseSchema = z
-  .object({
-    userOpHash: z
-      .string()
-      .regex(/^0x[0-9a-fA-F]{64}$/)
-      .openapi({
-        description:
-          'The hash of the user operation executing the deposit, as a 0x-prefixed hex string.',
-        example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
-      }),
-  })
-  .openapi({
-    description: 'The result of a vault deposit from an EVM Smart Account after broadcast.',
-    required: ['userOpHash'],
-  })
-  .openapi('SmartAccountVaultDepositResponse')
-
-const EoaVaultWithdrawResponseSchema = z
-  .object({
-    transactionHash: z
-      .string()
-      .regex(/^0x[0-9a-fA-F]{64}$/)
-      .openapi({
-        description:
-          'The hash of the broadcast withdrawal transaction, as a 0x-prefixed hex string.',
-        example: '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
-      }),
-  })
-  .openapi({
-    description: 'The result of a vault withdrawal from an EOA after broadcast.',
-    required: ['transactionHash'],
-  })
-  .openapi('EoaVaultWithdrawResponse')
-
-const SmartAccountVaultWithdrawResponseSchema = z
-  .object({
-    userOpHash: z
-      .string()
-      .regex(/^0x[0-9a-fA-F]{64}$/)
-      .openapi({
-        description:
-          'The hash of the user operation executing the withdrawal, as a 0x-prefixed hex string.',
-        example: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
-      }),
-  })
-  .openapi({
-    description: 'The result of a vault withdrawal from an EVM Smart Account after broadcast.',
-    required: ['userOpHash'],
-  })
-  .openapi('SmartAccountVaultWithdrawResponse')
-
-const VaultWithdrawAllSchema = z
-  .boolean()
-  .openapi({
-    description:
-      "Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.",
-    example: true,
-  })
-  .openapi('VaultWithdrawAll')
-
-const VaultWithdrawAmountSchema = PositiveDecimalSchema.openapi({
-  description:
-    'The amount of the vault\'s underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.',
-  example: '25.50',
-}).openapi('VaultWithdrawAmount')
-
-const VaultWithdrawMaxSlippageBpsSchema = z
-  .int()
-  .min(0)
-  .max(9999)
-  .openapi({
-    description:
-      'The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.',
-    example: 100,
-  })
-  .openapi('VaultWithdrawMaxSlippageBps')
-
-const VaultWithdrawPaymasterUrlSchema = UrlSchema.openapi({
-  description:
-    "Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.",
-  example: 'https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456',
-}).openapi('VaultWithdrawPaymasterUrl')
-
-const VaultWithdrawReceiverSchema = BlockchainAddressSchema.openapi({
-  description:
-    'The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.',
-  example: '0x1234567890123456789012345678901234567890',
-}).openapi('VaultWithdrawReceiver')
-
-const VaultWithdrawUseCdpPaymasterSchema = z
-  .boolean()
-  .openapi({
-    description:
-      'Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.',
-    example: true,
-  })
-  .openapi('VaultWithdrawUseCdpPaymaster')
-
-const WithdrawFromVaultBaseRequestSchema = z
-  .object({
-    vaultId: VaultIdSchema,
-    amount: VaultWithdrawAmountSchema.exactOptional(),
-    withdrawAll: VaultWithdrawAllSchema.exactOptional(),
-    receiver: VaultWithdrawReceiverSchema.exactOptional(),
-    maxSlippageBps: VaultWithdrawMaxSlippageBpsSchema.exactOptional(),
-  })
-  .openapi({
-    description:
-      'Fields shared by the API-key requests that withdraw from a vault with an EVM account or an EVM Smart Account. Composed into `WithdrawFromVaultWithEvmAccountRequest` and `WithdrawFromVaultWithEvmSmartAccountRequest`.\nProvide either `amount` or `withdrawAll: true`. `withdrawAll: false` is treated as omitted. Requests that set both `amount` and `withdrawAll: true`, or neither, are rejected with `invalid_request`.',
-    required: ['vaultId'],
-  })
-  .openapi('WithdrawFromVaultBaseRequest')
-
-const WithdrawFromVaultWithEvmAccountRequestSchema = WithdrawFromVaultBaseRequestSchema.and(
-  z
-    .looseObject({})
-    .openapi({
-      description:
-        "A request to withdraw the vault's underlying asset (e.g. USDC) from a vault position held by an EVM account. The account signs an EIP-2612 permit over its vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction.",
-      example: { vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f', amount: '25.50' },
-    }),
-).openapi('WithdrawFromVaultWithEvmAccountRequest')
-
-const WithdrawFromVaultWithEvmSmartAccountRequestSchema = WithdrawFromVaultBaseRequestSchema.and(
-  z
-    .object({
-      useCdpPaymaster: VaultWithdrawUseCdpPaymasterSchema.exactOptional(),
-      paymasterUrl: VaultWithdrawPaymasterUrlSchema.exactOptional(),
-      paymasterContext: PaymasterContextSchema.exactOptional(),
-    })
-    .openapi({
-      description:
-        "A request to withdraw the vault's underlying asset (e.g. USDC) from a vault position held by an EVM Smart Account. The share approval and withdrawal are batched into a single user operation.",
-      example: {
-        vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
-        withdrawAll: true,
-        useCdpPaymaster: true,
-      },
-      required: [],
-    }),
-).openapi('WithdrawFromVaultWithEvmSmartAccountRequest')
-
 const IdempotencyErrorExample = {
   value: {
     errorType: 'idempotency_error',
@@ -24771,6 +26168,31 @@ const UnauthorizedErrorResponse = {
   },
 }
 
+const ForbiddenExample = {
+  value: { errorType: 'forbidden', errorMessage: 'User forbidden from performing the action.' },
+}
+
+const ForbiddenErrorResponse = {
+  description: 'User forbidden from performing the action.',
+  content: {
+    'application/json': { schema: ErrorSchema, examples: { forbidden: ForbiddenExample } },
+  },
+}
+
+const RateLimitExceededExample = {
+  value: { errorType: 'rate_limit_exceeded', errorMessage: 'Rate limit exceeded.' },
+}
+
+const RateLimitExceededResponse = {
+  description: 'Rate limit exceeded.',
+  content: {
+    'application/json': {
+      schema: ErrorSchema,
+      examples: { rate_limit_exceeded: RateLimitExceededExample },
+    },
+  },
+}
+
 const InternalServerErrorExample = {
   value: {
     errorType: 'internal_server_error',
@@ -24812,20 +26234,6 @@ const ServiceUnavailableErrorResponse = {
     'application/json': {
       schema: ErrorSchema,
       examples: { service_unavailable: ServiceUnavailableExample },
-    },
-  },
-}
-
-const RateLimitExceededExample = {
-  value: { errorType: 'rate_limit_exceeded', errorMessage: 'Rate limit exceeded.' },
-}
-
-const RateLimitExceededResponse = {
-  description: 'Rate limit exceeded.',
-  content: {
-    'application/json': {
-      schema: ErrorSchema,
-      examples: { rate_limit_exceeded: RateLimitExceededExample },
     },
   },
 }
@@ -24956,6 +26364,20 @@ const DelegationForbiddenErrorResponse = {
   },
 }
 
+const TimedOutExample = {
+  value: {
+    errorType: 'timed_out',
+    errorMessage: 'The request timed out because the server did not respond in time.',
+  },
+}
+
+const TimedOutErrorResponse = {
+  description: 'The request timed out.',
+  content: {
+    'application/json': { schema: ErrorSchema, examples: { timed_out: TimedOutExample } },
+  },
+}
+
 const UnsupportedQueryExample = {
   value: { errorType: 'invalid_sql_query', errorMessage: 'INSERTs are not supported.' },
 }
@@ -25002,20 +26424,6 @@ const ClientClosedRequestErrorResponse = {
       schema: ErrorSchema,
       examples: { client_closed_request: ClientClosedRequestExample },
     },
-  },
-}
-
-const TimedOutExample = {
-  value: {
-    errorType: 'timed_out',
-    errorMessage: 'The request timed out because the server did not respond in time.',
-  },
-}
-
-const TimedOutErrorResponse = {
-  description: 'The request timed out.',
-  content: {
-    'application/json': { schema: ErrorSchema, examples: { timed_out: TimedOutExample } },
   },
 }
 
@@ -25179,77 +26587,114 @@ const X402SupportedPaymentKindsResponseResponse = {
               { x402Version: 2, scheme: 'exact', network: 'eip155:137' },
               { x402Version: 2, scheme: 'exact', network: 'eip155:42161' },
               { x402Version: 2, scheme: 'exact', network: 'eip155:480' },
+              { x402Version: 2, scheme: 'exact', network: 'eip155:143' },
               {
                 x402Version: 2,
                 scheme: 'exact',
                 network: 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp',
-                extra: { feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP' },
+                extra: {
+                  feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP',
+                  transactionVersions: [0],
+                },
               },
               {
                 x402Version: 2,
                 scheme: 'exact',
                 network: 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1',
-                extra: { feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP' },
+                extra: {
+                  feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP',
+                  transactionVersions: [0],
+                },
               },
               {
                 x402Version: 2,
                 scheme: 'upto',
                 network: 'eip155:8453',
-                extra: { facilitatorAddress: '0x8f5cb67b49555e614892b7233cfddebfb746e531' },
+                extra: { facilitatorAddress: '0x8F5cB67B49555E614892b7233CFdDEBFB746E531' },
               },
               {
                 x402Version: 2,
                 scheme: 'upto',
                 network: 'eip155:84532',
-                extra: { facilitatorAddress: '0x8f5cb67b49555e614892b7233cfddebfb746e531' },
+                extra: { facilitatorAddress: '0x8F5cB67B49555E614892b7233CFdDEBFB746E531' },
               },
               {
                 x402Version: 2,
                 scheme: 'upto',
                 network: 'eip155:137',
-                extra: { facilitatorAddress: '0x8f5cb67b49555e614892b7233cfddebfb746e531' },
+                extra: { facilitatorAddress: '0x8F5cB67B49555E614892b7233CFdDEBFB746E531' },
               },
               {
                 x402Version: 2,
                 scheme: 'upto',
                 network: 'eip155:42161',
-                extra: { facilitatorAddress: '0x8f5cb67b49555e614892b7233cfddebfb746e531' },
+                extra: { facilitatorAddress: '0x8F5cB67B49555E614892b7233CFdDEBFB746E531' },
               },
               {
                 x402Version: 2,
                 scheme: 'upto',
                 network: 'eip155:480',
-                extra: { facilitatorAddress: '0x8f5cb67b49555e614892b7233cfddebfb746e531' },
+                extra: { facilitatorAddress: '0x8F5cB67B49555E614892b7233CFdDEBFB746E531' },
+              },
+              {
+                x402Version: 2,
+                scheme: 'upto',
+                network: 'eip155:143',
+                extra: { facilitatorAddress: '0x8F5cB67B49555E614892b7233CFdDEBFB746E531' },
               },
               {
                 x402Version: 2,
                 scheme: 'batch-settlement',
                 network: 'eip155:8453',
-                extra: { receiverAuthorizer: '0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f' },
+                extra: {
+                  receiverAuthorizer: '0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f',
+                  delegatedRefund: true,
+                },
               },
               {
                 x402Version: 2,
                 scheme: 'batch-settlement',
                 network: 'eip155:84532',
-                extra: { receiverAuthorizer: '0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f' },
+                extra: {
+                  receiverAuthorizer: '0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f',
+                  delegatedRefund: true,
+                },
               },
               {
                 x402Version: 2,
                 scheme: 'batch-settlement',
                 network: 'eip155:137',
-                extra: { receiverAuthorizer: '0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f' },
+                extra: {
+                  receiverAuthorizer: '0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f',
+                  delegatedRefund: true,
+                },
               },
               {
                 x402Version: 2,
                 scheme: 'batch-settlement',
                 network: 'eip155:42161',
-                extra: { receiverAuthorizer: '0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f' },
+                extra: {
+                  receiverAuthorizer: '0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f',
+                  delegatedRefund: true,
+                },
               },
               {
                 x402Version: 2,
                 scheme: 'batch-settlement',
                 network: 'eip155:480',
-                extra: { receiverAuthorizer: '0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f' },
+                extra: {
+                  receiverAuthorizer: '0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f',
+                  delegatedRefund: true,
+                },
+              },
+              {
+                x402Version: 2,
+                scheme: 'batch-settlement',
+                network: 'eip155:143',
+                extra: {
+                  receiverAuthorizer: '0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f',
+                  delegatedRefund: true,
+                },
               },
               { x402Version: 1, scheme: 'exact', network: 'base' },
               { x402Version: 1, scheme: 'exact', network: 'base-sepolia' },
@@ -25257,13 +26702,19 @@ const X402SupportedPaymentKindsResponseResponse = {
                 x402Version: 1,
                 scheme: 'exact',
                 network: 'solana',
-                extra: { feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP' },
+                extra: {
+                  feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP',
+                  transactionVersions: [0],
+                },
               },
               {
                 x402Version: 1,
                 scheme: 'exact',
                 network: 'solana-devnet',
-                extra: { feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP' },
+                extra: {
+                  feePayer: 'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP',
+                  transactionVersions: [0],
+                },
               },
             ],
           }),
@@ -25271,7 +26722,7 @@ const X402SupportedPaymentKindsResponseResponse = {
             .array(z.string())
             .openapi({
               description: 'The list of supported x402 extensions.',
-              example: ['bazaar', 'eip2612GasSponsoring'],
+              example: ['bazaar', 'builder-code', 'eip2612GasSponsoring'],
             }),
           signers: z
             .record(z.string(), z.array(z.string()))
@@ -25280,11 +26731,11 @@ const X402SupportedPaymentKindsResponseResponse = {
                 'A map of CAIP-2 network or protocol family patterns to their supported signer addresses.',
               example: {
                 'eip155:*': [
-                  '0x8f5cb67b49555e614892b7233cfddebfb746e531',
-                  '0x67b9ce703d9ce658d7c4ac3c289cea112fe662af',
-                  '0x68a96f41ff1e9f2e7b591a931a4ad224e7c07863',
-                  '0x97acce27d5069544480bde0f04d9f47d7422a016',
-                  '0xa32ccda98ba7529705a059bd2d213da8de10d101',
+                  '0x8F5cB67B49555E614892b7233CFdDEBFB746E531',
+                  '0x67B9CE703d9ce658d7C4ac3c289cEa112fE662Af',
+                  '0x68A96F41ff1e9F2E7b591A931A4AD224e7C07863',
+                  '0x97AcCe27D5069544480BDe0F04D9F47d7422a016',
+                  '0xa32cCda98ba7529705a059Bd2d213Da8de10d101',
                 ],
                 'solana:*': [
                   'BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP',
@@ -25298,17 +26749,6 @@ const X402SupportedPaymentKindsResponseResponse = {
         })
         .openapi({ required: ['kinds', 'extensions', 'signers'] }),
     },
-  },
-}
-
-const ForbiddenExample = {
-  value: { errorType: 'forbidden', errorMessage: 'User forbidden from performing the action.' },
-}
-
-const ForbiddenErrorResponse = {
-  description: 'User forbidden from performing the action.',
-  content: {
-    'application/json': { schema: ErrorSchema, examples: { forbidden: ForbiddenExample } },
   },
 }
 
@@ -25447,6 +26887,18 @@ const XDeveloperAuthParamsSchema = z
     },
   })
 
+const PolicyGroupTypeParamsSchema = PolicyGroupTypeSchema.openapi({
+  param: {
+    name: 'groupType',
+    description:
+      "Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.",
+    in: 'query',
+    required: false,
+    schema: { $ref: '#/components/schemas/PolicyGroupType' },
+    example: 'project',
+  },
+}).exactOptional()
+
 const OnrampPartnerIdParamsSchema = z
   .uuid()
   .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
@@ -25467,6 +26919,35 @@ const OnrampPartnerIdParamsSchema = z
     },
   })
 
+const WebhookSignatureParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      name: 'X-Webhook-Signature',
+      in: 'header',
+      required: true,
+      description:
+        'HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.\n\nWebhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.\n\nRefer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.\n\n`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.\n\nThis scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.',
+      schema: { type: 'string' },
+      example: 't=1700000000,v1=abc123...',
+    },
+  })
+
+const Hook0SignatureParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      name: 'X-Hook0-Signature',
+      in: 'header',
+      required: true,
+      deprecated: true,
+      description:
+        'HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.\n\nWebhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.\n\nRefer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.\n\n`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.\n\nThis scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.',
+      schema: { type: 'string' },
+      example: 't=1700000000,v1=abc123...',
+    },
+  })
+
 const ListTransfersResponseExample = {
   summary: 'Page containing a regular and an FX (completed) transfer',
   value: {
@@ -25480,8 +26961,6 @@ const ListTransfersResponseExample = {
           network: 'base',
           asset: 'usdc',
         },
-        amount: '100.00',
-        asset: 'usd',
         sourceAmount: '103.50',
         sourceAsset: 'usd',
         targetAmount: '100.00',
@@ -25501,8 +26980,6 @@ const ListTransfersResponseExample = {
         status: 'completed',
         source: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usdc' },
         target: { accountId: 'account_bf3948c1-ab57-5af8-cde3-ddd33e046225', asset: 'eur' },
-        amount: '100.00',
-        asset: 'usdc',
         sourceAmount: '100.00',
         sourceAsset: 'usdc',
         targetAmount: '85.02',
@@ -25535,8 +27012,6 @@ const RegularTransferQuotedExample = {
       network: 'base',
       asset: 'usdc',
     },
-    amount: '100.00',
-    asset: 'usd',
     sourceAmount: '103.50',
     sourceAsset: 'usd',
     targetAmount: '100.00',
@@ -25560,8 +27035,6 @@ const FxTransferQuotedExample = {
     status: 'quoted',
     source: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usdc' },
     target: { accountId: 'account_bf3948c1-ab57-5af8-cde3-ddd33e046225', asset: 'eur' },
-    amount: '100.00',
-    asset: 'usdc',
     sourceAmount: '100.00',
     sourceAsset: 'usdc',
     estimate: {
@@ -25585,8 +27058,6 @@ const FxTransferCompletedExample = {
     status: 'completed',
     source: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usdc' },
     target: { accountId: 'account_bf3948c1-ab57-5af8-cde3-ddd33e046225', asset: 'eur' },
-    amount: '100.00',
-    asset: 'usdc',
     sourceAmount: '100.00',
     sourceAsset: 'usdc',
     targetAmount: '85.02',
@@ -25635,9 +27106,9 @@ const WebhookSignatureSecurityScheme = {
   'x-audience': 'public',
   type: 'apiKey',
   in: 'header',
-  name: 'X-Hook0-Signature',
+  name: 'X-Webhook-Signature',
   description:
-    'HMAC-SHA256 signature of the raw request body, computed using your webhook secret. Webhook receivers should always verify this header before processing the event. The header value is hex-encoded and prefixed by the algorithm and timestamp, e.g. `t=1700000000,v1=abc123...` (refer to the Webhook Security docs for the exact verification algorithm).\n\nThis scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.',
+    'HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.\n\nWebhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.\n\nRefer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.\n\n`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.\n\nThis scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.',
 }
 
 export const getV2AccountsRoute = createRoute({
@@ -25973,6 +27444,332 @@ export const getV2AccountsAccountIdRoute = createRoute({
         },
       },
     },
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const getV2AccountsAccountIdPolicyRoute = createRoute({
+  method: 'get',
+  path: '/v2/accounts/{accountId}/policy',
+  tags: ['Accounts'],
+  summary: 'Get account policy',
+  description:
+    'Returns the account-scoped policy applied to an account. `accountPolicyId` is omitted when no policy is applied.',
+  operationId: 'getAccountPolicy',
+  request: {
+    params: z.object({
+      accountId: AccountIdSchema.openapi({
+        param: {
+          name: 'accountId',
+          in: 'path',
+          required: true,
+          description: 'The ID of the account whose policy to get.',
+          schema: { $ref: '#/components/schemas/AccountId' },
+          example: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114',
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully got account policy.',
+      content: {
+        'application/json': {
+          schema: AppliedAccountPolicySchema,
+          examples: {
+            applied: {
+              summary: 'A policy is applied to the account',
+              value: {
+                accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114',
+                accountPolicyId: '123e4567-e89b-12d3-a456-426614174000',
+              },
+            },
+            none: {
+              summary: 'No policy is applied to the account',
+              value: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114' },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Invalid request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_request: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage:
+                  'Invalid account ID. Provide `accountId` as an account ID prefixed with `account_`.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    403: ForbiddenErrorResponse,
+    404: {
+      description: 'Account not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            not_found: { value: { errorType: 'not_found', errorMessage: 'Account not found.' } },
+          },
+        },
+      },
+    },
+    429: RateLimitExceededResponse,
+    500: InternalServerErrorResponse,
+    502: BadGatewayErrorResponse,
+    503: EndpointUnavailableErrorResponse,
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const putV2AccountsAccountIdPolicyRoute = createRoute({
+  method: 'put',
+  path: '/v2/accounts/{accountId}/policy',
+  tags: ['Accounts'],
+  summary: 'Update account policy',
+  description:
+    "Applies an account-scoped policy to an account. An account can have at most one policy at a time, so applying a policy replaces any policy already applied to the account. One policy can be applied to many accounts. To remove the account's policy, use `deleteAccountPolicy`.",
+  operationId: 'updateAccountPolicy',
+  request: {
+    params: z.object({
+      accountId: AccountIdSchema.openapi({
+        param: {
+          name: 'accountId',
+          in: 'path',
+          required: true,
+          description: 'The ID of the account whose policy to update.',
+          schema: { $ref: '#/components/schemas/AccountId' },
+          example: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114',
+        },
+      }),
+    }),
+    headers: z.object({ 'X-Idempotency-Key': IdempotencyKeyParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: UpdateAccountPolicyRequestSchema,
+          examples: {
+            apply_policy: {
+              summary: 'Apply a policy to the account',
+              value: { accountPolicyId: '123e4567-e89b-12d3-a456-426614174000' },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully updated account policy.',
+      content: {
+        'application/json': {
+          schema: AccountPolicySchema,
+          examples: {
+            applied: {
+              summary: 'A policy is applied to the account',
+              value: {
+                accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114',
+                accountPolicyId: '123e4567-e89b-12d3-a456-426614174000',
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Invalid request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_request: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage:
+                  'Invalid account policy request. Provide `accountPolicyId` as a policy ID.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    403: ForbiddenErrorResponse,
+    404: {
+      description: 'Account not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            not_found: { value: { errorType: 'not_found', errorMessage: 'Account not found.' } },
+          },
+        },
+      },
+    },
+    409: {
+      description: 'Account is still being provisioned.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            account_not_ready: {
+              value: {
+                errorType: 'account_not_ready',
+                errorMessage: 'This account is still being provisioned. Please try again shortly.',
+              },
+            },
+          },
+        },
+      },
+    },
+    422: {
+      description:
+        'The policy cannot be applied to the account, or the idempotency key conflicts with a previous request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            policy_not_found: {
+              value: {
+                errorType: 'policy_not_applicable',
+                errorMessage:
+                  'Policy not found. Provide the ID of an existing policy owned by your Entity.',
+              },
+            },
+            policy_not_account_scoped: {
+              value: {
+                errorType: 'policy_not_applicable',
+                errorMessage:
+                  'Policy must have scope `account`. Create an account-scoped policy and retry.',
+              },
+            },
+            policy_has_no_custodial_rules: {
+              value: {
+                errorType: 'policy_not_applicable',
+                errorMessage:
+                  'Policy has no custodial rules. Add at least one `transfer` rule to the policy and retry.',
+              },
+            },
+            idempotency_error: {
+              value: {
+                errorType: 'idempotency_error',
+                errorMessage:
+                  "Idempotency key '8e03978e-40d5-43e8-bc93-6894a57f9324' was already used with a different request payload. Please try again with a new idempotency key.",
+              },
+            },
+          },
+        },
+      },
+    },
+    429: RateLimitExceededResponse,
+    500: InternalServerErrorResponse,
+    502: BadGatewayErrorResponse,
+    503: EndpointUnavailableErrorResponse,
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const deleteV2AccountsAccountIdPolicyRoute = createRoute({
+  method: 'delete',
+  path: '/v2/accounts/{accountId}/policy',
+  tags: ['Accounts'],
+  summary: 'Delete account policy',
+  description:
+    'Removes the account-scoped policy applied to an account. The account is no longer governed by an account policy. The policy itself is not deleted and remains applied to other accounts. This operation is idempotent: removing the policy from an account that has no policy applied succeeds.',
+  operationId: 'deleteAccountPolicy',
+  request: {
+    params: z.object({
+      accountId: AccountIdSchema.openapi({
+        param: {
+          name: 'accountId',
+          in: 'path',
+          required: true,
+          description: 'The ID of the account whose policy to remove.',
+          schema: { $ref: '#/components/schemas/AccountId' },
+          example: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114',
+        },
+      }),
+    }),
+    headers: z.object({ 'X-Idempotency-Key': IdempotencyKeyParamsSchema }),
+  },
+  responses: {
+    204: { description: "Successfully removed the account's policy." },
+    400: {
+      description: 'Invalid request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_request: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage:
+                  'Invalid account ID. Provide `accountId` as an account ID prefixed with `account_`.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    403: ForbiddenErrorResponse,
+    404: {
+      description: 'Account not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            not_found: { value: { errorType: 'not_found', errorMessage: 'Account not found.' } },
+          },
+        },
+      },
+    },
+    409: {
+      description: 'Account is still being provisioned.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            account_not_ready: {
+              value: {
+                errorType: 'account_not_ready',
+                errorMessage: 'This account is still being provisioned. Please try again shortly.',
+              },
+            },
+          },
+        },
+      },
+    },
+    422: {
+      description: 'The idempotency key conflicts with a previous request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            idempotency_error: {
+              value: {
+                errorType: 'idempotency_error',
+                errorMessage:
+                  "Idempotency key '8e03978e-40d5-43e8-bc93-6894a57f9324' was already used with a different request payload. Please try again with a new idempotency key.",
+              },
+            },
+          },
+        },
+      },
+    },
+    429: RateLimitExceededResponse,
+    500: InternalServerErrorResponse,
+    502: BadGatewayErrorResponse,
+    503: EndpointUnavailableErrorResponse,
   },
   security: [{ apiKeyAuth: [] }],
 })
@@ -26470,7 +28267,7 @@ export const getV2CustomersRequirementsRoute = createRoute({
   tags: ['Customers'],
   summary: 'Get customer requirements',
   description:
-    "Preview the requirements a hypothetical customer of the given\n`customerType` and jurisdiction would need to satisfy to enable the\nrequested `capabilities`, without creating a customer record.\nPartner onboarding UIs can use this to render the collection flow\nbefore any customer state exists.\n\nToday this endpoint only previews the Terms of Service requirement:\nthe response's `RequirementsMap` will only ever contain a `tos` key.\nOther requirement families (PII / CDD inputs) are not yet available\nthrough this endpoint; use `POST /v2/customers` or\n`PUT /v2/customers/{customerId}` to discover those via\n`Customer.requirements`.\n\nOnly `customerType: individual` customers resident in or citizens\nof the US are currently supported; every other combination returns\n`400 invalid_request`.\n",
+    'Preview the requirements a hypothetical customer of the given\n`customerType` and jurisdiction would need to satisfy to enable the\nrequested `capabilities`, without creating a customer record.\nPartner onboarding UIs can use this to render the collection flow\nbefore any customer state exists.\n\nThe response is a `RequirementsMap`. Each field the requested\ncapabilities still need is `due`. Terms of Service versions that\nstill need acceptance appear on the `tos` key.\n\nOnly `customerType: individual` customers resident in or citizens\nof the US are currently supported; every other combination returns\n`400 invalid_request`.\n',
   operationId: 'getCustomerRequirements',
   request: {
     query: z.object({
@@ -27149,7 +28946,7 @@ export const postV2DepositDestinationsRoute = createRoute({
   tags: ['Deposit Destinations'],
   summary: 'Create deposit destination',
   description:
-    "Create a new deposit destination for an account. Two types are supported:\n\n- `crypto` (public): provisions a cryptocurrency address on the requested\n  network. The returned `crypto.address` is the deposit address; funds\n  sent to it are credited to the `target` account in the specified asset.\n  For Customer-owned accounts, the Customer must have the `custodyCrypto`\n  and `custodyStablecoin` capabilities enabled.\n\n\n- `fiat` (private-beta): provisions a bank\n  account at a CDP banking partner. The server picks the account type\n  (e.g. `us_bank`) and supported payment rails based on the account's\n  eligibility; pass `fiat.paymentRail` to influence partner selection.\n  The returned `fiat` object contains the bank account details the\n  depositor needs to send funds. For Customer-owned accounts, the Customer\n  must have the `custodyFiat` capability enabled. Requires account\n  enablement — contact your Coinbase representative for access. Fields\n  and behavior may change before general availability.\n\n\nFor Customer-owned accounts not authorized for the required capabilities,\nthe request is rejected with `customer_not_authorized` (HTTP 403).\n\n\nThe created destination's `status` starts as `pending` for fiat (it\nbecomes `active` once the partner provisioning callback completes) and\n`active` for crypto.",
+    "Create a new deposit destination for an account. Two types are supported:\n\n- `crypto` (public): provisions a cryptocurrency address on the requested\n  network. The returned `crypto.address` is the deposit address; funds\n  sent to it are credited to the `target` account in the specified asset.\n  For Customer-owned accounts, the Customer must have the `custodyCrypto`\n  and `custodyStablecoin` capabilities enabled.\n\n\n- `fiat` (private-beta): provisions a bank\n  account at a CDP banking partner. The server picks the account type\n  (e.g. `us_bank`) and supported payment rails based on the account's\n  eligibility; pass `fiat.paymentRail` to influence partner selection.\n  The returned `fiat` object contains the bank account details the\n  depositor needs to send funds. For Customer-owned accounts, the Customer\n  must have the `custodyFiat` capability enabled, plus target-specific\n  capabilities: `custodyStablecoin` and `tradeStablecoin` for a stablecoin\n  account target (plus `transferStablecoin` for a stablecoin onchain\n  address target), or the `custodyCrypto`/`tradeCrypto`/`transferCrypto`\n  equivalents for a crypto target. A fiat asset cannot be an onchain\n  target. Requires account enablement — contact your Coinbase\n  representative for access. Fields and behavior may change before general\n  availability.\n\n\nFor Customer-owned accounts not authorized for the required capabilities,\nthe request is rejected with `customer_not_authorized` (HTTP 403).\n\n\nThe created destination's `status` starts as `pending` for fiat (it\nbecomes `active` once the partner provisioning callback completes) and\n`active` for crypto.",
   operationId: 'createDepositDestination',
   request: {
     headers: z.object({ 'X-Idempotency-Key': IdempotencyKeyParamsSchema }),
@@ -27714,7 +29511,7 @@ export const postV2TransfersRoute = createRoute({
   tags: ['Transfers'],
   summary: 'Create transfer',
   description:
-    'Create a new transfer to move funds from a source to a target.\nAll transfers first transition to `quoted`. If `execute: false`, the transfer stays quoted until you call `/v2/transfers/{transferId}/execute`.\nIf `execute: true`, quoted status emits momentarily before the transfer moves to `processing`, where execution proceeds. Subscribe to the transfers webhook to  follow progress in real time instead of polling.',
+    'Create a new transfer to move funds from a source to a target.\nAll transfers first transition to `quoted`. If `execute: false`, the transfer stays quoted until you call `/v2/transfers/{transferId}/execute`.\nIf `execute: true`, quoted status emits momentarily before the transfer moves to `processing`, where execution proceeds. Subscribe to the transfers webhook to follow progress in real time instead of polling.',
   operationId: 'createTransfer',
   request: {
     headers: z.object({ 'X-Idempotency-Key': IdempotencyKeyParamsSchema }),
@@ -27722,57 +29519,126 @@ export const postV2TransfersRoute = createRoute({
       content: {
         'application/json': {
           schema: TransferRequestSchema,
-          example: {
-            source: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usd' },
-            target: {
-              address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
-              network: 'base',
-              asset: 'usdc',
-            },
-            amount: '100.00',
-            asset: 'usd',
-            execute: false,
-            validateOnly: false,
-            metadata: { invoiceId: '12345', reference: 'Payment for invoice #12345' },
-            travelRule: {
-              isSelf: false,
-              isIntermediary: true,
-              attestVerifiedWalletOwnership: true,
-              originator: {
-                name: 'John Doe',
-                address: {
-                  line1: '123 Main St',
-                  line2: 'Unit 201',
-                  city: 'San Francisco',
-                  state: 'California',
-                  postCode: '94105',
-                  countryCode: 'US',
+          examples: {
+            financialServiceProvider: {
+              summary: 'Intermediary transfer with structured financial service providers',
+              value: {
+                source: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usd' },
+                target: {
+                  address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+                  network: 'base',
+                  asset: 'usdc',
                 },
-                financialInstitution: 'PayPal, Inc.',
-                virtualAssetServiceProvider: {
-                  identifier: '5493001KJTIIGC8Y1R17',
-                  name: 'Fidelity Digital Asset Services, LLC',
-                  address: {
-                    line1: '123 Market St',
-                    line2: 'Suite 400',
-                    city: 'San Francisco',
-                    state: 'California',
-                    postCode: '94105',
-                    countryCode: 'US',
+                amount: '100.00',
+                asset: 'usd',
+                execute: false,
+                validateOnly: false,
+                metadata: { invoiceId: '12345', reference: 'Payment for invoice #12345' },
+                travelRule: {
+                  isSelf: false,
+                  isIntermediary: true,
+                  attestVerifiedWalletOwnership: true,
+                  originator: {
+                    name: 'John Doe',
+                    address: {
+                      line1: '123 Main St',
+                      line2: 'Unit 201',
+                      city: 'San Francisco',
+                      state: 'California',
+                      postCode: '94105',
+                      countryCode: 'US',
+                    },
+                    accountNumber: '123456789',
+                    financialServiceProvider: {
+                      name: 'Fidelity Digital Asset Services, LLC',
+                      identifier: { type: 'lei', value: '5493001KJTIIGC8Y1R17' },
+                      address: {
+                        line1: '123 Market St',
+                        line2: 'Suite 400',
+                        city: 'San Francisco',
+                        state: 'California',
+                        postCode: '94105',
+                        countryCode: 'US',
+                      },
+                    },
+                    personalId: '123-45-6789',
+                    dateOfBirth: { day: '15', month: '08', year: '1990' },
+                  },
+                  beneficiary: {
+                    name: 'Jane Smith',
+                    address: {
+                      line1: '456 Oak Ave',
+                      city: 'Paris',
+                      postCode: '75001',
+                      countryCode: 'FR',
+                    },
+                    walletType: 'custodial',
+                    financialServiceProvider: {
+                      name: 'Example Beneficiary VASP',
+                      identifier: {
+                        type: 'registry_id',
+                        value: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+                      },
+                    },
                   },
                 },
-                personalId: '123-45-6789',
-                dateOfBirth: { day: '15', month: '08', year: '1990' },
               },
-              beneficiary: {
-                name: 'Jane Smith',
-                address: {
-                  line1: '456 Oak Ave',
-                  city: 'Paris',
-                  postCode: '75001',
-                  countryCode: 'FR',
+            },
+            legacyInstitution: {
+              summary: 'Intermediary transfer with legacy institution fields (deprecated)',
+              value: {
+                source: { accountId: 'account_af2937b0-9846-4fe7-bfe9-ccc22d935114', asset: 'usd' },
+                target: {
+                  address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+                  network: 'base',
+                  asset: 'usdc',
                 },
-                walletType: 'custodial',
+                amount: '100.00',
+                asset: 'usd',
+                execute: false,
+                validateOnly: false,
+                metadata: { invoiceId: '12345', reference: 'Payment for invoice #12345' },
+                travelRule: {
+                  isSelf: false,
+                  isIntermediary: true,
+                  attestVerifiedWalletOwnership: true,
+                  originator: {
+                    name: 'John Doe',
+                    address: {
+                      line1: '123 Main St',
+                      line2: 'Unit 201',
+                      city: 'San Francisco',
+                      state: 'California',
+                      postCode: '94105',
+                      countryCode: 'US',
+                    },
+                    financialInstitution: 'PayPal, Inc.',
+                    virtualAssetServiceProvider: {
+                      identifier: '5493001KJTIIGC8Y1R17',
+                      name: 'Fidelity Digital Asset Services, LLC',
+                      address: {
+                        line1: '123 Market St',
+                        line2: 'Suite 400',
+                        city: 'San Francisco',
+                        state: 'California',
+                        postCode: '94105',
+                        countryCode: 'US',
+                      },
+                    },
+                    personalId: '123-45-6789',
+                    dateOfBirth: { day: '15', month: '08', year: '1990' },
+                  },
+                  beneficiary: {
+                    name: 'Jane Smith',
+                    address: {
+                      line1: '456 Oak Ave',
+                      city: 'Paris',
+                      postCode: '75001',
+                      countryCode: 'FR',
+                    },
+                    walletType: 'custodial',
+                  },
+                },
               },
             },
           },
@@ -28055,7 +29921,7 @@ export const postV2TransfersTransferIdTravelRuleRoute = createRoute({
   tags: ['Transfers'],
   summary: 'Submit deposit travel rule information',
   description:
-    'Submit travel rule information for a deposit transfer held pending compliance review.\n\nRequired fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, and VASP information.\n\nIf the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided.',
+    'Submit travel rule information for a deposit transfer held pending compliance review.\n\nRequired fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, `accountNumber`, and `financialServiceProvider`.\n\nIf the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided.',
   operationId: 'submitDepositTravelRule',
   request: {
     params: z.object({
@@ -28082,29 +29948,64 @@ export const postV2TransfersTransferIdTravelRuleRoute = createRoute({
       content: {
         'application/json': {
           schema: DepositTravelRuleRequestSchema,
-          example: {
-            isSelf: false,
-            isIntermediary: true,
-            attestVerifiedWalletOwnership: true,
-            originator: {
-              name: 'John Doe',
-              address: {
-                line1: '123 Main St',
-                city: 'San Francisco',
-                state: 'CA',
-                postCode: '94105',
-                countryCode: 'US',
+          examples: {
+            financialServiceProvider: {
+              summary: 'Submit originator details with a structured financial service provider',
+              value: {
+                isSelf: false,
+                isIntermediary: true,
+                attestVerifiedWalletOwnership: true,
+                originator: {
+                  name: 'John Doe',
+                  address: {
+                    line1: '123 Main St',
+                    city: 'San Francisco',
+                    state: 'CA',
+                    postCode: '94105',
+                    countryCode: 'US',
+                  },
+                  accountNumber: '123456789',
+                  financialServiceProvider: {
+                    name: 'Fidelity Digital Asset Services, LLC',
+                    identifier: {
+                      type: 'registry_id',
+                      value: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+                    },
+                  },
+                  personalId: '123-45-6789',
+                  dateOfBirth: { day: '15', month: '08', year: '1990' },
+                  walletType: 'custodial',
+                },
+                beneficiary: { name: 'Jane Smith' },
               },
-              financialInstitution: 'PayPal, Inc.',
-              virtualAssetServiceProvider: {
-                identifier: '5493001KJTIIGC8Y1R17',
-                name: 'Fidelity Digital Asset Services, LLC',
-              },
-              personalId: '123-45-6789',
-              dateOfBirth: { day: '15', month: '08', year: '1990' },
-              walletType: 'custodial',
             },
-            beneficiary: { name: 'Jane Smith' },
+            legacyInstitution: {
+              summary: 'Submit originator details with legacy institution fields (deprecated)',
+              value: {
+                isSelf: false,
+                isIntermediary: true,
+                attestVerifiedWalletOwnership: true,
+                originator: {
+                  name: 'John Doe',
+                  address: {
+                    line1: '123 Main St',
+                    city: 'San Francisco',
+                    state: 'CA',
+                    postCode: '94105',
+                    countryCode: 'US',
+                  },
+                  financialInstitution: 'PayPal, Inc.',
+                  virtualAssetServiceProvider: {
+                    identifier: '5493001KJTIIGC8Y1R17',
+                    name: 'Fidelity Digital Asset Services, LLC',
+                  },
+                  personalId: '123-45-6789',
+                  dateOfBirth: { day: '15', month: '08', year: '1990' },
+                  walletType: 'custodial',
+                },
+                beneficiary: { name: 'Jane Smith' },
+              },
+            },
           },
         },
       },
@@ -28119,6 +30020,15 @@ export const postV2TransfersTransferIdTravelRuleRoute = createRoute({
           examples: {
             incomplete: {
               value: { status: 'incomplete', missingFields: ['originator.dateOfBirth'] },
+            },
+            incomplete_financial_service_provider: {
+              value: {
+                status: 'incomplete',
+                missingFields: [
+                  'originator.financialServiceProvider.identifier.value',
+                  'originator.accountNumber',
+                ],
+              },
             },
             completed: { value: { status: 'completed', missingFields: [] } },
           },
@@ -28821,7 +30731,7 @@ export const getV2PaymentSessionsPaymentSessionIdAuthorizationsWalletOptionsRout
   tags: ['Payment Sessions'],
   summary: 'Get wallet authorization options',
   description:
-    'Returns the available wallet authorization options for a payment session. The session must be in `created` status.\n\nProvide one or more payer wallet addresses as query parameters. Each option specifies the currency, amount, network, and payloads the payer must sign to authorize the payment. Present the options to the payer and let them choose one, then call **Authorize Wallet** with the selected option.\n\nThis is a stateless read operation — the session is not modified.\n\nIf a requested address has no eligible authorization options (e.g. insufficient funds), it appears in `ineligibleAddresses` with a `code` and `message` instead of being absent from `options`. When an address is ineligible because of `insufficient_funds`, its `fundsRequired` array lists, per enabled (network, asset) combination, the current balance and required balance the payer needs to become eligible.',
+    'Returns the available wallet authorization options for a payment session. The session must be in `created` status.\n\nProvide one or more payer wallet addresses as query parameters. Each option specifies the currency, amount, network, and payloads the payer must sign to authorize the payment. Present the options to the payer and let them choose one, then call **Authorize Wallet** with the selected option.\n\nThis is a stateless read operation — the session is not modified.\n\nIf a requested address has no eligible authorization options (e.g. insufficient funds), it appears in `ineligibleAddresses` with a `code` and `message` instead of being absent from `options`. When an address is ineligible because of `insufficient_funds`, its `fundsRequired` array lists, per enabled (network, asset) combination, the current balance and required balance the payer needs to become eligible.\n\nOnly the preferred funding route for each asset is quoted. When an address holds enough funds but that route cannot be quoted, for example because the quote rejected the amount, the address appears with `code: option_unavailable` and no `fundsRequired`. A same-network route on the settlement network does not need a cross-chain quote, so it stays available when the quote provider is unavailable.',
   operationId: 'getWalletAuthorizationOptions',
   request: {
     params: z.object({
@@ -29103,6 +31013,22 @@ export const getV2PaymentSessionsPaymentSessionIdAuthorizationsWalletOptionsRout
                         requiredBalance: '1.00',
                       },
                     ],
+                  },
+                ],
+              },
+            },
+            option_unavailable: {
+              summary: 'A funded address cannot be quoted',
+              description:
+                'The requested payer address holds enough USDC on a supported source network, but the preferred funding route rejected the amount. `options` is empty and the address appears in `ineligibleAddresses` with `code: option_unavailable` and no `fundsRequired`, because the address is not short of funds. Only that preferred route is quoted, so the address is not retried on another funded network.',
+              value: {
+                options: [],
+                ineligibleAddresses: [
+                  {
+                    address: '0xAbC1234567890aBcDeF1234567890AbCdEf123456',
+                    code: 'option_unavailable',
+                    message:
+                      'Unable to quote this payment for the requested wallet. Try a larger amount or a different network.',
                   },
                 ],
               },
@@ -32169,9 +34095,9 @@ export const getV2MandatesMandateIdApprovalsWalletOptionsRoute = createRoute({
   security: [{ unauthenticated: [] }],
 })
 
-export const postV2TopUpLinksRoute = createRoute({
+export const postV2AcceptanceTopUpLinksRoute = createRoute({
   method: 'post',
-  path: '/v2/top-up-links',
+  path: '/v2/acceptance/top-up-links',
   tags: ['Top-Up Links'],
   summary: 'Create a Top-Up Link',
   description:
@@ -34547,30 +36473,58 @@ export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAssetRoute = cre
             example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
           },
         }),
-      address: BlockchainAddressSchema.openapi({
-        param: {
-          name: 'address',
-          description:
-            'The 0x-prefixed address of the EVM account (EOA or Smart Account) to send USDC from. The address does not need to be checksummed.',
-          in: 'path',
-          required: true,
-          schema: {
-            allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
-            pattern: '^0x[0-9a-fA-F]{40}$',
+      address: (() => {
+        const Schema = BlockchainAddressSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (typeof val === 'string') {
+              if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+              }
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+        .openapi({
+          param: {
+            name: 'address',
+            description:
+              'The 0x-prefixed address of the EVM account (EOA or Smart Account) to send USDC from. The address does not need to be checksummed.',
+            in: 'path',
+            required: true,
+            schema: {
+              allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
+              pattern: '^0x[0-9a-fA-F]{40}$',
+            },
+            example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
           },
-          example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-        },
-      }),
-      asset: AssetSchema.openapi({
-        param: {
-          name: 'asset',
-          in: 'path',
-          required: true,
-          description: 'The asset to send. Currently only "usdc" is supported.',
-          schema: { allOf: [{ $ref: '#/components/schemas/Asset' }], enum: ['usdc'] },
-          example: 'usdc',
-        },
-      }),
+        }),
+      asset: (() => {
+        const Schema = AssetSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (!['usdc'].some((e) => JSON.stringify(e) === JSON.stringify(val))) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ enum: ['usdc'] })
+        .openapi({
+          param: {
+            name: 'asset',
+            in: 'path',
+            required: true,
+            description: 'The asset to send. Currently only "usdc" is supported.',
+            schema: { allOf: [{ $ref: '#/components/schemas/Asset' }], enum: ['usdc'] },
+            example: 'usdc',
+          },
+        }),
     }),
     query: z.object({ projectID: ProjectIDOptionalParamsSchema }),
     body: {
@@ -34578,10 +36532,25 @@ export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAssetRoute = cre
         'application/json': {
           schema: z
             .object({
-              to: BlockchainAddressSchema.openapi({
-                description: 'The 0x-prefixed address of the recipient.',
-                example: '0x1234567890123456789012345678901234567890',
-              }),
+              to: (() => {
+                const Schema = BlockchainAddressSchema
+                return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                  ;((ctx) => {
+                    const val = ctx.value
+                    if (typeof val === 'string') {
+                      if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+                        ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                      }
+                    }
+                  })(ctx)
+                  return val
+                }, Schema)
+              })()
+                .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+                .openapi({
+                  description: 'The 0x-prefixed address of the recipient.',
+                  example: '0x1234567890123456789012345678901234567890',
+                }),
               amount: z
                 .string()
                 .min(1)
@@ -34798,6 +36767,540 @@ export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAssetRoute = cre
     503: ServiceUnavailableErrorResponse,
   },
   security: [{ endUserAuth: [] }, { apiKeyAuth: [] }],
+})
+
+export const getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsRoute = createRoute({
+  method: 'get',
+  path: '/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/positions',
+  tags: ['End User Accounts'],
+  summary: 'List lend positions',
+  description:
+    "Lists non-zero lend positions held by an end user's EVM address, which can be an externally owned account or a smart account belonging to the end user. Only positions in vaults belonging to the authenticated project are returned.\nWhen `vaultIds` is omitted, discovery uses vaults previously tracked for the address through a successful deposit-calldata request. Deposits or share transfers performed outside that flow do not automatically register new vaults for discovery. Supply `vaultIds` to read specific project-owned vaults.\nPositions are ordered by vault ID. `pageSize` defaults to 20 and must be between 1 and 100. Keep the address and vault filter unchanged when following `nextPageToken`. Each page fetches fresh balances. Positions and balances may change between page requests as deposits, withdrawals, or yield accrual occur.",
+  operationId: 'listLendPositionsWithEndUserAccount',
+  request: {
+    params: z.object({
+      userId: z
+        .string()
+        .regex(/^[a-zA-Z0-9-]{1,100}$/)
+        .openapi({
+          param: {
+            name: 'userId',
+            in: 'path',
+            required: true,
+            description: 'The ID of the end user.',
+            schema: { type: 'string', pattern: '^[a-zA-Z0-9-]{1,100}$' },
+            example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+          },
+        }),
+      address: z
+        .string()
+        .regex(/^0x[0-9a-fA-F]{40}$/)
+        .openapi({
+          param: {
+            name: 'address',
+            in: 'path',
+            required: true,
+            description:
+              'The EVM address whose lend positions are requested. Must belong to the end user.',
+            schema: { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$' },
+            example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+          },
+        }),
+    }),
+    query: z.object({
+      vaultIds: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z
+            .array(VaultIdSchema)
+            .min(1)
+            .max(100)
+            .superRefine((items, ctx) => {
+              const seen = new Map()
+              for (const [i, val] of items.entries()) {
+                const key = JSON.stringify(val)
+                if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+                else seen.set(key, i)
+              }
+            }),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'vaultIds',
+            in: 'query',
+            required: false,
+            description:
+              'Filter positions to these project-owned vaults. Provide 1 to 100 unique, comma-separated vault IDs. Omit to use tracked discovery for the address.',
+            style: 'form',
+            explode: false,
+            schema: {
+              type: 'array',
+              minItems: 1,
+              maxItems: 100,
+              uniqueItems: true,
+              items: { $ref: '#/components/schemas/VaultId' },
+            },
+            example: ['vault_019f5f10-096a-7a23-86df-f479650d813f'],
+          },
+        }),
+      pageSize: PageSizeParamsSchema,
+      pageToken: PageTokenParamsSchema,
+      projectID: ProjectIDOptionalParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully listed lend positions.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              lendPositions: z
+                .array(LendPositionSchema)
+                .openapi({
+                  description:
+                    'The lend positions on this page. Empty when no matching positions remain.',
+                }),
+            })
+            .openapi({
+              description: "The account's non-zero lend positions in project-owned vaults.",
+              required: ['lendPositions'],
+            })
+            .and(ListResponseSchema),
+          examples: {
+            success: {
+              value: {
+                lendPositions: [
+                  {
+                    vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                    network: 'base',
+                    underlyingAsset: 'usdc',
+                    vaultShares: '1',
+                    assetBalance: '1.025',
+                  },
+                ],
+                nextPageToken:
+                  'MTpkY2Y0M2U4MzI5OTM2NTNiOTE1ZWUxZDUzYjY3YjI1MTVjODFiNWE3Yzg1OGI5ZWQyZTZjZmIxNDM3NjEzZjBjOjAxOWY1ZjEwLTA5NmEtN2EyMy04NmRmLWY0Nzk2NTBkODEzZg==',
+              },
+            },
+            empty: { value: { lendPositions: [] } },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Invalid address, vault filter, page size, or page token.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_page_size: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'Page size must be between 1 and 100.',
+              },
+            },
+            invalid_page_token: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'Invalid page token for this request.',
+              },
+            },
+            invalid_vault_filter: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'vaultIds must not contain duplicate IDs.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    403: ForbiddenErrorResponse,
+    404: {
+      description:
+        'The end user, account, or an explicitly requested vault was not found in the authenticated project.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            vault_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'Vault not found.' },
+            },
+            end_user_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'End user not found.' },
+            },
+            account_not_found: {
+              value: {
+                errorType: 'not_found',
+                errorMessage: 'EVM account not found for this end user.',
+              },
+            },
+          },
+        },
+      },
+    },
+    500: InternalServerErrorResponse,
+    502: BadGatewayErrorResponse,
+    503: ServiceUnavailableErrorResponse,
+    504: TimedOutErrorResponse,
+  },
+  security: [{ endUserAuth: [] }],
+})
+
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositRoute = createRoute({
+  method: 'post',
+  path: '/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/deposit',
+  tags: ['End User Accounts'],
+  summary: 'Deposit into a vault',
+  description:
+    'Deposits the vault\'s underlying asset (e.g. USDC) from an end user\'s EVM account into a vault. The end user signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction.\nThe transaction hash is returned in the response.\nFor deposits from EVM Smart Accounts, use `depositToVaultWithEndUserEvmSmartAccount` instead.\nThe `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault\'s underlying asset.',
+  operationId: 'depositToVaultWithEndUserAccount',
+  request: {
+    headers: z.object({ 'X-Wallet-Auth': XWalletAuthParamsSchema }),
+    params: z.object({
+      userId: z
+        .string()
+        .regex(/^[a-zA-Z0-9-]{1,100}$/)
+        .openapi({
+          param: {
+            name: 'userId',
+            in: 'path',
+            required: true,
+            description: 'The ID of the end user.',
+            schema: { type: 'string', pattern: '^[a-zA-Z0-9-]{1,100}$' },
+            example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+          },
+        }),
+      address: (() => {
+        const Schema = BlockchainAddressSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (typeof val === 'string') {
+              if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+              }
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+        .openapi({
+          param: {
+            name: 'address',
+            description: 'The 0x-prefixed address of the EVM account to deposit from.',
+            in: 'path',
+            required: true,
+            schema: {
+              allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
+              pattern: '^0x[0-9a-fA-F]{40}$',
+            },
+            example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+          },
+        }),
+    }),
+    query: z.object({ projectID: ProjectIDOptionalParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: EoaVaultDepositRequestSchema,
+          examples: {
+            deposit: {
+              summary: 'Deposit into a vault',
+              value: {
+                vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                amount: '25.50',
+                walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully broadcast the deposit.',
+      content: {
+        'application/json': {
+          schema: EoaVaultDepositResponseSchema,
+          examples: {
+            deposit: {
+              summary: 'Deposit response',
+              value: {
+                transactionHash:
+                  '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Invalid request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_amount: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'Invalid amount format. Amount must be a valid decimal string.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    402: PaymentMethodRequiredErrorResponse,
+    403: ForbiddenErrorResponse,
+    404: {
+      description: 'Not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            vault_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'Vault not found.' },
+            },
+            account_not_found: {
+              value: {
+                errorType: 'not_found',
+                errorMessage: 'EVM account with the given address not found.',
+              },
+            },
+            end_user_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'End user not found.' },
+            },
+          },
+        },
+      },
+    },
+    409: {
+      description:
+        'Conflict. A deposit or another lend operation for this account and vault is already in progress.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            operation_in_progress: {
+              value: {
+                errorType: 'operation_in_progress',
+                errorMessage:
+                  'A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying.',
+              },
+            },
+          },
+        },
+      },
+    },
+    500: InternalServerErrorResponse,
+    502: BadGatewayErrorResponse,
+    503: ServiceUnavailableErrorResponse,
+  },
+  security: [{ endUserAuth: [] }],
+})
+
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawRoute = createRoute({
+  method: 'post',
+  path: '/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/withdraw',
+  tags: ['End User Accounts'],
+  summary: 'Withdraw from a vault',
+  description:
+    'Withdraws the vault\'s underlying asset (e.g. USDC) from an end user\'s EVM account\'s position in a vault. The end user signs an EIP-2612 permit over their vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction.\nThe transaction hash is returned in the response.\nFor withdrawals from EVM Smart Accounts, use `withdrawFromVaultWithEndUserEvmSmartAccount` instead.\nProvide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault\'s underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution.',
+  operationId: 'withdrawFromVaultWithEndUserAccount',
+  request: {
+    headers: z.object({ 'X-Wallet-Auth': XWalletAuthParamsSchema }),
+    params: z.object({
+      userId: z
+        .string()
+        .regex(/^[a-zA-Z0-9-]{1,100}$/)
+        .openapi({
+          param: {
+            name: 'userId',
+            in: 'path',
+            required: true,
+            description: 'The ID of the end user.',
+            schema: { type: 'string', pattern: '^[a-zA-Z0-9-]{1,100}$' },
+            example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+          },
+        }),
+      address: (() => {
+        const Schema = BlockchainAddressSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (typeof val === 'string') {
+              if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+              }
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+        .openapi({
+          param: {
+            name: 'address',
+            description: 'The 0x-prefixed address of the EVM account to withdraw from.',
+            in: 'path',
+            required: true,
+            schema: {
+              allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
+              pattern: '^0x[0-9a-fA-F]{40}$',
+            },
+            example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+          },
+        }),
+    }),
+    query: z.object({ projectID: ProjectIDOptionalParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: EoaVaultWithdrawRequestSchema,
+          examples: {
+            withdraw_amount: {
+              summary: 'Withdraw an amount from a vault',
+              value: {
+                vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                amount: '25.50',
+                maxSlippageBps: 100,
+                walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+              },
+            },
+            withdraw_all: {
+              summary: 'Withdraw the entire position from a vault',
+              value: {
+                vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                withdrawAll: true,
+                walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully broadcast the withdrawal.',
+      content: {
+        'application/json': {
+          schema: EoaVaultWithdrawResponseSchema,
+          examples: {
+            withdraw: {
+              summary: 'Withdrawal response',
+              value: {
+                transactionHash:
+                  '0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7',
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Invalid request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_amount: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'Invalid amount format. Amount must be a valid decimal string.',
+              },
+            },
+            amount_and_withdraw_all: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage:
+                  "Cannot specify both 'amount' and 'withdrawAll'. Please use only one.",
+              },
+            },
+            missing_amount: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: "Either 'amount' or 'withdrawAll' must be provided.",
+              },
+            },
+            insufficient_position: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: "Withdrawal amount exceeds the account's position in the vault.",
+              },
+            },
+            no_position: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'The account has no position in the vault to withdraw.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    402: PaymentMethodRequiredErrorResponse,
+    403: ForbiddenErrorResponse,
+    404: {
+      description: 'Not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            vault_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'Vault not found.' },
+            },
+            account_not_found: {
+              value: {
+                errorType: 'not_found',
+                errorMessage: 'EVM account with the given address not found.',
+              },
+            },
+            end_user_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'End user not found.' },
+            },
+          },
+        },
+      },
+    },
+    409: {
+      description:
+        'Conflict. A withdrawal or another lend operation for this account and vault is already in progress.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            operation_in_progress: {
+              value: {
+                errorType: 'operation_in_progress',
+                errorMessage:
+                  'A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying.',
+              },
+            },
+          },
+        },
+      },
+    },
+    500: InternalServerErrorResponse,
+    502: BadGatewayErrorResponse,
+    503: ServiceUnavailableErrorResponse,
+  },
+  security: [{ endUserAuth: [] }],
 })
 
 export const postV2EmbeddedWalletApiEndUsersUserIdEvmSignMessageRoute = createRoute({
@@ -36780,6 +39283,386 @@ export const postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowP
     security: [{ endUserAuth: [] }],
   })
 
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositRoute =
+  createRoute({
+    method: 'post',
+    path: '/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/deposit',
+    tags: ['End User Accounts'],
+    summary: 'Deposit into a vault from a Smart Account',
+    description:
+      'Deposits the vault\'s underlying asset (e.g. USDC) from an end user\'s EVM Smart Account into a vault. The token approval and deposit are batched into a single user operation, whose hash is returned in `userOpHash`.\nBecause the approval and deposit execute atomically in a single user operation, no share-price guard is required.\nPoll `getUserOperationWithEndUserAccount` until the user operation reaches a terminal status.\nFor deposits from EOA accounts, use `depositToVaultWithEndUserAccount` instead.\nThe `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault\'s underlying asset.',
+    operationId: 'depositToVaultWithEndUserEvmSmartAccount',
+    request: {
+      headers: z.object({ 'X-Wallet-Auth': XWalletAuthParamsSchema }),
+      params: z.object({
+        userId: z
+          .string()
+          .regex(/^[a-zA-Z0-9-]{1,100}$/)
+          .openapi({
+            param: {
+              name: 'userId',
+              in: 'path',
+              required: true,
+              description: 'The ID of the end user.',
+              schema: { type: 'string', pattern: '^[a-zA-Z0-9-]{1,100}$' },
+              example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+            },
+          }),
+        address: (() => {
+          const Schema = BlockchainAddressSchema
+          return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+            ;((ctx) => {
+              const val = ctx.value
+              if (typeof val === 'string') {
+                if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                }
+              }
+            })(ctx)
+            return val
+          }, Schema)
+        })()
+          .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+          .openapi({
+            param: {
+              name: 'address',
+              description: 'The 0x-prefixed address of the EVM Smart Account to deposit from.',
+              in: 'path',
+              required: true,
+              schema: {
+                allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
+                pattern: '^0x[0-9a-fA-F]{40}$',
+              },
+              example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+            },
+          }),
+      }),
+      query: z.object({ projectID: ProjectIDOptionalParamsSchema }),
+      body: {
+        content: {
+          'application/json': {
+            schema: SmartAccountVaultDepositRequestSchema,
+            examples: {
+              deposit_cdp_paymaster: {
+                summary: 'Deposit with CDP Paymaster',
+                value: {
+                  vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                  amount: '25.50',
+                  useCdpPaymaster: true,
+                  walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+                },
+              },
+            },
+          },
+        },
+        required: true,
+      },
+    },
+    responses: {
+      200: {
+        description:
+          'Successfully broadcast the deposit user operation. Poll `getUserOperationWithEndUserAccount` for its status.',
+        content: {
+          'application/json': {
+            schema: SmartAccountVaultDepositResponseSchema,
+            examples: {
+              deposit: {
+                summary: 'Deposit response',
+                value: {
+                  userOpHash: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
+                },
+              },
+            },
+          },
+        },
+      },
+      400: {
+        description: 'Invalid request.',
+        content: {
+          'application/json': {
+            schema: ErrorSchema,
+            examples: {
+              invalid_amount: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage: 'Invalid amount format. Amount must be a valid decimal string.',
+                },
+              },
+              conflicting_paymaster: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage:
+                    "Cannot specify both 'useCdpPaymaster' and 'paymasterUrl'. Please use only one.",
+                },
+              },
+              paymaster_context_without_paymaster: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage:
+                    'paymasterContext requires a paymaster: set paymasterUrl or useCdpPaymaster.',
+                },
+              },
+            },
+          },
+        },
+      },
+      401: UnauthorizedErrorResponse,
+      402: PaymentMethodRequiredErrorResponse,
+      403: ForbiddenErrorResponse,
+      404: {
+        description: 'Not found.',
+        content: {
+          'application/json': {
+            schema: ErrorSchema,
+            examples: {
+              vault_not_found: {
+                value: { errorType: 'not_found', errorMessage: 'Vault not found.' },
+              },
+              account_not_found: {
+                value: {
+                  errorType: 'not_found',
+                  errorMessage: 'EVM Smart Account with the given address not found.',
+                },
+              },
+              end_user_not_found: {
+                value: { errorType: 'not_found', errorMessage: 'End user not found.' },
+              },
+            },
+          },
+        },
+      },
+      409: {
+        description:
+          'Conflict. A deposit or another lend operation for this account and vault is already in progress.',
+        content: {
+          'application/json': {
+            schema: ErrorSchema,
+            examples: {
+              operation_in_progress: {
+                value: {
+                  errorType: 'operation_in_progress',
+                  errorMessage:
+                    'A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying.',
+                },
+              },
+            },
+          },
+        },
+      },
+      500: InternalServerErrorResponse,
+      502: BadGatewayErrorResponse,
+      503: ServiceUnavailableErrorResponse,
+    },
+    security: [{ endUserAuth: [] }],
+  })
+
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawRoute =
+  createRoute({
+    method: 'post',
+    path: '/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/withdraw',
+    tags: ['End User Accounts'],
+    summary: 'Withdraw from a vault from a Smart Account',
+    description:
+      "Withdraws the vault's underlying asset (e.g. USDC) from an end user's EVM Smart Account's position in a vault. The share approval and withdrawal are batched into a single user operation, whose hash is returned in `userOpHash`.\nThe withdrawal reverts if the vault's share price moves beyond `maxSlippageBps` before the user operation is included onchain.\nPoll `getUserOperationWithEndUserAccount` until the user operation reaches a terminal status.\nFor withdrawals from EOA accounts, use `withdrawFromVaultWithEndUserAccount` instead.\nProvide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., \"1.5\", \"25.50\") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution.",
+    operationId: 'withdrawFromVaultWithEndUserEvmSmartAccount',
+    request: {
+      headers: z.object({ 'X-Wallet-Auth': XWalletAuthParamsSchema }),
+      params: z.object({
+        userId: z
+          .string()
+          .regex(/^[a-zA-Z0-9-]{1,100}$/)
+          .openapi({
+            param: {
+              name: 'userId',
+              in: 'path',
+              required: true,
+              description: 'The ID of the end user.',
+              schema: { type: 'string', pattern: '^[a-zA-Z0-9-]{1,100}$' },
+              example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+            },
+          }),
+        address: (() => {
+          const Schema = BlockchainAddressSchema
+          return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+            ;((ctx) => {
+              const val = ctx.value
+              if (typeof val === 'string') {
+                if (!new RegExp('^0x[0-9a-fA-F]{40}$').test(val)) {
+                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                }
+              }
+            })(ctx)
+            return val
+          }, Schema)
+        })()
+          .openapi({ pattern: '^0x[0-9a-fA-F]{40}$' })
+          .openapi({
+            param: {
+              name: 'address',
+              description: 'The 0x-prefixed address of the EVM Smart Account to withdraw from.',
+              in: 'path',
+              required: true,
+              schema: {
+                allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
+                pattern: '^0x[0-9a-fA-F]{40}$',
+              },
+              example: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+            },
+          }),
+      }),
+      query: z.object({ projectID: ProjectIDOptionalParamsSchema }),
+      body: {
+        content: {
+          'application/json': {
+            schema: SmartAccountVaultWithdrawRequestSchema,
+            examples: {
+              withdraw_amount_cdp_paymaster: {
+                summary: 'Withdraw an amount with CDP Paymaster',
+                value: {
+                  vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                  amount: '25.50',
+                  useCdpPaymaster: true,
+                  walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+                },
+              },
+              withdraw_all_cdp_paymaster: {
+                summary: 'Withdraw the entire position with CDP Paymaster',
+                value: {
+                  vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                  withdrawAll: true,
+                  useCdpPaymaster: true,
+                  walletSecretId: 'e051beeb-7163-4527-a5b6-35e301529ff2',
+                },
+              },
+            },
+          },
+        },
+        required: true,
+      },
+    },
+    responses: {
+      200: {
+        description:
+          'Successfully broadcast the withdrawal user operation. Poll `getUserOperationWithEndUserAccount` for its status.',
+        content: {
+          'application/json': {
+            schema: SmartAccountVaultWithdrawResponseSchema,
+            examples: {
+              withdraw: {
+                summary: 'Withdrawal response',
+                value: {
+                  userOpHash: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
+                },
+              },
+            },
+          },
+        },
+      },
+      400: {
+        description: 'Invalid request.',
+        content: {
+          'application/json': {
+            schema: ErrorSchema,
+            examples: {
+              invalid_amount: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage: 'Invalid amount format. Amount must be a valid decimal string.',
+                },
+              },
+              amount_and_withdraw_all: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage:
+                    "Cannot specify both 'amount' and 'withdrawAll'. Please use only one.",
+                },
+              },
+              missing_amount: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage: "Either 'amount' or 'withdrawAll' must be provided.",
+                },
+              },
+              insufficient_position: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage: "Withdrawal amount exceeds the account's position in the vault.",
+                },
+              },
+              no_position: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage: 'The account has no position in the vault to withdraw.',
+                },
+              },
+              conflicting_paymaster: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage:
+                    "Cannot specify both 'useCdpPaymaster' and 'paymasterUrl'. Please use only one.",
+                },
+              },
+              paymaster_context_without_paymaster: {
+                value: {
+                  errorType: 'invalid_request',
+                  errorMessage:
+                    'paymasterContext requires a paymaster: set paymasterUrl or useCdpPaymaster.',
+                },
+              },
+            },
+          },
+        },
+      },
+      401: UnauthorizedErrorResponse,
+      402: PaymentMethodRequiredErrorResponse,
+      403: ForbiddenErrorResponse,
+      404: {
+        description: 'Not found.',
+        content: {
+          'application/json': {
+            schema: ErrorSchema,
+            examples: {
+              vault_not_found: {
+                value: { errorType: 'not_found', errorMessage: 'Vault not found.' },
+              },
+              account_not_found: {
+                value: {
+                  errorType: 'not_found',
+                  errorMessage: 'EVM Smart Account with the given address not found.',
+                },
+              },
+              end_user_not_found: {
+                value: { errorType: 'not_found', errorMessage: 'End user not found.' },
+              },
+            },
+          },
+        },
+      },
+      409: {
+        description:
+          'Conflict. A withdrawal or another lend operation for this account and vault is already in progress.',
+        content: {
+          'application/json': {
+            schema: ErrorSchema,
+            examples: {
+              operation_in_progress: {
+                value: {
+                  errorType: 'operation_in_progress',
+                  errorMessage:
+                    'A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying.',
+                },
+              },
+            },
+          },
+        },
+      },
+      500: InternalServerErrorResponse,
+      502: BadGatewayErrorResponse,
+      503: ServiceUnavailableErrorResponse,
+    },
+    security: [{ endUserAuth: [] }],
+  })
+
 export const postV2EmbeddedWalletApiEndUsersUserIdSolanaSignMessageRoute = createRoute({
   method: 'post',
   path: '/v2/embedded-wallet-api/end-users/{userId}/solana/sign/message',
@@ -37521,29 +40404,57 @@ export const postV2EmbeddedWalletApiEndUsersUserIdSolanaAddressSendAssetRoute = 
             example: 'e051beeb-7163-4527-a5b6-35e301529ff2',
           },
         }),
-      address: BlockchainAddressSchema.openapi({
-        param: {
-          name: 'address',
-          description: 'The base58 encoded address of the Solana account to send USDC from.',
-          in: 'path',
-          required: true,
-          schema: {
-            allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
-            pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$',
+      address: (() => {
+        const Schema = BlockchainAddressSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (typeof val === 'string') {
+              if (!new RegExp('^[1-9A-HJ-NP-Za-km-z]{32,44}$').test(val)) {
+                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+              }
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$' })
+        .openapi({
+          param: {
+            name: 'address',
+            description: 'The base58 encoded address of the Solana account to send USDC from.',
+            in: 'path',
+            required: true,
+            schema: {
+              allOf: [{ $ref: '#/components/schemas/BlockchainAddress' }],
+              pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$',
+            },
+            example: 'HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT',
           },
-          example: 'HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT',
-        },
-      }),
-      asset: AssetSchema.openapi({
-        param: {
-          name: 'asset',
-          in: 'path',
-          required: true,
-          description: 'The asset to send. Currently only "usdc" is supported.',
-          schema: { allOf: [{ $ref: '#/components/schemas/Asset' }], enum: ['usdc'] },
-          example: 'usdc',
-        },
-      }),
+        }),
+      asset: (() => {
+        const Schema = AssetSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (!['usdc'].some((e) => JSON.stringify(e) === JSON.stringify(val))) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ enum: ['usdc'] })
+        .openapi({
+          param: {
+            name: 'asset',
+            in: 'path',
+            required: true,
+            description: 'The asset to send. Currently only "usdc" is supported.',
+            schema: { allOf: [{ $ref: '#/components/schemas/Asset' }], enum: ['usdc'] },
+            example: 'usdc',
+          },
+        }),
     }),
     query: z.object({ projectID: ProjectIDOptionalParamsSchema }),
     body: {
@@ -37551,10 +40462,25 @@ export const postV2EmbeddedWalletApiEndUsersUserIdSolanaAddressSendAssetRoute = 
         'application/json': {
           schema: z
             .object({
-              to: BlockchainAddressSchema.openapi({
-                description: 'The base58 encoded address of the recipient.',
-                example: 'ExXhNkgYf6efh7YyqDRVxPZuzafobao1A74drUdp8trd',
-              }),
+              to: (() => {
+                const Schema = BlockchainAddressSchema
+                return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                  ;((ctx) => {
+                    const val = ctx.value
+                    if (typeof val === 'string') {
+                      if (!new RegExp('^[1-9A-HJ-NP-Za-km-z]{32,44}$').test(val)) {
+                        ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                      }
+                    }
+                  })(ctx)
+                  return val
+                }, Schema)
+              })()
+                .openapi({ pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$' })
+                .openapi({
+                  description: 'The base58 encoded address of the recipient.',
+                  example: 'ExXhNkgYf6efh7YyqDRVxPZuzafobao1A74drUdp8trd',
+                }),
               amount: z
                 .string()
                 .min(1)
@@ -40333,6 +43259,179 @@ export const postV2EvmSmartAccountsAddressSpendPermissionsRevokeRoute = createRo
   security: [{ apiKeyAuth: [] }],
 })
 
+export const getV2LendVaultsRoute = createRoute({
+  method: 'get',
+  path: '/v2/lend/vaults',
+  tags: ['Lend'],
+  summary: 'List vaults',
+  description:
+    'Lists the vaults created by the project. Use `pageSize` and `pageToken` to page through the results. Each vault includes its current metrics, when a metrics snapshot has been observed for it.',
+  operationId: 'listVaults',
+  request: {
+    query: z.object({
+      pageSize: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(1000),
+        )
+        .default(20)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'pageSize',
+            description: 'The number of vaults to return per page.',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', default: 20, minimum: 1, maximum: 1000 },
+            example: 10,
+          },
+        }),
+      pageToken: PageTokenParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved vaults.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              vaults: z
+                .array(VaultSchema)
+                .openapi({ description: 'The list of vaults created by the project.' }),
+            })
+            .openapi({ description: 'Response containing a list of vaults.', required: ['vaults'] })
+            .and(ListResponseSchema),
+          examples: {
+            success: {
+              value: {
+                vaults: [
+                  {
+                    vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                    address: '0x15966F1582CAEFB56CDB4Fba1dC622E41F2Ad33D',
+                    catalogVaultId: 'cv_019ee022-3586-7473-8354-b2c32c18221a',
+                    underlyingAsset: 'usdc',
+                    performanceFeeBps: 2000,
+                    feeRecipientAddress: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+                    network: 'base',
+                    status: 'active',
+                    createdAt: '2026-09-15T15:39:37Z',
+                    metrics: {
+                      apyBps: 590,
+                      apyUpdatedAt: '2026-09-22T00:00:00Z',
+                      tvl: '1000',
+                      tvlUpdatedAt: '2026-09-22T00:00:00Z',
+                    },
+                  },
+                ],
+                nextPageToken: 'eyJsYXN0X2lkIjogImFiYzEyMyIsICJ0aW1lc3RhbXAiOiAxNzA3ODIzNzAxfQ==',
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Invalid request.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_request: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'pageSize must be between 1 and 1000.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    500: InternalServerErrorResponse,
+    503: ServiceUnavailableErrorResponse,
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const getV2LendVaultsVaultIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/lend/vaults/{vaultId}',
+  tags: ['Lend'],
+  summary: 'Get a vault',
+  description:
+    'Retrieves a vault created by the project, including its current metrics such as APY and TVL.',
+  operationId: 'getVault',
+  request: {
+    params: z.object({
+      vaultId: VaultIdSchema.openapi({
+        param: {
+          name: 'vaultId',
+          in: 'path',
+          required: true,
+          description: 'The ID of the vault to retrieve.',
+          schema: { $ref: '#/components/schemas/VaultId' },
+          example: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the vault.',
+      content: {
+        'application/json': {
+          schema: VaultSchema,
+          examples: {
+            success: {
+              value: {
+                vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
+                address: '0x15966F1582CAEFB56CDB4Fba1dC622E41F2Ad33D',
+                catalogVaultId: 'cv_019ee022-3586-7473-8354-b2c32c18221a',
+                underlyingAsset: 'usdc',
+                performanceFeeBps: 2000,
+                feeRecipientAddress: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+                network: 'base',
+                status: 'active',
+                createdAt: '2026-09-15T15:39:37Z',
+                metrics: {
+                  apyBps: 590,
+                  apyUpdatedAt: '2026-09-22T00:00:00Z',
+                  tvl: '1000',
+                  tvlUpdatedAt: '2026-09-22T00:00:00Z',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    404: {
+      description: 'Not found. The vault does not exist or belongs to a different project.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            vault_not_found: {
+              summary: 'Vault not found',
+              value: { errorType: 'not_found', errorMessage: 'Vault not found.' },
+            },
+          },
+        },
+      },
+    },
+    500: InternalServerErrorResponse,
+    503: ServiceUnavailableErrorResponse,
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
 export const getV2LendPositionsRoute = createRoute({
   method: 'get',
   path: '/v2/lend/positions',
@@ -40498,179 +43597,6 @@ export const getV2LendPositionsRoute = createRoute({
     502: BadGatewayErrorResponse,
     503: ServiceUnavailableErrorResponse,
     504: TimedOutErrorResponse,
-  },
-  security: [{ apiKeyAuth: [] }],
-})
-
-export const getV2LendVaultsRoute = createRoute({
-  method: 'get',
-  path: '/v2/lend/vaults',
-  tags: ['Lend'],
-  summary: 'List vaults',
-  description:
-    'Lists the vaults created by the project. Use `pageSize` and `pageToken` to page through the results. Each vault includes its current metrics, when a metrics snapshot has been observed for it.',
-  operationId: 'listVaults',
-  request: {
-    query: z.object({
-      pageSize: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int().min(1).max(1000),
-        )
-        .default(20)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'pageSize',
-            description: 'The number of vaults to return per page.',
-            in: 'query',
-            required: false,
-            schema: { type: 'integer', default: 20, minimum: 1, maximum: 1000 },
-            example: 10,
-          },
-        }),
-      pageToken: PageTokenParamsSchema,
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successfully retrieved vaults.',
-      content: {
-        'application/json': {
-          schema: z
-            .object({
-              vaults: z
-                .array(VaultSchema)
-                .openapi({ description: 'The list of vaults created by the project.' }),
-            })
-            .openapi({ description: 'Response containing a list of vaults.', required: ['vaults'] })
-            .and(ListResponseSchema),
-          examples: {
-            success: {
-              value: {
-                vaults: [
-                  {
-                    vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
-                    address: '0x15966F1582CAEFB56CDB4Fba1dC622E41F2Ad33D',
-                    catalogVaultId: 'cv_019ee022-3586-7473-8354-b2c32c18221a',
-                    underlyingAsset: 'usdc',
-                    performanceFeeBps: 2000,
-                    feeRecipientAddress: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-                    network: 'base',
-                    status: 'active',
-                    createdAt: '2026-09-15T15:39:37Z',
-                    metrics: {
-                      apyBps: 500,
-                      apyUpdatedAt: '2026-09-22T00:00:00Z',
-                      tvl: '1000',
-                      tvlUpdatedAt: '2026-09-22T00:00:00Z',
-                    },
-                  },
-                ],
-                nextPageToken: 'eyJsYXN0X2lkIjogImFiYzEyMyIsICJ0aW1lc3RhbXAiOiAxNzA3ODIzNzAxfQ==',
-              },
-            },
-          },
-        },
-      },
-    },
-    400: {
-      description: 'Invalid request.',
-      content: {
-        'application/json': {
-          schema: ErrorSchema,
-          examples: {
-            invalid_request: {
-              value: {
-                errorType: 'invalid_request',
-                errorMessage: 'pageSize must be between 1 and 1000.',
-              },
-            },
-          },
-        },
-      },
-    },
-    401: UnauthorizedErrorResponse,
-    500: InternalServerErrorResponse,
-    503: ServiceUnavailableErrorResponse,
-  },
-  security: [{ apiKeyAuth: [] }],
-})
-
-export const getV2LendVaultsVaultIdRoute = createRoute({
-  method: 'get',
-  path: '/v2/lend/vaults/{vaultId}',
-  tags: ['Lend'],
-  summary: 'Get a vault',
-  description:
-    'Retrieves a vault created by the project, including its current metrics such as APY and TVL.',
-  operationId: 'getVault',
-  request: {
-    params: z.object({
-      vaultId: VaultIdSchema.openapi({
-        param: {
-          name: 'vaultId',
-          in: 'path',
-          required: true,
-          description: 'The ID of the vault to retrieve.',
-          schema: { $ref: '#/components/schemas/VaultId' },
-          example: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
-        },
-      }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successfully retrieved the vault.',
-      content: {
-        'application/json': {
-          schema: VaultSchema,
-          examples: {
-            success: {
-              value: {
-                vaultId: 'vault_019f5f10-096a-7a23-86df-f479650d813f',
-                address: '0x15966F1582CAEFB56CDB4Fba1dC622E41F2Ad33D',
-                catalogVaultId: 'cv_019ee022-3586-7473-8354-b2c32c18221a',
-                underlyingAsset: 'usdc',
-                performanceFeeBps: 2000,
-                feeRecipientAddress: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
-                network: 'base',
-                status: 'active',
-                createdAt: '2026-09-15T15:39:37Z',
-                metrics: {
-                  apyBps: 500,
-                  apyUpdatedAt: '2026-09-22T00:00:00Z',
-                  tvl: '1000',
-                  tvlUpdatedAt: '2026-09-22T00:00:00Z',
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-    401: UnauthorizedErrorResponse,
-    404: {
-      description: 'Not found. The vault does not exist or belongs to a different project.',
-      content: {
-        'application/json': {
-          schema: ErrorSchema,
-          examples: {
-            vault_not_found: {
-              summary: 'Vault not found',
-              value: { errorType: 'not_found', errorMessage: 'Vault not found.' },
-            },
-          },
-        },
-      },
-    },
-    500: InternalServerErrorResponse,
-    503: ServiceUnavailableErrorResponse,
   },
   security: [{ apiKeyAuth: [] }],
 })
@@ -42239,10 +45165,11 @@ export const getV2PolicyEnginePoliciesRoute = createRoute({
   tags: ['Policy Engine'],
   summary: 'List policies',
   description:
-    "Lists the policies belonging to the developer's CDP Project. Use the `scope` parameter to filter the policies by scope.\nThe response is paginated, and by default, returns 20 policies per page.",
+    "Lists the project's policies by default, or the entity's policies when `groupType=entity`. Use the `scope` parameter to filter the policies by scope.\nThe response is paginated, and by default, returns 20 policies per page.",
   operationId: 'listPolicies',
   request: {
     query: z.object({
+      groupType: PolicyGroupTypeParamsSchema,
       pageSize: PageSizeParamsSchema,
       pageToken: PageTokenParamsSchema,
       scope: z
@@ -42252,7 +45179,7 @@ export const getV2PolicyEnginePoliciesRoute = createRoute({
           param: {
             name: 'scope',
             description:
-              "The scope of the policies to return. If `project`, the response will include exactly one policy, which is the project-level policy. If `account`, the response will include all account-level policies for the developer's CDP Project.",
+              "The scope of the policies to return for the group selected by `groupType`. If `project`, the response will include exactly one policy, which is that group's project-level policy. If `account`, the response will include all account-level policies of that group.",
             in: 'query',
             required: false,
             schema: { type: 'string', enum: ['project', 'account'] },
@@ -42290,6 +45217,7 @@ export const postV2PolicyEnginePoliciesRoute = createRoute({
   description: 'Create a policy that can be used to govern the behavior of accounts.',
   operationId: 'createPolicy',
   request: {
+    query: z.object({ groupType: PolicyGroupTypeParamsSchema }),
     headers: z.object({ 'X-Idempotency-Key': IdempotencyKeyParamsSchema }),
     body: {
       content: {
@@ -42355,6 +45283,7 @@ export const postV2PolicyEngineSimulateRoute = createRoute({
     "Simulates policy evaluation for one operation against the project's current policies and returns the `action` the real operation would take, the rule that decided it, and the first unmet criterion of every rule that did not match.  Nothing is signed, broadcast, or persisted, and gas and nonce are not populated: the transaction is evaluated as submitted.\nEach unmet criterion (`observed`) and each matched-rule criterion (`observations`) can include the value observed in the request, with messages and decoded arguments returned up to their documented size limits.\nRate-limiting criteria are read but not consumed. `netUSDChange` criteria run transaction simulation, and pass successfully on testnets, as in the real operation. The result is a snapshot: policies, rate-limit counters, or chain state may change before a real call.\nA policy rejection returns `200` with `action: reject`; this endpoint never returns `policy_violation`. A criterion that cannot be evaluated for this  input returns `422`.",
   operationId: 'simulatePolicies',
   request: {
+    query: z.object({ groupType: PolicyGroupTypeParamsSchema }),
     body: {
       content: {
         'application/json': {
@@ -42625,6 +45554,7 @@ export const getV2PolicyEnginePoliciesPolicyIdRoute = createRoute({
   description: 'Get a policy by its ID.',
   operationId: 'getPolicyById',
   request: {
+    query: z.object({ groupType: PolicyGroupTypeParamsSchema }),
     params: z.object({
       policyId: z
         .string()
@@ -42677,6 +45607,7 @@ export const putV2PolicyEnginePoliciesPolicyIdRoute = createRoute({
     'Updates a policy by its ID. This will have the effect of applying the updated policy to all accounts that are currently using it.',
   operationId: 'updatePolicy',
   request: {
+    query: z.object({ groupType: PolicyGroupTypeParamsSchema }),
     headers: z.object({ 'X-Idempotency-Key': IdempotencyKeyParamsSchema }),
     params: z.object({
       policyId: z
@@ -42769,6 +45700,7 @@ export const deleteV2PolicyEnginePoliciesPolicyIdRoute = createRoute({
     'Delete a policy by its ID. This will have the effect of removing the policy from all accounts that are currently using it.',
   operationId: 'deletePolicy',
   request: {
+    query: z.object({ groupType: PolicyGroupTypeParamsSchema }),
     headers: z.object({ 'X-Idempotency-Key': IdempotencyKeyParamsSchema }),
     params: z.object({
       policyId: z
@@ -42832,6 +45764,7 @@ export const postV2PolicyEnginePoliciesPolicyIdPauseRoute = createRoute({
     'Pause a policy so it is skipped during evaluation as if it were not attached. The policy keeps its ID, scope, and rules. If already paused, this returns the policy with the original pausedAt and replaces resumeAt with the requested time, or clears resumeAt if no time is supplied.',
   operationId: 'pausePolicy',
   request: {
+    query: z.object({ groupType: PolicyGroupTypeParamsSchema }),
     params: z.object({
       policyId: z
         .string()
@@ -42930,6 +45863,7 @@ export const postV2PolicyEnginePoliciesPolicyIdResumeRoute = createRoute({
     'Resume a paused policy so its existing ID, scope, and rules are immediately enforced again. Resuming an active policy returns it unchanged.',
   operationId: 'resumePolicy',
   request: {
+    query: z.object({ groupType: PolicyGroupTypeParamsSchema }),
     params: z.object({
       policyId: z
         .string()
@@ -45396,7 +48330,7 @@ export const getV2DataWebhooksSubscriptionsSubscriptionIdEventsRoute = createRou
   tags: ['Webhooks'],
   summary: 'List webhook subscription events',
   description:
-    'Retrieve webhook event delivery attempts for a specific subscription.\nReturns event deliveries in descending order by creation time (newest first),\nincluding delivery status, retry count, and response details.\n\n### Use Cases\n- Debug webhook delivery failures and inspect response codes\n- Monitor delivery status and retry counts\n- Audit event delivery history for a subscription\n- Verify that expected events were sent to webhook URLs\n\n### Filtering\nUse optional query parameters to narrow results:\n- `eventId` — find a specific event by ID\n- `minCreatedAt` / `maxCreatedAt` — filter by time range\n- `eventTypeNames` — filter by event type (comma-separated)\n\n**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.\n',
+    '**Deprecation Notice:** This endpoint is deprecated in favor of `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches`.\nUse `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches` for a richer history of events delivered to a webhook subscription.\n\nRetrieve webhook event delivery attempts for a specific subscription.\nReturns event deliveries in descending order by creation time (newest first),\nincluding delivery status, retry count, and response details.\n\n### Use Cases\n- Debug webhook delivery failures and inspect response codes\n- Monitor delivery status and retry counts\n- Audit event delivery history for a subscription\n- Verify that expected events were sent to webhook URLs\n\n### Filtering\nUse optional query parameters to narrow results:\n- `eventId` — find a specific event by ID\n- `minCreatedAt` / `maxCreatedAt` — filter by time range\n- `eventTypeNames` — filter by event type (comma-separated)\n\n**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.\n',
   operationId: 'listWebhookSubscriptionEvents',
   request: {
     params: z.object({
@@ -45521,6 +48455,470 @@ export const getV2DataWebhooksSubscriptionsSubscriptionIdEventsRoute = createRou
         },
       },
     },
+    500: InternalServerErrorResponse,
+  },
+  deprecated: true,
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdMatchesRoute = createRoute({
+  method: 'get',
+  path: '/v2/data/webhooks/subscriptions/{subscriptionId}/matches',
+  tags: ['Webhooks'],
+  summary: 'List webhook subscription matched events',
+  description:
+    "Retrieve webhook events that match the `subscriptionId` specified.\n\nReturns matches in descending order by creation time (newest first), including delivery status, retry count, next attempt time, and response details.\n\nOnly matched events are returned. Matched events are events that **both**:\n  * Have the same `eventType` as defined in the subscription's list of `eventTypes`.\n  * Match all `labels` defined in the subscription's `labels`.\n\nIf an event didn't match the subscription's `labels` or `eventTypes`, it will not be returned by this endpoint.\n\n### Use Cases\n\n- View all events for a subscription to inspect subscription health\n- Confirm that a `target` URL received all matched events successfully\n\nUse `eventId` to find all matches for a specific event, including replays.\n\nUse `status` to return only matches in a given delivery state, such as `retrying` matches that need attention.\n\nUse `pageSize` to control the number of matched events returned and `pageToken` to retrieve subsequent pages.\n",
+  operationId: 'listWebhookSubscriptionMatches',
+  request: {
+    params: z.object({
+      subscriptionId: z
+        .uuid()
+        .regex(/^[a-f0-9\-]{36}$/)
+        .openapi({
+          param: {
+            name: 'subscriptionId',
+            in: 'path',
+            required: true,
+            description: 'Unique identifier for the webhook subscription.',
+            schema: { type: 'string', format: 'uuid', pattern: '^[a-f0-9\\-]{36}$' },
+            example: '123e4567-e89b-12d3-a456-426614174000',
+          },
+        }),
+    }),
+    query: z.object({
+      pageSize: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(1000),
+        )
+        .default(50)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'pageSize',
+            description: 'The number of matches to return per page.',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', default: 50, minimum: 1, maximum: 1000 },
+            example: 10,
+          },
+        }),
+      pageToken: PageTokenParamsSchema,
+      eventId: z
+        .uuid()
+        .regex(/^[a-f0-9\-]{36}$/)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'eventId',
+            in: 'query',
+            required: false,
+            description: 'Filter by a specific event ID.',
+            schema: { type: 'string', format: 'uuid', pattern: '^[a-f0-9\\-]{36}$' },
+            example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+          },
+        }),
+      minCreatedAt: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'minCreatedAt',
+            in: 'query',
+            required: false,
+            description:
+              'Filter matched events created at or after this timestamp (RFC 3339 format).',
+            schema: { type: 'string', format: 'date-time' },
+            example: '2025-01-15T00:00:00Z',
+          },
+        }),
+      maxCreatedAt: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'maxCreatedAt',
+            in: 'query',
+            required: false,
+            description:
+              'Filter matched events created at or before this timestamp (RFC 3339 format).',
+            schema: { type: 'string', format: 'date-time' },
+            example: '2025-01-16T00:00:00Z',
+          },
+        }),
+      eventTypes: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'eventTypes',
+            in: 'query',
+            required: false,
+            description: 'Filter by event type names (comma-separated).',
+            schema: { type: 'string' },
+            example: 'onchain.activity.detected',
+          },
+        }),
+      status: WebhookMatchStatusSchema.openapi({
+        param: {
+          name: 'status',
+          in: 'query',
+          required: false,
+          description: 'Filter matched events by status.',
+          schema: { $ref: '#/components/schemas/WebhookMatchStatus' },
+          example: 'failed',
+        },
+      }).exactOptional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Webhook events retrieved successfully.',
+      content: { 'application/json': { schema: WebhookMatchListResponseSchema } },
+    },
+    400: {
+      description: 'Invalid request parameters.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_event_id: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: '`eventId` must be a valid UUID.',
+              },
+            },
+            invalid_min_created_at: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'minCreatedAt must be a valid RFC 3339 timestamp.',
+              },
+            },
+            invalid_max_created_at: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'maxCreatedAt must be a valid RFC 3339 timestamp.',
+              },
+            },
+            unknown_event_type_names: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: 'Unknown event type names: invalid.event.type.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    404: {
+      description: 'Webhook subscription not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            subscription_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'Webhook subscription not found.' },
+            },
+          },
+        },
+      },
+    },
+    429: RateLimitExceededResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/data/webhooks/subscriptions/{subscriptionId}/matches/{matchId}',
+  tags: ['Webhooks'],
+  summary: 'Get webhook subscription matched event',
+  description:
+    'Retrieve a specific webhook matched event for a subscription, including its payload,\ndelivery state, attempt count, and latest delivery attempt details.\n',
+  operationId: 'getWebhookSubscriptionMatch',
+  request: {
+    params: z.object({
+      subscriptionId: z
+        .uuid()
+        .regex(/^[a-f0-9\-]{36}$/)
+        .openapi({
+          param: {
+            name: 'subscriptionId',
+            in: 'path',
+            required: true,
+            description: 'Unique identifier for the webhook subscription.',
+            schema: { type: 'string', format: 'uuid', pattern: '^[a-f0-9\\-]{36}$' },
+            example: '123e4567-e89b-12d3-a456-426614174000',
+          },
+        }),
+      matchId: z
+        .uuid()
+        .regex(/^[a-f0-9\-]{36}$/)
+        .openapi({
+          param: {
+            name: 'matchId',
+            in: 'path',
+            required: true,
+            description: 'Unique identifier for the webhook matched event.',
+            schema: { type: 'string', format: 'uuid', pattern: '^[a-f0-9\\-]{36}$' },
+            example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Webhook matched event retrieved successfully.',
+      content: { 'application/json': { schema: WebhookMatchResponseSchema } },
+    },
+    400: {
+      description: 'Invalid request parameters.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_subscription_id: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: '`subscriptionId` must be a valid UUID.',
+              },
+            },
+            invalid_match_id: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: '`matchId` must be a valid UUID.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    404: {
+      description: 'Webhook subscription or matched event not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            subscription_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'Webhook subscription not found.' },
+            },
+            match_not_found: {
+              value: {
+                errorType: 'not_found',
+                errorMessage: 'Webhook matched event not found for this subscription.',
+              },
+            },
+          },
+        },
+      },
+    },
+    429: RateLimitExceededResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesRoute = createRoute({
+  method: 'get',
+  path: '/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries',
+  tags: ['Webhooks'],
+  summary: 'List webhook subscription deliveries',
+  description:
+    'Retrieve a paginated list of delivery attempts for a webhook subscription, ordered by `attemptedAt` in descending order (most recent first).\n\nEach delivery represents one attempt to the `target` URL, including its attempt number and outcome.\n\nUse `matchId` to filter attempts for a specific matched event.\n',
+  operationId: 'listWebhookSubscriptionDeliveries',
+  request: {
+    params: z.object({
+      subscriptionId: z
+        .uuid()
+        .regex(/^[a-f0-9\-]{36}$/)
+        .openapi({
+          param: {
+            name: 'subscriptionId',
+            in: 'path',
+            required: true,
+            description: 'Unique identifier for the webhook subscription.',
+            schema: { type: 'string', format: 'uuid', pattern: '^[a-f0-9\\-]{36}$' },
+            example: '123e4567-e89b-12d3-a456-426614174000',
+          },
+        }),
+    }),
+    query: z.object({
+      pageSize: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(1000),
+        )
+        .default(50)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'pageSize',
+            description: 'The number of deliveries to return per page.',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', default: 50, minimum: 1, maximum: 1000 },
+            example: 10,
+          },
+        }),
+      pageToken: PageTokenParamsSchema,
+      matchId: z
+        .uuid()
+        .regex(/^[a-f0-9\-]{36}$/)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'matchId',
+            in: 'query',
+            required: false,
+            description: 'Filter delivery attempts by a specific matched event ID.',
+            schema: { type: 'string', format: 'uuid', pattern: '^[a-f0-9\\-]{36}$' },
+            example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Webhook deliveries retrieved successfully.',
+      content: { 'application/json': { schema: WebhookDeliveryListResponseSchema } },
+    },
+    400: {
+      description: 'Invalid request parameters.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_subscription_id: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: '`subscriptionId` must be a valid UUID.',
+              },
+            },
+            invalid_match_id: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: '`matchId` must be a valid UUID.',
+              },
+            },
+            invalid_page_token: {
+              value: { errorType: 'invalid_request', errorMessage: 'Invalid page token format.' },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    404: {
+      description: 'Webhook subscription not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            subscription_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'Webhook subscription not found.' },
+            },
+          },
+        },
+      },
+    },
+    429: RateLimitExceededResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ apiKeyAuth: [] }],
+})
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries/{deliveryId}',
+  tags: ['Webhooks'],
+  summary: 'Get webhook subscription delivery',
+  description:
+    'Retrieve a single webhook delivery attempt for a subscription, including its\nevent ID, attempt number, and attempt details.\n',
+  operationId: 'getWebhookSubscriptionDelivery',
+  request: {
+    params: z.object({
+      subscriptionId: z
+        .uuid()
+        .regex(/^[a-f0-9\-]{36}$/)
+        .openapi({
+          param: {
+            name: 'subscriptionId',
+            in: 'path',
+            required: true,
+            description: 'Unique identifier for the webhook subscription.',
+            schema: { type: 'string', format: 'uuid', pattern: '^[a-f0-9\\-]{36}$' },
+            example: '123e4567-e89b-12d3-a456-426614174000',
+          },
+        }),
+      deliveryId: z
+        .string()
+        .openapi({
+          param: {
+            name: 'deliveryId',
+            in: 'path',
+            required: true,
+            description: 'Unique identifier for the webhook delivery attempt.',
+            schema: { type: 'string' },
+            example: '507f1f77bcf86cd799439011',
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Webhook delivery retrieved successfully.',
+      content: { 'application/json': { schema: WebhookDeliveryResponseSchema } },
+    },
+    400: {
+      description: 'Invalid request parameters.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            invalid_subscription_id: {
+              value: {
+                errorType: 'invalid_request',
+                errorMessage: '`subscriptionId` must be a valid UUID.',
+              },
+            },
+          },
+        },
+      },
+    },
+    401: UnauthorizedErrorResponse,
+    404: {
+      description: 'Webhook subscription or delivery not found.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            subscription_not_found: {
+              value: { errorType: 'not_found', errorMessage: 'Webhook subscription not found.' },
+            },
+            delivery_not_found: {
+              value: {
+                errorType: 'not_found',
+                errorMessage: 'Webhook delivery not found for this subscription.',
+              },
+            },
+          },
+        },
+      },
+    },
+    429: RateLimitExceededResponse,
     500: InternalServerErrorResponse,
   },
   security: [{ apiKeyAuth: [] }],
@@ -47463,6 +50861,10 @@ export const onchainActivityDetectedPostWebhook = {
     'Triggered when onchain activity matching your subscription filters is detected. Your API will receive a POST request at the webhook URL you configured. Use `labels` on your webhook subscription to filter which onchain events are delivered (see the Create Webhook Subscription endpoint for allowed labels).',
   operationId: 'onchainActivityDetectedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description:
         'The decoded blockchain event data. Payload shape varies by the type of onchain activity detected (token transfer, contract interaction, etc.).',
@@ -47516,6 +50918,10 @@ export const walletActivityDetectedPostWebhook = {
     'Triggered when the `wallet.activity.detected` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletActivityDetectedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.activity.detected` webhook event payload.',
       content: { 'application/json': { schema: WalletActivityDetectedEventSchema } },
@@ -47538,6 +50944,10 @@ export const walletActivityMultiPostWebhook = {
     'Triggered when the `wallet.activity.multi` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletActivityMultiWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.activity.multi` webhook event payload.',
       content: { 'application/json': { schema: WalletActivityMultiEventSchema } },
@@ -47560,6 +50970,10 @@ export const walletTransactionCreatedPostWebhook = {
     'Triggered when the `wallet.transaction.created` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTransactionCreatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.transaction.created` webhook event payload.',
       content: { 'application/json': { schema: WalletTransactionCreatedEventSchema } },
@@ -47582,6 +50996,10 @@ export const walletTransactionSignedPostWebhook = {
     'Triggered when the `wallet.transaction.signed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTransactionSignedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.transaction.signed` webhook event payload.',
       content: { 'application/json': { schema: WalletTransactionSignedEventSchema } },
@@ -47604,6 +51022,10 @@ export const walletTransactionBroadcastPostWebhook = {
     'Triggered when the `wallet.transaction.broadcast` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTransactionBroadcastWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.transaction.broadcast` webhook event payload.',
       content: { 'application/json': { schema: WalletTransactionBroadcastEventSchema } },
@@ -47626,6 +51048,10 @@ export const walletTransactionReplacedPostWebhook = {
     'Triggered when the `wallet.transaction.replaced` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTransactionReplacedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.transaction.replaced` webhook event payload.',
       content: { 'application/json': { schema: WalletTransactionReplacedEventSchema } },
@@ -47648,6 +51074,10 @@ export const walletTransactionPendingPostWebhook = {
     'Triggered when the `wallet.transaction.pending` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTransactionPendingWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.transaction.pending` webhook event payload.',
       content: { 'application/json': { schema: WalletTransactionPendingEventSchema } },
@@ -47670,6 +51100,10 @@ export const walletTransactionConfirmedPostWebhook = {
     'Triggered when the `wallet.transaction.confirmed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTransactionConfirmedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.transaction.confirmed` webhook event payload.',
       content: { 'application/json': { schema: WalletTransactionConfirmedEventSchema } },
@@ -47692,6 +51126,10 @@ export const walletTransactionFailedPostWebhook = {
     'Triggered when the `wallet.transaction.failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTransactionFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.transaction.failed` webhook event payload.',
       content: { 'application/json': { schema: WalletTransactionFailedEventSchema } },
@@ -47714,6 +51152,10 @@ export const walletDelegationCreatedPostWebhook = {
     'Triggered when the `wallet.delegation.created` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletDelegationCreatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.delegation.created` webhook event payload.',
       content: { 'application/json': { schema: WalletDelegationCreatedEventSchema } },
@@ -47736,6 +51178,10 @@ export const walletDelegationRevokedPostWebhook = {
     'Triggered when the `wallet.delegation.revoked` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletDelegationRevokedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.delegation.revoked` webhook event payload.',
       content: { 'application/json': { schema: WalletDelegationRevokedEventSchema } },
@@ -47758,6 +51204,10 @@ export const walletTypedDataSignedPostWebhook = {
     'Triggered when the `wallet.typed_data.signed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletTypedDataSignedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.typed_data.signed` webhook event payload.',
       content: { 'application/json': { schema: WalletTypedDataSignedEventSchema } },
@@ -47780,6 +51230,10 @@ export const walletMessageSignedPostWebhook = {
     'Triggered when the `wallet.message.signed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletMessageSignedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.message.signed` webhook event payload.',
       content: { 'application/json': { schema: WalletMessageSignedEventSchema } },
@@ -47802,6 +51256,10 @@ export const walletHashSignedPostWebhook = {
     'Triggered when the `wallet.hash.signed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'walletHashSignedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `wallet.hash.signed` webhook event payload.',
       content: { 'application/json': { schema: WalletHashSignedEventSchema } },
@@ -47824,6 +51282,10 @@ export const paymentsTransfersQuotedPostWebhook = {
     'Triggered when the `payments.transfers.quoted` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'paymentsTransfersQuotedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `payments.transfers.quoted` webhook event payload.',
       content: {
@@ -47955,6 +51417,10 @@ export const paymentsTransfersProcessingPostWebhook = {
     'Triggered when the `payments.transfers.processing` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'paymentsTransfersProcessingWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `payments.transfers.processing` webhook event payload.',
       content: {
@@ -48160,6 +51626,10 @@ export const paymentsTransfersCompletedPostWebhook = {
     'Triggered when the `payments.transfers.completed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'paymentsTransfersCompletedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `payments.transfers.completed` webhook event payload.',
       content: {
@@ -48380,6 +51850,10 @@ export const paymentsTransfersFailedPostWebhook = {
     'Triggered when the `payments.transfers.failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'paymentsTransfersFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `payments.transfers.failed` webhook event payload.',
       content: {
@@ -48586,6 +52060,10 @@ export const paymentsTransfersExpiredPostWebhook = {
     'Triggered when the `payments.transfers.expired` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'paymentsTransfersExpiredWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `payments.transfers.expired` webhook event payload.',
       content: {
@@ -48717,6 +52195,10 @@ export const paymentsTransfersTravelRuleIncompletePostWebhook = {
     'Triggered when the `payments.transfers.travel_rule_incomplete` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'paymentsTransfersTravelRuleIncompleteWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `payments.transfers.travel_rule_incomplete` webhook event payload.',
       content: { 'application/json': { schema: PaymentsTransfersTravelRuleIncompleteEventSchema } },
@@ -48739,9 +52221,153 @@ export const paymentsTransfersTravelRuleCompletedPostWebhook = {
     'Triggered when the `payments.transfers.travel_rule_completed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'paymentsTransfersTravelRuleCompletedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `payments.transfers.travel_rule_completed` webhook event payload.',
       content: { 'application/json': { schema: PaymentsTransfersTravelRuleCompletedEventSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: { description: 'Webhook received and processed successfully.' },
+    401: { description: 'Invalid signature.' },
+  },
+  security: [{ webhookSignature: [] }],
+}
+
+export const paymentsDepositDestinationsInitiatedPostWebhook = {
+  method: 'post',
+  path: '/paymentsDepositDestinationsInitiated',
+  tags: ['Deposit Destinations'],
+  summary: 'Deposit destination initiated',
+  description:
+    'Emitted when a user requests a deposit destination and CDP initiates its creation with the crypto network or banking partner. The destination is not ready to receive funds until it is activated.',
+  operationId: 'paymentsDepositDestinationsInitiatedWebhook',
+  request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
+    body: {
+      description: 'The `payments.deposit_destinations.initiated` webhook event payload.',
+      content: {
+        'application/json': {
+          schema: PaymentsDepositDestinationsInitiatedEventSchema,
+          examples: {
+            depositDestination: {
+              summary: 'Deposit destination initiated',
+              value: {
+                eventId: '123e4567-e89b-42d3-a456-426614174000',
+                eventType: 'payments.deposit_destinations.initiated',
+                timestamp: '2026-01-01T00:05:00Z',
+                data: {
+                  depositDestinationId: 'depositDestination_cf4958d2-b068-6bf9-da01-eee44f157336',
+                },
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: { description: 'Webhook received and processed successfully.' },
+    401: { description: 'Invalid signature.' },
+  },
+  security: [{ webhookSignature: [] }],
+}
+
+export const paymentsDepositDestinationsActivatedPostWebhook = {
+  method: 'post',
+  path: '/paymentsDepositDestinationsActivated',
+  tags: ['Deposit Destinations'],
+  summary: 'Deposit destination activated',
+  description:
+    'Emitted when the deposit destination is active and ready to use. Funds can be sent to this destination after this event.',
+  operationId: 'paymentsDepositDestinationsActivatedWebhook',
+  request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
+    body: {
+      description: 'The `payments.deposit_destinations.activated` webhook event payload.',
+      content: {
+        'application/json': {
+          schema: PaymentsDepositDestinationsActivatedEventSchema,
+          examples: {
+            depositDestination: {
+              summary: 'Crypto deposit destination activated',
+              value: {
+                eventId: '223e4567-e89b-42d3-a456-426614174001',
+                eventType: 'payments.deposit_destinations.activated',
+                timestamp: '2026-01-01T00:05:00Z',
+                data: {
+                  depositDestinationId: 'depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114',
+                },
+              },
+            },
+            entityOwnedFiatDepositDestination: {
+              summary: 'Entity-owned fiat deposit destination activated',
+              value: {
+                eventId: '423e4567-e89b-42d3-a456-426614174003',
+                eventType: 'payments.deposit_destinations.activated',
+                timestamp: '2026-01-01T00:05:00Z',
+                data: {
+                  depositDestinationId: 'depositDestination_345e4567-e89b-42d3-a456-426614174004',
+                },
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: { description: 'Webhook received and processed successfully.' },
+    401: { description: 'Invalid signature.' },
+  },
+  security: [{ webhookSignature: [] }],
+}
+
+export const paymentsDepositDestinationsDeactivatedPostWebhook = {
+  method: 'post',
+  path: '/paymentsDepositDestinationsDeactivated',
+  tags: ['Deposit Destinations'],
+  summary: 'Deposit destination deactivated',
+  description:
+    'Emitted when a deposit destination is no longer viable for use. Do not send funds to it after this event.',
+  operationId: 'paymentsDepositDestinationsDeactivatedWebhook',
+  request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
+    body: {
+      description: 'The `payments.deposit_destinations.deactivated` webhook event payload.',
+      content: {
+        'application/json': {
+          schema: PaymentsDepositDestinationsDeactivatedEventSchema,
+          examples: {
+            depositDestination: {
+              summary: 'Fiat deposit destination deactivated',
+              value: {
+                eventId: '323e4567-e89b-42d3-a456-426614174002',
+                eventType: 'payments.deposit_destinations.deactivated',
+                timestamp: '2026-01-01T00:05:00Z',
+                data: {
+                  depositDestinationId: 'depositDestination_cf4958d2-b068-6bf9-da01-eee44f157336',
+                },
+              },
+            },
+          },
+        },
+      },
       required: true,
     },
   },
@@ -48761,6 +52387,10 @@ export const onrampTransactionCreatedPostWebhook = {
     'Triggered when the `onramp.transaction.created` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'onrampTransactionCreatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `onramp.transaction.created` webhook event payload.',
       content: { 'application/json': { schema: OnrampTransactionCreatedEventSchema } },
@@ -48783,6 +52413,10 @@ export const onrampTransactionUpdatedPostWebhook = {
     'Triggered when the `onramp.transaction.updated` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'onrampTransactionUpdatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `onramp.transaction.updated` webhook event payload.',
       content: { 'application/json': { schema: OnrampTransactionUpdatedEventSchema } },
@@ -48805,6 +52439,10 @@ export const onrampTransactionSuccessPostWebhook = {
     'Triggered when the `onramp.transaction.success` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'onrampTransactionSuccessWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `onramp.transaction.success` webhook event payload.',
       content: { 'application/json': { schema: OnrampTransactionSuccessEventSchema } },
@@ -48827,6 +52465,10 @@ export const onrampTransactionFailedPostWebhook = {
     'Triggered when the `onramp.transaction.failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'onrampTransactionFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `onramp.transaction.failed` webhook event payload.',
       content: { 'application/json': { schema: OnrampTransactionFailedEventSchema } },
@@ -48849,6 +52491,10 @@ export const offrampTransactionCreatedPostWebhook = {
     'Triggered when the `offramp.transaction.created` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'offrampTransactionCreatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `offramp.transaction.created` webhook event payload.',
       content: { 'application/json': { schema: OfframpTransactionCreatedEventSchema } },
@@ -48871,6 +52517,10 @@ export const offrampTransactionUpdatedPostWebhook = {
     'Triggered when the `offramp.transaction.updated` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'offrampTransactionUpdatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `offramp.transaction.updated` webhook event payload.',
       content: { 'application/json': { schema: OfframpTransactionUpdatedEventSchema } },
@@ -48893,6 +52543,10 @@ export const offrampTransactionSuccessPostWebhook = {
     'Triggered when the `offramp.transaction.success` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'offrampTransactionSuccessWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `offramp.transaction.success` webhook event payload.',
       content: { 'application/json': { schema: OfframpTransactionSuccessEventSchema } },
@@ -48915,6 +52569,10 @@ export const offrampTransactionFailedPostWebhook = {
     'Triggered when the `offramp.transaction.failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'offrampTransactionFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `offramp.transaction.failed` webhook event payload.',
       content: { 'application/json': { schema: OfframpTransactionFailedEventSchema } },
@@ -48937,6 +52595,10 @@ export const acceptancePaymentSessionCreatedPostWebhook = {
     'Triggered when the `acceptance.payment_session.created` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionCreatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.created` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionCreatedEventSchema } },
@@ -48959,6 +52621,10 @@ export const acceptancePaymentSessionCanceledPostWebhook = {
     'Triggered when the `acceptance.payment_session.canceled` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionCanceledWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.canceled` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionCanceledEventSchema } },
@@ -48981,6 +52647,10 @@ export const acceptancePaymentSessionAuthorizationPendingPostWebhook = {
     'Triggered when the `acceptance.payment_session.authorization_pending` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionAuthorizationPendingWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.authorization_pending` webhook event payload.',
       content: {
@@ -49005,6 +52675,10 @@ export const acceptancePaymentSessionAuthorizationSucceededPostWebhook = {
     'Triggered when the `acceptance.payment_session.authorization_succeeded` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionAuthorizationSucceededWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description:
         'The `acceptance.payment_session.authorization_succeeded` webhook event payload.',
@@ -49030,6 +52704,10 @@ export const acceptancePaymentSessionAuthorizationFailedPostWebhook = {
     'Triggered when the `acceptance.payment_session.authorization_failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionAuthorizationFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.authorization_failed` webhook event payload.',
       content: {
@@ -49054,6 +52732,10 @@ export const acceptancePaymentSessionCapturePendingPostWebhook = {
     'Triggered when the `acceptance.payment_session.capture_pending` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionCapturePendingWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.capture_pending` webhook event payload.',
       content: {
@@ -49078,6 +52760,10 @@ export const acceptancePaymentSessionCaptureSucceededPostWebhook = {
     'Triggered when the `acceptance.payment_session.capture_succeeded` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionCaptureSucceededWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.capture_succeeded` webhook event payload.',
       content: {
@@ -49102,6 +52788,10 @@ export const acceptancePaymentSessionCaptureFailedPostWebhook = {
     'Triggered when the `acceptance.payment_session.capture_failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionCaptureFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.capture_failed` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionCaptureFailedEventSchema } },
@@ -49124,6 +52814,10 @@ export const acceptancePaymentSessionRefundPendingPostWebhook = {
     'Triggered when the `acceptance.payment_session.refund_pending` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionRefundPendingWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.refund_pending` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionRefundPendingEventSchema } },
@@ -49146,6 +52840,10 @@ export const acceptancePaymentSessionRefundSucceededPostWebhook = {
     'Triggered when the `acceptance.payment_session.refund_succeeded` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionRefundSucceededWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.refund_succeeded` webhook event payload.',
       content: {
@@ -49170,6 +52868,10 @@ export const acceptancePaymentSessionRefundFailedPostWebhook = {
     'Triggered when the `acceptance.payment_session.refund_failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionRefundFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.refund_failed` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionRefundFailedEventSchema } },
@@ -49192,6 +52894,10 @@ export const acceptancePaymentSessionVoidPendingPostWebhook = {
     'Triggered when the `acceptance.payment_session.void_pending` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionVoidPendingWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.void_pending` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionVoidPendingEventSchema } },
@@ -49214,6 +52920,10 @@ export const acceptancePaymentSessionVoidSucceededPostWebhook = {
     'Triggered when the `acceptance.payment_session.void_succeeded` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionVoidSucceededWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.void_succeeded` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionVoidSucceededEventSchema } },
@@ -49236,6 +52946,10 @@ export const acceptancePaymentSessionVoidFailedPostWebhook = {
     'Triggered when the `acceptance.payment_session.void_failed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'acceptancePaymentSessionVoidFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.payment_session.void_failed` webhook event payload.',
       content: { 'application/json': { schema: AcceptancePaymentSessionVoidFailedEventSchema } },
@@ -49258,6 +52972,10 @@ export const acceptanceMandateCreatedPostWebhook = {
     'Triggered when a mandate is created and enters `created` status. It is not yet usable; the customer must complete approval before it can be debited.',
   operationId: 'acceptanceMandateCreatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.created` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateCreatedEventSchema } },
@@ -49280,6 +52998,10 @@ export const acceptanceMandateCanceledPostWebhook = {
     "Triggered when the merchant cancels a mandate. The mandate's `status` becomes `canceled` and `canceledAt` is set. The on-chain spending allowance is unaffected; it is removed only when a wallet revocation sets `mandate.revokedAt`.",
   operationId: 'acceptanceMandateCanceledWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.canceled` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateCanceledEventSchema } },
@@ -49302,6 +53024,10 @@ export const acceptanceMandateApprovalInitiatedPostWebhook = {
     "Triggered when a customer submits a mandate approval. The mandate's `status` is `approval_pending` and it is not yet usable. No action is required while the approval is processing; wait for the `approval_succeeded` or `approval_failed` event.",
   operationId: 'acceptanceMandateApprovalInitiatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.approval_initiated` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateApprovalInitiatedEventSchema } },
@@ -49324,6 +53050,10 @@ export const acceptanceMandateApprovalSucceededPostWebhook = {
     "Triggered when a mandate approval succeeds. The mandate's `status` becomes `approval_succeeded`, its `source` is set, and it is now usable.",
   operationId: 'acceptanceMandateApprovalSucceededWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.approval_succeeded` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateApprovalSucceededEventSchema } },
@@ -49346,6 +53076,10 @@ export const acceptanceMandateApprovalFailedPostWebhook = {
     "Triggered when a mandate approval fails. The mandate's `status` becomes `approval_failed` and it is not usable. Inspect `data.approval.error` and retry by submitting a new approval.",
   operationId: 'acceptanceMandateApprovalFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.approval_failed` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateApprovalFailedEventSchema } },
@@ -49368,6 +53102,10 @@ export const acceptanceMandateRevocationInitiatedPostWebhook = {
     'Triggered when a wallet revocation is submitted. `mandate.status` becomes `revocation_pending`. This happens regardless of whether the mandate was previously canceled. New authorizations are blocked while in `revocation_pending`. Wait for `revocation_succeeded` or `revocation_failed` before acting.',
   operationId: 'acceptanceMandateRevocationInitiatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.revocation_initiated` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateRevocationInitiatedEventSchema } },
@@ -49390,6 +53128,10 @@ export const acceptanceMandateRevocationSucceededPostWebhook = {
     'Triggered when a wallet revocation completes. The spending allowance has been removed on-chain, `mandate.revokedAt` is set, and `mandate.status` becomes `revocation_succeeded`. This is terminal: the allowance is gone and the mandate can no longer be authorized against. It applies regardless of whether the mandate was previously canceled (`canceledAt` remains set).',
   operationId: 'acceptanceMandateRevocationSucceededWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.revocation_succeeded` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateRevocationSucceededEventSchema } },
@@ -49412,6 +53154,10 @@ export const acceptanceMandateRevocationFailedPostWebhook = {
     'Triggered when a wallet revocation fails. `mandate.status` becomes `revocation_failed`. The spending allowance was not removed, so the mandate remains usable if it was usable before the attempt (`revokedAt` stays unset). Inspect `revocation.error` for the reason, then retry with a new wallet revocation.',
   operationId: 'acceptanceMandateRevocationFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.mandate.revocation_failed` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceMandateRevocationFailedEventSchema } },
@@ -49434,6 +53180,10 @@ export const acceptanceDisbursementPendingPostWebhook = {
     'Sends an `acceptance.disbursement.pending` event to your configured webhook URL when a disbursement is created with `pending` status.',
   operationId: 'acceptanceDisbursementPendingWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.disbursement.pending` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceDisbursementPendingEventSchema } },
@@ -49456,6 +53206,10 @@ export const acceptanceDisbursementSucceededPostWebhook = {
     'Sends an `acceptance.disbursement.succeeded` event to your configured webhook URL when a disbursement succeeds.',
   operationId: 'acceptanceDisbursementSucceededWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.disbursement.succeeded` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceDisbursementSucceededEventSchema } },
@@ -49478,6 +53232,10 @@ export const acceptanceDisbursementFailedPostWebhook = {
     'Sends an `acceptance.disbursement.failed` event to your configured webhook URL when a disbursement fails.',
   operationId: 'acceptanceDisbursementFailedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.disbursement.failed` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceDisbursementFailedEventSchema } },
@@ -49500,6 +53258,10 @@ export const acceptanceTopUpLinkCreatedPostWebhook = {
     "Triggered when the `acceptance.top_up_link.created` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured. `data.topUpLink` carries the complete immutable Top-Up Link resource as created. The link expires 24 hours after creation, funds a single purchase, and is not bound to a specific payer. `data.topUpLink.customerDisplay.merchantName` contains the resolved name stored at creation, including the entity's profile-name fallback. `orderTotalAmount` and `redirectUrl` are omitted when they were not supplied at creation.",
   operationId: 'acceptanceTopUpLinkCreatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.top_up_link.created` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceTopUpLinkCreatedEventSchema } },
@@ -49522,6 +53284,10 @@ export const acceptanceTopUpLinkFundsAddedPostWebhook = {
     "Triggered when the `acceptance.top_up_link.funds_added` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured. The event reports the purchase that spent the link. Because a link funds a single purchase, it produces at most one funds-added event; deliveries can repeat, so deduplicate on `eventId`. `toppedUpAmount` is the actual net amount credited by that purchase, denominated in `asset`; it is never cumulative and independent of the link's suggested amounts.",
   operationId: 'acceptanceTopUpLinkFundsAddedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `acceptance.top_up_link.funds_added` webhook event payload.',
       content: { 'application/json': { schema: AcceptanceTopUpLinkFundsAddedEventSchema } },
@@ -49544,6 +53310,10 @@ export const healthStatusUpdatedPostWebhook = {
     'Fires whenever the operational status of a CDP service or operation changes — an outage begins, its severity changes, or it recovers to `operational`. Subscribe to react to CDP disruptions in real time.',
   operationId: 'healthStatusUpdatedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `health.status.updated` webhook event payload.',
       content: { 'application/json': { schema: HealthStatusUpdatedEventSchema } },
@@ -49566,6 +53336,10 @@ export const healthMaintenanceScheduledPostWebhook = {
     'Fires when a maintenance window is scheduled for a CDP service or operation, ahead of it starting. Subscribe for advance notice to plan around planned downtime.',
   operationId: 'healthMaintenanceScheduledWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `health.maintenance.scheduled` webhook event payload.',
       content: { 'application/json': { schema: HealthMaintenanceScheduledEventSchema } },
@@ -49588,6 +53362,10 @@ export const healthMaintenanceStartedPostWebhook = {
     "Fires when a previously scheduled maintenance window begins; the affected service's or operation's effective status is recomputed and reports `under_maintenance`, unless an organic outage is already in progress, which continues to take priority. Subscribe to react in real time when a dependency enters maintenance.",
   operationId: 'healthMaintenanceStartedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `health.maintenance.started` webhook event payload.',
       content: { 'application/json': { schema: HealthMaintenanceStartedEventSchema } },
@@ -49610,6 +53388,10 @@ export const healthMaintenanceCompletedPostWebhook = {
     "Fires when a maintenance window ends normally; the affected service's or operation's effective status is recomputed and returns to `operational`, unless an organic outage remains in progress, which continues to take priority.",
   operationId: 'healthMaintenanceCompletedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `health.maintenance.completed` webhook event payload.',
       content: { 'application/json': { schema: HealthMaintenanceCompletedEventSchema } },
@@ -49631,6 +53413,10 @@ export const healthMaintenanceCanceledPostWebhook = {
   description: 'Fires when a previously scheduled maintenance window is canceled before it starts.',
   operationId: 'healthMaintenanceCanceledWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `health.maintenance.canceled` webhook event payload.',
       content: { 'application/json': { schema: HealthMaintenanceCanceledEventSchema } },
@@ -49653,6 +53439,10 @@ export const customersCapabilityChangedPostWebhook = {
     'Triggered when the `customers.capability.changed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'customersCapabilityChangedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `customers.capability.changed` webhook event payload.',
       content: { 'application/json': { schema: CustomersCapabilityChangedEventSchema } },
@@ -49675,6 +53465,10 @@ export const customersCustomerDeletedPostWebhook = {
     'Triggered when the `customers.customer.deleted` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'customersCustomerDeletedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `customers.customer.deleted` webhook event payload.',
       content: { 'application/json': { schema: CustomersCustomerDeletedEventSchema } },
@@ -49697,6 +53491,10 @@ export const customersRequirementChangedPostWebhook = {
     'Triggered when the `customers.requirement.changed` webhook event is emitted. Your API will receive a POST request at the webhook URL you configured.',
   operationId: 'customersRequirementChangedWebhook',
   request: {
+    headers: z.object({
+      'X-Webhook-Signature': WebhookSignatureParamsSchema,
+      'X-Hook0-Signature': Hook0SignatureParamsSchema,
+    }),
     body: {
       description: 'The `customers.requirement.changed` webhook event payload.',
       content: { 'application/json': { schema: CustomersRequirementChangedEventSchema } },

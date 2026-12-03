@@ -80,6 +80,8 @@ type Organization = {
   privateEndpoints?: OrganizationPrivateEndpoint[]
   byocConfig?: ByocConfig[]
   enableCoreDumps?: boolean
+  isPciEnabled?: boolean
+  hipaaContractStatus?: string
   capabilities?: OrganizationCapabilities
   knowledgeBasedAiSupportEnabled?: boolean
   aiDataUseForProductImprovementEnabled?: boolean
@@ -122,6 +124,7 @@ type OrganizationPatchRequest = {
   name?: string
   privateEndpoints?: OrganizationPrivateEndpointsPatch
   enableCoreDumps?: boolean
+  isPciEnabled?: boolean
 }
 type PrometheusDiscoveryLabels = {
   __scheme__?: string
@@ -595,7 +598,10 @@ type ServiceClickhouseSettingValue = string | number
 type ServiceClickhouseSetting = { name?: string; value?: ServiceClickhouseSettingValue }
 type ServiceClickhouseSettingsList = { settings?: ServiceClickhouseSetting[] }
 type ServiceClickhouseSettingsMap = { [key: string]: ServiceClickhouseSettingValue }
-type ServiceClickhouseSettingsPatchRequest = { settings: ServiceClickhouseSettingsMap }
+type ServiceClickhouseSettingsPatchRequest = {
+  settings?: ServiceClickhouseSettingsMap
+  resetSettings?: string[]
+}
 type ServiceClickhouseSettingWarning = { name?: string; message?: string }
 type ServiceClickhouseSettingsPatchResponse = {
   settings?: ServiceClickhouseSettingsMap
@@ -867,6 +873,23 @@ type UsageCostRecord = {
   locked?: boolean
 }
 type UsageCost = { grandTotalCHC?: number; costs?: UsageCostRecord[] }
+type ObservabilityUsageCostMetric = {
+  metric?: string
+  unit?: string
+  usage?: number
+  unitPriceCHC?: number
+  totalCHC?: number
+}
+type ObservabilityUsageCostRecord = {
+  date?: string
+  entityId?: string
+  entityName?: string
+  cloudProvider?: string
+  metrics?: ObservabilityUsageCostMetric[]
+  totalCHC?: number
+  locked?: boolean
+}
+type ObservabilityUsageCost = { grandTotalCHC?: number; costs?: ObservabilityUsageCostRecord[] }
 type InferenceUsageCostMetric = {
   metric?: string
   tokensMillions?: number
@@ -979,13 +1002,7 @@ type ClickPipeObjectStorageSource = {
   queueUrl?: string | null
   skipInitialLoad?: boolean | null
   startAfter?: string | null
-  authentication?:
-    | 'IAM_ROLE'
-    | 'IAM_USER'
-    | 'CONNECTION_STRING'
-    | 'SERVICE_ACCOUNT'
-    | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | null
+  authentication?: string | null
   iamRole?: string | null
   connectionString?: string | null
   path?: string | null
@@ -1334,13 +1351,7 @@ type ClickPipePostObjectStorageSource = {
   queueUrl?: string | null
   skipInitialLoad?: boolean | null
   startAfter?: string | null
-  authentication?:
-    | 'IAM_ROLE'
-    | 'IAM_USER'
-    | 'CONNECTION_STRING'
-    | 'SERVICE_ACCOUNT'
-    | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | null
+  authentication?: string | null
   iamRole?: string | null
   connectionString?: string | null
   path?: string | null
@@ -1527,13 +1538,7 @@ type ClickPipePatchKafkaSource = {
 type ClickPipePatchObjectStorageSource = {
   skipInitialLoad?: boolean | null
   startAfter?: string | null
-  authentication?:
-    | 'IAM_ROLE'
-    | 'IAM_USER'
-    | 'CONNECTION_STRING'
-    | 'SERVICE_ACCOUNT'
-    | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | null
+  authentication?: string | null
   iamRole?: string | null
   connectionString?: string | null
   path?: string | null
@@ -1568,6 +1573,8 @@ type ClickPipePatchPostgresSource = {
   host?: string | null
   port?: number | null
   database?: string | null
+  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | null
+  iamRole?: string | null
   tlsHost?: string | null
   caCertificate?: string | null
   disableTls?: boolean | null
@@ -1575,6 +1582,7 @@ type ClickPipePatchPostgresSource = {
   settings?: ClickPipePatchPostgresPipeSettings
   tableMappingsToAdd?: ClickPipePostgresPipeTableMapping[]
   tableMappingsToRemove?: ClickPipePatchPostgresPipeRemoveTableMapping[]
+  tableMappingsToResync?: ClickPipePostgresPipeTableMapping[]
 }
 type ClickPipePatchMySQLPipeSettings = {
   syncIntervalSeconds?: number | null
@@ -1603,6 +1611,7 @@ type ClickPipePatchMySQLSource = {
   settings?: ClickPipePatchMySQLPipeSettings
   tableMappingsToAdd?: ClickPipeMySQLPipeTableMapping[]
   tableMappingsToRemove?: ClickPipePatchMySQLPipeRemoveTableMapping[]
+  tableMappingsToResync?: ClickPipeMySQLPipeTableMapping[]
 }
 type ClickPipePatchMongoDBPipeSettings = {
   syncIntervalSeconds?: number | null
@@ -1613,6 +1622,23 @@ type ClickPipePatchMongoDBPipeRemoveTableMapping = {
   sourceCollection: string | null
   targetTable: string | null
   tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | null
+}
+type ClickPipeMongoDBResyncStructuredIngestion = {
+  enabled: boolean
+  dropUnexpectedValues?: boolean
+  columns?: ClickPipeMongoDBPipeColumn[]
+  excludedColumns?: string[]
+  sortingKeys?: string[]
+  partitionByExpr?: string
+  reinferColumns?: boolean
+}
+type ClickPipeMongoDBPipeResyncTableMapping = {
+  sourceDatabaseName: string
+  sourceCollection: string
+  targetTable: string
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null'
+  structuredIngestion?: ClickPipeMongoDBResyncStructuredIngestion
+  mongoConfig?: ClickPipeMongoDBTableConfig
 }
 type ClickPipePatchMongoDBSource = {
   credentials?: PLAIN
@@ -1631,6 +1657,7 @@ type ClickPipePatchMongoDBSource = {
   settings?: ClickPipePatchMongoDBPipeSettings
   tableMappingsToAdd?: ClickPipeMongoDBPipeTableMapping[]
   tableMappingsToRemove?: ClickPipePatchMongoDBPipeRemoveTableMapping[]
+  tableMappingsToResync?: ClickPipeMongoDBPipeResyncTableMapping[]
 }
 type ClickPipePatchSource = {
   kafka?: ClickPipePatchKafkaSource
@@ -3063,6 +3090,49 @@ type ClickStackSavedSearchInput = {
   tags?: string[]
   filters?: ClickStackSavedSearchFilter[]
 }
+type ClickStackAppListItem = {
+  id: string
+  name: string
+  isShared: boolean
+  versionId: string | null
+  createdAt: string
+  updatedAt: string
+}
+type ClickStackAppInput = { name: string; isShared?: boolean; code: string; purpose?: string }
+type ClickStackAppManifestQuery = {
+  title?: string
+  line?: number
+  query: string
+  unresolved?: boolean
+  sourceId?: string
+  connectionId?: string
+}
+type ClickStackAppManifest = {
+  purpose: string
+  requests: string[]
+  queries: ClickStackAppManifestQuery[]
+  runtimeVersion: number
+  builtAt: string
+}
+type ClickStackApp = {
+  id: string
+  name: string
+  isShared: boolean
+  versionId: string | null
+  createdAt: string
+  updatedAt: string
+  code: string | null
+  purpose: string | null
+  manifest: ClickStackAppManifest | null
+  canChangeIsShared: boolean
+}
+type ClickStackAppUpdateInput = { name: string; isShared: boolean; code: string; purpose?: string }
+type ClickStackAppValidateResponseErrorsItem = { path: string; message: string }
+type ClickStackAppValidateResponse = {
+  valid: boolean
+  errors: ClickStackAppValidateResponseErrorsItem[]
+  normalized: ClickStackAppInput | null
+}
 type PgNameProperty = string
 type PgProvider = 'aws' | 'gcp'
 type PgRegion = string
@@ -3684,6 +3754,23 @@ type ByocInfrastructureValidation = {
 }
 type ByocInfrastructureEnrollmentTokenPostRequest = { ttlSeconds?: number }
 type ByocInfrastructureEnrollmentToken = { token: string; expiresAt: string }
+type ByocReportedRestrictedFacts = {
+  clusterName?: string
+  platformNodeGroup?: string
+  availabilityZones?: string[]
+  namespacePrefix?: string
+  executorRoleArn?: string
+  nodeRoleArns?: string[]
+  imageMode?: string
+  imageRegistry?: string
+  dataBucket?: string
+  backupBucket?: string
+  storageRoleArn?: string
+  scraperEndpoint?: string
+  enableMonitoring?: boolean
+  enableSnapshotController?: boolean
+  enableAutoscaler?: boolean
+}
 type ByocConnectorComponent = {
   name?: string
   state?: string
@@ -3739,7 +3826,7 @@ type ByocInfrastructureDetails = {
   byoVpcSharedVpcHostProjectId?: string
   gcpPscSubnetId?: string
   accessModel?: string
-  restrictedFacts?: ByocRestrictedFacts
+  restrictedFacts?: ByocReportedRestrictedFacts
   connector?: ByocConnector
 }
 type ByocInfrastructurePatchRequest = {
@@ -5942,6 +6029,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/v1/organizations/:organizationId/observabilityUsageCost': {
+      $get:
+        | {
+            input: { param: { organizationId: string } } & {
+              query: { from_date: string; to_date: string }
+            }
+            output: { status?: number; requestId?: string; result?: ObservabilityUsageCost }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { organizationId: string } } & {
+              query: { from_date: string; to_date: string }
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { organizationId: string } } & {
+              query: { from_date: string; to_date: string }
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
     '/v1/organizations/:organizationId/inferenceUsageCost': {
       $get:
         | {
@@ -7231,6 +7346,153 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps': {
+      $get:
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              query: { limit?: unknown; offset?: unknown }
+            }
+            output: { status?: number; requestId?: string; result?: ClickStackAppListItem[] }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              query: { limit?: unknown; offset?: unknown }
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              query: { limit?: unknown; offset?: unknown }
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 500
+          }
+      $post:
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              json: ClickStackAppInput
+            }
+            output: { status?: number; requestId?: string; result?: ClickStackApp }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              json: ClickStackAppInput
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              json: ClickStackAppInput
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/:clickStackAppId': {
+      $get:
+        | {
+            input: { param: { organizationId: string; serviceId: string; clickStackAppId: string } }
+            output: { status?: number; requestId?: string; result?: ClickStackApp }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string; clickStackAppId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string; clickStackAppId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 500
+          }
+      $put:
+        | {
+            input: {
+              param: { organizationId: string; serviceId: string; clickStackAppId: string }
+            } & { json: ClickStackAppUpdateInput }
+            output: { status?: number; requestId?: string; result?: ClickStackApp }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              param: { organizationId: string; serviceId: string; clickStackAppId: string }
+            } & { json: ClickStackAppUpdateInput }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              param: { organizationId: string; serviceId: string; clickStackAppId: string }
+            } & { json: ClickStackAppUpdateInput }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 500
+          }
+      $delete:
+        | {
+            input: { param: { organizationId: string; serviceId: string; clickStackAppId: string } }
+            output: { status?: number; requestId?: string }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string; clickStackAppId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string; clickStackAppId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/validate': {
+      $post:
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              json: ClickStackAppInput
+            }
+            output: { status?: number; requestId?: string; result?: ClickStackAppValidateResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              json: ClickStackAppInput
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { organizationId: string; serviceId: string } } & {
+              json: ClickStackAppInput
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
     '/v1/organizations/:organizationId/postgres': {
       $post:
         | {
@@ -7646,6 +7908,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } }
             output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
             status: 500
           }
       $post:
@@ -7664,6 +7938,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } } & {
+              json: PostgresPrivateEndpointPostRequest
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } } & {
+              json: PostgresPrivateEndpointPostRequest
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } } & {
+              json: PostgresPrivateEndpointPostRequest
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 409
           }
         | {
             input: { param: { organizationId: string; postgresId: string } } & {
@@ -7696,6 +7994,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } } & {
+              json: PostgresPrivateEndpointPatchRequest
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } } & {
+              json: PostgresPrivateEndpointPatchRequest
+            }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
             status: 500
           }
       $delete:
@@ -7710,6 +8024,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { organizationId: string; postgresId: string } }
+            output: { status?: number; error?: string; requestId?: string }
+            outputFormat: 'json'
+            status: 404
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }

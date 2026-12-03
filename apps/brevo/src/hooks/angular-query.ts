@@ -1,23 +1,19 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
 
 export function getAccountKey() {
   return ['account'] as const
+}
+
+export function getAutomationKey() {
+  return ['automation'] as const
 }
 
 export function getCategoriesKey() {
@@ -175,12 +171,11 @@ export function injectAccount<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAccountQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCorporateGroupMutationKey() {
@@ -221,7 +216,6 @@ export function injectPostCorporateGroup<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -233,7 +227,7 @@ export function injectPostCorporateGroup<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateGroupUnlinkGroupIdSubAccountsMutationKey() {
@@ -299,7 +293,6 @@ export function injectPutCorporateGroupUnlinkGroupIdSubAccounts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -312,7 +305,7 @@ export function injectPutCorporateGroupUnlinkGroupIdSubAccounts<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateGroupIdQueryKey(
@@ -381,12 +374,11 @@ export function injectCorporateGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCorporateGroupIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateGroupIdMutationKey() {
@@ -435,7 +427,6 @@ export function injectPutCorporateGroupId<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -447,7 +438,7 @@ export function injectPutCorporateGroupId<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCorporateGroupIdMutationKey() {
@@ -498,7 +489,6 @@ export function injectDeleteCorporateGroupId<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -510,7 +500,7 @@ export function injectDeleteCorporateGroupId<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateGroupsQueryKey() {
@@ -560,12 +550,11 @@ export function injectCorporateGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCorporateGroupsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateInvitedUsersQueryKey(
@@ -632,7 +621,6 @@ export function injectCorporateInvitedUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -640,7 +628,7 @@ export function injectCorporateInvitedUsers<
       ...getCorporateInvitedUsersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateIpQueryKey() {
@@ -688,12 +676,11 @@ export function injectCorporateIp<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCorporateIpQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateMasterAccountQueryKey() {
@@ -754,12 +741,11 @@ export function injectCorporateMasterAccount<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCorporateMasterAccountQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCorporateSsoTokenMutationKey() {
@@ -802,7 +788,6 @@ export function injectPostCorporateSsoToken<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -814,7 +799,7 @@ export function injectPostCorporateSsoToken<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateSubAccountQueryKey(
@@ -869,12 +854,11 @@ export function injectCorporateSubAccount<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCorporateSubAccountQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCorporateSubAccountMutationKey() {
@@ -919,7 +903,6 @@ export function injectPostCorporateSubAccount<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -931,7 +914,7 @@ export function injectPostCorporateSubAccount<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCorporateSubAccountIpAssociateMutationKey() {
@@ -985,7 +968,6 @@ export function injectPostCorporateSubAccountIpAssociate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -998,7 +980,7 @@ export function injectPostCorporateSubAccountIpAssociate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateSubAccountIpDissociateMutationKey() {
@@ -1054,7 +1036,6 @@ export function injectPutCorporateSubAccountIpDissociate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1067,7 +1048,7 @@ export function injectPutCorporateSubAccountIpDissociate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCorporateSubAccountKeyMutationKey() {
@@ -1112,7 +1093,6 @@ export function injectPostCorporateSubAccountKey<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1124,7 +1104,7 @@ export function injectPostCorporateSubAccountKey<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCorporateSubAccountSsoTokenMutationKey() {
@@ -1174,7 +1154,6 @@ export function injectPostCorporateSubAccountSsoToken<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1187,7 +1166,7 @@ export function injectPostCorporateSubAccountSsoToken<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateSubAccountIdQueryKey(
@@ -1258,7 +1237,6 @@ export function injectCorporateSubAccountId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1266,7 +1244,7 @@ export function injectCorporateSubAccountId<
       ...getCorporateSubAccountIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCorporateSubAccountIdMutationKey() {
@@ -1319,7 +1297,6 @@ export function injectDeleteCorporateSubAccountId<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1331,7 +1308,7 @@ export function injectDeleteCorporateSubAccountId<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateSubAccountIdApplicationsToggleMutationKey() {
@@ -1401,7 +1378,6 @@ export function injectPutCorporateSubAccountIdApplicationsToggle<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1414,7 +1390,7 @@ export function injectPutCorporateSubAccountIdApplicationsToggle<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateSubAccountIdPlanMutationKey() {
@@ -1470,7 +1446,6 @@ export function injectPutCorporateSubAccountIdPlan<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1483,7 +1458,7 @@ export function injectPutCorporateSubAccountIdPlan<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateSubAccountsPlanMutationKey() {
@@ -1528,7 +1503,6 @@ export function injectPutCorporateSubAccountsPlan<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1540,7 +1514,7 @@ export function injectPutCorporateSubAccountsPlan<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCorporateUserInvitationSendMutationKey() {
@@ -1592,7 +1566,6 @@ export function injectPostCorporateUserInvitationSend<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1605,7 +1578,7 @@ export function injectPostCorporateUserInvitationSend<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateUserInvitationActionEmailMutationKey() {
@@ -1667,7 +1640,6 @@ export function injectPutCorporateUserInvitationActionEmail<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1680,7 +1652,7 @@ export function injectPutCorporateUserInvitationActionEmail<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCorporateUserRevokeEmailMutationKey() {
@@ -1736,7 +1708,6 @@ export function injectDeleteCorporateUserRevokeEmail<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1749,7 +1720,7 @@ export function injectDeleteCorporateUserRevokeEmail<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCorporateUserEmailPermissionsQueryKey(
@@ -1824,7 +1795,6 @@ export function injectCorporateUserEmailPermissions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1832,7 +1802,7 @@ export function injectCorporateUserEmailPermissions<
       ...getCorporateUserEmailPermissionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCorporateUserEmailPermissionsMutationKey() {
@@ -1888,7 +1858,6 @@ export function injectPutCorporateUserEmailPermissions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1901,7 +1870,7 @@ export function injectPutCorporateUserEmailPermissions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOrganizationActivitiesQueryKey(
@@ -1968,7 +1937,6 @@ export function injectOrganizationActivities<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1976,7 +1944,7 @@ export function injectOrganizationActivities<
       ...getOrganizationActivitiesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOrganizationInvitedUsersQueryKey() {
@@ -2037,12 +2005,338 @@ export function injectOrganizationInvitedUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOrganizationInvitedUsersQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
+}
+
+export function getOrganizationRolesQueryKey(
+  args: InferRequestType<typeof client.organization.roles.$get>,
+) {
+  return ['organization', '/organization/roles', args] as const
+}
+
+export function getOrganizationRolesQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.organization.roles.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getOrganizationRolesQueryKey>
+  >({
+    queryKey: getOrganizationRolesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.organization.roles.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectOrganizationRoles<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.organization.roles.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getOrganizationRolesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getOrganizationRolesQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  })
+}
+
+export function getPostOrganizationRolesMutationKey() {
+  return ['organization', '/organization/roles', 'POST'] as const
+}
+
+export function getPostOrganizationRolesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.organization.roles.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostOrganizationRolesMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.organization.roles.$post>) {
+      return parseResponse(client.organization.roles.$post(args, options))
+    },
+  })
+}
+
+export function injectPostOrganizationRoles<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.organization.roles.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostOrganizationRolesMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getOrganizationRolesRoleIdQueryKey(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+) {
+  return ['organization', '/organization/roles/:roleId', args] as const
+}
+
+export function getOrganizationRolesRoleIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getOrganizationRolesRoleIdQueryKey>
+  >({
+    queryKey: getOrganizationRolesRoleIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.organization.roles[':roleId'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectOrganizationRolesRoleId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getOrganizationRolesRoleIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getOrganizationRolesRoleIdQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutOrganizationRolesRoleIdMutationKey() {
+  return ['organization', '/organization/roles/:roleId', 'PUT'] as const
+}
+
+export function getPutOrganizationRolesRoleIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$put']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutOrganizationRolesRoleIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>,
+    ) {
+      return parseResponse(client.organization.roles[':roleId'].$put(args, options))
+    },
+  })
+}
+
+export function injectPutOrganizationRolesRoleId<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$put']>>
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutOrganizationRolesRoleIdMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteOrganizationRolesRoleIdMutationKey() {
+  return ['organization', '/organization/roles/:roleId', 'DELETE'] as const
+}
+
+export function getDeleteOrganizationRolesRoleIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteOrganizationRolesRoleIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>,
+    ) {
+      return parseResponse(client.organization.roles[':roleId'].$delete(args, options))
+    },
+  })
+}
+
+export function injectDeleteOrganizationRolesRoleId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$delete']>>
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getDeleteOrganizationRolesRoleIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getPutOrganizationUserInvitationRevokeEmailMutationKey() {
@@ -2098,7 +2392,6 @@ export function injectPutOrganizationUserInvitationRevokeEmail<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2111,7 +2404,7 @@ export function injectPutOrganizationUserInvitationRevokeEmail<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOrganizationUserInvitationSendMutationKey() {
@@ -2165,7 +2458,6 @@ export function injectPostOrganizationUserInvitationSend<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2178,7 +2470,7 @@ export function injectPostOrganizationUserInvitationSend<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutOrganizationUserInvitationActionEmailMutationKey() {
@@ -2242,7 +2534,6 @@ export function injectPutOrganizationUserInvitationActionEmail<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2255,7 +2546,7 @@ export function injectPutOrganizationUserInvitationActionEmail<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOrganizationUserUpdatePermissionsMutationKey() {
@@ -2309,7 +2600,6 @@ export function injectPostOrganizationUserUpdatePermissions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2322,7 +2612,7 @@ export function injectPostOrganizationUserUpdatePermissions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOrganizationUserEmailPermissionsQueryKey(
@@ -2399,7 +2689,6 @@ export function injectOrganizationUserEmailPermissions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2407,7 +2696,7 @@ export function injectOrganizationUserEmailPermissions<
       ...getOrganizationUserEmailPermissionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getProcessesQueryKey(args: InferRequestType<typeof client.processes.$get>) {
@@ -2456,12 +2745,11 @@ export function injectProcesses<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getProcessesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getProcessesProcessIdQueryKey(
@@ -2530,12 +2818,11 @@ export function injectProcessesProcessId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getProcessesProcessIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSendersQueryKey(args: InferRequestType<typeof client.senders.$get>) {
@@ -2582,12 +2869,11 @@ export function injectSenders<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSendersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostSendersMutationKey() {
@@ -2623,7 +2909,6 @@ export function injectPostSenders<TError = DefaultError, TOnMutateResult = unkno
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2633,7 +2918,7 @@ export function injectPostSenders<TError = DefaultError, TOnMutateResult = unkno
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSendersDomainsQueryKey() {
@@ -2683,12 +2968,11 @@ export function injectSendersDomains<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSendersDomainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostSendersDomainsMutationKey() {
@@ -2729,7 +3013,6 @@ export function injectPostSendersDomains<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2741,7 +3024,7 @@ export function injectPostSendersDomains<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSendersDomainsDomainNameQueryKey(
@@ -2816,7 +3099,6 @@ export function injectSendersDomainsDomainName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2824,7 +3106,7 @@ export function injectSendersDomainsDomainName<
       ...getSendersDomainsDomainNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSendersDomainsDomainNameMutationKey() {
@@ -2878,7 +3160,6 @@ export function injectDeleteSendersDomainsDomainName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2891,7 +3172,7 @@ export function injectDeleteSendersDomainsDomainName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutSendersDomainsDomainNameAuthenticateMutationKey() {
@@ -2951,7 +3232,6 @@ export function injectPutSendersDomainsDomainNameAuthenticate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2964,7 +3244,7 @@ export function injectPutSendersDomainsDomainNameAuthenticate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSendersIpsQueryKey() {
@@ -3012,12 +3292,11 @@ export function injectSendersIps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSendersIpsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutSendersSenderIdMutationKey() {
@@ -3066,7 +3345,6 @@ export function injectPutSendersSenderId<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3078,7 +3356,7 @@ export function injectPutSendersSenderId<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSendersSenderIdMutationKey() {
@@ -3127,7 +3405,6 @@ export function injectDeleteSendersSenderId<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3139,7 +3416,7 @@ export function injectDeleteSendersSenderId<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSendersSenderIdIpsQueryKey(
@@ -3210,12 +3487,11 @@ export function injectSendersSenderIdIps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSendersSenderIdIpsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutSendersSenderIdValidateMutationKey() {
@@ -3268,7 +3544,6 @@ export function injectPutSendersSenderIdValidate<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3280,7 +3555,7 @@ export function injectPutSendersSenderIdValidate<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWebhooksQueryKey(args: InferRequestType<typeof client.webhooks.$get>) {
@@ -3327,12 +3602,11 @@ export function injectWebhooks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWebhooksQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostWebhooksMutationKey() {
@@ -3370,7 +3644,6 @@ export function injectPostWebhooks<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3380,7 +3653,7 @@ export function injectPostWebhooks<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWebhooksExportMutationKey() {
@@ -3421,7 +3694,6 @@ export function injectPostWebhooksExport<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3433,7 +3705,7 @@ export function injectPostWebhooksExport<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWebhooksWebhookIdQueryKey(
@@ -3502,12 +3774,11 @@ export function injectWebhooksWebhookId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWebhooksWebhookIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutWebhooksWebhookIdMutationKey() {
@@ -3556,7 +3827,6 @@ export function injectPutWebhooksWebhookId<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3568,7 +3838,7 @@ export function injectPutWebhooksWebhookId<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWebhooksWebhookIdMutationKey() {
@@ -3619,7 +3889,6 @@ export function injectDeleteWebhooksWebhookId<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3631,7 +3900,7 @@ export function injectDeleteWebhooksWebhookId<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getFeedsQueryKey(args: InferRequestType<typeof client.feeds.$get>) {
@@ -3674,12 +3943,11 @@ export function injectFeeds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getFeedsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostFeedsMutationKey() {
@@ -3715,7 +3983,6 @@ export function injectPostFeeds<TError = DefaultError, TOnMutateResult = unknown
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3725,7 +3992,7 @@ export function injectPostFeeds<TError = DefaultError, TOnMutateResult = unknown
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getFeedsUuidQueryKey(
@@ -3780,12 +4047,11 @@ export function injectFeedsUuid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getFeedsUuidQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutFeedsUuidMutationKey() {
@@ -3831,7 +4097,6 @@ export function injectPutFeedsUuid<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3841,7 +4106,7 @@ export function injectPutFeedsUuid<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteFeedsUuidMutationKey() {
@@ -3887,7 +4152,6 @@ export function injectDeleteFeedsUuid<TError = DefaultError, TOnMutateResult = u
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3899,7 +4163,7 @@ export function injectDeleteFeedsUuid<TError = DefaultError, TOnMutateResult = u
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostObjectsObjectTypeBatchUpsertMutationKey() {
@@ -3955,7 +4219,6 @@ export function injectPostObjectsObjectTypeBatchUpsert<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3968,7 +4231,7 @@ export function injectPostObjectsObjectTypeBatchUpsert<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getObjectsObjectTypeRecordsQueryKey(
@@ -4043,7 +4306,6 @@ export function injectObjectsObjectTypeRecords<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4051,7 +4313,7 @@ export function injectObjectsObjectTypeRecords<
       ...getObjectsObjectTypeRecordsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostObjectsObjectTypeBatchDeleteMutationKey() {
@@ -4107,7 +4369,6 @@ export function injectPostObjectsObjectTypeBatchDelete<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4120,7 +4381,7 @@ export function injectPostObjectsObjectTypeBatchDelete<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getObjectsObjectTypeAssociatedRecordsQueryKey(
@@ -4199,7 +4460,6 @@ export function injectObjectsObjectTypeAssociatedRecords<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4207,7 +4467,7 @@ export function injectObjectsObjectTypeAssociatedRecords<
       ...getObjectsObjectTypeAssociatedRecordsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsQueryKey(args: InferRequestType<typeof client.contacts.$get>) {
@@ -4254,12 +4514,11 @@ export function injectContacts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getContactsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsMutationKey() {
@@ -4299,7 +4558,6 @@ export function injectPostContacts<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4309,7 +4567,7 @@ export function injectPostContacts<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsAttributesQueryKey() {
@@ -4364,12 +4622,11 @@ export function injectContactsAttributes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getContactsAttributesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutContactsAttributesAttributeCategoryAttributeNameMutationKey() {
@@ -4441,7 +4698,6 @@ export function injectPutContactsAttributesAttributeCategoryAttributeName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4454,7 +4710,7 @@ export function injectPutContactsAttributesAttributeCategoryAttributeName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsAttributesAttributeCategoryAttributeNameMutationKey() {
@@ -4524,7 +4780,6 @@ export function injectPostContactsAttributesAttributeCategoryAttributeName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4537,7 +4792,7 @@ export function injectPostContactsAttributesAttributeCategoryAttributeName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteContactsAttributesAttributeCategoryAttributeNameMutationKey() {
@@ -4609,7 +4864,6 @@ export function injectDeleteContactsAttributesAttributeCategoryAttributeName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4623,7 +4877,7 @@ export function injectDeleteContactsAttributesAttributeCategoryAttributeName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteContactsAttributesAttributeTypeMultipleChoiceAttributeMultipleChoiceAttributeOptionMutationKey() {
@@ -4702,7 +4956,6 @@ export function injectDeleteContactsAttributesAttributeTypeMultipleChoiceAttribu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4716,7 +4969,7 @@ export function injectDeleteContactsAttributesAttributeTypeMultipleChoiceAttribu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsBatchMutationKey() {
@@ -4761,7 +5014,6 @@ export function injectPostContactsBatch<TError = DefaultError, TOnMutateResult =
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4773,7 +5025,7 @@ export function injectPostContactsBatch<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsDoubleOptinConfirmationMutationKey() {
@@ -4827,7 +5079,6 @@ export function injectPostContactsDoubleOptinConfirmation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4840,7 +5091,7 @@ export function injectPostContactsDoubleOptinConfirmation<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsExportMutationKey() {
@@ -4881,7 +5132,6 @@ export function injectPostContactsExport<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4893,7 +5143,7 @@ export function injectPostContactsExport<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsFoldersQueryKey(
@@ -4946,12 +5196,11 @@ export function injectContactsFolders<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getContactsFoldersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsFoldersMutationKey() {
@@ -4994,7 +5243,6 @@ export function injectPostContactsFolders<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5006,7 +5254,7 @@ export function injectPostContactsFolders<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsFoldersFolderIdQueryKey(
@@ -5081,7 +5329,6 @@ export function injectContactsFoldersFolderId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5089,7 +5336,7 @@ export function injectContactsFoldersFolderId<
       ...getContactsFoldersFolderIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutContactsFoldersFolderIdMutationKey() {
@@ -5142,7 +5389,6 @@ export function injectPutContactsFoldersFolderId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5154,7 +5400,7 @@ export function injectPutContactsFoldersFolderId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteContactsFoldersFolderIdMutationKey() {
@@ -5210,7 +5456,6 @@ export function injectDeleteContactsFoldersFolderId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5223,7 +5468,7 @@ export function injectDeleteContactsFoldersFolderId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsFoldersFolderIdListsQueryKey(
@@ -5298,7 +5543,6 @@ export function injectContactsFoldersFolderIdLists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5306,7 +5550,7 @@ export function injectContactsFoldersFolderIdLists<
       ...getContactsFoldersFolderIdListsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsImportMutationKey() {
@@ -5347,7 +5591,6 @@ export function injectPostContactsImport<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5359,7 +5602,7 @@ export function injectPostContactsImport<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsListsQueryKey(
@@ -5412,12 +5655,11 @@ export function injectContactsLists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getContactsListsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsListsMutationKey() {
@@ -5458,7 +5700,6 @@ export function injectPostContactsLists<TError = DefaultError, TOnMutateResult =
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5470,7 +5711,7 @@ export function injectPostContactsLists<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsListsListIdQueryKey(
@@ -5539,12 +5780,11 @@ export function injectContactsListsListId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getContactsListsListIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutContactsListsListIdMutationKey() {
@@ -5595,7 +5835,6 @@ export function injectPutContactsListsListId<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5607,7 +5846,7 @@ export function injectPutContactsListsListId<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteContactsListsListIdMutationKey() {
@@ -5658,7 +5897,6 @@ export function injectDeleteContactsListsListId<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5670,7 +5908,7 @@ export function injectDeleteContactsListsListId<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsListsListIdContactsQueryKey(
@@ -5745,7 +5983,6 @@ export function injectContactsListsListIdContacts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5753,7 +5990,7 @@ export function injectContactsListsListIdContacts<
       ...getContactsListsListIdContactsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsListsListIdContactsAddMutationKey() {
@@ -5809,7 +6046,6 @@ export function injectPostContactsListsListIdContactsAdd<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5822,7 +6058,7 @@ export function injectPostContactsListsListIdContactsAdd<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsListsListIdContactsRemoveMutationKey() {
@@ -5882,7 +6118,6 @@ export function injectPostContactsListsListIdContactsRemove<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5895,7 +6130,7 @@ export function injectPostContactsListsListIdContactsRemove<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsSegmentsQueryKey(
@@ -5950,12 +6185,11 @@ export function injectContactsSegments<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getContactsSegmentsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getContactsConsentGroupsQueryKey(
@@ -6026,7 +6260,6 @@ export function injectContactsConsentGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6034,7 +6267,7 @@ export function injectContactsConsentGroups<
       ...getContactsConsentGroupsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostContactsConsentGroupsMutationKey() {
@@ -6083,7 +6316,6 @@ export function injectPostContactsConsentGroups<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6095,7 +6327,7 @@ export function injectPostContactsConsentGroups<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsConsentGroupsIdQueryKey(
@@ -6170,7 +6402,6 @@ export function injectContactsConsentGroupsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6178,7 +6409,7 @@ export function injectContactsConsentGroupsId<
       ...getContactsConsentGroupsIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutContactsConsentGroupsIdMutationKey() {
@@ -6229,7 +6460,6 @@ export function injectPutContactsConsentGroupsId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6241,7 +6471,7 @@ export function injectPutContactsConsentGroupsId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteContactsConsentGroupsIdMutationKey() {
@@ -6297,7 +6527,6 @@ export function injectDeleteContactsConsentGroupsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6310,7 +6539,7 @@ export function injectDeleteContactsConsentGroupsId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsIdentifierQueryKey(
@@ -6379,12 +6608,11 @@ export function injectContactsIdentifier<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getContactsIdentifierQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutContactsIdentifierMutationKey() {
@@ -6433,7 +6661,6 @@ export function injectPutContactsIdentifier<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6445,7 +6672,7 @@ export function injectPutContactsIdentifier<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteContactsIdentifierMutationKey() {
@@ -6496,7 +6723,6 @@ export function injectDeleteContactsIdentifier<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6508,7 +6734,7 @@ export function injectDeleteContactsIdentifier<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getContactsIdentifierCampaignStatsQueryKey(
@@ -6583,7 +6809,6 @@ export function injectContactsIdentifierCampaignStats<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6591,7 +6816,7 @@ export function injectContactsIdentifierCampaignStats<
       ...getContactsIdentifierCampaignStatsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostConversationsAgentOnlinePingMutationKey() {
@@ -6641,7 +6866,6 @@ export function injectPostConversationsAgentOnlinePing<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6654,7 +6878,7 @@ export function injectPostConversationsAgentOnlinePing<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostConversationsMessagesMutationKey() {
@@ -6699,7 +6923,6 @@ export function injectPostConversationsMessages<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6711,7 +6934,7 @@ export function injectPostConversationsMessages<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getConversationsMessagesIdQueryKey(
@@ -6786,7 +7009,6 @@ export function injectConversationsMessagesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6794,7 +7016,7 @@ export function injectConversationsMessagesId<
       ...getConversationsMessagesIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutConversationsMessagesIdMutationKey() {
@@ -6845,7 +7067,6 @@ export function injectPutConversationsMessagesId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6857,7 +7078,7 @@ export function injectPutConversationsMessagesId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteConversationsMessagesIdMutationKey() {
@@ -6913,7 +7134,6 @@ export function injectDeleteConversationsMessagesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6926,7 +7146,7 @@ export function injectDeleteConversationsMessagesId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostConversationsPushedMessagesMutationKey() {
@@ -6976,7 +7196,6 @@ export function injectPostConversationsPushedMessages<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6989,7 +7208,7 @@ export function injectPostConversationsPushedMessages<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getConversationsPushedMessagesIdQueryKey(
@@ -7064,7 +7283,6 @@ export function injectConversationsPushedMessagesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7072,7 +7290,7 @@ export function injectConversationsPushedMessagesId<
       ...getConversationsPushedMessagesIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutConversationsPushedMessagesIdMutationKey() {
@@ -7126,7 +7344,6 @@ export function injectPutConversationsPushedMessagesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7139,7 +7356,7 @@ export function injectPutConversationsPushedMessagesId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteConversationsPushedMessagesIdMutationKey() {
@@ -7195,7 +7412,6 @@ export function injectDeleteConversationsPushedMessagesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7208,7 +7424,7 @@ export function injectDeleteConversationsPushedMessagesId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutConversationsVisitorGroupMutationKey() {
@@ -7256,7 +7472,6 @@ export function injectPutConversationsVisitorGroup<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7269,7 +7484,7 @@ export function injectPutConversationsVisitorGroup<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCategoriesQueryKey(args: InferRequestType<typeof client.categories.$get>) {
@@ -7318,12 +7533,11 @@ export function injectCategories<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCategoriesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCategoriesMutationKey() {
@@ -7363,7 +7577,6 @@ export function injectPostCategories<TError = DefaultError, TOnMutateResult = un
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7375,7 +7588,7 @@ export function injectPostCategories<TError = DefaultError, TOnMutateResult = un
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCategoriesBatchMutationKey() {
@@ -7418,7 +7631,6 @@ export function injectPostCategoriesBatch<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7430,7 +7642,7 @@ export function injectPostCategoriesBatch<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCategoriesIdQueryKey(
@@ -7490,12 +7702,11 @@ export function injectCategoriesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCategoriesIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCouponCollectionsQueryKey(
@@ -7550,12 +7761,11 @@ export function injectCouponCollections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCouponCollectionsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCouponCollectionsMutationKey() {
@@ -7598,7 +7808,6 @@ export function injectPostCouponCollections<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7610,7 +7819,7 @@ export function injectPostCouponCollections<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCouponCollectionsIdQueryKey(
@@ -7679,12 +7888,11 @@ export function injectCouponCollectionsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCouponCollectionsIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCouponCollectionsIdMutationKey() {
@@ -7733,7 +7941,6 @@ export function injectPatchCouponCollectionsId<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7745,7 +7952,7 @@ export function injectPatchCouponCollectionsId<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCouponsMutationKey() {
@@ -7785,7 +7992,6 @@ export function injectPostCoupons<TError = DefaultError, TOnMutateResult = unkno
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7795,7 +8001,7 @@ export function injectPostCoupons<TError = DefaultError, TOnMutateResult = unkno
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEcommerceActivateMutationKey() {
@@ -7838,7 +8044,6 @@ export function injectPostEcommerceActivate<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7850,7 +8055,7 @@ export function injectPostEcommerceActivate<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEcommerceAttributionMetricsQueryKey(
@@ -7919,7 +8124,6 @@ export function injectEcommerceAttributionMetrics<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7927,7 +8131,7 @@ export function injectEcommerceAttributionMetrics<
       ...getEcommerceAttributionMetricsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEcommerceAttributionMetricsConversionSourceConversionSourceIdQueryKey(
@@ -8028,7 +8232,6 @@ export function injectEcommerceAttributionMetricsConversionSourceConversionSourc
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8039,7 +8242,7 @@ export function injectEcommerceAttributionMetricsConversionSourceConversionSourc
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEcommerceAttributionProductsConversionSourceConversionSourceIdQueryKey(
@@ -8140,7 +8343,6 @@ export function injectEcommerceAttributionProductsConversionSourceConversionSour
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8151,7 +8353,7 @@ export function injectEcommerceAttributionProductsConversionSourceConversionSour
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEcommerceConfigDisplayCurrencyQueryKey() {
@@ -8216,7 +8418,6 @@ export function injectEcommerceConfigDisplayCurrency<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8224,7 +8425,7 @@ export function injectEcommerceConfigDisplayCurrency<
       ...getEcommerceConfigDisplayCurrencyQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEcommerceConfigDisplayCurrencyMutationKey() {
@@ -8276,7 +8477,6 @@ export function injectPostEcommerceConfigDisplayCurrency<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8289,7 +8489,7 @@ export function injectPostEcommerceConfigDisplayCurrency<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOrdersQueryKey(args: InferRequestType<typeof client.orders.$get>) {
@@ -8332,12 +8532,11 @@ export function injectOrders<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOrdersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostOrdersStatusMutationKey() {
@@ -8380,7 +8579,6 @@ export function injectPostOrdersStatus<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8392,7 +8590,7 @@ export function injectPostOrdersStatus<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOrdersStatusBatchMutationKey() {
@@ -8435,7 +8633,6 @@ export function injectPostOrdersStatusBatch<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8447,7 +8644,7 @@ export function injectPostOrdersStatusBatch<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostPaymentsRequestsMutationKey() {
@@ -8490,7 +8687,6 @@ export function injectPostPaymentsRequests<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8502,7 +8698,7 @@ export function injectPostPaymentsRequests<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPaymentsRequestsIdQueryKey(
@@ -8571,12 +8767,11 @@ export function injectPaymentsRequestsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getPaymentsRequestsIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeletePaymentsRequestsIdMutationKey() {
@@ -8627,7 +8822,6 @@ export function injectDeletePaymentsRequestsId<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8639,7 +8833,7 @@ export function injectDeletePaymentsRequestsId<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getProductsQueryKey(args: InferRequestType<typeof client.products.$get>) {
@@ -8686,12 +8880,11 @@ export function injectProducts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getProductsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostProductsMutationKey() {
@@ -8731,7 +8924,6 @@ export function injectPostProducts<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8741,7 +8933,7 @@ export function injectPostProducts<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostProductsBatchMutationKey() {
@@ -8782,7 +8974,6 @@ export function injectPostProductsBatch<TError = DefaultError, TOnMutateResult =
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8794,7 +8985,7 @@ export function injectPostProductsBatch<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getProductsIdQueryKey(
@@ -8849,12 +9040,11 @@ export function injectProductsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getProductsIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostProductsIdAlertsTypeMutationKey() {
@@ -8907,7 +9097,6 @@ export function injectPostProductsIdAlertsType<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8919,7 +9108,7 @@ export function injectPostProductsIdAlertsType<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEventsQueryKey(args: InferRequestType<typeof client.events.$get>) {
@@ -8962,12 +9151,11 @@ export function injectEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getEventsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostEventsMutationKey() {
@@ -9005,7 +9193,6 @@ export function injectPostEvents<TError = DefaultError, TOnMutateResult = unknow
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9015,7 +9202,7 @@ export function injectPostEvents<TError = DefaultError, TOnMutateResult = unknow
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEventsBatchMutationKey() {
@@ -9055,7 +9242,6 @@ export function injectPostEventsBatch<TError = DefaultError, TOnMutateResult = u
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9067,7 +9253,7 @@ export function injectPostEventsBatch<TError = DefaultError, TOnMutateResult = u
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getInboundEventsQueryKey(
@@ -9120,12 +9306,11 @@ export function injectInboundEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getInboundEventsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getInboundEventsUuidQueryKey(
@@ -9194,12 +9379,11 @@ export function injectInboundEventsUuid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getInboundEventsUuidQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getInboundAttachmentsDownloadTokenQueryKey(
@@ -9274,7 +9458,6 @@ export function injectInboundAttachmentsDownloadToken<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9282,7 +9465,7 @@ export function injectInboundAttachmentsDownloadToken<
       ...getInboundAttachmentsDownloadTokenQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyBalanceProgramsPidActiveBalanceQueryKey(
@@ -9373,7 +9556,6 @@ export function injectLoyaltyBalanceProgramsPidActiveBalance<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9384,7 +9566,7 @@ export function injectLoyaltyBalanceProgramsPidActiveBalance<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyBalanceProgramsPidBalanceDefinitionsQueryKey(
@@ -9481,7 +9663,6 @@ export function injectLoyaltyBalanceProgramsPidBalanceDefinitions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9492,7 +9673,7 @@ export function injectLoyaltyBalanceProgramsPidBalanceDefinitions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyBalanceProgramsPidBalanceDefinitionsMutationKey() {
@@ -9562,7 +9743,6 @@ export function injectPostLoyaltyBalanceProgramsPidBalanceDefinitions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9575,7 +9755,7 @@ export function injectPostLoyaltyBalanceProgramsPidBalanceDefinitions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyBalanceProgramsPidBalanceDefinitionsBdidQueryKey(
@@ -9672,7 +9852,6 @@ export function injectLoyaltyBalanceProgramsPidBalanceDefinitionsBdid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9683,7 +9862,7 @@ export function injectLoyaltyBalanceProgramsPidBalanceDefinitionsBdid<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutLoyaltyBalanceProgramsPidBalanceDefinitionsBdidMutationKey() {
@@ -9753,7 +9932,6 @@ export function injectPutLoyaltyBalanceProgramsPidBalanceDefinitionsBdid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9766,7 +9944,7 @@ export function injectPutLoyaltyBalanceProgramsPidBalanceDefinitionsBdid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyBalanceProgramsPidBalanceDefinitionsBdidMutationKey() {
@@ -9841,7 +10019,6 @@ export function injectDeleteLoyaltyBalanceProgramsPidBalanceDefinitionsBdid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9855,7 +10032,7 @@ export function injectDeleteLoyaltyBalanceProgramsPidBalanceDefinitionsBdid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsMutationKey() {
@@ -9932,7 +10109,6 @@ export function injectPostLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimits<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9946,7 +10122,7 @@ export function injectPostLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimits<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlidQueryKey(
@@ -10046,7 +10222,6 @@ export function injectLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10057,7 +10232,7 @@ export function injectLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlid<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlidMutationKey() {
@@ -10133,7 +10308,6 @@ export function injectPutLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBl
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10147,7 +10321,7 @@ export function injectPutLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBl
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlidMutationKey() {
@@ -10225,7 +10399,6 @@ export function injectDeleteLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimit
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10239,7 +10412,7 @@ export function injectDeleteLoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimit
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyBalanceProgramsPidContactBalancesQueryKey(
@@ -10330,7 +10503,6 @@ export function injectLoyaltyBalanceProgramsPidContactBalances<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10341,7 +10513,7 @@ export function injectLoyaltyBalanceProgramsPidContactBalances<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyBalanceProgramsPidCreateOrderMutationKey() {
@@ -10405,7 +10577,6 @@ export function injectPostLoyaltyBalanceProgramsPidCreateOrder<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10418,7 +10589,7 @@ export function injectPostLoyaltyBalanceProgramsPidCreateOrder<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyBalanceProgramsPidSubscriptionsCidBalancesQueryKey(
@@ -10515,7 +10686,6 @@ export function injectLoyaltyBalanceProgramsPidSubscriptionsCidBalances<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10526,7 +10696,7 @@ export function injectLoyaltyBalanceProgramsPidSubscriptionsCidBalances<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyBalanceProgramsPidSubscriptionsCidBalancesMutationKey() {
@@ -10596,7 +10766,6 @@ export function injectPostLoyaltyBalanceProgramsPidSubscriptionsCidBalances<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10610,7 +10779,7 @@ export function injectPostLoyaltyBalanceProgramsPidSubscriptionsCidBalances<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyBalanceProgramsPidTransactionHistoryQueryKey(
@@ -10707,7 +10876,6 @@ export function injectLoyaltyBalanceProgramsPidTransactionHistory<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10718,7 +10886,7 @@ export function injectLoyaltyBalanceProgramsPidTransactionHistory<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyBalanceProgramsPidTransactionsMutationKey() {
@@ -10782,7 +10950,6 @@ export function injectPostLoyaltyBalanceProgramsPidTransactions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10795,7 +10962,7 @@ export function injectPostLoyaltyBalanceProgramsPidTransactions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyBalanceProgramsPidTransactionsTidCancelMutationKey() {
@@ -10865,7 +11032,6 @@ export function injectPostLoyaltyBalanceProgramsPidTransactionsTidCancel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10878,7 +11044,7 @@ export function injectPostLoyaltyBalanceProgramsPidTransactionsTidCancel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyBalanceProgramsPidTransactionsTidCompleteMutationKey() {
@@ -10948,7 +11114,6 @@ export function injectPostLoyaltyBalanceProgramsPidTransactionsTidComplete<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10961,7 +11126,7 @@ export function injectPostLoyaltyBalanceProgramsPidTransactionsTidComplete<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyConfigProgramsQueryKey(
@@ -11028,7 +11193,6 @@ export function injectLoyaltyConfigPrograms<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11036,7 +11200,7 @@ export function injectLoyaltyConfigPrograms<
       ...getLoyaltyConfigProgramsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyConfigProgramsMutationKey() {
@@ -11081,7 +11245,6 @@ export function injectPostLoyaltyConfigPrograms<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11093,7 +11256,7 @@ export function injectPostLoyaltyConfigPrograms<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyConfigProgramsPidQueryKey(
@@ -11168,7 +11331,6 @@ export function injectLoyaltyConfigProgramsPid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11176,7 +11338,7 @@ export function injectLoyaltyConfigProgramsPid<
       ...getLoyaltyConfigProgramsPidQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutLoyaltyConfigProgramsPidMutationKey() {
@@ -11227,7 +11389,6 @@ export function injectPutLoyaltyConfigProgramsPid<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11239,7 +11400,7 @@ export function injectPutLoyaltyConfigProgramsPid<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyConfigProgramsPidMutationKey() {
@@ -11295,7 +11456,6 @@ export function injectDeleteLoyaltyConfigProgramsPid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11308,7 +11468,7 @@ export function injectDeleteLoyaltyConfigProgramsPid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchLoyaltyConfigProgramsPidMutationKey() {
@@ -11362,7 +11522,6 @@ export function injectPatchLoyaltyConfigProgramsPid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11375,7 +11534,7 @@ export function injectPatchLoyaltyConfigProgramsPid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyConfigProgramsPidAccountInfoQueryKey(
@@ -11456,7 +11615,6 @@ export function injectLoyaltyConfigProgramsPidAccountInfo<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11464,7 +11622,7 @@ export function injectLoyaltyConfigProgramsPidAccountInfo<
       ...getLoyaltyConfigProgramsPidAccountInfoQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyConfigProgramsPidContactCidMutationKey() {
@@ -11534,7 +11692,6 @@ export function injectDeleteLoyaltyConfigProgramsPidContactCid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11547,7 +11704,7 @@ export function injectDeleteLoyaltyConfigProgramsPidContactCid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyConfigProgramsPidPublishMutationKey() {
@@ -11603,7 +11760,6 @@ export function injectPostLoyaltyConfigProgramsPidPublish<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11616,7 +11772,7 @@ export function injectPostLoyaltyConfigProgramsPidPublish<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyConfigProgramsPidSubscriptionMembersMutationKey() {
@@ -11686,7 +11842,6 @@ export function injectPostLoyaltyConfigProgramsPidSubscriptionMembers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11699,7 +11854,7 @@ export function injectPostLoyaltyConfigProgramsPidSubscriptionMembers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyConfigProgramsPidSubscriptionMembersMutationKey() {
@@ -11771,7 +11926,6 @@ export function injectDeleteLoyaltyConfigProgramsPidSubscriptionMembers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11784,7 +11938,7 @@ export function injectDeleteLoyaltyConfigProgramsPidSubscriptionMembers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyConfigProgramsPidSubscriptionsMutationKey() {
@@ -11848,7 +12002,6 @@ export function injectPostLoyaltyConfigProgramsPidSubscriptions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -11861,7 +12014,7 @@ export function injectPostLoyaltyConfigProgramsPidSubscriptions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyOfferProgramsPidCodePoolsCpidCodesCountQueryKey(
@@ -11958,7 +12111,6 @@ export function injectLoyaltyOfferProgramsPidCodePoolsCpidCodesCount<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -11969,7 +12121,7 @@ export function injectLoyaltyOfferProgramsPidCodePoolsCpidCodesCount<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyOfferProgramsPidOffersQueryKey(
@@ -12044,7 +12196,6 @@ export function injectLoyaltyOfferProgramsPidOffers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12052,7 +12203,7 @@ export function injectLoyaltyOfferProgramsPidOffers<
       ...getLoyaltyOfferProgramsPidOffersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyOfferProgramsPidOffersMutationKey() {
@@ -12106,7 +12257,6 @@ export function injectPostLoyaltyOfferProgramsPidOffers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12119,7 +12269,7 @@ export function injectPostLoyaltyOfferProgramsPidOffers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyOfferProgramsPidRewardsAttributeMutationKey() {
@@ -12189,7 +12339,6 @@ export function injectPostLoyaltyOfferProgramsPidRewardsAttribute<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12202,7 +12351,7 @@ export function injectPostLoyaltyOfferProgramsPidRewardsAttribute<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyOfferProgramsPidRewardsRedeemMutationKey() {
@@ -12268,7 +12417,6 @@ export function injectPostLoyaltyOfferProgramsPidRewardsRedeem<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12281,7 +12429,7 @@ export function injectPostLoyaltyOfferProgramsPidRewardsRedeem<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyOfferProgramsPidRewardsRedeemTidCompleteMutationKey() {
@@ -12351,7 +12499,6 @@ export function injectPostLoyaltyOfferProgramsPidRewardsRedeemTidComplete<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12364,7 +12511,7 @@ export function injectPostLoyaltyOfferProgramsPidRewardsRedeemTidComplete<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyOfferProgramsPidRewardsRevokeMutationKey() {
@@ -12436,7 +12583,6 @@ export function injectDeleteLoyaltyOfferProgramsPidRewardsRevoke<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12449,7 +12595,7 @@ export function injectDeleteLoyaltyOfferProgramsPidRewardsRevoke<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyOfferProgramsPidRewardsValidateMutationKey() {
@@ -12519,7 +12665,6 @@ export function injectPostLoyaltyOfferProgramsPidRewardsValidate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12532,7 +12677,7 @@ export function injectPostLoyaltyOfferProgramsPidRewardsValidate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyOfferProgramsPidRewardsRidQueryKey(
@@ -12619,7 +12764,6 @@ export function injectLoyaltyOfferProgramsPidRewardsRid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12627,7 +12771,7 @@ export function injectLoyaltyOfferProgramsPidRewardsRid<
       ...getLoyaltyOfferProgramsPidRewardsRidQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyOfferProgramsPidVouchersQueryKey(
@@ -12704,7 +12848,6 @@ export function injectLoyaltyOfferProgramsPidVouchers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12712,7 +12855,7 @@ export function injectLoyaltyOfferProgramsPidVouchers<
       ...getLoyaltyOfferProgramsPidVouchersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyTierProgramsPidContactsCidTiersTidMutationKey() {
@@ -12782,7 +12925,6 @@ export function injectPostLoyaltyTierProgramsPidContactsCidTiersTid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12795,7 +12937,7 @@ export function injectPostLoyaltyTierProgramsPidContactsCidTiersTid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyTierProgramsPidTierGroupsQueryKey(
@@ -12874,7 +13016,6 @@ export function injectLoyaltyTierProgramsPidTierGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -12882,7 +13023,7 @@ export function injectLoyaltyTierProgramsPidTierGroups<
       ...getLoyaltyTierProgramsPidTierGroupsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyTierProgramsPidTierGroupsMutationKey() {
@@ -12938,7 +13079,6 @@ export function injectPostLoyaltyTierProgramsPidTierGroups<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -12951,7 +13091,7 @@ export function injectPostLoyaltyTierProgramsPidTierGroups<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyTierProgramsPidTierGroupsGidQueryKey(
@@ -13042,7 +13182,6 @@ export function injectLoyaltyTierProgramsPidTierGroupsGid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13050,7 +13189,7 @@ export function injectLoyaltyTierProgramsPidTierGroupsGid<
       ...getLoyaltyTierProgramsPidTierGroupsGidQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutLoyaltyTierProgramsPidTierGroupsGidMutationKey() {
@@ -13116,7 +13255,6 @@ export function injectPutLoyaltyTierProgramsPidTierGroupsGid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13129,7 +13267,7 @@ export function injectPutLoyaltyTierProgramsPidTierGroupsGid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyTierProgramsPidTierGroupsGidMutationKey() {
@@ -13201,7 +13339,6 @@ export function injectDeleteLoyaltyTierProgramsPidTierGroupsGid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13214,7 +13351,7 @@ export function injectDeleteLoyaltyTierProgramsPidTierGroupsGid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostLoyaltyTierProgramsPidTierGroupsGidTiersMutationKey() {
@@ -13284,7 +13421,6 @@ export function injectPostLoyaltyTierProgramsPidTierGroupsGidTiers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13297,7 +13433,7 @@ export function injectPostLoyaltyTierProgramsPidTierGroupsGidTiers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLoyaltyTierProgramsPidTiersQueryKey(
@@ -13372,7 +13508,6 @@ export function injectLoyaltyTierProgramsPidTiers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13380,7 +13515,7 @@ export function injectLoyaltyTierProgramsPidTiers<
       ...getLoyaltyTierProgramsPidTiersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutLoyaltyTierProgramsPidTiersTidMutationKey() {
@@ -13440,7 +13575,6 @@ export function injectPutLoyaltyTierProgramsPidTiersTid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13453,7 +13587,7 @@ export function injectPutLoyaltyTierProgramsPidTiersTid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteLoyaltyTierProgramsPidTiersTidMutationKey() {
@@ -13519,7 +13653,6 @@ export function injectDeleteLoyaltyTierProgramsPidTiersTid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13532,7 +13665,7 @@ export function injectDeleteLoyaltyTierProgramsPidTiersTid<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWalletPassesPassIdInstallUrlContactIdQueryKey(
@@ -13623,7 +13756,6 @@ export function injectWalletPassesPassIdInstallUrlContactId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13631,7 +13763,7 @@ export function injectWalletPassesPassIdInstallUrlContactId<
       ...getWalletPassesPassIdInstallUrlContactIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWalletPassesInstallationIdRedeemMutationKey() {
@@ -13687,7 +13819,6 @@ export function injectPostWalletPassesInstallationIdRedeem<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13700,7 +13831,629 @@ export function injectPostWalletPassesInstallationIdRedeem<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getAutomationCatalogQueryKey(
+  args: InferRequestType<typeof client.automation.catalog.$get>,
+) {
+  return ['automation', '/automation/catalog', args] as const
+}
+
+export function getAutomationCatalogQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.automation.catalog.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationCatalogQueryKey>
+  >({
+    queryKey: getAutomationCatalogQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.catalog.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectAutomationCatalog<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.automation.catalog.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationCatalogQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getAutomationCatalogQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  })
+}
+
+export function getAutomationCatalogTypeSchemaQueryKey(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+) {
+  return ['automation', '/automation/catalog/:type/schema', args] as const
+}
+
+export function getAutomationCatalogTypeSchemaQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationCatalogTypeSchemaQueryKey>
+  >({
+    queryKey: getAutomationCatalogTypeSchemaQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.catalog[':type'].schema.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectAutomationCatalogTypeSchema<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationCatalogTypeSchemaQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAutomationCatalogTypeSchemaQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getAutomationWorkflowsQueryKey(
+  args: InferRequestType<typeof client.automation.workflows.$get>,
+) {
+  return ['automation', '/automation/workflows', args] as const
+}
+
+export function getAutomationWorkflowsQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.automation.workflows.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationWorkflowsQueryKey>
+  >({
+    queryKey: getAutomationWorkflowsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.workflows.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectAutomationWorkflows<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.automation.workflows.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationWorkflowsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getAutomationWorkflowsQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  })
+}
+
+export function getPostAutomationWorkflowsMutationKey() {
+  return ['automation', '/automation/workflows', 'POST'] as const
+}
+
+export function getPostAutomationWorkflowsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.automation.workflows.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAutomationWorkflowsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.automation.workflows.$post>) {
+      return parseResponse(client.automation.workflows.$post(args, options))
+    },
+  })
+}
+
+export function injectPostAutomationWorkflows<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.automation.workflows.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostAutomationWorkflowsMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostAutomationWorkflowsValidateMutationKey() {
+  return ['automation', '/automation/workflows/validate', 'POST'] as const
+}
+
+export function getPostAutomationWorkflowsValidateMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.validate.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.automation.workflows.validate.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAutomationWorkflowsValidateMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.automation.workflows.validate.$post>) {
+      return parseResponse(client.automation.workflows.validate.$post(args, options))
+    },
+  })
+}
+
+export function injectPostAutomationWorkflowsValidate<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<typeof client.automation.workflows.validate.$post>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.automation.workflows.validate.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostAutomationWorkflowsValidateMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getAutomationWorkflowsWorkflowIdQueryKey(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+) {
+  return ['automation', '/automation/workflows/:workflowId', args] as const
+}
+
+export function getAutomationWorkflowsWorkflowIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationWorkflowsWorkflowIdQueryKey>
+  >({
+    queryKey: getAutomationWorkflowsWorkflowIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.workflows[':workflowId'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectAutomationWorkflowsWorkflowId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationWorkflowsWorkflowIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAutomationWorkflowsWorkflowIdQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutAutomationWorkflowsWorkflowIdMutationKey() {
+  return ['automation', '/automation/workflows/:workflowId', 'PUT'] as const
+}
+
+export function getPutAutomationWorkflowsWorkflowIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAutomationWorkflowsWorkflowIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>,
+    ) {
+      return parseResponse(client.automation.workflows[':workflowId'].$put(args, options))
+    },
+  })
+}
+
+export function injectPutAutomationWorkflowsWorkflowId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$put']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutAutomationWorkflowsWorkflowIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getAutomationWorkflowsWorkflowIdMetricsQueryKey(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+) {
+  return ['automation', '/automation/workflows/:workflowId/metrics', args] as const
+}
+
+export function getAutomationWorkflowsWorkflowIdMetricsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationWorkflowsWorkflowIdMetricsQueryKey>
+  >({
+    queryKey: getAutomationWorkflowsWorkflowIdMetricsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.workflows[':workflowId'].metrics.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectAutomationWorkflowsWorkflowIdMetrics<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.automation.workflows)[':workflowId']['metrics']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationWorkflowsWorkflowIdMetricsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAutomationWorkflowsWorkflowIdMetricsQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutAutomationWorkflowsWorkflowIdStatusMutationKey() {
+  return ['automation', '/automation/workflows/:workflowId/status', 'PUT'] as const
+}
+
+export function getPutAutomationWorkflowsWorkflowIdStatusMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAutomationWorkflowsWorkflowIdStatusMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>,
+    ) {
+      return parseResponse(client.automation.workflows[':workflowId'].status.$put(args, options))
+    },
+  })
+}
+
+export function injectPutAutomationWorkflowsWorkflowIdStatus<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutAutomationWorkflowsWorkflowIdStatusMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getEmailCampaignsQueryKey(
@@ -13753,12 +14506,11 @@ export function injectEmailCampaigns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getEmailCampaignsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostEmailCampaignsMutationKey() {
@@ -13799,7 +14551,6 @@ export function injectPostEmailCampaigns<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13811,7 +14562,7 @@ export function injectPostEmailCampaigns<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEmailCampaignsImagesMutationKey() {
@@ -13856,7 +14607,6 @@ export function injectPostEmailCampaignsImages<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -13868,7 +14618,7 @@ export function injectPostEmailCampaignsImages<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEmailCampaignsCampaignIdQueryKey(
@@ -13943,7 +14693,6 @@ export function injectEmailCampaignsCampaignId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -13951,7 +14700,7 @@ export function injectEmailCampaignsCampaignId<
       ...getEmailCampaignsCampaignIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutEmailCampaignsCampaignIdMutationKey() {
@@ -14004,7 +14753,6 @@ export function injectPutEmailCampaignsCampaignId<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14016,7 +14764,7 @@ export function injectPutEmailCampaignsCampaignId<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteEmailCampaignsCampaignIdMutationKey() {
@@ -14072,7 +14820,6 @@ export function injectDeleteEmailCampaignsCampaignId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14085,7 +14832,7 @@ export function injectDeleteEmailCampaignsCampaignId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEmailCampaignsCampaignIdAbTestCampaignResultQueryKey(
@@ -14178,7 +14925,6 @@ export function injectEmailCampaignsCampaignIdAbTestCampaignResult<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14189,7 +14935,7 @@ export function injectEmailCampaignsCampaignIdAbTestCampaignResult<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEmailCampaignsCampaignIdExportRecipientsMutationKey() {
@@ -14255,7 +15001,6 @@ export function injectPostEmailCampaignsCampaignIdExportRecipients<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14268,7 +15013,7 @@ export function injectPostEmailCampaignsCampaignIdExportRecipients<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEmailCampaignsCampaignIdSendNowMutationKey() {
@@ -14326,7 +15071,6 @@ export function injectPostEmailCampaignsCampaignIdSendNow<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14339,7 +15083,7 @@ export function injectPostEmailCampaignsCampaignIdSendNow<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEmailCampaignsCampaignIdSendReportMutationKey() {
@@ -14399,7 +15143,6 @@ export function injectPostEmailCampaignsCampaignIdSendReport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14412,7 +15155,7 @@ export function injectPostEmailCampaignsCampaignIdSendReport<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostEmailCampaignsCampaignIdSendTestMutationKey() {
@@ -14470,7 +15213,6 @@ export function injectPostEmailCampaignsCampaignIdSendTest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14483,7 +15225,7 @@ export function injectPostEmailCampaignsCampaignIdSendTest<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getEmailCampaignsCampaignIdSharedUrlQueryKey(
@@ -14560,7 +15302,6 @@ export function injectEmailCampaignsCampaignIdSharedUrl<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14568,7 +15309,7 @@ export function injectEmailCampaignsCampaignIdSharedUrl<
       ...getEmailCampaignsCampaignIdSharedUrlQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutEmailCampaignsCampaignIdStatusMutationKey() {
@@ -14624,7 +15365,6 @@ export function injectPutEmailCampaignsCampaignIdStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14637,7 +15377,7 @@ export function injectPutEmailCampaignsCampaignIdStatus<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmsCampaignsQueryKey(args: InferRequestType<typeof client.smsCampaigns.$get>) {
@@ -14686,12 +15426,11 @@ export function injectSmsCampaigns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSmsCampaignsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmsCampaignsMutationKey() {
@@ -14732,7 +15471,6 @@ export function injectPostSmsCampaigns<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14744,7 +15482,7 @@ export function injectPostSmsCampaigns<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmsCampaignsCampaignIdQueryKey(
@@ -14815,7 +15553,6 @@ export function injectSmsCampaignsCampaignId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -14823,7 +15560,7 @@ export function injectSmsCampaignsCampaignId<
       ...getSmsCampaignsCampaignIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutSmsCampaignsCampaignIdMutationKey() {
@@ -14874,7 +15611,6 @@ export function injectPutSmsCampaignsCampaignId<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14886,7 +15622,7 @@ export function injectPutSmsCampaignsCampaignId<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSmsCampaignsCampaignIdMutationKey() {
@@ -14942,7 +15678,6 @@ export function injectDeleteSmsCampaignsCampaignId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -14955,7 +15690,7 @@ export function injectDeleteSmsCampaignsCampaignId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmsCampaignsCampaignIdExportRecipientsMutationKey() {
@@ -15015,7 +15750,6 @@ export function injectPostSmsCampaignsCampaignIdExportRecipients<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15028,7 +15762,7 @@ export function injectPostSmsCampaignsCampaignIdExportRecipients<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmsCampaignsCampaignIdSendNowMutationKey() {
@@ -15084,7 +15818,6 @@ export function injectPostSmsCampaignsCampaignIdSendNow<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15097,7 +15830,7 @@ export function injectPostSmsCampaignsCampaignIdSendNow<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmsCampaignsCampaignIdSendReportMutationKey() {
@@ -15155,7 +15888,6 @@ export function injectPostSmsCampaignsCampaignIdSendReport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15168,7 +15900,7 @@ export function injectPostSmsCampaignsCampaignIdSendReport<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmsCampaignsCampaignIdSendTestMutationKey() {
@@ -15226,7 +15958,6 @@ export function injectPostSmsCampaignsCampaignIdSendTest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15239,7 +15970,7 @@ export function injectPostSmsCampaignsCampaignIdSendTest<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutSmsCampaignsCampaignIdStatusMutationKey() {
@@ -15295,7 +16026,6 @@ export function injectPutSmsCampaignsCampaignIdStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15308,7 +16038,7 @@ export function injectPutSmsCampaignsCampaignIdStatus<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWhatsappCampaignsQueryKey(
@@ -15363,12 +16093,11 @@ export function injectWhatsappCampaigns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWhatsappCampaignsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostWhatsappCampaignsMutationKey() {
@@ -15411,7 +16140,6 @@ export function injectPostWhatsappCampaigns<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15423,7 +16151,7 @@ export function injectPostWhatsappCampaigns<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWhatsappCampaignsConfigQueryKey() {
@@ -15484,12 +16212,11 @@ export function injectWhatsappCampaignsConfig<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWhatsappCampaignsConfigQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostWhatsappCampaignsTemplateMutationKey() {
@@ -15539,7 +16266,6 @@ export function injectPostWhatsappCampaignsTemplate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15552,7 +16278,7 @@ export function injectPostWhatsappCampaignsTemplate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWhatsappCampaignsTemplateListQueryKey(
@@ -15627,7 +16353,6 @@ export function injectWhatsappCampaignsTemplateList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15635,7 +16360,7 @@ export function injectWhatsappCampaignsTemplateList<
       ...getWhatsappCampaignsTemplateListQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWhatsappCampaignsTemplateApprovalTemplateIdMutationKey() {
@@ -15701,7 +16426,6 @@ export function injectPostWhatsappCampaignsTemplateApprovalTemplateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15714,7 +16438,7 @@ export function injectPostWhatsappCampaignsTemplateApprovalTemplateId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWhatsappCampaignsCampaignIdQueryKey(
@@ -15789,7 +16513,6 @@ export function injectWhatsappCampaignsCampaignId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -15797,7 +16520,7 @@ export function injectWhatsappCampaignsCampaignId<
       ...getWhatsappCampaignsCampaignIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutWhatsappCampaignsCampaignIdMutationKey() {
@@ -15853,7 +16576,6 @@ export function injectPutWhatsappCampaignsCampaignId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15866,7 +16588,7 @@ export function injectPutWhatsappCampaignsCampaignId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWhatsappCampaignsCampaignIdMutationKey() {
@@ -15922,7 +16644,6 @@ export function injectDeleteWhatsappCampaignsCampaignId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -15935,7 +16656,7 @@ export function injectDeleteWhatsappCampaignsCampaignId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCompaniesQueryKey(args: InferRequestType<typeof client.companies.$get>) {
@@ -15984,12 +16705,11 @@ export function injectCompanies<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCompaniesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCompaniesMutationKey() {
@@ -16027,7 +16747,6 @@ export function injectPostCompanies<TError = DefaultError, TOnMutateResult = unk
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16037,7 +16756,7 @@ export function injectPostCompanies<TError = DefaultError, TOnMutateResult = unk
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCompaniesImportMutationKey() {
@@ -16080,7 +16799,6 @@ export function injectPostCompaniesImport<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16092,7 +16810,7 @@ export function injectPostCompaniesImport<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCompaniesLinkUnlinkIdMutationKey() {
@@ -16145,7 +16863,6 @@ export function injectPatchCompaniesLinkUnlinkId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16157,7 +16874,7 @@ export function injectPatchCompaniesLinkUnlinkId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCompaniesIdQueryKey(
@@ -16217,12 +16934,11 @@ export function injectCompaniesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCompaniesIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCompaniesIdMutationKey() {
@@ -16269,7 +16985,6 @@ export function injectDeleteCompaniesId<TError = DefaultError, TOnMutateResult =
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16281,7 +16996,7 @@ export function injectDeleteCompaniesId<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCompaniesIdMutationKey() {
@@ -16326,7 +17041,6 @@ export function injectPatchCompaniesId<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16338,7 +17052,7 @@ export function injectPatchCompaniesId<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmAttributesMutationKey() {
@@ -16379,7 +17093,6 @@ export function injectPostCrmAttributes<TError = DefaultError, TOnMutateResult =
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16391,7 +17104,7 @@ export function injectPostCrmAttributes<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCrmAttributesIdMutationKey() {
@@ -16442,7 +17155,6 @@ export function injectDeleteCrmAttributesId<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16454,7 +17166,7 @@ export function injectDeleteCrmAttributesId<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCrmAttributesIdMutationKey() {
@@ -16503,7 +17215,6 @@ export function injectPatchCrmAttributesId<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16515,7 +17226,7 @@ export function injectPatchCrmAttributesId<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmAttributesCompaniesQueryKey() {
@@ -16576,12 +17287,11 @@ export function injectCrmAttributesCompanies<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmAttributesCompaniesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCrmAttributesDealsQueryKey() {
@@ -16636,12 +17346,11 @@ export function injectCrmAttributesDeals<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmAttributesDealsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCrmDealsQueryKey(args: InferRequestType<typeof client.crm.deals.$get>) {
@@ -16690,12 +17399,11 @@ export function injectCrmDeals<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmDealsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmDealsMutationKey() {
@@ -16733,7 +17441,6 @@ export function injectPostCrmDeals<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16743,7 +17450,7 @@ export function injectPostCrmDeals<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmDealsImportMutationKey() {
@@ -16786,7 +17493,6 @@ export function injectPostCrmDealsImport<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16798,7 +17504,7 @@ export function injectPostCrmDealsImport<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCrmDealsLinkUnlinkIdMutationKey() {
@@ -16851,7 +17557,6 @@ export function injectPatchCrmDealsLinkUnlinkId<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16863,7 +17568,7 @@ export function injectPatchCrmDealsLinkUnlinkId<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmDealsIdQueryKey(
@@ -16923,12 +17628,11 @@ export function injectCrmDealsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmDealsIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCrmDealsIdMutationKey() {
@@ -16975,7 +17679,6 @@ export function injectDeleteCrmDealsId<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -16987,7 +17690,7 @@ export function injectDeleteCrmDealsId<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCrmDealsIdMutationKey() {
@@ -17033,7 +17736,6 @@ export function injectPatchCrmDealsId<TError = DefaultError, TOnMutateResult = u
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17045,7 +17747,7 @@ export function injectPatchCrmDealsId<TError = DefaultError, TOnMutateResult = u
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmFilesQueryKey(args: InferRequestType<typeof client.crm.files.$get>) {
@@ -17094,12 +17796,11 @@ export function injectCrmFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmFilesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmFilesMutationKey() {
@@ -17137,7 +17838,6 @@ export function injectPostCrmFiles<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17147,7 +17847,7 @@ export function injectPostCrmFiles<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmFilesIdQueryKey(
@@ -17207,12 +17907,11 @@ export function injectCrmFilesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmFilesIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCrmFilesIdMutationKey() {
@@ -17259,7 +17958,6 @@ export function injectDeleteCrmFilesId<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17271,7 +17969,7 @@ export function injectDeleteCrmFilesId<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmFilesIdDataQueryKey(
@@ -17337,12 +18035,11 @@ export function injectCrmFilesIdData<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmFilesIdDataQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCrmNotesQueryKey(args: InferRequestType<typeof client.crm.notes.$get>) {
@@ -17391,12 +18088,11 @@ export function injectCrmNotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmNotesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmNotesMutationKey() {
@@ -17434,7 +18130,6 @@ export function injectPostCrmNotes<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17444,7 +18139,7 @@ export function injectPostCrmNotes<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmNotesIdQueryKey(
@@ -17504,12 +18199,11 @@ export function injectCrmNotesId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmNotesIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCrmNotesIdMutationKey() {
@@ -17556,7 +18250,6 @@ export function injectDeleteCrmNotesId<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17568,7 +18261,7 @@ export function injectDeleteCrmNotesId<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCrmNotesIdMutationKey() {
@@ -17614,7 +18307,6 @@ export function injectPatchCrmNotesId<TError = DefaultError, TOnMutateResult = u
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17626,7 +18318,7 @@ export function injectPatchCrmNotesId<TError = DefaultError, TOnMutateResult = u
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmPipelineDetailsQueryKey() {
@@ -17681,12 +18373,11 @@ export function injectCrmPipelineDetails<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmPipelineDetailsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCrmPipelineDetailsAllQueryKey() {
@@ -17747,12 +18438,11 @@ export function injectCrmPipelineDetailsAll<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmPipelineDetailsAllQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCrmPipelineDetailsPipelineIDQueryKey(
@@ -17827,7 +18517,6 @@ export function injectCrmPipelineDetailsPipelineID<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -17835,7 +18524,7 @@ export function injectCrmPipelineDetailsPipelineID<
       ...getCrmPipelineDetailsPipelineIDQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmTasksQueryKey(args: InferRequestType<typeof client.crm.tasks.$get>) {
@@ -17884,12 +18573,11 @@ export function injectCrmTasks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmTasksQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostCrmTasksMutationKey() {
@@ -17927,7 +18615,6 @@ export function injectPostCrmTasks<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -17937,7 +18624,7 @@ export function injectPostCrmTasks<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmTasksIdQueryKey(
@@ -17997,12 +18684,11 @@ export function injectCrmTasksId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmTasksIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCrmTasksIdMutationKey() {
@@ -18049,7 +18735,6 @@ export function injectDeleteCrmTasksId<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18061,7 +18746,7 @@ export function injectDeleteCrmTasksId<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchCrmTasksIdMutationKey() {
@@ -18107,7 +18792,6 @@ export function injectPatchCrmTasksId<TError = DefaultError, TOnMutateResult = u
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18119,7 +18803,7 @@ export function injectPatchCrmTasksId<TError = DefaultError, TOnMutateResult = u
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrmTasktypesQueryKey() {
@@ -18169,12 +18853,11 @@ export function injectCrmTasktypes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrmTasktypesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostWhatsappSendMessageMutationKey() {
@@ -18219,7 +18902,6 @@ export function injectPostWhatsappSendMessage<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18231,7 +18913,7 @@ export function injectPostWhatsappSendMessage<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWhatsappStatisticsEventsQueryKey(
@@ -18298,7 +18980,6 @@ export function injectWhatsappStatisticsEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18306,7 +18987,7 @@ export function injectWhatsappStatisticsEvents<
       ...getWhatsappStatisticsEventsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpBlockedContactsQueryKey(
@@ -18361,12 +19042,11 @@ export function injectSmtpBlockedContacts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSmtpBlockedContactsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSmtpBlockedContactsEmailMutationKey() {
@@ -18422,7 +19102,6 @@ export function injectDeleteSmtpBlockedContactsEmail<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18435,7 +19114,7 @@ export function injectDeleteSmtpBlockedContactsEmail<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpBlockedDomainsQueryKey() {
@@ -18490,12 +19169,11 @@ export function injectSmtpBlockedDomains<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSmtpBlockedDomainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmtpBlockedDomainsMutationKey() {
@@ -18538,7 +19216,6 @@ export function injectPostSmtpBlockedDomains<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18550,7 +19227,7 @@ export function injectPostSmtpBlockedDomains<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSmtpBlockedDomainsDomainMutationKey() {
@@ -18606,7 +19283,6 @@ export function injectDeleteSmtpBlockedDomainsDomain<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18619,7 +19295,7 @@ export function injectDeleteSmtpBlockedDomainsDomain<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmtpDeleteHardbouncesMutationKey() {
@@ -18666,7 +19342,6 @@ export function injectPostSmtpDeleteHardbounces<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18678,7 +19353,7 @@ export function injectPostSmtpDeleteHardbounces<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmtpEmailMutationKey() {
@@ -18716,7 +19391,6 @@ export function injectPostSmtpEmail<TError = DefaultError, TOnMutateResult = unk
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18726,7 +19400,7 @@ export function injectPostSmtpEmail<TError = DefaultError, TOnMutateResult = unk
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSmtpEmailIdentifierMutationKey() {
@@ -18777,7 +19451,6 @@ export function injectDeleteSmtpEmailIdentifier<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -18789,7 +19462,7 @@ export function injectDeleteSmtpEmailIdentifier<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpEmailStatusIdentifierQueryKey(
@@ -18864,7 +19537,6 @@ export function injectSmtpEmailStatusIdentifier<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -18872,7 +19544,7 @@ export function injectSmtpEmailStatusIdentifier<
       ...getSmtpEmailStatusIdentifierQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpEmailsQueryKey(args: InferRequestType<typeof client.smtp.emails.$get>) {
@@ -18921,12 +19593,11 @@ export function injectSmtpEmails<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSmtpEmailsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpEmailsUuidQueryKey(
@@ -18990,12 +19661,11 @@ export function injectSmtpEmailsUuid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSmtpEmailsUuidQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSmtpLogIdentifierMutationKey() {
@@ -19046,7 +19716,6 @@ export function injectDeleteSmtpLogIdentifier<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19058,7 +19727,7 @@ export function injectDeleteSmtpLogIdentifier<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpStatisticsAggregatedReportQueryKey(
@@ -19129,7 +19798,6 @@ export function injectSmtpStatisticsAggregatedReport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19137,7 +19805,7 @@ export function injectSmtpStatisticsAggregatedReport<
       ...getSmtpStatisticsAggregatedReportQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpStatisticsEventsQueryKey(
@@ -19200,7 +19868,6 @@ export function injectSmtpStatisticsEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19208,7 +19875,7 @@ export function injectSmtpStatisticsEvents<
       ...getSmtpStatisticsEventsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpStatisticsReportsQueryKey(
@@ -19275,7 +19942,6 @@ export function injectSmtpStatisticsReports<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19283,7 +19949,7 @@ export function injectSmtpStatisticsReports<
       ...getSmtpStatisticsReportsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmtpTemplatePreviewMutationKey() {
@@ -19328,7 +19994,6 @@ export function injectPostSmtpTemplatePreview<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19340,7 +20005,7 @@ export function injectPostSmtpTemplatePreview<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpTemplatesQueryKey(
@@ -19393,12 +20058,11 @@ export function injectSmtpTemplates<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSmtpTemplatesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmtpTemplatesMutationKey() {
@@ -19439,7 +20103,6 @@ export function injectPostSmtpTemplates<TError = DefaultError, TOnMutateResult =
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19451,7 +20114,7 @@ export function injectPostSmtpTemplates<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSmtpTemplatesTemplateIdQueryKey(
@@ -19526,7 +20189,6 @@ export function injectSmtpTemplatesTemplateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19534,7 +20196,7 @@ export function injectSmtpTemplatesTemplateId<
       ...getSmtpTemplatesTemplateIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutSmtpTemplatesTemplateIdMutationKey() {
@@ -19587,7 +20249,6 @@ export function injectPutSmtpTemplatesTemplateId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19599,7 +20260,7 @@ export function injectPutSmtpTemplatesTemplateId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteSmtpTemplatesTemplateIdMutationKey() {
@@ -19655,7 +20316,6 @@ export function injectDeleteSmtpTemplatesTemplateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19668,7 +20328,7 @@ export function injectDeleteSmtpTemplatesTemplateId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostSmtpTemplatesTemplateIdSendTestMutationKey() {
@@ -19726,7 +20386,6 @@ export function injectPostSmtpTemplatesTemplateIdSendTest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19739,7 +20398,7 @@ export function injectPostSmtpTemplatesTemplateIdSendTest<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTransactionalSMSSendMutationKey() {
@@ -19784,7 +20443,6 @@ export function injectPostTransactionalSMSSend<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19796,7 +20454,7 @@ export function injectPostTransactionalSMSSend<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTransactionalSMSSmsMutationKey() {
@@ -19841,7 +20499,6 @@ export function injectPostTransactionalSMSSms<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -19853,7 +20510,7 @@ export function injectPostTransactionalSMSSms<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTransactionalSMSStatisticsAggregatedReportQueryKey(
@@ -19928,7 +20585,6 @@ export function injectTransactionalSMSStatisticsAggregatedReport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -19939,7 +20595,7 @@ export function injectTransactionalSMSStatisticsAggregatedReport<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTransactionalSMSStatisticsEventsQueryKey(
@@ -20014,7 +20670,6 @@ export function injectTransactionalSMSStatisticsEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20022,7 +20677,7 @@ export function injectTransactionalSMSStatisticsEvents<
       ...getTransactionalSMSStatisticsEventsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTransactionalSMSStatisticsReportsQueryKey(
@@ -20097,7 +20752,6 @@ export function injectTransactionalSMSStatisticsReports<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20105,7 +20759,7 @@ export function injectTransactionalSMSStatisticsReports<
       ...getTransactionalSMSStatisticsReportsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTransactionalSMSTemplatesQueryKey(
@@ -20172,7 +20826,6 @@ export function injectTransactionalSMSTemplates<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -20180,5 +20833,5 @@ export function injectTransactionalSMSTemplates<
       ...getTransactionalSMSTemplatesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }

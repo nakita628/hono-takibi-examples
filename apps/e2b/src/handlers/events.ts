@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteEventsWebhooksWebhookIDRoute,
-  getEventsSandboxesRoute,
   getEventsSandboxesSandboxIDRoute,
-  getEventsWebhooksRoute,
-  getEventsWebhooksWebhookIDDeliveriesRoute,
-  getEventsWebhooksWebhookIDRoute,
-  getEventsWebhooksWebhookIDStatsRoute,
-  patchEventsWebhooksWebhookIDRoute,
+  getEventsSandboxesRoute,
   postEventsWebhooksRoute,
+  getEventsWebhooksRoute,
+  getEventsWebhooksWebhookIDRoute,
+  patchEventsWebhooksWebhookIDRoute,
+  deleteEventsWebhooksWebhookIDRoute,
+  getEventsWebhooksWebhookIDDeliveriesRoute,
+  getEventsWebhooksWebhookIDStatsRoute,
 } from '../routes'
 
 export const getEventsSandboxesSandboxIDRouteHandler: RouteHandler<

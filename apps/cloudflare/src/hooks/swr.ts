@@ -75577,6 +75577,138 @@ export function useImmutableGetAccountsAccountIdCloudforceOneV2ThreatSignalsArti
   }
 }
 
+export function getGetAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/cloudforce-one/v2/threat-signals/articles/:article_id/processing',
+    args,
+  ] as const
+}
+
+export function useGetAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessing<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['cloudforce-one'].v2['threat-signals'].articles[
+            ':article_id'
+          ].processing.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessing<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['cloudforce-one'].v2['threat-signals'].articles[
+            ':article_id'
+          ].processing.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getPostAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessKey() {
   return [
     'accounts',
@@ -80933,6 +81065,299 @@ export function usePostAccountsAccountIdContainersRegistriesDomainCredentials<
       ) =>
         parseResponse(
           client.accounts[':account_id'].containers.registries[':domain'].credentials.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAccountsAccountIdContainersSnapshotsKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/containers/snapshots', args] as const
+}
+
+export function useGetAccountsAccountIdContainersSnapshots<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdContainersSnapshotsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].containers.snapshots.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdContainersSnapshots<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdContainersSnapshotsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].containers.snapshots.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetAccountsAccountIdContainersSnapshotsSnapshotIdKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/containers/snapshots/:snapshot_id', args] as const
+}
+
+export function useGetAccountsAccountIdContainersSnapshotsSnapshotId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdContainersSnapshotsSnapshotIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdContainersSnapshotsSnapshotId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdContainersSnapshotsSnapshotIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdKey() {
+  return ['accounts', '/accounts/:account_id/containers/snapshots/:snapshot_id', 'DELETE'] as const
+}
+
+export function useDeleteAccountsAccountIdContainersSnapshotsSnapshotId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$delete(
             arg,
             clientOptions,
           ),

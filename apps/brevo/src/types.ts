@@ -1,5 +1,10 @@
-type ErrorModel = { code?: string | undefined; message: string }
+type ErrorModel = { code?: string; message: string }
 type GetSsoToken = { token: string }
+type CustomRoleRequest = {
+  name: string
+  all_features_access?: boolean
+  privileges?: { feature: string; permissions: string[] }[]
+}
 type Inviteuser = {
   all_features_access: true | false
   email: string
@@ -20,73 +25,68 @@ type Inviteuser = {
       | 'senders_domains_dedicated_ips'
       | 'push_notifications'
       | 'companies'
-      | undefined
-    permissions?:
-      | (
-          | 'create_edit_delete'
-          | 'send_schedule_suspend'
-          | 'view'
-          | 'import'
-          | 'export'
-          | 'list_and_attributes'
-          | 'forms'
-          | 'activate_deactivate'
-          | 'activate_deactivate_pause'
-          | 'settings'
-          | 'schedule_pause'
-          | 'all'
-          | 'logs'
-          | 'access'
-          | 'assign'
-          | 'configure'
-          | 'create_edit_deals'
-          | 'delete_deals'
-          | 'manage_others_deals_tasks'
-          | 'manage_owned_companies'
-          | 'manage_others_companies'
-          | 'reports'
-          | 'senders_management'
-          | 'domains_management'
-          | 'dedicated_ips_management'
-          | 'send'
-          | 'smtp'
-          | 'api_keys'
-          | 'authorized_ips'
-          | 'none'
-        )[]
-      | undefined
+    permissions?: (
+      | 'create_edit_delete'
+      | 'send_schedule_suspend'
+      | 'view'
+      | 'import'
+      | 'export'
+      | 'list_and_attributes'
+      | 'forms'
+      | 'activate_deactivate'
+      | 'activate_deactivate_pause'
+      | 'settings'
+      | 'schedule_pause'
+      | 'all'
+      | 'logs'
+      | 'access'
+      | 'assign'
+      | 'configure'
+      | 'create_edit_deals'
+      | 'delete_deals'
+      | 'manage_others_deals_tasks'
+      | 'manage_owned_companies'
+      | 'manage_others_companies'
+      | 'reports'
+      | 'senders_management'
+      | 'domains_management'
+      | 'dedicated_ips_management'
+      | 'send'
+      | 'smtp'
+      | 'api_keys'
+      | 'authorized_ips'
+      | 'none'
+    )[]
   }[]
 }
 type GetWebhook = {
-  auth?: { [x: string]: unknown } | undefined
-  batched?: boolean | undefined
+  auth?: { [key: string]: unknown }
+  batched?: boolean
   createdAt: string
   description: string
   events: string[]
-  headers?: { [x: string]: unknown }[] | undefined
+  headers?: { [key: string]: unknown }[]
   id: bigint
   modifiedAt: string
   type: 'marketing' | 'transactional' | 'inbound'
-  domain?: string | undefined
+  domain?: string
   url: string
 }
 type ConsentGroupItem = { id: bigint; status: 'subscribed' | 'unsubscribed' }
-type GetContacts = {
-  contacts: {
-    attributes: { [x: string]: unknown }
-    createdAt: string
-    email?: string | undefined
-    emailBlacklisted: boolean
-    id: bigint
-    listIds: bigint[]
-    listUnsubscribed?: bigint[] | undefined
-    modifiedAt: string
-    smsBlacklisted: boolean
-    whatsappBlacklisted: boolean
-    consentGroups?: ConsentGroupItem[] | undefined
-  }[]
-  count: bigint
+type GetContactDetails = {
+  attributes: { [key: string]: unknown }
+  createdAt: string
+  email?: string
+  emailBlacklisted: boolean
+  id: bigint
+  listIds: bigint[]
+  listUnsubscribed?: bigint[]
+  modifiedAt: string
+  smsBlacklisted: boolean
+  whatsappBlacklisted: boolean
+  consentGroups?: ConsentGroupItem[]
 }
+type GetContacts = { contacts: GetContactDetails[]; count: bigint }
 type ContactErrorModel = {
   code:
     | 'invalid_parameter'
@@ -97,10 +97,17 @@ type ContactErrorModel = {
     | 'method_not_allowed'
     | 'out_of_range'
   message: string
-  metadata?: { [x: string]: unknown } | undefined
+  metadata?: { [key: string]: unknown }
 }
-type CreateUpdateFolder = { name?: string | undefined }
 type GetFolder = {
+  id: bigint
+  name: string
+  totalBlacklisted: bigint
+  totalSubscribers: bigint
+  uniqueSubscribers: bigint
+}
+type CreateUpdateFolder = { name?: string }
+type GetList = {
   id: bigint
   name: string
   totalBlacklisted: bigint
@@ -111,17 +118,17 @@ type GetCampaignStats = {
   appleMppOpens: bigint
   clickers: bigint
   complaints: bigint
-  deferred?: bigint | undefined
+  deferred?: bigint
   delivered: bigint
-  estimatedViews?: bigint | undefined
+  estimatedViews?: bigint
   hardBounces: bigint
-  listId?: bigint | undefined
+  listId?: bigint
   opensRate: number
-  returnBounce?: bigint | undefined
+  returnBounce?: bigint
   sent: bigint
   softBounces: bigint
   trackableViews: bigint
-  trackableViewsRate?: number | undefined
+  trackableViewsRate?: number
   uniqueClicks: bigint
   uniqueViews: bigint
   unsubscriptions: bigint
@@ -129,16 +136,16 @@ type GetCampaignStats = {
 }
 type PostContactInfo = {
   contacts: {
-    failure?: string[] | bigint[] | undefined
-    processId?: bigint | undefined
-    success?: string[] | bigint[] | undefined
-    total?: bigint | undefined
+    failure?: string[] | bigint[]
+    processId?: bigint
+    success?: string[] | bigint[]
+    total?: bigint
   }
 }
 type ConsentGroup = {
   id: bigint
   name: string
-  description?: string | undefined
+  description?: string
   signupMode: 'manual' | 'automatic'
   contactsCount: bigint
   isDefault: boolean
@@ -153,87 +160,69 @@ type ConsentGroupsListResponse = {
 }
 type CreateConsentGroupRequest = {
   name: string
-  description?: string | undefined
+  description?: string
   signupMode: 'manual' | 'automatic'
-  listIds?: bigint[] | undefined
+  listIds?: bigint[]
 }
 type UpdateConsentGroupRequest = {
-  name?: string | undefined
-  description?: string | undefined
-  signupMode?: 'manual' | 'automatic' | undefined
+  name?: string
+  description?: string
+  signupMode?: 'manual' | 'automatic'
 }
 type ConversationsMessage = {
-  agentId?: string | undefined
-  agentName?: string | undefined
-  agentUserpic?: string | undefined
-  attachments?:
-    | {
-        name?: string | undefined
-        link?: string | undefined
-        mimeType?: string | undefined
-        isImage?: boolean | undefined
-        isSticker?: boolean | undefined
-        isInline?: boolean | undefined
-        inlineId?: string | undefined
-        size?: bigint | undefined
-        imageInfo?:
-          | {
-              width?: bigint | undefined
-              height?: bigint | undefined
-              previewLink?: string | undefined
-            }
-          | undefined
-        isAllowedFileType?: boolean | undefined
-      }[]
-    | undefined
-  bcc?: { email?: string | undefined; name?: string | undefined }[] | undefined
-  cc?: { email?: string | undefined; name?: string | undefined }[] | undefined
-  createdAt?: bigint | undefined
-  file?:
-    | {
-        name?: string | undefined
-        link?: string | undefined
-        mimeType?: string | undefined
-        isImage?: boolean | undefined
-        isSticker?: boolean | undefined
-        isInline?: boolean | undefined
-        inlineId?: string | undefined
-        size?: bigint | undefined
-        imageInfo?:
-          | {
-              width?: bigint | undefined
-              height?: bigint | undefined
-              previewLink?: string | undefined
-            }
-          | undefined
-        isAllowedFileType?: boolean | undefined
-      }
-    | undefined
-  forwardedToSourceStatus?:
-    | { error?: string | undefined; isSuccess?: boolean | undefined }
-    | undefined
-  from?: { email?: string | undefined; name?: string | undefined } | undefined
-  html?: string | undefined
-  id?: string | undefined
-  integrations?: { [x: string]: unknown } | undefined
-  isBot?: boolean | undefined
-  isMissed?: boolean | undefined
-  isMissedByVisitor?: boolean | undefined
-  isPushed?: boolean | undefined
-  isTrigger?: boolean | undefined
-  rawUnsafeHtml?: string | undefined
-  receivedFrom?: string | undefined
-  replyTo?: { email?: string | undefined; name?: string | undefined } | undefined
-  sourceMessageId?: string | undefined
-  subject?: string | undefined
-  text?: string | undefined
-  to?: { email?: string | undefined; name?: string | undefined }[] | undefined
-  type?: 'agent' | 'visitor' | undefined
-  isSentViaJsApi?: boolean | undefined
-  messageType?: string | undefined
-  isForward?: boolean | undefined
-  source?: { [x: string]: unknown } | undefined
-  visitorId?: string | undefined
+  agentId?: string
+  agentName?: string
+  agentUserpic?: string
+  attachments?: {
+    name?: string
+    link?: string
+    mimeType?: string
+    isImage?: boolean
+    isSticker?: boolean
+    isInline?: boolean
+    inlineId?: string
+    size?: bigint
+    imageInfo?: { width?: bigint; height?: bigint; previewLink?: string }
+    isAllowedFileType?: boolean
+  }[]
+  bcc?: { email?: string; name?: string }[]
+  cc?: { email?: string; name?: string }[]
+  createdAt?: bigint
+  file?: {
+    name?: string
+    link?: string
+    mimeType?: string
+    isImage?: boolean
+    isSticker?: boolean
+    isInline?: boolean
+    inlineId?: string
+    size?: bigint
+    imageInfo?: { width?: bigint; height?: bigint; previewLink?: string }
+    isAllowedFileType?: boolean
+  }
+  forwardedToSourceStatus?: { error?: string; isSuccess?: boolean }
+  from?: { email?: string; name?: string }
+  html?: string
+  id?: string
+  integrations?: { [key: string]: unknown }
+  isBot?: boolean
+  isMissed?: boolean
+  isMissedByVisitor?: boolean
+  isPushed?: boolean
+  isTrigger?: boolean
+  rawUnsafeHtml?: string
+  receivedFrom?: string
+  replyTo?: { email?: string; name?: string }
+  sourceMessageId?: string
+  subject?: string
+  text?: string
+  to?: { email?: string; name?: string }[]
+  type?: 'agent' | 'visitor'
+  isSentViaJsApi?: boolean
+  messageType?: string
+  isForward?: boolean
+  source?: { [key: string]: unknown }
+  visitorId?: string
 }
 type GetCategoryDetails = {
   createdAt: string
@@ -241,17 +230,17 @@ type GetCategoryDetails = {
   isDeleted: boolean
   modifiedAt: string
   name: string
-  url?: string | undefined
+  url?: string
 }
 type GetCouponCollection = {
   createdAt: string
   defaultCoupon: string
-  expirationDate?: string | undefined
+  expirationDate?: string
   id: string
   name: string
   remainingCoupons: bigint
-  remainingCouponsAlert?: number | undefined
-  remainingDaysAlert?: number | undefined
+  remainingCouponsAlert?: number
+  remainingDaysAlert?: number
   totalCoupons: bigint
 }
 type ConversionSourceMetrics = {
@@ -267,77 +256,71 @@ type ConversionSourceMetrics = {
 }
 type Order = {
   amount: number
-  billing?:
-    | {
-        address?: string | undefined
-        city?: string | undefined
-        country?: string | undefined
-        countryCode?: string | undefined
-        paymentMethod?: string | undefined
-        phone?: string | undefined
-        postCode?: string | undefined
-        region?: string | undefined
-      }
-    | undefined
-  coupons?: string[] | undefined
+  billing?: {
+    address?: string
+    city?: string
+    country?: string
+    countryCode?: string
+    paymentMethod?: string
+    phone?: string
+    postCode?: string
+    region?: string
+  }
+  coupons?: string[]
   createdAt: string
   id: string
-  identifiers?:
-    | {
-        email_id?: string | undefined
-        ext_id?: string | undefined
-        loyalty_subscription_id?: string | undefined
-        phone_id?: string | undefined
-      }
-    | undefined
-  metaInfo?: { [x: string]: string | number | boolean } | undefined
+  identifiers?: {
+    email_id?: string
+    ext_id?: string
+    loyalty_subscription_id?: string
+    phone_id?: string
+  }
+  metaInfo?: { [key: string]: string | number | boolean }
   products: {
     price: number
     productId: string
-    variantId?: string | undefined
-    quantity?: number | undefined
-    quantityFloat?: number | undefined
+    variantId?: string
+    quantity?: number
+    quantityFloat?: number
   }[]
   status: string
-  storeId?: string | undefined
+  storeId?: string
   updatedAt: string
 }
 type Cart = { currency: 'EUR'; specificAmount: bigint }
 type Configuration = { customSuccessUrl: string }
 type Notification = { channel: 'email'; text: string }
 type GetProductDetails = {
-  brand?: string | undefined
-  categories?: string[] | undefined
+  brand?: string
+  categories?: string[]
   createdAt: string
-  description?: string | undefined
+  description?: string
   id: string
-  imageUrl?: string | undefined
-  isDeleted?: boolean | undefined
-  metaInfo?: { [x: string]: unknown } | undefined
+  imageUrl?: string
+  isDeleted?: boolean
+  metaInfo?: { [key: string]: unknown }
   modifiedAt: string
   name: string
-  parentId?: string | undefined
-  price?: number | undefined
-  alternativePrice?: number | undefined
-  s3Original?: string | undefined
+  parentId?: string
+  price?: number
+  alternativePrice?: number
+  s3Original?: string
   s3ThumbAnalytics: string
   s3ThumbEditor: string
-  sku?: string | undefined
-  stock?: number | undefined
-  url?: string | undefined
+  sku?: string
+  stock?: number
+  url?: string
 }
 type GetEventsList = {
-  events?:
-    | {
-        contact_id?: bigint | undefined
-        event_date?: string | undefined
-        event_name?: string | undefined
-        event_filter_id?: string | undefined
-        object_type?: string | undefined
-        event_properties?: { [x: string]: unknown } | undefined
-        contact_properties?: { [x: string]: unknown } | undefined
-      }[]
-    | undefined
+  events?: {
+    contact_id?: bigint
+    event_date?: string
+    event_name?: string
+    event_filter_id?: string
+    object_type?: string
+    event_properties?: { [key: string]: unknown }
+    contact_properties?: { [key: string]: unknown }
+  }[]
   count: bigint
 }
 type BatchAcceptedResponse = { message: string; count: number }
@@ -346,14 +329,14 @@ type BatchEventsResponse = {
   total_events: number
   successful_events: number
   failed_events: number
-  errors: { eventIndex?: number[] | undefined; message?: string | undefined }[]
+  errors: { eventIndex?: number[]; message?: string }[]
 }
 type BalanceDefinition = {
-  id?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  imageRef?: string | undefined
-  meta?: { [x: string]: { [x: string]: unknown } } | undefined
+  id?: string
+  name?: string
+  description?: string
+  imageRef?: string
+  meta?: { [key: string]: any }
   unit?:
     | 'POINTS'
     | 'EUR'
@@ -372,249 +355,336 @@ type BalanceDefinition = {
     | 'AUD'
     | 'CHF'
     | 'BRL'
-    | undefined
-  minAmount?: number | undefined
-  maxAmount?: number | undefined
-  maxCreditAmountLimit?: number | undefined
-  maxDebitAmountLimit?: number | undefined
-  balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-  balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-  balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-  balanceAvailabilityDurationValue?: number | undefined
-  balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-  balanceAvailabilityDurationModifier?:
-    | 'noModification'
-    | 'startOfPeriod'
-    | 'endOfPeriod'
-    | undefined
-  balanceExpirationDate?: string | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
-  deletedAt?: string | undefined
+  minAmount?: number
+  maxAmount?: number
+  maxCreditAmountLimit?: number
+  maxDebitAmountLimit?: number
+  balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+  balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+  balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+  balanceAvailabilityDurationValue?: number
+  balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+  balanceAvailabilityDurationModifier?: 'noModification' | 'startOfPeriod' | 'endOfPeriod'
+  balanceExpirationDate?: string
+  createdAt?: string
+  updatedAt?: string
+  deletedAt?: string
 }
 type BalanceLimit = {
-  id?: string | undefined
-  balanceDefinitionId?: string | undefined
-  transactionType?: 'credit' | 'debit' | undefined
-  constraintType?: 'transaction' | 'amount' | undefined
-  durationValue?: number | undefined
-  durationUnit?: 'hour' | 'day' | 'week' | 'month' | 'year' | undefined
-  value?: number | undefined
-  slidingSchedule?: boolean | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  id?: string
+  balanceDefinitionId?: string
+  transactionType?: 'credit' | 'debit'
+  constraintType?: 'transaction' | 'amount'
+  durationValue?: number
+  durationUnit?: 'hour' | 'day' | 'week' | 'month' | 'year'
+  value?: number
+  slidingSchedule?: boolean
+  createdAt?: string
+  updatedAt?: string
 }
 type Transaction = {
-  id?: string | undefined
-  amount?: number | undefined
-  balance?: number | undefined
-  transactionType?: 'credit' | 'debit' | undefined
-  meta?: { [x: string]: unknown } | undefined
-  status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired' | undefined
-  loyaltyProgramId?: string | undefined
-  balanceDefinitionId?: string | undefined
-  contactId?: bigint | undefined
-  eventTime?: string | undefined
-  rejectReason?: string | undefined
-  rejectedAt?: string | undefined
-  expirationDate?: string | undefined
-  completedAt?: string | undefined
-  cancelledAt?: string | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  id?: string
+  amount?: number
+  balance?: number
+  transactionType?: 'credit' | 'debit'
+  meta?: { [key: string]: unknown }
+  status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired'
+  loyaltyProgramId?: string
+  balanceDefinitionId?: string
+  contactId?: bigint
+  eventTime?: string
+  rejectReason?: string
+  rejectedAt?: string
+  expirationDate?: string
+  completedAt?: string
+  cancelledAt?: string
+  createdAt?: string
+  updatedAt?: string
 }
 type LoyaltyProgram = {
-  id?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  meta?: { [x: string]: { [x: string]: unknown } } | undefined
-  state?: 'inactive' | 'active' | 'draft' | undefined
-  subscriptionPoolId?: string | undefined
-  subscriptionGeneratorId?: string | undefined
-  pattern?: string | undefined
-  codeCount?: bigint | undefined
-  documentId?: string | undefined
-  birthdayAttribute?: string | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  id?: string
+  name?: string
+  description?: string
+  meta?: { [key: string]: any }
+  state?: 'inactive' | 'active' | 'draft'
+  subscriptionPoolId?: string
+  subscriptionGeneratorId?: string
+  pattern?: string
+  codeCount?: bigint
+  documentId?: string
+  birthdayAttribute?: string
+  createdAt?: string
+  updatedAt?: string
 }
 type Redeem = {
-  cancelledAt?: string | undefined
-  completedAt?: string | undefined
-  contactId?: bigint | undefined
-  createdAt?: string | undefined
-  debitTransactionId?: string | undefined
-  expiresAt?: string | undefined
-  id?: string | undefined
-  loyaltyProgramId?: string | undefined
-  meta?: { [x: string]: { [x: string]: unknown } } | undefined
-  rejectReason?: string | undefined
-  rejectedAt?: string | undefined
-  rewardAttributionId?: string | undefined
-  status?: string | undefined
-  updatedAt?: string | undefined
+  cancelledAt?: string
+  completedAt?: string
+  contactId?: bigint
+  createdAt?: string
+  debitTransactionId?: string
+  expiresAt?: string
+  id?: string
+  loyaltyProgramId?: string
+  meta?: { [key: string]: any }
+  rejectReason?: string
+  rejectedAt?: string
+  rewardAttributionId?: string
+  status?: string
+  updatedAt?: string
 }
 type NodeResponse = {
-  args?: NodeResponse[] | undefined
-  array?: NodeResponse[] | undefined
-  boolean?: boolean | undefined
-  description?: string | undefined
-  float?: number | undefined
-  int?: bigint | undefined
-  op?: string | undefined
-  string?: string | undefined
+  args?: NodeResponse[]
+  array?: NodeResponse[]
+  boolean?: boolean
+  description?: string
+  float?: number
+  int?: bigint
+  op?: string
+  string?: string
 }
 type ValueResponse = {
-  array?: ValueResponse[] | undefined
-  boolean?: boolean | undefined
-  contactProperty?: string | undefined
-  date?: string | undefined
-  eventProperty?: string | undefined
-  expression?:
-    | {
-        args?: NodeResponse[] | undefined
-        array?: NodeResponse[] | undefined
-        boolean?: boolean | undefined
-        description?: string | undefined
-        float?: number | undefined
-        int?: bigint | undefined
-        op?: string | undefined
-        string?: string | undefined
-      }
-    | undefined
-  number?: number | undefined
-  string?: string | undefined
+  array?: ValueResponse[]
+  boolean?: boolean
+  contactProperty?: string
+  date?: string
+  eventProperty?: string
+  expression?: NodeResponse
+  number?: number
+  string?: string
 }
 type RuleConditionResponse = {
-  and?: RuleConditionResponse[] | undefined
-  lhs?:
-    | {
-        array?: ValueResponse[] | undefined
-        boolean?: boolean | undefined
-        contactProperty?: string | undefined
-        date?: string | undefined
-        eventProperty?: string | undefined
-        expression?:
-          | {
-              args?: NodeResponse[] | undefined
-              array?: NodeResponse[] | undefined
-              boolean?: boolean | undefined
-              description?: string | undefined
-              float?: number | undefined
-              int?: bigint | undefined
-              op?: string | undefined
-              string?: string | undefined
-            }
-          | undefined
-        number?: number | undefined
-        string?: string | undefined
-      }
-    | undefined
-  op?: string | undefined
-  or?: RuleConditionResponse[] | undefined
-  rhs?:
-    | {
-        array?: ValueResponse[] | undefined
-        boolean?: boolean | undefined
-        contactProperty?: string | undefined
-        date?: string | undefined
-        eventProperty?: string | undefined
-        expression?:
-          | {
-              args?: NodeResponse[] | undefined
-              array?: NodeResponse[] | undefined
-              boolean?: boolean | undefined
-              description?: string | undefined
-              float?: number | undefined
-              int?: bigint | undefined
-              op?: string | undefined
-              string?: string | undefined
-            }
-          | undefined
-        number?: number | undefined
-        string?: string | undefined
-      }
-    | undefined
+  and?: RuleConditionResponse[]
+  lhs?: ValueResponse
+  op?: string
+  or?: RuleConditionResponse[]
+  rhs?: ValueResponse
 }
 type TierGroup = {
-  createdAt?: string | undefined
-  downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary' | undefined
-  id?: string | undefined
-  loyaltyProgramId?: string | undefined
-  name?: string | undefined
-  tierOrder?: string[] | undefined
-  updatedAt?: string | undefined
-  upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary' | undefined
-  upgradeSchedule?:
-    | {
-        strategy?: string | undefined
-        durationValue?: number | undefined
-        durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-        durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-        scheduledDate?: string | undefined
-      }
-    | undefined
-  downgradeSchedule?:
-    | {
-        strategy?: string | undefined
-        durationValue?: number | undefined
-        durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-        durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-        scheduledDate?: string | undefined
-      }
-    | undefined
+  createdAt?: string
+  downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+  id?: string
+  loyaltyProgramId?: string
+  name?: string
+  tierOrder?: string[]
+  updatedAt?: string
+  upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+  upgradeSchedule?: {
+    strategy?: string
+    durationValue?: number
+    durationUnit?: 'day' | 'week' | 'month' | 'year'
+    durationModifier?: 'start_of_period' | 'end_of_period'
+    scheduledDate?: string
+  }
+  downgradeSchedule?: {
+    strategy?: string
+    durationValue?: number
+    durationUnit?: 'day' | 'week' | 'month' | 'year'
+    durationModifier?: 'start_of_period' | 'end_of_period'
+    scheduledDate?: string
+  }
 }
 type Tier = {
-  accessConditions?:
-    | {
-        balanceDefinitionId?: string | undefined
-        createdAt?: string | undefined
-        minimumValue?: number | undefined
-        updatedAt?: string | undefined
-      }[]
-    | undefined
-  createdAt?: string | undefined
-  groupId?: string | undefined
-  imageRef?: string | undefined
-  loyaltyProgramId?: string | undefined
-  name?: string | undefined
-  tierId?: string | undefined
-  tierRewards?:
-    | {
-        createdAt?: string | undefined
-        rewardId?: string | undefined
-        updatedAt?: string | undefined
-      }[]
-    | undefined
-  updatedAt?: string | undefined
+  accessConditions?: {
+    balanceDefinitionId?: string
+    createdAt?: string
+    minimumValue?: number
+    updatedAt?: string
+  }[]
+  createdAt?: string
+  groupId?: string
+  imageRef?: string
+  loyaltyProgramId?: string
+  name?: string
+  tierId?: string
+  tierRewards?: { createdAt?: string; rewardId?: string; updatedAt?: string }[]
+  updatedAt?: string
 }
 type WalletPassInstallUrl = { url: string }
 type WalletPassRedeemRequest = {
-  amountSpent?: number | undefined
-  customData?: { [x: string]: { [x: string]: unknown } } | undefined
-  eventTag?: string | undefined
-  location?: string | undefined
+  amountSpent?: number
+  customData?: { [key: string]: any }
+  eventTag?: string
+  location?: string
 }
 type WalletPassRedeemResponse = { message: string; success: boolean }
+type AutomationWorkflowDefinition = {
+  id: bigint
+  name: string
+  description?: string
+  version: string
+  status: 'active' | 'pause' | 'inactive'
+  editor?: string
+  editor_url?: string
+  triggers: {
+    id?: number
+    type?: string
+    source?: string
+    reentry?: { allowed?: boolean; delay?: string }
+    event_name?: string
+    lists?: { [key: string]: unknown }[]
+    segment?: { [key: string]: unknown }
+    schedule?: { [key: string]: unknown }
+    attribute?: string
+    when?: string
+    offset?: { [key: string]: unknown }
+    incomplete?: boolean
+  }[]
+  steps: { id: number; type: string; next: number | null }[]
+}
+type AutomationWorkflowEditable = {
+  version: string
+  request: { [key: string]: unknown }
+  templates: {
+    [key: string]: {
+      template_id?: bigint
+      name?: string
+      subject?: string
+      source_template_id?: number
+    }
+  }
+  unsupported: { kind?: string; id?: number; type?: string; reason?: string }[]
+  preserved: {
+    conditions?: { kind?: 'exit' | 'reset'; id?: number; type?: string }[]
+    settings?: { path?: string; id?: number; fields?: string[] }[]
+  }
+}
+type AutomationChannelMetrics = {
+  sent?: number
+  delivered?: number
+  deliverability_rate?: number | null
+  opens?: number | null
+  unique_opens?: number | null
+  open_rate?: number | null
+  clicks?: number | null
+  unique_clicks?: number | null
+  click_through_rate?: number | null
+  click_to_open_rate?: number | null
+  soft_bounces?: number | null
+  hard_bounces?: number | null
+  unsubscribes?: number | null
+  unsubscribe_rate?: number | null
+  spam_complaints?: number | null
+  spam_complaint_rate?: number | null
+  untrackable_contacts?: number | null
+}
+type AutomationWorkflowMetrics = {
+  id?: bigint
+  name?: string
+  status?: 'active' | 'pause' | 'inactive'
+  date_range?: { period?: string; from?: string; to?: string }
+  throughput?: {
+    started?: number
+    finished?: number
+    suspended?: number
+    active_now?: { count?: number; as_of?: string }
+    entry_breakdown?: { through_displayed_triggers?: number; through_deleted_triggers?: number }
+  }
+  conversions?: {
+    currency?: string
+    events?: { id?: number; name?: string; count?: number; revenue?: number }[]
+  } | null
+  channels?: { [key: string]: AutomationChannelMetrics }
+  steps?: {
+    id?: number
+    type?: string
+    channel?: string | null
+    contacts?: number
+    metrics?: AutomationChannelMetrics | null
+  }[]
+}
+type GetExtendedCampaignOverview = {
+  attachmentFile?: string
+  abTesting?: boolean
+  id: bigint
+  name: string
+  previewText?: string
+  scheduledAt?: string
+  sendAtBestTime?: boolean
+  splitRule?: number
+  status:
+    | 'draft'
+    | 'sent'
+    | 'archive'
+    | 'queued'
+    | 'suspended'
+    | 'in_process'
+    | 'in_review'
+    | 'cancelling'
+    | 'cancelled'
+  subject?: string
+  subjectA?: string
+  subjectB?: string
+  type: 'classic' | 'trigger'
+  winnerCriteria?: string
+  winnerDelay?: number
+} & {
+  attachmentUrl?: string
+  createdAt: string
+  emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+  footer: string
+  header: string
+  htmlContent: string
+  inlineImageActivation?: boolean
+  mirrorActive?: boolean
+  modifiedAt: string
+  recurring?: boolean
+  replyTo: string
+  returnBounce?: bigint
+  sender: { email?: string; id?: bigint; name?: string }
+  sentDate?: string
+  shareLink?: string
+  tag?: string
+  tags?: string[]
+  testSent: boolean
+  toField?: string
+  utmCampaignValue?: string
+  utmContent?: string
+  utmID?: bigint
+  utmId?: string
+  utmMedium?: string
+  utmSource?: string
+  utmTerm?: string
+}
+type GetCampaignRecipients = {
+  excludedSegments?: bigint[]
+  exclusionLists: bigint[]
+  lists: bigint[]
+  segments?: bigint[]
+}
 type GetDeviceBrowserStats = {
   clickers: bigint
   uniqueClicks: bigint
   uniqueViews: bigint
   viewed: bigint
 }
+type GetExtendedCampaignStats = {
+  campaignStats: GetCampaignStats[]
+  globalStats: GetCampaignStats
+  linksStats: { [key: string]: bigint }
+  mirrorClick: bigint
+  remaining: bigint
+  statsByBrowser?: { [key: string]: GetDeviceBrowserStats }
+  statsByDevice?: {
+    desktop?: { [key: string]: GetDeviceBrowserStats }
+    mobile?: { [key: string]: GetDeviceBrowserStats }
+    tablet?: { [key: string]: GetDeviceBrowserStats }
+    unknown?: { [key: string]: GetDeviceBrowserStats }
+  }
+  statsByDomain?: { [key: string]: GetCampaignStats }
+}
 type AbTestVersionClicks = { clickRate: string; clicksCount: bigint; link: string }[]
 type AbTestVersionStats = { 'Version A': string; 'Version B': string }
 type SendReport = {
   email: { body: string; to: string[] }
-  language?: 'fr' | 'es' | 'pt' | 'it' | 'de' | 'en' | undefined
+  language?: 'fr' | 'es' | 'pt' | 'it' | 'de' | 'en'
 }
-type SendTestEmail = { emailTo?: string[] | undefined }
+type SendTestEmail = { emailTo?: string[] }
 type PostSendFailed = {
-  blackListedEmails?: string[] | undefined
+  blackListedEmails?: string[]
   code: string
   message: string
-  unexistingEmails?: string[] | undefined
-  withoutListEmails?: string[] | undefined
+  unexistingEmails?: string[]
+  withoutListEmails?: string[]
 }
 type UpdateCampaignStatus = {
   status?:
@@ -627,7 +697,28 @@ type UpdateCampaignStatus = {
     | 'replicateTemplate'
     | 'cancel'
     | 'draft'
-    | undefined
+}
+type GetSmsCampaignOverview = {
+  content: string
+  createdAt: string
+  id: bigint
+  modifiedAt: string
+  name: string
+  organisationPrefix?: string
+  scheduledAt?: string
+  sender: string
+  sentDate?: string
+  status: 'draft' | 'sent' | 'archive' | 'queued' | 'suspended' | 'inProcess'
+  unsubscribeInstruction?: string
+}
+type GetSmsCampaignStats = {
+  answered: bigint
+  delivered: bigint
+  hardBounces: bigint
+  processing: bigint
+  sent: bigint
+  softBounces: bigint
+  unsubscriptions: bigint
 }
 type WhatsappCampStats = {
   delivered: number
@@ -636,68 +727,59 @@ type WhatsappCampStats = {
   sent: number
   unsubscribe: number
 }
-type VariablesItems = {
-  datatype?: string | undefined
-  default?: string | undefined
-  name?: string | undefined
-}
+type VariablesItems = { datatype?: string; default?: string; name?: string }
 type Company = {
-  attributes?: { [x: string]: unknown } | undefined
-  id?: string | undefined
-  linkedContactsIds?: number[] | undefined
-  linkedDealsIds?: string[] | undefined
+  attributes?: { [key: string]: unknown }
+  id?: string
+  linkedContactsIds?: number[]
+  linkedDealsIds?: string[]
 }
 type Deal = {
-  id?: string | undefined
-  attributes?: { [x: string]: unknown } | undefined
-  linkedContactsIds?: number[] | undefined
-  linkedCompaniesIds?: string[] | undefined
+  id?: string
+  attributes?: { [key: string]: unknown }
+  linkedContactsIds?: number[]
+  linkedCompaniesIds?: string[]
 }
 type FileData = {
-  id?: string | undefined
-  name?: string | undefined
-  authorId?: string | undefined
-  contactId?: bigint | undefined
-  dealId?: string | undefined
-  companyId?: string | undefined
-  size?: bigint | undefined
-  createdAt?: string | undefined
+  id?: string
+  name?: string
+  authorId?: string
+  contactId?: bigint
+  dealId?: string
+  companyId?: string
+  size?: bigint
+  createdAt?: string
 }
 type Note = {
-  id?: string | undefined
+  id?: string
   text: string
-  contactIds?: number[] | undefined
-  companyIds?: string[] | undefined
-  dealIds?: string[] | undefined
-  authorId?: { [x: string]: unknown } | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  contactIds?: number[]
+  companyIds?: string[]
+  dealIds?: string[]
+  authorId?: { [key: string]: unknown }
+  createdAt?: string
+  updatedAt?: string
 }
-type NoteData = {
-  companyIds?: string[] | undefined
-  contactIds?: number[] | undefined
-  dealIds?: string[] | undefined
-  text: string
-}
+type NoteData = { companyIds?: string[]; contactIds?: number[]; dealIds?: string[]; text: string }
 type Pipeline = {
-  pipeline?: string | undefined
-  pipeline_name?: string | undefined
-  stages?: { id?: string | undefined; name?: string | undefined }[] | undefined
+  pipeline?: string
+  pipeline_name?: string
+  stages?: { id?: string; name?: string }[]
 }
 type Pipelines = Pipeline[]
 type Task = {
-  id?: string | undefined
+  id?: string
   taskTypeId: string
   name: string
-  companiesIds?: string[] | undefined
-  dealsIds?: string[] | undefined
-  contactsIds?: number[] | undefined
-  assignToId?: string | undefined
+  companiesIds?: string[]
+  dealsIds?: string[]
+  contactsIds?: number[]
+  assignToId?: string
   date: string
-  notes?: string | undefined
-  done?: boolean | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  notes?: string
+  done?: boolean
+  createdAt?: string
+  updatedAt?: string
 }
 type TaskReminder = {
   types: ('email' | 'push')[]
@@ -706,30 +788,30 @@ type TaskReminder = {
 }
 type GetSmtpTemplateOverview = {
   createdAt: string
-  doiTemplate?: boolean | undefined
+  doiTemplate?: boolean
   htmlContent: string
   id: bigint
   isActive: boolean
   modifiedAt: string
   name: string
   replyTo: string
-  sender: { email?: string | undefined; id?: string | undefined; name?: string | undefined }
+  sender: { email?: string; id?: string; name?: string }
   subject: string
   tag: string
   testSent: boolean
   toField: string
-  customTemplateId?: string | undefined
+  customTemplateId?: string
 }
 type SendTransacSms = {
-  organisationPrefix?: string | undefined
+  organisationPrefix?: string
   recipient: string
   sender: string
-  tag?: string | string[] | undefined
-  type?: 'transactional' | 'marketing' | undefined
-  unicodeEnabled?: boolean | undefined
-  webUrl?: string | undefined
-  params?: { [x: string]: { [x: string]: unknown } } | undefined
-}
+  tag?: string | string[]
+  type?: 'transactional' | 'marketing'
+  unicodeEnabled?: boolean
+  webUrl?: string
+  params?: { [key: string]: any }
+} & ({ templateId: number; content?: any } | { content: string; templateId?: any })
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -737,7 +819,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: {
+            output: ({
               organization_id: string
               user_id: number
               enterprise: boolean
@@ -745,29 +827,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               email: string
               firstName: string
               lastName: string
-              address?:
-                | { city: string; country: string; street: string; zipCode: string }
-                | undefined
-              marketingAutomation?: { enabled: boolean; key?: string | undefined } | undefined
+            } & {
+              address?: { city: string; country: string; street: string; zipCode: string }
+            }) & {
+              marketingAutomation?: { enabled: boolean; key?: string }
               plan: {
                 credits: number
                 creditsType: 'sendLimit'
-                endDate?: string | undefined
-                startDate?: string | undefined
+                endDate?: string
+                startDate?: string
                 type: 'payAsYouGo' | 'free' | 'subscription' | 'sms'
               }[]
-              planVerticals?:
-                | {
-                    planCategory: 'Marketing' | 'Chat' | 'CRM'
-                    planType: string
-                    name: string
-                    status: 'active' | 'inactive'
-                    startDate?: string | undefined
-                    endDate?: string | undefined
-                    users?: { purchasedSeats: string; usedSeats: string } | undefined
-                    credits?: string | undefined
-                  }[]
-                | undefined
+              planVerticals?: {
+                planCategory: 'Marketing' | 'Chat' | 'CRM'
+                planType: string
+                name: string
+                status: 'active' | 'inactive'
+                startDate?: string
+                endDate?: string
+                users?: { purchasedSeats: string; usedSeats: string }
+                credits?: string
+              }[]
               relay: { data: { port: number; relay: string; userName: string }; enabled: boolean }
             }
             outputFormat: 'json'
@@ -823,13 +903,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/corporate/group': {
       $post:
         | {
-            input: { json: { groupName: string; subAccountIds?: bigint[] | undefined } }
-            output: { id?: string | undefined }
+            input: { json: { groupName: string; subAccountIds?: bigint[] } }
+            output: { id?: string }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: { groupName: string; subAccountIds?: bigint[] | undefined } }
+            input: { json: { groupName: string; subAccountIds?: bigint[] } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
@@ -865,27 +945,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } }
             output: {
-              group?:
-                | {
-                    createdAt?: string | undefined
-                    groupName?: string | undefined
-                    id?: string | undefined
-                  }
-                | undefined
-              'sub-accounts'?:
-                | {
-                    companyName?: string | undefined
-                    createdAt?: string | undefined
-                    id?: bigint | undefined
-                  }[]
-                | undefined
-              users?:
-                | {
-                    email?: string | undefined
-                    firstName?: string | undefined
-                    lastName?: string | undefined
-                  }[]
-                | undefined
+              group?: { createdAt?: string; groupName?: string; id?: string }
+              'sub-accounts'?: { companyName?: string; createdAt?: string; id?: bigint }[]
+              users?: { email?: string; firstName?: string; lastName?: string }[]
             }
             outputFormat: 'json'
             status: 200
@@ -899,7 +961,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { id: string } } & {
-              json: { groupName?: string | undefined; subAccountIds?: bigint[] | undefined }
+              json: { groupName?: string; subAccountIds?: bigint[] }
             }
             output: {}
             outputFormat: string
@@ -907,7 +969,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } } & {
-              json: { groupName?: string | undefined; subAccountIds?: bigint[] | undefined }
+              json: { groupName?: string; subAccountIds?: bigint[] }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -919,7 +981,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: { groupName?: string | undefined; id?: string | undefined }[]
+            output: { groupName?: string; id?: string }[]
             outputFormat: 'json'
             status: 200
           }
@@ -929,44 +991,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/corporate/invited/users': {
       $get:
         | {
-            input: {
-              query: {
-                type?: string | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { type?: string; offset?: unknown; limit?: unknown } }
             output: {
-              users?:
-                | {
-                    email: string
-                    feature_access: {
-                      analytics?: string[] | undefined
-                      api_keys?: string[] | undefined
-                      apps_management?: string[] | undefined
-                      create_sub_organizations?: string[] | undefined
-                      manage_sub_organizations?: string[] | undefined
-                      my_plan?: string[] | undefined
-                      sub_organization_groups?: string[] | undefined
-                      user_management?: string[] | undefined
-                    }
-                    groups: { id?: string | undefined; name?: string | undefined }
-                    is_owner: string
-                    status: string
-                  }[]
-                | undefined
+              users?: {
+                email: string
+                feature_access: {
+                  analytics?: string[]
+                  api_keys?: string[]
+                  apps_management?: string[]
+                  create_sub_organizations?: string[]
+                  manage_sub_organizations?: string[]
+                  my_plan?: string[]
+                  sub_organization_groups?: string[]
+                  user_management?: string[]
+                }
+                groups: { id?: string; name?: string }
+                is_owner: string
+                status: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                type?: string | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { type?: string; offset?: unknown; limit?: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
@@ -977,11 +1025,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: {
-              domain?: string | undefined
-              ip?: string | undefined
-              transactional?: boolean | undefined
-            }[]
+            output: { domain?: string; ip?: string; transactional?: boolean }[]
             outputFormat: 'json'
             status: 200
           }
@@ -993,49 +1037,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              billingInfo?:
-                | {
-                    address?:
-                      | {
-                          countryCode?: string | undefined
-                          locality?: string | undefined
-                          postalCode?: string | undefined
-                          stateCode?: string | undefined
-                          streetAddress?: string | undefined
-                        }
-                      | undefined
-                    companyName?: string | undefined
-                    email?: string | undefined
-                    name?:
-                      | { familyName?: string | undefined; givenName?: string | undefined }
-                      | undefined
-                  }
-                | undefined
-              companyName?: string | undefined
-              currencyCode?: string | undefined
-              email?: string | undefined
-              id?: bigint | undefined
-              planInfo?:
-                | {
-                    currencyCode?: string | undefined
-                    features?:
-                      | {
-                          name?: string | undefined
-                          quantity?: bigint | undefined
-                          quantityWithOverages?: bigint | undefined
-                          remaining?: bigint | undefined
-                          unitValue?: string | undefined
-                          used?: bigint | undefined
-                          usedOverages?: bigint | undefined
-                        }[]
-                      | undefined
-                    nextBillingAt?: bigint | undefined
-                    planPeriod?: 'month' | 'year' | undefined
-                    price?: number | undefined
-                    subAccounts?: number | undefined
-                  }
-                | undefined
-              timezone?: string | undefined
+              billingInfo?: {
+                address?: {
+                  countryCode?: string
+                  locality?: string
+                  postalCode?: string
+                  stateCode?: string
+                  streetAddress?: string
+                }
+                companyName?: string
+                email?: string
+                name?: { familyName?: string; givenName?: string }
+              }
+              companyName?: string
+              currencyCode?: string
+              email?: string
+              id?: bigint
+              planInfo?: {
+                currencyCode?: string
+                features?: {
+                  name?: string
+                  quantity?: bigint
+                  quantityWithOverages?: bigint
+                  remaining?: bigint
+                  unitValue?: string
+                  used?: bigint
+                  usedOverages?: bigint
+                }[]
+                nextBillingAt?: bigint
+                planPeriod?: 'month' | 'year'
+                price?: number
+                subAccounts?: number
+              }
+              timezone?: string
             }
             outputFormat: 'json'
             status: 200
@@ -1112,24 +1146,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/corporate/subAccount': {
       $get:
         | {
-            input: { query: { offset: number; limit: number } }
+            input: { query: { offset: unknown; limit: unknown } }
             output: {
-              count?: number | undefined
-              subAccounts?:
-                | {
-                    active: boolean
-                    companyName: string
-                    createdAt: bigint
-                    groups: { id?: string | undefined; name?: string | undefined }[]
-                    id: bigint
-                  }[]
-                | undefined
+              count?: number
+              subAccounts?: {
+                active: boolean
+                companyName: string
+                createdAt: bigint
+                groups: { id?: string; name?: string }[]
+                id: bigint
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { offset: number; limit: number } }
+            input: { query: { offset: unknown; limit: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -1179,9 +1211,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 companyName: string
                 email: string
-                groupIds?: string[] | undefined
-                language?: 'en' | 'fr' | 'it' | 'es' | 'pt' | 'de' | undefined
-                timezone?: string | undefined
+                groupIds?: string[]
+                language?: 'en' | 'fr' | 'it' | 'es' | 'pt' | 'de'
+                timezone?: string
               }
             }
             output: { id: bigint }
@@ -1193,9 +1225,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 companyName: string
                 email: string
-                groupIds?: string[] | undefined
-                language?: 'en' | 'fr' | 'it' | 'es' | 'pt' | 'de' | undefined
-                timezone?: string | undefined
+                groupIds?: string[]
+                language?: 'en' | 'fr' | 'it' | 'es' | 'pt' | 'de'
+                timezone?: string
               }
             }
             output: ErrorModel
@@ -1208,7 +1240,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: { ids: bigint[]; ip: string } }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 201
           }
@@ -1257,7 +1289,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                email?: string | undefined
+                email?: string
                 id: bigint
                 target?:
                   | 'automation'
@@ -1268,8 +1300,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'senders'
                   | 'sms_campaign'
                   | 'sms_transactional'
-                  | undefined
-                url?: string | undefined
+                url?: string
               }
             }
             output: GetSsoToken
@@ -1279,7 +1310,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                email?: string | undefined
+                email?: string
                 id: bigint
                 target?:
                   | 'automation'
@@ -1290,8 +1321,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'senders'
                   | 'sms_campaign'
                   | 'sms_transactional'
-                  | undefined
-                url?: string | undefined
+                url?: string
               }
             }
             output: ErrorModel
@@ -1301,7 +1331,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                email?: string | undefined
+                email?: string
                 id: bigint
                 target?:
                   | 'automation'
@@ -1312,8 +1342,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'senders'
                   | 'sms_campaign'
                   | 'sms_transactional'
-                  | undefined
-                url?: string | undefined
+                url?: string
               }
             }
             output: ErrorModel
@@ -1324,73 +1353,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/corporate/subAccount/:id': {
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              companyName?: string | undefined
-              email?: string | undefined
-              groups?: { id?: string | undefined; name?: string | undefined }[] | undefined
-              name?: string | undefined
-              planInfo?:
-                | {
-                    credits?:
-                      | {
-                          emails?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                          externalFeeds?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                          sms?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                          whatsapp?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                          wpSubscribers?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                        }
-                      | undefined
-                    features?:
-                      | {
-                          inbox?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                          landingPage?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                          salesUsers?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                          users?:
-                            | { quantity?: bigint | undefined; remaining?: bigint | undefined }
-                            | undefined
-                        }
-                      | undefined
-                    planType?: string | undefined
-                  }
-                | undefined
+              companyName?: string
+              email?: string
+              groups?: { id?: string; name?: string }[]
+              name?: string
+              planInfo?: {
+                credits?: {
+                  emails?: { quantity?: bigint; remaining?: bigint }
+                  externalFeeds?: { quantity?: bigint; remaining?: bigint }
+                  sms?: { quantity?: bigint; remaining?: bigint }
+                  whatsapp?: { quantity?: bigint; remaining?: bigint }
+                  wpSubscribers?: { quantity?: bigint; remaining?: bigint }
+                }
+                features?: {
+                  inbox?: { quantity?: bigint; remaining?: bigint }
+                  landingPage?: { quantity?: bigint; remaining?: bigint }
+                  salesUsers?: { quantity?: bigint; remaining?: bigint }
+                  users?: { quantity?: bigint; remaining?: bigint }
+                }
+                planType?: string
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -1439,22 +1444,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/corporate/subAccount/:id/applications/toggle': {
       $put:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                analytics?: boolean | undefined
-                automation?: boolean | undefined
-                conversations?: boolean | undefined
-                crm?: boolean | undefined
-                'email-campaigns'?: boolean | undefined
-                'facebook-ads'?: boolean | undefined
-                inbox?: boolean | undefined
-                'landing-pages'?: boolean | undefined
-                meetings?: boolean | undefined
-                'sms-campaigns'?: boolean | undefined
-                'transactional-emails'?: boolean | undefined
-                'transactional-sms'?: boolean | undefined
-                'web-push'?: boolean | undefined
-                whatsapp?: boolean | undefined
+                analytics?: boolean
+                automation?: boolean
+                conversations?: boolean
+                crm?: boolean
+                'email-campaigns'?: boolean
+                'facebook-ads'?: boolean
+                inbox?: boolean
+                'landing-pages'?: boolean
+                meetings?: boolean
+                'sms-campaigns'?: boolean
+                'transactional-emails'?: boolean
+                'transactional-sms'?: boolean
+                'web-push'?: boolean
+                whatsapp?: boolean
               }
             }
             output: {}
@@ -1462,22 +1467,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                analytics?: boolean | undefined
-                automation?: boolean | undefined
-                conversations?: boolean | undefined
-                crm?: boolean | undefined
-                'email-campaigns'?: boolean | undefined
-                'facebook-ads'?: boolean | undefined
-                inbox?: boolean | undefined
-                'landing-pages'?: boolean | undefined
-                meetings?: boolean | undefined
-                'sms-campaigns'?: boolean | undefined
-                'transactional-emails'?: boolean | undefined
-                'transactional-sms'?: boolean | undefined
-                'web-push'?: boolean | undefined
-                whatsapp?: boolean | undefined
+                analytics?: boolean
+                automation?: boolean
+                conversations?: boolean
+                crm?: boolean
+                'email-campaigns'?: boolean
+                'facebook-ads'?: boolean
+                inbox?: boolean
+                'landing-pages'?: boolean
+                meetings?: boolean
+                'sms-campaigns'?: boolean
+                'transactional-emails'?: boolean
+                'transactional-sms'?: boolean
+                'web-push'?: boolean
+                whatsapp?: boolean
               }
             }
             output: {
@@ -1524,22 +1529,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                analytics?: boolean | undefined
-                automation?: boolean | undefined
-                conversations?: boolean | undefined
-                crm?: boolean | undefined
-                'email-campaigns'?: boolean | undefined
-                'facebook-ads'?: boolean | undefined
-                inbox?: boolean | undefined
-                'landing-pages'?: boolean | undefined
-                meetings?: boolean | undefined
-                'sms-campaigns'?: boolean | undefined
-                'transactional-emails'?: boolean | undefined
-                'transactional-sms'?: boolean | undefined
-                'web-push'?: boolean | undefined
-                whatsapp?: boolean | undefined
+                analytics?: boolean
+                automation?: boolean
+                conversations?: boolean
+                crm?: boolean
+                'email-campaigns'?: boolean
+                'facebook-ads'?: boolean
+                inbox?: boolean
+                'landing-pages'?: boolean
+                meetings?: boolean
+                'sms-campaigns'?: boolean
+                'transactional-emails'?: boolean
+                'transactional-sms'?: boolean
+                'web-push'?: boolean
+                whatsapp?: boolean
               }
             }
             output: ErrorModel
@@ -1551,25 +1556,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/corporate/subAccount/:id/plan': {
       $put:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                credits?:
-                  | {
-                      email?: bigint | undefined
-                      externalFeeds?: number | undefined
-                      sms?: number | undefined
-                      whatsapp?: number | undefined
-                      wpSubscribers?: bigint | undefined
-                    }
-                  | undefined
-                features?:
-                  | {
-                      inbox?: bigint | undefined
-                      landingPage?: bigint | undefined
-                      salesUsers?: bigint | undefined
-                      users?: bigint | undefined
-                    }
-                  | undefined
+                credits?: {
+                  email?: bigint
+                  externalFeeds?: number
+                  sms?: number
+                  whatsapp?: number
+                  wpSubscribers?: bigint
+                }
+                features?: {
+                  inbox?: bigint
+                  landingPage?: bigint
+                  salesUsers?: bigint
+                  users?: bigint
+                }
               }
             }
             output: {}
@@ -1577,25 +1578,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                credits?:
-                  | {
-                      email?: bigint | undefined
-                      externalFeeds?: number | undefined
-                      sms?: number | undefined
-                      whatsapp?: number | undefined
-                      wpSubscribers?: bigint | undefined
-                    }
-                  | undefined
-                features?:
-                  | {
-                      inbox?: bigint | undefined
-                      landingPage?: bigint | undefined
-                      salesUsers?: bigint | undefined
-                      users?: bigint | undefined
-                    }
-                  | undefined
+                credits?: {
+                  email?: bigint
+                  externalFeeds?: number
+                  sms?: number
+                  whatsapp?: number
+                  wpSubscribers?: bigint
+                }
+                features?: {
+                  inbox?: bigint
+                  landingPage?: bigint
+                  salesUsers?: bigint
+                  users?: bigint
+                }
               }
             }
             output: {
@@ -1642,25 +1639,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                credits?:
-                  | {
-                      email?: bigint | undefined
-                      externalFeeds?: number | undefined
-                      sms?: number | undefined
-                      whatsapp?: number | undefined
-                      wpSubscribers?: bigint | undefined
-                    }
-                  | undefined
-                features?:
-                  | {
-                      inbox?: bigint | undefined
-                      landingPage?: bigint | undefined
-                      salesUsers?: bigint | undefined
-                      users?: bigint | undefined
-                    }
-                  | undefined
+                credits?: {
+                  email?: bigint
+                  externalFeeds?: number
+                  sms?: number
+                  whatsapp?: number
+                  wpSubscribers?: bigint
+                }
+                features?: {
+                  inbox?: bigint
+                  landingPage?: bigint
+                  salesUsers?: bigint
+                  users?: bigint
+                }
               }
             }
             output: ErrorModel
@@ -1674,23 +1667,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                credits?:
-                  | {
-                      email?: bigint | undefined
-                      externalFeeds?: number | undefined
-                      sms?: number | undefined
-                      whatsapp?: number | undefined
-                      wpSubscribers?: bigint | undefined
-                    }
-                  | undefined
-                features?:
-                  | {
-                      landingPage?: bigint | undefined
-                      salesUsers?: bigint | undefined
-                      users?: bigint | undefined
-                    }
-                  | undefined
-                subAccountIds?: bigint[] | undefined
+                credits?: {
+                  email?: bigint
+                  externalFeeds?: number
+                  sms?: number
+                  whatsapp?: number
+                  wpSubscribers?: bigint
+                }
+                features?: { landingPage?: bigint; salesUsers?: bigint; users?: bigint }
+                subAccountIds?: bigint[]
               }
             }
             output: {}
@@ -1700,23 +1685,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                credits?:
-                  | {
-                      email?: bigint | undefined
-                      externalFeeds?: number | undefined
-                      sms?: number | undefined
-                      whatsapp?: number | undefined
-                      wpSubscribers?: bigint | undefined
-                    }
-                  | undefined
-                features?:
-                  | {
-                      landingPage?: bigint | undefined
-                      salesUsers?: bigint | undefined
-                      users?: bigint | undefined
-                    }
-                  | undefined
-                subAccountIds?: bigint[] | undefined
+                credits?: {
+                  email?: bigint
+                  externalFeeds?: number
+                  sms?: number
+                  whatsapp?: number
+                  wpSubscribers?: bigint
+                }
+                features?: { landingPage?: bigint; salesUsers?: bigint; users?: bigint }
+                subAccountIds?: bigint[]
               }
             }
             output: {
@@ -1765,23 +1742,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                credits?:
-                  | {
-                      email?: bigint | undefined
-                      externalFeeds?: number | undefined
-                      sms?: number | undefined
-                      whatsapp?: number | undefined
-                      wpSubscribers?: bigint | undefined
-                    }
-                  | undefined
-                features?:
-                  | {
-                      landingPage?: bigint | undefined
-                      salesUsers?: bigint | undefined
-                      users?: bigint | undefined
-                    }
-                  | undefined
-                subAccountIds?: bigint[] | undefined
+                credits?: {
+                  email?: bigint
+                  externalFeeds?: number
+                  sms?: number
+                  whatsapp?: number
+                  wpSubscribers?: bigint
+                }
+                features?: { landingPage?: bigint; salesUsers?: bigint; users?: bigint }
+                subAccountIds?: bigint[]
               }
             }
             output: ErrorModel
@@ -1797,7 +1766,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 all_features_access: true | false
                 email: string
-                groupIds?: string[] | undefined
+                groupIds?: string[]
                 privileges: {
                   feature?:
                     | 'my_plan'
@@ -1809,21 +1778,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'manage_sub_organizations'
                     | 'analytics'
                     | 'security'
-                    | undefined
-                  permissions?:
-                    | (
-                        | 'all'
-                        | 'none'
-                        | 'create'
-                        | 'edit_delete'
-                        | 'download_data'
-                        | 'create_alerts'
-                      )[]
-                    | undefined
+                  permissions?: (
+                    | 'all'
+                    | 'none'
+                    | 'create'
+                    | 'edit_delete'
+                    | 'download_data'
+                    | 'create_alerts'
+                  )[]
                 }[]
               }
             }
-            output: { id?: string | undefined }
+            output: { id?: string }
             outputFormat: 'json'
             status: 201
           }
@@ -1832,7 +1798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 all_features_access: true | false
                 email: string
-                groupIds?: string[] | undefined
+                groupIds?: string[]
                 privileges: {
                   feature?:
                     | 'my_plan'
@@ -1844,17 +1810,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'manage_sub_organizations'
                     | 'analytics'
                     | 'security'
-                    | undefined
-                  permissions?:
-                    | (
-                        | 'all'
-                        | 'none'
-                        | 'create'
-                        | 'edit_delete'
-                        | 'download_data'
-                        | 'create_alerts'
-                      )[]
-                    | undefined
+                  permissions?: (
+                    | 'all'
+                    | 'none'
+                    | 'create'
+                    | 'edit_delete'
+                    | 'download_data'
+                    | 'create_alerts'
+                  )[]
                 }[]
               }
             }
@@ -1907,7 +1870,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { action: 'resend' | 'cancel'; email: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1937,16 +1900,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               email: string
               feature_access: {
-                analytics?: string[] | undefined
-                api_keys?: string[] | undefined
-                apps_management?: string[] | undefined
-                create_sub_organizations?: string[] | undefined
-                manage_sub_organizations?: string[] | undefined
-                my_plan?: string[] | undefined
-                sub_organization_groups?: string[] | undefined
-                user_management?: string[] | undefined
+                analytics?: string[]
+                api_keys?: string[]
+                apps_management?: string[]
+                create_sub_organizations?: string[]
+                manage_sub_organizations?: string[]
+                my_plan?: string[]
+                sub_organization_groups?: string[]
+                user_management?: string[]
               }
-              groups: { id?: string | undefined; name?: string | undefined }[]
+              groups: { id?: string; name?: string }[]
               status: string
             }
             outputFormat: 'json'
@@ -2013,19 +1976,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'create_sub_organizations'
                     | 'manage_sub_organizations'
                     | 'security'
-                    | undefined
-                  permissions?:
-                    | (
-                        | 'all'
-                        | 'none'
-                        | 'create'
-                        | 'edit_delete'
-                        | 'create_alerts'
-                        | 'download_data'
-                        | 'my_looks'
-                        | 'explore_create'
-                      )[]
-                    | undefined
+                  permissions?: (
+                    | 'all'
+                    | 'none'
+                    | 'create'
+                    | 'edit_delete'
+                    | 'create_alerts'
+                    | 'download_data'
+                    | 'my_looks'
+                    | 'explore_create'
+                  )[]
                 }[]
               }
             }
@@ -2048,19 +2008,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'create_sub_organizations'
                     | 'manage_sub_organizations'
                     | 'security'
-                    | undefined
-                  permissions?:
-                    | (
-                        | 'all'
-                        | 'none'
-                        | 'create'
-                        | 'edit_delete'
-                        | 'create_alerts'
-                        | 'download_data'
-                        | 'my_looks'
-                        | 'explore_create'
-                      )[]
-                    | undefined
+                  permissions?: (
+                    | 'all'
+                    | 'none'
+                    | 'create'
+                    | 'edit_delete'
+                    | 'create_alerts'
+                    | 'download_data'
+                    | 'my_looks'
+                    | 'explore_create'
+                  )[]
                 }[]
               }
             }
@@ -2075,23 +2032,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                email?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                startDate?: string
+                endDate?: string
+                email?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
-              logs?:
-                | {
-                    action: string
-                    date: string
-                    user_agent: string
-                    user_email: string
-                    user_ip: string
-                  }[]
-                | undefined
+              logs?: {
+                action: string
+                date: string
+                user_agent: string
+                user_email: string
+                user_ip: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -2099,11 +2054,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                email?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                startDate?: string
+                endDate?: string
+                email?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -2156,18 +2111,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              users?:
-                | {
-                    email: string
-                    feature_access: {
-                      conversations?: string | undefined
-                      crm?: string | undefined
-                      marketing?: string | undefined
-                    }
-                    is_owner: string
-                    status: string
-                  }[]
-                | undefined
+              users?: {
+                email: string
+                feature_access: { conversations?: string; crm?: string; marketing?: string }
+                is_owner: string
+                status: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -2219,11 +2168,158 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/organization/roles': {
+      $get:
+        | {
+            input: { query: { page?: unknown; limit?: unknown; search?: string } }
+            output: {
+              count: number
+              current_page: number
+              total_pages: number
+              roles: {
+                id: string
+                name: string
+                users_count: number
+                vertical_access?: { [key: string]: string }
+              }[]
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { page?: unknown; limit?: unknown; search?: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { page?: unknown; limit?: unknown; search?: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 403
+          }
+      $post:
+        | {
+            input: { json: CustomRoleRequest }
+            output: { id: string }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { json: CustomRoleRequest }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { json: CustomRoleRequest }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { json: CustomRoleRequest }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 409
+          }
+    }
+  } & {
+    '/organization/roles/:roleId': {
+      $get:
+        | {
+            input: { param: { roleId: string } }
+            output: {
+              id: string
+              name: string
+              users_count: number
+              privileges: { feature: string; permissions: string[] }[]
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { roleId: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { roleId: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { roleId: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 404
+          }
+      $put:
+        | {
+            input: { param: { roleId: string } } & { json: CustomRoleRequest }
+            output: {}
+            outputFormat: string
+            status: 204
+          }
+        | {
+            input: { param: { roleId: string } } & { json: CustomRoleRequest }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { roleId: string } } & { json: CustomRoleRequest }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { roleId: string } } & { json: CustomRoleRequest }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { roleId: string } } & { json: CustomRoleRequest }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 409
+          }
+      $delete:
+        | { input: { param: { roleId: string } }; output: {}; outputFormat: string; status: 204 }
+        | {
+            input: { param: { roleId: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { roleId: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { roleId: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { roleId: string } }
+            output: { code: string; message: string; role_id?: string }
+            outputFormat: 'json'
+            status: 409
+          }
+    }
+  } & {
     '/organization/user/invitation/revoke/:email': {
       $put:
         | {
             input: { param: { email: string } }
-            output: { credit_notes?: string[] | undefined; status: string }
+            output: { credit_notes?: string[]; status: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2278,7 +2374,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: Inviteuser }
-            output: { invoice_id?: string | undefined; status: string }
+            output: { invoice_id?: string; status: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2333,7 +2429,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { action: 'resend' | 'cancel'; email: string } }
-            output: { credit_notes?: string[] | undefined; status: string }
+            output: { credit_notes?: string[]; status: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2388,11 +2484,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: Inviteuser }
-            output: {
-              credit_notes?: string[] | undefined
-              invoice_id?: string | undefined
-              status: string
-            }
+            output: { credit_notes?: string[]; invoice_id?: string; status: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2505,13 +2597,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/processes': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
               count: bigint
               processes: {
@@ -2525,35 +2611,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'LIST_EXPORT'
                   | 'CONTACT_EXPORT'
                 status: 'queued' | 'processing' | 'completed' | 'failed' | 'cancelled'
-                info?:
-                  | {
-                      import?:
-                        | {
-                            invalid_emails?: (string | null) | undefined
-                            duplicate_contact_id?: (string | null) | undefined
-                            duplicate_ext_id?: (string | null) | undefined
-                            duplicate_email_id?: (string | null) | undefined
-                            duplicate_phone_id?: (string | null) | undefined
-                            duplicate_whatsapp_id?: (string | null) | undefined
-                            duplicate_landline_number_id?: (string | null) | undefined
-                          }
-                        | undefined
-                    }
-                  | undefined
-                export_url?: string | undefined
+                info?: {
+                  import?: {
+                    invalid_emails?: string | null
+                    duplicate_contact_id?: string | null
+                    duplicate_ext_id?: string | null
+                    duplicate_email_id?: string | null
+                    duplicate_phone_id?: string | null
+                    duplicate_whatsapp_id?: string | null
+                    duplicate_landline_number_id?: string | null
+                  }
+                }
+                export_url?: string
               }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -2602,7 +2678,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/processes/:processId': {
       $get:
         | {
-            input: { param: { processId: bigint } }
+            input: { param: { processId: unknown } }
             output: {
               id: bigint
               name:
@@ -2614,28 +2690,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 | 'LIST_EXPORT'
                 | 'CONTACT_EXPORT'
               status: 'queued' | 'processing' | 'completed' | 'failed' | 'cancelled'
-              info?:
-                | {
-                    import?:
-                      | {
-                          invalid_emails?: (string | null) | undefined
-                          duplicate_contact_id?: (string | null) | undefined
-                          duplicate_ext_id?: (string | null) | undefined
-                          duplicate_email_id?: (string | null) | undefined
-                          duplicate_phone_id?: (string | null) | undefined
-                          duplicate_whatsapp_id?: (string | null) | undefined
-                          duplicate_landline_number_id?: (string | null) | undefined
-                        }
-                      | undefined
-                  }
-                | undefined
-              export_url?: string | undefined
+              info?: {
+                import?: {
+                  invalid_emails?: string | null
+                  duplicate_contact_id?: string | null
+                  duplicate_ext_id?: string | null
+                  duplicate_email_id?: string | null
+                  duplicate_phone_id?: string | null
+                  duplicate_whatsapp_id?: string | null
+                  duplicate_landline_number_id?: string | null
+                }
+              }
+              export_url?: string
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { processId: bigint } }
+            input: { param: { processId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -2680,7 +2752,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { processId: bigint } }
+            input: { param: { processId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -2690,23 +2762,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/senders': {
       $get:
         | {
-            input: { query: { ip?: string | undefined; domain?: string | undefined } }
+            input: { query: { ip?: string; domain?: string } }
             output: {
-              senders?:
-                | {
-                    active: boolean
-                    email: string
-                    id: bigint
-                    ips: { domain: string; ip: string; weight: bigint }[]
-                    name: string
-                  }[]
-                | undefined
+              senders?: {
+                active: boolean
+                email: string
+                id: bigint
+                ips: { domain: string; ip: string; weight: bigint }[]
+                name: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { ip?: string | undefined; domain?: string | undefined } }
+            input: { query: { ip?: string; domain?: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -2755,11 +2825,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 email: string
-                ips?: { domain: string; ip: string; weight?: bigint | undefined }[] | undefined
+                ips?: { domain: string; ip: string; weight?: bigint }[]
                 name: string
               }
             }
-            output: { dkimError?: boolean | undefined; id: bigint; spfError?: boolean | undefined }
+            output: { dkimError?: boolean; id: bigint; spfError?: boolean }
             outputFormat: 'json'
             status: 201
           }
@@ -2767,7 +2837,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 email: string
-                ips?: { domain: string; ip: string; weight?: bigint | undefined }[] | undefined
+                ips?: { domain: string; ip: string; weight?: bigint }[]
                 name: string
               }
             }
@@ -2826,7 +2896,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 domain_name: string
                 authenticated: boolean
                 verified: boolean
-                ip?: (string | null) | undefined
+                ip?: string | null
                 provider: string
                 creator: { id: string; email: string; creationDate: string }
               }[]
@@ -2888,20 +2958,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               id: bigint
               domain_name: string
-              domain_provider?: string | undefined
+              domain_provider?: string
               message: string
-              dns_records?:
-                | {
-                    brevo_code: { host_name: string; type: string; value: string; status: boolean }
-                    dkim_record: { host_name: string; type: string; value: string; status: boolean }
-                    dmarc_record: {
-                      host_name: string
-                      type: string
-                      value: string
-                      status: boolean
-                    }
-                  }
-                | undefined
+              dns_records?: {
+                brevo_code: { host_name: string; type: string; value: string; status: boolean }
+                dkim_record: { host_name: string; type: string; value: string; status: boolean }
+                dmarc_record: { host_name: string; type: string; value: string; status: boolean }
+              }
             }
             outputFormat: 'json'
             status: 200
@@ -3316,9 +3379,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/senders/:senderId': {
       $delete:
-        | { input: { param: { senderId: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { senderId: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { senderId: bigint } }
+            input: { param: { senderId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -3363,18 +3426,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { senderId: bigint } }
+            input: { param: { senderId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $put:
         | {
-            input: { param: { senderId: bigint } } & {
+            input: { param: { senderId: unknown } } & {
               json: {
-                email?: string | undefined
-                ips?: { domain: string; ip: string; weight?: bigint | undefined }[] | undefined
-                name?: string | undefined
+                email?: string
+                ips?: { domain: string; ip: string; weight?: bigint }[]
+                name?: string
               }
             }
             output: {}
@@ -3382,11 +3445,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { senderId: bigint } } & {
+            input: { param: { senderId: unknown } } & {
               json: {
-                email?: string | undefined
-                ips?: { domain: string; ip: string; weight?: bigint | undefined }[] | undefined
-                name?: string | undefined
+                email?: string
+                ips?: { domain: string; ip: string; weight?: bigint }[]
+                name?: string
               }
             }
             output: {
@@ -3433,11 +3496,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { senderId: bigint } } & {
+            input: { param: { senderId: unknown } } & {
               json: {
-                email?: string | undefined
-                ips?: { domain: string; ip: string; weight?: bigint | undefined }[] | undefined
-                name?: string | undefined
+                email?: string
+                ips?: { domain: string; ip: string; weight?: bigint }[]
+                name?: string
               }
             }
             output: ErrorModel
@@ -3449,13 +3512,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/senders/:senderId/ips': {
       $get:
         | {
-            input: { param: { senderId: bigint } }
+            input: { param: { senderId: unknown } }
             output: { ips: { domain: string; id: bigint; ip: string; weight: bigint }[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { senderId: bigint } }
+            input: { param: { senderId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -3500,7 +3563,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { senderId: bigint } }
+            input: { param: { senderId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -3510,13 +3573,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/senders/:senderId/validate': {
       $put:
         | {
-            input: { param: { senderId: bigint } } & { json: { otp: number } }
+            input: { param: { senderId: unknown } } & { json: { otp: number } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { senderId: bigint } } & { json: { otp: number } }
+            input: { param: { senderId: unknown } } & { json: { otp: number } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -3561,7 +3624,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { senderId: bigint } } & { json: { otp: number } }
+            input: { param: { senderId: unknown } } & { json: { otp: number } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -3572,35 +3635,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                type?: 'marketing' | 'transactional' | 'inbound' | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
+              query: { type?: 'marketing' | 'transactional' | 'inbound'; sort?: 'asc' | 'desc' }
             }
-            output: {
-              webhooks: {
-                auth?: { [x: string]: unknown } | undefined
-                batched?: boolean | undefined
-                createdAt: string
-                description: string
-                events: string[]
-                headers?: { [x: string]: unknown }[] | undefined
-                id: bigint
-                modifiedAt: string
-                type: 'marketing' | 'transactional' | 'inbound'
-                domain?: string | undefined
-                url: string
-              }[]
-            }
+            output: { webhooks: GetWebhook[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              query: {
-                type?: 'marketing' | 'transactional' | 'inbound' | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
+              query: { type?: 'marketing' | 'transactional' | 'inbound'; sort?: 'asc' | 'desc' }
             }
             output: {
               code:
@@ -3649,35 +3692,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                auth?: { token?: string | undefined; type?: string | undefined } | undefined
-                batched?: boolean | undefined
-                channel?: 'email' | 'sms' | undefined
-                description?: string | undefined
-                domain?: string | undefined
-                events?:
-                  | (
-                      | 'sent'
-                      | 'hardBounce'
-                      | 'softBounce'
-                      | 'blocked'
-                      | 'spam'
-                      | 'delivered'
-                      | 'request'
-                      | 'click'
-                      | 'invalid'
-                      | 'deferred'
-                      | 'opened'
-                      | 'uniqueOpened'
-                      | 'unsubscribed'
-                      | 'listAddition'
-                      | 'contactUpdated'
-                      | 'contactDeleted'
-                      | 'inboundEmailProcessed'
-                      | 'reply'
-                    )[]
-                  | undefined
-                headers?: { key?: string | undefined; value?: string | undefined }[] | undefined
-                type?: 'transactional' | 'marketing' | 'inbound' | undefined
+                auth?: { token?: string; type?: string }
+                batched?: boolean
+                channel?: 'email' | 'sms'
+                description?: string
+                domain?: string
+                events?: (
+                  | 'sent'
+                  | 'hardBounce'
+                  | 'softBounce'
+                  | 'blocked'
+                  | 'spam'
+                  | 'delivered'
+                  | 'request'
+                  | 'click'
+                  | 'invalid'
+                  | 'deferred'
+                  | 'opened'
+                  | 'uniqueOpened'
+                  | 'unsubscribed'
+                  | 'listAddition'
+                  | 'contactUpdated'
+                  | 'contactDeleted'
+                  | 'inboundEmailProcessed'
+                  | 'reply'
+                )[]
+                headers?: { key?: string; value?: string }[]
+                type?: 'transactional' | 'marketing' | 'inbound'
                 url: string
               }
             }
@@ -3688,35 +3729,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                auth?: { token?: string | undefined; type?: string | undefined } | undefined
-                batched?: boolean | undefined
-                channel?: 'email' | 'sms' | undefined
-                description?: string | undefined
-                domain?: string | undefined
-                events?:
-                  | (
-                      | 'sent'
-                      | 'hardBounce'
-                      | 'softBounce'
-                      | 'blocked'
-                      | 'spam'
-                      | 'delivered'
-                      | 'request'
-                      | 'click'
-                      | 'invalid'
-                      | 'deferred'
-                      | 'opened'
-                      | 'uniqueOpened'
-                      | 'unsubscribed'
-                      | 'listAddition'
-                      | 'contactUpdated'
-                      | 'contactDeleted'
-                      | 'inboundEmailProcessed'
-                      | 'reply'
-                    )[]
-                  | undefined
-                headers?: { key?: string | undefined; value?: string | undefined }[] | undefined
-                type?: 'transactional' | 'marketing' | 'inbound' | undefined
+                auth?: { token?: string; type?: string }
+                batched?: boolean
+                channel?: 'email' | 'sms'
+                description?: string
+                domain?: string
+                events?: (
+                  | 'sent'
+                  | 'hardBounce'
+                  | 'softBounce'
+                  | 'blocked'
+                  | 'spam'
+                  | 'delivered'
+                  | 'request'
+                  | 'click'
+                  | 'invalid'
+                  | 'deferred'
+                  | 'opened'
+                  | 'uniqueOpened'
+                  | 'unsubscribed'
+                  | 'listAddition'
+                  | 'contactUpdated'
+                  | 'contactDeleted'
+                  | 'inboundEmailProcessed'
+                  | 'reply'
+                )[]
+                headers?: { key?: string; value?: string }[]
+                type?: 'transactional' | 'marketing' | 'inbound'
                 url: string
               }
             }
@@ -3770,9 +3809,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                days?: number | undefined
-                email?: string | undefined
-                endDate?: string | undefined
+                days?: number
+                email?: string
+                endDate?: string
                 event:
                   | 'invalid_parameter'
                   | 'missing_parameter'
@@ -3791,12 +3830,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'uniqueOpened'
                   | 'loadedByProxy'
                   | 'allEvents'
-                messageId?: string | undefined
+                messageId?: string
                 notifyURL: string
-                sort?: string | undefined
-                startDate?: string | undefined
+                sort?: string
+                startDate?: string
                 type: 'transactional' | 'marketing'
-                webhookId?: number | undefined
+                webhookId?: number
               }
             }
             output: { processId: bigint }
@@ -3806,9 +3845,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                days?: number | undefined
-                email?: string | undefined
-                endDate?: string | undefined
+                days?: number
+                email?: string
+                endDate?: string
                 event:
                   | 'invalid_parameter'
                   | 'missing_parameter'
@@ -3827,12 +3866,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'uniqueOpened'
                   | 'loadedByProxy'
                   | 'allEvents'
-                messageId?: string | undefined
+                messageId?: string
                 notifyURL: string
-                sort?: string | undefined
-                startDate?: string | undefined
+                sort?: string
+                startDate?: string
                 type: 'transactional' | 'marketing'
-                webhookId?: number | undefined
+                webhookId?: number
               }
             }
             output: {
@@ -3882,9 +3921,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/webhooks/:webhookId': {
       $delete:
-        | { input: { param: { webhookId: bigint } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { webhookId: bigint } }
+            input: { param: { webhookId: unknown } }
+            output: {}
+            outputFormat: string
+            status: 204
+          }
+        | {
+            input: { param: { webhookId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -3929,7 +3973,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { webhookId: bigint } }
+            input: { param: { webhookId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -3975,13 +4019,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { webhookId: bigint } }
+            input: { param: { webhookId: unknown } }
             output: GetWebhook
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { webhookId: bigint } }
+            input: { param: { webhookId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -4026,7 +4070,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { webhookId: bigint } }
+            input: { param: { webhookId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -4072,36 +4116,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { webhookId: bigint } } & {
+            input: { param: { webhookId: unknown } } & {
               json: {
-                auth?: { token?: string | undefined; type?: string | undefined } | undefined
-                batched?: boolean | undefined
-                description?: string | undefined
-                domain?: string | undefined
-                events?:
-                  | (
-                      | 'sent'
-                      | 'hardBounce'
-                      | 'softBounce'
-                      | 'blocked'
-                      | 'spam'
-                      | 'delivered'
-                      | 'request'
-                      | 'click'
-                      | 'invalid'
-                      | 'deferred'
-                      | 'opened'
-                      | 'uniqueOpened'
-                      | 'unsubscribed'
-                      | 'listAddition'
-                      | 'contactUpdated'
-                      | 'contactDeleted'
-                      | 'inboundEmailProcessed'
-                      | 'reply'
-                    )[]
-                  | undefined
-                headers?: { key?: string | undefined; value?: string | undefined }[] | undefined
-                url?: string | undefined
+                auth?: { token?: string; type?: string }
+                batched?: boolean
+                description?: string
+                domain?: string
+                events?: (
+                  | 'sent'
+                  | 'hardBounce'
+                  | 'softBounce'
+                  | 'blocked'
+                  | 'spam'
+                  | 'delivered'
+                  | 'request'
+                  | 'click'
+                  | 'invalid'
+                  | 'deferred'
+                  | 'opened'
+                  | 'uniqueOpened'
+                  | 'unsubscribed'
+                  | 'listAddition'
+                  | 'contactUpdated'
+                  | 'contactDeleted'
+                  | 'inboundEmailProcessed'
+                  | 'reply'
+                )[]
+                headers?: { key?: string; value?: string }[]
+                url?: string
               }
             }
             output: {}
@@ -4109,36 +4151,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { webhookId: bigint } } & {
+            input: { param: { webhookId: unknown } } & {
               json: {
-                auth?: { token?: string | undefined; type?: string | undefined } | undefined
-                batched?: boolean | undefined
-                description?: string | undefined
-                domain?: string | undefined
-                events?:
-                  | (
-                      | 'sent'
-                      | 'hardBounce'
-                      | 'softBounce'
-                      | 'blocked'
-                      | 'spam'
-                      | 'delivered'
-                      | 'request'
-                      | 'click'
-                      | 'invalid'
-                      | 'deferred'
-                      | 'opened'
-                      | 'uniqueOpened'
-                      | 'unsubscribed'
-                      | 'listAddition'
-                      | 'contactUpdated'
-                      | 'contactDeleted'
-                      | 'inboundEmailProcessed'
-                      | 'reply'
-                    )[]
-                  | undefined
-                headers?: { key?: string | undefined; value?: string | undefined }[] | undefined
-                url?: string | undefined
+                auth?: { token?: string; type?: string }
+                batched?: boolean
+                description?: string
+                domain?: string
+                events?: (
+                  | 'sent'
+                  | 'hardBounce'
+                  | 'softBounce'
+                  | 'blocked'
+                  | 'spam'
+                  | 'delivered'
+                  | 'request'
+                  | 'click'
+                  | 'invalid'
+                  | 'deferred'
+                  | 'opened'
+                  | 'uniqueOpened'
+                  | 'unsubscribed'
+                  | 'listAddition'
+                  | 'contactUpdated'
+                  | 'contactDeleted'
+                  | 'inboundEmailProcessed'
+                  | 'reply'
+                )[]
+                headers?: { key?: string; value?: string }[]
+                url?: string
               }
             }
             output: {
@@ -4185,36 +4225,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { webhookId: bigint } } & {
+            input: { param: { webhookId: unknown } } & {
               json: {
-                auth?: { token?: string | undefined; type?: string | undefined } | undefined
-                batched?: boolean | undefined
-                description?: string | undefined
-                domain?: string | undefined
-                events?:
-                  | (
-                      | 'sent'
-                      | 'hardBounce'
-                      | 'softBounce'
-                      | 'blocked'
-                      | 'spam'
-                      | 'delivered'
-                      | 'request'
-                      | 'click'
-                      | 'invalid'
-                      | 'deferred'
-                      | 'opened'
-                      | 'uniqueOpened'
-                      | 'unsubscribed'
-                      | 'listAddition'
-                      | 'contactUpdated'
-                      | 'contactDeleted'
-                      | 'inboundEmailProcessed'
-                      | 'reply'
-                    )[]
-                  | undefined
-                headers?: { key?: string | undefined; value?: string | undefined }[] | undefined
-                url?: string | undefined
+                auth?: { token?: string; type?: string }
+                batched?: boolean
+                description?: string
+                domain?: string
+                events?: (
+                  | 'sent'
+                  | 'hardBounce'
+                  | 'softBounce'
+                  | 'blocked'
+                  | 'spam'
+                  | 'delivered'
+                  | 'request'
+                  | 'click'
+                  | 'invalid'
+                  | 'deferred'
+                  | 'opened'
+                  | 'uniqueOpened'
+                  | 'unsubscribed'
+                  | 'listAddition'
+                  | 'contactUpdated'
+                  | 'contactDeleted'
+                  | 'inboundEmailProcessed'
+                  | 'reply'
+                )[]
+                headers?: { key?: string; value?: string }[]
+                url?: string
               }
             }
             output: {
@@ -4267,13 +4305,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                search?: string | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                search?: string
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                authType?: 'basic' | 'token' | 'noAuth'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -4283,12 +4321,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 name: string
                 url: string
                 authType: 'basic' | 'token' | 'noAuth'
-                username?: string | undefined
-                password?: string | undefined
-                token?: string | undefined
+                username?: string
+                password?: string
+                token?: string
                 maxRetries: number
                 cache: boolean
-                headers?: ({ name: string; value: string }[] | null) | undefined
+                headers?: { name: string; value: string }[] | null
                 createdAt: string
                 modifiedAt: string
               }[]
@@ -4299,13 +4337,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                search?: string | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                search?: string
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                authType?: 'basic' | 'token' | 'noAuth'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -4354,13 +4392,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                search?: string | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                search?: string
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                authType?: 'basic' | 'token' | 'noAuth'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: ErrorModel
@@ -4373,13 +4411,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 url: string
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                username?: string | undefined
-                password?: string | undefined
-                token?: string | undefined
-                maxRetries?: number | undefined
-                cache?: boolean | undefined
-                headers?: { name: string; value: string }[] | undefined
+                authType?: 'basic' | 'token' | 'noAuth'
+                username?: string
+                password?: string
+                token?: string
+                maxRetries?: number
+                cache?: boolean
+                headers?: { name: string; value: string }[]
               }
             }
             output: { id: string }
@@ -4391,13 +4429,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 url: string
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                username?: string | undefined
-                password?: string | undefined
-                token?: string | undefined
-                maxRetries?: number | undefined
-                cache?: boolean | undefined
-                headers?: { name: string; value: string }[] | undefined
+                authType?: 'basic' | 'token' | 'noAuth'
+                username?: string
+                password?: string
+                token?: string
+                maxRetries?: number
+                cache?: boolean
+                headers?: { name: string; value: string }[]
               }
             }
             output: {
@@ -4546,10 +4584,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               name: string
               url: string
               authType: 'basic' | 'token' | 'noAuth'
-              username?: (string | null) | undefined
-              password?: (string | null) | undefined
-              token?: (string | null) | undefined
-              headers?: ({ name: string; value: string }[] | null) | undefined
+              username?: string | null
+              password?: string | null
+              token?: string | null
+              headers?: { name: string; value: string }[] | null
               maxRetries: number
               cache: boolean
               createdAt: string
@@ -4652,15 +4690,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uuid: string } } & {
               json: {
-                name?: string | undefined
-                url?: string | undefined
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                username?: string | undefined
-                password?: string | undefined
-                token?: string | undefined
-                headers?: { name: string; value: string }[] | undefined
-                maxRetries?: number | undefined
-                cache?: boolean | undefined
+                name?: string
+                url?: string
+                authType?: 'basic' | 'token' | 'noAuth'
+                username?: string
+                password?: string
+                token?: string
+                headers?: { name: string; value: string }[]
+                maxRetries?: number
+                cache?: boolean
               }
             }
             output: {}
@@ -4670,15 +4708,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uuid: string } } & {
               json: {
-                name?: string | undefined
-                url?: string | undefined
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                username?: string | undefined
-                password?: string | undefined
-                token?: string | undefined
-                headers?: { name: string; value: string }[] | undefined
-                maxRetries?: number | undefined
-                cache?: boolean | undefined
+                name?: string
+                url?: string
+                authType?: 'basic' | 'token' | 'noAuth'
+                username?: string
+                password?: string
+                token?: string
+                headers?: { name: string; value: string }[]
+                maxRetries?: number
+                cache?: boolean
               }
             }
             output: {
@@ -4727,15 +4765,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uuid: string } } & {
               json: {
-                name?: string | undefined
-                url?: string | undefined
-                authType?: 'basic' | 'token' | 'noAuth' | undefined
-                username?: string | undefined
-                password?: string | undefined
-                token?: string | undefined
-                headers?: { name: string; value: string }[] | undefined
-                maxRetries?: number | undefined
-                cache?: boolean | undefined
+                name?: string
+                url?: string
+                authType?: 'basic' | 'token' | 'noAuth'
+                username?: string
+                password?: string
+                token?: string
+                headers?: { name: string; value: string }[]
+                maxRetries?: number
+                cache?: boolean
               }
             }
             output: {
@@ -4789,23 +4827,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { object_type: string } } & {
               json: {
                 records: {
-                  associations?:
-                    | {
-                        object_type: string
-                        action?: 'link' | 'unlink' | undefined
-                        records: {
-                          identifiers?:
-                            | { ext_id?: string | undefined; id?: number | undefined }
-                            | undefined
-                        }[]
-                      }[]
-                    | undefined
-                  attributes?: { [x: string]: unknown } | undefined
-                  identifiers?: { ext_id?: string | undefined; id?: number | undefined } | undefined
+                  associations?: {
+                    object_type: string
+                    action?: 'link' | 'unlink'
+                    records: { identifiers?: { ext_id?: string; id?: number } }[]
+                  }[]
+                  attributes?: { [key: string]: unknown }
+                  identifiers?: { ext_id?: string; id?: number }
                 }[]
               }
             }
-            output: { message?: string | undefined; processId?: bigint | undefined }
+            output: { message?: string; processId?: bigint }
             outputFormat: 'json'
             status: 202
           }
@@ -4813,19 +4845,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { object_type: string } } & {
               json: {
                 records: {
-                  associations?:
-                    | {
-                        object_type: string
-                        action?: 'link' | 'unlink' | undefined
-                        records: {
-                          identifiers?:
-                            | { ext_id?: string | undefined; id?: number | undefined }
-                            | undefined
-                        }[]
-                      }[]
-                    | undefined
-                  attributes?: { [x: string]: unknown } | undefined
-                  identifiers?: { ext_id?: string | undefined; id?: number | undefined } | undefined
+                  associations?: {
+                    object_type: string
+                    action?: 'link' | 'unlink'
+                    records: { identifiers?: { ext_id?: string; id?: number } }[]
+                  }[]
+                  attributes?: { [key: string]: unknown }
+                  identifiers?: { ext_id?: string; id?: number }
                 }[]
               }
             }
@@ -4837,19 +4863,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { object_type: string } } & {
               json: {
                 records: {
-                  associations?:
-                    | {
-                        object_type: string
-                        action?: 'link' | 'unlink' | undefined
-                        records: {
-                          identifiers?:
-                            | { ext_id?: string | undefined; id?: number | undefined }
-                            | undefined
-                        }[]
-                      }[]
-                    | undefined
-                  attributes?: { [x: string]: unknown } | undefined
-                  identifiers?: { ext_id?: string | undefined; id?: number | undefined } | undefined
+                  associations?: {
+                    object_type: string
+                    action?: 'link' | 'unlink'
+                    records: { identifiers?: { ext_id?: string; id?: number } }[]
+                  }[]
+                  attributes?: { [key: string]: unknown }
+                  identifiers?: { ext_id?: string; id?: number }
                 }[]
               }
             }
@@ -4861,19 +4881,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { object_type: string } } & {
               json: {
                 records: {
-                  associations?:
-                    | {
-                        object_type: string
-                        action?: 'link' | 'unlink' | undefined
-                        records: {
-                          identifiers?:
-                            | { ext_id?: string | undefined; id?: number | undefined }
-                            | undefined
-                        }[]
-                      }[]
-                    | undefined
-                  attributes?: { [x: string]: unknown } | undefined
-                  identifiers?: { ext_id?: string | undefined; id?: number | undefined } | undefined
+                  associations?: {
+                    object_type: string
+                    action?: 'link' | 'unlink'
+                    records: { identifiers?: { ext_id?: string; id?: number } }[]
+                  }[]
+                  attributes?: { [key: string]: unknown }
+                  identifiers?: { ext_id?: string; id?: number }
                 }[]
               }
             }
@@ -4885,19 +4899,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { object_type: string } } & {
               json: {
                 records: {
-                  associations?:
-                    | {
-                        object_type: string
-                        action?: 'link' | 'unlink' | undefined
-                        records: {
-                          identifiers?:
-                            | { ext_id?: string | undefined; id?: number | undefined }
-                            | undefined
-                        }[]
-                      }[]
-                    | undefined
-                  attributes?: { [x: string]: unknown } | undefined
-                  identifiers?: { ext_id?: string | undefined; id?: number | undefined } | undefined
+                  associations?: {
+                    object_type: string
+                    action?: 'link' | 'unlink'
+                    records: { identifiers?: { ext_id?: string; id?: number } }[]
+                  }[]
+                  attributes?: { [key: string]: unknown }
+                  identifiers?: { ext_id?: string; id?: number }
                 }[]
               }
             }
@@ -4912,46 +4920,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                limit: bigint
-                page_num: bigint
-                sort?: 'asc' | 'desc' | undefined
-                association?: 'true' | 'false' | undefined
+                limit: unknown
+                page_num: unknown
+                sort?: 'asc' | 'desc'
+                association?: 'true' | 'false'
               }
             }
             output: {
-              count?: bigint | undefined
-              records?:
-                | {
-                    associations?:
-                      | (
-                          | {
-                              object_type?: string | undefined
-                              records?:
-                                | (
-                                    | { identifiers?: { id?: number | undefined } | undefined }
-                                    | { identifiers?: { id?: number | undefined } | undefined }
-                                  )[]
-                                | undefined
-                            }
-                          | {
-                              object_type?: string | undefined
-                              records?:
-                                | (
-                                    | { identifiers?: { id?: number | undefined } | undefined }
-                                    | { identifiers?: { id?: number | undefined } | undefined }
-                                  )[]
-                                | undefined
-                            }
-                        )[]
-                      | undefined
-                    attributes?: { [x: string]: unknown } | undefined
-                    createdAt?: string | undefined
-                    identifiers?:
-                      | { ext_id?: string | undefined; id?: number | undefined }
-                      | undefined
-                    updatedAt?: string | undefined
-                  }[]
-                | undefined
+              count?: bigint
+              records?: {
+                associations?: (
+                  | {
+                      object_type?: string
+                      records?: (
+                        | { identifiers?: { id?: number } }
+                        | { identifiers?: { id?: number } }
+                      )[]
+                    }
+                  | {
+                      object_type?: string
+                      records?: (
+                        | { identifiers?: { id?: number } }
+                        | { identifiers?: { id?: number } }
+                      )[]
+                    }
+                )[]
+                attributes?: { [key: string]: unknown }
+                createdAt?: string
+                identifiers?: { ext_id?: string; id?: number }
+                updatedAt?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -4959,10 +4957,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                limit: bigint
-                page_num: bigint
-                sort?: 'asc' | 'desc' | undefined
-                association?: 'true' | 'false' | undefined
+                limit: unknown
+                page_num: unknown
+                sort?: 'asc' | 'desc'
+                association?: 'true' | 'false'
               }
             }
             output: {}
@@ -4972,10 +4970,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                limit: bigint
-                page_num: bigint
-                sort?: 'asc' | 'desc' | undefined
-                association?: 'true' | 'false' | undefined
+                limit: unknown
+                page_num: unknown
+                sort?: 'asc' | 'desc'
+                association?: 'true' | 'false'
               }
             }
             output: {}
@@ -4985,10 +4983,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                limit: bigint
-                page_num: bigint
-                sort?: 'asc' | 'desc' | undefined
-                association?: 'true' | 'false' | undefined
+                limit: unknown
+                page_num: unknown
+                sort?: 'asc' | 'desc'
+                association?: 'true' | 'false'
               }
             }
             output: {}
@@ -4998,10 +4996,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                limit: bigint
-                page_num: bigint
-                sort?: 'asc' | 'desc' | undefined
-                association?: 'true' | 'false' | undefined
+                limit: unknown
+                page_num: unknown
+                sort?: 'asc' | 'desc'
+                association?: 'true' | 'false'
               }
             }
             output: {}
@@ -5014,15 +5012,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { object_type: string } } & {
-              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } | undefined }
+              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } }
             }
-            output: { processId?: bigint | undefined; message?: string | undefined }
+            output: { processId?: bigint; message?: string }
             outputFormat: 'json'
             status: 202
           }
         | {
             input: { param: { object_type: string } } & {
-              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } | undefined }
+              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } }
             }
             output: {}
             outputFormat: string
@@ -5030,7 +5028,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { object_type: string } } & {
-              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } | undefined }
+              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } }
             }
             output: {}
             outputFormat: string
@@ -5038,7 +5036,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { object_type: string } } & {
-              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } | undefined }
+              json: { identifiers?: { ids: number[] } | { ext_ids: string[] } }
             }
             output: {}
             outputFormat: string
@@ -5051,31 +5049,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                id?: bigint | undefined
-                ext_id?: string | undefined
-                email?: string | undefined
-                sms?: string | undefined
-                type?: string[] | undefined
-                offset?: bigint | undefined
+                id?: unknown
+                ext_id?: string
+                email?: string
+                sms?: string
+                type?: unknown
+                offset?: unknown
               }
             }
             output: {
-              has_more?: boolean | undefined
-              items?:
-                | {
-                    object?:
-                      | {
-                          attributes?: { [x: string]: unknown } | undefined
-                          created_at?: string | undefined
-                          ext_id?: string | undefined
-                          id?: bigint | undefined
-                          updated_at?: string | undefined
-                        }
-                      | undefined
-                    type?: string | undefined
-                  }[]
-                | undefined
-              offset?: bigint | undefined
+              has_more?: boolean
+              items?: {
+                object?: {
+                  attributes?: { [key: string]: unknown }
+                  created_at?: string
+                  ext_id?: string
+                  id?: bigint
+                  updated_at?: string
+                }
+                type?: string
+              }[]
+              offset?: bigint
             }
             outputFormat: 'json'
             status: 200
@@ -5083,12 +5077,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                id?: bigint | undefined
-                ext_id?: string | undefined
-                email?: string | undefined
-                sms?: string | undefined
-                type?: string[] | undefined
-                offset?: bigint | undefined
+                id?: unknown
+                ext_id?: string
+                email?: string
+                sms?: string
+                type?: unknown
+                offset?: unknown
               }
             }
             output: {}
@@ -5098,12 +5092,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                id?: bigint | undefined
-                ext_id?: string | undefined
-                email?: string | undefined
-                sms?: string | undefined
-                type?: string[] | undefined
-                offset?: bigint | undefined
+                id?: unknown
+                ext_id?: string
+                email?: string
+                sms?: string
+                type?: unknown
+                offset?: unknown
               }
             }
             output: {}
@@ -5113,12 +5107,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { object_type: string } } & {
               query: {
-                id?: bigint | undefined
-                ext_id?: string | undefined
-                email?: string | undefined
-                sms?: string | undefined
-                type?: string[] | undefined
-                offset?: bigint | undefined
+                id?: unknown
+                ext_id?: string
+                email?: string
+                sms?: string
+                type?: unknown
+                offset?: unknown
               }
             }
             output: {}
@@ -5132,15 +5126,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                ids?: bigint[] | undefined
-                segmentId?: bigint | undefined
-                listIds?: bigint[] | undefined
-                filter?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                modifiedSince?: string
+                createdSince?: string
+                sort?: 'asc' | 'desc'
+                ids?: unknown
+                segmentId?: unknown
+                listIds?: unknown
+                filter?: string
               }
             }
             output: GetContacts
@@ -5150,15 +5144,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                ids?: bigint[] | undefined
-                segmentId?: bigint | undefined
-                listIds?: bigint[] | undefined
-                filter?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                modifiedSince?: string
+                createdSince?: string
+                sort?: 'asc' | 'desc'
+                ids?: unknown
+                segmentId?: unknown
+                listIds?: unknown
+                filter?: string
               }
             }
             output: {
@@ -5207,15 +5201,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                ids?: bigint[] | undefined
-                segmentId?: bigint | undefined
-                listIds?: bigint[] | undefined
-                filter?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                modifiedSince?: string
+                createdSince?: string
+                sort?: 'asc' | 'desc'
+                ids?: unknown
+                segmentId?: unknown
+                listIds?: unknown
+                filter?: string
               }
             }
             output: ErrorModel
@@ -5226,35 +5220,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                email?: string | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                updateEnabled?: boolean | undefined
-                forceMerge?: boolean | undefined
-                getId?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                email?: string
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                updateEnabled?: boolean
+                forceMerge?: boolean
+                getId?: boolean
               }
             }
-            output: { id?: bigint | undefined }
+            output: { id?: bigint }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                email?: string | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                updateEnabled?: boolean | undefined
-                forceMerge?: boolean | undefined
-                getId?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                email?: string
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                updateEnabled?: boolean
+                forceMerge?: boolean
+                getId?: boolean
               }
             }
             output: {}
@@ -5264,16 +5258,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                email?: string | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                updateEnabled?: boolean | undefined
-                forceMerge?: boolean | undefined
-                getId?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                email?: string
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                updateEnabled?: boolean
+                forceMerge?: boolean
+                getId?: boolean
               }
             }
             output: ContactErrorModel
@@ -5283,16 +5277,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                email?: string | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                updateEnabled?: boolean | undefined
-                forceMerge?: boolean | undefined
-                getId?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                email?: string
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                updateEnabled?: boolean
+                forceMerge?: boolean
+                getId?: boolean
               }
             }
             output: ContactErrorModel
@@ -5307,20 +5301,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {}
             output: {
               attributes: {
-                calculatedValue?: string | undefined
+                calculatedValue?: string
                 category: 'normal' | 'transactional' | 'category' | 'calculated' | 'global'
-                enumeration?: { label: string; value: bigint; valueStr: string }[] | undefined
-                multiCategoryOptions?: string[] | undefined
+                enumeration?: { label: string; value: bigint; valueStr: string }[]
+                multiCategoryOptions?: string[]
                 name: string
-                type?:
-                  | 'text'
-                  | 'date'
-                  | 'float'
-                  | 'id'
-                  | 'boolean'
-                  | 'multiple-choice'
-                  | 'user'
-                  | undefined
+                type?: 'text' | 'date' | 'float' | 'id' | 'boolean' | 'multiple-choice' | 'user'
               }[]
             }
             outputFormat: 'json'
@@ -5495,9 +5481,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               json: {
-                enumeration?: { label: string; value: number }[] | undefined
-                isRecurring?: boolean | undefined
-                multiCategoryOptions?: string[] | undefined
+                enumeration?: { label: string; value: number }[]
+                isRecurring?: boolean
+                multiCategoryOptions?: string[]
                 type?:
                   | 'text'
                   | 'date'
@@ -5507,8 +5493,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'category'
                   | 'multiple-choice'
                   | 'user'
-                  | undefined
-                value?: string | undefined
+                value?: string
               }
             }
             output: {}
@@ -5523,9 +5508,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               json: {
-                enumeration?: { label: string; value: number }[] | undefined
-                isRecurring?: boolean | undefined
-                multiCategoryOptions?: string[] | undefined
+                enumeration?: { label: string; value: number }[]
+                isRecurring?: boolean
+                multiCategoryOptions?: string[]
                 type?:
                   | 'text'
                   | 'date'
@@ -5535,8 +5520,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'category'
                   | 'multiple-choice'
                   | 'user'
-                  | undefined
-                value?: string | undefined
+                value?: string
               }
             }
             output: {
@@ -5591,9 +5575,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               json: {
-                enumeration?: { label: string; value: number }[] | undefined
-                multiCategoryOptions?: string[] | undefined
-                value?: string | undefined
+                enumeration?: { label: string; value: number }[]
+                multiCategoryOptions?: string[]
+                value?: string
               }
             }
             output: {}
@@ -5608,9 +5592,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               json: {
-                enumeration?: { label: string; value: number }[] | undefined
-                multiCategoryOptions?: string[] | undefined
-                value?: string | undefined
+                enumeration?: { label: string; value: number }[]
+                multiCategoryOptions?: string[]
+                value?: string
               }
             }
             output: {
@@ -5664,9 +5648,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & {
               json: {
-                enumeration?: { label: string; value: number }[] | undefined
-                multiCategoryOptions?: string[] | undefined
-                value?: string | undefined
+                enumeration?: { label: string; value: number }[]
+                multiCategoryOptions?: string[]
+                value?: string
               }
             }
             output: {
@@ -5837,20 +5821,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                contacts?:
-                  | {
-                      attributes?: { [x: string]: { [x: string]: unknown } } | undefined
-                      email?: string | undefined
-                      emailBlacklisted?: boolean | undefined
-                      ext_id?: string | undefined
-                      id?: bigint | undefined
-                      listIds?: bigint[] | undefined
-                      sms?: string | undefined
-                      smsBlacklisted?: boolean | undefined
-                      smtpBlacklistSender?: string[] | undefined
-                      unlinkListIds?: bigint[] | undefined
-                    }[]
-                  | undefined
+                contacts?: {
+                  attributes?: { [key: string]: any }
+                  email?: string
+                  emailBlacklisted?: boolean
+                  ext_id?: string
+                  id?: bigint
+                  listIds?: bigint[]
+                  sms?: string
+                  smsBlacklisted?: boolean
+                  smtpBlacklistSender?: string[]
+                  unlinkListIds?: bigint[]
+                }[]
               }
             }
             output: {}
@@ -5860,20 +5842,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                contacts?:
-                  | {
-                      attributes?: { [x: string]: { [x: string]: unknown } } | undefined
-                      email?: string | undefined
-                      emailBlacklisted?: boolean | undefined
-                      ext_id?: string | undefined
-                      id?: bigint | undefined
-                      listIds?: bigint[] | undefined
-                      sms?: string | undefined
-                      smsBlacklisted?: boolean | undefined
-                      smtpBlacklistSender?: string[] | undefined
-                      unlinkListIds?: bigint[] | undefined
-                    }[]
-                  | undefined
+                contacts?: {
+                  attributes?: { [key: string]: any }
+                  email?: string
+                  emailBlacklisted?: boolean
+                  ext_id?: string
+                  id?: bigint
+                  listIds?: bigint[]
+                  sms?: string
+                  smsBlacklisted?: boolean
+                  smtpBlacklistSender?: string[]
+                  unlinkListIds?: bigint[]
+                }[]
               }
             }
             output: {
@@ -5926,10 +5906,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                contactPixelTrackingConsent?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                contactPixelTrackingConsent?: boolean
                 email: string
-                excludeListIds?: bigint[] | undefined
+                excludeListIds?: bigint[]
                 includeListIds: bigint[]
                 redirectionUrl: string
                 templateId: bigint
@@ -5942,10 +5922,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                contactPixelTrackingConsent?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                contactPixelTrackingConsent?: boolean
                 email: string
-                excludeListIds?: bigint[] | undefined
+                excludeListIds?: bigint[]
                 includeListIds: bigint[]
                 redirectionUrl: string
                 templateId: bigint
@@ -5958,10 +5938,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                contactPixelTrackingConsent?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                contactPixelTrackingConsent?: boolean
                 email: string
-                excludeListIds?: bigint[] | undefined
+                excludeListIds?: bigint[]
                 includeListIds: bigint[]
                 redirectionUrl: string
                 templateId: bigint
@@ -6023,7 +6003,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'subscribed'
                     | 'unsubscribed'
                     | 'unsubscribedPerList'
-                    | undefined
                   actionForEmailCampaigns?:
                     | 'openers'
                     | 'nonOpeners'
@@ -6032,22 +6011,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'unsubscribed'
                     | 'hardBounces'
                     | 'softBounces'
-                    | undefined
-                  actionForSmsCampaigns?: 'hardBounces' | 'softBounces' | 'unsubscribed' | undefined
-                  createdSince?: string | undefined
-                  emailCampaignId?: bigint | undefined
-                  listId?: bigint | undefined
-                  modifiedSince?: string | undefined
-                  segmentId?: bigint | undefined
-                  smsCampaignId?: bigint | undefined
+                  actionForSmsCampaigns?: 'hardBounces' | 'softBounces' | 'unsubscribed'
+                  createdSince?: string
+                  emailCampaignId?: bigint
+                  listId?: bigint
+                  modifiedSince?: string
+                  segmentId?: bigint
+                  smsCampaignId?: bigint
                 }
-                disableNotification?: boolean | undefined
-                exportAttributes?: string[] | undefined
-                exportMandatoryAttributes?: boolean | undefined
-                exportMetadata?: string[] | undefined
-                exportDateInUTC?: boolean | undefined
-                exportSubscriptionStatus?: string[] | undefined
-                notifyUrl?: string | undefined
+                disableNotification?: boolean
+                exportAttributes?: string[]
+                exportMandatoryAttributes?: boolean
+                exportMetadata?: string[]
+                exportDateInUTC?: boolean
+                exportSubscriptionStatus?: string[]
+                notifyUrl?: string
               }
             }
             output: { processId: bigint }
@@ -6063,7 +6041,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'subscribed'
                     | 'unsubscribed'
                     | 'unsubscribedPerList'
-                    | undefined
                   actionForEmailCampaigns?:
                     | 'openers'
                     | 'nonOpeners'
@@ -6072,22 +6049,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'unsubscribed'
                     | 'hardBounces'
                     | 'softBounces'
-                    | undefined
-                  actionForSmsCampaigns?: 'hardBounces' | 'softBounces' | 'unsubscribed' | undefined
-                  createdSince?: string | undefined
-                  emailCampaignId?: bigint | undefined
-                  listId?: bigint | undefined
-                  modifiedSince?: string | undefined
-                  segmentId?: bigint | undefined
-                  smsCampaignId?: bigint | undefined
+                  actionForSmsCampaigns?: 'hardBounces' | 'softBounces' | 'unsubscribed'
+                  createdSince?: string
+                  emailCampaignId?: bigint
+                  listId?: bigint
+                  modifiedSince?: string
+                  segmentId?: bigint
+                  smsCampaignId?: bigint
                 }
-                disableNotification?: boolean | undefined
-                exportAttributes?: string[] | undefined
-                exportMandatoryAttributes?: boolean | undefined
-                exportMetadata?: string[] | undefined
-                exportDateInUTC?: boolean | undefined
-                exportSubscriptionStatus?: string[] | undefined
-                notifyUrl?: string | undefined
+                disableNotification?: boolean
+                exportAttributes?: string[]
+                exportMandatoryAttributes?: boolean
+                exportMetadata?: string[]
+                exportDateInUTC?: boolean
+                exportSubscriptionStatus?: string[]
+                notifyUrl?: string
               }
             }
             output: {
@@ -6142,7 +6118,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'subscribed'
                     | 'unsubscribed'
                     | 'unsubscribedPerList'
-                    | undefined
                   actionForEmailCampaigns?:
                     | 'openers'
                     | 'nonOpeners'
@@ -6151,22 +6126,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'unsubscribed'
                     | 'hardBounces'
                     | 'softBounces'
-                    | undefined
-                  actionForSmsCampaigns?: 'hardBounces' | 'softBounces' | 'unsubscribed' | undefined
-                  createdSince?: string | undefined
-                  emailCampaignId?: bigint | undefined
-                  listId?: bigint | undefined
-                  modifiedSince?: string | undefined
-                  segmentId?: bigint | undefined
-                  smsCampaignId?: bigint | undefined
+                  actionForSmsCampaigns?: 'hardBounces' | 'softBounces' | 'unsubscribed'
+                  createdSince?: string
+                  emailCampaignId?: bigint
+                  listId?: bigint
+                  modifiedSince?: string
+                  segmentId?: bigint
+                  smsCampaignId?: bigint
                 }
-                disableNotification?: boolean | undefined
-                exportAttributes?: string[] | undefined
-                exportMandatoryAttributes?: boolean | undefined
-                exportMetadata?: string[] | undefined
-                exportDateInUTC?: boolean | undefined
-                exportSubscriptionStatus?: string[] | undefined
-                notifyUrl?: string | undefined
+                disableNotification?: boolean
+                exportAttributes?: string[]
+                exportMandatoryAttributes?: boolean
+                exportMetadata?: string[]
+                exportDateInUTC?: boolean
+                exportSubscriptionStatus?: string[]
+                notifyUrl?: string
               }
             }
             output: ErrorModel
@@ -6178,36 +6152,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/folders': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
-            output: {
-              count?: bigint | undefined
-              folders?:
-                | {
-                    id: bigint
-                    name: string
-                    totalBlacklisted: bigint
-                    totalSubscribers: bigint
-                    uniqueSubscribers: bigint
-                  }[]
-                | undefined
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
+            output: { count?: bigint; folders?: GetFolder[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -6307,9 +6258,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/contacts/folders/:folderId': {
       $delete:
-        | { input: { param: { folderId: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { folderId: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { folderId: bigint } }
+            input: { param: { folderId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -6354,20 +6305,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { folderId: bigint } }
+            input: { param: { folderId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $get:
         | {
-            input: { param: { folderId: bigint } }
+            input: { param: { folderId: unknown } }
             output: GetFolder
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { folderId: bigint } }
+            input: { param: { folderId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -6412,20 +6363,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { folderId: bigint } }
+            input: { param: { folderId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $put:
         | {
-            input: { param: { folderId: bigint } } & { json: CreateUpdateFolder }
+            input: { param: { folderId: unknown } } & { json: CreateUpdateFolder }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { folderId: bigint } } & { json: CreateUpdateFolder }
+            input: { param: { folderId: unknown } } & { json: CreateUpdateFolder }
             output: {
               code:
                 | 'invalid_parameter'
@@ -6470,7 +6421,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { folderId: bigint } } & { json: CreateUpdateFolder }
+            input: { param: { folderId: unknown } } & { json: CreateUpdateFolder }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -6480,35 +6431,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/folders/:folderId/lists': {
       $get:
         | {
-            input: { param: { folderId: bigint } } & {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
+            input: { param: { folderId: unknown } } & {
+              query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' }
             }
-            output: {
-              count?: bigint | undefined
-              lists?:
-                | {
-                    id: bigint
-                    name: string
-                    totalBlacklisted: bigint
-                    totalSubscribers: bigint
-                    uniqueSubscribers: bigint
-                  }[]
-                | undefined
-            }
+            output: { count?: bigint; lists?: GetList[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { folderId: bigint } } & {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
+            input: { param: { folderId: unknown } } & {
+              query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' }
             }
             output: {
               code:
@@ -6554,12 +6486,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { folderId: bigint } } & {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
+            input: { param: { folderId: unknown } } & {
+              query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -6572,25 +6500,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                disableNotification?: boolean | undefined
-                emailBlacklist?: boolean | undefined
-                emptyContactsAttributes?: boolean | undefined
-                fileBody?: string | undefined
-                fileUrl?: string | undefined
-                jsonBody?:
-                  | {
-                      attributes?: { [x: string]: unknown } | undefined
-                      email?: string | undefined
-                    }[]
-                  | undefined
-                listIds?: bigint[] | undefined
-                consentGroupIds?: bigint[] | undefined
-                newList?:
-                  | { folderId?: bigint | undefined; listName?: string | undefined }
-                  | undefined
-                notifyUrl?: string | undefined
-                smsBlacklist?: boolean | undefined
-                updateExistingContacts?: boolean | undefined
+                disableNotification?: boolean
+                emailBlacklist?: boolean
+                emptyContactsAttributes?: boolean
+                fileBody?: string
+                fileUrl?: string
+                jsonBody?: { attributes?: { [key: string]: unknown }; email?: string }[]
+                listIds?: bigint[]
+                consentGroupIds?: bigint[]
+                newList?: { folderId?: bigint; listName?: string }
+                notifyUrl?: string
+                smsBlacklist?: boolean
+                updateExistingContacts?: boolean
               }
             }
             output: { processId: bigint }
@@ -6600,25 +6521,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                disableNotification?: boolean | undefined
-                emailBlacklist?: boolean | undefined
-                emptyContactsAttributes?: boolean | undefined
-                fileBody?: string | undefined
-                fileUrl?: string | undefined
-                jsonBody?:
-                  | {
-                      attributes?: { [x: string]: unknown } | undefined
-                      email?: string | undefined
-                    }[]
-                  | undefined
-                listIds?: bigint[] | undefined
-                consentGroupIds?: bigint[] | undefined
-                newList?:
-                  | { folderId?: bigint | undefined; listName?: string | undefined }
-                  | undefined
-                notifyUrl?: string | undefined
-                smsBlacklist?: boolean | undefined
-                updateExistingContacts?: boolean | undefined
+                disableNotification?: boolean
+                emailBlacklist?: boolean
+                emptyContactsAttributes?: boolean
+                fileBody?: string
+                fileUrl?: string
+                jsonBody?: { attributes?: { [key: string]: unknown }; email?: string }[]
+                listIds?: bigint[]
+                consentGroupIds?: bigint[]
+                newList?: { folderId?: bigint; listName?: string }
+                notifyUrl?: string
+                smsBlacklist?: boolean
+                updateExistingContacts?: boolean
               }
             }
             output: {
@@ -6669,37 +6583,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/lists': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
-            output: {
-              count?: bigint | undefined
-              lists?:
-                | {
-                    id: bigint
-                    name: string
-                    totalBlacklisted: bigint
-                    totalSubscribers: bigint
-                    uniqueSubscribers: bigint
-                    folderId: bigint
-                  }[]
-                | undefined
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
+            output: { count?: bigint; lists?: (GetList & { folderId: bigint })[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -6799,9 +6689,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/contacts/lists/:listId': {
       $delete:
-        | { input: { param: { listId: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { listId: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { listId: bigint } }
+            input: { param: { listId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -6846,33 +6736,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { listId: bigint } }
+            input: { param: { listId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $get:
         | {
-            input: { param: { listId: bigint } } & {
-              query: { startDate?: string | undefined; endDate?: string | undefined }
+            input: { param: { listId: unknown } } & {
+              query: { startDate?: string; endDate?: string }
             }
-            output: {
-              id: bigint
-              name: string
-              totalBlacklisted: bigint
-              totalSubscribers: bigint
-              uniqueSubscribers: bigint
-              campaignStats?: { campaignId: bigint; stats: GetCampaignStats }[] | undefined
+            output: GetList & {
+              campaignStats?: { campaignId: bigint; stats: GetCampaignStats }[]
               createdAt: string
-              dynamicList?: boolean | undefined
+              dynamicList?: boolean
               folderId: bigint
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { listId: bigint } } & {
-              query: { startDate?: string | undefined; endDate?: string | undefined }
+            input: { param: { listId: unknown } } & {
+              query: { startDate?: string; endDate?: string }
             }
             output: {
               code:
@@ -6918,8 +6803,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { listId: bigint } } & {
-              query: { startDate?: string | undefined; endDate?: string | undefined }
+            input: { param: { listId: unknown } } & {
+              query: { startDate?: string; endDate?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -6927,17 +6812,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { listId: bigint } } & {
-              json: { folderId?: bigint | undefined; name?: string | undefined }
-            }
+            input: { param: { listId: unknown } } & { json: { folderId?: bigint; name?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { listId: bigint } } & {
-              json: { folderId?: bigint | undefined; name?: string | undefined }
-            }
+            input: { param: { listId: unknown } } & { json: { folderId?: bigint; name?: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -6982,9 +6863,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { listId: bigint } } & {
-              json: { folderId?: bigint | undefined; name?: string | undefined }
-            }
+            input: { param: { listId: unknown } } & { json: { folderId?: bigint; name?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -6994,12 +6873,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/lists/:listId/contacts': {
       $get:
         | {
-            input: { param: { listId: bigint } } & {
+            input: { param: { listId: unknown } } & {
               query: {
-                modifiedSince?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                modifiedSince?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: GetContacts
@@ -7007,12 +6886,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { listId: bigint } } & {
+            input: { param: { listId: unknown } } & {
               query: {
-                modifiedSince?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                modifiedSince?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -7059,12 +6938,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { listId: bigint } } & {
+            input: { param: { listId: unknown } } & {
               query: {
-                modifiedSince?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                modifiedSince?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -7072,12 +6951,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { listId: bigint } } & {
+            input: { param: { listId: unknown } } & {
               query: {
-                modifiedSince?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                modifiedSince?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -7089,22 +6968,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/lists/:listId/contacts/add': {
       $post:
         | {
-            input: { param: { listId: bigint } } & {
-              json:
-                | { emails?: string[] | undefined }
-                | { ids?: bigint[] | undefined }
-                | { extIds?: string[] | undefined }
+            input: { param: { listId: unknown } } & {
+              json: { emails?: string[] } | { ids?: bigint[] } | { extIds?: string[] }
             }
             output: PostContactInfo
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { listId: bigint } } & {
-              json:
-                | { emails?: string[] | undefined }
-                | { ids?: bigint[] | undefined }
-                | { extIds?: string[] | undefined }
+            input: { param: { listId: unknown } } & {
+              json: { emails?: string[] } | { ids?: bigint[] } | { extIds?: string[] }
             }
             output: {
               code:
@@ -7150,11 +7023,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { listId: bigint } } & {
-              json:
-                | { emails?: string[] | undefined }
-                | { ids?: bigint[] | undefined }
-                | { extIds?: string[] | undefined }
+            input: { param: { listId: unknown } } & {
+              json: { emails?: string[] } | { ids?: bigint[] } | { extIds?: string[] }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -7165,24 +7035,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/lists/:listId/contacts/remove': {
       $post:
         | {
-            input: { param: { listId: bigint } } & {
+            input: { param: { listId: unknown } } & {
               json:
-                | { emails?: string[] | undefined }
-                | { ids?: bigint[] | undefined }
-                | { all?: boolean | undefined }
-                | { extIds?: string[] | undefined }
+                | { emails?: string[] }
+                | { ids?: bigint[] }
+                | { all?: boolean }
+                | { extIds?: string[] }
             }
             output: PostContactInfo
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { listId: bigint } } & {
+            input: { param: { listId: unknown } } & {
               json:
-                | { emails?: string[] | undefined }
-                | { ids?: bigint[] | undefined }
-                | { all?: boolean | undefined }
-                | { extIds?: string[] | undefined }
+                | { emails?: string[] }
+                | { ids?: bigint[] }
+                | { all?: boolean }
+                | { extIds?: string[] }
             }
             output: {
               code:
@@ -7228,12 +7098,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { listId: bigint } } & {
+            input: { param: { listId: unknown } } & {
               json:
-                | { emails?: string[] | undefined }
-                | { ids?: bigint[] | undefined }
-                | { all?: boolean | undefined }
-                | { extIds?: string[] | undefined }
+                | { emails?: string[] }
+                | { ids?: bigint[] }
+                | { all?: boolean }
+                | { extIds?: string[] }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -7244,35 +7114,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/segments': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
-              count?: bigint | undefined
-              segments?:
-                | {
-                    categoryName: string
-                    id: bigint
-                    segmentName: string
-                    updatedAt?: string | undefined
-                  }[]
-                | undefined
+              count?: bigint
+              segments?: {
+                categoryName: string
+                id: bigint
+                segmentName: string
+                updatedAt?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -7323,11 +7179,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                id?: bigint | undefined
-                name?: string | undefined
-                signupMode?: 'manual' | 'automatic' | undefined
+                limit?: unknown
+                offset?: unknown
+                id?: unknown
+                name?: string
+                signupMode?: 'manual' | 'automatic'
               }
             }
             output: ConsentGroupsListResponse
@@ -7337,11 +7193,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                id?: bigint | undefined
-                name?: string | undefined
-                signupMode?: 'manual' | 'automatic' | undefined
+                limit?: unknown
+                offset?: unknown
+                id?: unknown
+                name?: string
+                signupMode?: 'manual' | 'automatic'
               }
             }
             output: ErrorModel
@@ -7351,11 +7207,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                id?: bigint | undefined
-                name?: string | undefined
-                signupMode?: 'manual' | 'automatic' | undefined
+                limit?: unknown
+                offset?: unknown
+                id?: unknown
+                name?: string
+                signupMode?: 'manual' | 'automatic'
               }
             }
             output: ErrorModel
@@ -7365,11 +7221,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                id?: bigint | undefined
-                name?: string | undefined
-                signupMode?: 'manual' | 'automatic' | undefined
+                limit?: unknown
+                offset?: unknown
+                id?: unknown
+                name?: string
+                signupMode?: 'manual' | 'automatic'
               }
             }
             output: ErrorModel
@@ -7406,76 +7262,76 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/consent-groups/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ConsentGroup
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: UpdateConsentGroupRequest }
+            input: { param: { id: unknown } } & { json: UpdateConsentGroupRequest }
             output: ConsentGroup
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: UpdateConsentGroupRequest }
+            input: { param: { id: unknown } } & { json: UpdateConsentGroupRequest }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: UpdateConsentGroupRequest }
+            input: { param: { id: unknown } } & { json: UpdateConsentGroupRequest }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: UpdateConsentGroupRequest }
+            input: { param: { id: unknown } } & { json: UpdateConsentGroupRequest }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: UpdateConsentGroupRequest }
+            input: { param: { id: unknown } } & { json: UpdateConsentGroupRequest }
             output: ErrorModel
             outputFormat: 'json'
             status: 409
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -7485,7 +7341,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/:identifier': {
       $delete:
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7494,7 +7350,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             }
             output: {}
@@ -7502,7 +7357,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7511,7 +7366,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             }
             output: {
@@ -7558,7 +7412,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7567,7 +7421,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             }
             output: ErrorModel
@@ -7575,7 +7428,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7584,7 +7437,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             }
             output: ErrorModel
@@ -7593,7 +7445,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7602,56 +7454,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ext_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
+                startDate?: string
+                endDate?: string
               }
             }
-            output: {
-              attributes: { [x: string]: unknown }
-              createdAt: string
-              email?: string | undefined
-              emailBlacklisted: boolean
-              id: bigint
-              listIds: bigint[]
-              listUnsubscribed?: bigint[] | undefined
-              modifiedAt: string
-              smsBlacklisted: boolean
-              whatsappBlacklisted: boolean
-              consentGroups?: ConsentGroupItem[] | undefined
+            output: GetContactDetails & {
               statistics: {
-                clicked?:
-                  | {
-                      campaignId: bigint
-                      links: { count: bigint; eventTime: string; ip: string; url: string }[]
-                    }[]
-                  | undefined
-                complaints?: { campaignId: bigint; eventTime: string }[] | undefined
-                delivered?: { campaignId: bigint; eventTime: string }[] | undefined
-                hardBounces?: { campaignId: bigint; eventTime: string }[] | undefined
-                messagesSent?: { campaignId: bigint; eventTime: string }[] | undefined
-                opened?:
-                  | { campaignId: bigint; count: bigint; eventTime: string; ip: string }[]
-                  | undefined
-                softBounces?: { campaignId: bigint; eventTime: string }[] | undefined
-                transacAttributes?: { [x: string]: unknown }[] | undefined
-                unsubscriptions?:
-                  | {
-                      adminUnsubscription: { eventTime: string; ip?: string | undefined }[]
-                      userUnsubscription: {
-                        campaignId: bigint
-                        eventTime: string
-                        ip?: string | undefined
-                      }[]
-                    }
-                  | undefined
+                clicked?: {
+                  campaignId: bigint
+                  links: { count: bigint; eventTime: string; ip: string; url: string }[]
+                }[]
+                complaints?: { campaignId: bigint; eventTime: string }[]
+                delivered?: { campaignId: bigint; eventTime: string }[]
+                hardBounces?: { campaignId: bigint; eventTime: string }[]
+                messagesSent?: { campaignId: bigint; eventTime: string }[]
+                opened?: { campaignId: bigint; count: bigint; eventTime: string; ip: string }[]
+                softBounces?: { campaignId: bigint; eventTime: string }[]
+                transacAttributes?: { [key: string]: unknown }[]
+                unsubscriptions?: {
+                  adminUnsubscription: { eventTime: string; ip?: string }[]
+                  userUnsubscription: { campaignId: bigint; eventTime: string; ip?: string }[]
+                }
               }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7660,9 +7490,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ext_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
+                startDate?: string
+                endDate?: string
               }
             }
             output: {
@@ -7709,7 +7538,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7718,9 +7547,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ext_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
+                startDate?: string
+                endDate?: string
               }
             }
             output: ErrorModel
@@ -7729,7 +7557,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7738,18 +7566,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             } & {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                unlinkListIds?: bigint[] | undefined
-                forceMerge?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                unlinkListIds?: bigint[]
+                forceMerge?: boolean
               }
             }
             output: {}
@@ -7757,7 +7584,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7766,18 +7593,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             } & {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                unlinkListIds?: bigint[] | undefined
-                forceMerge?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                unlinkListIds?: bigint[]
+                forceMerge?: boolean
               }
             }
             output: ContactErrorModel
@@ -7785,7 +7611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7794,18 +7620,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             } & {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                unlinkListIds?: bigint[] | undefined
-                forceMerge?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                unlinkListIds?: bigint[]
+                forceMerge?: boolean
               }
             }
             output: ContactErrorModel
@@ -7813,7 +7638,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { identifier: string | number } } & {
+            input: { param: { identifier: unknown } } & {
               query: {
                 identifierType?:
                   | 'email_id'
@@ -7822,18 +7647,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'phone_id'
                   | 'whatsapp_id'
                   | 'landline_number_id'
-                  | undefined
               }
             } & {
               json: {
-                attributes?: { [x: string]: number | string | boolean | string[] } | undefined
-                emailBlacklisted?: boolean | undefined
-                ext_id?: string | undefined
-                listIds?: bigint[] | undefined
-                smsBlacklisted?: boolean | undefined
-                smtpBlacklistSender?: string[] | undefined
-                unlinkListIds?: bigint[] | undefined
-                forceMerge?: boolean | undefined
+                attributes?: { [key: string]: number | string | boolean | string[] }
+                emailBlacklisted?: boolean
+                ext_id?: string
+                listIds?: bigint[]
+                smsBlacklisted?: boolean
+                smtpBlacklistSender?: string[]
+                unlinkListIds?: bigint[]
+                forceMerge?: boolean
               }
             }
             output: ContactErrorModel
@@ -7845,44 +7669,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/contacts/:identifier/campaignStats': {
       $get:
         | {
-            input: { param: { identifier: string | number } } & {
-              query: { startDate?: string | undefined; endDate?: string | undefined }
+            input: { param: { identifier: unknown } } & {
+              query: { startDate?: string; endDate?: string }
             }
             output: {
-              clicked?:
-                | {
-                    campaignId: bigint
-                    links: { count: bigint; eventTime: string; ip: string; url: string }[]
-                  }[]
-                | undefined
-              complaints?: { campaignId: bigint; eventTime: string }[] | undefined
-              delivered?: { campaignId: bigint; eventTime: string }[] | undefined
-              hardBounces?: { campaignId: bigint; eventTime: string }[] | undefined
-              messagesSent?: { campaignId: bigint; eventTime: string }[] | undefined
-              opened?:
-                | { campaignId: bigint; count: bigint; eventTime: string; ip: string }[]
-                | undefined
-              softBounces?: { campaignId: bigint; eventTime: string }[] | undefined
-              transacAttributes?:
-                | { orderDate: string; orderId: bigint; orderPrice: number }[]
-                | undefined
-              unsubscriptions?:
-                | {
-                    adminUnsubscription: { eventTime: string; ip?: string | undefined }[]
-                    userUnsubscription: {
-                      campaignId: bigint
-                      eventTime: string
-                      ip?: string | undefined
-                    }[]
-                  }
-                | undefined
+              clicked?: {
+                campaignId: bigint
+                links: { count: bigint; eventTime: string; ip: string; url: string }[]
+              }[]
+              complaints?: { campaignId: bigint; eventTime: string }[]
+              delivered?: { campaignId: bigint; eventTime: string }[]
+              hardBounces?: { campaignId: bigint; eventTime: string }[]
+              messagesSent?: { campaignId: bigint; eventTime: string }[]
+              opened?: { campaignId: bigint; count: bigint; eventTime: string; ip: string }[]
+              softBounces?: { campaignId: bigint; eventTime: string }[]
+              transacAttributes?: { orderDate: string; orderId: bigint; orderPrice: number }[]
+              unsubscriptions?: {
+                adminUnsubscription: { eventTime: string; ip?: string }[]
+                userUnsubscription: { campaignId: bigint; eventTime: string; ip?: string }[]
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { identifier: string | number } } & {
-              query: { startDate?: string | undefined; endDate?: string | undefined }
+            input: { param: { identifier: unknown } } & {
+              query: { startDate?: string; endDate?: string }
             }
             output: {
               code:
@@ -7928,8 +7740,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { identifier: string | number } } & {
-              query: { startDate?: string | undefined; endDate?: string | undefined }
+            input: { param: { identifier: unknown } } & {
+              query: { startDate?: string; endDate?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -7942,10 +7754,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                agentEmail?: string | undefined
-                agentId?: string | undefined
-                agentName?: string | undefined
-                receivedFrom?: string | undefined
+                agentEmail?: string
+                agentId?: string
+                agentName?: string
+                receivedFrom?: string
               }
             }
             output: {}
@@ -7955,10 +7767,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                agentEmail?: string | undefined
-                agentId?: string | undefined
-                agentName?: string | undefined
-                receivedFrom?: string | undefined
+                agentEmail?: string
+                agentId?: string
+                agentName?: string
+                receivedFrom?: string
               }
             }
             output: {
@@ -8011,10 +7823,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                agentEmail?: string | undefined
-                agentId?: string | undefined
-                agentName?: string | undefined
-                receivedFrom?: string | undefined
+                agentEmail?: string
+                agentId?: string
+                agentName?: string
+                receivedFrom?: string
                 text: string
                 visitorId: string
               }
@@ -8026,10 +7838,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                agentEmail?: string | undefined
-                agentId?: string | undefined
-                agentName?: string | undefined
-                receivedFrom?: string | undefined
+                agentEmail?: string
+                agentId?: string
+                agentName?: string
+                receivedFrom?: string
                 text: string
                 visitorId: string
               }
@@ -8254,27 +8066,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/conversations/pushedMessages': {
       $post:
         | {
-            input: {
-              json: {
-                agentId?: string | undefined
-                groupId?: string | undefined
-                text: string
-                visitorId: string
-              }
-            }
+            input: { json: { agentId?: string; groupId?: string; text: string; visitorId: string } }
             output: ConversationsMessage
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              json: {
-                agentId?: string | undefined
-                groupId?: string | undefined
-                text: string
-                visitorId: string
-              }
-            }
+            input: { json: { agentId?: string; groupId?: string; text: string; visitorId: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -8495,16 +8293,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/conversations/visitorGroup': {
       $put:
         | {
-            input: { json: { groupId: { [x: string]: unknown } } }
-            output: {
-              groupId?: { [x: string]: unknown } | undefined
-              visitorId?: { [x: string]: unknown } | undefined
-            }
+            input: { json: { groupId: any } }
+            output: { groupId?: any; visitorId?: any }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { groupId: { [x: string]: unknown } } }
+            input: { json: { groupId: any } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -8549,7 +8344,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { json: { groupId: { [x: string]: unknown } } }
+            input: { json: { groupId: any } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -8561,41 +8356,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                ids?: string[] | undefined
-                name?: string | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                isDeleted?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                ids?: unknown
+                name?: string
+                modifiedSince?: string
+                createdSince?: string
+                isDeleted?: string
               }
             }
-            output: {
-              categories: {
-                createdAt: string
-                id: string
-                isDeleted: boolean
-                modifiedAt: string
-                name: string
-                url?: string | undefined
-              }[]
-              count: bigint
-            }
+            output: { categories: GetCategoryDetails[]; count: bigint }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                ids?: string[] | undefined
-                name?: string | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                isDeleted?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                ids?: unknown
+                name?: string
+                modifiedSince?: string
+                createdSince?: string
+                isDeleted?: string
               }
             }
             output: {
@@ -8645,27 +8430,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                deletedAt?: string | undefined
+                deletedAt?: string
                 id: string
-                isDeleted?: boolean | undefined
-                name?: string | undefined
-                updateEnabled?: boolean | undefined
-                url?: string | undefined
+                isDeleted?: boolean
+                name?: string
+                updateEnabled?: boolean
+                url?: string
               }
             }
-            output: { id?: string | undefined }
+            output: { id?: string }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: {
               json: {
-                deletedAt?: string | undefined
+                deletedAt?: string
                 id: string
-                isDeleted?: boolean | undefined
-                name?: string | undefined
-                updateEnabled?: boolean | undefined
-                url?: string | undefined
+                isDeleted?: boolean
+                name?: string
+                updateEnabled?: boolean
+                url?: string
               }
             }
             output: {}
@@ -8675,12 +8460,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                deletedAt?: string | undefined
+                deletedAt?: string
                 id: string
-                isDeleted?: boolean | undefined
-                name?: string | undefined
-                updateEnabled?: boolean | undefined
-                url?: string | undefined
+                isDeleted?: boolean
+                name?: string
+                updateEnabled?: boolean
+                url?: string
               }
             }
             output: {
@@ -8734,16 +8519,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 categories: {
-                  deletedAt?: string | undefined
+                  deletedAt?: string
                   id: string
-                  isDeleted?: boolean | undefined
-                  name?: string | undefined
-                  url?: string | undefined
+                  isDeleted?: boolean
+                  name?: string
+                  url?: string
                 }[]
-                updateEnabled?: boolean | undefined
+                updateEnabled?: boolean
               }
             }
-            output: { createdCount?: bigint | undefined; updatedCount?: bigint | undefined }
+            output: { createdCount?: bigint; updatedCount?: bigint }
             outputFormat: 'json'
             status: 201
           }
@@ -8751,13 +8536,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 categories: {
-                  deletedAt?: string | undefined
+                  deletedAt?: string
                   id: string
-                  isDeleted?: boolean | undefined
-                  name?: string | undefined
-                  url?: string | undefined
+                  isDeleted?: boolean
+                  name?: string
+                  url?: string
                 }[]
-                updateEnabled?: boolean | undefined
+                updateEnabled?: boolean
               }
             }
             output: {
@@ -8910,10 +8695,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: 'createdAt' | 'remainingCoupons' | 'expirationDate' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: 'createdAt' | 'remainingCoupons' | 'expirationDate'
               }
             }
             output: GetCouponCollection
@@ -8923,10 +8708,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: 'createdAt' | 'remainingCoupons' | 'expirationDate' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: 'createdAt' | 'remainingCoupons' | 'expirationDate'
               }
             }
             output: {
@@ -8975,10 +8760,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: 'createdAt' | 'remainingCoupons' | 'expirationDate' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: 'createdAt' | 'remainingCoupons' | 'expirationDate'
               }
             }
             output: {
@@ -9029,10 +8814,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 defaultCoupon: string
-                expirationDate?: string | undefined
+                expirationDate?: string
                 name: string
-                remainingCouponsAlert?: number | undefined
-                remainingDaysAlert?: number | undefined
+                remainingCouponsAlert?: number
+                remainingDaysAlert?: number
               }
             }
             output: { id: string }
@@ -9043,10 +8828,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 defaultCoupon: string
-                expirationDate?: string | undefined
+                expirationDate?: string
                 name: string
-                remainingCouponsAlert?: number | undefined
-                remainingDaysAlert?: number | undefined
+                remainingCouponsAlert?: number
+                remainingDaysAlert?: number
               }
             }
             output: {
@@ -9096,10 +8881,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 defaultCoupon: string
-                expirationDate?: string | undefined
+                expirationDate?: string
                 name: string
-                remainingCouponsAlert?: number | undefined
-                remainingDaysAlert?: number | undefined
+                remainingCouponsAlert?: number
+                remainingDaysAlert?: number
               }
             }
             output: {
@@ -9255,10 +9040,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                defaultCoupon?: string | undefined
-                expirationDate?: string | undefined
-                remainingCouponsAlert?: number | undefined
-                remainingDaysAlert?: number | undefined
+                defaultCoupon?: string
+                expirationDate?: string
+                remainingCouponsAlert?: number
+                remainingDaysAlert?: number
               }
             }
             output: { defaultCoupon: string; id: string; name: string }
@@ -9268,10 +9053,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                defaultCoupon?: string | undefined
-                expirationDate?: string | undefined
-                remainingCouponsAlert?: number | undefined
-                remainingDaysAlert?: number | undefined
+                defaultCoupon?: string
+                expirationDate?: string
+                remainingCouponsAlert?: number
+                remainingDaysAlert?: number
               }
             }
             output: {
@@ -9320,10 +9105,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                defaultCoupon?: string | undefined
-                expirationDate?: string | undefined
-                remainingCouponsAlert?: number | undefined
-                remainingDaysAlert?: number | undefined
+                defaultCoupon?: string
+                expirationDate?: string
+                remainingCouponsAlert?: number
+                remainingDaysAlert?: number
               }
             }
             output: {
@@ -9577,12 +9362,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                periodFrom?: string | undefined
-                periodTo?: string | undefined
-                'emailCampaignId[]'?: string[] | undefined
-                'smsCampaignId[]'?: string[] | undefined
-                'automationWorkflowEmailId[]'?: string[] | undefined
-                'automationWorkflowSmsId[]'?: string[] | undefined
+                periodFrom?: string
+                periodTo?: string
+                'emailCampaignId[]'?: unknown
+                'smsCampaignId[]'?: unknown
+                'automationWorkflowEmailId[]'?: unknown
+                'automationWorkflowSmsId[]'?: unknown
               }
             }
             output: {
@@ -9595,12 +9380,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                periodFrom?: string | undefined
-                periodTo?: string | undefined
-                'emailCampaignId[]'?: string[] | undefined
-                'smsCampaignId[]'?: string[] | undefined
-                'automationWorkflowEmailId[]'?: string[] | undefined
-                'automationWorkflowSmsId[]'?: string[] | undefined
+                periodFrom?: string
+                periodTo?: string
+                'emailCampaignId[]'?: unknown
+                'smsCampaignId[]'?: unknown
+                'automationWorkflowEmailId[]'?: unknown
+                'automationWorkflowSmsId[]'?: unknown
               }
             }
             output: {
@@ -9661,18 +9446,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 conversionSourceId: string
               }
             }
-            output: {
-              averageBasket: number
-              conversionSource:
-                | 'email_campaign'
-                | 'sms_campaign'
-                | 'automation_workflow_email'
-                | 'automation_workflow_sms'
-              id: number
-              ordersCount: number
-              revenue: number
-              newCustomersCount: number
-            }
+            output: ConversionSourceMetrics & { newCustomersCount: number }
             outputFormat: 'json'
             status: 200
           }
@@ -9748,13 +9522,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               products: {
                 id: string
-                imageUrl?: string | undefined
-                name?: string | undefined
-                ordersCount?: number | undefined
-                price?: number | undefined
-                revenue?: number | undefined
-                sku?: string | undefined
-                url?: string | undefined
+                imageUrl?: string
+                name?: string
+                ordersCount?: number
+                price?: number
+                revenue?: number
+                sku?: string
+                url?: string
               }[]
             }
             outputFormat: 'json'
@@ -10026,12 +9800,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                secondarySortByModifiedAt?: boolean | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                secondarySortByModifiedAt?: string
+                modifiedSince?: string
+                createdSince?: string
               }
             }
             output: {}
@@ -10041,12 +9815,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                secondarySortByModifiedAt?: boolean | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                secondarySortByModifiedAt?: string
+                modifiedSince?: string
+                createdSince?: string
               }
             }
             output: {
@@ -10147,25 +9921,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orders/status/batch': {
       $post:
         | {
-            input: {
-              json: {
-                historical?: boolean | undefined
-                notifyUrl?: string | undefined
-                orders: Order[]
-              }
-            }
-            output: { batchId: number; count?: bigint | undefined }
+            input: { json: { historical?: boolean; notifyUrl?: string; orders: Order[] } }
+            output: { batchId: number; count?: bigint }
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: {
-              json: {
-                historical?: boolean | undefined
-                notifyUrl?: string | undefined
-                orders: Order[]
-              }
-            }
+            input: { json: { historical?: boolean; notifyUrl?: string; orders: Order[] } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -10217,14 +9979,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 cart: Cart
-                configuration?: Configuration | undefined
+                configuration?: Configuration
                 contactId: bigint
-                description?: string | undefined
-                notification?: Notification | undefined
+                description?: string
+                notification?: Notification
                 reference: string
               }
             }
-            output: { id: bigint; url?: string | undefined }
+            output: { id: bigint; url?: string }
             outputFormat: 'json'
             status: 201
           }
@@ -10232,10 +9994,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 cart: Cart
-                configuration?: Configuration | undefined
+                configuration?: Configuration
                 contactId: bigint
-                description?: string | undefined
-                notification?: Notification | undefined
+                description?: string
+                notification?: Notification
                 reference: string
               }
             }
@@ -10286,10 +10048,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 cart: Cart
-                configuration?: Configuration | undefined
+                configuration?: Configuration
                 contactId: bigint
-                description?: string | undefined
-                notification?: Notification | undefined
+                description?: string
+                notification?: Notification
                 reference: string
               }
             }
@@ -10340,10 +10102,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 cart: Cart
-                configuration?: Configuration | undefined
+                configuration?: Configuration
                 contactId: bigint
-                description?: string | undefined
-                notification?: Notification | undefined
+                description?: string
+                notification?: Notification
                 reference: string
               }
             }
@@ -10418,10 +10180,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id: string } }
             output: {
               cart: Cart
-              configuration?: Configuration | undefined
-              contactId?: bigint | undefined
+              configuration?: Configuration
+              contactId?: bigint
               notification: Notification
-              numberOfRemindersSent?: bigint | undefined
+              numberOfRemindersSent?: bigint
               reference: string
               status: 'created' | 'sent' | 'reminderSent' | 'paid'
             }
@@ -10537,84 +10299,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                ids?: string[] | undefined
-                search?: string | undefined
-                name?: string | undefined
-                'price[lte]'?: number | undefined
-                'price[gte]'?: number | undefined
-                'price[lt]'?: number | undefined
-                'price[gt]'?: number | undefined
-                'price[eq]'?: number | undefined
-                'price[ne]'?: number | undefined
-                'alternativePrice[lte]'?: number | undefined
-                'alternativePrice[gte]'?: number | undefined
-                'alternativePrice[lt]'?: number | undefined
-                'alternativePrice[gt]'?: number | undefined
-                'alternativePrice[eq]'?: number | undefined
-                'alternativePrice[ne]'?: number | undefined
-                categories?: string[] | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                sortByField?: 'created_at' | 'name' | 'price' | 'id' | undefined
-                isDeleted?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                ids?: unknown
+                search?: string
+                name?: string
+                'price[lte]'?: unknown
+                'price[gte]'?: unknown
+                'price[lt]'?: unknown
+                'price[gt]'?: unknown
+                'price[eq]'?: unknown
+                'price[ne]'?: unknown
+                'alternativePrice[lte]'?: unknown
+                'alternativePrice[gte]'?: unknown
+                'alternativePrice[lt]'?: unknown
+                'alternativePrice[gt]'?: unknown
+                'alternativePrice[eq]'?: unknown
+                'alternativePrice[ne]'?: unknown
+                categories?: unknown
+                modifiedSince?: string
+                createdSince?: string
+                sortByField?: 'created_at' | 'name' | 'price' | 'id'
+                isDeleted?: string
               }
             }
-            output: {
-              count: bigint
-              products: {
-                brand?: string | undefined
-                categories?: string[] | undefined
-                createdAt: string
-                description?: string | undefined
-                id: string
-                imageUrl?: string | undefined
-                isDeleted?: boolean | undefined
-                metaInfo?: { [x: string]: unknown } | undefined
-                modifiedAt: string
-                name: string
-                parentId?: string | undefined
-                price?: number | undefined
-                alternativePrice?: number | undefined
-                s3Original?: string | undefined
-                s3ThumbAnalytics: string
-                s3ThumbEditor: string
-                sku?: string | undefined
-                stock?: number | undefined
-                url?: string | undefined
-              }[]
-            }
+            output: { count: bigint; products: GetProductDetails[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                ids?: string[] | undefined
-                search?: string | undefined
-                name?: string | undefined
-                'price[lte]'?: number | undefined
-                'price[gte]'?: number | undefined
-                'price[lt]'?: number | undefined
-                'price[gt]'?: number | undefined
-                'price[eq]'?: number | undefined
-                'price[ne]'?: number | undefined
-                'alternativePrice[lte]'?: number | undefined
-                'alternativePrice[gte]'?: number | undefined
-                'alternativePrice[lt]'?: number | undefined
-                'alternativePrice[gt]'?: number | undefined
-                'alternativePrice[eq]'?: number | undefined
-                'alternativePrice[ne]'?: number | undefined
-                categories?: string[] | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                sortByField?: 'created_at' | 'name' | 'price' | 'id' | undefined
-                isDeleted?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                ids?: unknown
+                search?: string
+                name?: string
+                'price[lte]'?: unknown
+                'price[gte]'?: unknown
+                'price[lt]'?: unknown
+                'price[gt]'?: unknown
+                'price[eq]'?: unknown
+                'price[ne]'?: unknown
+                'alternativePrice[lte]'?: unknown
+                'alternativePrice[gte]'?: unknown
+                'alternativePrice[lt]'?: unknown
+                'alternativePrice[gt]'?: unknown
+                'alternativePrice[eq]'?: unknown
+                'alternativePrice[ne]'?: unknown
+                categories?: unknown
+                modifiedSince?: string
+                createdSince?: string
+                sortByField?: 'created_at' | 'name' | 'price' | 'id'
+                isDeleted?: string
               }
             }
             output: {
@@ -10664,47 +10403,47 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                brand?: string | undefined
-                categories?: string[] | undefined
-                deletedAt?: string | undefined
-                description?: string | undefined
+                brand?: string
+                categories?: string[]
+                deletedAt?: string
+                description?: string
                 id: string
-                imageUrl?: string | undefined
-                isDeleted?: boolean | undefined
-                metaInfo?: { [x: string]: string | number } | undefined
+                imageUrl?: string
+                isDeleted?: boolean
+                metaInfo?: { [key: string]: string | number }
                 name: string
-                parentId?: string | undefined
-                price?: number | undefined
-                alternativePrice?: number | undefined
-                sku?: string | undefined
-                stock?: number | undefined
-                updateEnabled?: boolean | undefined
-                url?: string | undefined
+                parentId?: string
+                price?: number
+                alternativePrice?: number
+                sku?: string
+                stock?: number
+                updateEnabled?: boolean
+                url?: string
               }
             }
-            output: { id?: string | undefined }
+            output: { id?: string }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: {
               json: {
-                brand?: string | undefined
-                categories?: string[] | undefined
-                deletedAt?: string | undefined
-                description?: string | undefined
+                brand?: string
+                categories?: string[]
+                deletedAt?: string
+                description?: string
                 id: string
-                imageUrl?: string | undefined
-                isDeleted?: boolean | undefined
-                metaInfo?: { [x: string]: string | number } | undefined
+                imageUrl?: string
+                isDeleted?: boolean
+                metaInfo?: { [key: string]: string | number }
                 name: string
-                parentId?: string | undefined
-                price?: number | undefined
-                alternativePrice?: number | undefined
-                sku?: string | undefined
-                stock?: number | undefined
-                updateEnabled?: boolean | undefined
-                url?: string | undefined
+                parentId?: string
+                price?: number
+                alternativePrice?: number
+                sku?: string
+                stock?: number
+                updateEnabled?: boolean
+                url?: string
               }
             }
             output: {}
@@ -10714,22 +10453,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                brand?: string | undefined
-                categories?: string[] | undefined
-                deletedAt?: string | undefined
-                description?: string | undefined
+                brand?: string
+                categories?: string[]
+                deletedAt?: string
+                description?: string
                 id: string
-                imageUrl?: string | undefined
-                isDeleted?: boolean | undefined
-                metaInfo?: { [x: string]: string | number } | undefined
+                imageUrl?: string
+                isDeleted?: boolean
+                metaInfo?: { [key: string]: string | number }
                 name: string
-                parentId?: string | undefined
-                price?: number | undefined
-                alternativePrice?: number | undefined
-                sku?: string | undefined
-                stock?: number | undefined
-                updateEnabled?: boolean | undefined
-                url?: string | undefined
+                parentId?: string
+                price?: number
+                alternativePrice?: number
+                sku?: string
+                stock?: number
+                updateEnabled?: boolean
+                url?: string
               }
             }
             output: {
@@ -10783,26 +10522,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 products: {
-                  brand?: string | undefined
-                  categories?: string[] | undefined
-                  deletedAt?: string | undefined
-                  description?: string | undefined
+                  brand?: string
+                  categories?: string[]
+                  deletedAt?: string
+                  description?: string
                   id: string
-                  imageUrl?: string | undefined
-                  isDeleted?: boolean | undefined
-                  metaInfo?: { [x: string]: string | number } | undefined
+                  imageUrl?: string
+                  isDeleted?: boolean
+                  metaInfo?: { [key: string]: string | number }
                   name: string
-                  parentId?: string | undefined
-                  price?: number | undefined
-                  alternativePrice?: number | undefined
-                  sku?: string | undefined
-                  stock?: number | undefined
-                  url?: string | undefined
+                  parentId?: string
+                  price?: number
+                  alternativePrice?: number
+                  sku?: string
+                  stock?: number
+                  url?: string
                 }[]
-                updateEnabled?: boolean | undefined
+                updateEnabled?: boolean
               }
             }
-            output: { createdCount?: bigint | undefined; updatedCount?: bigint | undefined }
+            output: { createdCount?: bigint; updatedCount?: bigint }
             outputFormat: 'json'
             status: 201
           }
@@ -10810,23 +10549,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 products: {
-                  brand?: string | undefined
-                  categories?: string[] | undefined
-                  deletedAt?: string | undefined
-                  description?: string | undefined
+                  brand?: string
+                  categories?: string[]
+                  deletedAt?: string
+                  description?: string
                   id: string
-                  imageUrl?: string | undefined
-                  isDeleted?: boolean | undefined
-                  metaInfo?: { [x: string]: string | number } | undefined
+                  imageUrl?: string
+                  isDeleted?: boolean
+                  metaInfo?: { [key: string]: string | number }
                   name: string
-                  parentId?: string | undefined
-                  price?: number | undefined
-                  alternativePrice?: number | undefined
-                  sku?: string | undefined
-                  stock?: number | undefined
-                  url?: string | undefined
+                  parentId?: string
+                  price?: number
+                  alternativePrice?: number
+                  sku?: string
+                  stock?: number
+                  url?: string
                 }[]
-                updateEnabled?: boolean | undefined
+                updateEnabled?: boolean
               }
             }
             output: {
@@ -10939,15 +10678,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { id: string; type: 'back_in_stock' } } & {
-              json: {
-                contactIdentifiers?:
-                  | {
-                      email?: string | undefined
-                      ext_id?: string | undefined
-                      sms?: string | undefined
-                    }
-                  | undefined
-              }
+              json: { contactIdentifiers?: { email?: string; ext_id?: string; sms?: string } }
             }
             output: {}
             outputFormat: string
@@ -10955,15 +10686,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; type: 'back_in_stock' } } & {
-              json: {
-                contactIdentifiers?:
-                  | {
-                      email?: string | undefined
-                      ext_id?: string | undefined
-                      sms?: string | undefined
-                    }
-                  | undefined
-              }
+              json: { contactIdentifiers?: { email?: string; ext_id?: string; sms?: string } }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -10971,15 +10694,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; type: 'back_in_stock' } } & {
-              json: {
-                contactIdentifiers?:
-                  | {
-                      email?: string | undefined
-                      ext_id?: string | undefined
-                      sms?: string | undefined
-                    }
-                  | undefined
-              }
+              json: { contactIdentifiers?: { email?: string; ext_id?: string; sms?: string } }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -10987,15 +10702,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; type: 'back_in_stock' } } & {
-              json: {
-                contactIdentifiers?:
-                  | {
-                      email?: string | undefined
-                      ext_id?: string | undefined
-                      sms?: string | undefined
-                    }
-                  | undefined
-              }
+              json: { contactIdentifiers?: { email?: string; ext_id?: string; sms?: string } }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -11003,15 +10710,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string; type: 'back_in_stock' } } & {
-              json: {
-                contactIdentifiers?:
-                  | {
-                      email?: string | undefined
-                      ext_id?: string | undefined
-                      sms?: string | undefined
-                    }
-                  | undefined
-              }
+              json: { contactIdentifiers?: { email?: string; ext_id?: string; sms?: string } }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -11024,13 +10723,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                contact_id?: bigint[] | undefined
-                event_name?: string[] | undefined
-                object_type?: string[] | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                contact_id?: unknown
+                event_name?: unknown
+                object_type?: unknown
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: GetEventsList
@@ -11040,13 +10739,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                contact_id?: bigint[] | undefined
-                event_name?: string[] | undefined
-                object_type?: string[] | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                contact_id?: unknown
+                event_name?: unknown
+                object_type?: unknown
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -11095,13 +10794,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                contact_id?: bigint[] | undefined
-                event_name?: string[] | undefined
-                object_type?: string[] | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                contact_id?: unknown
+                event_name?: unknown
+                object_type?: unknown
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -11150,13 +10849,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                contact_id?: bigint[] | undefined
-                event_name?: string[] | undefined
-                object_type?: string[] | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                contact_id?: unknown
+                event_name?: unknown
+                object_type?: unknown
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -11206,35 +10905,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                contact_properties?: { [x: string]: string | number | boolean } | undefined
-                event_date?: string | undefined
+                contact_properties?: { [key: string]: string | number | boolean }
+                event_date?: string
                 event_name: string
-                event_properties?:
-                  | {
-                      [x: string]:
-                        | string
-                        | number
-                        | boolean
-                        | { [x: string]: unknown }
-                        | { [x: string]: unknown }[]
-                    }
-                  | undefined
-                identifiers: {
-                  contact_id?: bigint | undefined
-                  email_id?: string | undefined
-                  ext_id?: string | undefined
-                  landline_number_id?: string | undefined
-                  phone_id?: string | undefined
-                  whatsapp_id?: string | undefined
+                event_properties?: {
+                  [key: string]: string | number | boolean | { [key: string]: unknown } | any[]
                 }
-                object?:
-                  | {
-                      identifiers?:
-                        | { ext_id?: string | undefined; id?: string | undefined }
-                        | undefined
-                      type?: string | undefined
-                    }
-                  | undefined
+                identifiers: {
+                  contact_id?: bigint
+                  email_id?: string
+                  ext_id?: string
+                  landline_number_id?: string
+                  phone_id?: string
+                  whatsapp_id?: string
+                }
+                object?: { identifiers?: { ext_id?: string; id?: string }; type?: string }
               }
             }
             output: {}
@@ -11244,35 +10929,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                contact_properties?: { [x: string]: string | number | boolean } | undefined
-                event_date?: string | undefined
+                contact_properties?: { [key: string]: string | number | boolean }
+                event_date?: string
                 event_name: string
-                event_properties?:
-                  | {
-                      [x: string]:
-                        | string
-                        | number
-                        | boolean
-                        | { [x: string]: unknown }
-                        | { [x: string]: unknown }[]
-                    }
-                  | undefined
-                identifiers: {
-                  contact_id?: bigint | undefined
-                  email_id?: string | undefined
-                  ext_id?: string | undefined
-                  landline_number_id?: string | undefined
-                  phone_id?: string | undefined
-                  whatsapp_id?: string | undefined
+                event_properties?: {
+                  [key: string]: string | number | boolean | { [key: string]: unknown } | any[]
                 }
-                object?:
-                  | {
-                      identifiers?:
-                        | { ext_id?: string | undefined; id?: string | undefined }
-                        | undefined
-                      type?: string | undefined
-                    }
-                  | undefined
+                identifiers: {
+                  contact_id?: bigint
+                  email_id?: string
+                  ext_id?: string
+                  landline_number_id?: string
+                  phone_id?: string
+                  whatsapp_id?: string
+                }
+                object?: { identifiers?: { ext_id?: string; id?: string }; type?: string }
               }
             }
             output: {
@@ -11321,35 +10992,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                contact_properties?: { [x: string]: string | number | boolean } | undefined
-                event_date?: string | undefined
+                contact_properties?: { [key: string]: string | number | boolean }
+                event_date?: string
                 event_name: string
-                event_properties?:
-                  | {
-                      [x: string]:
-                        | string
-                        | number
-                        | boolean
-                        | { [x: string]: unknown }
-                        | { [x: string]: unknown }[]
-                    }
-                  | undefined
-                identifiers: {
-                  contact_id?: bigint | undefined
-                  email_id?: string | undefined
-                  ext_id?: string | undefined
-                  landline_number_id?: string | undefined
-                  phone_id?: string | undefined
-                  whatsapp_id?: string | undefined
+                event_properties?: {
+                  [key: string]: string | number | boolean | { [key: string]: unknown } | any[]
                 }
-                object?:
-                  | {
-                      identifiers?:
-                        | { ext_id?: string | undefined; id?: string | undefined }
-                        | undefined
-                      type?: string | undefined
-                    }
-                  | undefined
+                identifiers: {
+                  contact_id?: bigint
+                  email_id?: string
+                  ext_id?: string
+                  landline_number_id?: string
+                  phone_id?: string
+                  whatsapp_id?: string
+                }
+                object?: { identifiers?: { ext_id?: string; id?: string }; type?: string }
               }
             }
             output: {
@@ -11403,34 +11060,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 events: {
-                  contact_properties?: { [x: string]: string | number } | undefined
-                  event_date?: string | undefined
+                  contact_properties?: { [key: string]: string | number }
+                  event_date?: string
                   event_name: string
-                  event_properties?:
-                    | {
-                        [x: string]:
-                          | string
-                          | number
-                          | { [x: string]: unknown }
-                          | { [x: string]: unknown }[]
-                      }
-                    | undefined
-                  identifiers: {
-                    contact_id?: bigint | undefined
-                    email_id?: string | undefined
-                    ext_id?: string | undefined
-                    landline_number_id?: string | undefined
-                    phone_id?: string | undefined
-                    whatsapp_id?: string | undefined
+                  event_properties?: {
+                    [key: string]: string | number | { [key: string]: unknown } | any[]
                   }
-                  object?:
-                    | {
-                        identifiers?:
-                          | { ext_id?: string | undefined; id?: string | undefined }
-                          | undefined
-                        type?: string | undefined
-                      }
-                    | undefined
+                  identifiers: {
+                    contact_id?: bigint
+                    email_id?: string
+                    ext_id?: string
+                    landline_number_id?: string
+                    phone_id?: string
+                    whatsapp_id?: string
+                  }
+                  object?: { identifiers?: { ext_id?: string; id?: string }; type?: string }
                 }[]
               }
             }
@@ -11442,34 +11086,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 events: {
-                  contact_properties?: { [x: string]: string | number } | undefined
-                  event_date?: string | undefined
+                  contact_properties?: { [key: string]: string | number }
+                  event_date?: string
                   event_name: string
-                  event_properties?:
-                    | {
-                        [x: string]:
-                          | string
-                          | number
-                          | { [x: string]: unknown }
-                          | { [x: string]: unknown }[]
-                      }
-                    | undefined
-                  identifiers: {
-                    contact_id?: bigint | undefined
-                    email_id?: string | undefined
-                    ext_id?: string | undefined
-                    landline_number_id?: string | undefined
-                    phone_id?: string | undefined
-                    whatsapp_id?: string | undefined
+                  event_properties?: {
+                    [key: string]: string | number | { [key: string]: unknown } | any[]
                   }
-                  object?:
-                    | {
-                        identifiers?:
-                          | { ext_id?: string | undefined; id?: string | undefined }
-                          | undefined
-                        type?: string | undefined
-                      }
-                    | undefined
+                  identifiers: {
+                    contact_id?: bigint
+                    email_id?: string
+                    ext_id?: string
+                    landline_number_id?: string
+                    phone_id?: string
+                    whatsapp_id?: string
+                  }
+                  object?: { identifiers?: { ext_id?: string; id?: string }; type?: string }
                 }[]
               }
             }
@@ -11481,34 +11112,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 events: {
-                  contact_properties?: { [x: string]: string | number } | undefined
-                  event_date?: string | undefined
+                  contact_properties?: { [key: string]: string | number }
+                  event_date?: string
                   event_name: string
-                  event_properties?:
-                    | {
-                        [x: string]:
-                          | string
-                          | number
-                          | { [x: string]: unknown }
-                          | { [x: string]: unknown }[]
-                      }
-                    | undefined
-                  identifiers: {
-                    contact_id?: bigint | undefined
-                    email_id?: string | undefined
-                    ext_id?: string | undefined
-                    landline_number_id?: string | undefined
-                    phone_id?: string | undefined
-                    whatsapp_id?: string | undefined
+                  event_properties?: {
+                    [key: string]: string | number | { [key: string]: unknown } | any[]
                   }
-                  object?:
-                    | {
-                        identifiers?:
-                          | { ext_id?: string | undefined; id?: string | undefined }
-                          | undefined
-                        type?: string | undefined
-                      }
-                    | undefined
+                  identifiers: {
+                    contact_id?: bigint
+                    email_id?: string
+                    ext_id?: string
+                    landline_number_id?: string
+                    phone_id?: string
+                    whatsapp_id?: string
+                  }
+                  object?: { identifiers?: { ext_id?: string; id?: string }; type?: string }
                 }[]
               }
             }
@@ -11520,34 +11138,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 events: {
-                  contact_properties?: { [x: string]: string | number } | undefined
-                  event_date?: string | undefined
+                  contact_properties?: { [key: string]: string | number }
+                  event_date?: string
                   event_name: string
-                  event_properties?:
-                    | {
-                        [x: string]:
-                          | string
-                          | number
-                          | { [x: string]: unknown }
-                          | { [x: string]: unknown }[]
-                      }
-                    | undefined
-                  identifiers: {
-                    contact_id?: bigint | undefined
-                    email_id?: string | undefined
-                    ext_id?: string | undefined
-                    landline_number_id?: string | undefined
-                    phone_id?: string | undefined
-                    whatsapp_id?: string | undefined
+                  event_properties?: {
+                    [key: string]: string | number | { [key: string]: unknown } | any[]
                   }
-                  object?:
-                    | {
-                        identifiers?:
-                          | { ext_id?: string | undefined; id?: string | undefined }
-                          | undefined
-                        type?: string | undefined
-                      }
-                    | undefined
+                  identifiers: {
+                    contact_id?: bigint
+                    email_id?: string
+                    ext_id?: string
+                    landline_number_id?: string
+                    phone_id?: string
+                    whatsapp_id?: string
+                  }
+                  object?: { identifiers?: { ext_id?: string; id?: string }; type?: string }
                 }[]
               }
             }
@@ -11601,31 +11206,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sender?: string | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                sender?: string
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
-            output: {
-              events?:
-                | { date: string; recipient: string; sender: string; uuid: string }[]
-                | undefined
-            }
+            output: { events?: { date: string; recipient: string; sender: string; uuid: string }[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                sender?: string | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                sender?: string
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -11678,31 +11279,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uuid: string } }
             output: {
-              attachments?:
-                | {
-                    contentId?: string | undefined
-                    contentLength?: number | undefined
-                    contentType?: string | undefined
-                    name?: string | undefined
-                  }[]
-                | undefined
-              deliveredAt?: (string | null) | undefined
-              logs?:
-                | {
-                    date?: string | undefined
-                    type?:
-                      | 'received'
-                      | 'processed'
-                      | 'webhookFailed'
-                      | 'webhookDelivered'
-                      | undefined
-                  }[]
-                | undefined
-              messageId?: string | undefined
-              receivedAt?: string | undefined
-              recipient?: string | undefined
-              sender?: string | undefined
-              subject?: string | undefined
+              attachments?: {
+                contentId?: string
+                contentLength?: number
+                contentType?: string
+                name?: string
+              }[]
+              deliveredAt?: string | null
+              logs?: {
+                date?: string
+                type?: 'received' | 'processed' | 'webhookFailed' | 'webhookDelivered'
+              }[]
+              messageId?: string
+              receivedAt?: string
+              recipient?: string
+              sender?: string
+              subject?: string
             }
             outputFormat: 'json'
             status: 200
@@ -11764,8 +11356,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { downloadToken: string } }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -11826,28 +11418,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                includeInternal?: boolean | undefined
+                includeInternal?: string
               }
             }
             output: {
-              count?: bigint | undefined
-              loyaltyProgramId?: string | undefined
-              contactId?: bigint | undefined
-              balanceDefinitionId?: string | undefined
-              activeBalances?:
-                | {
-                    id?: string | undefined
-                    amount?: number | undefined
-                    createdAt?: string | undefined
-                    expiresAt?: string | undefined
-                  }[]
-                | undefined
+              count?: bigint
+              loyaltyProgramId?: string
+              contactId?: bigint
+              balanceDefinitionId?: string
+              activeBalances?: {
+                id?: string
+                amount?: number
+                createdAt?: string
+                expiresAt?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -11855,13 +11445,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                includeInternal?: boolean | undefined
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -11871,13 +11461,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                includeInternal?: boolean | undefined
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -11887,13 +11477,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                includeInternal?: boolean | undefined
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -11903,13 +11493,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                includeInternal?: boolean | undefined
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -11919,13 +11509,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                includeInternal?: boolean | undefined
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -11939,25 +11529,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
+                version?: 'active' | 'draft'
               }
             }
-            output: { items?: BalanceDefinition[] | undefined }
+            output: { items?: BalanceDefinition[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -11967,11 +11557,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -11981,11 +11571,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -11995,11 +11585,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -12009,11 +11599,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -12028,20 +11618,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12074,20 +11663,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12120,20 +11708,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12166,20 +11753,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12212,20 +11798,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12258,20 +11843,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12340,7 +11924,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { pid: string; bdid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: BalanceDefinition
             outputFormat: 'json'
@@ -12348,7 +11932,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12356,7 +11940,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12364,7 +11948,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12372,7 +11956,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12380,7 +11964,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12394,20 +11978,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12440,20 +12023,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12486,20 +12068,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12532,20 +12113,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12578,20 +12158,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12624,20 +12203,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12670,20 +12248,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'noModification'
                   | 'startOfPeriod'
                   | 'endOfPeriod'
-                  | undefined
-                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                balanceAvailabilityDurationValue?: number | undefined
-                balanceExpirationDate?: string | undefined
-                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial' | undefined
-                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural' | undefined
-                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural' | undefined
-                description?: string | undefined
-                imageRef?: string | undefined
-                maxAmount?: number | undefined
-                maxCreditAmountLimit?: number | undefined
-                maxDebitAmountLimit?: number | undefined
-                meta?: { isInternal?: boolean | undefined } | undefined
-                minAmount?: number | undefined
+                balanceAvailabilityDurationUnit?: 'day' | 'week' | 'month' | 'year'
+                balanceAvailabilityDurationValue?: number
+                balanceExpirationDate?: string
+                balanceOptionAmountOvertakingStrategy?: 'strict' | 'partial'
+                balanceOptionCreditRounding?: 'lower' | 'upper' | 'natural'
+                balanceOptionDebitRounding?: 'lower' | 'upper' | 'natural'
+                description?: string
+                imageRef?: string
+                maxAmount?: number
+                maxCreditAmountLimit?: number
+                maxDebitAmountLimit?: number
+                meta?: { isInternal?: boolean }
+                minAmount?: number
                 name: string
                 unit:
                   | 'POINTS'
@@ -12719,7 +12296,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12734,7 +12311,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12749,7 +12326,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12764,7 +12341,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12779,7 +12356,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12794,7 +12371,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12846,7 +12423,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { pid: string; bdid: string; blid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: BalanceLimit
             outputFormat: 'json'
@@ -12854,7 +12431,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string; blid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12862,7 +12439,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string; blid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12870,7 +12447,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string; blid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12878,7 +12455,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string; blid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12886,7 +12463,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; bdid: string; blid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -12899,7 +12476,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12914,7 +12491,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12929,7 +12506,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12944,7 +12521,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12959,7 +12536,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12974,7 +12551,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 constraintType: 'transaction' | 'amount'
                 durationUnit: 'day' | 'week' | 'month' | 'year'
                 durationValue: number
-                slidingSchedule?: boolean | undefined
+                slidingSchedule?: boolean
                 transactionType: 'credit' | 'debit'
                 value: number
               }
@@ -12990,26 +12567,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                includeInternal?: boolean | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'value' | undefined
+                includeInternal?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'value'
                 balanceDefinitionId: string
               }
             }
             output: {
-              balanceDefinitionId?: string | undefined
-              balances?:
-                | {
-                    contactId?: number | undefined
-                    loyaltySubscriptionId?: string | undefined
-                    updatedAt?: string | undefined
-                    value?: number | undefined
-                  }[]
-                | undefined
-              count?: number | undefined
-              loyaltyProgramId?: string | undefined
+              balanceDefinitionId?: string
+              balances?: {
+                contactId?: number
+                loyaltySubscriptionId?: string
+                updatedAt?: string
+                value?: number
+              }[]
+              count?: number
+              loyaltyProgramId?: string
             }
             outputFormat: 'json'
             status: 200
@@ -13017,11 +12592,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                includeInternal?: boolean | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'value' | undefined
+                includeInternal?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'value'
                 balanceDefinitionId: string
               }
             }
@@ -13032,11 +12607,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                includeInternal?: boolean | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'value' | undefined
+                includeInternal?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'value'
                 balanceDefinitionId: string
               }
             }
@@ -13047,11 +12622,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                includeInternal?: boolean | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'value' | undefined
+                includeInternal?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'value'
                 balanceDefinitionId: string
               }
             }
@@ -13062,11 +12637,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                includeInternal?: boolean | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'value' | undefined
+                includeInternal?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'value'
                 balanceDefinitionId: string
               }
             }
@@ -13077,11 +12652,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                includeInternal?: boolean | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'value' | undefined
+                includeInternal?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'value'
                 balanceDefinitionId: string
               }
             }
@@ -13100,23 +12675,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 balanceDefinitionId: string
                 contactId: number
                 dueAt: string
-                expiresAt?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
+                expiresAt?: string
+                meta?: { [key: string]: unknown }
                 source: 'engine' | 'user'
               }
             }
             output: {
               amount: number
-              balanceDefinitionId?: string | undefined
+              balanceDefinitionId?: string
               contactId: number
               createdAt: string
               dueAt: string
-              expiresAt?: string | undefined
-              id?: string | undefined
+              expiresAt?: string
+              id?: string
               loyaltyProgramId: string
-              meta?: { [x: string]: unknown } | undefined
-              processedAt?: string | undefined
-              transactionid?: string | undefined
+              meta?: { [key: string]: unknown }
+              processedAt?: string
+              transactionid?: string
               updatedAt: string
             }
             outputFormat: 'json'
@@ -13129,8 +12704,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 balanceDefinitionId: string
                 contactId: number
                 dueAt: string
-                expiresAt?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
+                expiresAt?: string
+                meta?: { [key: string]: unknown }
                 source: 'engine' | 'user'
               }
             }
@@ -13145,8 +12720,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 balanceDefinitionId: string
                 contactId: number
                 dueAt: string
-                expiresAt?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
+                expiresAt?: string
+                meta?: { [key: string]: unknown }
                 source: 'engine' | 'user'
               }
             }
@@ -13161,8 +12736,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 balanceDefinitionId: string
                 contactId: number
                 dueAt: string
-                expiresAt?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
+                expiresAt?: string
+                meta?: { [key: string]: unknown }
                 source: 'engine' | 'user'
               }
             }
@@ -13177,8 +12752,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 balanceDefinitionId: string
                 contactId: number
                 dueAt: string
-                expiresAt?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
+                expiresAt?: string
+                meta?: { [key: string]: unknown }
                 source: 'engine' | 'user'
               }
             }
@@ -13191,55 +12766,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/loyalty/balance/programs/:pid/subscriptions/:cid/balances': {
       $get:
         | {
-            input: { param: { cid: string; pid: string } } & {
-              query: { includeInternal?: boolean | undefined }
-            }
+            input: { param: { cid: string; pid: string } } & { query: { includeInternal?: string } }
             output: {
-              loyaltyProgramId?: string | undefined
-              contactId?: bigint | undefined
-              balance?:
-                | { balanceDefinitionId?: string | undefined; value?: number | undefined }[]
-                | undefined
+              loyaltyProgramId?: string
+              contactId?: bigint
+              balance?: { balanceDefinitionId?: string; value?: number }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { cid: string; pid: string } } & {
-              query: { includeInternal?: boolean | undefined }
-            }
+            input: { param: { cid: string; pid: string } } & { query: { includeInternal?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { cid: string; pid: string } } & {
-              query: { includeInternal?: boolean | undefined }
-            }
+            input: { param: { cid: string; pid: string } } & { query: { includeInternal?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { cid: string; pid: string } } & {
-              query: { includeInternal?: boolean | undefined }
-            }
+            input: { param: { cid: string; pid: string } } & { query: { includeInternal?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { cid: string; pid: string } } & {
-              query: { includeInternal?: boolean | undefined }
-            }
+            input: { param: { cid: string; pid: string } } & { query: { includeInternal?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { cid: string; pid: string } } & {
-              query: { includeInternal?: boolean | undefined }
-            }
+            input: { param: { cid: string; pid: string } } & { query: { includeInternal?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 500
@@ -13250,15 +12811,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: { balanceDefinitionId: string }
             }
             output: {
-              id?: string | undefined
-              amount?: number | undefined
-              loyaltyProgramId?: string | undefined
-              organizationId?: bigint | undefined
-              contactId?: bigint | undefined
-              balanceDefinitionId?: string | undefined
-              createdAt?: string | undefined
-              expiresAt?: string | undefined
-              consumedAt?: string | undefined
+              id?: string
+              amount?: number
+              loyaltyProgramId?: string
+              organizationId?: bigint
+              contactId?: bigint
+              balanceDefinitionId?: string
+              createdAt?: string
+              expiresAt?: string
+              consumedAt?: string
             }
             outputFormat: 'json'
             status: 200
@@ -13310,37 +12871,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired' | undefined
-                transactionType?: 'credit' | 'debit' | undefined
-                loyaltySubscriptionId?: string | undefined
+                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired'
+                transactionType?: 'credit' | 'debit'
+                loyaltySubscriptionId?: string
               }
             }
             output: {
-              balanceDefinitionId?: string | undefined
-              contactId?: number | undefined
-              count?: number | undefined
-              loyaltyProgramId?: string | undefined
-              transactionHistory?:
-                | {
-                    amount?: number | undefined
-                    transactionType?: 'credit' | 'debit' | undefined
-                    balanceExpirationDate?: string | undefined
-                    cancelledAt?: string | undefined
-                    completedAt?: string | undefined
-                    createdAt?: string | undefined
-                    id?: string | undefined
-                    meta?: { [x: string]: unknown } | undefined
-                    rejectReason?: string | undefined
-                    rejectedAt?: string | undefined
-                    status?: string | undefined
-                  }[]
-                | undefined
+              balanceDefinitionId?: string
+              contactId?: number
+              count?: number
+              loyaltyProgramId?: string
+              transactionHistory?: {
+                amount?: number
+                transactionType?: 'credit' | 'debit'
+                balanceExpirationDate?: string
+                cancelledAt?: string
+                completedAt?: string
+                createdAt?: string
+                id?: string
+                meta?: { [key: string]: unknown }
+                rejectReason?: string
+                rejectedAt?: string
+                status?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -13348,15 +12907,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired' | undefined
-                transactionType?: 'credit' | 'debit' | undefined
-                loyaltySubscriptionId?: string | undefined
+                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired'
+                transactionType?: 'credit' | 'debit'
+                loyaltySubscriptionId?: string
               }
             }
             output: ErrorModel
@@ -13366,15 +12925,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired' | undefined
-                transactionType?: 'credit' | 'debit' | undefined
-                loyaltySubscriptionId?: string | undefined
+                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired'
+                transactionType?: 'credit' | 'debit'
+                loyaltySubscriptionId?: string
               }
             }
             output: ErrorModel
@@ -13384,15 +12943,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired' | undefined
-                transactionType?: 'credit' | 'debit' | undefined
-                loyaltySubscriptionId?: string | undefined
+                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired'
+                transactionType?: 'credit' | 'debit'
+                loyaltySubscriptionId?: string
               }
             }
             output: ErrorModel
@@ -13402,15 +12961,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired' | undefined
-                transactionType?: 'credit' | 'debit' | undefined
-                loyaltySubscriptionId?: string | undefined
+                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired'
+                transactionType?: 'credit' | 'debit'
+                loyaltySubscriptionId?: string
               }
             }
             output: ErrorModel
@@ -13420,15 +12979,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sortField?: 'createdAt' | undefined
-                sort?: 'asc' | 'desc' | undefined
-                contactId: bigint
+                limit?: unknown
+                offset?: unknown
+                sortField?: 'createdAt'
+                sort?: 'asc' | 'desc'
+                contactId: unknown
                 balanceDefinitionId: string
-                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired' | undefined
-                transactionType?: 'credit' | 'debit' | undefined
-                loyaltySubscriptionId?: string | undefined
+                status?: 'draft' | 'completed' | 'rejected' | 'cancelled' | 'expired'
+                transactionType?: 'credit' | 'debit'
+                loyaltySubscriptionId?: string
               }
             }
             output: ErrorModel
@@ -13443,15 +13002,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 amount: number
-                transactionType?: 'credit' | 'debit' | undefined
+                transactionType?: 'credit' | 'debit'
                 balanceDefinitionId: string
-                contactId?: bigint | undefined
-                LoyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                ttl?: number | undefined
-                eventTime?: string | undefined
-                autoComplete?: boolean | undefined
-                balanceExpiryInMinutes?: number | undefined
+                contactId?: bigint
+                LoyaltySubscriptionId?: string
+                meta?: { [key: string]: unknown }
+                ttl?: number
+                eventTime?: string
+                autoComplete?: boolean
+                balanceExpiryInMinutes?: number
               }
             }
             output: Transaction
@@ -13462,15 +13021,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 amount: number
-                transactionType?: 'credit' | 'debit' | undefined
+                transactionType?: 'credit' | 'debit'
                 balanceDefinitionId: string
-                contactId?: bigint | undefined
-                LoyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                ttl?: number | undefined
-                eventTime?: string | undefined
-                autoComplete?: boolean | undefined
-                balanceExpiryInMinutes?: number | undefined
+                contactId?: bigint
+                LoyaltySubscriptionId?: string
+                meta?: { [key: string]: unknown }
+                ttl?: number
+                eventTime?: string
+                autoComplete?: boolean
+                balanceExpiryInMinutes?: number
               }
             }
             output: ErrorModel
@@ -13481,15 +13040,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 amount: number
-                transactionType?: 'credit' | 'debit' | undefined
+                transactionType?: 'credit' | 'debit'
                 balanceDefinitionId: string
-                contactId?: bigint | undefined
-                LoyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                ttl?: number | undefined
-                eventTime?: string | undefined
-                autoComplete?: boolean | undefined
-                balanceExpiryInMinutes?: number | undefined
+                contactId?: bigint
+                LoyaltySubscriptionId?: string
+                meta?: { [key: string]: unknown }
+                ttl?: number
+                eventTime?: string
+                autoComplete?: boolean
+                balanceExpiryInMinutes?: number
               }
             }
             output: ErrorModel
@@ -13500,15 +13059,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 amount: number
-                transactionType?: 'credit' | 'debit' | undefined
+                transactionType?: 'credit' | 'debit'
                 balanceDefinitionId: string
-                contactId?: bigint | undefined
-                LoyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                ttl?: number | undefined
-                eventTime?: string | undefined
-                autoComplete?: boolean | undefined
-                balanceExpiryInMinutes?: number | undefined
+                contactId?: bigint
+                LoyaltySubscriptionId?: string
+                meta?: { [key: string]: unknown }
+                ttl?: number
+                eventTime?: string
+                autoComplete?: boolean
+                balanceExpiryInMinutes?: number
               }
             }
             output: ErrorModel
@@ -13519,15 +13078,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 amount: number
-                transactionType?: 'credit' | 'debit' | undefined
+                transactionType?: 'credit' | 'debit'
                 balanceDefinitionId: string
-                contactId?: bigint | undefined
-                LoyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                ttl?: number | undefined
-                eventTime?: string | undefined
-                autoComplete?: boolean | undefined
-                balanceExpiryInMinutes?: number | undefined
+                contactId?: bigint
+                LoyaltySubscriptionId?: string
+                meta?: { [key: string]: unknown }
+                ttl?: number
+                eventTime?: string
+                autoComplete?: boolean
+                balanceExpiryInMinutes?: number
               }
             }
             output: ErrorModel
@@ -13538,15 +13097,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 amount: number
-                transactionType?: 'credit' | 'debit' | undefined
+                transactionType?: 'credit' | 'debit'
                 balanceDefinitionId: string
-                contactId?: bigint | undefined
-                LoyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                ttl?: number | undefined
-                eventTime?: string | undefined
-                autoComplete?: boolean | undefined
-                balanceExpiryInMinutes?: number | undefined
+                contactId?: bigint
+                LoyaltySubscriptionId?: string
+                meta?: { [key: string]: unknown }
+                ttl?: number
+                eventTime?: string
+                autoComplete?: boolean
+                balanceExpiryInMinutes?: number
               }
             }
             output: ErrorModel
@@ -13640,23 +13199,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort_field?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort_field?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
               }
             }
-            output: { items?: LoyaltyProgram[] | undefined }
+            output: { items?: LoyaltyProgram[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort_field?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort_field?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -13666,10 +13225,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort_field?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort_field?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -13679,10 +13238,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort_field?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort_field?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -13692,10 +13251,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort_field?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort_field?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -13705,10 +13264,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort_field?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort_field?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -13718,10 +13277,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort_field?: 'name' | 'created_at' | 'updated_at' | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                sort_field?: 'name' | 'created_at' | 'updated_at'
+                sort?: 'asc' | 'desc'
               }
             }
             output: ErrorModel
@@ -13732,9 +13291,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                description?: string | undefined
-                documentId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                description?: string
+                documentId?: string
+                meta?: { [key: string]: any }
                 name: string
               }
             }
@@ -13745,9 +13304,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                description?: string | undefined
-                documentId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                description?: string
+                documentId?: string
+                meta?: { [key: string]: any }
                 name: string
               }
             }
@@ -13758,9 +13317,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                description?: string | undefined
-                documentId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                description?: string
+                documentId?: string
+                meta?: { [key: string]: any }
                 name: string
               }
             }
@@ -13771,9 +13330,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                description?: string | undefined
-                documentId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                description?: string
+                documentId?: string
+                meta?: { [key: string]: any }
                 name: string
               }
             }
@@ -13784,9 +13343,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                description?: string | undefined
-                documentId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                description?: string
+                documentId?: string
+                meta?: { [key: string]: any }
                 name: string
               }
             }
@@ -13797,9 +13356,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                description?: string | undefined
-                documentId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                description?: string
+                documentId?: string
+                meta?: { [key: string]: any }
                 name: string
               }
             }
@@ -13882,11 +13441,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name?: string | undefined
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name?: string }
             }
             output: LoyaltyProgram
             outputFormat: 'json'
@@ -13894,11 +13449,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name?: string | undefined
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -13906,11 +13457,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name?: string | undefined
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -13918,11 +13465,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name?: string | undefined
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -13930,11 +13473,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name?: string | undefined
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -13942,11 +13481,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name?: string | undefined
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -13954,11 +13489,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name?: string | undefined
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -13967,11 +13498,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name: string
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name: string }
             }
             output: LoyaltyProgram
             outputFormat: 'json'
@@ -13979,11 +13506,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name: string
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -13991,11 +13514,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name: string
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -14003,11 +13522,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name: string
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -14015,11 +13530,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name: string
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -14027,11 +13538,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name: string
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -14039,11 +13546,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string } } & {
-              json: {
-                description?: string | undefined
-                meta?: { [x: string]: unknown } | undefined
-                name: string
-              }
+              json: { description?: string; meta?: { [key: string]: unknown }; name: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -14056,90 +13559,73 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                contactId?: string | undefined
-                params?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                includeInternal?: boolean | undefined
+                contactId?: string
+                params?: string
+                loyaltySubscriptionId?: string
+                includeInternal?: string
               }
             }
             output: {
-              balance?:
-                | {
-                    balances?:
-                      | {
-                          balanceDefinitionId?: string | undefined
-                          balanceDefinitionName?: string | undefined
-                          value?: number | undefined
-                        }[]
-                      | undefined
-                    contactId?: number | undefined
-                    loyaltyProgramId?: string | undefined
-                  }
-                | undefined
-              loyaltyProgramName?: string | undefined
-              members?:
-                | {
-                    createdAt?: string | undefined
-                    memberContactId?: number | undefined
-                    updatedAt?: string | undefined
-                  }[]
-                | undefined
-              membership?:
-                | {
-                    createdAt?: string | undefined
-                    loyaltySubscriptionId?: string | undefined
-                    updatedAt?: string | undefined
-                  }
-                | undefined
-              reward?:
-                | {
-                    code?: string | undefined
-                    contactId?: number | undefined
-                    createdAt?: string | undefined
-                    expirationDate?: string | undefined
-                    id?: string | undefined
-                    loyaltyProgramId?: string | undefined
-                    meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                    publicDescription?: string | undefined
-                    rewardId?: string | undefined
-                    rewardName?: string | undefined
-                    unit?:
-                      | 'PERCENT'
-                      | 'EUR'
-                      | 'USD'
-                      | 'MXN'
-                      | 'GBP'
-                      | 'INR'
-                      | 'CAD'
-                      | 'SGD'
-                      | 'RON'
-                      | 'JPY'
-                      | 'MYR'
-                      | 'CLP'
-                      | 'PEN'
-                      | 'MAD'
-                      | 'AUD'
-                      | 'CHF'
-                      | 'BRL'
-                      | undefined
-                    updatedAt?: string | undefined
-                    validFrom?: string | undefined
-                    value?: number | undefined
-                  }[]
-                | undefined
-              tier?:
-                | {
-                    contactId?: number | undefined
-                    createdAt?: string | undefined
-                    groupId?: string | undefined
-                    groupName?: string | undefined
-                    loyaltyProgramId?: string | undefined
-                    meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                    tierId?: string | undefined
-                    tierName?: string | undefined
-                    updatedAt?: string | undefined
-                  }[]
-                | undefined
+              balance?: {
+                balances?: {
+                  balanceDefinitionId?: string
+                  balanceDefinitionName?: string
+                  value?: number
+                }[]
+                contactId?: number
+                loyaltyProgramId?: string
+              }
+              loyaltyProgramName?: string
+              members?: { createdAt?: string; memberContactId?: number; updatedAt?: string }[]
+              membership?: {
+                createdAt?: string
+                loyaltySubscriptionId?: string
+                updatedAt?: string
+              }
+              reward?: {
+                code?: string
+                contactId?: number
+                createdAt?: string
+                expirationDate?: string
+                id?: string
+                loyaltyProgramId?: string
+                meta?: { [key: string]: any }
+                publicDescription?: string
+                rewardId?: string
+                rewardName?: string
+                unit?:
+                  | 'PERCENT'
+                  | 'EUR'
+                  | 'USD'
+                  | 'MXN'
+                  | 'GBP'
+                  | 'INR'
+                  | 'CAD'
+                  | 'SGD'
+                  | 'RON'
+                  | 'JPY'
+                  | 'MYR'
+                  | 'CLP'
+                  | 'PEN'
+                  | 'MAD'
+                  | 'AUD'
+                  | 'CHF'
+                  | 'BRL'
+                updatedAt?: string
+                validFrom?: string
+                value?: number
+              }[]
+              tier?: {
+                contactId?: number
+                createdAt?: string
+                groupId?: string
+                groupName?: string
+                loyaltyProgramId?: string
+                meta?: { [key: string]: any }
+                tierId?: string
+                tierName?: string
+                updatedAt?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -14147,10 +13633,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                contactId?: string | undefined
-                params?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                includeInternal?: boolean | undefined
+                contactId?: string
+                params?: string
+                loyaltySubscriptionId?: string
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -14160,10 +13646,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                contactId?: string | undefined
-                params?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                includeInternal?: boolean | undefined
+                contactId?: string
+                params?: string
+                loyaltySubscriptionId?: string
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -14173,10 +13659,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                contactId?: string | undefined
-                params?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                includeInternal?: boolean | undefined
+                contactId?: string
+                params?: string
+                loyaltySubscriptionId?: string
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -14186,10 +13672,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                contactId?: string | undefined
-                params?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                includeInternal?: boolean | undefined
+                contactId?: string
+                params?: string
+                loyaltySubscriptionId?: string
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -14199,10 +13685,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                contactId?: string | undefined
-                params?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                includeInternal?: boolean | undefined
+                contactId?: string
+                params?: string
+                loyaltySubscriptionId?: string
+                includeInternal?: string
               }
             }
             output: ErrorModel
@@ -14214,43 +13700,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/loyalty/config/programs/:pid/contact/:cid': {
       $delete:
         | {
-            input: { param: { pid: string; cid: number } }
+            input: { param: { pid: string; cid: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { pid: string; cid: number } }
+            input: { param: { pid: string; cid: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { pid: string; cid: number } }
+            input: { param: { pid: string; cid: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pid: string; cid: number } }
+            input: { param: { pid: string; cid: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { pid: string; cid: number } }
+            input: { param: { pid: string; cid: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { pid: string; cid: number } }
+            input: { param: { pid: string; cid: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { pid: string; cid: number } }
+            input: { param: { pid: string; cid: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 500
@@ -14340,17 +13826,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                contactId?: number | undefined
-                loyaltySubscriptionId?: string | undefined
+                contactId?: number
+                loyaltySubscriptionId?: string
                 memberContactIds: number[]
               }
             }
             output: {
-              organizationId?: bigint | undefined
-              ownerContactId?: bigint | undefined
-              memberContactIds?: bigint[] | undefined
-              createdAt?: string | undefined
-              updatedAt?: string | undefined
+              organizationId?: bigint
+              ownerContactId?: bigint
+              memberContactIds?: bigint[]
+              createdAt?: string
+              updatedAt?: string
             }
             outputFormat: 'json'
             status: 200
@@ -14358,8 +13844,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                contactId?: number | undefined
-                loyaltySubscriptionId?: string | undefined
+                contactId?: number
+                loyaltySubscriptionId?: string
                 memberContactIds: number[]
               }
             }
@@ -14370,8 +13856,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                contactId?: number | undefined
-                loyaltySubscriptionId?: string | undefined
+                contactId?: number
+                loyaltySubscriptionId?: string
                 memberContactIds: number[]
               }
             }
@@ -14382,8 +13868,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                contactId?: number | undefined
-                loyaltySubscriptionId?: string | undefined
+                contactId?: number
+                loyaltySubscriptionId?: string
                 memberContactIds: number[]
               }
             }
@@ -14394,8 +13880,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                contactId?: number | undefined
-                loyaltySubscriptionId?: string | undefined
+                contactId?: number
+                loyaltySubscriptionId?: string
                 memberContactIds: number[]
               }
             }
@@ -14406,8 +13892,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                contactId?: number | undefined
-                loyaltySubscriptionId?: string | undefined
+                contactId?: number
+                loyaltySubscriptionId?: string
                 memberContactIds: number[]
               }
             }
@@ -14418,8 +13904,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                contactId?: number | undefined
-                loyaltySubscriptionId?: string | undefined
+                contactId?: number
+                loyaltySubscriptionId?: string
                 memberContactIds: number[]
               }
             }
@@ -14435,20 +13921,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 contactId: bigint
-                loyaltySubscriptionId?: string | undefined
-                creationDate?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                loyaltySubscriptionId?: string
+                creationDate?: string
+                meta?: { [key: string]: any }
               }
             }
             output: {
-              organizationId?: bigint | undefined
-              loyaltyProgramId?: string | undefined
-              versionId?: number | undefined
-              contactId?: bigint | undefined
-              loyaltySubscriptionId?: string | undefined
-              meta?: { [x: string]: { [x: string]: unknown } } | undefined
-              createdAt?: string | undefined
-              updatedAt?: string | undefined
+              organizationId?: bigint
+              loyaltyProgramId?: string
+              versionId?: number
+              contactId?: bigint
+              loyaltySubscriptionId?: string
+              meta?: { [key: string]: any }
+              createdAt?: string
+              updatedAt?: string
             }
             outputFormat: 'json'
             status: 200
@@ -14457,9 +13943,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 contactId: bigint
-                loyaltySubscriptionId?: string | undefined
-                creationDate?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                loyaltySubscriptionId?: string
+                creationDate?: string
+                meta?: { [key: string]: any }
               }
             }
             output: ErrorModel
@@ -14470,9 +13956,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 contactId: bigint
-                loyaltySubscriptionId?: string | undefined
-                creationDate?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                loyaltySubscriptionId?: string
+                creationDate?: string
+                meta?: { [key: string]: any }
               }
             }
             output: ErrorModel
@@ -14483,9 +13969,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 contactId: bigint
-                loyaltySubscriptionId?: string | undefined
-                creationDate?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                loyaltySubscriptionId?: string
+                creationDate?: string
+                meta?: { [key: string]: any }
               }
             }
             output: ErrorModel
@@ -14496,9 +13982,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 contactId: bigint
-                loyaltySubscriptionId?: string | undefined
-                creationDate?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                loyaltySubscriptionId?: string
+                creationDate?: string
+                meta?: { [key: string]: any }
               }
             }
             output: ErrorModel
@@ -14509,9 +13995,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 contactId: bigint
-                loyaltySubscriptionId?: string | undefined
-                creationDate?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                loyaltySubscriptionId?: string
+                creationDate?: string
+                meta?: { [key: string]: any }
               }
             }
             output: ErrorModel
@@ -14522,9 +14008,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 contactId: bigint
-                loyaltySubscriptionId?: string | undefined
-                creationDate?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                loyaltySubscriptionId?: string
+                creationDate?: string
+                meta?: { [key: string]: any }
               }
             }
             output: ErrorModel
@@ -14537,7 +14023,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { pid: string; cpid: string } }
-            output: { count?: bigint | undefined }
+            output: { count?: bigint }
             outputFormat: 'json'
             status: 200
           }
@@ -14578,27 +14064,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                state?: string | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                state?: string
+                version?: 'active' | 'draft'
               }
             }
             output: {
-              items?:
-                | {
-                    createdAt?: string | undefined
-                    endDate?: string | undefined
-                    id?: string | undefined
-                    loyaltyProgramId?: string | undefined
-                    name?: string | undefined
-                    publicImage?: string | undefined
-                    startDate?: string | undefined
-                    state?: string | undefined
-                    updatedAt?: string | undefined
-                  }[]
-                | undefined
-              totalCount?: number | undefined
+              items?: {
+                createdAt?: string
+                endDate?: string
+                id?: string
+                loyaltyProgramId?: string
+                name?: string
+                publicImage?: string
+                startDate?: string
+                state?: string
+                updatedAt?: string
+              }[]
+              totalCount?: number
             }
             outputFormat: 'json'
             status: 200
@@ -14606,10 +14090,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                state?: string | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                state?: string
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -14619,10 +14103,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                state?: string | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                state?: string
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -14632,10 +14116,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                state?: string | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                state?: string
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -14645,10 +14129,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                state?: string | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                state?: string
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -14658,10 +14142,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                state?: string | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                state?: string
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -14671,10 +14155,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                state?: string | undefined
-                version?: 'active' | 'draft' | undefined
+                limit?: unknown
+                offset?: unknown
+                state?: string
+                version?: 'active' | 'draft'
               }
             }
             output: ErrorModel
@@ -14686,20 +14170,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 name: string
-                publicDescription?: string | undefined
-                publicImage?: string | undefined
-                publicName?: string | undefined
+                publicDescription?: string
+                publicImage?: string
+                publicName?: string
               }
             }
             output: {
-              id?: string | undefined
-              loyaltyProgramId?: string | undefined
-              name?: string | undefined
-              publicDescription?: string | undefined
-              publicImage?: string | undefined
-              publicName?: string | undefined
-              createdAt?: string | undefined
-              updatedAt?: string | undefined
+              id?: string
+              loyaltyProgramId?: string
+              name?: string
+              publicDescription?: string
+              publicImage?: string
+              publicName?: string
+              createdAt?: string
+              updatedAt?: string
             }
             outputFormat: 'json'
             status: 200
@@ -14708,9 +14192,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 name: string
-                publicDescription?: string | undefined
-                publicImage?: string | undefined
-                publicName?: string | undefined
+                publicDescription?: string
+                publicImage?: string
+                publicName?: string
               }
             }
             output: ErrorModel
@@ -14721,9 +14205,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 name: string
-                publicDescription?: string | undefined
-                publicImage?: string | undefined
-                publicName?: string | undefined
+                publicDescription?: string
+                publicImage?: string
+                publicName?: string
               }
             }
             output: ErrorModel
@@ -14734,9 +14218,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 name: string
-                publicDescription?: string | undefined
-                publicImage?: string | undefined
-                publicName?: string | undefined
+                publicDescription?: string
+                publicImage?: string
+                publicName?: string
               }
             }
             output: ErrorModel
@@ -14747,9 +14231,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pid: string } } & {
               json: {
                 name: string
-                publicDescription?: string | undefined
-                publicImage?: string | undefined
-                publicName?: string | undefined
+                publicDescription?: string
+                publicImage?: string
+                publicName?: string
               }
             }
             output: ErrorModel
@@ -14763,29 +14247,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                code?: string | undefined
-                contactId?: bigint | undefined
-                expirationDate?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                code?: string
+                contactId?: bigint
+                expirationDate?: string
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
                 rewardId: string
-                value?: number | undefined
-                validFrom?: string | undefined
+                value?: number
+                validFrom?: string
               }
             }
             output: {
-              code?: string | undefined
-              consumedAt?: string | undefined
-              contactId?: bigint | undefined
-              createdAt?: string | undefined
-              expirationDate?: string | undefined
-              id?: string | undefined
-              loyaltyProgramId?: string | undefined
-              meta?: { [x: string]: { [x: string]: unknown } } | undefined
-              rewardId?: string | undefined
-              updatedAt?: string | undefined
-              value?: number | undefined
-              validFrom?: string | undefined
+              code?: string
+              consumedAt?: string
+              contactId?: bigint
+              createdAt?: string
+              expirationDate?: string
+              id?: string
+              loyaltyProgramId?: string
+              meta?: { [key: string]: any }
+              rewardId?: string
+              updatedAt?: string
+              value?: number
+              validFrom?: string
             }
             outputFormat: 'json'
             status: 200
@@ -14793,14 +14277,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                code?: string | undefined
-                contactId?: bigint | undefined
-                expirationDate?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                code?: string
+                contactId?: bigint
+                expirationDate?: string
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
                 rewardId: string
-                value?: number | undefined
-                validFrom?: string | undefined
+                value?: number
+                validFrom?: string
               }
             }
             output: string
@@ -14810,14 +14294,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                code?: string | undefined
-                contactId?: bigint | undefined
-                expirationDate?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                code?: string
+                contactId?: bigint
+                expirationDate?: string
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
                 rewardId: string
-                value?: number | undefined
-                validFrom?: string | undefined
+                value?: number
+                validFrom?: string
               }
             }
             output: ErrorModel
@@ -14827,14 +14311,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                code?: string | undefined
-                contactId?: bigint | undefined
-                expirationDate?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                code?: string
+                contactId?: bigint
+                expirationDate?: string
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
                 rewardId: string
-                value?: number | undefined
-                validFrom?: string | undefined
+                value?: number
+                validFrom?: string
               }
             }
             output: ErrorModel
@@ -14844,14 +14328,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                code?: string | undefined
-                contactId?: bigint | undefined
-                expirationDate?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                code?: string
+                contactId?: bigint
+                expirationDate?: string
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
                 rewardId: string
-                value?: number | undefined
-                validFrom?: string | undefined
+                value?: number
+                validFrom?: string
               }
             }
             output: ErrorModel
@@ -14861,14 +14345,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                code?: string | undefined
-                contactId?: bigint | undefined
-                expirationDate?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                code?: string
+                contactId?: bigint
+                expirationDate?: string
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
                 rewardId: string
-                value?: number | undefined
-                validFrom?: string | undefined
+                value?: number
+                validFrom?: string
               }
             }
             output: ErrorModel
@@ -14878,14 +14362,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                code?: string | undefined
-                contactId?: bigint | undefined
-                expirationDate?: string | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
+                code?: string
+                contactId?: bigint
+                expirationDate?: string
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
                 rewardId: string
-                value?: number | undefined
-                validFrom?: string | undefined
+                value?: number
+                validFrom?: string
               }
             }
             output: ErrorModel
@@ -14899,53 +14383,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: Redeem
@@ -14955,53 +14428,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15011,53 +14473,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15067,53 +14518,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15123,53 +14563,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15179,53 +14608,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15235,53 +14653,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15291,53 +14698,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15347,53 +14743,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                order?:
-                  | {
-                      amount?: number | undefined
-                      billing?:
-                        | {
-                            address?: string | undefined
-                            city?: string | undefined
-                            countryCode?: string | undefined
-                            paymentMethod?: string | undefined
-                            phone?: bigint | undefined
-                            postCode?: bigint | undefined
-                            region?: string | undefined
-                          }
-                        | undefined
-                      contact_id?: bigint | undefined
-                      coupons?: string[] | undefined
-                      createdAt?: string | undefined
-                      email?: string | undefined
-                      id?: string | undefined
-                      identifiers?:
-                        | {
-                            ext_id?: string | undefined
-                            loyalty_subscription_id?: string | undefined
-                          }
-                        | undefined
-                      products?:
-                        | {
-                            category?: string[] | undefined
-                            price?: number | undefined
-                            productId?: string | undefined
-                            quantity?: number | undefined
-                            variantId?: string | undefined
-                          }[]
-                        | undefined
-                      status?: string | undefined
-                      storeId?: string | undefined
-                      updatedAt?: string | undefined
-                    }
-                  | undefined
-                rewardId?: string | undefined
-                ttl?: number | undefined
-                autoComplete?: boolean | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                meta?: { [key: string]: any }
+                order?: {
+                  amount?: number
+                  billing?: {
+                    address?: string
+                    city?: string
+                    countryCode?: string
+                    paymentMethod?: string
+                    phone?: bigint
+                    postCode?: bigint
+                    region?: string
+                  }
+                  contact_id?: bigint
+                  coupons?: string[]
+                  createdAt?: string
+                  email?: string
+                  id?: string
+                  identifiers?: { ext_id?: string; loyalty_subscription_id?: string }
+                  products?: {
+                    category?: string[]
+                    price?: number
+                    productId?: string
+                    quantity?: number
+                    variantId?: string
+                  }[]
+                  status?: string
+                  storeId?: string
+                  updatedAt?: string
+                }
+                rewardId?: string
+                ttl?: number
+                autoComplete?: boolean
               }
             }
             output: ErrorModel
@@ -15463,25 +14848,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/loyalty/offer/programs/:pid/rewards/revoke': {
       $delete:
         | {
-            input: { param: { pid: string } } & {
-              query: { attributedRewardIds?: string | undefined }
-            }
+            input: { param: { pid: string } } & { query: { attributedRewardIds?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { attributedRewardIds?: string | undefined }
-            }
+            input: { param: { pid: string } } & { query: { attributedRewardIds?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { attributedRewardIds?: string | undefined }
-            }
+            input: { param: { pid: string } } & { query: { attributedRewardIds?: string } }
             output: ErrorModel
             outputFormat: 'json'
             status: 500
@@ -15493,27 +14872,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                pointOfSellId?: string | undefined
-                rewardId?: string | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                pointOfSellId?: string
+                rewardId?: string
               }
             }
-            output: { authorize?: boolean | undefined }
+            output: { authorize?: boolean }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                pointOfSellId?: string | undefined
-                rewardId?: string | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                pointOfSellId?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15523,12 +14902,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                pointOfSellId?: string | undefined
-                rewardId?: string | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                pointOfSellId?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15538,12 +14917,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                pointOfSellId?: string | undefined
-                rewardId?: string | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                pointOfSellId?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15553,12 +14932,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                pointOfSellId?: string | undefined
-                rewardId?: string | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                pointOfSellId?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15568,12 +14947,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                pointOfSellId?: string | undefined
-                rewardId?: string | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                pointOfSellId?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15583,12 +14962,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                attributedRewardId?: string | undefined
-                code?: string | undefined
-                contactId?: bigint | undefined
-                loyaltySubscriptionId?: string | undefined
-                pointOfSellId?: string | undefined
-                rewardId?: string | undefined
+                attributedRewardId?: string
+                code?: string
+                contactId?: bigint
+                loyaltySubscriptionId?: string
+                pointOfSellId?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15601,190 +14980,95 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { pid: string; rid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: {
-              attributionPerConsumer?: number | undefined
-              balanceDefinitionId?: string | undefined
-              code?: string | undefined
-              codeCount?: bigint | undefined
-              codeGeneratorId?: string | undefined
-              codePoolId?: string | undefined
-              config?: string | undefined
-              createdAt?: string | undefined
-              disabledAt?: string | undefined
-              endDate?: string | undefined
-              expirationDate?: string | undefined
-              expirationModifier?: 'startOfPeriod' | 'endOfPeriod' | 'noModification' | undefined
-              expirationUnit?: string | undefined
-              expirationValue?: number | undefined
-              generator?:
-                | {
-                    createdAt?: string | undefined
-                    description?: string | undefined
-                    id?: string | undefined
-                    name?: string | undefined
-                    pattern?: string | undefined
-                    updatedAt?: string | undefined
-                  }
-                | undefined
-              id?: string | undefined
-              limits?:
-                | {
-                    createdAt?: string | undefined
-                    durationUnit?: string | undefined
-                    durationValue?: number | undefined
-                    limitValue?: number | undefined
-                    rewardLimitId?: string | undefined
-                    slidingSchedule?: boolean | undefined
-                    type?: string | undefined
-                    updatedAt?: string | undefined
-                  }[]
-                | undefined
-              loyaltyProgramId?: string | undefined
-              meta?: { [x: string]: { [x: string]: unknown } } | undefined
-              name?: string | undefined
-              products?:
-                | {
-                    createdAt?: string | undefined
-                    imageRef?: string | undefined
-                    productId?: string | undefined
-                    value?: string | undefined
-                  }[]
-                | undefined
-              publicDescription?: string | undefined
-              publicImage?: string | undefined
-              publicName?: string | undefined
-              redeemPerConsumer?: number | undefined
-              redeemRules?: string[] | undefined
-              rewardConfigs?:
-                | {
-                    attribution?: string | undefined
-                    code?: string | undefined
-                    value?: string | undefined
-                  }
-                | undefined
-              rule?:
-                | {
-                    condition?:
-                      | {
-                          and?: RuleConditionResponse[] | undefined
-                          lhs?:
-                            | {
-                                array?: ValueResponse[] | undefined
-                                boolean?: boolean | undefined
-                                contactProperty?: string | undefined
-                                date?: string | undefined
-                                eventProperty?: string | undefined
-                                expression?:
-                                  | {
-                                      args?: NodeResponse[] | undefined
-                                      array?: NodeResponse[] | undefined
-                                      boolean?: boolean | undefined
-                                      description?: string | undefined
-                                      float?: number | undefined
-                                      int?: bigint | undefined
-                                      op?: string | undefined
-                                      string?: string | undefined
-                                    }
-                                  | undefined
-                                number?: number | undefined
-                                string?: string | undefined
-                              }
-                            | undefined
-                          op?: string | undefined
-                          or?: RuleConditionResponse[] | undefined
-                          rhs?:
-                            | {
-                                array?: ValueResponse[] | undefined
-                                boolean?: boolean | undefined
-                                contactProperty?: string | undefined
-                                date?: string | undefined
-                                eventProperty?: string | undefined
-                                expression?:
-                                  | {
-                                      args?: NodeResponse[] | undefined
-                                      array?: NodeResponse[] | undefined
-                                      boolean?: boolean | undefined
-                                      description?: string | undefined
-                                      float?: number | undefined
-                                      int?: bigint | undefined
-                                      op?: string | undefined
-                                      string?: string | undefined
-                                    }
-                                  | undefined
-                                number?: number | undefined
-                                string?: string | undefined
-                              }
-                            | undefined
-                        }
-                      | undefined
-                    createdAt?: string | undefined
-                    description?: string | undefined
-                    event?: { name?: string | undefined; source?: string | undefined } | undefined
-                    isInternal?: boolean | undefined
-                    loyaltyProgramId?: string | undefined
-                    loyaltyVersionId?: number | undefined
-                    meta?: { [x: string]: unknown } | undefined
-                    name?: string | undefined
-                    results?:
-                      | {
-                          action?: string | undefined
-                          parameters?:
-                            | {
-                                name?: string | undefined
-                                value?:
-                                  | {
-                                      array?: ValueResponse[] | undefined
-                                      boolean?: boolean | undefined
-                                      contactProperty?: string | undefined
-                                      date?: string | undefined
-                                      eventProperty?: string | undefined
-                                      expression?:
-                                        | {
-                                            args?: NodeResponse[] | undefined
-                                            array?: NodeResponse[] | undefined
-                                            boolean?: boolean | undefined
-                                            description?: string | undefined
-                                            float?: number | undefined
-                                            int?: bigint | undefined
-                                            op?: string | undefined
-                                            string?: string | undefined
-                                          }
-                                        | undefined
-                                      number?: number | undefined
-                                      string?: string | undefined
-                                    }
-                                  | undefined
-                              }[]
-                            | undefined
-                          service?: string | undefined
-                        }[]
-                      | undefined
-                    ruleId?: string | undefined
-                    ruleType?: string | undefined
-                    updatedAt?: string | undefined
-                  }
-                | undefined
-              startDate?: string | undefined
-              subtractBalanceDefinitionId?: string | undefined
-              subtractBalanceStrategy?: string | undefined
-              subtractBalanceValue?: number | undefined
-              subtractTotalBalance?: boolean | undefined
-              totalAttribution?: number | undefined
-              totalRedeem?: number | undefined
-              triggerId?: string | undefined
-              unit?: string | undefined
-              updatedAt?: string | undefined
-              value?: number | undefined
-              valueType?: string | undefined
+              attributionPerConsumer?: number
+              balanceDefinitionId?: string
+              code?: string
+              codeCount?: bigint
+              codeGeneratorId?: string
+              codePoolId?: string
+              config?: string
+              createdAt?: string
+              disabledAt?: string
+              endDate?: string
+              expirationDate?: string
+              expirationModifier?: 'startOfPeriod' | 'endOfPeriod' | 'noModification'
+              expirationUnit?: string
+              expirationValue?: number
+              generator?: {
+                createdAt?: string
+                description?: string
+                id?: string
+                name?: string
+                pattern?: string
+                updatedAt?: string
+              }
+              id?: string
+              limits?: {
+                createdAt?: string
+                durationUnit?: string
+                durationValue?: number
+                limitValue?: number
+                rewardLimitId?: string
+                slidingSchedule?: boolean
+                type?: string
+                updatedAt?: string
+              }[]
+              loyaltyProgramId?: string
+              meta?: { [key: string]: any }
+              name?: string
+              products?: {
+                createdAt?: string
+                imageRef?: string
+                productId?: string
+                value?: string
+              }[]
+              publicDescription?: string
+              publicImage?: string
+              publicName?: string
+              redeemPerConsumer?: number
+              redeemRules?: string[]
+              rewardConfigs?: { attribution?: string; code?: string; value?: string }
+              rule?: {
+                condition?: RuleConditionResponse
+                createdAt?: string
+                description?: string
+                event?: { name?: string; source?: string }
+                isInternal?: boolean
+                loyaltyProgramId?: string
+                loyaltyVersionId?: number
+                meta?: { [key: string]: unknown }
+                name?: string
+                results?: {
+                  action?: string
+                  parameters?: { name?: string; value?: ValueResponse }[]
+                  service?: string
+                }[]
+                ruleId?: string
+                ruleType?: string
+                updatedAt?: string
+              }
+              startDate?: string
+              subtractBalanceDefinitionId?: string
+              subtractBalanceStrategy?: string
+              subtractBalanceValue?: number
+              subtractTotalBalance?: boolean
+              totalAttribution?: number
+              totalRedeem?: number
+              triggerId?: string
+              unit?: string
+              updatedAt?: string
+              value?: number
+              valueType?: string
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { pid: string; rid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -15792,7 +15076,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; rid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -15800,7 +15084,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; rid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -15808,7 +15092,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; rid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -15816,7 +15100,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; rid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -15824,7 +15108,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; rid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -15837,35 +15121,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'createdAt' | undefined
-                contactId: number
-                metadata_key_value?: string | undefined
-                rewardId?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'createdAt'
+                contactId: unknown
+                metadata_key_value?: string
+                rewardId?: string
               }
             }
             output: {
-              contactId?: bigint | undefined
-              contactRewards?:
-                | {
-                    code?: string | undefined
-                    consumedAt?: string | undefined
-                    createdAt?: string | undefined
-                    expirationDate?: string | undefined
-                    id?: string | undefined
-                    meta?: { [x: string]: { [x: string]: unknown } } | undefined
-                    rewardId?: string | undefined
-                    unit?: string | undefined
-                    updatedAt?: string | undefined
-                    value?: number | undefined
-                    validFrom?: string | undefined
-                  }[]
-                | undefined
-              count?: number | undefined
-              loyaltyProgramId?: string | undefined
-              loyaltySubscriptionId?: string | undefined
+              contactId?: bigint
+              contactRewards?: {
+                code?: string
+                consumedAt?: string
+                createdAt?: string
+                expirationDate?: string
+                id?: string
+                meta?: { [key: string]: any }
+                rewardId?: string
+                unit?: string
+                updatedAt?: string
+                value?: number
+                validFrom?: string
+              }[]
+              count?: number
+              loyaltyProgramId?: string
+              loyaltySubscriptionId?: string
             }
             outputFormat: 'json'
             status: 200
@@ -15873,13 +15155,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'createdAt' | undefined
-                contactId: number
-                metadata_key_value?: string | undefined
-                rewardId?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'createdAt'
+                contactId: unknown
+                metadata_key_value?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15889,13 +15171,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'createdAt' | undefined
-                contactId: number
-                metadata_key_value?: string | undefined
-                rewardId?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'createdAt'
+                contactId: unknown
+                metadata_key_value?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15905,13 +15187,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'createdAt' | undefined
-                contactId: number
-                metadata_key_value?: string | undefined
-                rewardId?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'createdAt'
+                contactId: unknown
+                metadata_key_value?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15921,13 +15203,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'createdAt' | undefined
-                contactId: number
-                metadata_key_value?: string | undefined
-                rewardId?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'createdAt'
+                contactId: unknown
+                metadata_key_value?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15937,13 +15219,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortField?: 'updatedAt' | 'createdAt' | undefined
-                contactId: number
-                metadata_key_value?: string | undefined
-                rewardId?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                sortField?: 'updatedAt' | 'createdAt'
+                contactId: unknown
+                metadata_key_value?: string
+                rewardId?: string
               }
             }
             output: ErrorModel
@@ -15957,13 +15239,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; cid: string; tid: string } }
             output: {
-              contactId?: number | undefined
-              createdAt?: string | undefined
-              groupId?: string | undefined
-              id?: string | undefined
-              loyaltyProgramId?: string | undefined
-              meta?: { [x: string]: { [x: string]: unknown } } | undefined
-              updatedAt?: string | undefined
+              contactId?: number
+              createdAt?: string
+              groupId?: string
+              id?: string
+              loyaltyProgramId?: string
+              meta?: { [key: string]: any }
+              updatedAt?: string
             }
             outputFormat: 'json'
             status: 200
@@ -16015,49 +15297,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/loyalty/tier/programs/:pid/tier-groups': {
       $get:
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
-            output: { items?: TierGroup[] | undefined }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
+            output: { items?: TierGroup[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 500
@@ -16066,35 +15336,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                downgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
+                downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
-                tierOrder?: string[] | undefined
-                upgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
-                upgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
-                downgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
+                meta?: { isInternal?: boolean }
+                tierOrder?: string[]
+                upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+                upgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
+                downgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
               }
             }
             output: TierGroup
@@ -16104,35 +15362,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                downgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
+                downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
-                tierOrder?: string[] | undefined
-                upgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
-                upgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
-                downgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
+                meta?: { isInternal?: boolean }
+                tierOrder?: string[]
+                upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+                upgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
+                downgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
               }
             }
             output: ErrorModel
@@ -16142,35 +15388,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                downgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
+                downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
-                tierOrder?: string[] | undefined
-                upgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
-                upgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
-                downgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
+                meta?: { isInternal?: boolean }
+                tierOrder?: string[]
+                upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+                upgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
+                downgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
               }
             }
             output: ErrorModel
@@ -16180,35 +15414,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                downgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
+                downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
-                tierOrder?: string[] | undefined
-                upgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
-                upgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
-                downgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
+                meta?: { isInternal?: boolean }
+                tierOrder?: string[]
+                upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+                upgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
+                downgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
               }
             }
             output: ErrorModel
@@ -16218,35 +15440,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                downgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
+                downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
-                tierOrder?: string[] | undefined
-                upgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
-                upgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
-                downgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
+                meta?: { isInternal?: boolean }
+                tierOrder?: string[]
+                upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+                upgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
+                downgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
               }
             }
             output: ErrorModel
@@ -16256,35 +15466,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                downgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
+                downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
-                tierOrder?: string[] | undefined
-                upgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
-                upgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
-                downgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
+                meta?: { isInternal?: boolean }
+                tierOrder?: string[]
+                upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+                upgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
+                downgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
               }
             }
             output: ErrorModel
@@ -16294,35 +15492,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string } } & {
               json: {
-                downgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
+                downgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
-                tierOrder?: string[] | undefined
-                upgradeStrategy?:
-                  | 'real_time'
-                  | 'membership_anniversary'
-                  | 'tier_anniversary'
-                  | undefined
-                upgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
-                downgradeSchedule?:
-                  | {
-                      durationValue?: number | undefined
-                      durationUnit?: 'day' | 'week' | 'month' | 'year' | undefined
-                      durationModifier?: 'start_of_period' | 'end_of_period' | undefined
-                      scheduledDate?: string | undefined
-                    }
-                  | undefined
+                meta?: { isInternal?: boolean }
+                tierOrder?: string[]
+                upgradeStrategy?: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
+                upgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
+                downgradeSchedule?: {
+                  durationValue?: number
+                  durationUnit?: 'day' | 'week' | 'month' | 'year'
+                  durationModifier?: 'start_of_period' | 'end_of_period'
+                  scheduledDate?: string
+                }
               }
             }
             output: ErrorModel
@@ -16378,7 +15564,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { pid: string; gid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: TierGroup
             outputFormat: 'json'
@@ -16386,7 +15572,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; gid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16394,7 +15580,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; gid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16402,7 +15588,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; gid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16410,7 +15596,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; gid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16418,7 +15604,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pid: string; gid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
+              query: { version?: 'active' | 'draft' }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16430,7 +15616,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 downgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
+                meta?: { isInternal?: boolean }
                 tierOrder: string[]
                 upgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
               }
@@ -16444,7 +15630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 downgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
+                meta?: { isInternal?: boolean }
                 tierOrder: string[]
                 upgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
               }
@@ -16458,7 +15644,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 downgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
+                meta?: { isInternal?: boolean }
                 tierOrder: string[]
                 upgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
               }
@@ -16472,7 +15658,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 downgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
+                meta?: { isInternal?: boolean }
                 tierOrder: string[]
                 upgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
               }
@@ -16486,7 +15672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 downgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
+                meta?: { isInternal?: boolean }
                 tierOrder: string[]
                 upgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
               }
@@ -16500,7 +15686,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 downgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
                 name: string
-                meta?: { isInternal?: boolean | undefined } | undefined
+                meta?: { isInternal?: boolean }
                 tierOrder: string[]
                 upgradeStrategy: 'real_time' | 'membership_anniversary' | 'tier_anniversary'
               }
@@ -16516,13 +15702,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; gid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards?: { rewardId?: string | undefined }[] | undefined
+                tierRewards?: { rewardId?: string }[]
               }
             }
             output: Tier
@@ -16532,13 +15715,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; gid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards?: { rewardId?: string | undefined }[] | undefined
+                tierRewards?: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16548,13 +15728,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; gid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards?: { rewardId?: string | undefined }[] | undefined
+                tierRewards?: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16564,13 +15741,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; gid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards?: { rewardId?: string | undefined }[] | undefined
+                tierRewards?: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16580,13 +15754,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; gid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards?: { rewardId?: string | undefined }[] | undefined
+                tierRewards?: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16596,13 +15767,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; gid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards?: { rewardId?: string | undefined }[] | undefined
+                tierRewards?: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16614,49 +15782,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/loyalty/tier/programs/:pid/tiers': {
       $get:
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
-            output: { items?: Tier[] | undefined }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
+            output: { items?: Tier[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { pid: string } } & {
-              query: { version?: 'active' | 'draft' | undefined }
-            }
+            input: { param: { pid: string } } & { query: { version?: 'active' | 'draft' } }
             output: ErrorModel
             outputFormat: 'json'
             status: 500
@@ -16705,13 +15861,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; tid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards: { rewardId?: string | undefined }[]
+                tierRewards: { rewardId?: string }[]
               }
             }
             output: Tier
@@ -16721,13 +15874,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; tid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards: { rewardId?: string | undefined }[]
+                tierRewards: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16737,13 +15887,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; tid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards: { rewardId?: string | undefined }[]
+                tierRewards: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16753,13 +15900,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; tid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards: { rewardId?: string | undefined }[]
+                tierRewards: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16769,13 +15913,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; tid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards: { rewardId?: string | undefined }[]
+                tierRewards: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16785,13 +15926,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { pid: string; tid: string } } & {
               json: {
-                accessConditions: {
-                  balanceDefinitionId?: string | undefined
-                  minimumValue?: number | undefined
-                }[]
-                imageRef?: string | undefined
+                accessConditions: { balanceDefinitionId?: string; minimumValue?: number }[]
+                imageRef?: string
                 name: string
-                tierRewards: { rewardId?: string | undefined }[]
+                tierRewards: { rewardId?: string }[]
               }
             }
             output: ErrorModel
@@ -16804,7 +15942,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: WalletPassInstallUrl
             outputFormat: 'json'
@@ -16812,7 +15950,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16820,7 +15958,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16828,7 +15966,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16836,7 +15974,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16844,7 +15982,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16852,7 +15990,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16860,7 +15998,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { passId: string; contactId: string } } & {
-              query: { byExtId?: boolean | undefined }
+              query: { byExtId?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -16914,159 +16052,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/emailCampaigns': {
+    '/automation/catalog': {
       $get:
         | {
             input: {
               query: {
-                type?: 'classic' | 'trigger' | undefined
-                status?:
-                  | 'suspended'
-                  | 'archive'
-                  | 'sent'
-                  | 'queued'
-                  | 'draft'
-                  | 'inProcess'
-                  | 'inReview'
-                  | 'cancelling'
-                  | 'cancelled'
-                  | undefined
-                statistics?: 'globalStats' | 'linksStats' | 'statsByDomain' | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                excludeHtmlContent?: true | false | undefined
-                excludePdfAttachment?: true | false | undefined
+                category?:
+                  | 'contacts'
+                  | 'messaging'
+                  | 'forms'
+                  | 'ecommerce'
+                  | 'email'
+                  | 'whatsapp'
+                  | 'webhooks'
+                  | 'automations'
+                  | 'conversations'
+                  | 'wallet'
+                  | 'deals'
+                  | 'meetings'
+                  | 'quote'
+                  | 'loyalty'
+                  | 'phone'
+                  | 'website'
+                  | 'payment'
+                  | 'push'
+                  | 'product'
+                  | 'custom'
+                  | 'conditions'
+                  | 'crm'
               }
             }
             output: {
-              campaigns?:
-                | {
-                    attachmentFile?: string | undefined
-                    abTesting?: boolean | undefined
-                    id: bigint
-                    name: string
-                    previewText?: string | undefined
-                    scheduledAt?: string | undefined
-                    sendAtBestTime?: boolean | undefined
-                    splitRule?: number | undefined
-                    status:
-                      | 'draft'
-                      | 'sent'
-                      | 'archive'
-                      | 'queued'
-                      | 'suspended'
-                      | 'in_process'
-                      | 'in_review'
-                      | 'cancelling'
-                      | 'cancelled'
-                    subject?: string | undefined
-                    subjectA?: string | undefined
-                    subjectB?: string | undefined
-                    type: 'classic' | 'trigger'
-                    winnerCriteria?: string | undefined
-                    winnerDelay?: number | undefined
-                    attachmentUrl?: string | undefined
-                    createdAt: string
-                    emailExpirationDate?:
-                      | {
-                          duration?: bigint | undefined
-                          unit?: 'days' | 'weeks' | 'months' | undefined
-                        }
-                      | undefined
-                    footer: string
-                    header: string
-                    htmlContent: string
-                    inlineImageActivation?: boolean | undefined
-                    mirrorActive?: boolean | undefined
-                    modifiedAt: string
-                    recurring?: boolean | undefined
-                    replyTo: string
-                    returnBounce?: bigint | undefined
-                    sender: {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                    sentDate?: string | undefined
-                    shareLink?: string | undefined
-                    tag?: string | undefined
-                    tags?: string[] | undefined
-                    testSent: boolean
-                    toField?: string | undefined
-                    utmCampaignValue?: string | undefined
-                    utmContent?: string | undefined
-                    utmID?: bigint | undefined
-                    utmId?: string | undefined
-                    utmMedium?: string | undefined
-                    utmSource?: string | undefined
-                    utmTerm?: string | undefined
-                    recipients: {
-                      excludedSegments?: bigint[] | undefined
-                      exclusionLists: bigint[]
-                      lists: bigint[]
-                      segments?: bigint[] | undefined
-                    }
-                    statistics: {
-                      campaignStats: {
-                        appleMppOpens: bigint
-                        clickers: bigint
-                        complaints: bigint
-                        deferred?: bigint | undefined
-                        delivered: bigint
-                        estimatedViews?: bigint | undefined
-                        hardBounces: bigint
-                        listId?: bigint | undefined
-                        opensRate: number
-                        returnBounce?: bigint | undefined
-                        sent: bigint
-                        softBounces: bigint
-                        trackableViews: bigint
-                        trackableViewsRate?: number | undefined
-                        uniqueClicks: bigint
-                        uniqueViews: bigint
-                        unsubscriptions: bigint
-                        viewed: bigint
-                      }[]
-                      globalStats: {
-                        appleMppOpens: bigint
-                        clickers: bigint
-                        complaints: bigint
-                        deferred?: bigint | undefined
-                        delivered: bigint
-                        estimatedViews?: bigint | undefined
-                        hardBounces: bigint
-                        listId?: bigint | undefined
-                        opensRate: number
-                        returnBounce?: bigint | undefined
-                        sent: bigint
-                        softBounces: bigint
-                        trackableViews: bigint
-                        trackableViewsRate?: number | undefined
-                        uniqueClicks: bigint
-                        uniqueViews: bigint
-                        unsubscriptions: bigint
-                        viewed: bigint
-                      }
-                      linksStats: { [x: string]: bigint }
-                      mirrorClick: bigint
-                      remaining: bigint
-                      statsByBrowser?: { [x: string]: GetDeviceBrowserStats } | undefined
-                      statsByDevice?:
-                        | {
-                            desktop?: { [x: string]: GetDeviceBrowserStats } | undefined
-                            mobile?: { [x: string]: GetDeviceBrowserStats } | undefined
-                            tablet?: { [x: string]: GetDeviceBrowserStats } | undefined
-                            unknown?: { [x: string]: GetDeviceBrowserStats } | undefined
-                          }
-                        | undefined
-                      statsByDomain?: { [x: string]: GetCampaignStats } | undefined
-                    }
-                  }[]
-                | undefined
-              count?: bigint | undefined
+              triggers?: {
+                type?: string
+                category?: string
+                description?: string
+                event_names?: string[]
+                readiness?: string
+              }[]
+              unavailable_triggers?: {
+                type?: string
+                category?: string
+                requires?: string
+                message?: string
+              }[]
+              steps?: {
+                type?: string
+                category?: string
+                description?: string
+                unavailable_fields?: string[]
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -17074,7 +16109,1690 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: 'classic' | 'trigger' | undefined
+                category?:
+                  | 'contacts'
+                  | 'messaging'
+                  | 'forms'
+                  | 'ecommerce'
+                  | 'email'
+                  | 'whatsapp'
+                  | 'webhooks'
+                  | 'automations'
+                  | 'conversations'
+                  | 'wallet'
+                  | 'deals'
+                  | 'meetings'
+                  | 'quote'
+                  | 'loyalty'
+                  | 'phone'
+                  | 'website'
+                  | 'payment'
+                  | 'push'
+                  | 'product'
+                  | 'custom'
+                  | 'conditions'
+                  | 'crm'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                category?:
+                  | 'contacts'
+                  | 'messaging'
+                  | 'forms'
+                  | 'ecommerce'
+                  | 'email'
+                  | 'whatsapp'
+                  | 'webhooks'
+                  | 'automations'
+                  | 'conversations'
+                  | 'wallet'
+                  | 'deals'
+                  | 'meetings'
+                  | 'quote'
+                  | 'loyalty'
+                  | 'phone'
+                  | 'website'
+                  | 'payment'
+                  | 'push'
+                  | 'product'
+                  | 'custom'
+                  | 'conditions'
+                  | 'crm'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              query: {
+                category?:
+                  | 'contacts'
+                  | 'messaging'
+                  | 'forms'
+                  | 'ecommerce'
+                  | 'email'
+                  | 'whatsapp'
+                  | 'webhooks'
+                  | 'automations'
+                  | 'conversations'
+                  | 'wallet'
+                  | 'deals'
+                  | 'meetings'
+                  | 'quote'
+                  | 'loyalty'
+                  | 'phone'
+                  | 'website'
+                  | 'payment'
+                  | 'push'
+                  | 'product'
+                  | 'custom'
+                  | 'conditions'
+                  | 'crm'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              query: {
+                category?:
+                  | 'contacts'
+                  | 'messaging'
+                  | 'forms'
+                  | 'ecommerce'
+                  | 'email'
+                  | 'whatsapp'
+                  | 'webhooks'
+                  | 'automations'
+                  | 'conversations'
+                  | 'wallet'
+                  | 'deals'
+                  | 'meetings'
+                  | 'quote'
+                  | 'loyalty'
+                  | 'phone'
+                  | 'website'
+                  | 'payment'
+                  | 'push'
+                  | 'product'
+                  | 'custom'
+                  | 'conditions'
+                  | 'crm'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/automation/catalog/:type/schema': {
+      $get:
+        | {
+            input: { param: { type: string } }
+            output: {
+              title?: string
+              description?: string
+              'x-kind'?: 'trigger' | 'step'
+              type?: string
+              properties?: { [key: string]: unknown }
+              required?: string[]
+              additionalProperties?: boolean
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { type: string } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { type: string } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { type: string } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
+    '/automation/workflows': {
+      $get:
+        | {
+            input: {
+              query: {
+                name?: string
+                status?: 'active' | 'pause' | 'inactive'
+                limit?: unknown
+                offset?: unknown
+                triggerTypes?: string
+              }
+            }
+            output: {
+              total_workflows_count?: bigint
+              workflows?: { id?: bigint; name?: string; status?: string }[]
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                name?: string
+                status?: 'active' | 'pause' | 'inactive'
+                limit?: unknown
+                offset?: unknown
+                triggerTypes?: string
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                name?: string
+                status?: 'active' | 'pause' | 'inactive'
+                limit?: unknown
+                offset?: unknown
+                triggerTypes?: string
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              query: {
+                name?: string
+                status?: 'active' | 'pause' | 'inactive'
+                limit?: unknown
+                offset?: unknown
+                triggerTypes?: string
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+      $post:
+        | {
+            input: {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: string | null
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+              }
+            }
+            output: {
+              id?: bigint
+              status?: string
+              warnings?: { path?: string; code?: string; message?: string; template_id?: number }[]
+              definition?: AutomationWorkflowDefinition
+            }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: string | null
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+              }
+            }
+            output: ErrorModel & { errors?: { path?: string; code?: string; message?: string }[] }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: string | null
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: string | null
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: string | null
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 424
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: string | null
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/automation/workflows/validate': {
+      $post:
+        | {
+            input: { query: { workflow_id?: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version?: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: {
+              valid?: boolean
+              errors?: { path?: string; code?: string; message?: string }[]
+              warnings?: { path?: string; code?: string; message?: string; template_id?: number }[]
+              definition?: AutomationWorkflowDefinition
+              changes?: { [key: string]: unknown }
+              impact?: { [key: string]: unknown }
+              current_version?: string
+              unsupported?: { [key: string]: unknown }[]
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { workflow_id?: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version?: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { workflow_id?: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version?: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { query: { workflow_id?: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version?: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { workflow_id?: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version?: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { query: { workflow_id?: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version?: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/automation/workflows/:workflowId': {
+      $get:
+        | {
+            input: { param: { workflowId: unknown } } & { query: { format?: 'request' } }
+            output: AutomationWorkflowDefinition | AutomationWorkflowEditable
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workflowId: unknown } } & { query: { format?: 'request' } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { workflowId: unknown } } & { query: { format?: 'request' } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { workflowId: unknown } } & { query: { format?: 'request' } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 404
+          }
+      $put:
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: {
+              id?: bigint
+              status?: string
+              version?: string
+              warnings?: { path?: string; code?: string; message?: string; template_id?: number }[]
+              changes?: { [key: string]: unknown }
+              impact?: { [key: string]: unknown }
+              definition?: AutomationWorkflowDefinition
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel & { errors?: { path?: string; code?: string; message?: string }[] }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel & {
+              current_version?: string
+              unsupported?: { [key: string]: unknown }[]
+              impact?: { [key: string]: unknown }
+            }
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 424
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: {
+                name: string
+                description?: string
+                reentry?: { allowed?: boolean; delay?: string }
+                triggers: {
+                  id?: number | string
+                  type:
+                    | 'added_to_lists'
+                    | 'order_created'
+                    | 'cart_updated'
+                    | 'custom_event'
+                    | 'contact_match_one_segment'
+                    | 'anniversary'
+                    | 'page_visited'
+                    | 'removed_from_lists'
+                    | 'manual_trigger'
+                  lists?: { id: number; name: string }[]
+                  event_name?: string
+                  segment?: { id: number; name: string }
+                  schedule?: { [key: string]: unknown }
+                  attribute?: string
+                  when?: 'same_day' | 'before_the_date' | 'after_the_date'
+                  offset?: { duration: number; unit: 'day' | 'week' | 'month' }
+                }[]
+                steps: {
+                  id: number | string
+                  type:
+                    | 'send_email'
+                    | 'time_delay'
+                    | 'add_to_list'
+                    | 'remove_from_list'
+                    | 'update_contact_attribute'
+                    | 'call_webhook'
+                    | 'send_sms'
+                    | 'delete_contact'
+                    | 'blocklist_contact'
+                    | 'start_another_workflow'
+                    | 'go_to_step'
+                    | 'percentage_split'
+                  next: (number | null) | (string | null)
+                  send_email?: { [key: string]: unknown }
+                  time_delay?: { [key: string]: unknown }
+                  add_to_list?: { [key: string]: unknown }
+                  remove_from_list?: { [key: string]: unknown }
+                  update_contact_attribute?: { [key: string]: unknown }
+                  call_webhook?: { [key: string]: unknown }
+                  send_sms?: { [key: string]: unknown }
+                  delete_contact?: { [key: string]: unknown }
+                  blocklist_contact?: { [key: string]: unknown }
+                  start_another_workflow?: { [key: string]: unknown }
+                  go_to_step?: { [key: string]: unknown }
+                  percentage_split?: { [key: string]: unknown }
+                }[]
+                version: string
+                confirm_contact_exit?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/automation/workflows/:workflowId/metrics': {
+      $get:
+        | {
+            input: { param: { workflowId: unknown } } & {
+              query: {
+                date_range?: 'last_7_days' | 'last_30_days' | 'last_90_days'
+                from_date?: string
+                to_date?: string
+                include?: 'steps'
+              }
+            }
+            output: AutomationWorkflowMetrics
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              query: {
+                date_range?: 'last_7_days' | 'last_30_days' | 'last_90_days'
+                from_date?: string
+                to_date?: string
+                include?: 'steps'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              query: {
+                date_range?: 'last_7_days' | 'last_30_days' | 'last_90_days'
+                from_date?: string
+                to_date?: string
+                include?: 'steps'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              query: {
+                date_range?: 'last_7_days' | 'last_30_days' | 'last_90_days'
+                from_date?: string
+                to_date?: string
+                include?: 'steps'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              query: {
+                date_range?: 'last_7_days' | 'last_30_days' | 'last_90_days'
+                from_date?: string
+                to_date?: string
+                include?: 'steps'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              query: {
+                date_range?: 'last_7_days' | 'last_30_days' | 'last_90_days'
+                from_date?: string
+                to_date?: string
+                include?: 'steps'
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/automation/workflows/:workflowId/status': {
+      $put:
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: { status?: boolean; reason?: string }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: ErrorModel | { error: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { workflowId: unknown } } & {
+              json: { status: 'active' | 'pause' | 'inactive' }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/emailCampaigns': {
+      $get:
+        | {
+            input: {
+              query: {
+                type?: 'classic' | 'trigger'
                 status?:
                   | 'suspended'
                   | 'archive'
@@ -17085,15 +17803,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'inReview'
                   | 'cancelling'
                   | 'cancelled'
-                  | undefined
-                statistics?: 'globalStats' | 'linksStats' | 'statsByDomain' | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                excludeHtmlContent?: true | false | undefined
-                excludePdfAttachment?: true | false | undefined
+                statistics?: 'globalStats' | 'linksStats' | 'statsByDomain'
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                excludeHtmlContent?: string
+                excludePdfAttachment?: string
+              }
+            }
+            output: {
+              campaigns?: (GetExtendedCampaignOverview & {
+                recipients: GetCampaignRecipients
+                shareLink?: string
+                statistics: GetExtendedCampaignStats
+              })[]
+              count?: bigint
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                type?: 'classic' | 'trigger'
+                status?:
+                  | 'suspended'
+                  | 'archive'
+                  | 'sent'
+                  | 'queued'
+                  | 'draft'
+                  | 'inProcess'
+                  | 'inReview'
+                  | 'cancelling'
+                  | 'cancelled'
+                statistics?: 'globalStats' | 'linksStats' | 'statsByDomain'
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                excludeHtmlContent?: string
+                excludePdfAttachment?: string
               }
             }
             output: {
@@ -17143,59 +17895,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                abTesting?: boolean | undefined
-                attachmentUrl?: string | undefined
-                emailExpirationDate?:
-                  | {
-                      duration?: bigint | undefined
-                      unit?: 'days' | 'weeks' | 'months' | undefined
-                    }
-                  | undefined
-                footer?: string | undefined
-                header?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                increaseRate?: bigint | undefined
-                initialQuota?: bigint | undefined
-                inlineImageActivation?: boolean | undefined
-                ipWarmupEnable?: boolean | undefined
-                mirrorActive?: boolean | undefined
+                abTesting?: boolean
+                attachmentUrl?: string
+                emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+                footer?: string
+                header?: string
+                htmlContent?: string
+                htmlUrl?: string
+                increaseRate?: bigint
+                initialQuota?: bigint
+                inlineImageActivation?: boolean
+                ipWarmupEnable?: boolean
+                mirrorActive?: boolean
                 name: string
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                previewText?: string | undefined
-                recipients?:
-                  | {
-                      exclusionListIds?: bigint[] | undefined
-                      exclusionSegmentIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segmentIds?: bigint[] | undefined
-                    }
-                  | undefined
-                replyTo?: string | undefined
-                scheduledAt?: string | undefined
-                sendAtBestTime?: boolean | undefined
-                sender: {
-                  email?: string | undefined
-                  id?: bigint | undefined
-                  name?: string | undefined
+                params?: { [key: string]: any }
+                previewText?: string
+                recipients?: {
+                  exclusionListIds?: bigint[]
+                  exclusionSegmentIds?: bigint[]
+                  listIds?: bigint[]
+                  segmentIds?: bigint[]
                 }
-                splitRule?: bigint | undefined
-                subject?: string | undefined
-                subjectA?: string | undefined
-                subjectB?: string | undefined
-                tag?: string | undefined
-                templateId?: bigint | undefined
-                toField?: string | undefined
-                unsubscriptionPageId?: string | undefined
-                updateFormId?: string | undefined
-                utmCampaign?: string | undefined
-                utmContent?: string | undefined
-                utmId?: string | undefined
-                utmMedium?: string | undefined
-                utmSource?: string | undefined
-                utmTerm?: string | undefined
-                winnerCriteria?: 'open' | 'click' | undefined
-                winnerDelay?: bigint | undefined
+                replyTo?: string
+                scheduledAt?: string
+                sendAtBestTime?: boolean
+                sender: { email?: string; id?: bigint; name?: string }
+                splitRule?: bigint
+                subject?: string
+                subjectA?: string
+                subjectB?: string
+                tag?: string
+                templateId?: bigint
+                toField?: string
+                unsubscriptionPageId?: string
+                updateFormId?: string
+                utmCampaign?: string
+                utmContent?: string
+                utmId?: string
+                utmMedium?: string
+                utmSource?: string
+                utmTerm?: string
+                winnerCriteria?: 'open' | 'click'
+                winnerDelay?: bigint
               }
             }
             output: { id: bigint }
@@ -17205,59 +17946,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                abTesting?: boolean | undefined
-                attachmentUrl?: string | undefined
-                emailExpirationDate?:
-                  | {
-                      duration?: bigint | undefined
-                      unit?: 'days' | 'weeks' | 'months' | undefined
-                    }
-                  | undefined
-                footer?: string | undefined
-                header?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                increaseRate?: bigint | undefined
-                initialQuota?: bigint | undefined
-                inlineImageActivation?: boolean | undefined
-                ipWarmupEnable?: boolean | undefined
-                mirrorActive?: boolean | undefined
+                abTesting?: boolean
+                attachmentUrl?: string
+                emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+                footer?: string
+                header?: string
+                htmlContent?: string
+                htmlUrl?: string
+                increaseRate?: bigint
+                initialQuota?: bigint
+                inlineImageActivation?: boolean
+                ipWarmupEnable?: boolean
+                mirrorActive?: boolean
                 name: string
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                previewText?: string | undefined
-                recipients?:
-                  | {
-                      exclusionListIds?: bigint[] | undefined
-                      exclusionSegmentIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segmentIds?: bigint[] | undefined
-                    }
-                  | undefined
-                replyTo?: string | undefined
-                scheduledAt?: string | undefined
-                sendAtBestTime?: boolean | undefined
-                sender: {
-                  email?: string | undefined
-                  id?: bigint | undefined
-                  name?: string | undefined
+                params?: { [key: string]: any }
+                previewText?: string
+                recipients?: {
+                  exclusionListIds?: bigint[]
+                  exclusionSegmentIds?: bigint[]
+                  listIds?: bigint[]
+                  segmentIds?: bigint[]
                 }
-                splitRule?: bigint | undefined
-                subject?: string | undefined
-                subjectA?: string | undefined
-                subjectB?: string | undefined
-                tag?: string | undefined
-                templateId?: bigint | undefined
-                toField?: string | undefined
-                unsubscriptionPageId?: string | undefined
-                updateFormId?: string | undefined
-                utmCampaign?: string | undefined
-                utmContent?: string | undefined
-                utmId?: string | undefined
-                utmMedium?: string | undefined
-                utmSource?: string | undefined
-                utmTerm?: string | undefined
-                winnerCriteria?: 'open' | 'click' | undefined
-                winnerDelay?: bigint | undefined
+                replyTo?: string
+                scheduledAt?: string
+                sendAtBestTime?: boolean
+                sender: { email?: string; id?: bigint; name?: string }
+                splitRule?: bigint
+                subject?: string
+                subjectA?: string
+                subjectB?: string
+                tag?: string
+                templateId?: bigint
+                toField?: string
+                unsubscriptionPageId?: string
+                updateFormId?: string
+                utmCampaign?: string
+                utmContent?: string
+                utmId?: string
+                utmMedium?: string
+                utmSource?: string
+                utmTerm?: string
+                winnerCriteria?: 'open' | 'click'
+                winnerDelay?: bigint
               }
             }
             output: {
@@ -17306,59 +18036,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                abTesting?: boolean | undefined
-                attachmentUrl?: string | undefined
-                emailExpirationDate?:
-                  | {
-                      duration?: bigint | undefined
-                      unit?: 'days' | 'weeks' | 'months' | undefined
-                    }
-                  | undefined
-                footer?: string | undefined
-                header?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                increaseRate?: bigint | undefined
-                initialQuota?: bigint | undefined
-                inlineImageActivation?: boolean | undefined
-                ipWarmupEnable?: boolean | undefined
-                mirrorActive?: boolean | undefined
+                abTesting?: boolean
+                attachmentUrl?: string
+                emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+                footer?: string
+                header?: string
+                htmlContent?: string
+                htmlUrl?: string
+                increaseRate?: bigint
+                initialQuota?: bigint
+                inlineImageActivation?: boolean
+                ipWarmupEnable?: boolean
+                mirrorActive?: boolean
                 name: string
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                previewText?: string | undefined
-                recipients?:
-                  | {
-                      exclusionListIds?: bigint[] | undefined
-                      exclusionSegmentIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segmentIds?: bigint[] | undefined
-                    }
-                  | undefined
-                replyTo?: string | undefined
-                scheduledAt?: string | undefined
-                sendAtBestTime?: boolean | undefined
-                sender: {
-                  email?: string | undefined
-                  id?: bigint | undefined
-                  name?: string | undefined
+                params?: { [key: string]: any }
+                previewText?: string
+                recipients?: {
+                  exclusionListIds?: bigint[]
+                  exclusionSegmentIds?: bigint[]
+                  listIds?: bigint[]
+                  segmentIds?: bigint[]
                 }
-                splitRule?: bigint | undefined
-                subject?: string | undefined
-                subjectA?: string | undefined
-                subjectB?: string | undefined
-                tag?: string | undefined
-                templateId?: bigint | undefined
-                toField?: string | undefined
-                unsubscriptionPageId?: string | undefined
-                updateFormId?: string | undefined
-                utmCampaign?: string | undefined
-                utmContent?: string | undefined
-                utmId?: string | undefined
-                utmMedium?: string | undefined
-                utmSource?: string | undefined
-                utmTerm?: string | undefined
-                winnerCriteria?: 'open' | 'click' | undefined
-                winnerDelay?: bigint | undefined
+                replyTo?: string
+                scheduledAt?: string
+                sendAtBestTime?: boolean
+                sender: { email?: string; id?: bigint; name?: string }
+                splitRule?: bigint
+                subject?: string
+                subjectA?: string
+                subjectB?: string
+                tag?: string
+                templateId?: bigint
+                toField?: string
+                unsubscriptionPageId?: string
+                updateFormId?: string
+                utmCampaign?: string
+                utmContent?: string
+                utmId?: string
+                utmMedium?: string
+                utmSource?: string
+                utmTerm?: string
+                winnerCriteria?: 'open' | 'click'
+                winnerDelay?: bigint
               }
             }
             output: ErrorModel
@@ -17370,13 +18089,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/images': {
       $post:
         | {
-            input: { json: { imageUrl: string; name?: string | undefined } }
-            output: { url?: string | undefined }
+            input: { json: { imageUrl: string; name?: string } }
+            output: { url?: string }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: { imageUrl: string; name?: string | undefined } }
+            input: { json: { imageUrl: string; name?: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -17425,13 +18144,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId': {
       $delete:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -17476,13 +18195,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -17528,7 +18247,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               query: {
                 statistics?:
                   | 'globalStats'
@@ -17536,134 +18255,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'statsByDomain'
                   | 'statsByDevice'
                   | 'statsByBrowser'
-                  | undefined
-                excludeHtmlContent?: true | false | undefined
+                excludeHtmlContent?: string
               }
             }
-            output: {
-              attachmentFile?: string | undefined
-              abTesting?: boolean | undefined
-              id: bigint
-              name: string
-              previewText?: string | undefined
-              scheduledAt?: string | undefined
-              sendAtBestTime?: boolean | undefined
-              splitRule?: number | undefined
-              status:
-                | 'draft'
-                | 'sent'
-                | 'archive'
-                | 'queued'
-                | 'suspended'
-                | 'in_process'
-                | 'in_review'
-                | 'cancelling'
-                | 'cancelled'
-              subject?: string | undefined
-              subjectA?: string | undefined
-              subjectB?: string | undefined
-              type: 'classic' | 'trigger'
-              winnerCriteria?: string | undefined
-              winnerDelay?: number | undefined
-              attachmentUrl?: string | undefined
-              createdAt: string
-              emailExpirationDate?:
-                | { duration?: bigint | undefined; unit?: 'days' | 'weeks' | 'months' | undefined }
-                | undefined
-              footer: string
-              header: string
-              htmlContent: string
-              inlineImageActivation?: boolean | undefined
-              mirrorActive?: boolean | undefined
-              modifiedAt: string
-              recurring?: boolean | undefined
-              replyTo: string
-              returnBounce?: bigint | undefined
-              sender: {
-                email?: string | undefined
-                id?: bigint | undefined
-                name?: string | undefined
-              }
-              sentDate?: string | undefined
-              shareLink?: string | undefined
-              tag?: string | undefined
-              tags?: string[] | undefined
-              testSent: boolean
-              toField?: string | undefined
-              utmCampaignValue?: string | undefined
-              utmContent?: string | undefined
-              utmID?: bigint | undefined
-              utmId?: string | undefined
-              utmMedium?: string | undefined
-              utmSource?: string | undefined
-              utmTerm?: string | undefined
-              recipients: {
-                excludedSegments?: bigint[] | undefined
-                exclusionLists: bigint[]
-                lists: bigint[]
-                segments?: bigint[] | undefined
-              }
-              statistics: {
-                campaignStats: {
-                  appleMppOpens: bigint
-                  clickers: bigint
-                  complaints: bigint
-                  deferred?: bigint | undefined
-                  delivered: bigint
-                  estimatedViews?: bigint | undefined
-                  hardBounces: bigint
-                  listId?: bigint | undefined
-                  opensRate: number
-                  returnBounce?: bigint | undefined
-                  sent: bigint
-                  softBounces: bigint
-                  trackableViews: bigint
-                  trackableViewsRate?: number | undefined
-                  uniqueClicks: bigint
-                  uniqueViews: bigint
-                  unsubscriptions: bigint
-                  viewed: bigint
-                }[]
-                globalStats: {
-                  appleMppOpens: bigint
-                  clickers: bigint
-                  complaints: bigint
-                  deferred?: bigint | undefined
-                  delivered: bigint
-                  estimatedViews?: bigint | undefined
-                  hardBounces: bigint
-                  listId?: bigint | undefined
-                  opensRate: number
-                  returnBounce?: bigint | undefined
-                  sent: bigint
-                  softBounces: bigint
-                  trackableViews: bigint
-                  trackableViewsRate?: number | undefined
-                  uniqueClicks: bigint
-                  uniqueViews: bigint
-                  unsubscriptions: bigint
-                  viewed: bigint
-                }
-                linksStats: { [x: string]: bigint }
-                mirrorClick: bigint
-                remaining: bigint
-                statsByBrowser?: { [x: string]: GetDeviceBrowserStats } | undefined
-                statsByDevice?:
-                  | {
-                      desktop?: { [x: string]: GetDeviceBrowserStats } | undefined
-                      mobile?: { [x: string]: GetDeviceBrowserStats } | undefined
-                      tablet?: { [x: string]: GetDeviceBrowserStats } | undefined
-                      unknown?: { [x: string]: GetDeviceBrowserStats } | undefined
-                    }
-                  | undefined
-                statsByDomain?: { [x: string]: GetCampaignStats } | undefined
-              }
+            output: GetExtendedCampaignOverview & {
+              recipients: GetCampaignRecipients
+              statistics: GetExtendedCampaignStats
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               query: {
                 statistics?:
                   | 'globalStats'
@@ -17671,8 +18274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'statsByDomain'
                   | 'statsByDevice'
                   | 'statsByBrowser'
-                  | undefined
-                excludeHtmlContent?: true | false | undefined
+                excludeHtmlContent?: string
               }
             }
             output: {
@@ -17719,7 +18321,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               query: {
                 statistics?:
                   | 'globalStats'
@@ -17727,8 +18329,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'statsByDomain'
                   | 'statsByDevice'
                   | 'statsByBrowser'
-                  | undefined
-                excludeHtmlContent?: true | false | undefined
+                excludeHtmlContent?: string
               }
             }
             output: {
@@ -17776,63 +18377,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                abTesting?: boolean | undefined
-                attachmentUrl?: string | undefined
-                emailExpirationDate?:
-                  | {
-                      duration?: bigint | undefined
-                      unit?: 'days' | 'weeks' | 'months' | undefined
-                    }
-                  | undefined
-                footer?: string | undefined
-                header?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                increaseRate?: bigint | undefined
-                initialQuota?: bigint | undefined
-                inlineImageActivation?: boolean | undefined
-                ipWarmupEnable?: boolean | undefined
-                mirrorActive?: boolean | undefined
-                name?: string | undefined
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                previewText?: string | undefined
-                recipients?:
-                  | {
-                      exclusionListIds?: bigint[] | undefined
-                      exclusionSegmentIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segmentIds?: bigint[] | undefined
-                    }
-                  | undefined
-                recurring?: boolean | undefined
-                replyTo?: string | undefined
-                scheduledAt?: string | undefined
-                sendAtBestTime?: boolean | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                splitRule?: bigint | undefined
-                subject?: string | undefined
-                subjectA?: string | undefined
-                subjectB?: string | undefined
-                tag?: string | undefined
-                toField?: string | undefined
-                unsubscriptionPageId?: string | undefined
-                updateFormId?: string | undefined
-                utmCampaign?: string | undefined
-                utmContent?: string | undefined
-                utmId?: string | undefined
-                utmMedium?: string | undefined
-                utmSource?: string | undefined
-                utmTerm?: string | undefined
-                winnerCriteria?: 'open' | 'click' | undefined
-                winnerDelay?: bigint | undefined
+                abTesting?: boolean
+                attachmentUrl?: string
+                emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+                footer?: string
+                header?: string
+                htmlContent?: string
+                htmlUrl?: string
+                increaseRate?: bigint
+                initialQuota?: bigint
+                inlineImageActivation?: boolean
+                ipWarmupEnable?: boolean
+                mirrorActive?: boolean
+                name?: string
+                params?: { [key: string]: any }
+                previewText?: string
+                recipients?: {
+                  exclusionListIds?: bigint[]
+                  exclusionSegmentIds?: bigint[]
+                  listIds?: bigint[]
+                  segmentIds?: bigint[]
+                }
+                recurring?: boolean
+                replyTo?: string
+                scheduledAt?: string
+                sendAtBestTime?: boolean
+                sender?: { email?: string; id?: bigint; name?: string }
+                splitRule?: bigint
+                subject?: string
+                subjectA?: string
+                subjectB?: string
+                tag?: string
+                toField?: string
+                unsubscriptionPageId?: string
+                updateFormId?: string
+                utmCampaign?: string
+                utmContent?: string
+                utmId?: string
+                utmMedium?: string
+                utmSource?: string
+                utmTerm?: string
+                winnerCriteria?: 'open' | 'click'
+                winnerDelay?: bigint
               }
             }
             output: {}
@@ -17840,63 +18428,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                abTesting?: boolean | undefined
-                attachmentUrl?: string | undefined
-                emailExpirationDate?:
-                  | {
-                      duration?: bigint | undefined
-                      unit?: 'days' | 'weeks' | 'months' | undefined
-                    }
-                  | undefined
-                footer?: string | undefined
-                header?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                increaseRate?: bigint | undefined
-                initialQuota?: bigint | undefined
-                inlineImageActivation?: boolean | undefined
-                ipWarmupEnable?: boolean | undefined
-                mirrorActive?: boolean | undefined
-                name?: string | undefined
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                previewText?: string | undefined
-                recipients?:
-                  | {
-                      exclusionListIds?: bigint[] | undefined
-                      exclusionSegmentIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segmentIds?: bigint[] | undefined
-                    }
-                  | undefined
-                recurring?: boolean | undefined
-                replyTo?: string | undefined
-                scheduledAt?: string | undefined
-                sendAtBestTime?: boolean | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                splitRule?: bigint | undefined
-                subject?: string | undefined
-                subjectA?: string | undefined
-                subjectB?: string | undefined
-                tag?: string | undefined
-                toField?: string | undefined
-                unsubscriptionPageId?: string | undefined
-                updateFormId?: string | undefined
-                utmCampaign?: string | undefined
-                utmContent?: string | undefined
-                utmId?: string | undefined
-                utmMedium?: string | undefined
-                utmSource?: string | undefined
-                utmTerm?: string | undefined
-                winnerCriteria?: 'open' | 'click' | undefined
-                winnerDelay?: bigint | undefined
+                abTesting?: boolean
+                attachmentUrl?: string
+                emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+                footer?: string
+                header?: string
+                htmlContent?: string
+                htmlUrl?: string
+                increaseRate?: bigint
+                initialQuota?: bigint
+                inlineImageActivation?: boolean
+                ipWarmupEnable?: boolean
+                mirrorActive?: boolean
+                name?: string
+                params?: { [key: string]: any }
+                previewText?: string
+                recipients?: {
+                  exclusionListIds?: bigint[]
+                  exclusionSegmentIds?: bigint[]
+                  listIds?: bigint[]
+                  segmentIds?: bigint[]
+                }
+                recurring?: boolean
+                replyTo?: string
+                scheduledAt?: string
+                sendAtBestTime?: boolean
+                sender?: { email?: string; id?: bigint; name?: string }
+                splitRule?: bigint
+                subject?: string
+                subjectA?: string
+                subjectB?: string
+                tag?: string
+                toField?: string
+                unsubscriptionPageId?: string
+                updateFormId?: string
+                utmCampaign?: string
+                utmContent?: string
+                utmId?: string
+                utmMedium?: string
+                utmSource?: string
+                utmTerm?: string
+                winnerCriteria?: 'open' | 'click'
+                winnerDelay?: bigint
               }
             }
             output: {
@@ -17943,63 +18518,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                abTesting?: boolean | undefined
-                attachmentUrl?: string | undefined
-                emailExpirationDate?:
-                  | {
-                      duration?: bigint | undefined
-                      unit?: 'days' | 'weeks' | 'months' | undefined
-                    }
-                  | undefined
-                footer?: string | undefined
-                header?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                increaseRate?: bigint | undefined
-                initialQuota?: bigint | undefined
-                inlineImageActivation?: boolean | undefined
-                ipWarmupEnable?: boolean | undefined
-                mirrorActive?: boolean | undefined
-                name?: string | undefined
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                previewText?: string | undefined
-                recipients?:
-                  | {
-                      exclusionListIds?: bigint[] | undefined
-                      exclusionSegmentIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segmentIds?: bigint[] | undefined
-                    }
-                  | undefined
-                recurring?: boolean | undefined
-                replyTo?: string | undefined
-                scheduledAt?: string | undefined
-                sendAtBestTime?: boolean | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                splitRule?: bigint | undefined
-                subject?: string | undefined
-                subjectA?: string | undefined
-                subjectB?: string | undefined
-                tag?: string | undefined
-                toField?: string | undefined
-                unsubscriptionPageId?: string | undefined
-                updateFormId?: string | undefined
-                utmCampaign?: string | undefined
-                utmContent?: string | undefined
-                utmId?: string | undefined
-                utmMedium?: string | undefined
-                utmSource?: string | undefined
-                utmTerm?: string | undefined
-                winnerCriteria?: 'open' | 'click' | undefined
-                winnerDelay?: bigint | undefined
+                abTesting?: boolean
+                attachmentUrl?: string
+                emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+                footer?: string
+                header?: string
+                htmlContent?: string
+                htmlUrl?: string
+                increaseRate?: bigint
+                initialQuota?: bigint
+                inlineImageActivation?: boolean
+                ipWarmupEnable?: boolean
+                mirrorActive?: boolean
+                name?: string
+                params?: { [key: string]: any }
+                previewText?: string
+                recipients?: {
+                  exclusionListIds?: bigint[]
+                  exclusionSegmentIds?: bigint[]
+                  listIds?: bigint[]
+                  segmentIds?: bigint[]
+                }
+                recurring?: boolean
+                replyTo?: string
+                scheduledAt?: string
+                sendAtBestTime?: boolean
+                sender?: { email?: string; id?: bigint; name?: string }
+                splitRule?: bigint
+                subject?: string
+                subjectA?: string
+                subjectB?: string
+                tag?: string
+                toField?: string
+                unsubscriptionPageId?: string
+                updateFormId?: string
+                utmCampaign?: string
+                utmContent?: string
+                utmId?: string
+                utmMedium?: string
+                utmSource?: string
+                utmTerm?: string
+                winnerCriteria?: 'open' | 'click'
+                winnerDelay?: bigint
               }
             }
             output: {
@@ -18046,63 +18608,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                abTesting?: boolean | undefined
-                attachmentUrl?: string | undefined
-                emailExpirationDate?:
-                  | {
-                      duration?: bigint | undefined
-                      unit?: 'days' | 'weeks' | 'months' | undefined
-                    }
-                  | undefined
-                footer?: string | undefined
-                header?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                increaseRate?: bigint | undefined
-                initialQuota?: bigint | undefined
-                inlineImageActivation?: boolean | undefined
-                ipWarmupEnable?: boolean | undefined
-                mirrorActive?: boolean | undefined
-                name?: string | undefined
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                previewText?: string | undefined
-                recipients?:
-                  | {
-                      exclusionListIds?: bigint[] | undefined
-                      exclusionSegmentIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segmentIds?: bigint[] | undefined
-                    }
-                  | undefined
-                recurring?: boolean | undefined
-                replyTo?: string | undefined
-                scheduledAt?: string | undefined
-                sendAtBestTime?: boolean | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                splitRule?: bigint | undefined
-                subject?: string | undefined
-                subjectA?: string | undefined
-                subjectB?: string | undefined
-                tag?: string | undefined
-                toField?: string | undefined
-                unsubscriptionPageId?: string | undefined
-                updateFormId?: string | undefined
-                utmCampaign?: string | undefined
-                utmContent?: string | undefined
-                utmId?: string | undefined
-                utmMedium?: string | undefined
-                utmSource?: string | undefined
-                utmTerm?: string | undefined
-                winnerCriteria?: 'open' | 'click' | undefined
-                winnerDelay?: bigint | undefined
+                abTesting?: boolean
+                attachmentUrl?: string
+                emailExpirationDate?: { duration?: bigint; unit?: 'days' | 'weeks' | 'months' }
+                footer?: string
+                header?: string
+                htmlContent?: string
+                htmlUrl?: string
+                increaseRate?: bigint
+                initialQuota?: bigint
+                inlineImageActivation?: boolean
+                ipWarmupEnable?: boolean
+                mirrorActive?: boolean
+                name?: string
+                params?: { [key: string]: any }
+                previewText?: string
+                recipients?: {
+                  exclusionListIds?: bigint[]
+                  exclusionSegmentIds?: bigint[]
+                  listIds?: bigint[]
+                  segmentIds?: bigint[]
+                }
+                recurring?: boolean
+                replyTo?: string
+                scheduledAt?: string
+                sendAtBestTime?: boolean
+                sender?: { email?: string; id?: bigint; name?: string }
+                splitRule?: bigint
+                subject?: string
+                subjectA?: string
+                subjectB?: string
+                tag?: string
+                toField?: string
+                unsubscriptionPageId?: string
+                updateFormId?: string
+                utmCampaign?: string
+                utmContent?: string
+                utmId?: string
+                utmMedium?: string
+                utmSource?: string
+                utmTerm?: string
+                winnerCriteria?: 'open' | 'click'
+                winnerDelay?: bigint
               }
             }
             output: ErrorModel
@@ -18114,33 +18663,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId/abTestCampaignResult': {
       $get:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
-              clickRate?: string | undefined
-              clickedLinks?:
-                | { 'Version A': AbTestVersionClicks; 'Version B': AbTestVersionClicks }
-                | undefined
-              openRate?: string | undefined
-              statistics?:
-                | {
-                    clicks: AbTestVersionStats
-                    complaints: AbTestVersionStats
-                    hardBounces: AbTestVersionStats
-                    openers: AbTestVersionStats
-                    softBounces: AbTestVersionStats
-                    unsubscribed: AbTestVersionStats
-                  }
-                | undefined
-              winningCriteria?: 'Open' | 'Click' | undefined
-              winningSubjectLine?: string | undefined
-              winningVersion?: 'notAvailable' | 'pending' | 'tie' | 'A' | 'B' | undefined
-              winningVersionRate?: string | undefined
+              clickRate?: string
+              clickedLinks?: { 'Version A': AbTestVersionClicks; 'Version B': AbTestVersionClicks }
+              openRate?: string
+              statistics?: {
+                clicks: AbTestVersionStats
+                complaints: AbTestVersionStats
+                hardBounces: AbTestVersionStats
+                openers: AbTestVersionStats
+                softBounces: AbTestVersionStats
+                unsubscribed: AbTestVersionStats
+              }
+              winningCriteria?: 'Open' | 'Click'
+              winningSubjectLine?: string
+              winningVersion?: 'notAvailable' | 'pending' | 'tie' | 'A' | 'B'
+              winningVersionRate?: string
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18185,7 +18730,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -18195,9 +18740,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId/exportRecipients': {
       $post:
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                notifyURL?: string | undefined
+                notifyURL?: string
                 recipientsType:
                   | 'all'
                   | 'nonClickers'
@@ -18214,9 +18759,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                notifyURL?: string | undefined
+                notifyURL?: string
                 recipientsType:
                   | 'all'
                   | 'nonClickers'
@@ -18272,9 +18817,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                notifyURL?: string | undefined
+                notifyURL?: string
                 recipientsType:
                   | 'all'
                   | 'nonClickers'
@@ -18334,25 +18879,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId/sendNow': {
       $post:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18401,13 +18946,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId/sendReport': {
       $post:
         | {
-            input: { param: { campaignId: bigint } } & { json: SendReport }
+            input: { param: { campaignId: unknown } } & { json: SendReport }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: SendReport }
+            input: { param: { campaignId: unknown } } & { json: SendReport }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18452,7 +18997,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: SendReport }
+            input: { param: { campaignId: unknown } } & { json: SendReport }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18501,19 +19046,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId/sendTest': {
       $post:
         | {
-            input: { param: { campaignId: bigint } } & { json: SendTestEmail }
+            input: { param: { campaignId: unknown } } & { json: SendTestEmail }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: SendTestEmail }
+            input: { param: { campaignId: unknown } } & { json: SendTestEmail }
             output: PostSendFailed
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: SendTestEmail }
+            input: { param: { campaignId: unknown } } & { json: SendTestEmail }
             output: PostSendFailed
             outputFormat: 'json'
             status: 404
@@ -18523,13 +19068,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId/sharedUrl': {
       $get:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: { sharedUrl: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18574,13 +19119,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 405
@@ -18590,13 +19135,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/emailCampaigns/:campaignId/status': {
       $put:
         | {
-            input: { param: { campaignId: bigint } } & { json: UpdateCampaignStatus }
+            input: { param: { campaignId: unknown } } & { json: UpdateCampaignStatus }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: UpdateCampaignStatus }
+            input: { param: { campaignId: unknown } } & { json: UpdateCampaignStatus }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18641,7 +19186,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: UpdateCampaignStatus }
+            input: { param: { campaignId: unknown } } & { json: UpdateCampaignStatus }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18692,53 +19237,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                status?:
-                  | 'suspended'
-                  | 'archive'
-                  | 'sent'
-                  | 'queued'
-                  | 'draft'
-                  | 'inProcess'
-                  | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                status?: 'suspended' | 'archive' | 'sent' | 'queued' | 'draft' | 'inProcess'
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              campaigns?:
-                | {
-                    content: string
-                    createdAt: string
-                    id: bigint
-                    modifiedAt: string
-                    name: string
-                    organisationPrefix?: string | undefined
-                    scheduledAt?: string | undefined
-                    sender: string
-                    sentDate?: string | undefined
-                    status: 'draft' | 'sent' | 'archive' | 'queued' | 'suspended' | 'inProcess'
-                    unsubscribeInstruction?: string | undefined
-                    recipients: {
-                      excludedSegments?: bigint[] | undefined
-                      exclusionLists: bigint[]
-                      lists: bigint[]
-                      segments?: bigint[] | undefined
-                    }
-                    statistics: {
-                      answered: bigint
-                      delivered: bigint
-                      hardBounces: bigint
-                      processing: bigint
-                      sent: bigint
-                      softBounces: bigint
-                      unsubscriptions: bigint
-                    }
-                  }[]
-                | undefined
-              count?: bigint | undefined
+              campaigns?: (GetSmsCampaignOverview & {
+                recipients: GetCampaignRecipients
+                statistics: GetSmsCampaignStats
+              })[]
+              count?: bigint
             }
             outputFormat: 'json'
             status: 200
@@ -18746,19 +19258,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                status?:
-                  | 'suspended'
-                  | 'archive'
-                  | 'sent'
-                  | 'queued'
-                  | 'draft'
-                  | 'inProcess'
-                  | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                status?: 'suspended' | 'archive' | 'sent' | 'queued' | 'draft' | 'inProcess'
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -18810,14 +19315,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 content: string
                 name: string
-                organisationPrefix?: string | undefined
-                recipients?:
-                  | { exclusionListIds?: bigint[] | undefined; listIds: bigint[] }
-                  | undefined
-                scheduledAt?: string | undefined
+                organisationPrefix?: string
+                recipients?: { exclusionListIds?: bigint[]; listIds: bigint[] }
+                scheduledAt?: string
                 sender: string
-                unicodeEnabled?: boolean | undefined
-                unsubscribeInstruction?: string | undefined
+                unicodeEnabled?: boolean
+                unsubscribeInstruction?: string
               }
             }
             output: { id: bigint }
@@ -18829,14 +19332,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 content: string
                 name: string
-                organisationPrefix?: string | undefined
-                recipients?:
-                  | { exclusionListIds?: bigint[] | undefined; listIds: bigint[] }
-                  | undefined
-                scheduledAt?: string | undefined
+                organisationPrefix?: string
+                recipients?: { exclusionListIds?: bigint[]; listIds: bigint[] }
+                scheduledAt?: string
                 sender: string
-                unicodeEnabled?: boolean | undefined
-                unsubscribeInstruction?: string | undefined
+                unicodeEnabled?: boolean
+                unsubscribeInstruction?: string
               }
             }
             output: {
@@ -18887,13 +19388,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smsCampaigns/:campaignId': {
       $delete:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18938,7 +19439,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -18984,41 +19485,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { campaignId: bigint } }
-            output: {
-              content: string
-              createdAt: string
-              id: bigint
-              modifiedAt: string
-              name: string
-              organisationPrefix?: string | undefined
-              scheduledAt?: string | undefined
-              sender: string
-              sentDate?: string | undefined
-              status: 'draft' | 'sent' | 'archive' | 'queued' | 'suspended' | 'inProcess'
-              unsubscribeInstruction?: string | undefined
+            input: { param: { campaignId: unknown } }
+            output: GetSmsCampaignOverview & {
               recipients: {
-                exclusionLists?:
-                  | { id?: bigint | undefined; name?: string | undefined }[]
-                  | undefined
-                lists?: { id?: bigint | undefined; name?: string | undefined }[] | undefined
+                exclusionLists?: { id?: bigint; name?: string }[]
+                lists?: { id?: bigint; name?: string }[]
               }
-              statistics: {
-                answered: bigint
-                delivered: bigint
-                hardBounces: bigint
-                processing: bigint
-                sent: bigint
-                softBounces: bigint
-                unsubscriptions: bigint
-              }
-              tags?: string[] | undefined
+              statistics: GetSmsCampaignStats
+              tags?: string[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19063,7 +19543,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19109,18 +19589,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                content?: string | undefined
-                name?: string | undefined
-                organisationPrefix?: string | undefined
-                recipients?:
-                  | { exclusionListIds?: bigint[] | undefined; listIds: bigint[] }
-                  | undefined
-                scheduledAt?: string | undefined
-                sender?: string | undefined
-                unicodeEnabled?: boolean | undefined
-                unsubscribeInstruction?: string | undefined
+                content?: string
+                name?: string
+                organisationPrefix?: string
+                recipients?: { exclusionListIds?: bigint[]; listIds: bigint[] }
+                scheduledAt?: string
+                sender?: string
+                unicodeEnabled?: boolean
+                unsubscribeInstruction?: string
               }
             }
             output: {}
@@ -19128,18 +19606,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                content?: string | undefined
-                name?: string | undefined
-                organisationPrefix?: string | undefined
-                recipients?:
-                  | { exclusionListIds?: bigint[] | undefined; listIds: bigint[] }
-                  | undefined
-                scheduledAt?: string | undefined
-                sender?: string | undefined
-                unicodeEnabled?: boolean | undefined
-                unsubscribeInstruction?: string | undefined
+                content?: string
+                name?: string
+                organisationPrefix?: string
+                recipients?: { exclusionListIds?: bigint[]; listIds: bigint[] }
+                scheduledAt?: string
+                sender?: string
+                unicodeEnabled?: boolean
+                unsubscribeInstruction?: string
               }
             }
             output: {
@@ -19186,18 +19662,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                content?: string | undefined
-                name?: string | undefined
-                organisationPrefix?: string | undefined
-                recipients?:
-                  | { exclusionListIds?: bigint[] | undefined; listIds: bigint[] }
-                  | undefined
-                scheduledAt?: string | undefined
-                sender?: string | undefined
-                unicodeEnabled?: boolean | undefined
-                unsubscribeInstruction?: string | undefined
+                content?: string
+                name?: string
+                organisationPrefix?: string
+                recipients?: { exclusionListIds?: bigint[]; listIds: bigint[] }
+                scheduledAt?: string
+                sender?: string
+                unicodeEnabled?: boolean
+                unsubscribeInstruction?: string
               }
             }
             output: {
@@ -19248,9 +19722,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smsCampaigns/:campaignId/exportRecipients': {
       $post:
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                notifyURL?: string | undefined
+                notifyURL?: string
                 recipientsType:
                   | 'all'
                   | 'delivered'
@@ -19265,9 +19739,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                notifyURL?: string | undefined
+                notifyURL?: string
                 recipientsType:
                   | 'all'
                   | 'delivered'
@@ -19321,9 +19795,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                notifyURL?: string | undefined
+                notifyURL?: string
                 recipientsType:
                   | 'all'
                   | 'delivered'
@@ -19381,25 +19855,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smsCampaigns/:campaignId/sendNow': {
       $post:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19448,13 +19922,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smsCampaigns/:campaignId/sendReport': {
       $post:
         | {
-            input: { param: { campaignId: bigint } } & { json: SendReport }
+            input: { param: { campaignId: unknown } } & { json: SendReport }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: SendReport }
+            input: { param: { campaignId: unknown } } & { json: SendReport }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19499,7 +19973,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: SendReport }
+            input: { param: { campaignId: unknown } } & { json: SendReport }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19548,30 +20022,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smsCampaigns/:campaignId/sendTest': {
       $post:
         | {
-            input: { param: { campaignId: bigint } } & {
-              json: { phoneNumber?: string | undefined }
-            }
+            input: { param: { campaignId: unknown } } & { json: { phoneNumber?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & {
-              json: { phoneNumber?: string | undefined }
-            }
+            input: { param: { campaignId: unknown } } & { json: { phoneNumber?: string } }
             output: {
               code: string
               message: string
-              unexistingSms?: string[] | undefined
-              withoutListSms?: string[] | undefined
+              unexistingSms?: string[]
+              withoutListSms?: string[]
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & {
-              json: { phoneNumber?: string | undefined }
-            }
+            input: { param: { campaignId: unknown } } & { json: { phoneNumber?: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19620,13 +20088,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smsCampaigns/:campaignId/status': {
       $put:
         | {
-            input: { param: { campaignId: bigint } } & { json: UpdateCampaignStatus }
+            input: { param: { campaignId: unknown } } & { json: UpdateCampaignStatus }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: UpdateCampaignStatus }
+            input: { param: { campaignId: unknown } } & { json: UpdateCampaignStatus }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19671,7 +20139,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } } & { json: UpdateCampaignStatus }
+            input: { param: { campaignId: unknown } } & { json: UpdateCampaignStatus }
             output: {
               code:
                 | 'invalid_parameter'
@@ -19722,38 +20190,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              campaigns?:
-                | {
-                    campaignName: string
-                    campaignStatus:
-                      | 'draft'
-                      | 'scheduled'
-                      | 'pending'
-                      | 'approved'
-                      | 'running'
-                      | 'suspended'
-                      | 'rejected'
-                      | 'sent'
-                    createdAt: string
-                    errorReason?: string | undefined
-                    id: bigint
-                    invalidatedContacts?: bigint | undefined
-                    modifiedAt: string
-                    readPercentage?: number | undefined
-                    scheduledAt: string
-                    stats?: WhatsappCampStats | undefined
-                    templateId: string
-                  }[]
-                | undefined
-              count?: bigint | undefined
+              campaigns?: {
+                campaignName: string
+                campaignStatus:
+                  | 'draft'
+                  | 'scheduled'
+                  | 'pending'
+                  | 'approved'
+                  | 'running'
+                  | 'suspended'
+                  | 'rejected'
+                  | 'sent'
+                createdAt: string
+                errorReason?: string
+                id: bigint
+                invalidatedContacts?: bigint
+                modifiedAt: string
+                readPercentage?: number
+                scheduledAt: string
+                stats?: WhatsappCampStats
+                templateId: string
+              }[]
+              count?: bigint
             }
             outputFormat: 'json'
             status: 200
@@ -19761,11 +20227,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -19816,11 +20282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                recipients: {
-                  excludedListIds?: bigint[] | undefined
-                  listIds?: bigint[] | undefined
-                  segments?: bigint[] | undefined
-                }
+                recipients: { excludedListIds?: bigint[]; listIds?: bigint[]; segments?: bigint[] }
                 scheduledAt: string
                 templateId: number
               }
@@ -19833,11 +20295,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                recipients: {
-                  excludedListIds?: bigint[] | undefined
-                  listIds?: bigint[] | undefined
-                  segments?: bigint[] | undefined
-                }
+                recipients: { excludedListIds?: bigint[]; listIds?: bigint[]; segments?: bigint[] }
                 scheduledAt: string
                 templateId: number
               }
@@ -19892,12 +20350,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              businessStatus?: string | undefined
-              phoneNumberNameStatus?: 'APPROVED' | 'PENDING' | 'REJECTED' | undefined
-              phoneNumberQuality?: 'GREEN' | 'YELLOW' | 'RED' | undefined
-              sendingLimit?: string | undefined
-              whatsappBusinessAccountId?: string | undefined
-              whatsappBusinessAccountStatus?: 'APPROVED' | 'PENDING' | 'REJECTED' | undefined
+              businessStatus?: string
+              phoneNumberNameStatus?: 'APPROVED' | 'PENDING' | 'REJECTED'
+              phoneNumberQuality?: 'GREEN' | 'YELLOW' | 'RED'
+              sendingLimit?: string
+              whatsappBusinessAccountId?: string
+              whatsappBusinessAccountStatus?: 'APPROVED' | 'PENDING' | 'REJECTED'
             }
             outputFormat: 'json'
             status: 200
@@ -19956,11 +20414,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 bodyText: string
                 category: 'MARKETING' | 'UTILITY'
-                headerText?: string | undefined
+                headerText?: string
                 language: string
-                mediaUrl?: string | undefined
+                mediaUrl?: string
                 name: string
-                source?: 'Automation' | 'Conversations' | undefined
+                source?: 'Automation' | 'Conversations'
               }
             }
             output: { id: bigint }
@@ -19972,11 +20430,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 bodyText: string
                 category: 'MARKETING' | 'UTILITY'
-                headerText?: string | undefined
+                headerText?: string
                 language: string
-                mediaUrl?: string | undefined
+                mediaUrl?: string
                 name: string
-                source?: 'Automation' | 'Conversations' | undefined
+                source?: 'Automation' | 'Conversations'
               }
             }
             output: {
@@ -20029,29 +20487,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                source?: 'Automation' | 'Conversations' | undefined
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                source?: 'Automation' | 'Conversations'
               }
             }
             output: {
-              count?: bigint | undefined
-              templates?:
-                | {
-                    category: string
-                    createdAt: string
-                    errorReason?: string | undefined
-                    id: bigint
-                    language: string
-                    modifiedAt: string
-                    name: string
-                    status: string
-                    type: string
-                  }[]
-                | undefined
+              count?: bigint
+              templates?: {
+                category: string
+                createdAt: string
+                errorReason?: string
+                id: bigint
+                language: string
+                modifiedAt: string
+                name: string
+                status: string
+                type: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -20059,12 +20515,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                source?: 'Automation' | 'Conversations' | undefined
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                source?: 'Automation' | 'Conversations'
               }
             }
             output: {
@@ -20115,13 +20571,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/whatsappCampaigns/template/approval/:templateId': {
       $post:
         | {
-            input: { param: { templateId: bigint } }
+            input: { param: { templateId: unknown } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { templateId: bigint } }
+            input: { param: { templateId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -20170,13 +20626,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/whatsappCampaigns/:campaignId': {
       $delete:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -20221,7 +20677,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -20267,7 +20723,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               campaignName: string
               campaignStatus:
@@ -20282,34 +20738,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               createdAt: string
               id: bigint
               modifiedAt: string
-              scheduledAt?: string | undefined
+              scheduledAt?: string
               recipients: {
-                excludedLists?: bigint[] | undefined
-                includedLists?: bigint[] | undefined
-                segments?: bigint[] | undefined
-                type?: string | undefined
+                excludedLists?: bigint[]
+                includedLists?: bigint[]
+                segments?: bigint[]
+                type?: string
               }
               senderNumber: string
-              stats?: WhatsappCampStats | undefined
+              stats?: WhatsappCampStats
               template: {
-                body_variables?: VariablesItems[] | undefined
-                button_type?: string | undefined
-                category?: string | undefined
-                components?: { text?: string | undefined; type?: string | undefined }[] | undefined
-                contains_button?: boolean | undefined
-                display_header?: boolean | undefined
-                header_type?: string | undefined
-                header_variables?: VariablesItems[] | undefined
-                hide_footer?: boolean | undefined
-                language?: string | undefined
-                name?: string | undefined
+                body_variables?: VariablesItems[]
+                button_type?: string
+                category?: string
+                components?: { text?: string; type?: string }[]
+                contains_button?: boolean
+                display_header?: boolean
+                header_type?: string
+                header_variables?: VariablesItems[]
+                hide_footer?: boolean
+                language?: string
+                name?: string
               }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -20354,7 +20810,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { campaignId: bigint } }
+            input: { param: { campaignId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -20400,18 +20856,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                campaignName?: string | undefined
-                campaignStatus?: 'scheduled' | 'suspended' | undefined
-                recipients?:
-                  | {
-                      excludedListIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segments?: bigint[] | undefined
-                    }
-                  | undefined
-                rescheduleFor?: string | undefined
+                campaignName?: string
+                campaignStatus?: 'scheduled' | 'suspended'
+                recipients?: { excludedListIds?: bigint[]; listIds?: bigint[]; segments?: bigint[] }
+                rescheduleFor?: string
               }
             }
             output: {}
@@ -20419,18 +20869,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { campaignId: bigint } } & {
+            input: { param: { campaignId: unknown } } & {
               json: {
-                campaignName?: string | undefined
-                campaignStatus?: 'scheduled' | 'suspended' | undefined
-                recipients?:
-                  | {
-                      excludedListIds?: bigint[] | undefined
-                      listIds?: bigint[] | undefined
-                      segments?: bigint[] | undefined
-                    }
-                  | undefined
-                rescheduleFor?: string | undefined
+                campaignName?: string
+                campaignStatus?: 'scheduled' | 'suspended'
+                recipients?: { excludedListIds?: bigint[]; listIds?: bigint[]; segments?: bigint[] }
+                rescheduleFor?: string
               }
             }
             output: {
@@ -20483,33 +20927,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'filters[attributes.name]'?: string | undefined
-                linkedContactsIds?: bigint | undefined
-                linkedDealsIds?: string | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: string | undefined
+                'filters[attributes.name]'?: string
+                linkedContactsIds?: unknown
+                linkedDealsIds?: string
+                modifiedSince?: string
+                createdSince?: string
+                page?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: string
               }
             }
-            output: { items?: Company[] | undefined }
+            output: { items?: Company[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                'filters[attributes.name]'?: string | undefined
-                linkedContactsIds?: bigint | undefined
-                linkedDealsIds?: string | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: string | undefined
+                'filters[attributes.name]'?: string
+                linkedContactsIds?: unknown
+                linkedDealsIds?: string
+                modifiedSince?: string
+                createdSince?: string
+                page?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: string
               }
             }
             output: {
@@ -20559,10 +21003,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                countryCode?: bigint | undefined
-                linkedContactsIds?: bigint[] | undefined
-                linkedDealsIds?: string[] | undefined
+                attributes?: { [key: string]: unknown }
+                countryCode?: bigint
+                linkedContactsIds?: bigint[]
+                linkedDealsIds?: string[]
                 name: string
               }
             }
@@ -20573,10 +21017,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                countryCode?: bigint | undefined
-                linkedContactsIds?: bigint[] | undefined
-                linkedDealsIds?: string[] | undefined
+                attributes?: { [key: string]: unknown }
+                countryCode?: bigint
+                linkedContactsIds?: bigint[]
+                linkedDealsIds?: string[]
                 name: string
               }
             }
@@ -20628,18 +21072,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/companies/import': {
       $post:
         | {
-            input: {
-              form: { file?: File | undefined; mapping?: { [x: string]: unknown } | undefined }
-            }
-            output: { processId?: number | undefined }
+            input: { form: { file?: File; mapping?: { [key: string]: unknown } } }
+            output: { processId?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              form: { file?: File | undefined; mapping?: { [x: string]: unknown } | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { form: { file?: File; mapping?: { [key: string]: unknown } } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -20650,10 +21090,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                linkContactIds?: bigint[] | undefined
-                linkDealsIds?: string[] | undefined
-                unlinkContactIds?: bigint[] | undefined
-                unlinkDealsIds?: string[] | undefined
+                linkContactIds?: bigint[]
+                linkDealsIds?: string[]
+                unlinkContactIds?: bigint[]
+                unlinkDealsIds?: string[]
               }
             }
             output: {}
@@ -20663,10 +21103,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                linkContactIds?: bigint[] | undefined
-                linkDealsIds?: string[] | undefined
-                unlinkContactIds?: bigint[] | undefined
-                unlinkDealsIds?: string[] | undefined
+                linkContactIds?: bigint[]
+                linkDealsIds?: string[]
+                unlinkContactIds?: bigint[]
+                unlinkDealsIds?: string[]
               }
             }
             output: {
@@ -20825,11 +21265,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                countryCode?: bigint | undefined
-                linkedContactsIds?: bigint[] | undefined
-                linkedDealsIds?: string[] | undefined
-                name?: string | undefined
+                attributes?: { [key: string]: unknown }
+                countryCode?: bigint
+                linkedContactsIds?: bigint[]
+                linkedDealsIds?: string[]
+                name?: string
               }
             }
             output: Company
@@ -20839,11 +21279,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                countryCode?: bigint | undefined
-                linkedContactsIds?: bigint[] | undefined
-                linkedDealsIds?: string[] | undefined
-                name?: string | undefined
+                attributes?: { [key: string]: unknown }
+                countryCode?: bigint
+                linkedContactsIds?: bigint[]
+                linkedDealsIds?: string[]
+                name?: string
               }
             }
             output: {
@@ -20892,11 +21332,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                countryCode?: bigint | undefined
-                linkedContactsIds?: bigint[] | undefined
-                linkedDealsIds?: string[] | undefined
-                name?: string | undefined
+                attributes?: { [key: string]: unknown }
+                countryCode?: bigint
+                linkedContactsIds?: bigint[]
+                linkedDealsIds?: string[]
+                name?: string
               }
             }
             output: ErrorModel
@@ -20918,10 +21358,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'date'
                   | 'boolean'
                   | 'multi-choice'
-                description?: string | undefined
+                description?: string
                 label: string
                 objectType: 'companies' | 'deals'
-                optionsLabels?: string[] | undefined
+                optionsLabels?: string[]
               }
             }
             output: { id: string }
@@ -20939,10 +21379,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'date'
                   | 'boolean'
                   | 'multi-choice'
-                description?: string | undefined
+                description?: string
                 label: string
                 objectType: 'companies' | 'deals'
-                optionsLabels?: string[] | undefined
+                optionsLabels?: string[]
               }
             }
             output: ErrorModel
@@ -21048,9 +21488,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                label?: string | undefined
-                optionsLabels?: { key: string; value: string }[] | undefined
-                objectType?: 'companies' | 'deals' | undefined
+                label?: string
+                optionsLabels?: { key: string; value: string }[]
+                objectType?: 'companies' | 'deals'
               }
             }
             output: {}
@@ -21060,9 +21500,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                label?: string | undefined
-                optionsLabels?: { key: string; value: string }[] | undefined
-                objectType?: 'companies' | 'deals' | undefined
+                label?: string
+                optionsLabels?: { key: string; value: string }[]
+                objectType?: 'companies' | 'deals'
               }
             }
             output: {
@@ -21111,9 +21551,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                label?: string | undefined
-                optionsLabels?: { key: string; value: string }[] | undefined
-                objectType?: 'companies' | 'deals' | undefined
+                label?: string
+                optionsLabels?: { key: string; value: string }[]
+                objectType?: 'companies' | 'deals'
               }
             }
             output: {
@@ -21166,14 +21606,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              internalName?: string | undefined
-              attributeTypeName?: string | undefined
-              label?: string | undefined
-              attributeOptions?:
-                | { key?: string | undefined; value?: string | undefined }[]
-                | undefined
-              isRequired?: boolean | undefined
-              isValueReadonly?: boolean | undefined
+              internalName?: string
+              attributeTypeName?: string
+              label?: string
+              attributeOptions?: { key?: string; value?: string }[]
+              isRequired?: boolean
+              isValueReadonly?: boolean
             }[]
             outputFormat: 'json'
             status: 200
@@ -21230,14 +21668,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              internalName?: string | undefined
-              attributeTypeName?: string | undefined
-              label?: string | undefined
-              attributeOptions?:
-                | { key?: string | undefined; value?: string | undefined }[]
-                | undefined
-              isRequired?: boolean | undefined
-              isValueReadonly?: boolean | undefined
+              internalName?: string
+              attributeTypeName?: string
+              label?: string
+              attributeOptions?: { key?: string; value?: string }[]
+              isRequired?: boolean
+              isValueReadonly?: boolean
             }[]
             outputFormat: 'json'
             status: 200
@@ -21294,39 +21730,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'filters[attributes.deal_name]'?: string | undefined
-                'filters[attributes.deal_owner]'?: string | undefined
-                'filters[attributes.deal_stage]'?: string | undefined
-                'filters[attributes.pipeline]'?: string | undefined
-                'filters[linkedCompaniesIds]'?: string | undefined
-                'filters[linkedContactsIds]'?: string | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: string | undefined
+                'filters[attributes.deal_name]'?: string
+                'filters[attributes.deal_owner]'?: string
+                'filters[attributes.deal_stage]'?: string
+                'filters[attributes.pipeline]'?: string
+                'filters[linkedCompaniesIds]'?: string
+                'filters[linkedContactsIds]'?: string
+                modifiedSince?: string
+                createdSince?: string
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: string
               }
             }
-            output: { items?: Deal[] | undefined }
+            output: { items?: Deal[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                'filters[attributes.deal_name]'?: string | undefined
-                'filters[attributes.deal_owner]'?: string | undefined
-                'filters[attributes.deal_stage]'?: string | undefined
-                'filters[attributes.pipeline]'?: string | undefined
-                'filters[linkedCompaniesIds]'?: string | undefined
-                'filters[linkedContactsIds]'?: string | undefined
-                modifiedSince?: string | undefined
-                createdSince?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: string | undefined
+                'filters[attributes.deal_name]'?: string
+                'filters[attributes.deal_owner]'?: string
+                'filters[attributes.deal_stage]'?: string
+                'filters[attributes.pipeline]'?: string
+                'filters[linkedCompaniesIds]'?: string
+                'filters[linkedContactsIds]'?: string
+                modifiedSince?: string
+                createdSince?: string
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: string
               }
             }
             output: {
@@ -21376,9 +21812,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                linkedCompaniesIds?: string[] | undefined
-                linkedContactsIds?: bigint[] | undefined
+                attributes?: { [key: string]: unknown }
+                linkedCompaniesIds?: string[]
+                linkedContactsIds?: bigint[]
                 name: string
               }
             }
@@ -21389,9 +21825,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                linkedCompaniesIds?: string[] | undefined
-                linkedContactsIds?: bigint[] | undefined
+                attributes?: { [key: string]: unknown }
+                linkedCompaniesIds?: string[]
+                linkedContactsIds?: bigint[]
                 name: string
               }
             }
@@ -21404,18 +21840,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/crm/deals/import': {
       $post:
         | {
-            input: {
-              form: { file?: File | undefined; mapping?: { [x: string]: unknown } | undefined }
-            }
-            output: { processId?: number | undefined }
+            input: { form: { file?: File; mapping?: { [key: string]: unknown } } }
+            output: { processId?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              form: { file?: File | undefined; mapping?: { [x: string]: unknown } | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { form: { file?: File; mapping?: { [key: string]: unknown } } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -21426,10 +21858,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                linkCompanyIds?: string[] | undefined
-                linkContactIds?: bigint[] | undefined
-                unlinkCompanyIds?: string[] | undefined
-                unlinkContactIds?: bigint[] | undefined
+                linkCompanyIds?: string[]
+                linkContactIds?: bigint[]
+                unlinkCompanyIds?: string[]
+                unlinkContactIds?: bigint[]
               }
             }
             output: {}
@@ -21439,10 +21871,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                linkCompanyIds?: string[] | undefined
-                linkContactIds?: bigint[] | undefined
-                unlinkCompanyIds?: string[] | undefined
-                unlinkContactIds?: bigint[] | undefined
+                linkCompanyIds?: string[]
+                linkContactIds?: bigint[]
+                unlinkCompanyIds?: string[]
+                unlinkContactIds?: bigint[]
               }
             }
             output: ErrorModel
@@ -21523,10 +21955,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                linkedCompaniesIds?: string[] | undefined
-                linkedContactsIds?: bigint[] | undefined
-                name?: string | undefined
+                attributes?: { [key: string]: unknown }
+                linkedCompaniesIds?: string[]
+                linkedContactsIds?: bigint[]
+                name?: string
               }
             }
             output: {}
@@ -21536,10 +21968,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                linkedCompaniesIds?: string[] | undefined
-                linkedContactsIds?: bigint[] | undefined
-                name?: string | undefined
+                attributes?: { [key: string]: unknown }
+                linkedCompaniesIds?: string[]
+                linkedContactsIds?: bigint[]
+                name?: string
               }
             }
             output: {
@@ -21588,10 +22020,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                attributes?: { [x: string]: unknown } | undefined
-                linkedCompaniesIds?: string[] | undefined
-                linkedContactsIds?: bigint[] | undefined
-                name?: string | undefined
+                attributes?: { [key: string]: unknown }
+                linkedCompaniesIds?: string[]
+                linkedContactsIds?: bigint[]
+                name?: string
               }
             }
             output: ErrorModel
@@ -21605,13 +22037,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                entity?: 'companies' | 'deals' | 'contacts' | undefined
-                entityIds?: string | undefined
-                dateFrom?: number | undefined
-                dateTo?: number | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                entity?: 'companies' | 'deals' | 'contacts'
+                entityIds?: string
+                dateFrom?: unknown
+                dateTo?: unknown
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: FileData[]
@@ -21621,13 +22053,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                entity?: 'companies' | 'deals' | 'contacts' | undefined
-                entityIds?: string | undefined
-                dateFrom?: number | undefined
-                dateTo?: number | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                entity?: 'companies' | 'deals' | 'contacts'
+                entityIds?: string
+                dateFrom?: unknown
+                dateTo?: unknown
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -21675,27 +22107,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: {
-              form: {
-                companyId?: string | undefined
-                contactId?: bigint | undefined
-                dealId?: string | undefined
-                file: File
-              }
-            }
+            input: { form: { companyId?: string; contactId?: bigint; dealId?: string; file: File } }
             output: FileData
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              form: {
-                companyId?: string | undefined
-                contactId?: bigint | undefined
-                dealId?: string | undefined
-                file: File
-              }
-            }
+            input: { form: { companyId?: string; contactId?: bigint; dealId?: string; file: File } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -21798,7 +22216,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id: string } }
-            output: { fileUrl?: string | undefined }
+            output: { fileUrl?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -21916,13 +22334,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                entity?: 'companies' | 'deals' | 'contacts' | undefined
-                entityIds?: string | undefined
-                dateFrom?: number | undefined
-                dateTo?: number | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                entity?: 'companies' | 'deals' | 'contacts'
+                entityIds?: string
+                dateFrom?: unknown
+                dateTo?: unknown
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: Note[]
@@ -21932,13 +22350,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                entity?: 'companies' | 'deals' | 'contacts' | undefined
-                entityIds?: string | undefined
-                dateFrom?: number | undefined
-                dateTo?: number | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                entity?: 'companies' | 'deals' | 'contacts'
+                entityIds?: string
+                dateFrom?: unknown
+                dateTo?: unknown
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -21985,12 +22403,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
       $post:
-        | {
-            input: { json: NoteData }
-            output: { id?: string | undefined }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: NoteData }; output: { id?: string }; outputFormat: 'json'; status: 200 }
         | {
             input: { json: NoteData }
             output: {
@@ -22289,41 +22702,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'filter[type]'?: string | undefined
-                'filter[status]'?: 'done' | 'undone' | undefined
-                'filter[date]'?: 'overdue' | 'today' | 'tomorrow' | 'week' | 'range' | undefined
-                'filter[assignTo]'?: string | undefined
-                'filter[contacts]'?: string | undefined
-                'filter[deals]'?: string | undefined
-                'filter[companies]'?: string | undefined
-                dateFrom?: number | undefined
-                dateTo?: number | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: string | undefined
+                'filter[type]'?: string
+                'filter[status]'?: 'done' | 'undone'
+                'filter[date]'?: 'overdue' | 'today' | 'tomorrow' | 'week' | 'range'
+                'filter[assignTo]'?: string
+                'filter[contacts]'?: string
+                'filter[deals]'?: string
+                'filter[companies]'?: string
+                dateFrom?: unknown
+                dateTo?: unknown
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: string
               }
             }
-            output: { items?: Task[] | undefined }
+            output: { items?: Task[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                'filter[type]'?: string | undefined
-                'filter[status]'?: 'done' | 'undone' | undefined
-                'filter[date]'?: 'overdue' | 'today' | 'tomorrow' | 'week' | 'range' | undefined
-                'filter[assignTo]'?: string | undefined
-                'filter[contacts]'?: string | undefined
-                'filter[deals]'?: string | undefined
-                'filter[companies]'?: string | undefined
-                dateFrom?: number | undefined
-                dateTo?: number | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                sortBy?: string | undefined
+                'filter[type]'?: string
+                'filter[status]'?: 'done' | 'undone'
+                'filter[date]'?: 'overdue' | 'today' | 'tomorrow' | 'week' | 'range'
+                'filter[assignTo]'?: string
+                'filter[contacts]'?: string
+                'filter[deals]'?: string
+                'filter[companies]'?: string
+                dateFrom?: unknown
+                dateTo?: unknown
+                offset?: unknown
+                limit?: unknown
+                sort?: 'asc' | 'desc'
+                sortBy?: string
               }
             }
             output: {
@@ -22373,16 +22786,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                assignToId?: string | undefined
-                companiesIds?: string[] | undefined
-                contactsIds?: number[] | undefined
+                assignToId?: string
+                companiesIds?: string[]
+                contactsIds?: number[]
                 date: string
-                dealsIds?: string[] | undefined
-                done?: boolean | undefined
-                duration?: bigint | undefined
+                dealsIds?: string[]
+                done?: boolean
+                duration?: bigint
                 name: string
-                notes?: string | undefined
-                reminder?: TaskReminder | undefined
+                notes?: string
+                reminder?: TaskReminder
                 taskTypeId: string
               }
             }
@@ -22393,16 +22806,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                assignToId?: string | undefined
-                companiesIds?: string[] | undefined
-                contactsIds?: number[] | undefined
+                assignToId?: string
+                companiesIds?: string[]
+                contactsIds?: number[]
                 date: string
-                dealsIds?: string[] | undefined
-                done?: boolean | undefined
-                duration?: bigint | undefined
+                dealsIds?: string[]
+                done?: boolean
+                duration?: bigint
                 name: string
-                notes?: string | undefined
-                reminder?: TaskReminder | undefined
+                notes?: string
+                reminder?: TaskReminder
                 taskTypeId: string
               }
             }
@@ -22484,17 +22897,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                assignToId?: string | undefined
-                companiesIds?: string[] | undefined
-                contactsIds?: number[] | undefined
-                date?: string | undefined
-                dealsIds?: string[] | undefined
-                done?: boolean | undefined
-                duration?: bigint | undefined
-                name?: string | undefined
-                notes?: string | undefined
-                reminder?: TaskReminder | undefined
-                taskTypeId?: string | undefined
+                assignToId?: string
+                companiesIds?: string[]
+                contactsIds?: number[]
+                date?: string
+                dealsIds?: string[]
+                done?: boolean
+                duration?: bigint
+                name?: string
+                notes?: string
+                reminder?: TaskReminder
+                taskTypeId?: string
               }
             }
             output: {}
@@ -22504,17 +22917,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                assignToId?: string | undefined
-                companiesIds?: string[] | undefined
-                contactsIds?: number[] | undefined
-                date?: string | undefined
-                dealsIds?: string[] | undefined
-                done?: boolean | undefined
-                duration?: bigint | undefined
-                name?: string | undefined
-                notes?: string | undefined
-                reminder?: TaskReminder | undefined
-                taskTypeId?: string | undefined
+                assignToId?: string
+                companiesIds?: string[]
+                contactsIds?: number[]
+                date?: string
+                dealsIds?: string[]
+                done?: boolean
+                duration?: bigint
+                name?: string
+                notes?: string
+                reminder?: TaskReminder
+                taskTypeId?: string
               }
             }
             output: {
@@ -22563,17 +22976,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                assignToId?: string | undefined
-                companiesIds?: string[] | undefined
-                contactsIds?: number[] | undefined
-                date?: string | undefined
-                dealsIds?: string[] | undefined
-                done?: boolean | undefined
-                duration?: bigint | undefined
-                name?: string | undefined
-                notes?: string | undefined
-                reminder?: TaskReminder | undefined
-                taskTypeId?: string | undefined
+                assignToId?: string
+                companiesIds?: string[]
+                contactsIds?: number[]
+                date?: string
+                dealsIds?: string[]
+                done?: boolean
+                duration?: bigint
+                name?: string
+                notes?: string
+                reminder?: TaskReminder
+                taskTypeId?: string
               }
             }
             output: ErrorModel
@@ -22586,7 +22999,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: { id?: string | undefined; title?: string | undefined }[]
+            output: { id?: string; title?: string }[]
             outputFormat: 'json'
             status: 200
           }
@@ -22644,7 +23057,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json:
                 | {
                     contactNumbers: string[]
-                    params?: { [x: string]: unknown } | undefined
+                    params?: { [key: string]: unknown }
                     senderNumber: string
                     templateId: number
                   }
@@ -22659,7 +23072,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json:
                 | {
                     contactNumbers: string[]
-                    params?: { [x: string]: unknown } | undefined
+                    params?: { [key: string]: unknown }
                     senderNumber: string
                     templateId: number
                   }
@@ -22715,12 +23128,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                contactNumber?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                contactNumber?: string
                 event?:
                   | 'sent'
                   | 'delivered'
@@ -22729,30 +23142,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'unsubscribe'
                   | 'reply'
                   | 'soft-bounce'
-                  | undefined
-                sort?: 'asc' | 'desc' | undefined
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              events?:
-                | {
-                    body?: string | undefined
-                    contactNumber: string
-                    date: string
-                    event:
-                      | 'sent'
-                      | 'delivered'
-                      | 'read'
-                      | 'error'
-                      | 'unsubscribe'
-                      | 'reply'
-                      | 'soft-bounce'
-                    mediaUrl?: string | undefined
-                    messageId: string
-                    reason?: string | undefined
-                    senderNumber: string
-                  }[]
-                | undefined
+              events?: {
+                body?: string
+                contactNumber: string
+                date: string
+                event:
+                  | 'sent'
+                  | 'delivered'
+                  | 'read'
+                  | 'error'
+                  | 'unsubscribe'
+                  | 'reply'
+                  | 'soft-bounce'
+                mediaUrl?: string
+                messageId: string
+                reason?: string
+                senderNumber: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -22760,12 +23170,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                contactNumber?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                contactNumber?: string
                 event?:
                   | 'sent'
                   | 'delivered'
@@ -22774,8 +23184,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'unsubscribe'
                   | 'reply'
                   | 'soft-bounce'
-                  | undefined
-                sort?: 'asc' | 'desc' | undefined
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -22828,34 +23237,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                senders?: string[] | undefined
-                sort?: 'asc' | 'desc' | undefined
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                senders?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              contacts?:
-                | {
-                    blockedAt: string
-                    email: string
-                    reason: {
-                      code?:
-                        | 'unsubscribedViaMA'
-                        | 'unsubscribedViaEmail'
-                        | 'adminBlocked'
-                        | 'unsubscribedViaApi'
-                        | 'hardBounce'
-                        | 'contactFlaggedAsSpam'
-                        | undefined
-                      message?: string | undefined
-                    }
-                    senderEmail: string
-                  }[]
-                | undefined
-              count?: bigint | undefined
+              contacts?: {
+                blockedAt: string
+                email: string
+                reason: {
+                  code?:
+                    | 'unsubscribedViaMA'
+                    | 'unsubscribedViaEmail'
+                    | 'adminBlocked'
+                    | 'unsubscribedViaApi'
+                    | 'hardBounce'
+                    | 'contactFlaggedAsSpam'
+                  message?: string
+                }
+                senderEmail: string
+              }[]
+              count?: bigint
             }
             outputFormat: 'json'
             status: 200
@@ -22863,12 +23269,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                senders?: string[] | undefined
-                sort?: 'asc' | 'desc' | undefined
+                startDate?: string
+                endDate?: string
+                limit?: unknown
+                offset?: unknown
+                senders?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -23167,37 +23573,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smtp/deleteHardbounces': {
       $post:
         | {
-            input: {
-              json: {
-                contactEmail?: string | undefined
-                endDate?: string | undefined
-                startDate?: string | undefined
-              }
-            }
+            input: { json: { contactEmail?: string; endDate?: string; startDate?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: {
-              json: {
-                contactEmail?: string | undefined
-                endDate?: string | undefined
-                startDate?: string | undefined
-              }
-            }
+            input: { json: { contactEmail?: string; endDate?: string; startDate?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: {
-              json: {
-                contactEmail?: string | undefined
-                endDate?: string | undefined
-                startDate?: string | undefined
-              }
-            }
+            input: { json: { contactEmail?: string; endDate?: string; startDate?: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -23248,265 +23636,189 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attachment?:
-                  | {
-                      content?: string | undefined
-                      name?: string | undefined
-                      url?: string | undefined
-                    }[]
-                  | undefined
-                batchId?: string | undefined
-                bcc?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
-                cc?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
-                headers?: { [x: string]: { [x: string]: unknown } } | undefined
-                htmlContent?: string | undefined
-                messageVersions?:
-                  | {
-                      bcc?:
-                        | {
-                            contactPixelTrackingConsent?: boolean | undefined
-                            email: string
-                            name?: string | undefined
-                            removeTrackingPixel?: boolean | undefined
-                          }[]
-                        | undefined
-                      cc?:
-                        | {
-                            contactPixelTrackingConsent?: boolean | undefined
-                            email: string
-                            name?: string | undefined
-                            removeTrackingPixel?: boolean | undefined
-                          }[]
-                        | undefined
-                      htmlContent?: string | undefined
-                      params?: { [x: string]: { [x: string]: unknown } } | undefined
-                      replyTo?: { email: string; name?: string | undefined } | undefined
-                      subject?: string | undefined
-                      textContent?: string | undefined
-                      to: {
-                        contactPixelTrackingConsent?: boolean | undefined
-                        email: string
-                        name?: string | undefined
-                        removeTrackingPixel?: boolean | undefined
-                      }[]
-                    }[]
-                  | undefined
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                replyTo?: { email: string; name?: string | undefined } | undefined
-                scheduledAt?: string | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                subject?: string | undefined
-                tags?: string[] | undefined
-                templateId?: bigint | undefined
-                textContent?: string | undefined
-                to?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
+                attachment?: { content?: string; name?: string; url?: string }[]
+                batchId?: string
+                bcc?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
+                cc?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
+                headers?: { [key: string]: any }
+                htmlContent?: string
+                messageVersions?: {
+                  bcc?: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                  cc?: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                  htmlContent?: string
+                  params?: { [key: string]: any }
+                  replyTo?: { email: string; name?: string }
+                  subject?: string
+                  textContent?: string
+                  to: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                }[]
+                params?: { [key: string]: any }
+                replyTo?: { email: string; name?: string }
+                scheduledAt?: string
+                sender?: { email?: string; id?: bigint; name?: string }
+                subject?: string
+                tags?: string[]
+                templateId?: bigint
+                textContent?: string
+                to?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
               }
             }
-            output: { messageId?: string | undefined; messageIds?: string[] | undefined }
+            output: { messageId?: string; messageIds?: string[] }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: {
               json: {
-                attachment?:
-                  | {
-                      content?: string | undefined
-                      name?: string | undefined
-                      url?: string | undefined
-                    }[]
-                  | undefined
-                batchId?: string | undefined
-                bcc?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
-                cc?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
-                headers?: { [x: string]: { [x: string]: unknown } } | undefined
-                htmlContent?: string | undefined
-                messageVersions?:
-                  | {
-                      bcc?:
-                        | {
-                            contactPixelTrackingConsent?: boolean | undefined
-                            email: string
-                            name?: string | undefined
-                            removeTrackingPixel?: boolean | undefined
-                          }[]
-                        | undefined
-                      cc?:
-                        | {
-                            contactPixelTrackingConsent?: boolean | undefined
-                            email: string
-                            name?: string | undefined
-                            removeTrackingPixel?: boolean | undefined
-                          }[]
-                        | undefined
-                      htmlContent?: string | undefined
-                      params?: { [x: string]: { [x: string]: unknown } } | undefined
-                      replyTo?: { email: string; name?: string | undefined } | undefined
-                      subject?: string | undefined
-                      textContent?: string | undefined
-                      to: {
-                        contactPixelTrackingConsent?: boolean | undefined
-                        email: string
-                        name?: string | undefined
-                        removeTrackingPixel?: boolean | undefined
-                      }[]
-                    }[]
-                  | undefined
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                replyTo?: { email: string; name?: string | undefined } | undefined
-                scheduledAt?: string | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                subject?: string | undefined
-                tags?: string[] | undefined
-                templateId?: bigint | undefined
-                textContent?: string | undefined
-                to?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
+                attachment?: { content?: string; name?: string; url?: string }[]
+                batchId?: string
+                bcc?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
+                cc?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
+                headers?: { [key: string]: any }
+                htmlContent?: string
+                messageVersions?: {
+                  bcc?: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                  cc?: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                  htmlContent?: string
+                  params?: { [key: string]: any }
+                  replyTo?: { email: string; name?: string }
+                  subject?: string
+                  textContent?: string
+                  to: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                }[]
+                params?: { [key: string]: any }
+                replyTo?: { email: string; name?: string }
+                scheduledAt?: string
+                sender?: { email?: string; id?: bigint; name?: string }
+                subject?: string
+                tags?: string[]
+                templateId?: bigint
+                textContent?: string
+                to?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
               }
             }
-            output: {
-              batchId?: string | undefined
-              messageId?: string | undefined
-              messageIds?: string[] | undefined
-            }
+            output: { batchId?: string; messageId?: string; messageIds?: string[] }
             outputFormat: 'json'
             status: 202
           }
         | {
             input: {
               json: {
-                attachment?:
-                  | {
-                      content?: string | undefined
-                      name?: string | undefined
-                      url?: string | undefined
-                    }[]
-                  | undefined
-                batchId?: string | undefined
-                bcc?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
-                cc?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
-                headers?: { [x: string]: { [x: string]: unknown } } | undefined
-                htmlContent?: string | undefined
-                messageVersions?:
-                  | {
-                      bcc?:
-                        | {
-                            contactPixelTrackingConsent?: boolean | undefined
-                            email: string
-                            name?: string | undefined
-                            removeTrackingPixel?: boolean | undefined
-                          }[]
-                        | undefined
-                      cc?:
-                        | {
-                            contactPixelTrackingConsent?: boolean | undefined
-                            email: string
-                            name?: string | undefined
-                            removeTrackingPixel?: boolean | undefined
-                          }[]
-                        | undefined
-                      htmlContent?: string | undefined
-                      params?: { [x: string]: { [x: string]: unknown } } | undefined
-                      replyTo?: { email: string; name?: string | undefined } | undefined
-                      subject?: string | undefined
-                      textContent?: string | undefined
-                      to: {
-                        contactPixelTrackingConsent?: boolean | undefined
-                        email: string
-                        name?: string | undefined
-                        removeTrackingPixel?: boolean | undefined
-                      }[]
-                    }[]
-                  | undefined
-                params?: { [x: string]: { [x: string]: unknown } } | undefined
-                replyTo?: { email: string; name?: string | undefined } | undefined
-                scheduledAt?: string | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                subject?: string | undefined
-                tags?: string[] | undefined
-                templateId?: bigint | undefined
-                textContent?: string | undefined
-                to?:
-                  | {
-                      contactPixelTrackingConsent?: boolean | undefined
-                      email: string
-                      name?: string | undefined
-                      removeTrackingPixel?: boolean | undefined
-                    }[]
-                  | undefined
+                attachment?: { content?: string; name?: string; url?: string }[]
+                batchId?: string
+                bcc?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
+                cc?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
+                headers?: { [key: string]: any }
+                htmlContent?: string
+                messageVersions?: {
+                  bcc?: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                  cc?: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                  htmlContent?: string
+                  params?: { [key: string]: any }
+                  replyTo?: { email: string; name?: string }
+                  subject?: string
+                  textContent?: string
+                  to: {
+                    contactPixelTrackingConsent?: boolean
+                    email: string
+                    name?: string
+                    removeTrackingPixel?: boolean
+                  }[]
+                }[]
+                params?: { [key: string]: any }
+                replyTo?: { email: string; name?: string }
+                scheduledAt?: string
+                sender?: { email?: string; id?: bigint; name?: string }
+                subject?: string
+                tags?: string[]
+                templateId?: bigint
+                textContent?: string
+                to?: {
+                  contactPixelTrackingConsent?: boolean
+                  email: string
+                  name?: string
+                  removeTrackingPixel?: boolean
+                }[]
               }
             }
             output: {
@@ -23659,24 +23971,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { identifier: string } } & {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                status?: 'processed' | 'inProgress' | 'queued' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                status?: 'processed' | 'inProgress' | 'queued'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output:
               | {
-                  batches?:
-                    | {
-                        createdAt: string
-                        scheduledAt: string
-                        status: 'inProgress' | 'queued' | 'processed' | 'error'
-                      }[]
-                    | undefined
-                  count?: number | undefined
+                  batches?: {
+                    createdAt: string
+                    scheduledAt: string
+                    status: 'inProgress' | 'queued' | 'processed' | 'error'
+                  }[]
+                  count?: number
                 }
               | {
                   createdAt: string
@@ -23689,12 +23999,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { identifier: string } } & {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                status?: 'processed' | 'inProgress' | 'queued' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                status?: 'processed' | 'inProgress' | 'queued'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -23743,12 +24053,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { identifier: string } } & {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                status?: 'processed' | 'inProgress' | 'queued' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                status?: 'processed' | 'inProgress' | 'queued'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -23801,30 +24111,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                email?: string | undefined
-                templateId?: bigint | undefined
-                messageId?: string | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                email?: string
+                templateId?: unknown
+                messageId?: string
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
-              count?: bigint | undefined
-              transactionalEmails?:
-                | {
-                    date: string
-                    email: string
-                    from?: string | undefined
-                    messageId: string
-                    subject: string
-                    tags?: string[] | undefined
-                    templateId?: bigint | undefined
-                    uuid: string
-                  }[]
-                | undefined
+              count?: bigint
+              transactionalEmails?: {
+                date: string
+                email: string
+                from?: string
+                messageId: string
+                subject: string
+                tags?: string[]
+                templateId?: bigint
+                uuid: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -23832,14 +24140,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                email?: string | undefined
-                templateId?: bigint | undefined
-                messageId?: string | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                email?: string
+                templateId?: unknown
+                messageId?: string
+                startDate?: string
+                endDate?: string
+                sort?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: {
@@ -23892,13 +24200,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uuid: string } }
             output: {
-              attachmentCount?: bigint | undefined
-              body?: string | undefined
+              attachmentCount?: bigint
+              body?: string
               date: string
               email: string
               events: { name: string; time: string }[]
               subject: string
-              templateId?: bigint | undefined
+              templateId?: bigint
             }
             outputFormat: 'json'
             status: 200
@@ -23999,7 +24307,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { identifier: string } } & {
-              query: { from_date?: string | undefined; to_date?: string | undefined }
+              query: { from_date?: string; to_date?: string }
             }
             output: {}
             outputFormat: string
@@ -24007,7 +24315,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { identifier: string } } & {
-              query: { from_date?: string | undefined; to_date?: string | undefined }
+              query: { from_date?: string; to_date?: string }
             }
             output: {
               code:
@@ -24054,7 +24362,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { identifier: string } } & {
-              query: { from_date?: string | undefined; to_date?: string | undefined }
+              query: { from_date?: string; to_date?: string }
             }
             output: ErrorModel
             outputFormat: 'json'
@@ -24065,41 +24373,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smtp/statistics/aggregatedReport': {
       $get:
         | {
-            input: {
-              query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-              }
-            }
+            input: { query: { startDate?: string; endDate?: string; days?: unknown; tag?: string } }
             output: {
-              blocked?: bigint | undefined
-              clicks?: bigint | undefined
-              delivered?: bigint | undefined
-              hardBounces?: bigint | undefined
-              invalid?: bigint | undefined
-              opens?: bigint | undefined
-              range?: string | undefined
-              requests?: bigint | undefined
-              softBounces?: bigint | undefined
-              spamReports?: bigint | undefined
-              uniqueClicks?: bigint | undefined
-              uniqueOpens?: bigint | undefined
-              unsubscribed?: bigint | undefined
+              blocked?: bigint
+              clicks?: bigint
+              delivered?: bigint
+              hardBounces?: bigint
+              invalid?: bigint
+              opens?: bigint
+              range?: string
+              requests?: bigint
+              softBounces?: bigint
+              spamReports?: bigint
+              uniqueClicks?: bigint
+              uniqueOpens?: bigint
+              unsubscribed?: bigint
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-              }
-            }
+            input: { query: { startDate?: string; endDate?: string; days?: unknown; tag?: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -24150,12 +24444,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                email?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                email?: string
                 event?:
                   | 'bounces'
                   | 'hardBounces'
@@ -24171,43 +24465,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'unsubscribed'
                   | 'error'
                   | 'loadedByProxy'
-                  | undefined
-                tags?: string | undefined
-                messageId?: string | undefined
-                templateId?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                tags?: string
+                messageId?: string
+                templateId?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              events?:
-                | {
-                    date: string
-                    email: string
-                    event:
-                      | 'bounces'
-                      | 'hardBounces'
-                      | 'softBounces'
-                      | 'delivered'
-                      | 'spam'
-                      | 'requests'
-                      | 'opened'
-                      | 'clicks'
-                      | 'invalid'
-                      | 'deferred'
-                      | 'blocked'
-                      | 'unsubscribed'
-                      | 'error'
-                      | 'loadedByProxy'
-                    from?: string | undefined
-                    ip?: string | undefined
-                    link?: string | undefined
-                    messageId: string
-                    reason?: string | undefined
-                    subject?: string | undefined
-                    tag?: string | undefined
-                    templateId?: bigint | undefined
-                  }[]
-                | undefined
+              events?: {
+                date: string
+                email: string
+                event:
+                  | 'bounces'
+                  | 'hardBounces'
+                  | 'softBounces'
+                  | 'delivered'
+                  | 'spam'
+                  | 'requests'
+                  | 'opened'
+                  | 'clicks'
+                  | 'invalid'
+                  | 'deferred'
+                  | 'blocked'
+                  | 'unsubscribed'
+                  | 'error'
+                  | 'loadedByProxy'
+                from?: string
+                ip?: string
+                link?: string
+                messageId: string
+                reason?: string
+                subject?: string
+                tag?: string
+                templateId?: bigint
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -24215,12 +24506,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                email?: string | undefined
+                limit?: unknown
+                offset?: unknown
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                email?: string
                 event?:
                   | 'bounces'
                   | 'hardBounces'
@@ -24236,11 +24527,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'unsubscribed'
                   | 'error'
                   | 'loadedByProxy'
-                  | undefined
-                tags?: string | undefined
-                messageId?: string | undefined
-                templateId?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
+                tags?: string
+                messageId?: string
+                templateId?: unknown
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -24293,33 +24583,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                tag?: string
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              reports?:
-                | {
-                    blocked: bigint
-                    clicks: bigint
-                    date: string
-                    delivered: bigint
-                    hardBounces: bigint
-                    invalid: bigint
-                    opens: bigint
-                    requests: bigint
-                    softBounces: bigint
-                    spamReports: bigint
-                    uniqueClicks: bigint
-                    uniqueOpens: bigint
-                    unsubscribed: bigint
-                  }[]
-                | undefined
+              reports?: {
+                blocked: bigint
+                clicks: bigint
+                date: string
+                delivered: bigint
+                hardBounces: bigint
+                invalid: bigint
+                opens: bigint
+                requests: bigint
+                softBounces: bigint
+                spamReports: bigint
+                uniqueClicks: bigint
+                uniqueOpens: bigint
+                unsubscribed: bigint
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -24327,13 +24615,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
+                limit?: unknown
+                offset?: unknown
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                tag?: string
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -24384,20 +24672,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smtp/template/preview': {
       $post:
         | {
-            input: { json: { [x: string]: unknown } | { [x: string]: unknown } }
+            input: { json: unknown | unknown }
             output: {
-              fromEmail?: string | undefined
-              fromName?: string | undefined
-              html?: string | undefined
-              previewText?: string | undefined
-              subject?: string | undefined
-              usedFeedNames?: string[] | undefined
+              fromEmail?: string
+              fromName?: string
+              html?: string
+              previewText?: string
+              subject?: string
+              usedFeedNames?: string[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { [x: string]: unknown } | { [x: string]: unknown } }
+            input: { json: unknown | unknown }
             output: {
               code:
                 | 'invalid_parameter'
@@ -24448,28 +24736,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                templateStatus?: boolean | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                editorType?: 'richTextEditor' | undefined
+                templateStatus?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                editorType?: 'richTextEditor'
               }
             }
-            output: {
-              count?: bigint | undefined
-              templates?: GetSmtpTemplateOverview[] | undefined
-            }
+            output: { count?: bigint; templates?: GetSmtpTemplateOverview[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                templateStatus?: boolean | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-                editorType?: 'richTextEditor' | undefined
+                templateStatus?: string
+                limit?: unknown
+                offset?: unknown
+                sort?: 'asc' | 'desc'
+                editorType?: 'richTextEditor'
               }
             }
             output: {
@@ -24519,20 +24804,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attachmentUrl?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                isActive?: boolean | undefined
-                replyTo?: string | undefined
-                sender: {
-                  email?: string | undefined
-                  id?: bigint | undefined
-                  name?: string | undefined
-                }
+                attachmentUrl?: string
+                htmlContent?: string
+                htmlUrl?: string
+                isActive?: boolean
+                replyTo?: string
+                sender: { email?: string; id?: bigint; name?: string }
                 subject: string
-                tag?: string | undefined
+                tag?: string
                 templateName: string
-                toField?: string | undefined
+                toField?: string
               }
             }
             output: { id: bigint }
@@ -24542,20 +24823,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                attachmentUrl?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                isActive?: boolean | undefined
-                replyTo?: string | undefined
-                sender: {
-                  email?: string | undefined
-                  id?: bigint | undefined
-                  name?: string | undefined
-                }
+                attachmentUrl?: string
+                htmlContent?: string
+                htmlUrl?: string
+                isActive?: boolean
+                replyTo?: string
+                sender: { email?: string; id?: bigint; name?: string }
                 subject: string
-                tag?: string | undefined
+                tag?: string
                 templateName: string
-                toField?: string | undefined
+                toField?: string
               }
             }
             output: {
@@ -24606,13 +24883,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smtp/templates/:templateId': {
       $delete:
         | {
-            input: { param: { templateId: bigint } }
+            input: { param: { templateId: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { templateId: bigint } }
+            input: { param: { templateId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -24657,20 +24934,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { templateId: bigint } }
+            input: { param: { templateId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $get:
         | {
-            input: { param: { templateId: bigint | string } }
+            input: { param: { templateId: unknown } }
             output: GetSmtpTemplateOverview
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { templateId: bigint | string } }
+            input: { param: { templateId: unknown } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -24715,31 +24992,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { templateId: bigint | string } }
+            input: { param: { templateId: unknown } }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
           }
       $put:
         | {
-            input: { param: { templateId: bigint | string } } & {
+            input: { param: { templateId: unknown } } & {
               json: {
-                attachmentUrl?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                isActive?: boolean | undefined
-                replyTo?: string | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                subject?: string | undefined
-                tag?: string | undefined
-                templateName?: string | undefined
-                toField?: string | undefined
+                attachmentUrl?: string
+                htmlContent?: string
+                htmlUrl?: string
+                isActive?: boolean
+                replyTo?: string
+                sender?: { email?: string; id?: bigint; name?: string }
+                subject?: string
+                tag?: string
+                templateName?: string
+                toField?: string
               }
             }
             output: {}
@@ -24747,24 +25018,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { templateId: bigint | string } } & {
+            input: { param: { templateId: unknown } } & {
               json: {
-                attachmentUrl?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                isActive?: boolean | undefined
-                replyTo?: string | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                subject?: string | undefined
-                tag?: string | undefined
-                templateName?: string | undefined
-                toField?: string | undefined
+                attachmentUrl?: string
+                htmlContent?: string
+                htmlUrl?: string
+                isActive?: boolean
+                replyTo?: string
+                sender?: { email?: string; id?: bigint; name?: string }
+                subject?: string
+                tag?: string
+                templateName?: string
+                toField?: string
               }
             }
             output: {
@@ -24811,24 +25076,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { templateId: bigint | string } } & {
+            input: { param: { templateId: unknown } } & {
               json: {
-                attachmentUrl?: string | undefined
-                htmlContent?: string | undefined
-                htmlUrl?: string | undefined
-                isActive?: boolean | undefined
-                replyTo?: string | undefined
-                sender?:
-                  | {
-                      email?: string | undefined
-                      id?: bigint | undefined
-                      name?: string | undefined
-                    }
-                  | undefined
-                subject?: string | undefined
-                tag?: string | undefined
-                templateName?: string | undefined
-                toField?: string | undefined
+                attachmentUrl?: string
+                htmlContent?: string
+                htmlUrl?: string
+                isActive?: boolean
+                replyTo?: string
+                sender?: { email?: string; id?: bigint; name?: string }
+                subject?: string
+                tag?: string
+                templateName?: string
+                toField?: string
               }
             }
             output: ErrorModel
@@ -24840,19 +25099,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/smtp/templates/:templateId/sendTest': {
       $post:
         | {
-            input: { param: { templateId: bigint } } & { json: SendTestEmail }
+            input: { param: { templateId: unknown } } & { json: SendTestEmail }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { templateId: bigint } } & { json: SendTestEmail }
+            input: { param: { templateId: unknown } } & { json: SendTestEmail }
             output: PostSendFailed
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { templateId: bigint } } & { json: SendTestEmail }
+            input: { param: { templateId: unknown } } & { json: SendTestEmail }
             output: ErrorModel
             outputFormat: 'json'
             status: 404
@@ -24921,9 +25180,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               messageId: bigint
               reference: string
-              remainingCredits?: number | undefined
-              smsCount?: bigint | undefined
-              usedCredits?: number | undefined
+              remainingCredits?: number
+              smsCount?: bigint
+              usedCredits?: number
             }
             outputFormat: 'json'
             status: 201
@@ -24980,39 +25239,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/transactionalSMS/statistics/aggregatedReport': {
       $get:
         | {
-            input: {
-              query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-              }
-            }
+            input: { query: { startDate?: string; endDate?: string; days?: unknown; tag?: string } }
             output: {
-              accepted?: bigint | undefined
-              blocked?: bigint | undefined
-              delivered?: bigint | undefined
-              hardBounces?: bigint | undefined
-              range?: string | undefined
-              rejected?: bigint | undefined
-              replied?: bigint | undefined
-              requests?: bigint | undefined
-              skipped?: bigint | undefined
-              softBounces?: bigint | undefined
-              unsubscribed?: bigint | undefined
+              accepted?: bigint
+              blocked?: bigint
+              delivered?: bigint
+              hardBounces?: bigint
+              range?: string
+              rejected?: bigint
+              replied?: bigint
+              requests?: bigint
+              skipped?: bigint
+              softBounces?: bigint
+              unsubscribed?: bigint
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-              }
-            }
+            input: { query: { startDate?: string; endDate?: string; days?: unknown; tag?: string } }
             output: {
               code:
                 | 'invalid_parameter'
@@ -25063,12 +25308,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                offset?: bigint | undefined
-                days?: bigint | undefined
-                phoneNumber?: string | undefined
+                limit?: unknown
+                startDate?: string
+                endDate?: string
+                offset?: unknown
+                days?: unknown
+                phoneNumber?: string
                 event?:
                   | 'bounces'
                   | 'hardBounces'
@@ -25081,35 +25326,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'blocked'
                   | 'rejected'
                   | 'skipped'
-                  | undefined
-                tags?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
+                tags?: string
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              events?:
-                | {
-                    date?: string | undefined
-                    event?:
-                      | 'bounces'
-                      | 'hardBounces'
-                      | 'softBounces'
-                      | 'delivered'
-                      | 'sent'
-                      | 'accepted'
-                      | 'unsubscription'
-                      | 'replies'
-                      | 'blocked'
-                      | 'rejected'
-                      | 'skipped'
-                      | undefined
-                    messageId?: string | undefined
-                    phoneNumber?: string | undefined
-                    reason?: string | undefined
-                    reply?: string | undefined
-                    tag?: string | undefined
-                  }[]
-                | undefined
+              events?: {
+                date?: string
+                event?:
+                  | 'bounces'
+                  | 'hardBounces'
+                  | 'softBounces'
+                  | 'delivered'
+                  | 'sent'
+                  | 'accepted'
+                  | 'unsubscription'
+                  | 'replies'
+                  | 'blocked'
+                  | 'rejected'
+                  | 'skipped'
+                messageId?: string
+                phoneNumber?: string
+                reason?: string
+                reply?: string
+                tag?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -25117,12 +25358,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                startDate?: string | undefined
-                endDate?: string | undefined
-                offset?: bigint | undefined
-                days?: bigint | undefined
-                phoneNumber?: string | undefined
+                limit?: unknown
+                startDate?: string
+                endDate?: string
+                offset?: unknown
+                days?: unknown
+                phoneNumber?: string
                 event?:
                   | 'bounces'
                   | 'hardBounces'
@@ -25135,9 +25376,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'blocked'
                   | 'rejected'
                   | 'skipped'
-                  | undefined
-                tags?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
+                tags?: string
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -25190,29 +25430,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                tag?: string
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
-              reports?:
-                | {
-                    accepted?: bigint | undefined
-                    blocked?: bigint | undefined
-                    date?: string | undefined
-                    delivered?: bigint | undefined
-                    hardBounces?: bigint | undefined
-                    rejected?: bigint | undefined
-                    replied?: bigint | undefined
-                    requests?: bigint | undefined
-                    skipped?: bigint | undefined
-                    softBounces?: bigint | undefined
-                    unsubscribed?: bigint | undefined
-                  }[]
-                | undefined
+              reports?: {
+                accepted?: bigint
+                blocked?: bigint
+                date?: string
+                delivered?: bigint
+                hardBounces?: bigint
+                rejected?: bigint
+                replied?: bigint
+                requests?: bigint
+                skipped?: bigint
+                softBounces?: bigint
+                unsubscribed?: bigint
+              }[]
             }
             outputFormat: 'json'
             status: 200
@@ -25220,11 +25458,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                startDate?: string | undefined
-                endDate?: string | undefined
-                days?: bigint | undefined
-                tag?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
+                startDate?: string
+                endDate?: string
+                days?: unknown
+                tag?: string
+                sort?: 'asc' | 'desc'
               }
             }
             output: {
@@ -25275,49 +25513,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/transactionalSMS/templates': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
-              count?: bigint | undefined
-              templates?:
-                | {
-                    id?: bigint | undefined
-                    name?: string | undefined
-                    short_url_enabled?: boolean | undefined
-                    message?: string | undefined
-                    compliance?:
-                      | {
-                          compliance_toggle?: boolean | undefined
-                          organisation_prefix?: string | undefined
-                          stop_keyword?: string | undefined
-                        }
-                      | undefined
-                    encryption?: boolean | undefined
-                    unicode_sms?: boolean | undefined
-                    media_file?: string | undefined
-                    media_file_size?: string | undefined
-                    media_url?: string | undefined
-                    createdAt?: string | undefined
-                    updatedAt?: string | undefined
-                  }[]
-                | undefined
+              count?: bigint
+              templates?: {
+                id?: bigint
+                name?: string
+                short_url_enabled?: boolean
+                message?: string
+                compliance?: {
+                  compliance_toggle?: boolean
+                  organisation_prefix?: string
+                  stop_keyword?: string
+                }
+                encryption?: boolean
+                unicode_sms?: boolean
+                media_file?: string
+                media_file_size?: string
+                media_url?: string
+                createdAt?: string
+                updatedAt?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                sort?: 'asc' | 'desc' | undefined
-              }
-            }
+            input: { query: { limit?: unknown; offset?: unknown; sort?: 'asc' | 'desc' } }
             output: {
               code:
                 | 'invalid_parameter'

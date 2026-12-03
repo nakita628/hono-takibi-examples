@@ -153,6 +153,13 @@ export async function postSandboxesSandboxIDTimeout(
   return await parseResponse(client.sandboxes[':sandboxID'].timeout.$post(args, options))
 }
 
+export async function putSandboxesSandboxIDPausedRetention(
+  args: InferRequestType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.sandboxes[':sandboxID']['paused-retention'].$put(args, options))
+}
+
 export async function putSandboxesSandboxIDNetwork(
   args: InferRequestType<(typeof client.sandboxes)[':sandboxID']['network']['$put']>,
   options?: ClientRequestOptions,
@@ -489,13 +496,6 @@ export async function getUnstableManagementTelemetryNames(options?: ClientReques
   return await parseResponse(client.unstable.management.telemetry.names.$get(undefined, options))
 }
 
-export async function putUnstableManagementClustersClusterID(
-  args: InferRequestType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.unstable.management.clusters[':clusterID'].$put(args, options))
-}
-
 export async function deleteUnstableManagementClustersClusterID(
   args: InferRequestType<(typeof client.unstable.management.clusters)[':clusterID']['$delete']>,
   options?: ClientRequestOptions,
@@ -505,14 +505,14 @@ export async function deleteUnstableManagementClustersClusterID(
   )
 }
 
-export async function putUnstableManagementClustersClusterIDTelemetry(
+export async function deleteUnstableManagementClustersClusterIDRegistration(
   args: InferRequestType<
-    (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+    (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
   >,
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(
-    client.unstable.management.clusters[':clusterID'].telemetry.$put(args, options),
+    client.unstable.management.clusters[':clusterID'].registration.$delete(args, options),
   )
 }
 
@@ -546,28 +546,6 @@ export async function getUnstableManagementClustersClusterIDDestroyReadiness(
 ) {
   return await parseResponse(
     client.unstable.management.clusters[':clusterID']['destroy-readiness'].$get(args, options),
-  )
-}
-
-export async function putUnstableManagementProjectsProjectIDClusterClusterID(
-  args: InferRequestType<
-    (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.unstable.management.projects[':projectID'].cluster[':clusterID'].$put(args, options),
-  )
-}
-
-export async function deleteUnstableManagementProjectsProjectIDClusterClusterID(
-  args: InferRequestType<
-    (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.unstable.management.projects[':projectID'].cluster[':clusterID'].$delete(args, options),
   )
 }
 
@@ -686,48 +664,8 @@ export async function deleteUnstableAdminTeamsTeamIDBan(
   return await parseResponse(client.unstable.admin.teams[':teamID'].ban.$delete(args, options))
 }
 
-export async function getUnstableAdminClusters(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.unstable.admin.clusters.$get(args, options))
-}
-
-export async function postUnstableAdminClusters(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$post>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.unstable.admin.clusters.$post(args, options))
-}
-
-export async function getUnstableAdminClustersClusterID(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.unstable.admin.clusters[':clusterID'].$get(args, options))
-}
-
-export async function deleteUnstableAdminClustersClusterID(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.unstable.admin.clusters[':clusterID'].$delete(args, options))
-}
-
-export async function patchUnstableAdminClustersClusterID(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.unstable.admin.clusters[':clusterID'].$patch(args, options))
-}
-
-export async function getUnstableAdminClustersClusterIDMetadata(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.unstable.admin.clusters[':clusterID'].metadata.$get(args, options),
-  )
+export async function getUnstableAdminClustersTeamCounts(options?: ClientRequestOptions) {
+  return await parseResponse(client.unstable.admin.clusters['team-counts'].$get(undefined, options))
 }
 
 export async function getUnstableAdminClustersClusterIDTeams(
@@ -735,13 +673,6 @@ export async function getUnstableAdminClustersClusterIDTeams(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.unstable.admin.clusters[':clusterID'].teams.$get(args, options))
-}
-
-export async function putUnstableAdminClustersClusterIDToken(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.unstable.admin.clusters[':clusterID'].token.$put(args, options))
 }
 
 export async function getUnstableAdminTemplatesAliases(
@@ -756,6 +687,13 @@ export async function postUnstableAdminTemplatesAliases(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.unstable.admin.templates.aliases.$post(args, options))
+}
+
+export async function postUnstableAdminTemplatesAliasesResolve(
+  args: InferRequestType<typeof client.unstable.admin.templates.aliases.resolve.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.unstable.admin.templates.aliases.resolve.$post(args, options))
 }
 
 export async function deleteUnstableAdminTemplatesAliasesAliasID(

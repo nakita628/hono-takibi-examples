@@ -7,7 +7,7 @@ Base URLs:
 * <a href="https://api.clickhouse.cloud">https://api.clickhouse.cloud</a>
 
 Email: <a href="mailto:support@clickhouse.com">ClickHouse Support</a> 
-Web: <a href="https://clickhouse.com/docs/en/cloud/manage/openapi?referrer=openapi-1513496">ClickHouse Support</a> 
+Web: <a href="https://clickhouse.com/docs/en/cloud/manage/openapi?referrer=openapi-1538741">ClickHouse Support</a> 
 
 # Authentication
 
@@ -51,7 +51,7 @@ Returns the organizations available to the caller, oldest first. An API key reso
   "result": [
     {
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-      "createdAt": "1970-01-01T00:00:00Z",
+      "createdAt": "2026-03-26T20:51:16Z",
       "name": "string",
       "privateEndpoints": [
         {
@@ -74,6 +74,8 @@ Returns the organizations available to the caller, oldest first. An API key reso
         }
       ],
       "enableCoreDumps": true,
+      "isPciEnabled": true,
+      "hipaaContractStatus": "signed",
       "capabilities": {
         "snapshots": true
       },
@@ -122,7 +124,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Organization](#schemaorganization)]|false|none|none|
+|result|[[Organization](#schemaorganization)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
 
@@ -179,7 +181,7 @@ Returns details of a single organization. In order to get the details, the auth 
   "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "result": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "name": "string",
     "privateEndpoints": [
       {
@@ -202,6 +204,8 @@ Returns details of a single organization. In order to get the details, the auth 
       }
     ],
     "enableCoreDumps": true,
+    "isPciEnabled": true,
+    "hipaaContractStatus": "signed",
     "capabilities": {
       "snapshots": true
     },
@@ -302,7 +306,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         }
       ]
     },
-    "enableCoreDumps": true
+    "enableCoreDumps": true,
+    "isPciEnabled": true
   }'
 ```
 
@@ -333,7 +338,8 @@ Updates organization fields. Requires ADMIN auth key role.
       }
     ]
   },
-  "enableCoreDumps": true
+  "enableCoreDumps": true,
+  "isPciEnabled": true
 }
 ```
 
@@ -346,6 +352,7 @@ Updates organization fields. Requires ADMIN auth key role.
 |» name|body|string|false|Name of the organization.|
 |» privateEndpoints|body|[OrganizationPrivateEndpointsPatch](#schemaorganizationprivateendpointspatch)|false|none|
 |» enableCoreDumps|body|boolean|false|Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports.|
+|» isPciEnabled|body|boolean|false|Turns PCI compliance on or off for the organization. Sending the current value changes nothing. Turning it on requires the Enterprise tier. Turning it off is always allowed, and existing PCI services keep running.|
 
 > Example responses
 
@@ -357,7 +364,7 @@ Updates organization fields. Requires ADMIN auth key role.
   "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "result": {
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "name": "string",
     "privateEndpoints": [
       {
@@ -380,6 +387,8 @@ Updates organization fields. Requires ADMIN auth key role.
       }
     ],
     "enableCoreDumps": true,
+    "isPciEnabled": true,
+    "hipaaContractStatus": "signed",
     "capabilities": {
       "snapshots": true
     },
@@ -528,7 +537,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[OrganizationQuota](#schemaorganizationquota)]|false|none|none|
+|result|[[OrganizationQuota](#schemaorganizationquota)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -558,7 +567,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/quotas/string \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/quotas/services-per-organization \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -732,7 +741,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[PublicPreview](#schemapublicpreview)]|false|none|none|
+|result|[[PublicPreview](#schemapublicpreview)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -762,7 +771,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/previews/string \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/previews/preview-id \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -906,7 +915,7 @@ Returns a list of all organization activities.
   "result": [
     {
       "id": "string",
-      "createdAt": "1970-01-01T00:00:00Z",
+      "createdAt": "2026-03-26T20:51:16Z",
       "type": "service_create",
       "actorType": "user",
       "actorId": "string",
@@ -971,7 +980,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Activity](#schemaactivity)]|false|none|none|
+|result|[[Activity](#schemaactivity)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -1027,7 +1036,7 @@ Returns a single organization activity by ID.
   "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "result": {
     "id": "string",
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "type": "service_create",
     "actorType": "user",
     "actorId": "string",
@@ -1132,7 +1141,7 @@ curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cb
 This operation is deprecated
 </aside>
 
-Deprecated. Please follow [documentation](https://clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.
+DEPRECATED. Please follow [documentation](https://clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.
 
 <h3 id="get-private-endpoint-configuration-for-region-within-cloud-provider-for-an-organization-parameters">Parameters</h3>
 
@@ -1538,7 +1547,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `POST /v1/organizations/{organizationId}/byocInfrastructure/validate`
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. For restricted access, where ClickHouse holds no role in the account, it instead checks that the registration facts fit the account and region; malformed facts are still rejected with a 400. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.
 
 > Body parameter
 
@@ -1783,7 +1792,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "result": {
     "token": "string",
-    "expiresAt": "1970-01-01T00:00:00Z"
+    "expiresAt": "2026-03-27T20:51:16Z"
   }
 }
 ```
@@ -1916,24 +1925,24 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       "nodeRoleArns": [
         "string"
       ],
-      "imageMode": "bundle",
+      "imageMode": "string",
       "imageRegistry": "string",
       "dataBucket": "string",
       "backupBucket": "string",
       "storageRoleArn": "string",
-      "scraperEndpoint": "http://clicklink-connector-scraper.clicklink.svc.cluster.local:9093/api/v1/write",
+      "scraperEndpoint": "string",
       "enableMonitoring": true,
       "enableSnapshotController": true,
       "enableAutoscaler": true
     },
     "connector": {
-      "lastHeartbeatAt": "1970-01-01T00:00:00Z",
+      "lastHeartbeatAt": "2026-03-26T21:04:52Z",
       "components": [
         {
           "name": "scraper",
           "state": "string",
           "version": "string",
-          "lastHeartbeatAt": "1970-01-01T00:00:00Z"
+          "lastHeartbeatAt": "2026-03-26T21:04:52Z"
         }
       ],
       "platformState": "string",
@@ -2268,12 +2277,12 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "result": {
     "id": "string",
     "status": "in_progress",
-    "updatedAt": "1970-01-01T00:00:00Z",
+    "updatedAt": "2026-03-26T21:04:52Z",
     "stages": [
       {
         "name": "vpc",
         "status": "ready",
-        "updatedAt": "1970-01-01T00:00:00Z",
+        "updatedAt": "2026-03-26T21:04:52Z",
         "message": "string",
         "subStages": [
           {}
@@ -2572,10 +2581,10 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "result": {
     "mode": "window",
-    "startTimestamp": "1970-01-01T00:00:00Z",
+    "startTimestamp": "2026-03-26T20:00:00Z",
     "durationSeconds": 14400,
     "allowed": true,
-    "windowEndTimestamp": "1970-01-01T00:00:00Z"
+    "windowEndTimestamp": "2026-03-26T22:00:00Z"
   }
 }
 ```
@@ -2653,7 +2662,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "mode": "window",
-    "startTimestamp": "1970-01-01T00:00:00Z",
+    "startTimestamp": "2026-03-26T20:00:00Z",
     "durationSeconds": 14400
   }'
 ```
@@ -2667,7 +2676,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 ```json
 {
   "mode": "window",
-  "startTimestamp": "1970-01-01T00:00:00Z",
+  "startTimestamp": "2026-03-26T20:00:00Z",
   "durationSeconds": 14400
 }
 ```
@@ -2693,10 +2702,10 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "result": {
     "mode": "window",
-    "startTimestamp": "1970-01-01T00:00:00Z",
+    "startTimestamp": "2026-03-26T20:00:00Z",
     "durationSeconds": 14400,
     "allowed": true,
-    "windowEndTimestamp": "1970-01-01T00:00:00Z"
+    "windowEndTimestamp": "2026-03-26T22:00:00Z"
   }
 }
 ```
@@ -2854,7 +2863,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Notification](#schemanotification)]|false|none|none|
+|result|[[Notification](#schemanotification)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
 
@@ -2960,7 +2969,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[NotificationType](#schemanotificationtype)]|false|none|none|
+|result|[[NotificationType](#schemanotificationtype)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -3069,7 +3078,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[NotificationSetting](#schemanotificationsetting)]|false|none|none|
+|result|[[NotificationSetting](#schemanotificationsetting)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
 
@@ -3270,7 +3279,7 @@ curl https://api.clickhouse.cloud/v1/whoami \
   "result": {
     "actorType": "user",
     "userId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "email": "user@example.com",
+    "email": "jane.doe@example.com",
     "name": "string",
     "organizations": [
       {
@@ -3375,9 +3384,9 @@ Returns a list of all members in the organization.
     {
       "userId": "string",
       "name": "string",
-      "email": "user@example.com",
+      "email": "jane.doe@example.com",
       "role": "admin",
-      "joinedAt": "1970-01-01T00:00:00Z",
+      "joinedAt": "2026-03-26T20:51:16Z",
       "assignedRoles": [
         {
           "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -3426,7 +3435,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Member](#schemamember)]|false|none|none|
+|result|[[Member](#schemamember)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -3483,9 +3492,9 @@ Returns a single organization member details.
   "result": {
     "userId": "string",
     "name": "string",
-    "email": "user@example.com",
+    "email": "jane.doe@example.com",
     "role": "admin",
-    "joinedAt": "1970-01-01T00:00:00Z",
+    "joinedAt": "2026-03-26T20:51:16Z",
     "assignedRoles": [
       {
         "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -3712,9 +3721,9 @@ Updates organization member role.
   "result": {
     "userId": "string",
     "name": "string",
-    "email": "user@example.com",
+    "email": "jane.doe@example.com",
     "role": "admin",
-    "joinedAt": "1970-01-01T00:00:00Z",
+    "joinedAt": "2026-03-26T20:51:16Z",
     "assignedRoles": [
       {
         "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -3819,9 +3828,9 @@ Returns list of all organization invitations.
     {
       "role": "admin",
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-      "email": "user@example.com",
-      "createdAt": "1970-01-01T00:00:00Z",
-      "expireAt": "1970-01-01T00:00:00Z",
+      "email": "jane.doe@example.com",
+      "createdAt": "2026-03-26T20:51:16Z",
+      "expireAt": "2026-04-02T20:51:16Z",
       "assignedRoles": [
         {
           "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -3870,7 +3879,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Invitation](#schemainvitation)]|false|none|none|
+|result|[[Invitation](#schemainvitation)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -3906,7 +3915,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
-    "email": "user@example.com",
+    "email": "jane.doe@example.com",
     "role": "admin",
     "assignedRoleIds": [
       "string"
@@ -3922,7 +3931,7 @@ Creates organization invitation.
 
 ```json
 {
-  "email": "user@example.com",
+  "email": "jane.doe@example.com",
   "role": "admin",
   "assignedRoleIds": [
     "string"
@@ -3958,9 +3967,9 @@ Creates organization invitation.
   "result": {
     "role": "admin",
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "email": "user@example.com",
-    "createdAt": "1970-01-01T00:00:00Z",
-    "expireAt": "1970-01-01T00:00:00Z",
+    "email": "jane.doe@example.com",
+    "createdAt": "2026-03-26T20:51:16Z",
+    "expireAt": "2026-04-02T20:51:16Z",
     "assignedRoles": [
       {
         "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -4065,9 +4074,9 @@ Returns details for a single organization invitation.
   "result": {
     "role": "admin",
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "email": "user@example.com",
-    "createdAt": "1970-01-01T00:00:00Z",
-    "expireAt": "1970-01-01T00:00:00Z",
+    "email": "jane.doe@example.com",
+    "createdAt": "2026-03-26T20:51:16Z",
+    "expireAt": "2026-04-02T20:51:16Z",
     "assignedRoles": [
       {
         "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -4240,7 +4249,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/usageCost?from_date=1970-01-01&to_date=1970-01-01' \
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/usageCost?from_date=2024-12-19&to_date=2024-12-20' \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -4272,7 +4281,7 @@ Returns a grand total and a list of daily, per-entity organization usage cost re
       {
         "dataWarehouseId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "serviceId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-        "date": "1970-01-01",
+        "date": "2024-12-19",
         "entityType": "datawarehouse",
         "entityId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "entityName": "string",
@@ -4355,6 +4364,122 @@ To perform this operation, you must be authenticated by means of one of the foll
 basicAuth
 </aside>
 
+## Get organization observability (ClickStack) usage costs
+
+<a id="opIdobservabilityUsageCostGet"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/observabilityUsageCost?from_date=2024-12-19&to_date=2024-12-20' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /v1/organizations/{organizationId}/observabilityUsageCost`
+
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service observability (ClickStack) usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone.
+
+<h3 id="get-organization-observability-clickstack-usage-costs-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|organizationId|path|string(uuid)|true|ID of the requested organization.|
+|from_date|query|string(date)|true|Start date for the report, e.g. 2024-12-19.|
+|to_date|query|string(date)|true|End date (inclusive) for the report, e.g. 2024-12-20. This date cannot be more than 30 days after from_date (for a maximum queried period of 31 days).|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": 200,
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "result": {
+    "grandTotalCHC": 0,
+    "costs": [
+      {
+        "date": "2024-12-19",
+        "entityId": "string",
+        "entityName": "string",
+        "cloudProvider": "aws",
+        "metrics": [
+          {
+            "metric": "logs",
+            "unit": "GB",
+            "usage": 0,
+            "unitPriceCHC": 0,
+            "totalCHC": 0
+          }
+        ],
+        "totalCHC": 0,
+        "locked": true
+      }
+    ]
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "status": 400,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": 500,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+<h3 id="get-organization-observability-clickstack-usage-costs-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
+
+<h3 id="get-organization-observability-clickstack-usage-costs-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+|result|[ObservabilityUsageCost](#schemaobservabilityusagecost)|false|none|none|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basicAuth
+</aside>
+
 ## Get organization AI inference usage costs
 
 <a id="opIdinferenceUsageCostGet"></a>
@@ -4362,7 +4487,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/inferenceUsageCost?from_date=1970-01-01&to_date=1970-01-01' \
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/inferenceUsageCost?from_date=2024-12-19&to_date=2024-12-20' \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -4514,8 +4639,8 @@ DEPRECATED. Use the `/v1/organizations/{organizationId}/creditBalances` endpoint
         "remainingPrepaidCredits": 0,
         "totalAmount": 0,
         "amountSpent": 0,
-        "startDate": "1970-01-01T00:00:00Z",
-        "expirationDate": "1970-01-01T00:00:00Z"
+        "startDate": "2026-03-01T00:00:00Z",
+        "expirationDate": "2027-03-01T00:00:00Z"
       }
     ]
   }
@@ -4620,8 +4745,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         "remainingCredits": 0,
         "totalAmount": 0,
         "amountSpent": 0,
-        "startDate": "1970-01-01T00:00:00Z",
-        "expirationDate": "1970-01-01T00:00:00Z"
+        "startDate": "2026-03-01T00:00:00Z",
+        "expirationDate": "2027-03-01T00:00:00Z"
       }
     ]
   }
@@ -4751,8 +4876,8 @@ Returns available roles (system + custom) for an organization, ordered by unique
           }
         }
       ],
-      "createdAt": "1970-01-01T00:00:00Z",
-      "updatedAt": "1970-01-01T00:00:00Z"
+      "createdAt": "2026-03-26T20:51:16Z",
+      "updatedAt": "2026-03-26T21:04:52Z"
     }
   ],
   "limit": 0,
@@ -4796,7 +4921,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[RBACRole](#schemarbacrole)]|false|none|none|
+|result|[[RBACRole](#schemarbacrole)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
 
@@ -4937,8 +5062,8 @@ Creates a new custom role for an organization with specified policies and actors
         }
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -5062,8 +5187,8 @@ Returns details for a specific role.
         }
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -5337,8 +5462,8 @@ Updates an existing custom role. System roles cannot be updated. All fields are 
         }
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -5482,7 +5607,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ServiceProfile](#schemaserviceprofile)]|false|none|none|
+|result|[[ServiceProfile](#schemaserviceprofile)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -5570,7 +5695,7 @@ Returns a list of all services in the organization.
           "description": "string"
         }
       ],
-      "createdAt": "1970-01-01T00:00:00Z",
+      "createdAt": "2026-03-26T20:51:16Z",
       "encryptionKey": "string",
       "encryptionAssumedRoleIdentifier": "string",
       "iamRole": "string",
@@ -5680,7 +5805,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Service](#schemaservice)]|false|none|none|
+|result|[[Service](#schemaservice)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -5853,10 +5978,10 @@ Creates a new service in the organization, and returns the current service state
 |» name|body|string|true|Name of the service. Alphanumerical string with whitespaces up to 50 characters.|
 |» provider|body|string|true|Cloud provider|
 |» region|body|string|true|Service region.|
-|» tier|body|string|false|**Deprecated.** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier|
+|» tier|body|string|false|**Deprecated.** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier|
 |» ipAccessList|body|[[IpAccessListEntry](#schemaipaccesslistentry)]|true|List of IP addresses allowed to access the service|
-|» minTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
-|» maxTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
+|» minTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
+|» maxTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
 |» autoscalingMode|body|string|false|Autoscaling mode. "vertical" (the default when omitted) runs a fixed replica count while memory scales between minReplicaMemoryGb and maxReplicaMemoryGb; "horizontal" scales the replica count between minReplicas and maxReplicas at a fixed per-replica memory (minReplicaMemoryGb equal to maxReplicaMemoryGb). Horizontal requires the feature to be enabled for the organization.|
 |» minReplicaMemoryGb|body|number|false|Minimum total memory of each replica during auto-scaling in Gb. A range in vertical autoscaling; equal to maxReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). Must be a multiple of 4 and greater than or equal to 8.|
 |» maxReplicaMemoryGb|body|number|false|Maximum total memory of each replica during auto-scaling in Gb. A range in vertical autoscaling; equal to minReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). Must be a multiple of 4 and lower than or equal to 120* for non paid services or 356* for paid services.* - maximum replica size subject to cloud provider hardware availability in your selected region. |
@@ -5964,7 +6089,7 @@ Creates a new service in the organization, and returns the current service state
           "description": "string"
         }
       ],
-      "createdAt": "1970-01-01T00:00:00Z",
+      "createdAt": "2026-03-26T20:51:16Z",
       "encryptionKey": "string",
       "encryptionAssumedRoleIdentifier": "string",
       "iamRole": "string",
@@ -6162,7 +6287,7 @@ Returns a service that belongs to the organization
         "description": "string"
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "encryptionKey": "string",
     "encryptionAssumedRoleIdentifier": "string",
     "iamRole": "string",
@@ -6574,7 +6699,7 @@ Updates basic service details like service name or IP access list.
         "description": "string"
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "encryptionKey": "string",
     "encryptionAssumedRoleIdentifier": "string",
     "iamRole": "string",
@@ -7225,7 +7350,7 @@ Starts, stops, or wakes a service. The `start` and `stop` commands require the `
         "description": "string"
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "encryptionKey": "string",
     "encryptionAssumedRoleIdentifier": "string",
     "iamRole": "string",
@@ -7384,7 +7509,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 This operation is deprecated
 </aside>
 
-Updates minimum and maximum total memory limits and idle mode scaling behavior for the service. The memory settings are available only for "production" services and must be a multiple of 12 starting from 24GB. Gen 2 (v2-default) services use a fixed size and cannot idle: minTotalMemoryGb must equal maxTotalMemoryGb and idleScaling cannot be true.
+DEPRECATED. Use `PATCH /v1/organizations/{organizationId}/services/{serviceId}/replicaScaling` instead. Updates minimum and maximum total memory limits and idle mode scaling behavior for the service. The memory settings are available only for "production" services and must be a multiple of 12 starting from 24GB. Gen 2 (v2-default) services use a fixed size and cannot idle: minTotalMemoryGb must equal maxTotalMemoryGb and idleScaling cannot be true.
 
 > Body parameter
 
@@ -7405,8 +7530,8 @@ Updates minimum and maximum total memory limits and idle mode scaling behavior f
 |organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
 |serviceId|path|string(uuid)|true|ID of the service to update scaling parameters.|
 |body|body|[ServiceScalingPatchRequest](#schemaservicescalingpatchrequest)|false|none|
-|» minTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
-|» maxTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
+|» minTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
+|» maxTotalMemoryGb|body|number|false|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
 |» numReplicas|body|integer|false|Number of replicas for the service. The number of replicas must be between 1 and 50. Further restrictions may apply based on your organization's tier and its per-warehouse replica limit. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers.|
 |» idleScaling|body|boolean|false|When set to true the service is allowed to scale down to zero when idle. True by default.|
 |» idleTimeoutMinutes|body|number|false|Set minimum idling timeout (in minutes). Must be >= 5 minutes.|
@@ -7452,7 +7577,7 @@ Updates minimum and maximum total memory limits and idle mode scaling behavior f
         "description": "string"
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "encryptionKey": "string",
     "encryptionAssumedRoleIdentifier": "string",
     "iamRole": "string",
@@ -7694,7 +7819,7 @@ Updates minimum and maximum memory limits per replica and idle mode scaling beha
         "description": "string"
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "encryptionKey": "string",
     "encryptionAssumedRoleIdentifier": "string",
     "iamRole": "string",
@@ -8071,7 +8196,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `GET /v1/organizations/{organizationId}/services/{serviceId}/scalingSchedule`
 
-Returns the autoscaling schedule for a service. Returns 404 if no schedule has been configured or if the schedule was cleared. Requires the scheduled autoscaling feature to be enabled for the organization. On a Gen 2 (v2-default) service, no entry has a memory range, a replica range or idling on; fields an entry leaves to the base config are omitted.
+Returns the autoscaling schedule for a service. Returns 404 if no schedule has been configured or if the schedule was cleared. On a Gen 2 (v2-default) service, no entry has a memory range, a replica range or idling on; fields an entry leaves to the base config are omitted. Available on the Scale and Enterprise plans; Basic organizations get a 403.
 
 <h3 id="get-service-autoscaling-schedule-parameters">Parameters</h3>
 
@@ -8221,7 +8346,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `POST /v1/organizations/{organizationId}/services/{serviceId}/scalingSchedule`
 
-Creates or fully replaces the autoscaling schedule for a service. Pass an empty `entries` array to clear the schedule — a subsequent GET will return 404, and the response will contain an empty `baseConfig` (all fields absent). The base scaling config (applied when no entry is active) is managed separately via the `replicaScaling` endpoint. Requires the scheduled autoscaling feature to be enabled for the organization. Gen 2 (v2-default) services use a fixed size and cannot idle. An entry may leave out fields it takes from the base config, but each entry combined with those fields must have equal minReplicaMemoryGb and maxReplicaMemoryGb, a fixed replica count (numReplicas, or equal minReplicas and maxReplicas), and idling off; otherwise the request is rejected.
+Creates or fully replaces the autoscaling schedule for a service. Pass an empty `entries` array to clear the schedule — a subsequent GET will return 404, and the response will contain an empty `baseConfig` (all fields absent). The base scaling config (applied when no entry is active) is managed separately via the `replicaScaling` endpoint. Gen 2 (v2-default) services use a fixed size and cannot idle. An entry may leave out fields it takes from the base config, but each entry combined with those fields must have equal minReplicaMemoryGb and maxReplicaMemoryGb, a fixed replica count (numReplicas, or equal minReplicas and maxReplicas), and idling off; otherwise the request is rejected. Available on the Scale and Enterprise plans; Basic organizations get a 403.
 
 > Body parameter
 
@@ -8377,7 +8502,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `DELETE /v1/organizations/{organizationId}/services/{serviceId}/scalingSchedule`
 
-Deletes the autoscaling schedule for a service. If a schedule entry is currently active, the base scaling config is restored to the instance before the schedule is removed. Returns 404 if no schedule exists. Requires the scheduled autoscaling feature to be enabled for the organization.
+Deletes the autoscaling schedule for a service. If a schedule entry is currently active, the base scaling config is restored to the instance before the schedule is removed. Returns 404 if no schedule exists. Available on the Scale and Enterprise plans; Basic organizations get a 403.
 
 <h3 id="delete-service-scheduled-scaling-parameters">Parameters</h3>
 
@@ -8872,7 +8997,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[JwtProvider](#schemajwtprovider)]|false|none|none|
+|result|[[JwtProvider](#schemajwtprovider)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -9036,7 +9161,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/jwtProviders/string \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/jwtProviders/my-oidc-provider \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -9143,7 +9268,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/jwtProviders/string \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/jwtProviders/my-oidc-provider \
   -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -9274,7 +9399,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/jwtProviders/string \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/jwtProviders/my-oidc-provider \
   -X DELETE \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -9484,13 +9609,17 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "settings": {
       "compatibility": "26.2",
       "max_query_size": 262144
-    }
+    },
+    "resetSettings": [
+      "compatibility",
+      "keep_alive_timeout"
+    ]
   }'
 ```
 
 `PATCH /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings`
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Updates one or more ClickHouse settings for the service. To reset a setting to its platform default, use the [DELETE single setting](#tag/Service/operation/serviceClickhouseSettingDelete) endpoint. Use the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Sets and resets ClickHouse settings for the service. `settings` sets values; `resetSettings` reverts the named settings to their platform default. A request must include at least one of them, and a setting cannot appear in both. All changes in one request are applied to the service in a single write, so settings that trigger a ClickHouse server rollout restart cause at most one restart for that write. A name in `resetSettings` that is not configurable returns 400 Bad Request. The response echoes `settings` (omitted when the request only resets) and returns one warning per set setting and per reset setting that was configured. Use the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.
 
 > Body parameter
 
@@ -9499,7 +9628,11 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "settings": {
     "compatibility": "26.2",
     "max_query_size": 262144
-  }
+  },
+  "resetSettings": [
+    "compatibility",
+    "keep_alive_timeout"
+  ]
 }
 ```
 
@@ -9510,7 +9643,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
 |serviceId|path|string(uuid)|true|ID of the service.|
 |body|body|[ServiceClickhouseSettingsPatchRequest](#schemaserviceclickhousesettingspatchrequest)|false|none|
-|» settings|body|[ServiceClickhouseSettingsMap](#schemaserviceclickhousesettingsmap)|true|Nonempty object mapping configurable setting names to their values. Use DELETE to reset a setting.|
+|» settings|body|[ServiceClickhouseSettingsMap](#schemaserviceclickhousesettingsmap)|false|Nonempty object mapping configurable setting names to their values. To reset a setting, list it in `resetSettings` or use DELETE.|
+|» resetSettings|body|[string]|false|Nonempty list of setting names to reset to their platform default. A setting that is not configured returns no warning; the reset is still applied so it can finish an earlier failed update.|
 
 > Example responses
 
@@ -9710,7 +9844,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickhouseSettings/string \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickhouseSettings/compatibility \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -9808,7 +9942,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickhouseSettings/string \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickhouseSettings/compatibility \
   -X DELETE \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -9816,7 +9950,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `DELETE /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/{settingName}`
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured is a no-op (200 OK) and returns no warnings.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured returns 200 OK with no warnings; the settings are still written, so it can finish an earlier failed update. To reset several settings with at most one ClickHouse server rollout restart, list them in `resetSettings` of the [update endpoint](#tag/Service/operation/serviceClickhouseSettingsUpdate).
 
 <h3 id="reset-clickhouse-setting-to-default-parameters">Parameters</h3>
 
@@ -9918,7 +10052,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `GET /v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting`
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns whether replica aware routing (sticky routing) is enabled for HTTP and native connections on the service.
+Returns whether replica aware routing (sticky routing) is enabled for HTTP and native connections on the service.
 
 <h3 id="get-replica-aware-routing-parameters">Parameters</h3>
 
@@ -10021,7 +10155,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `PATCH /v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting`
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.
+Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.
 
 > Body parameter
 
@@ -10154,8 +10288,8 @@ Returns a list of all backups for the service. The most recent backups comes fir
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "status": "done",
       "serviceId": "string",
-      "startedAt": "1970-01-01T00:00:00Z",
-      "finishedAt": "1970-01-01T00:00:00Z",
+      "startedAt": "2026-03-26T20:51:16Z",
+      "finishedAt": "2026-03-26T21:04:52Z",
       "sizeInBytes": 0,
       "durationInSeconds": 0,
       "type": "full",
@@ -10208,7 +10342,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Backup](#schemabackup)]|false|none|none|
+|result|[[Backup](#schemabackup)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -10267,8 +10401,8 @@ Returns a single backup info.
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "status": "done",
     "serviceId": "string",
-    "startedAt": "1970-01-01T00:00:00Z",
-    "finishedAt": "1970-01-01T00:00:00Z",
+    "startedAt": "2026-03-26T20:51:16Z",
+    "finishedAt": "2026-03-26T21:04:52Z",
     "sizeInBytes": 0,
     "durationInSeconds": 0,
     "type": "full",
@@ -11046,8 +11180,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "status": "done",
       "serviceId": "string",
-      "startedAt": "1970-01-01T00:00:00Z",
-      "finishedAt": "1970-01-01T00:00:00Z",
+      "startedAt": "2026-03-26T20:51:16Z",
+      "finishedAt": "2026-03-26T21:04:52Z",
       "sizeInBytes": 0,
       "durationInSeconds": 0,
       "type": "full",
@@ -11103,7 +11237,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[Snapshot](#schemasnapshot)]|false|none|none|
+|result|[[Snapshot](#schemasnapshot)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |totalCount|integer \| null|false|none|Total number of results across all pages. It has only informative value, thus is not guaranteed and it is provided on a best-effort basis. Null if the total count is unknown.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
@@ -11165,8 +11299,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "status": "done",
     "serviceId": "string",
-    "startedAt": "1970-01-01T00:00:00Z",
-    "finishedAt": "1970-01-01T00:00:00Z",
+    "startedAt": "2026-03-26T20:51:16Z",
+    "finishedAt": "2026-03-26T21:04:52Z",
     "sizeInBytes": 0,
     "durationInSeconds": 0,
     "type": "full",
@@ -11508,9 +11642,9 @@ Returns a list of keys in the organization, ordered by creation date, oldest fir
         }
       ],
       "keySuffix": "string",
-      "createdAt": "1970-01-01T00:00:00Z",
-      "expireAt": "1970-01-01T00:00:00Z",
-      "usedAt": "1970-01-01T00:00:00Z",
+      "createdAt": "2026-03-26T20:51:16Z",
+      "expireAt": "2027-03-26T00:00:00Z",
+      "usedAt": "2026-03-26T21:04:52Z",
       "ipAccessList": [
         {
           "source": "string",
@@ -11561,7 +11695,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ApiKey](#schemaapikey)]|false|none|none|
+|result|[[ApiKey](#schemaapikey)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |totalCount|integer \| null|false|none|Total number of results across all pages. It has only informative value, thus is not guaranteed and it is provided on a best-effort basis. Null if the total count is unknown.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
@@ -11601,7 +11735,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "name": "string",
-    "expireAt": "1970-01-01T00:00:00Z",
+    "expireAt": "2027-03-26T00:00:00Z",
     "state": "enabled",
     "hashData": {
       "keyIdHash": "string",
@@ -11632,7 +11766,7 @@ Creates new API key.
 ```json
 {
   "name": "string",
-  "expireAt": "1970-01-01T00:00:00Z",
+  "expireAt": "2027-03-26T00:00:00Z",
   "state": "enabled",
   "hashData": {
     "keyIdHash": "string",
@@ -11702,9 +11836,9 @@ Creates new API key.
         }
       ],
       "keySuffix": "string",
-      "createdAt": "1970-01-01T00:00:00Z",
-      "expireAt": "1970-01-01T00:00:00Z",
-      "usedAt": "1970-01-01T00:00:00Z",
+      "createdAt": "2026-03-26T20:51:16Z",
+      "expireAt": "2027-03-26T00:00:00Z",
+      "usedAt": "2026-03-26T21:04:52Z",
       "ipAccessList": [
         {
           "source": "string",
@@ -11823,9 +11957,9 @@ Returns a single key details.
       }
     ],
     "keySuffix": "string",
-    "createdAt": "1970-01-01T00:00:00Z",
-    "expireAt": "1970-01-01T00:00:00Z",
-    "usedAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
+    "expireAt": "2027-03-26T00:00:00Z",
+    "usedAt": "2026-03-26T21:04:52Z",
     "ipAccessList": [
       {
         "source": "string",
@@ -12008,7 +12142,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "assignedRoleIds": [
       "497f6eca-6276-4993-bfeb-53cbbbba6f08"
     ],
-    "expireAt": "1970-01-01T00:00:00Z",
+    "expireAt": "2027-03-26T00:00:00Z",
     "state": "enabled",
     "ipAccessList": [
       {
@@ -12034,7 +12168,7 @@ Updates API key properties.
   "assignedRoleIds": [
     "497f6eca-6276-4993-bfeb-53cbbbba6f08"
   ],
-  "expireAt": "1970-01-01T00:00:00Z",
+  "expireAt": "2027-03-26T00:00:00Z",
   "state": "enabled",
   "ipAccessList": [
     {
@@ -12092,9 +12226,9 @@ Updates API key properties.
       }
     ],
     "keySuffix": "string",
-    "createdAt": "1970-01-01T00:00:00Z",
-    "expireAt": "1970-01-01T00:00:00Z",
-    "usedAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
+    "expireAt": "2027-03-26T00:00:00Z",
+    "usedAt": "2026-03-26T21:04:52Z",
     "ipAccessList": [
       {
         "source": "string",
@@ -12184,7 +12318,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 This operation is deprecated
 </aside>
 
-**Deprecated.** This endpoint is disabled on 1 January 2027. It is already disabled for new organizations.
+DEPRECATED. This endpoint is disabled on 1 January 2027. It is already disabled for new organizations.
 
 Migrate before then to the service discovery endpoint, `GET /v1/organizations/{organizationId}/prometheus/discovery`. It returns one scrape target per service in the [`http_sd`](https://prometheus.io/docs/prometheus/latest/http_sd/) format, and Prometheus picks up new and deleted services automatically. The [Prometheus integration guide](https://clickhouse.com/docs/integrations/prometheus) has a `prometheus.yml` example.
 
@@ -12294,7 +12428,7 @@ Discovered targets scrape with `filtered_metrics=true` by default; pass `?filter
     "labels": {
       "__scheme__": "string",
       "__metrics_path__": "string",
-      "__param_filtered_metrics": "string",
+      "__param_filtered_metrics": "true",
       "clickhouse_org_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "clickhouse_service_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "clickhouse_discovery_service_name": "string",
@@ -12523,7 +12657,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/prometheus \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/prometheus \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -12932,8 +13066,8 @@ Returns the ClickPipes in the specified service. If neither `limit` nor `cursor`
         "object_storage_use_cluster_function": true,
         "clickhouse_parallel_view_processing": false
       },
-      "createdAt": "1970-01-01T00:00:00Z",
-      "updatedAt": "1970-01-01T00:00:00Z"
+      "createdAt": "2026-03-26T20:51:16Z",
+      "updatedAt": "2026-03-26T21:04:52Z"
     }
   ],
   "limit": 0,
@@ -12978,7 +13112,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ClickPipe](#schemaclickpipe)]|false|none|none|
+|result|[[ClickPipe](#schemaclickpipe)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |totalCount|integer \| null|false|none|Total number of results across all pages. It has only informative value, thus is not guaranteed and it is provided on a best-effort basis. Null if the total count is unknown.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
@@ -14042,8 +14176,8 @@ Create a new ClickPipe.
       "object_storage_use_cluster_function": true,
       "clickhouse_parallel_view_processing": false
     },
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -14543,8 +14677,8 @@ Returns the specified ClickPipe.
       "object_storage_use_cluster_function": true,
       "clickhouse_parallel_view_processing": false
     },
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -14766,6 +14900,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         "host": "my-postgres-server.example.com",
         "port": 5432,
         "database": "production_db",
+        "authentication": "IAM_ROLE",
+        "iamRole": "arn:aws:iam::123456789012:role/MyApplicationRole",
         "tlsHost": "my-postgres-server.example.com",
         "caCertificate": "-----BEGIN CERTIFICATE-----\n...",
         "disableTls": false,
@@ -14798,6 +14934,25 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
             "sourceSchemaName": "public",
             "sourceTable": "users",
             "targetTable": "public_users",
+            "tableEngine": "ReplacingMergeTree",
+            "partitionKey": "id",
+            "partitionByExpr": "toYYYYMM(created_at)"
+          }
+        ],
+        "tableMappingsToResync": [
+          {
+            "sourceSchemaName": "public",
+            "sourceTable": "users",
+            "targetTable": "public_users",
+            "excludedColumns": [
+              "internal_id",
+              "temp_data"
+            ],
+            "useCustomSortingKey": false,
+            "sortingKeys": [
+              "created_at_date",
+              "event_id"
+            ],
             "tableEngine": "ReplacingMergeTree",
             "partitionKey": "id",
             "partitionByExpr": "toYYYYMM(created_at)"
@@ -14847,6 +15002,25 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
             "sourceSchemaName": "my_database",
             "sourceTable": "users",
             "targetTable": "my_database_users",
+            "tableEngine": "ReplacingMergeTree",
+            "partitionKey": "id",
+            "partitionByExpr": "toYYYYMM(created_at)"
+          }
+        ],
+        "tableMappingsToResync": [
+          {
+            "sourceSchemaName": "my_database",
+            "sourceTable": "users",
+            "targetTable": "my_database_users",
+            "excludedColumns": [
+              "internal_id",
+              "temp_data"
+            ],
+            "useCustomSortingKey": false,
+            "sortingKeys": [
+              "created_at_date",
+              "event_id"
+            ],
             "tableEngine": "ReplacingMergeTree",
             "partitionKey": "id",
             "partitionByExpr": "toYYYYMM(created_at)"
@@ -14903,6 +15077,36 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
             "sourceCollection": "users",
             "targetTable": "mydb_users",
             "tableEngine": "ReplacingMergeTree"
+          }
+        ],
+        "tableMappingsToResync": [
+          {
+            "sourceDatabaseName": "mydb",
+            "sourceCollection": "users",
+            "targetTable": "mydb_users",
+            "tableEngine": "ReplacingMergeTree",
+            "structuredIngestion": {
+              "enabled": true,
+              "dropUnexpectedValues": false,
+              "columns": [
+                {
+                  "name": "amount",
+                  "type": "Float64"
+                }
+              ],
+              "excludedColumns": [
+                "internal_notes"
+              ],
+              "sortingKeys": [
+                "_id",
+                "created_at"
+              ],
+              "partitionByExpr": "toYYYYMM(created_at)",
+              "reinferColumns": false
+            },
+            "mongoConfig": {
+              "persistDeletedDocuments": false
+            }
           }
         ]
       },
@@ -15000,6 +15204,8 @@ Update the specified ClickPipe. Source fields not present in the per-source upda
       "host": "my-postgres-server.example.com",
       "port": 5432,
       "database": "production_db",
+      "authentication": "IAM_ROLE",
+      "iamRole": "arn:aws:iam::123456789012:role/MyApplicationRole",
       "tlsHost": "my-postgres-server.example.com",
       "caCertificate": "-----BEGIN CERTIFICATE-----\n...",
       "disableTls": false,
@@ -15032,6 +15238,25 @@ Update the specified ClickPipe. Source fields not present in the per-source upda
           "sourceSchemaName": "public",
           "sourceTable": "users",
           "targetTable": "public_users",
+          "tableEngine": "ReplacingMergeTree",
+          "partitionKey": "id",
+          "partitionByExpr": "toYYYYMM(created_at)"
+        }
+      ],
+      "tableMappingsToResync": [
+        {
+          "sourceSchemaName": "public",
+          "sourceTable": "users",
+          "targetTable": "public_users",
+          "excludedColumns": [
+            "internal_id",
+            "temp_data"
+          ],
+          "useCustomSortingKey": false,
+          "sortingKeys": [
+            "created_at_date",
+            "event_id"
+          ],
           "tableEngine": "ReplacingMergeTree",
           "partitionKey": "id",
           "partitionByExpr": "toYYYYMM(created_at)"
@@ -15081,6 +15306,25 @@ Update the specified ClickPipe. Source fields not present in the per-source upda
           "sourceSchemaName": "my_database",
           "sourceTable": "users",
           "targetTable": "my_database_users",
+          "tableEngine": "ReplacingMergeTree",
+          "partitionKey": "id",
+          "partitionByExpr": "toYYYYMM(created_at)"
+        }
+      ],
+      "tableMappingsToResync": [
+        {
+          "sourceSchemaName": "my_database",
+          "sourceTable": "users",
+          "targetTable": "my_database_users",
+          "excludedColumns": [
+            "internal_id",
+            "temp_data"
+          ],
+          "useCustomSortingKey": false,
+          "sortingKeys": [
+            "created_at_date",
+            "event_id"
+          ],
           "tableEngine": "ReplacingMergeTree",
           "partitionKey": "id",
           "partitionByExpr": "toYYYYMM(created_at)"
@@ -15137,6 +15381,36 @@ Update the specified ClickPipe. Source fields not present in the per-source upda
           "sourceCollection": "users",
           "targetTable": "mydb_users",
           "tableEngine": "ReplacingMergeTree"
+        }
+      ],
+      "tableMappingsToResync": [
+        {
+          "sourceDatabaseName": "mydb",
+          "sourceCollection": "users",
+          "targetTable": "mydb_users",
+          "tableEngine": "ReplacingMergeTree",
+          "structuredIngestion": {
+            "enabled": true,
+            "dropUnexpectedValues": false,
+            "columns": [
+              {
+                "name": "amount",
+                "type": "Float64"
+              }
+            ],
+            "excludedColumns": [
+              "internal_notes"
+            ],
+            "sortingKeys": [
+              "_id",
+              "created_at"
+            ],
+            "partitionByExpr": "toYYYYMM(created_at)",
+            "reinferColumns": false
+          },
+          "mongoConfig": {
+            "persistDeletedDocuments": false
+          }
         }
       ]
     },
@@ -15501,8 +15775,8 @@ Update the specified ClickPipe. Source fields not present in the per-source upda
       "object_storage_use_cluster_function": true,
       "clickhouse_parallel_view_processing": false
     },
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -16199,7 +16473,7 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
 |clickPipeId|path|string(uuid)|true|ID of the ClickPipe to update scaling settings.|
 |body|body|[ClickPipeScalingPatchRequest](#schemaclickpipescalingpatchrequest)|false|none|
 |» replicas|body|integer|false|Number of replicas to scale to. Use to scale Kafka pipes.|
-|» concurrency|body|integer|false|**Deprecated.** Number of concurrency to scale to. Use to scale S3 pipes.|
+|» concurrency|body|integer|false|**Deprecated.** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Number of concurrency to scale to. Only for S3 pipes.|
 |» replicaCpuMillicores|body|integer|false|CPU in millicores for each replica. Use to scale streaming pipes.|
 |» replicaMemoryGb|body|number|false|Memory in GB for each replica. Use to scale streaming pipes.|
 
@@ -16515,8 +16789,8 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
       "object_storage_use_cluster_function": true,
       "clickhouse_parallel_view_processing": false
     },
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -16939,8 +17213,8 @@ Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion pr
       "object_storage_use_cluster_function": true,
       "clickhouse_parallel_view_processing": false
     },
-    "createdAt": "1970-01-01T00:00:00Z",
-    "updatedAt": "1970-01-01T00:00:00Z"
+    "createdAt": "2026-03-26T20:51:16Z",
+    "updatedAt": "2026-03-26T21:04:52Z"
   }
 }
 ```
@@ -17343,7 +17617,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ReversePrivateEndpoint](#schemareverseprivateendpoint)]|false|none|none|
+|result|[[ReversePrivateEndpoint](#schemareverseprivateendpoint)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -18161,7 +18435,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ClickStackDashboardResponse](#schemaclickstackdashboardresponse)]|false|none|none|
+|result|[[ClickStackDashboardResponse](#schemaclickstackdashboardresponse)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -20279,7 +20553,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ClickStackAlertResponse](#schemaclickstackalertresponse)]|false|none|none|
+|result|[[ClickStackAlertResponse](#schemaclickstackalertresponse)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -20937,7 +21211,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ClickStackSource](#schemaclickstacksource)]|false|none|none|
+|result|[[ClickStackSource](#schemaclickstacksource)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -23169,7 +23443,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ClickStackWebhook](#schemaclickstackwebhook)]|false|none|none|
+|result|[[ClickStackWebhook](#schemaclickstackwebhook)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -23848,7 +24122,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ClickStackRole](#schemaclickstackrole)]|false|none|none|
+|result|[[ClickStackRole](#schemaclickstackrole)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -24506,7 +24780,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[ClickStackSavedSearch](#schemaclickstacksavedsearch)]|false|none|none|
+|result|[[ClickStackSavedSearch](#schemaclickstacksavedsearch)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -25067,6 +25341,753 @@ To perform this operation, you must be authenticated by means of one of the foll
 basicAuth
 </aside>
 
+## ClickStack: List Apps
+
+<a id="opIdclickStackListApps"></a>
+
+> Code samples
+
+```bash
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickstack/apps \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps`
+
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all.
+
+<h3 id="clickstack-list-apps-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
+|serviceId|path|string(uuid)|true|ID of the ClickStack service.|
+|limit|query|integer|false|Maximum number of results to return.|
+|offset|query|integer|false|Number of results to skip before returning.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": 200,
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "result": [
+    {
+      "id": "507f1f77bcf86cd799439011",
+      "name": "Checkout health",
+      "isShared": true,
+      "versionId": "507f1f77bcf86cd799439014",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-06-15T10:30:00.000Z"
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "status": 400,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": 500,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+<h3 id="clickstack-list-apps-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
+
+<h3 id="clickstack-list-apps-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+|result|[[ClickStackAppListItem](#schemaclickstackapplistitem)]|false|none|List of results.|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basicAuth
+</aside>
+
+## ClickStack: Create App
+
+<a id="opIdclickStackCreateApp"></a>
+
+> Code samples
+
+```bash
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickstack/apps \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "name": "Checkout health",
+    "isShared": true,
+    "code": "export default function App() { return <div>Hello</div>; }",
+    "purpose": "Shows checkout errors for on-call engineers."
+  }'
+```
+
+`POST /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps`
+
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false.
+
+> Body parameter
+
+```json
+{
+  "name": "Checkout health",
+  "isShared": true,
+  "code": "export default function App() { return <div>Hello</div>; }",
+  "purpose": "Shows checkout errors for on-call engineers."
+}
+```
+
+<h3 id="clickstack-create-app-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
+|serviceId|path|string(uuid)|true|ID of the ClickStack service.|
+|body|body|[ClickStackAppInput](#schemaclickstackappinput)|false|none|
+|» name|body|string|true|App name. Must not be blank or start or end with whitespace.|
+|» isShared|body|boolean|false|Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it.|
+|» code|body|string|true|The app's TSX source. It must default-export a React component and import only modules the app runtime provides.|
+|» purpose|body|string|false|What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": 200,
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "result": {
+    "id": "507f1f77bcf86cd799439011",
+    "name": "Checkout health",
+    "isShared": true,
+    "versionId": "507f1f77bcf86cd799439014",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-06-15T10:30:00.000Z",
+    "code": "string",
+    "purpose": "string",
+    "manifest": {
+      "purpose": "Shows checkout errors for on-call engineers.",
+      "requests": [
+        "string"
+      ],
+      "queries": [
+        {
+          "title": "Error rate over time",
+          "line": 12,
+          "query": "SELECT count() FROM otel_logs WHERE SeverityText = 'error'",
+          "unresolved": true,
+          "sourceId": "507f1f77bcf86cd799439012",
+          "connectionId": "507f1f77bcf86cd799439013"
+        }
+      ],
+      "runtimeVersion": 0,
+      "builtAt": "2026-06-15T10:30:00.000Z"
+    },
+    "canChangeIsShared": true
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "status": 400,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": 500,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+<h3 id="clickstack-create-app-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
+
+<h3 id="clickstack-create-app-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+|result|[ClickStackApp](#schemaclickstackapp)|false|none|none|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basicAuth
+</aside>
+
+## ClickStack: Get App
+
+<a id="opIdclickStackGetApp"></a>
+
+> Code samples
+
+```bash
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickstack/apps/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}`
+
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App.
+
+<h3 id="clickstack-get-app-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
+|serviceId|path|string(uuid)|true|ID of the ClickStack service.|
+|clickStackAppId|path|string|true|id parameter|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": 200,
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "result": {
+    "id": "507f1f77bcf86cd799439011",
+    "name": "Checkout health",
+    "isShared": true,
+    "versionId": "507f1f77bcf86cd799439014",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-06-15T10:30:00.000Z",
+    "code": "string",
+    "purpose": "string",
+    "manifest": {
+      "purpose": "Shows checkout errors for on-call engineers.",
+      "requests": [
+        "string"
+      ],
+      "queries": [
+        {
+          "title": "Error rate over time",
+          "line": 12,
+          "query": "SELECT count() FROM otel_logs WHERE SeverityText = 'error'",
+          "unresolved": true,
+          "sourceId": "507f1f77bcf86cd799439012",
+          "connectionId": "507f1f77bcf86cd799439013"
+        }
+      ],
+      "runtimeVersion": 0,
+      "builtAt": "2026-06-15T10:30:00.000Z"
+    },
+    "canChangeIsShared": true
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "status": 400,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": 500,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+<h3 id="clickstack-get-app-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
+
+<h3 id="clickstack-get-app-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+|result|[ClickStackApp](#schemaclickstackapp)|false|none|none|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basicAuth
+</aside>
+
+## ClickStack: Update App
+
+<a id="opIdclickStackUpdateApp"></a>
+
+> Code samples
+
+```bash
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickstack/apps/string \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "name": "Checkout health",
+    "isShared": true,
+    "code": "export default function App() { return <div>Hello</div>; }",
+    "purpose": "Shows checkout errors for on-call engineers."
+  }'
+```
+
+`PUT /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}`
+
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Replaces an app's name, sharing, code, and purpose. `isShared` is required; an omitted purpose resets to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards.
+
+> Body parameter
+
+```json
+{
+  "name": "Checkout health",
+  "isShared": true,
+  "code": "export default function App() { return <div>Hello</div>; }",
+  "purpose": "Shows checkout errors for on-call engineers."
+}
+```
+
+<h3 id="clickstack-update-app-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
+|serviceId|path|string(uuid)|true|ID of the ClickStack service.|
+|clickStackAppId|path|string|true|id parameter|
+|body|body|[ClickStackAppUpdateInput](#schemaclickstackappupdateinput)|false|none|
+|» name|body|string|true|App name. Must not be blank or start or end with whitespace.|
+|» isShared|body|boolean|true|Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it.|
+|» code|body|string|true|The app's TSX source. It must default-export a React component and import only modules the app runtime provides.|
+|» purpose|body|string|false|What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": 200,
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "result": {
+    "id": "507f1f77bcf86cd799439011",
+    "name": "Checkout health",
+    "isShared": true,
+    "versionId": "507f1f77bcf86cd799439014",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-06-15T10:30:00.000Z",
+    "code": "string",
+    "purpose": "string",
+    "manifest": {
+      "purpose": "Shows checkout errors for on-call engineers.",
+      "requests": [
+        "string"
+      ],
+      "queries": [
+        {
+          "title": "Error rate over time",
+          "line": 12,
+          "query": "SELECT count() FROM otel_logs WHERE SeverityText = 'error'",
+          "unresolved": true,
+          "sourceId": "507f1f77bcf86cd799439012",
+          "connectionId": "507f1f77bcf86cd799439013"
+        }
+      ],
+      "runtimeVersion": 0,
+      "builtAt": "2026-06-15T10:30:00.000Z"
+    },
+    "canChangeIsShared": true
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "status": 400,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": 500,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+<h3 id="clickstack-update-app-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
+
+<h3 id="clickstack-update-app-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+|result|[ClickStackApp](#schemaclickstackapp)|false|none|none|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basicAuth
+</aside>
+
+## ClickStack: Delete App
+
+<a id="opIdclickStackDeleteApp"></a>
+
+> Code samples
+
+```bash
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickstack/apps/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}`
+
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Deletes an app with its version history and builder chat. A running build is cancelled first.
+
+<h3 id="clickstack-delete-app-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
+|serviceId|path|string(uuid)|true|ID of the ClickStack service.|
+|clickStackAppId|path|string|true|id parameter|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": 200,
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "status": 400,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": 500,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+<h3 id="clickstack-delete-app-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
+
+<h3 id="clickstack-delete-app-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basicAuth
+</aside>
+
+## ClickStack: Validate App
+
+<a id="opIdclickStackValidateApp"></a>
+
+> Code samples
+
+```bash
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/services/497f6eca-6276-4993-bfeb-53cbbbba6f08/clickstack/apps/validate \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "name": "Checkout health",
+    "isShared": true,
+    "code": "export default function App() { return <div>Hello</div>; }",
+    "purpose": "Shows checkout errors for on-call engineers."
+  }'
+```
+
+`POST /v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/validate`
+
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform.
+
+> Body parameter
+
+```json
+{
+  "name": "Checkout health",
+  "isShared": true,
+  "code": "export default function App() { return <div>Hello</div>; }",
+  "purpose": "Shows checkout errors for on-call engineers."
+}
+```
+
+<h3 id="clickstack-validate-app-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|organizationId|path|string(uuid)|true|ID of the organization that owns the service.|
+|serviceId|path|string(uuid)|true|ID of the ClickStack service.|
+|body|body|[ClickStackAppInput](#schemaclickstackappinput)|false|none|
+|» name|body|string|true|App name. Must not be blank or start or end with whitespace.|
+|» isShared|body|boolean|false|Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it.|
+|» code|body|string|true|The app's TSX source. It must default-export a React component and import only modules the app runtime provides.|
+|» purpose|body|string|false|What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": 200,
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "result": {
+    "valid": true,
+    "errors": [
+      {
+        "path": "string",
+        "message": "string"
+      }
+    ],
+    "normalized": {
+      "name": "Checkout health",
+      "isShared": true,
+      "code": "export default function App() { return <div>Hello</div>; }",
+      "purpose": "Shows checkout errors for on-call engineers."
+    }
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "status": 400,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": 500,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+<h3 id="clickstack-validate-app-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
+
+<h3 id="clickstack-validate-app-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+|result|[ClickStackAppValidateResponse](#schemaclickstackappvalidateresponse)|false|none|none|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+basicAuth
+</aside>
+
 <h1 id="openapi-spec-for-clickhouse-cloud-postgres">Postgres</h1>
 
 ## List of organization Postgres services
@@ -25160,7 +26181,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[PostgresServiceListItem](#schemapostgresservicelistitem)]|false|none|none|
+|result|[[PostgresServiceListItem](#schemapostgresservicelistitem)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -25530,7 +26551,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "password": "string",
     "hostname": "string",
     "deletionProtection": true,
-    "earliestRestoreTime": "1970-01-01T00:00:00Z"
+    "earliestRestoreTime": "2026-03-19T20:51:16Z"
   }
 }
 ```
@@ -25601,7 +26622,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -25657,7 +26678,7 @@ Returns a Postgres service that belongs to the organization
     "password": "string",
     "hostname": "string",
     "deletionProtection": true,
-    "earliestRestoreTime": "1970-01-01T00:00:00Z"
+    "earliestRestoreTime": "2026-03-19T20:51:16Z"
   }
 }
 ```
@@ -25728,7 +26749,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e \
   -X DELETE \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -25821,7 +26842,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -26151,7 +27172,7 @@ Update a Postgres service that belongs to the organization. **WARNING:** Changin
     "password": "string",
     "hostname": "string",
     "deletionProtection": true,
-    "earliestRestoreTime": "1970-01-01T00:00:00Z"
+    "earliestRestoreTime": "2026-03-19T20:51:16Z"
   }
 }
 ```
@@ -26222,7 +27243,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/caCertificates \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/caCertificates \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -26304,7 +27325,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/restoredService \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/restoredService \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -26405,7 +27426,7 @@ Restore a Postgres database from continuous backup, optionally at a specific poi
     "password": "string",
     "hostname": "string",
     "deletionProtection": true,
-    "earliestRestoreTime": "1970-01-01T00:00:00Z"
+    "earliestRestoreTime": "2026-03-19T20:51:16Z"
   }
 }
 ```
@@ -26476,7 +27497,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/password \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/password \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -26587,7 +27608,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/state \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/state \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -26670,7 +27691,7 @@ Initiate a process for a Postgres service:
     "password": "string",
     "hostname": "string",
     "deletionProtection": true,
-    "earliestRestoreTime": "1970-01-01T00:00:00Z"
+    "earliestRestoreTime": "2026-03-19T20:51:16Z"
   }
 }
 ```
@@ -26741,7 +27762,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/readReplica \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/readReplica \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -26839,7 +27860,7 @@ Initiate the process to create a new read replica for a Postgres service.
     "password": "string",
     "hostname": "string",
     "deletionProtection": true,
-    "earliestRestoreTime": "1970-01-01T00:00:00Z"
+    "earliestRestoreTime": "2026-03-19T20:51:16Z"
   }
 }
 ```
@@ -26910,7 +27931,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/config \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/config \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -27011,7 +28032,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/config \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/config \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -27139,7 +28160,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/config \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/config \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -27267,7 +28288,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/metrics?from_date=1970-01-01T00%3A00%3A00Z&to_date=1970-01-01T00%3A00%3A00Z' \
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/metrics?from_date=2026-03-26T00%3A00%3A00Z&to_date=2026-03-27T00%3A00%3A00Z' \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -27384,7 +28405,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/privateEndpoint \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/privateEndpoint \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -27445,6 +28466,26 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "status": 403,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "status": 404,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
 > 500 Response
 
 ```json
@@ -27461,6 +28502,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |---|---|---|---|
 |200|OK|Successful response|Inline|
 |400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|403|Forbidden|The caller lacks permission on the Postgres service, or private endpoints are not enabled for the organization.|Inline|
+|404|Not Found|The Postgres service does not exist, or it has no private endpoint.|Inline|
 |500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
 
 <h3 id="get-the-postgresql-private-endpoint-responseschema">Response Schema</h3>
@@ -27478,6 +28521,22 @@ Status Code **400**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
 |error|string|false|none|Detailed error description.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
 
@@ -27501,7 +28560,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/privateEndpoint \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/privateEndpoint \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -27581,6 +28640,36 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "status": 403,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "status": 404,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "status": 409,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
 > 500 Response
 
 ```json
@@ -27597,6 +28686,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |---|---|---|---|
 |200|OK|Successful response|Inline|
 |400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|403|Forbidden|The caller lacks permission on the Postgres service, private endpoints are not enabled for the organization, the organization is on the Basic plan, a requested region is not enabled for it, or the request comes from a restricted country.|Inline|
+|404|Not Found|The Postgres service does not exist.|Inline|
+|409|Conflict|The Postgres service already has a private endpoint.|Inline|
 |500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
 
 <h3 id="create-the-postgresql-private-endpoint-responseschema">Response Schema</h3>
@@ -27614,6 +28706,30 @@ Status Code **400**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **409**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
 |error|string|false|none|Detailed error description.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
 
@@ -27637,7 +28753,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/privateEndpoint \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/privateEndpoint \
   -X DELETE \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -27675,6 +28791,26 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "status": 403,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "status": 404,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
 > 500 Response
 
 ```json
@@ -27691,6 +28827,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |---|---|---|---|
 |200|OK|Successful response|Inline|
 |400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|403|Forbidden|The caller lacks permission on the Postgres service, or private endpoints are not enabled for the organization.|Inline|
+|404|Not Found|The Postgres service does not exist, or it has no private endpoint.|Inline|
 |500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
 
 <h3 id="delete-the-postgresql-private-endpoint-responseschema">Response Schema</h3>
@@ -27707,6 +28845,22 @@ Status Code **400**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
 |error|string|false|none|Detailed error description.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
 
@@ -27730,7 +28884,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/privateEndpoint \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/privateEndpoint \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -27823,6 +28977,26 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "status": 403,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "status": 404,
+  "error": "string",
+  "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
 > 500 Response
 
 ```json
@@ -27839,6 +29013,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |---|---|---|---|
 |200|OK|Successful response|Inline|
 |400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
+|403|Forbidden|The caller lacks permission on the Postgres service, private endpoints are not enabled for the organization, the organization is on the Basic plan, a requested region is not enabled for it, or the request comes from a restricted country.|Inline|
+|404|Not Found|The Postgres service does not exist, or it has no private endpoint.|Inline|
 |500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
 
 <h3 id="update-the-postgresql-private-endpoint-responseschema">Response Schema</h3>
@@ -27856,6 +29032,22 @@ Status Code **400**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
+|error|string|false|none|Detailed error description.|
+|requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|HTTP status code.|
 |error|string|false|none|Detailed error description.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
 
@@ -27879,7 +29071,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/backups \
+curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/backups \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -27954,7 +29146,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[PostgresBackup](#schemapostgresbackup)]|false|none|none|
+|result|[[PostgresBackup](#schemapostgresbackup)]|false|none|List of results.|
 |limit|integer|false|none|Maximum number of results returned in this page.|
 |totalCount|integer \| null|false|none|Total number of results across all pages. It has only informative value, thus is not guaranteed and it is provided on a best-effort basis. Null if the total count is unknown.|
 |nextCursor|string \| null|false|none|Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page.|
@@ -27987,7 +29179,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/slowQueryPatterns?from_date=1970-01-01T00%3A00%3A00Z&to_date=1970-01-01T00%3A00%3A00Z' \
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/slowQueryPatterns?from_date=2026-03-26T00%3A00%3A00Z&to_date=2026-03-27T00%3A00%3A00Z' \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -28103,7 +29295,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[PostgresSlowQueryPattern](#schemapostgresslowquerypattern)]|false|none|none|
+|result|[[PostgresSlowQueryPattern](#schemapostgresslowquerypattern)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -28133,7 +29325,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/slowQueryPatterns/string?db_name=string&db_user=string&db_operation=string' \
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/slowQueryPatterns/string?db_name=string&db_user=string&db_operation=string' \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -28187,7 +29379,7 @@ Returns aggregate metrics for a single slow query pattern together with its most
     },
     "recentExecutions": [
       {
-        "timestamp": "1970-01-01T00:00:00Z",
+        "timestamp": "2026-03-26T20:51:16Z",
         "queryId": "string",
         "dbName": "string",
         "dbUser": "string",
@@ -28302,7 +29494,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/blockingQueries?from_date=1970-01-01T00%3A00%3A00Z&to_date=1970-01-01T00%3A00%3A00Z' \
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/blockingQueries?from_date=2026-03-26T00%3A00%3A00Z&to_date=2026-03-27T00%3A00%3A00Z' \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -28412,7 +29604,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[PostgresBlockingQuery](#schemapostgresblockingquery)]|false|none|none|
+|result|[[PostgresBlockingQuery](#schemapostgresblockingquery)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -28442,7 +29634,7 @@ basicAuth
 > Code samples
 
 ```bash
-curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/497f6eca-6276-4993-bfeb-53cbbbba6f08/logs?from_date=1970-01-01T00%3A00%3A00Z&to_date=1970-01-01T00%3A00%3A00Z' \
+curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbbbba6f08/postgres/f71df78e-ddad-82d0-8dfa-abbec741b82e/logs?from_date=2026-03-26T00%3A00%3A00Z&to_date=2026-03-27T00%3A00%3A00Z' \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -28490,7 +29682,7 @@ Returns PostgreSQL server log entries for a Postgres service within the given ti
   "requestId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "result": [
     {
-      "timestamp": "1970-01-01T00:00:00Z",
+      "timestamp": "2026-03-26T20:51:16Z",
       "severity": "string",
       "body": "string"
     }
@@ -28534,7 +29726,7 @@ Status Code **200**
 |---|---|---|---|---|
 |status|number|false|none|HTTP status code.|
 |requestId|string(uuid)|false|none|Unique id assigned to every request. UUIDv4|
-|result|[[PostgresLogEntry](#schemapostgreslogentry)]|false|none|none|
+|result|[[PostgresLogEntry](#schemapostgreslogentry)]|false|none|List of results.|
 
 Status Code **400**
 
@@ -28904,49 +30096,49 @@ Creates a new UDF. See [User-defined functions in Cloud](https://clickhouse.com/
 |body|body|[UdfCreateRequest](#schemaudfcreaterequest)|false|none|
 |» *oneOf*|body|object|false|none|
 |» uploadId|body|string(uuid)|true|Identifier of the uploaded source archive.|
-|» runtime|body|string|true|none|
-|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|none|
-|» returnType|body|string|true|none|
-|» returnName|body|string \| null|false|none|
+|» runtime|body|string|true|Runtime used to execute the UDF command.|
+|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|Arguments passed to the UDF command.|
+|» returnType|body|string|true|ClickHouse data type of the returned value.|
+|» returnName|body|string \| null|false|Name of the returned value, or null when unnamed.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
-|» commandReadTimeout|body|integer|false|none|
-|» commandWriteTimeout|body|integer|false|none|
-|» memoryLimitMib|body|integer \| null|false|none|
+|» commandReadTimeout|body|integer|false|Command stdout read timeout in milliseconds.|
+|» commandWriteTimeout|body|integer|false|Command stdin write timeout in milliseconds.|
+|» memoryLimitMib|body|integer \| null|false|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
-|» sendChunkHeader|body|boolean|false|none|
+|» sendChunkHeader|body|boolean|false|Whether ClickHouse sends a row-count chunk header.|
 |» deterministic|body|boolean|false|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|» format|body|string|false|none|
-|» sandboxType|body|string|false|none|
-|» type|body|string|true|none|
+|» format|body|string|false|Input and output format used by the UDF command.|
+|» sandboxType|body|string|false|Sandbox isolation level.|
+|» type|body|string|true|Executable UDF type.|
 |» poolSize|body|null|false|Always null — an executable UDF has no command pool.|
 |» » *anyOf*|body|null|false|none|
-|» maxCommandExecutionTime|body|integer \| null|false|none|
+|» maxCommandExecutionTime|body|integer \| null|false|Maximum command execution time in seconds.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
-|» functionName|body|string|true|none|
+|» functionName|body|string|true|Name of the UDF. Unique within the organization.|
 |» *oneOf*|body|object|false|none|
 |» uploadId|body|string(uuid)|true|Identifier of the uploaded source archive.|
-|» runtime|body|string|true|none|
-|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|none|
-|» returnType|body|string|true|none|
-|» returnName|body|string \| null|false|none|
+|» runtime|body|string|true|Runtime used to execute the UDF command.|
+|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|Arguments passed to the UDF command.|
+|» returnType|body|string|true|ClickHouse data type of the returned value.|
+|» returnName|body|string \| null|false|Name of the returned value, or null when unnamed.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
-|» commandReadTimeout|body|integer|false|none|
-|» commandWriteTimeout|body|integer|false|none|
-|» memoryLimitMib|body|integer \| null|false|none|
+|» commandReadTimeout|body|integer|false|Command stdout read timeout in milliseconds.|
+|» commandWriteTimeout|body|integer|false|Command stdin write timeout in milliseconds.|
+|» memoryLimitMib|body|integer \| null|false|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
-|» sendChunkHeader|body|boolean|false|none|
+|» sendChunkHeader|body|boolean|false|Whether ClickHouse sends a row-count chunk header.|
 |» deterministic|body|boolean|false|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|» format|body|string|false|none|
-|» sandboxType|body|string|false|none|
-|» type|body|string|true|none|
-|» poolSize|body|integer|false|none|
-|» maxCommandExecutionTime|body|integer|false|none|
-|» functionName|body|string|true|none|
+|» format|body|string|false|Input and output format used by the UDF command.|
+|» sandboxType|body|string|false|Sandbox isolation level.|
+|» type|body|string|true|Executable UDF type.|
+|» poolSize|body|integer|false|Command pool size.|
+|» maxCommandExecutionTime|body|integer|false|Maximum command execution time in seconds.|
+|» functionName|body|string|true|Name of the UDF. Unique within the organization.|
 
 #### Enumerated Values
 
@@ -30348,47 +31540,47 @@ Consumes a source archive, assigns a version, and starts the UDF build. Optional
 |body|body|[UdfVersionCreateRequest](#schemaudfversioncreaterequest)|false|none|
 |» *oneOf*|body|object|false|none|
 |» uploadId|body|string(uuid)|true|Identifier of the uploaded source archive.|
-|» runtime|body|string|true|none|
-|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|none|
-|» returnType|body|string|true|none|
-|» returnName|body|string \| null|false|none|
+|» runtime|body|string|true|Runtime used to execute the UDF command.|
+|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|Arguments passed to the UDF command.|
+|» returnType|body|string|true|ClickHouse data type of the returned value.|
+|» returnName|body|string \| null|false|Name of the returned value, or null when unnamed.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
-|» commandReadTimeout|body|integer|false|none|
-|» commandWriteTimeout|body|integer|false|none|
-|» memoryLimitMib|body|integer \| null|false|none|
+|» commandReadTimeout|body|integer|false|Command stdout read timeout in milliseconds.|
+|» commandWriteTimeout|body|integer|false|Command stdin write timeout in milliseconds.|
+|» memoryLimitMib|body|integer \| null|false|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
-|» sendChunkHeader|body|boolean|false|none|
+|» sendChunkHeader|body|boolean|false|Whether ClickHouse sends a row-count chunk header.|
 |» deterministic|body|boolean|false|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|» format|body|string|false|none|
-|» sandboxType|body|string|false|none|
-|» type|body|string|true|none|
+|» format|body|string|false|Input and output format used by the UDF command.|
+|» sandboxType|body|string|false|Sandbox isolation level.|
+|» type|body|string|true|Executable UDF type.|
 |» poolSize|body|null|false|Always null — an executable UDF has no command pool.|
 |» » *anyOf*|body|null|false|none|
-|» maxCommandExecutionTime|body|integer \| null|false|none|
+|» maxCommandExecutionTime|body|integer \| null|false|Maximum command execution time in seconds.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
 |» *oneOf*|body|object|false|none|
 |» uploadId|body|string(uuid)|true|Identifier of the uploaded source archive.|
-|» runtime|body|string|true|none|
-|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|none|
-|» returnType|body|string|true|none|
-|» returnName|body|string \| null|false|none|
+|» runtime|body|string|true|Runtime used to execute the UDF command.|
+|» arguments|body|[[UdfArgument](#schemaudfargument)]|true|Arguments passed to the UDF command.|
+|» returnType|body|string|true|ClickHouse data type of the returned value.|
+|» returnName|body|string \| null|false|Name of the returned value, or null when unnamed.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
-|» commandReadTimeout|body|integer|false|none|
-|» commandWriteTimeout|body|integer|false|none|
-|» memoryLimitMib|body|integer \| null|false|none|
+|» commandReadTimeout|body|integer|false|Command stdout read timeout in milliseconds.|
+|» commandWriteTimeout|body|integer|false|Command stdin write timeout in milliseconds.|
+|» memoryLimitMib|body|integer \| null|false|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
-|» sendChunkHeader|body|boolean|false|none|
+|» sendChunkHeader|body|boolean|false|Whether ClickHouse sends a row-count chunk header.|
 |» deterministic|body|boolean|false|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|» format|body|string|false|none|
-|» sandboxType|body|string|false|none|
-|» type|body|string|true|none|
-|» poolSize|body|integer|false|none|
-|» maxCommandExecutionTime|body|integer|false|none|
+|» format|body|string|false|Input and output format used by the UDF command.|
+|» sandboxType|body|string|false|Sandbox isolation level.|
+|» type|body|string|true|Executable UDF type.|
+|» poolSize|body|integer|false|Command pool size.|
+|» maxCommandExecutionTime|body|integer|false|Maximum command execution time in seconds.|
 
 #### Enumerated Values
 
@@ -32962,7 +34154,7 @@ basicAuth
       "description": "string"
     }
   ],
-  "createdAt": "1970-01-01T00:00:00Z",
+  "createdAt": "2026-03-26T20:51:16Z",
   "encryptionKey": "string",
   "encryptionAssumedRoleIdentifier": "string",
   "iamRole": "string",
@@ -33045,9 +34237,9 @@ basicAuth
 |state|string|false|none|Current state of the service.|
 |clickhouseVersion|string|false|none|ClickHouse version of the service.|
 |endpoints|[[ServiceEndpoint](#schemaserviceendpoint)]|false|none|List of all service endpoints.|
-|tier|string|false|none|**Deprecated.** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier|
-|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
-|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
+|tier|string|false|none|**Deprecated.** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier|
+|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
+|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
 |minReplicaMemoryGb|number|false|none|Minimum total memory of each replica during auto-scaling in Gb. A range in vertical autoscaling; equal to maxReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). Must be a multiple of 4 and greater than or equal to 8.|
 |maxReplicaMemoryGb|number|false|none|Maximum total memory of each replica during auto-scaling in Gb. A range in vertical autoscaling; equal to minReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). Must be a multiple of 4 and lower than or equal to 120* for non paid services or 356* for paid services.* - maximum replica size subject to cloud provider hardware availability in your selected region. |
 |numReplicas|integer|false|none|Number of replicas for the service. The number of replicas must be between 1 and 50. Further restrictions may apply based on your organization's tier and its per-warehouse replica limit. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers. Present only when the service uses vertical autoscaling. For horizontal autoscaling, use minReplicas and maxReplicas instead.|
@@ -33556,7 +34748,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |---|---|---|---|---|
 |clusterName|string|true|none|Name of the EKS cluster the connector runs in|
 |platformNodeGroup|string|false|none|Node group the platform components run on. Omitted: `system`|
-|availabilityZones|[string]|false|none|At least three distinct availability zones of the region. Omitted: the region default|
+|availabilityZones|[string]|false|none|At least three distinct availability zones of the region. Omitted: the zones of the cluster's private subnets, which the connector reads when installed|
 |namespacePrefix|string|false|none|Prefix of the namespace each service runs in. Must match the executor configuration. Omitted: `ns-`|
 |executorRoleArn|string|false|none|Direct image mode only (required there): IAM role of the connector executor, in `accountId`|
 |nodeRoleArns|[string]|false|none|Direct image mode only (required there): IAM roles of the cluster nodes, in `accountId`|
@@ -33570,6 +34762,57 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |enableSnapshotController|boolean|false|none|Install the volume snapshot controller. Default true|
 |enableAutoscaler|boolean|false|none|Install the ClickHouse autoscaler. Default false|
 
+<h2 id="tocS_ByocReportedRestrictedFacts">ByocReportedRestrictedFacts</h2>
+<!-- backwards compatibility -->
+<a id="schemabyocreportedrestrictedfacts"></a>
+<a id="schema_ByocReportedRestrictedFacts"></a>
+<a id="tocSbyocreportedrestrictedfacts"></a>
+<a id="tocsbyocreportedrestrictedfacts"></a>
+
+```json
+{
+  "clusterName": "string",
+  "platformNodeGroup": "string",
+  "availabilityZones": [
+    "string"
+  ],
+  "namespacePrefix": "string",
+  "executorRoleArn": "string",
+  "nodeRoleArns": [
+    "string"
+  ],
+  "imageMode": "string",
+  "imageRegistry": "string",
+  "dataBucket": "string",
+  "backupBucket": "string",
+  "storageRoleArn": "string",
+  "scraperEndpoint": "string",
+  "enableMonitoring": true,
+  "enableSnapshotController": true,
+  "enableAutoscaler": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|clusterName|string|false|none|Name of the EKS cluster the connector runs in|
+|platformNodeGroup|string|false|none|Node group the platform components run on|
+|availabilityZones|[string]|false|none|Availability zones the cluster spans|
+|namespacePrefix|string|false|none|Prefix of the namespace each service runs in. Absent when the data plane reports none, in which case services use `ns-`|
+|executorRoleArn|string|false|none|Direct image mode only: IAM role of the connector executor|
+|nodeRoleArns|[string]|false|none|Direct image mode only: IAM roles of the cluster nodes|
+|imageMode|string|false|none|How the connector pulls platform images: `direct` or `bundle`|
+|imageRegistry|string|false|none|Bundle image mode only: OCI repository root holding the platform images|
+|dataBucket|string|false|none|S3 bucket services store data in|
+|backupBucket|string|false|none|S3 bucket services store backups in|
+|storageRoleArn|string|false|none|IAM role services assume to reach the buckets|
+|scraperEndpoint|string|false|none|Remote-write URL of the connector scraper|
+|enableMonitoring|boolean|false|none|Whether the monitoring components are installed|
+|enableSnapshotController|boolean|false|none|Whether the volume snapshot controller is installed|
+|enableAutoscaler|boolean|false|none|Whether the ClickHouse autoscaler is installed|
+
 <h2 id="tocS_ByocConnectorComponent">ByocConnectorComponent</h2>
 <!-- backwards compatibility -->
 <a id="schemabyocconnectorcomponent"></a>
@@ -33582,7 +34825,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "name": "scraper",
   "state": "string",
   "version": "string",
-  "lastHeartbeatAt": "1970-01-01T00:00:00Z"
+  "lastHeartbeatAt": "2026-03-26T21:04:52Z"
 }
 ```
 
@@ -33604,13 +34847,13 @@ Accepted only for organizations enrolled in the private preview, and only when t
 
 ```json
 {
-  "lastHeartbeatAt": "1970-01-01T00:00:00Z",
+  "lastHeartbeatAt": "2026-03-26T21:04:52Z",
   "components": [
     {
       "name": "scraper",
       "state": "string",
       "version": "string",
-      "lastHeartbeatAt": "1970-01-01T00:00:00Z"
+      "lastHeartbeatAt": "2026-03-26T21:04:52Z"
     }
   ],
   "platformState": "string",
@@ -33637,7 +34880,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 ```json
 {
   "token": "string",
-  "expiresAt": "1970-01-01T00:00:00Z"
+  "expiresAt": "2026-03-27T20:51:16Z"
 }
 ```
 
@@ -33677,7 +34920,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 ```json
 {
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "createdAt": "1970-01-01T00:00:00Z",
+  "createdAt": "2026-03-26T20:51:16Z",
   "name": "string",
   "privateEndpoints": [
     {
@@ -33700,6 +34943,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
     }
   ],
   "enableCoreDumps": true,
+  "isPciEnabled": true,
+  "hipaaContractStatus": "signed",
   "capabilities": {
     "snapshots": true
   },
@@ -33718,6 +34963,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |privateEndpoints|[[OrganizationPrivateEndpoint](#schemaorganizationprivateendpoint)]|false|none|List of private endpoints for organization|
 |byocConfig|[[ByocConfig](#schemabyocconfig)]|false|none|BYOC configuration for the organization|
 |enableCoreDumps|boolean|false|none|Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports.|
+|isPciEnabled|boolean|false|none|Whether PCI compliance is turned on for the organization. Creating a service with `complianceType` `pci` requires it, along with the Enterprise tier and a region that supports PCI.|
+|hipaaContractStatus|string|false|read-only|Status of the organization's HIPAA business associate agreement. Current values: 'not_requested', 'in_progress', 'signed'. New values may be added over time. Creating a service with `complianceType` `hipaa` requires `signed`. Read-only.|
 |capabilities|[OrganizationCapabilities](#schemaorganizationcapabilities)|false|none|none|
 |knowledgeBasedAiSupportEnabled|boolean|false|read-only|Whether knowledge-based AI support, which answers support questions with an AI model trained on public documentation, is turned on in the organization's settings. Read-only.|
 |aiDataUseForProductImprovementEnabled|boolean|false|read-only|Whether the organization's settings allow AI inputs, outputs and related metadata to be used for product improvement and support. Read-only.|
@@ -33752,7 +34999,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 {
   "__scheme__": "string",
   "__metrics_path__": "string",
-  "__param_filtered_metrics": "string",
+  "__param_filtered_metrics": "true",
   "clickhouse_org_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "clickhouse_service_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "clickhouse_discovery_service_name": "string",
@@ -33792,7 +35039,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "labels": {
     "__scheme__": "string",
     "__metrics_path__": "string",
-    "__param_filtered_metrics": "string",
+    "__param_filtered_metrics": "true",
     "clickhouse_org_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "clickhouse_service_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "clickhouse_discovery_service_name": "string",
@@ -33945,10 +35192,10 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|false|none|Human readable name of the check|
-|action|string|false|none|Cloud permission or action the check simulated|
-|allowed|boolean|false|none|Whether the account allowed the simulated action|
-|reason|string|false|none|Cloud-provider detail for a denied check, e.g. an IAM decision reason|
-|group|string|false|none|Free-form grouping of related checks, e.g. base or vpc-write. Groupings may change as validations evolve|
+|action|string|false|none|Cloud permission or action the check simulated. For restricted access, a stable check identifier such as restricted:image-mode|
+|allowed|boolean|false|none|Whether the account allowed the simulated action, or the check passed|
+|reason|string|false|none|Detail for a denied or failed check, e.g. an IAM decision reason or what to fix in the restricted-access facts|
+|group|string|false|none|Free-form grouping of related checks, e.g. base, vpc-write or restricted. Groupings may change as validations evolve|
 
 <h2 id="tocS_ByocInfrastructureValidation">ByocInfrastructureValidation</h2>
 <!-- backwards compatibility -->
@@ -33983,7 +35230,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |allPassed|boolean|false|none|True when every check passed|
 |anyPassed|boolean|false|none|True when at least one check passed|
 |supported|boolean|false|none|Whether preflight validation is implemented for the requested cloud and configuration. When false, an empty check list means nothing was verified rather than everything passed|
-|checks|[[ByocInfrastructureValidationCheck](#schemabyocinfrastructurevalidationcheck)]|false|none|Individual permission checks with their outcomes|
+|checks|[[ByocInfrastructureValidationCheck](#schemabyocinfrastructurevalidationcheck)]|false|none|Individual checks with their outcomes: simulated permissions, or for restricted access the checks on the registration facts|
 
 #### Enumerated Values
 
@@ -34082,24 +35329,24 @@ Accepted only for organizations enrolled in the private preview, and only when t
     "nodeRoleArns": [
       "string"
     ],
-    "imageMode": "bundle",
+    "imageMode": "string",
     "imageRegistry": "string",
     "dataBucket": "string",
     "backupBucket": "string",
     "storageRoleArn": "string",
-    "scraperEndpoint": "http://clicklink-connector-scraper.clicklink.svc.cluster.local:9093/api/v1/write",
+    "scraperEndpoint": "string",
     "enableMonitoring": true,
     "enableSnapshotController": true,
     "enableAutoscaler": true
   },
   "connector": {
-    "lastHeartbeatAt": "1970-01-01T00:00:00Z",
+    "lastHeartbeatAt": "2026-03-26T21:04:52Z",
     "components": [
       {
         "name": "scraper",
         "state": "string",
         "version": "string",
-        "lastHeartbeatAt": "1970-01-01T00:00:00Z"
+        "lastHeartbeatAt": "2026-03-26T21:04:52Z"
       }
     ],
     "platformState": "string",
@@ -34130,7 +35377,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |byoVpcSharedVpcHostProjectId|string|false|none|Shared VPC host project owning the VPC and subnet (GCP BYO-VPC only). Absent when the VPC lives in the service project|
 |gcpPscSubnetId|string|false|none|Customer-provided Private Service Connect NAT subnet name configured for private link (GCP BYO-VPC only)|
 |accessModel|string|false|none|Access model of the infrastructure: `standard` or `restricted`. With `restricted`, private link, load balancer and VPC fields are false or absent|
-|restrictedFacts|[ByocRestrictedFacts](#schemabyocrestrictedfacts)|false|none|none|
+|restrictedFacts|[ByocReportedRestrictedFacts](#schemabyocreportedrestrictedfacts)|false|none|none|
 |connector|[ByocConnector](#schemabyocconnector)|false|none|none|
 
 #### Enumerated Values
@@ -34176,13 +35423,13 @@ Accepted only for organizations enrolled in the private preview, and only when t
 {
   "name": "vpc",
   "status": "ready",
-  "updatedAt": "1970-01-01T00:00:00Z",
+  "updatedAt": "2026-03-26T21:04:52Z",
   "message": "string",
   "subStages": [
     {
       "name": "vpc",
       "status": "ready",
-      "updatedAt": "1970-01-01T00:00:00Z",
+      "updatedAt": "2026-03-26T21:04:52Z",
       "message": "string",
       "subStages": [
         {}
@@ -34224,12 +35471,12 @@ Accepted only for organizations enrolled in the private preview, and only when t
 {
   "id": "string",
   "status": "in_progress",
-  "updatedAt": "1970-01-01T00:00:00Z",
+  "updatedAt": "2026-03-26T21:04:52Z",
   "stages": [
     {
       "name": "vpc",
       "status": "ready",
-      "updatedAt": "1970-01-01T00:00:00Z",
+      "updatedAt": "2026-03-26T21:04:52Z",
       "message": "string",
       "subStages": [
         {}
@@ -34373,8 +35620,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
       }
     }
   ],
-  "createdAt": "1970-01-01T00:00:00Z",
-  "updatedAt": "1970-01-01T00:00:00Z"
+  "createdAt": "2026-03-26T20:51:16Z",
+  "updatedAt": "2026-03-26T21:04:52Z"
 }
 ```
 
@@ -34549,7 +35796,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |storageCHC|number|false|none|Cost of storage in ClickHouse Credits (CHCs). Applies to dataWarehouse entities.|
-|backupCHC|number|false|none|Cost of backup in ClickHouse Credits (CHCs). Applies to dataWarehouse entities.|
+|backupCHC|number|false|none|Cost of backup in ClickHouse Credits (CHCs). Applies to dataWarehouse entities and Postgres service entities.|
 |computeCHC|number|false|none|Cost of compute in ClickHouse Credits (CHCs). Applies to service and clickpipe entities.|
 |dataTransferCHC|number|false|none|Cost of data transfer in ClickHouse Credits (CHCs). Applies to clickpipe entities.|
 |initialLoadCHC|number|false|none|Cost of initial load and resyncs in ClickHouse Credits (CHCs). Applies to clickpipe entities.|
@@ -34570,7 +35817,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 {
   "dataWarehouseId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "serviceId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "date": "1970-01-01",
+  "date": "2024-12-19",
   "entityType": "datawarehouse",
   "entityId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "entityName": "string",
@@ -34627,7 +35874,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
     {
       "dataWarehouseId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "serviceId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-      "date": "1970-01-01",
+      "date": "2024-12-19",
       "entityType": "datawarehouse",
       "entityId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "entityName": "string",
@@ -35670,7 +36917,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |queueUrl|string \| null|false|none|Queue URL for event-based continuous ingestion. For S3, provide an SQS queue URL. For GCS, provide a Pub/Sub subscription (e.g. projects/{project}/subscriptions/{name}). When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when isContinuous is true and authentication is not public.|
 |skipInitialLoad|boolean \| null|false|none|If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queueUrl is provided.|
 |startAfter|string \| null|false|none|Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true.|
-|authentication|string \| null|false|none|Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication.|
+|authentication|string \| null|false|none|Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'.|
 |iamRole|string \| null|false|none|IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication|
 |connectionString|string \| null|false|none|Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING.|
 |path|string \| null|false|none|Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations|
@@ -35703,11 +36950,6 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |compression|LZMA|
 |compression|zstd|
 |compression|auto|
-|authentication|IAM_ROLE|
-|authentication|IAM_USER|
-|authentication|CONNECTION_STRING|
-|authentication|SERVICE_ACCOUNT|
-|authentication|SERVICE_ACCOUNT_WORKLOAD_IDENTITY|
 
 <h2 id="tocS_ClickPipePostObjectStorageSource">ClickPipePostObjectStorageSource</h2>
 <!-- backwards compatibility -->
@@ -35755,7 +36997,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |queueUrl|string \| null|false|none|Queue URL for event-based continuous ingestion. For S3, provide an SQS queue URL. For GCS, provide a Pub/Sub subscription (e.g. projects/{project}/subscriptions/{name}). When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when isContinuous is true and authentication is not public.|
 |skipInitialLoad|boolean \| null|false|none|If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queueUrl is provided.|
 |startAfter|string \| null|false|none|Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true.|
-|authentication|string \| null|false|none|Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication.|
+|authentication|string \| null|false|none|Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'.|
 |iamRole|string \| null|false|none|IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication|
 |connectionString|string \| null|false|none|Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING.|
 |path|string \| null|false|none|Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations|
@@ -35790,11 +37032,6 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |compression|LZMA|
 |compression|zstd|
 |compression|auto|
-|authentication|IAM_ROLE|
-|authentication|IAM_USER|
-|authentication|CONNECTION_STRING|
-|authentication|SERVICE_ACCOUNT|
-|authentication|SERVICE_ACCOUNT_WORKLOAD_IDENTITY|
 
 <h2 id="tocS_ClickPipePatchObjectStorageSource">ClickPipePatchObjectStorageSource</h2>
 <!-- backwards compatibility -->
@@ -35826,23 +37063,13 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |---|---|---|---|---|
 |skipInitialLoad|boolean \| null|false|none|If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queueUrl is provided.|
 |startAfter|string \| null|false|none|Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true.|
-|authentication|string \| null|false|none|Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication.|
+|authentication|string \| null|false|none|Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'.|
 |iamRole|string \| null|false|none|IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication|
 |connectionString|string \| null|false|none|Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING.|
 |path|string \| null|false|none|Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations|
 |azureContainerName|string \| null|false|none|Container name for Azure Blob Storage. Required when type is azureblobstorage.|
 |accessKey|[MskIamUser](#schemamskiamuser) \| null|false|none|none|
 |serviceAccountKey|string \| null|false|none|Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|authentication|IAM_ROLE|
-|authentication|IAM_USER|
-|authentication|CONNECTION_STRING|
-|authentication|SERVICE_ACCOUNT|
-|authentication|SERVICE_ACCOUNT_WORKLOAD_IDENTITY|
 
 <h2 id="tocS_ClickPipePostgresPipeSettings">ClickPipePostgresPipeSettings</h2>
 <!-- backwards compatibility -->
@@ -36063,7 +37290,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |host|string|false|none|PostgreSQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance).|
 |port|integer|false|none|PostgreSQL server port.|
 |database|string|false|none|PostgreSQL database name to replicate from.|
-|authentication|string|false|none|Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS.|
+|authentication|string|false|none|Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type.|
 |iamRole|string|false|none|IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only).|
 |tlsHost|string|false|none|TLS/SSL host for secure connections.|
 |caCertificate|string|false|none|PEM encoded CA certificate to validate the Postgres server certificate.|
@@ -36160,7 +37387,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |port|integer|false|none|PostgreSQL server port.|
 |database|string|false|none|PostgreSQL database name to replicate from.|
 |settings|[ClickPipePostgresPipeSettings](#schemaclickpipepostgrespipesettings)|false|none|none|
-|authentication|string|false|none|Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS.|
+|authentication|string|false|none|Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type.|
 |iamRole|string|false|none|IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only).|
 |tlsHost|string|false|none|TLS/SSL host for secure connections.|
 |caCertificate|string|false|none|PEM encoded CA certificate to validate the Postgres server certificate.|
@@ -36203,6 +37430,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "host": "my-postgres-server.example.com",
   "port": 5432,
   "database": "production_db",
+  "authentication": "IAM_ROLE",
+  "iamRole": "arn:aws:iam::123456789012:role/MyApplicationRole",
   "tlsHost": "my-postgres-server.example.com",
   "caCertificate": "-----BEGIN CERTIFICATE-----\n...",
   "disableTls": false,
@@ -36239,6 +37468,25 @@ Accepted only for organizations enrolled in the private preview, and only when t
       "partitionKey": "id",
       "partitionByExpr": "toYYYYMM(created_at)"
     }
+  ],
+  "tableMappingsToResync": [
+    {
+      "sourceSchemaName": "public",
+      "sourceTable": "users",
+      "targetTable": "public_users",
+      "excludedColumns": [
+        "internal_id",
+        "temp_data"
+      ],
+      "useCustomSortingKey": false,
+      "sortingKeys": [
+        "created_at_date",
+        "event_id"
+      ],
+      "tableEngine": "ReplacingMergeTree",
+      "partitionKey": "id",
+      "partitionByExpr": "toYYYYMM(created_at)"
+    }
   ]
 }
 ```
@@ -36251,6 +37499,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |host|string \| null|false|none|PostgreSQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance).|
 |port|integer \| null|false|none|PostgreSQL server port.|
 |database|string \| null|false|none|PostgreSQL database name to replicate from.|
+|authentication|string \| null|false|none|Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Omit to leave it unchanged.|
+|iamRole|string \| null|false|none|IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch.|
 |tlsHost|string \| null|false|none|TLS/SSL host for secure connections.|
 |caCertificate|string \| null|false|none|PEM encoded CA certificate to validate the Postgres server certificate.|
 |disableTls|boolean \| null|false|none|Disable TLS for the Postgres connection. Use with caution in production environments.|
@@ -36258,6 +37508,15 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |settings|[ClickPipePatchPostgresPipeSettings](#schemaclickpipepatchpostgrespipesettings)|false|none|none|
 |tableMappingsToAdd|[[ClickPipePostgresPipeTableMapping](#schemaclickpipepostgrespipetablemapping)]|false|none|Table mappings to add to the pipe. Can be an empty array if no tables are being added.|
 |tableMappingsToRemove|[[ClickPipePatchPostgresPipeRemoveTableMapping](#schemaclickpipepatchpostgrespiperemovetablemapping)]|false|none|Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal.|
+|tableMappingsToResync|[[ClickPipePostgresPipeTableMapping](#schemaclickpipepostgrespipetablemapping)]|false|none|New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|authentication|basic|
+|authentication|IAM_ROLE|
+|authentication|SERVICE_ACCOUNT_WORKLOAD_IDENTITY|
 
 <h2 id="tocS_ClickPipeMySQLPipeSettings">ClickPipeMySQLPipeSettings</h2>
 <!-- backwards compatibility -->
@@ -36478,7 +37737,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |type|string \| null|false|none|Type of the MySQL source. Defaults to "mysql" if not specified.|
 |host|string|true|none|MySQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance).|
 |port|integer|true|none|MySQL server port.|
-|authentication|string|false|none|Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS.|
+|authentication|string|false|none|Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user.|
 |iamRole|string|false|none|IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only).|
 |tlsHost|string|false|none|TLS/SSL host for secure connections.|
 |caCertificate|string|false|none|PEM encoded CA certificate to validate the MySQL server certificate.|
@@ -36569,7 +37828,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |host|string|true|none|MySQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance).|
 |port|integer|true|none|MySQL server port.|
 |settings|[ClickPipeMySQLPipeSettings](#schemaclickpipemysqlpipesettings)|true|none|none|
-|authentication|string|false|none|Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS.|
+|authentication|string|false|none|Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user.|
 |iamRole|string|false|none|IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only).|
 |tlsHost|string|false|none|TLS/SSL host for secure connections.|
 |caCertificate|string|false|none|PEM encoded CA certificate to validate the MySQL server certificate.|
@@ -36647,6 +37906,25 @@ Accepted only for organizations enrolled in the private preview, and only when t
       "partitionKey": "id",
       "partitionByExpr": "toYYYYMM(created_at)"
     }
+  ],
+  "tableMappingsToResync": [
+    {
+      "sourceSchemaName": "my_database",
+      "sourceTable": "users",
+      "targetTable": "my_database_users",
+      "excludedColumns": [
+        "internal_id",
+        "temp_data"
+      ],
+      "useCustomSortingKey": false,
+      "sortingKeys": [
+        "created_at_date",
+        "event_id"
+      ],
+      "tableEngine": "ReplacingMergeTree",
+      "partitionKey": "id",
+      "partitionByExpr": "toYYYYMM(created_at)"
+    }
   ]
 }
 ```
@@ -36658,8 +37936,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |credentials|[PLAIN](#schemaplain)|false|none|none|
 |host|string \| null|true|none|MySQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance).|
 |port|integer \| null|true|none|MySQL server port.|
-|authentication|string \| null|false|none|Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS.|
-|iamRole|string \| null|false|none|IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only).|
+|authentication|string \| null|false|none|Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlmysql pipe and no password or iamRole (the username defaults to the service account IAM user); switching to basic needs credentials with a password. Omit to leave it unchanged.|
+|iamRole|string \| null|false|none|IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch.|
 |tlsHost|string \| null|false|none|TLS/SSL host for secure connections.|
 |caCertificate|string \| null|false|none|PEM encoded CA certificate to validate the MySQL server certificate.|
 |disableTls|boolean \| null|false|none|Disable TLS for the MySQL connection. Use with caution in production environments.|
@@ -36668,6 +37946,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |settings|[ClickPipePatchMySQLPipeSettings](#schemaclickpipepatchmysqlpipesettings)|false|none|none|
 |tableMappingsToAdd|[[ClickPipeMySQLPipeTableMapping](#schemaclickpipemysqlpipetablemapping)]|false|none|Table mappings to add to the pipe. Can be an empty array if no tables are being added.|
 |tableMappingsToRemove|[[ClickPipePatchMySQLPipeRemoveTableMapping](#schemaclickpipepatchmysqlpiperemovetablemapping)]|false|none|Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal.|
+|tableMappingsToResync|[[ClickPipeMySQLPipeTableMapping](#schemaclickpipemysqlpipetablemapping)]|false|none|New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request.|
 
 #### Enumerated Values
 
@@ -37315,6 +38594,104 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |tableEngine|ReplacingMergeTree|
 |tableEngine|Null|
 
+<h2 id="tocS_ClickPipeMongoDBResyncStructuredIngestion">ClickPipeMongoDBResyncStructuredIngestion</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickpipemongodbresyncstructuredingestion"></a>
+<a id="schema_ClickPipeMongoDBResyncStructuredIngestion"></a>
+<a id="tocSclickpipemongodbresyncstructuredingestion"></a>
+<a id="tocsclickpipemongodbresyncstructuredingestion"></a>
+
+```json
+{
+  "enabled": true,
+  "dropUnexpectedValues": false,
+  "columns": [
+    {
+      "name": "amount",
+      "type": "Float64"
+    }
+  ],
+  "excludedColumns": [
+    "internal_notes"
+  ],
+  "sortingKeys": [
+    "_id",
+    "created_at"
+  ],
+  "partitionByExpr": "toYYYYMM(created_at)",
+  "reinferColumns": false
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|true|none|Replicate the collection into typed ClickHouse columns instead of a single JSON document column.|
+|dropUnexpectedValues|boolean|false|none|When true, values that don't fit their column are reported with only the field name and reason, without the value.|
+|columns|[[ClickPipeMongoDBPipeColumn](#schemaclickpipemongodbpipecolumn)]|false|none|Typed columns of the collection, taken as provided. Provide them or set reinferColumns. The _id document is always replicated and uses String type.|
+|excludedColumns|[string]|false|none|Names of columns, provided or inferred, to leave out of replication. Names that match no column are ignored. Column names must be unique within this list.|
+|sortingKeys|[string]|false|none|Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. When omitted, the sorting key is the _id document key.|
+|partitionByExpr|string|false|none|ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.|
+|reinferColumns|boolean|false|none|Infer the columns of the collection again from a sample of the collection documents, instead of providing them. Cannot be set together with columns.|
+
+<h2 id="tocS_ClickPipeMongoDBPipeResyncTableMapping">ClickPipeMongoDBPipeResyncTableMapping</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickpipemongodbpiperesynctablemapping"></a>
+<a id="schema_ClickPipeMongoDBPipeResyncTableMapping"></a>
+<a id="tocSclickpipemongodbpiperesynctablemapping"></a>
+<a id="tocsclickpipemongodbpiperesynctablemapping"></a>
+
+```json
+{
+  "sourceDatabaseName": "mydb",
+  "sourceCollection": "users",
+  "targetTable": "mydb_users",
+  "tableEngine": "ReplacingMergeTree",
+  "structuredIngestion": {
+    "enabled": true,
+    "dropUnexpectedValues": false,
+    "columns": [
+      {
+        "name": "amount",
+        "type": "Float64"
+      }
+    ],
+    "excludedColumns": [
+      "internal_notes"
+    ],
+    "sortingKeys": [
+      "_id",
+      "created_at"
+    ],
+    "partitionByExpr": "toYYYYMM(created_at)",
+    "reinferColumns": false
+  },
+  "mongoConfig": {
+    "persistDeletedDocuments": false
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|sourceDatabaseName|string|true|none|MongoDB source database name.|
+|sourceCollection|string|true|none|MongoDB source collection name.|
+|targetTable|string|true|none|ClickHouse target table name. The table will be created automatically if it does not exist.|
+|tableEngine|string|false|none|ClickHouse table engine: "ReplacingMergeTree" (handles updates/deletes), "MergeTree" (append-only), or "Null" (forward data to materialized views without storing it).|
+|structuredIngestion|[ClickPipeMongoDBResyncStructuredIngestion](#schemaclickpipemongodbresyncstructuredingestion)|false|none|none|
+|mongoConfig|[ClickPipeMongoDBTableConfig](#schemaclickpipemongodbtableconfig)|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|tableEngine|MergeTree|
+|tableEngine|ReplacingMergeTree|
+|tableEngine|Null|
+
 <h2 id="tocS_ClickPipePatchMongoDBPipeRemoveTableMapping">ClickPipePatchMongoDBPipeRemoveTableMapping</h2>
 <!-- backwards compatibility -->
 <a id="schemaclickpipepatchmongodbpiperemovetablemapping"></a>
@@ -37572,6 +38949,36 @@ Accepted only for organizations enrolled in the private preview, and only when t
       "targetTable": "mydb_users",
       "tableEngine": "ReplacingMergeTree"
     }
+  ],
+  "tableMappingsToResync": [
+    {
+      "sourceDatabaseName": "mydb",
+      "sourceCollection": "users",
+      "targetTable": "mydb_users",
+      "tableEngine": "ReplacingMergeTree",
+      "structuredIngestion": {
+        "enabled": true,
+        "dropUnexpectedValues": false,
+        "columns": [
+          {
+            "name": "amount",
+            "type": "Float64"
+          }
+        ],
+        "excludedColumns": [
+          "internal_notes"
+        ],
+        "sortingKeys": [
+          "_id",
+          "created_at"
+        ],
+        "partitionByExpr": "toYYYYMM(created_at)",
+        "reinferColumns": false
+      },
+      "mongoConfig": {
+        "persistDeletedDocuments": false
+      }
+    }
   ]
 }
 ```
@@ -37590,6 +38997,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |settings|[ClickPipePatchMongoDBPipeSettings](#schemaclickpipepatchmongodbpipesettings)|false|none|none|
 |tableMappingsToAdd|[[ClickPipeMongoDBPipeTableMapping](#schemaclickpipemongodbpipetablemapping)]|false|none|Collection mappings to add to the pipe. Can be an empty array if no collections are being added.|
 |tableMappingsToRemove|[[ClickPipePatchMongoDBPipeRemoveTableMapping](#schemaclickpipepatchmongodbpiperemovetablemapping)]|false|none|Collection mappings to remove from the pipe. Only sourceDatabaseName, sourceCollection, and targetTable are required for removal.|
+|tableMappingsToResync|[[ClickPipeMongoDBPipeResyncTableMapping](#schemaclickpipemongodbpiperesynctablemapping)]|false|none|New mappings for collections already in the pipe. Each collection is copied again from the source with its new mapping, then replaces its current destination table. targetTable must stay the same. With structured ingestion enabled, provide its columns or set reinferColumns to infer them again. A collection cannot be resynced and added or removed in the same request.|
 
 #### Enumerated Values
 
@@ -37877,7 +39285,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |replicas|integer|false|none|Desired number of replicas. Only for scalable pipes.|
-|concurrency|integer|false|none|**Deprecated.** Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory.|
+|concurrency|integer|false|none|**Deprecated.** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory.|
 |replicaCpuMillicores|integer|false|none|CPU in millicores for each replica. Only for streaming pipes.|
 |replicaMemoryGb|number|false|none|Memory in GB for each replica. Only for streaming pipes.|
 
@@ -38192,7 +39600,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|false|none|Engine type of the destination table.|
-|versionColumnId|string \| null|false|none|Column name to use as version for ReplacingMergeTree engine.|
+|versionColumnId|string \| null|false|none|Column name to use as version for ReplacingMergeTree engine. Optional; without it, ClickHouse keeps the last inserted row for each sorting key. Required when the Kafka source uses tombstoneMode soft_delete.|
 |columnIds|[string]|false|none|Column names to sum for SummingMergeTree engine.|
 
 #### Enumerated Values
@@ -38663,8 +40071,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
     "object_storage_use_cluster_function": true,
     "clickhouse_parallel_view_processing": false
   },
-  "createdAt": "1970-01-01T00:00:00Z",
-  "updatedAt": "1970-01-01T00:00:00Z"
+  "createdAt": "2026-03-26T20:51:16Z",
+  "updatedAt": "2026-03-26T21:04:52Z"
 }
 ```
 
@@ -39069,6 +40477,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
     "host": "my-postgres-server.example.com",
     "port": 5432,
     "database": "production_db",
+    "authentication": "IAM_ROLE",
+    "iamRole": "arn:aws:iam::123456789012:role/MyApplicationRole",
     "tlsHost": "my-postgres-server.example.com",
     "caCertificate": "-----BEGIN CERTIFICATE-----\n...",
     "disableTls": false,
@@ -39101,6 +40511,25 @@ Accepted only for organizations enrolled in the private preview, and only when t
         "sourceSchemaName": "public",
         "sourceTable": "users",
         "targetTable": "public_users",
+        "tableEngine": "ReplacingMergeTree",
+        "partitionKey": "id",
+        "partitionByExpr": "toYYYYMM(created_at)"
+      }
+    ],
+    "tableMappingsToResync": [
+      {
+        "sourceSchemaName": "public",
+        "sourceTable": "users",
+        "targetTable": "public_users",
+        "excludedColumns": [
+          "internal_id",
+          "temp_data"
+        ],
+        "useCustomSortingKey": false,
+        "sortingKeys": [
+          "created_at_date",
+          "event_id"
+        ],
         "tableEngine": "ReplacingMergeTree",
         "partitionKey": "id",
         "partitionByExpr": "toYYYYMM(created_at)"
@@ -39150,6 +40579,25 @@ Accepted only for organizations enrolled in the private preview, and only when t
         "sourceSchemaName": "my_database",
         "sourceTable": "users",
         "targetTable": "my_database_users",
+        "tableEngine": "ReplacingMergeTree",
+        "partitionKey": "id",
+        "partitionByExpr": "toYYYYMM(created_at)"
+      }
+    ],
+    "tableMappingsToResync": [
+      {
+        "sourceSchemaName": "my_database",
+        "sourceTable": "users",
+        "targetTable": "my_database_users",
+        "excludedColumns": [
+          "internal_id",
+          "temp_data"
+        ],
+        "useCustomSortingKey": false,
+        "sortingKeys": [
+          "created_at_date",
+          "event_id"
+        ],
         "tableEngine": "ReplacingMergeTree",
         "partitionKey": "id",
         "partitionByExpr": "toYYYYMM(created_at)"
@@ -39206,6 +40654,36 @@ Accepted only for organizations enrolled in the private preview, and only when t
         "sourceCollection": "users",
         "targetTable": "mydb_users",
         "tableEngine": "ReplacingMergeTree"
+      }
+    ],
+    "tableMappingsToResync": [
+      {
+        "sourceDatabaseName": "mydb",
+        "sourceCollection": "users",
+        "targetTable": "mydb_users",
+        "tableEngine": "ReplacingMergeTree",
+        "structuredIngestion": {
+          "enabled": true,
+          "dropUnexpectedValues": false,
+          "columns": [
+            {
+              "name": "amount",
+              "type": "Float64"
+            }
+          ],
+          "excludedColumns": [
+            "internal_notes"
+          ],
+          "sortingKeys": [
+            "_id",
+            "created_at"
+          ],
+          "partitionByExpr": "toYYYYMM(created_at)",
+          "reinferColumns": false
+        },
+        "mongoConfig": {
+          "persistDeletedDocuments": false
+        }
       }
     ]
   },
@@ -39572,7 +41050,7 @@ Source-specific schema discovery metadata.
 ```json
 {
   "id": "string",
-  "createdAt": "1970-01-01T00:00:00Z",
+  "createdAt": "2026-03-26T20:51:16Z",
   "type": "service_create",
   "actorType": "user",
   "actorId": "string",
@@ -39605,7 +41083,7 @@ Source-specific schema discovery metadata.
 |---|---|---|---|---|
 |id|string|false|none|Unique activity ID.|
 |createdAt|string(date-time)|false|none|Timestamp of the activity. ISO-8601.|
-|type|string|false|none|Type of the activity. One of 'create_organization', 'delete_organization', 'organization_update_name', 'transfer_service_in', 'transfer_service_out', 'save_payment_method', 'marketplace_subscription', 'migrate_marketplace_billing_details_in', 'migrate_marketplace_billing_details_out', 'organization_update_tier', 'organization_invite_create', 'organization_invite_delete', 'organization_member_join', 'organization_member_add', 'organization_member_leave', 'organization_member_delete', 'organization_member_update_role', 'organization_member_update_roles', 'organization_member_update_mfa_method', 'organization_saml_connection_create', 'organization_saml_connection_update', 'user_login', 'user_login_failed', 'user_logout', 'key_create', 'key_delete', 'openapi_key_update', 'service_create', 'service_start', 'service_stop', 'service_awaken', 'service_idle', 'service_running', 'service_partially_running', 'service_delete', 'service_update_name', 'service_update_ip_access_list', 'service_update_autoscaling_memory', 'service_update_autoscaling_idling', 'service_update_password', 'service_update_autoscaling_replicas', 'service_update_max_allowable_replicas', 'service_update_backup_configuration', 'service_restore_backup', 'service_update_release_channel', 'service_update_gpt_usage_consent', 'service_update_private_endpoints', 'service_import_to_organization', 'service_export_from_organization', 'service_maintenance_start', 'service_maintenance_end', 'service_update_core_dump', 'service_update_deletion_protection', 'service_update_autoscaling_schedule', 'service_update_query_endpoints', 'service_update_direct_connection', 'service_update_sql_console_jwt_auth', 'service_update_snapshot_configuration', 'service_update_collector_ip_access_list', 'service_update_mysql_interface', 'service_update_upgrade_window', 'service_delete_upgrade_window', 'service_trigger_failover', 'service_trigger_recovery', 'service_mcp_enabled', 'service_mcp_disabled', 'service_upgrade', 'service_scaled_down_for_tier_change', 'service_encryption_key_check_failed', 'service_encryption_key_rotation_failed', 'service_encryption_key_rotated', 'service_stop_encryption_key_inaccessible', 'service_restart_encryption_key_rotation', 'backup_delete', 'backup_bucket_create', 'backup_bucket_update', 'backup_bucket_delete', 'backup_bucket_archive', 'warehouse_update_name', 'warehouse_update_release_channel', 'role_create', 'role_update', 'role_delete', 'role_resources_delete', 'organization_member_remove_roles', 'scim_user_profile_update', 'scim_group_create', 'scim_group_update', 'scim_group_delete', 'organization_saml_connection_delete', 'organization_update_saml_query_ownership_migration', 'organization_approved_domain_verify', 'organization_approved_domain_update', 'organization_approved_domain_delete', 'organization_approved_domain_auto_join', 'organization_approved_domain_auto_invite', 'datadog_integration_create', 'datadog_integration_delete', 'organization_update_spend_alert', 'organization_update_core_dumps', 'organization_update_ai_support', 'organization_update_ai_data_sharing', 'organization_update_private_endpoints', 'organization_update_pci_compliance', 'organization_update_hipaa_status', 'organization_security_contact_add', 'organization_security_contact_remove', 'organization_security_contact_replace', 'organization_update_public_preview', 'byoc_infrastructure_update_customer_authorized_access', 'transfer_credits_in', 'transfer_credits_out', 'promo_code_claim', 'schema_advisor_seed', 'schema_advisor_generate_plan', 'schema_advisor_approve_plan', 'schema_advisor_start_deployment', 'schema_advisor_start_benchmark', 'schema_advisor_run_benchmark', 'schema_advisor_start_promotion', 'schema_advisor_exchange_tables', 'schema_advisor_drop_sandbox', 'udf_create', 'udf_update', 'udf_delete', 'udf_version_create', 'udf_version_delete', 'udf_attach', 'udf_detach', 'udf_update_services', 'udf_redeploy', 'udf_rebuild', 'postgres_action'. New values may be added; treat unknown values as valid.|
+|type|string|false|none|Type of the activity. One of 'create_organization', 'delete_organization', 'organization_update_name', 'transfer_service_in', 'transfer_service_out', 'save_payment_method', 'marketplace_subscription', 'migrate_marketplace_billing_details_in', 'migrate_marketplace_billing_details_out', 'organization_update_tier', 'organization_invite_create', 'organization_invite_delete', 'organization_member_join', 'organization_member_add', 'organization_member_leave', 'organization_member_delete', 'organization_member_update_role', 'organization_member_update_roles', 'organization_member_update_mfa_method', 'organization_saml_connection_create', 'organization_saml_connection_update', 'user_login', 'user_login_failed', 'user_logout', 'key_create', 'key_delete', 'openapi_key_update', 'service_create', 'service_start', 'service_stop', 'service_awaken', 'service_idle', 'service_running', 'service_partially_running', 'service_delete', 'service_update_name', 'service_update_ip_access_list', 'service_update_autoscaling_memory', 'service_update_autoscaling_idling', 'service_update_password', 'service_update_autoscaling_replicas', 'service_update_max_allowable_replicas', 'service_update_backup_configuration', 'service_restore_backup', 'service_update_release_channel', 'service_update_gpt_usage_consent', 'service_update_private_endpoints', 'service_import_to_organization', 'service_export_from_organization', 'service_maintenance_start', 'service_maintenance_end', 'service_update_core_dump', 'service_update_deletion_protection', 'service_update_autoscaling_schedule', 'service_update_query_endpoints', 'service_update_direct_connection', 'service_update_sql_console_jwt_auth', 'service_update_snapshot_configuration', 'service_update_collector_ip_access_list', 'service_update_mysql_interface', 'service_update_upgrade_window', 'service_delete_upgrade_window', 'service_trigger_failover', 'service_trigger_recovery', 'service_mcp_enabled', 'service_mcp_disabled', 'service_upgrade', 'service_scaled_down_for_tier_change', 'service_encryption_key_check_failed', 'service_encryption_key_rotation_failed', 'service_encryption_key_rotated', 'service_stop_encryption_key_inaccessible', 'service_restart_encryption_key_rotation', 'backup_delete', 'backup_bucket_create', 'backup_bucket_update', 'backup_bucket_delete', 'backup_bucket_archive', 'warehouse_update_name', 'warehouse_update_release_channel', 'role_create', 'role_update', 'role_delete', 'role_resources_delete', 'organization_member_remove_roles', 'scim_user_profile_update', 'scim_group_create', 'scim_group_update', 'scim_group_delete', 'organization_saml_connection_delete', 'organization_update_saml_query_ownership_migration', 'organization_approved_domain_verify', 'organization_approved_domain_update', 'organization_approved_domain_delete', 'organization_approved_domain_auto_join', 'organization_approved_domain_auto_invite', 'datadog_integration_create', 'datadog_integration_delete', 'organization_update_spend_alert', 'organization_update_core_dumps', 'organization_update_ai_support', 'organization_update_ai_data_sharing', 'organization_update_private_endpoints', 'organization_update_pci_compliance', 'organization_update_hipaa_status', 'organization_security_contact_add', 'organization_security_contact_remove', 'organization_security_contact_replace', 'organization_update_public_preview', 'byoc_infrastructure_update_customer_authorized_access', 'transfer_credits_in', 'transfer_credits_out', 'promo_code_claim', 'schema_advisor_seed', 'schema_advisor_generate_plan', 'schema_advisor_approve_plan', 'schema_advisor_start_deployment', 'schema_advisor_start_benchmark', 'schema_advisor_run_benchmark', 'schema_advisor_start_promotion', 'schema_advisor_exchange_tables', 'schema_advisor_drop_sandbox', 'udf_create', 'udf_update', 'udf_delete', 'udf_version_create', 'udf_version_delete', 'udf_attach', 'udf_detach', 'udf_update_services', 'udf_redeploy', 'udf_rebuild', 'claude_billing_link', 'claude_billing_unlink', 'postgres_action'. New values may be added; treat unknown values as valid.|
 |actorType|string|false|none|Type of the actor: 'user', 'support', 'system', 'api'.|
 |actorId|string|false|none|Unique actor ID.|
 |actorDetails|string|false|none|Additional information about the actor.|
@@ -39850,31 +41328,6 @@ Source-specific schema discovery metadata.
 |Property|Value|
 |---|---|
 |bucketProvider|AZURE|
-
-<h2 id="tocS_BackupBucketProperties">BackupBucketProperties</h2>
-<!-- backwards compatibility -->
-<a id="schemabackupbucketproperties"></a>
-<a id="schema_BackupBucketProperties"></a>
-<a id="tocSbackupbucketproperties"></a>
-<a id="tocsbackupbucketproperties"></a>
-
-```json
-{
-  "bucketProvider": "AWS",
-  "bucketPath": "string",
-  "iamRoleArn": "string",
-  "iamRoleSessionName": "string",
-  "iamRoleExternalId": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*oneOf*|[AwsBackupBucketProperties](#schemaawsbackupbucketproperties)|false|none|none|
-|*oneOf*|[GcpBackupBucketProperties](#schemagcpbackupbucketproperties)|false|none|none|
-|*oneOf*|[AzureBackupBucketProperties](#schemaazurebackupbucketproperties)|false|none|none|
 
 <h2 id="tocS_AwsBackupBucketPostRequestV1">AwsBackupBucketPostRequestV1</h2>
 <!-- backwards compatibility -->
@@ -40147,8 +41600,8 @@ Source-specific schema discovery metadata.
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "status": "done",
   "serviceId": "string",
-  "startedAt": "1970-01-01T00:00:00Z",
-  "finishedAt": "1970-01-01T00:00:00Z",
+  "startedAt": "2026-03-26T20:51:16Z",
+  "finishedAt": "2026-03-26T21:04:52Z",
   "sizeInBytes": 0,
   "durationInSeconds": 0,
   "type": "full",
@@ -40200,8 +41653,8 @@ Source-specific schema discovery metadata.
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "status": "done",
   "serviceId": "string",
-  "startedAt": "1970-01-01T00:00:00Z",
-  "finishedAt": "1970-01-01T00:00:00Z",
+  "startedAt": "2026-03-26T20:51:16Z",
+  "finishedAt": "2026-03-26T21:04:52Z",
   "sizeInBytes": 0,
   "durationInSeconds": 0,
   "type": "full",
@@ -44232,6 +45685,260 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |thresholdType|not_equal|
 |thresholdType|between|
 |thresholdType|not_between|
+
+<h2 id="tocS_ClickStackAppManifestQuery">ClickStackAppManifestQuery</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackappmanifestquery"></a>
+<a id="schema_ClickStackAppManifestQuery"></a>
+<a id="tocSclickstackappmanifestquery"></a>
+<a id="tocsclickstackappmanifestquery"></a>
+
+```json
+{
+  "title": "Error rate over time",
+  "line": 12,
+  "query": "SELECT count() FROM otel_logs WHERE SeverityText = 'error'",
+  "unresolved": true,
+  "sourceId": "507f1f77bcf86cd799439012",
+  "connectionId": "507f1f77bcf86cd799439013"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|title|string|false|none|The call's `title` option, when it is a string literal|
+|line|integer|false|none|Line of the call in the code|
+|query|string|true|none|The SQL as written; `${...}` marks parts built at run time|
+|unresolved|boolean|false|none|Set when the SQL argument isn't a literal or a constant in the file, so `query` is only the expression's source text. Allowed values: true.|
+|sourceId|string|false|none|Id of the source it runs against, or `${expression}` when not a literal|
+|connectionId|string|false|none|Id of the connection it runs against, when not using a source|
+
+<h2 id="tocS_ClickStackAppManifest">ClickStackAppManifest</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackappmanifest"></a>
+<a id="schema_ClickStackAppManifest"></a>
+<a id="tocSclickstackappmanifest"></a>
+<a id="tocsclickstackappmanifest"></a>
+
+```json
+{
+  "purpose": "Shows checkout errors for on-call engineers.",
+  "requests": [
+    "string"
+  ],
+  "queries": [
+    {
+      "title": "Error rate over time",
+      "line": 12,
+      "query": "SELECT count() FROM otel_logs WHERE SeverityText = 'error'",
+      "unresolved": true,
+      "sourceId": "507f1f77bcf86cd799439012",
+      "connectionId": "507f1f77bcf86cd799439013"
+    }
+  ],
+  "runtimeVersion": 0,
+  "builtAt": "2026-06-15T10:30:00.000Z"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|purpose|string|true|none|Same as the app's `purpose`|
+|requests|[string]|true|none|What users asked for in the app builder, oldest first. Empty for versions saved through this API.|
+|queries|[[ClickStackAppManifestQuery](#schemaclickstackappmanifestquery)]|true|none|The queries the code runs|
+|runtimeVersion|integer|true|none|App runtime version the version was built for|
+|builtAt|string(date-time)|true|none|When the version was built|
+
+<h2 id="tocS_ClickStackAppInput">ClickStackAppInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackappinput"></a>
+<a id="schema_ClickStackAppInput"></a>
+<a id="tocSclickstackappinput"></a>
+<a id="tocsclickstackappinput"></a>
+
+```json
+{
+  "name": "Checkout health",
+  "isShared": true,
+  "code": "export default function App() { return <div>Hello</div>; }",
+  "purpose": "Shows checkout errors for on-call engineers."
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|App name. Must not be blank or start or end with whitespace.|
+|isShared|boolean|false|none|Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it.|
+|code|string|true|none|The app's TSX source. It must default-export a React component and import only modules the app runtime provides.|
+|purpose|string|false|none|What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder.|
+
+<h2 id="tocS_ClickStackAppUpdateInput">ClickStackAppUpdateInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackappupdateinput"></a>
+<a id="schema_ClickStackAppUpdateInput"></a>
+<a id="tocSclickstackappupdateinput"></a>
+<a id="tocsclickstackappupdateinput"></a>
+
+```json
+{
+  "name": "Checkout health",
+  "isShared": true,
+  "code": "export default function App() { return <div>Hello</div>; }",
+  "purpose": "Shows checkout errors for on-call engineers."
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|App name. Must not be blank or start or end with whitespace.|
+|isShared|boolean|true|none|Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it.|
+|code|string|true|none|The app's TSX source. It must default-export a React component and import only modules the app runtime provides.|
+|purpose|string|false|none|What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder.|
+
+<h2 id="tocS_ClickStackAppListItem">ClickStackAppListItem</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackapplistitem"></a>
+<a id="schema_ClickStackAppListItem"></a>
+<a id="tocSclickstackapplistitem"></a>
+<a id="tocsclickstackapplistitem"></a>
+
+```json
+{
+  "id": "507f1f77bcf86cd799439011",
+  "name": "Checkout health",
+  "isShared": true,
+  "versionId": "507f1f77bcf86cd799439014",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-06-15T10:30:00.000Z"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|App ID|
+|name|string|true|none|App name|
+|isShared|boolean|true|none|Whether the whole team can see and edit the app|
+|versionId|string \| null|true|none|Id of the current version. Changes whenever code or purpose changes.|
+|createdAt|string(date-time)|true|none|Creation timestamp|
+|updatedAt|string(date-time)|true|none|Last update timestamp|
+
+<h2 id="tocS_ClickStackApp">ClickStackApp</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackapp"></a>
+<a id="schema_ClickStackApp"></a>
+<a id="tocSclickstackapp"></a>
+<a id="tocsclickstackapp"></a>
+
+```json
+{
+  "id": "507f1f77bcf86cd799439011",
+  "name": "Checkout health",
+  "isShared": true,
+  "versionId": "507f1f77bcf86cd799439014",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-06-15T10:30:00.000Z",
+  "code": "string",
+  "purpose": "string",
+  "manifest": {
+    "purpose": "Shows checkout errors for on-call engineers.",
+    "requests": [
+      "string"
+    ],
+    "queries": [
+      {
+        "title": "Error rate over time",
+        "line": 12,
+        "query": "SELECT count() FROM otel_logs WHERE SeverityText = 'error'",
+        "unresolved": true,
+        "sourceId": "507f1f77bcf86cd799439012",
+        "connectionId": "507f1f77bcf86cd799439013"
+      }
+    ],
+    "runtimeVersion": 0,
+    "builtAt": "2026-06-15T10:30:00.000Z"
+  },
+  "canChangeIsShared": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|App ID|
+|name|string|true|none|App name|
+|isShared|boolean|true|none|Whether the whole team can see and edit the app|
+|versionId|string \| null|true|none|Id of the current version. Changes whenever code or purpose changes.|
+|createdAt|string(date-time)|true|none|Creation timestamp|
+|updatedAt|string(date-time)|true|none|Last update timestamp|
+|code|string \| null|true|none|The current version's TSX source. Null if the app has no version yet.|
+|purpose|string \| null|true|none|The current version's purpose. Null if the app has no version yet.|
+|manifest|[ClickStackAppManifest](#schemaclickstackappmanifest) \| null|true|none|none|
+|canChangeIsShared|boolean|true|none|Whether the caller may change `isShared`: true only for the app's creator. An Update App that changes `isShared` when this is false is rejected with 403.|
+
+<h2 id="tocS_ClickStackAppValidateResponseErrorsItem">ClickStackAppValidateResponseErrorsItem</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackappvalidateresponseerrorsitem"></a>
+<a id="schema_ClickStackAppValidateResponseErrorsItem"></a>
+<a id="tocSclickstackappvalidateresponseerrorsitem"></a>
+<a id="tocsclickstackappvalidateresponseerrorsitem"></a>
+
+```json
+{
+  "path": "string",
+  "message": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|path|string|true|none|Dot-separated field path, or empty string for top-level errors.|
+|message|string|true|none|Human-readable description of the validation error.|
+
+<h2 id="tocS_ClickStackAppValidateResponse">ClickStackAppValidateResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackappvalidateresponse"></a>
+<a id="schema_ClickStackAppValidateResponse"></a>
+<a id="tocSclickstackappvalidateresponse"></a>
+<a id="tocsclickstackappvalidateresponse"></a>
+
+```json
+{
+  "valid": true,
+  "errors": [
+    {
+      "path": "string",
+      "message": "string"
+    }
+  ],
+  "normalized": {
+    "name": "Checkout health",
+    "isShared": true,
+    "code": "export default function App() { return <div>Hello</div>; }",
+    "purpose": "Shows checkout errors for on-call engineers."
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|valid|boolean|true|none|True when the body passes all validation rules and the code compiles.|
+|errors|[[ClickStackAppValidateResponseErrorsItem](#schemaclickstackappvalidateresponseerrorsitem)]|true|none|Validation errors. Empty when valid is true.|
+|normalized|[ClickStackAppInput](#schemaclickstackappinput) \| null|true|none|none|
 
 <h2 id="tocS_ClickStackSqlSavedFilterValue">ClickStackSqlSavedFilterValue</h2>
 <!-- backwards compatibility -->
@@ -49731,9 +51438,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 {
   "userId": "string",
   "name": "string",
-  "email": "user@example.com",
+  "email": "jane.doe@example.com",
   "role": "admin",
-  "joinedAt": "1970-01-01T00:00:00Z",
+  "joinedAt": "2026-03-26T20:51:16Z",
   "assignedRoles": [
     {
       "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -49773,9 +51480,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 {
   "role": "admin",
   "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "email": "user@example.com",
-  "createdAt": "1970-01-01T00:00:00Z",
-  "expireAt": "1970-01-01T00:00:00Z",
+  "email": "jane.doe@example.com",
+  "createdAt": "2026-03-26T20:51:16Z",
+  "expireAt": "2026-04-02T20:51:16Z",
   "assignedRoles": [
     {
       "roleId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -49804,1781 +51511,6 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |role|admin|
 |role|developer|
 
-<h2 id="tocS_License">License</h2>
-<!-- backwards compatibility -->
-<a id="schemalicense"></a>
-<a id="schema_License"></a>
-<a id="tocSlicense"></a>
-<a id="tocslicense"></a>
-
-```json
-{
-  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "expiration": "1970-01-01T00:00:00Z",
-  "memory": "string",
-  "environmentFingerprint": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|string(uuid)|false|none|Unique license ID.|
-|name|string|false|none|User-provided name for the license.|
-|expiration|string(date-time)|false|none|Expiration timestamp, inherited from the organization's licensing terms. Absent when the organization has no licensing terms configured. ISO-8601.|
-|memory|string|false|none|Memory reserved for license.|
-|environmentFingerprint|string|false|none|Environment fingerprint generated by private infrastructure.|
-
-<h2 id="tocS_ScimEnterpriseManager">ScimEnterpriseManager</h2>
-<!-- backwards compatibility -->
-<a id="schemascimenterprisemanager"></a>
-<a id="schema_ScimEnterpriseManager"></a>
-<a id="tocSscimenterprisemanager"></a>
-<a id="tocsscimenterprisemanager"></a>
-
-```json
-{
-  "value": "string",
-  "displayName": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|The id of the SCIM resource representing the user's manager.|
-|displayName|string|false|none|The displayName of the user's manager.|
-
-<h2 id="tocS_ScimEnterpriseUser">ScimEnterpriseUser</h2>
-<!-- backwards compatibility -->
-<a id="schemascimenterpriseuser"></a>
-<a id="schema_ScimEnterpriseUser"></a>
-<a id="tocSscimenterpriseuser"></a>
-<a id="tocsscimenterpriseuser"></a>
-
-```json
-{
-  "employeeNumber": "string",
-  "costCenter": "string",
-  "organization": "string",
-  "division": "string",
-  "department": "string",
-  "manager": {
-    "value": "string",
-    "displayName": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|employeeNumber|string|false|none|Numeric or alphanumeric identifier assigned to a person, typically based on order of hire or association with an organization.|
-|costCenter|string|false|none|Identifies the name of a cost center.|
-|organization|string|false|none|Identifies the name of an organization.|
-|division|string|false|none|Identifies the name of a division.|
-|department|string|false|none|Identifies the name of a department.|
-|manager|[ScimEnterpriseManager](#schemascimenterprisemanager)|false|none|none|
-
-<h2 id="tocS_ScimUserName">ScimUserName</h2>
-<!-- backwards compatibility -->
-<a id="schemascimusername"></a>
-<a id="schema_ScimUserName"></a>
-<a id="tocSscimusername"></a>
-<a id="tocsscimusername"></a>
-
-```json
-{
-  "formatted": "string",
-  "familyName": "string",
-  "givenName": "string",
-  "middleName": "string",
-  "honorificPrefix": "string",
-  "honorificSuffix": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|formatted|string|false|none|The full name, including all middle names, titles, and suffixes.|
-|familyName|string|false|none|The family name of the User.|
-|givenName|string|false|none|The given name of the User.|
-|middleName|string|false|none|The middle name(s) of the User.|
-|honorificPrefix|string|false|none|The honorific prefix(es) of the User, or title in some cultures.|
-|honorificSuffix|string|false|none|The honorific suffix(es) of the User.|
-
-<h2 id="tocS_ScimUserEmail">ScimUserEmail</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuseremail"></a>
-<a id="schema_ScimUserEmail"></a>
-<a id="tocSscimuseremail"></a>
-<a id="tocsscimuseremail"></a>
-
-```json
-{
-  "value": "user@example.com",
-  "type": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string(email)|true|none|Email address value.|
-|type|string|false|none|Type of email (e.g., "work", "home").|
-|primary|boolean|false|none|A Boolean value indicating the primary email address.|
-
-<h2 id="tocS_ScimUserMeta">ScimUserMeta</h2>
-<!-- backwards compatibility -->
-<a id="schemascimusermeta"></a>
-<a id="schema_ScimUserMeta"></a>
-<a id="tocSscimusermeta"></a>
-<a id="tocsscimusermeta"></a>
-
-```json
-{
-  "resourceType": "string",
-  "created": "1970-01-01T00:00:00Z",
-  "lastModified": "1970-01-01T00:00:00Z",
-  "location": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|resourceType|string|true|none|The name of the resource type of the resource.|
-|created|string(date-time)|true|none|The DateTime the Resource was added to the Service Provider.|
-|lastModified|string(date-time)|true|none|The most recent DateTime the details of this Resource were updated.|
-|location|string|false|none|The URI of the resource being returned.|
-
-<h2 id="tocS_ScimUserGroup">ScimUserGroup</h2>
-<!-- backwards compatibility -->
-<a id="schemascimusergroup"></a>
-<a id="schema_ScimUserGroup"></a>
-<a id="tocSscimusergroup"></a>
-<a id="tocsscimusergroup"></a>
-
-```json
-{
-  "value": "string",
-  "display": "string",
-  "type": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|The identifier of the group.|
-|display|string|false|none|A human-readable name for the group.|
-|type|string|false|none|A label indicating the attribute's function (e.g., "direct" or "indirect").|
-
-<h2 id="tocS_ScimUserRole">ScimUserRole</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuserrole"></a>
-<a id="schema_ScimUserRole"></a>
-<a id="tocSscimuserrole"></a>
-<a id="tocsscimuserrole"></a>
-
-```json
-{
-  "value": "string",
-  "display": "string",
-  "type": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|The value of a role; a string or label representing a collection of entitlements. No canonical types.|
-|display|string|false|none|A human-readable name, primarily used for display purposes.|
-|type|string|false|none|A label indicating the attribute's function.|
-|primary|boolean|false|none|A Boolean value indicating the primary or preferred role.|
-
-<h2 id="tocS_ScimUserEntitlement">ScimUserEntitlement</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuserentitlement"></a>
-<a id="schema_ScimUserEntitlement"></a>
-<a id="tocSscimuserentitlement"></a>
-<a id="tocsscimuserentitlement"></a>
-
-```json
-{
-  "value": "string",
-  "display": "string",
-  "type": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|The value of an entitlement.|
-|display|string|false|none|A human-readable name for the entitlement.|
-|type|string|false|none|A label indicating the attribute's function.|
-|primary|boolean|false|none|A Boolean value indicating the primary entitlement.|
-
-<h2 id="tocS_ScimUserPhoneNumber">ScimUserPhoneNumber</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuserphonenumber"></a>
-<a id="schema_ScimUserPhoneNumber"></a>
-<a id="tocSscimuserphonenumber"></a>
-<a id="tocsscimuserphonenumber"></a>
-
-```json
-{
-  "value": "string",
-  "type": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|Phone number value.|
-|type|string|false|none|Type of phone number (e.g., "work", "home", "mobile").|
-|primary|boolean|false|none|A Boolean value indicating the preferred phone number.|
-
-<h2 id="tocS_ScimUserIm">ScimUserIm</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuserim"></a>
-<a id="schema_ScimUserIm"></a>
-<a id="tocSscimuserim"></a>
-<a id="tocsscimuserim"></a>
-
-```json
-{
-  "value": "string",
-  "type": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|Instant messaging address.|
-|type|string|false|none|Type of IM address (e.g., "aim", "gtalk", "icq", "xmpp", "msn", "skype", "qq").|
-|primary|boolean|false|none|A Boolean value indicating the preferred IM address.|
-
-<h2 id="tocS_ScimUserPhoto">ScimUserPhoto</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuserphoto"></a>
-<a id="schema_ScimUserPhoto"></a>
-<a id="tocSscimuserphoto"></a>
-<a id="tocsscimuserphoto"></a>
-
-```json
-{
-  "value": "string",
-  "type": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|URL of a photo of the User.|
-|type|string|false|none|Type of photo (e.g., "photo", "thumbnail").|
-|primary|boolean|false|none|A Boolean value indicating the preferred photo.|
-
-<h2 id="tocS_ScimUserAddress">ScimUserAddress</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuseraddress"></a>
-<a id="schema_ScimUserAddress"></a>
-<a id="tocSscimuseraddress"></a>
-<a id="tocsscimuseraddress"></a>
-
-```json
-{
-  "formatted": "string",
-  "streetAddress": "string",
-  "locality": "string",
-  "region": "string",
-  "postalCode": "string",
-  "country": "string",
-  "type": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|formatted|string|false|none|The full mailing address, formatted for display or use with a mailing label.|
-|streetAddress|string|false|none|The full street address component.|
-|locality|string|false|none|The city or locality component.|
-|region|string|false|none|The state or region component.|
-|postalCode|string|false|none|The zip code or postal code component.|
-|country|string|false|none|The country name component.|
-|type|string|false|none|Type of address (e.g., "work", "home", "other").|
-|primary|boolean|false|none|A Boolean value indicating the preferred mailing address.|
-
-<h2 id="tocS_ScimX509Certificate">ScimX509Certificate</h2>
-<!-- backwards compatibility -->
-<a id="schemascimx509certificate"></a>
-<a id="schema_ScimX509Certificate"></a>
-<a id="tocSscimx509certificate"></a>
-<a id="tocsscimx509certificate"></a>
-
-```json
-{
-  "value": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|false|none|The value of a X.509 certificate.|
-
-<h2 id="tocS_ScimUser">ScimUser</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuser"></a>
-<a id="schema_ScimUser"></a>
-<a id="tocSscimuser"></a>
-<a id="tocsscimuser"></a>
-
-```json
-{
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:User"
-  ],
-  "id": "samlp|b7a3c2d1-4e5f-6a7b-8c9d-0e1f2a3b4c5d|user@example.com",
-  "externalId": "ext-user-001",
-  "userName": "user@example.com",
-  "name": {
-    "formatted": "string",
-    "familyName": "string",
-    "givenName": "string",
-    "middleName": "string",
-    "honorificPrefix": "string",
-    "honorificSuffix": "string"
-  },
-  "displayName": "string",
-  "nickName": "string",
-  "profileUrl": "string",
-  "title": "string",
-  "userType": "string",
-  "preferredLanguage": "string",
-  "locale": "string",
-  "timezone": "string",
-  "active": true,
-  "emails": [
-    {
-      "value": "user@example.com",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "phoneNumbers": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "ims": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "photos": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "addresses": [
-    {
-      "formatted": "string",
-      "streetAddress": "string",
-      "locality": "string",
-      "region": "string",
-      "postalCode": "string",
-      "country": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "groups": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string"
-    }
-  ],
-  "entitlements": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "roles": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "x509Certificates": [
-    {
-      "value": "string"
-    }
-  ],
-  "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
-    "employeeNumber": "string",
-    "costCenter": "string",
-    "organization": "string",
-    "division": "string",
-    "department": "string",
-    "manager": {
-      "value": "string",
-      "displayName": "string"
-    }
-  },
-  "meta": {
-    "resourceType": "string",
-    "created": "1970-01-01T00:00:00Z",
-    "lastModified": "1970-01-01T00:00:00Z",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schemas URIs. Should include "urn:ietf:params:scim:schemas:core:2.0:User".|
-|id|string|true|none|Unique identifier for the SCIM resource. Returned by the server.|
-|externalId|string|false|none|A String that is an identifier for the resource as defined by the provisioning client.|
-|userName|string|true|none|Unique identifier for the User, typically used by the user to directly authenticate to the service provider.|
-|name|[ScimUserName](#schemascimusername)|true|none|none|
-|displayName|string|false|none|The name of the User, suitable for display to end-users.|
-|nickName|string|false|none|The casual way to address the user in real life.|
-|profileUrl|string|false|none|A fully qualified URL pointing to a page representing the User's online profile.|
-|title|string|false|none|The User's title, such as "Vice President".|
-|userType|string|false|none|Identifies the relationship between the organization and the user.|
-|preferredLanguage|string|false|none|Indicates the User's preferred written or spoken language (e.g., "en-US").|
-|locale|string|false|none|Used to indicate the User's default location for localizing items such as currency, date time format, or numerical representations (e.g., "en-US").|
-|timezone|string|false|none|The User's time zone in the "Olson" time zone database format (e.g., "America/Los_Angeles").|
-|active|boolean|true|none|A Boolean value indicating the User's administrative status.|
-|emails|[[ScimUserEmail](#schemascimuseremail)]|true|none|Email addresses for the user.|
-|phoneNumbers|[[ScimUserPhoneNumber](#schemascimuserphonenumber)]|false|none|Phone numbers for the User.|
-|ims|[[ScimUserIm](#schemascimuserim)]|false|none|Instant messaging addresses for the User.|
-|photos|[[ScimUserPhoto](#schemascimuserphoto)]|false|none|URLs of photos of the User.|
-|addresses|[[ScimUserAddress](#schemascimuseraddress)]|false|none|Physical mailing addresses for the User.|
-|groups|[[ScimUserGroup](#schemascimusergroup)]|false|none|A list of groups to which the user belongs, either through direct membership, through nested groups, or dynamically calculated.|
-|entitlements|[[ScimUserEntitlement](#schemascimuserentitlement)]|false|none|A list of entitlements for the user that represent a thing the user has.|
-|roles|[[ScimUserRole](#schemascimuserrole)]|false|none|A list of roles for the user that collectively represent who the user is, e.g. "Student", "Faculty". No vocabulary or syntax is specified; role value is a string or label representing a collection of entitlements. RFC 7643.|
-|x509Certificates|[[ScimX509Certificate](#schemascimx509certificate)]|false|none|A list of certificates issued to the User.|
-|urn:ietf:params:scim:schemas:extension:enterprise:2.0:User|[ScimEnterpriseUser](#schemascimenterpriseuser)|false|none|none|
-|meta|[ScimUserMeta](#schemascimusermeta)|true|none|none|
-
-<h2 id="tocS_ScimUserPostRequest">ScimUserPostRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuserpostrequest"></a>
-<a id="schema_ScimUserPostRequest"></a>
-<a id="tocSscimuserpostrequest"></a>
-<a id="tocsscimuserpostrequest"></a>
-
-```json
-{
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:User"
-  ],
-  "id": "string",
-  "meta": {
-    "resourceType": "string",
-    "created": "1970-01-01T00:00:00Z",
-    "lastModified": "1970-01-01T00:00:00Z",
-    "location": "string"
-  },
-  "userName": "user@example.com",
-  "externalId": "ext-user-001",
-  "name": {
-    "formatted": "string",
-    "familyName": "string",
-    "givenName": "string",
-    "middleName": "string",
-    "honorificPrefix": "string",
-    "honorificSuffix": "string"
-  },
-  "displayName": "string",
-  "nickName": "string",
-  "profileUrl": "string",
-  "title": "string",
-  "userType": "string",
-  "preferredLanguage": "string",
-  "locale": "string",
-  "timezone": "string",
-  "active": true,
-  "password": "string",
-  "emails": [
-    {
-      "value": "user@example.com",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "phoneNumbers": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "ims": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "photos": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "addresses": [
-    {
-      "formatted": "string",
-      "streetAddress": "string",
-      "locality": "string",
-      "region": "string",
-      "postalCode": "string",
-      "country": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "groups": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string"
-    }
-  ],
-  "entitlements": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "roles": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "x509Certificates": [
-    {
-      "value": "string"
-    }
-  ],
-  "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
-    "employeeNumber": "string",
-    "costCenter": "string",
-    "organization": "string",
-    "division": "string",
-    "department": "string",
-    "manager": {
-      "value": "string",
-      "displayName": "string"
-    }
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schemas URIs. Should include "urn:ietf:params:scim:schemas:core:2.0:User".|
-|id|string|false|none|Server-assigned resource ID echoed back by the IdP. Ignored on write.|
-|meta|[ScimUserMeta](#schemascimusermeta)|false|none|none|
-|userName|string|true|none|Unique identifier for the User, typically used by the user to directly authenticate to the service provider.|
-|externalId|string|false|none|A String that is an identifier for the resource as defined by the provisioning client.|
-|name|[ScimUserName](#schemascimusername)|false|none|none|
-|displayName|string|false|none|The name of the User, suitable for display to end-users.|
-|nickName|string|false|none|The casual way to address the user in real life.|
-|profileUrl|string|false|none|A fully qualified URL pointing to a page representing the User's online profile.|
-|title|string|false|none|The User's title, such as "Vice President".|
-|userType|string|false|none|Identifies the relationship between the organization and the user.|
-|preferredLanguage|string|false|none|Indicates the User's preferred written or spoken language (e.g., "en-US").|
-|locale|string|false|none|Used to indicate the User's default location for localizing items such as currency, date time format, or numerical representations (e.g., "en-US").|
-|timezone|string|false|none|The User's time zone in the "Olson" time zone database format (e.g., "America/Los_Angeles").|
-|active|boolean|false|none|A Boolean value indicating the User's administrative status. Defaults to true if not specified.|
-|password|string|false|none|The User's cleartext password. Write-only; never returned in responses.|
-|emails|[[ScimUserEmail](#schemascimuseremail)]|true|none|Email addresses for the user.|
-|phoneNumbers|[[ScimUserPhoneNumber](#schemascimuserphonenumber)]|false|none|Phone numbers for the User.|
-|ims|[[ScimUserIm](#schemascimuserim)]|false|none|Instant messaging addresses for the User.|
-|photos|[[ScimUserPhoto](#schemascimuserphoto)]|false|none|URLs of photos of the User.|
-|addresses|[[ScimUserAddress](#schemascimuseraddress)]|false|none|Physical mailing addresses for the User.|
-|groups|[[ScimUserGroup](#schemascimusergroup)]|false|none|A list of groups to which the user belongs. Read-only; ignored on write. Membership is managed via the Groups endpoints.|
-|entitlements|[[ScimUserEntitlement](#schemascimuserentitlement)]|false|none|A list of entitlements for the user that represent a thing the user has.|
-|roles|[[ScimUserRole](#schemascimuserrole)]|false|none|A list of roles for the user. Read-only; ignored on write. Membership is managed via the Groups endpoints.|
-|x509Certificates|[[ScimX509Certificate](#schemascimx509certificate)]|false|none|A list of certificates issued to the User.|
-|urn:ietf:params:scim:schemas:extension:enterprise:2.0:User|[ScimEnterpriseUser](#schemascimenterpriseuser)|false|none|none|
-
-<h2 id="tocS_ScimListResponse">ScimListResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemascimlistresponse"></a>
-<a id="schema_ScimListResponse"></a>
-<a id="tocSscimlistresponse"></a>
-<a id="tocsscimlistresponse"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "totalResults": 0,
-  "startIndex": 0,
-  "itemsPerPage": 0,
-  "Resources": [
-    {
-      "schemas": [
-        "urn:ietf:params:scim:schemas:core:2.0:User"
-      ],
-      "id": "samlp|b7a3c2d1-4e5f-6a7b-8c9d-0e1f2a3b4c5d|user@example.com",
-      "externalId": "ext-user-001",
-      "userName": "user@example.com",
-      "name": {
-        "formatted": "string",
-        "familyName": "string",
-        "givenName": "string",
-        "middleName": "string",
-        "honorificPrefix": "string",
-        "honorificSuffix": "string"
-      },
-      "displayName": "string",
-      "nickName": "string",
-      "profileUrl": "string",
-      "title": "string",
-      "userType": "string",
-      "preferredLanguage": "string",
-      "locale": "string",
-      "timezone": "string",
-      "active": true,
-      "emails": [
-        {
-          "value": "user@example.com",
-          "type": "string",
-          "primary": true
-        }
-      ],
-      "phoneNumbers": [
-        {
-          "value": "string",
-          "type": "string",
-          "primary": true
-        }
-      ],
-      "ims": [
-        {
-          "value": "string",
-          "type": "string",
-          "primary": true
-        }
-      ],
-      "photos": [
-        {
-          "value": "string",
-          "type": "string",
-          "primary": true
-        }
-      ],
-      "addresses": [
-        {
-          "formatted": "string",
-          "streetAddress": "string",
-          "locality": "string",
-          "region": "string",
-          "postalCode": "string",
-          "country": "string",
-          "type": "string",
-          "primary": true
-        }
-      ],
-      "groups": [
-        {
-          "value": "string",
-          "display": "string",
-          "type": "string"
-        }
-      ],
-      "entitlements": [
-        {
-          "value": "string",
-          "display": "string",
-          "type": "string",
-          "primary": true
-        }
-      ],
-      "roles": [
-        {
-          "value": "string",
-          "display": "string",
-          "type": "string",
-          "primary": true
-        }
-      ],
-      "x509Certificates": [
-        {
-          "value": "string"
-        }
-      ],
-      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
-        "employeeNumber": "string",
-        "costCenter": "string",
-        "organization": "string",
-        "division": "string",
-        "department": "string",
-        "manager": {
-          "value": "string",
-          "displayName": "string"
-        }
-      },
-      "meta": {
-        "resourceType": "string",
-        "created": "1970-01-01T00:00:00Z",
-        "lastModified": "1970-01-01T00:00:00Z",
-        "location": "string"
-      }
-    }
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|Must be ["urn:ietf:params:scim:api:messages:2.0:ListResponse"].|
-|totalResults|integer|true|none|Total number of results matching the query.|
-|startIndex|integer|true|none|1-based index of the first result in the current set.|
-|itemsPerPage|integer|true|none|Number of resources returned in this response.|
-|Resources|[[ScimUser](#schemascimuser)]|true|none|Array of SCIM User resources.|
-
-<h2 id="tocS_ScimPatchOperation">ScimPatchOperation</h2>
-<!-- backwards compatibility -->
-<a id="schemascimpatchoperation"></a>
-<a id="schema_ScimPatchOperation"></a>
-<a id="tocSscimpatchoperation"></a>
-<a id="tocsscimpatchoperation"></a>
-
-```json
-{
-  "op": "replace",
-  "path": "string",
-  "value": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|op|string|true|none|The operation to perform.|
-|path|string|false|none|Target attribute path (e.g. "active", "userName").|
-|value|string|false|none|New value for the attribute.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|op|add|
-|op|replace|
-|op|remove|
-
-<h2 id="tocS_ScimPatchOp">ScimPatchOp</h2>
-<!-- backwards compatibility -->
-<a id="schemascimpatchop"></a>
-<a id="schema_ScimPatchOp"></a>
-<a id="tocSscimpatchop"></a>
-<a id="tocsscimpatchop"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "Operations": [
-    {
-      "op": "replace",
-      "path": "string",
-      "value": "string"
-    }
-  ],
-  "id": "string",
-  "meta": {
-    "resourceType": "string",
-    "created": "1970-01-01T00:00:00Z",
-    "lastModified": "1970-01-01T00:00:00Z",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|Must include "urn:ietf:params:scim:api:messages:2.0:PatchOp".|
-|Operations|[[ScimPatchOperation](#schemascimpatchoperation)]|true|none|List of PATCH operations to apply.|
-|id|string|false|none|Server-assigned resource ID echoed back by the IdP. Ignored on write.|
-|meta|[ScimUserMeta](#schemascimusermeta) \| [ScimGroupMeta](#schemascimgroupmeta)|false|none|Server-assigned metadata echoed back by the IdP. Ignored on write.|
-
-<h2 id="tocS_ScimUserPutRequest">ScimUserPutRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemascimuserputrequest"></a>
-<a id="schema_ScimUserPutRequest"></a>
-<a id="tocSscimuserputrequest"></a>
-<a id="tocsscimuserputrequest"></a>
-
-```json
-{
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:User"
-  ],
-  "id": "string",
-  "meta": {
-    "resourceType": "string",
-    "created": "1970-01-01T00:00:00Z",
-    "lastModified": "1970-01-01T00:00:00Z",
-    "location": "string"
-  },
-  "userName": "user@example.com",
-  "externalId": "ext-user-001",
-  "name": {
-    "formatted": "string",
-    "familyName": "string",
-    "givenName": "string",
-    "middleName": "string",
-    "honorificPrefix": "string",
-    "honorificSuffix": "string"
-  },
-  "displayName": "string",
-  "nickName": "string",
-  "profileUrl": "string",
-  "title": "string",
-  "userType": "string",
-  "preferredLanguage": "string",
-  "locale": "string",
-  "timezone": "string",
-  "active": true,
-  "password": "string",
-  "emails": [
-    {
-      "value": "user@example.com",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "phoneNumbers": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "ims": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "photos": [
-    {
-      "value": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "addresses": [
-    {
-      "formatted": "string",
-      "streetAddress": "string",
-      "locality": "string",
-      "region": "string",
-      "postalCode": "string",
-      "country": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "groups": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string"
-    }
-  ],
-  "entitlements": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "roles": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string",
-      "primary": true
-    }
-  ],
-  "x509Certificates": [
-    {
-      "value": "string"
-    }
-  ],
-  "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
-    "employeeNumber": "string",
-    "costCenter": "string",
-    "organization": "string",
-    "division": "string",
-    "department": "string",
-    "manager": {
-      "value": "string",
-      "displayName": "string"
-    }
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schemas URIs. Should include "urn:ietf:params:scim:schemas:core:2.0:User".|
-|id|string|false|none|Server-assigned resource ID echoed back by the IdP. Ignored on write.|
-|meta|[ScimUserMeta](#schemascimusermeta)|false|none|none|
-|userName|string|true|none|Unique identifier for the User, typically used by the user to directly authenticate to the service provider.|
-|externalId|string|false|none|A String that is an identifier for the resource as defined by the provisioning client.|
-|name|[ScimUserName](#schemascimusername)|false|none|none|
-|displayName|string|false|none|The name of the User, suitable for display to end-users.|
-|nickName|string|false|none|The casual way to address the user in real life.|
-|profileUrl|string|false|none|A fully qualified URL pointing to a page representing the User's online profile.|
-|title|string|false|none|The User's title, such as "Vice President".|
-|userType|string|false|none|Identifies the relationship between the organization and the user.|
-|preferredLanguage|string|false|none|Indicates the User's preferred written or spoken language (e.g., "en-US").|
-|locale|string|false|none|Used to indicate the User's default location for localizing items such as currency, date time format, or numerical representations (e.g., "en-US").|
-|timezone|string|false|none|The User's time zone in the "Olson" time zone database format (e.g., "America/Los_Angeles").|
-|active|boolean|false|none|A Boolean value indicating the User's administrative status. Defaults to true if not specified.|
-|password|string|false|none|The User's cleartext password. Write-only; never returned in responses.|
-|emails|[[ScimUserEmail](#schemascimuseremail)]|true|none|Email addresses for the user.|
-|phoneNumbers|[[ScimUserPhoneNumber](#schemascimuserphonenumber)]|false|none|Phone numbers for the User.|
-|ims|[[ScimUserIm](#schemascimuserim)]|false|none|Instant messaging addresses for the User.|
-|photos|[[ScimUserPhoto](#schemascimuserphoto)]|false|none|URLs of photos of the User.|
-|addresses|[[ScimUserAddress](#schemascimuseraddress)]|false|none|Physical mailing addresses for the User.|
-|groups|[[ScimUserGroup](#schemascimusergroup)]|false|none|A list of groups to which the user belongs. Read-only; ignored on write. Membership is managed via the Groups endpoints.|
-|entitlements|[[ScimUserEntitlement](#schemascimuserentitlement)]|false|none|A list of entitlements for the user that represent a thing the user has.|
-|roles|[[ScimUserRole](#schemascimuserrole)]|false|none|A list of roles for the user. Read-only; ignored on write. Membership is managed via the Groups endpoints.|
-|x509Certificates|[[ScimX509Certificate](#schemascimx509certificate)]|false|none|A list of certificates issued to the User.|
-|urn:ietf:params:scim:schemas:extension:enterprise:2.0:User|[ScimEnterpriseUser](#schemascimenterpriseuser)|false|none|none|
-
-<h2 id="tocS_ScimGroupMember">ScimGroupMember</h2>
-<!-- backwards compatibility -->
-<a id="schemascimgroupmember"></a>
-<a id="schema_ScimGroupMember"></a>
-<a id="tocSscimgroupmember"></a>
-<a id="tocsscimgroupmember"></a>
-
-```json
-{
-  "value": "string",
-  "display": "string",
-  "type": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|value|string|true|none|The identifier of the member (user ID).|
-|display|string|false|none|A human-readable name for the member.|
-|type|string|false|none|Indicates the type of resource, typically "User".|
-
-<h2 id="tocS_ScimGroupMeta">ScimGroupMeta</h2>
-<!-- backwards compatibility -->
-<a id="schemascimgroupmeta"></a>
-<a id="schema_ScimGroupMeta"></a>
-<a id="tocSscimgroupmeta"></a>
-<a id="tocsscimgroupmeta"></a>
-
-```json
-{
-  "resourceType": "string",
-  "created": "1970-01-01T00:00:00Z",
-  "lastModified": "1970-01-01T00:00:00Z",
-  "location": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|resourceType|string|true|none|Always "Group".|
-|created|string(date-time)|true|none|DateTime the Group was created.|
-|lastModified|string(date-time)|true|none|DateTime the Group was last modified.|
-|location|string|false|none|The URI of this Group resource.|
-
-<h2 id="tocS_ScimGroup">ScimGroup</h2>
-<!-- backwards compatibility -->
-<a id="schemascimgroup"></a>
-<a id="schema_ScimGroup"></a>
-<a id="tocSscimgroup"></a>
-<a id="tocsscimgroup"></a>
-
-```json
-{
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:Group"
-  ],
-  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "externalId": "string",
-  "displayName": "string",
-  "members": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string"
-    }
-  ],
-  "meta": {
-    "resourceType": "string",
-    "created": "1970-01-01T00:00:00Z",
-    "lastModified": "1970-01-01T00:00:00Z",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs. Must include "urn:ietf:params:scim:schemas:core:2.0:Group".|
-|id|string(uuid)|true|none|Unique identifier for this Group (corresponds to Role ID).|
-|externalId|string|false|none|Identifier for the resource as defined by the provisioning client.|
-|displayName|string|true|none|Human-readable name for the Group. Maps to Role name.|
-|members|[[ScimGroupMember](#schemascimgroupmember)]|false|none|Members of the Group.|
-|meta|[ScimGroupMeta](#schemascimgroupmeta)|true|none|none|
-
-<h2 id="tocS_ScimGroupPostRequest">ScimGroupPostRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemascimgrouppostrequest"></a>
-<a id="schema_ScimGroupPostRequest"></a>
-<a id="tocSscimgrouppostrequest"></a>
-<a id="tocsscimgrouppostrequest"></a>
-
-```json
-{
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:Group"
-  ],
-  "externalId": "string",
-  "displayName": "string",
-  "members": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string"
-    }
-  ],
-  "id": "string",
-  "meta": {
-    "resourceType": "string",
-    "created": "1970-01-01T00:00:00Z",
-    "lastModified": "1970-01-01T00:00:00Z",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs. Must include "urn:ietf:params:scim:schemas:core:2.0:Group".|
-|externalId|string|false|none|Identifier for the resource as defined by the provisioning client.|
-|displayName|string|true|none|Human-readable name for the Group. Maps to Role name.|
-|members|[[ScimGroupMember](#schemascimgroupmember)]|false|none|Members of the Group.|
-|id|string|false|none|Server-assigned resource ID echoed back by the IdP. Ignored on write.|
-|meta|[ScimGroupMeta](#schemascimgroupmeta)|false|none|none|
-
-<h2 id="tocS_ScimGroupPutRequest">ScimGroupPutRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemascimgroupputrequest"></a>
-<a id="schema_ScimGroupPutRequest"></a>
-<a id="tocSscimgroupputrequest"></a>
-<a id="tocsscimgroupputrequest"></a>
-
-```json
-{
-  "schemas": [
-    "urn:ietf:params:scim:schemas:core:2.0:Group"
-  ],
-  "externalId": "string",
-  "displayName": "string",
-  "members": [
-    {
-      "value": "string",
-      "display": "string",
-      "type": "string"
-    }
-  ],
-  "id": "string",
-  "meta": {
-    "resourceType": "string",
-    "created": "1970-01-01T00:00:00Z",
-    "lastModified": "1970-01-01T00:00:00Z",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs. Must include "urn:ietf:params:scim:schemas:core:2.0:Group".|
-|externalId|string|false|none|Identifier for the resource as defined by the provisioning client.|
-|displayName|string|true|none|Human-readable name for the Group. Maps to Role name.|
-|members|[[ScimGroupMember](#schemascimgroupmember)]|false|none|Members of the Group.|
-|id|string|false|none|Server-assigned resource ID echoed back by the IdP. Ignored on write.|
-|meta|[ScimGroupMeta](#schemascimgroupmeta)|false|none|none|
-
-<h2 id="tocS_ScimGroupListResponse">ScimGroupListResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemascimgrouplistresponse"></a>
-<a id="schema_ScimGroupListResponse"></a>
-<a id="tocSscimgrouplistresponse"></a>
-<a id="tocsscimgrouplistresponse"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "totalResults": 0,
-  "startIndex": 0,
-  "itemsPerPage": 0,
-  "Resources": [
-    {
-      "schemas": [
-        "urn:ietf:params:scim:schemas:core:2.0:Group"
-      ],
-      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-      "externalId": "string",
-      "displayName": "string",
-      "members": [
-        {
-          "value": "string",
-          "display": "string",
-          "type": "string"
-        }
-      ],
-      "meta": {
-        "resourceType": "string",
-        "created": "1970-01-01T00:00:00Z",
-        "lastModified": "1970-01-01T00:00:00Z",
-        "location": "string"
-      }
-    }
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|Must be ["urn:ietf:params:scim:api:messages:2.0:ListResponse"].|
-|totalResults|integer|true|none|Total number of Groups matching the query.|
-|startIndex|integer|true|none|1-based index of the first result in the current set.|
-|itemsPerPage|integer|true|none|Number of resources returned in this response.|
-|Resources|[[ScimGroup](#schemascimgroup)]|true|none|Array of SCIM Group resources.|
-
-<h2 id="tocS_ScimBooleanFeature">ScimBooleanFeature</h2>
-<!-- backwards compatibility -->
-<a id="schemascimbooleanfeature"></a>
-<a id="schema_ScimBooleanFeature"></a>
-<a id="tocSscimbooleanfeature"></a>
-<a id="tocsscimbooleanfeature"></a>
-
-```json
-{
-  "supported": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|supported|boolean|true|none|Whether the feature is supported.|
-
-<h2 id="tocS_ScimServiceProviderConfigPatch">ScimServiceProviderConfigPatch</h2>
-<!-- backwards compatibility -->
-<a id="schemascimserviceproviderconfigpatch"></a>
-<a id="schema_ScimServiceProviderConfigPatch"></a>
-<a id="tocSscimserviceproviderconfigpatch"></a>
-<a id="tocsscimserviceproviderconfigpatch"></a>
-
-```json
-{
-  "supported": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|supported|boolean|true|none|Whether PATCH is supported.|
-
-<h2 id="tocS_ScimServiceProviderConfigBulk">ScimServiceProviderConfigBulk</h2>
-<!-- backwards compatibility -->
-<a id="schemascimserviceproviderconfigbulk"></a>
-<a id="schema_ScimServiceProviderConfigBulk"></a>
-<a id="tocSscimserviceproviderconfigbulk"></a>
-<a id="tocsscimserviceproviderconfigbulk"></a>
-
-```json
-{
-  "supported": true,
-  "maxOperations": 0,
-  "maxPayloadSize": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|supported|boolean|true|none|Whether bulk operations are supported.|
-|maxOperations|integer|true|none|Maximum number of bulk operations per request.|
-|maxPayloadSize|integer|true|none|Maximum payload size for bulk requests in bytes.|
-
-<h2 id="tocS_ScimServiceProviderConfigFilter">ScimServiceProviderConfigFilter</h2>
-<!-- backwards compatibility -->
-<a id="schemascimserviceproviderconfigfilter"></a>
-<a id="schema_ScimServiceProviderConfigFilter"></a>
-<a id="tocSscimserviceproviderconfigfilter"></a>
-<a id="tocsscimserviceproviderconfigfilter"></a>
-
-```json
-{
-  "supported": true,
-  "maxResults": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|supported|boolean|true|none|Whether filter is supported.|
-|maxResults|integer|true|none|Maximum number of results per filter query.|
-
-<h2 id="tocS_ScimAuthenticationScheme">ScimAuthenticationScheme</h2>
-<!-- backwards compatibility -->
-<a id="schemascimauthenticationscheme"></a>
-<a id="schema_ScimAuthenticationScheme"></a>
-<a id="tocSscimauthenticationscheme"></a>
-<a id="tocsscimauthenticationscheme"></a>
-
-```json
-{
-  "type": "string",
-  "name": "string",
-  "description": "string",
-  "specUri": "string",
-  "primary": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|type|string|true|none|The authentication scheme type (e.g., "httpbasic", "oauthbearertoken").|
-|name|string|true|none|The common authentication scheme name.|
-|description|string|true|none|A description of the authentication scheme.|
-|specUri|string|false|none|An HTTP-addressable URL pointing to the scheme specification.|
-|primary|boolean|false|none|A Boolean value indicating the primary authentication scheme.|
-
-<h2 id="tocS_ScimServiceProviderConfigMeta">ScimServiceProviderConfigMeta</h2>
-<!-- backwards compatibility -->
-<a id="schemascimserviceproviderconfigmeta"></a>
-<a id="schema_ScimServiceProviderConfigMeta"></a>
-<a id="tocSscimserviceproviderconfigmeta"></a>
-<a id="tocsscimserviceproviderconfigmeta"></a>
-
-```json
-{
-  "resourceType": "string",
-  "location": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|resourceType|string|true|none|The resource type of this resource.|
-|location|string|true|none|The URI of this resource.|
-
-<h2 id="tocS_ScimServiceProviderConfig">ScimServiceProviderConfig</h2>
-<!-- backwards compatibility -->
-<a id="schemascimserviceproviderconfig"></a>
-<a id="schema_ScimServiceProviderConfig"></a>
-<a id="tocSscimserviceproviderconfig"></a>
-<a id="tocsscimserviceproviderconfig"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "documentationUri": "string",
-  "patch": {
-    "supported": true
-  },
-  "bulk": {
-    "supported": true,
-    "maxOperations": 0,
-    "maxPayloadSize": 0
-  },
-  "filter": {
-    "supported": true,
-    "maxResults": 0
-  },
-  "changePassword": {
-    "supported": true
-  },
-  "sort": {
-    "supported": true
-  },
-  "etag": {
-    "supported": true
-  },
-  "authenticationSchemes": [
-    {
-      "type": "string",
-      "name": "string",
-      "description": "string",
-      "specUri": "string",
-      "primary": true
-    }
-  ],
-  "meta": {
-    "resourceType": "string",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs.|
-|documentationUri|string|false|none|URI of the service documentation.|
-|patch|[ScimServiceProviderConfigPatch](#schemascimserviceproviderconfigpatch)|true|none|none|
-|bulk|[ScimServiceProviderConfigBulk](#schemascimserviceproviderconfigbulk)|true|none|none|
-|filter|[ScimServiceProviderConfigFilter](#schemascimserviceproviderconfigfilter)|true|none|none|
-|changePassword|[ScimBooleanFeature](#schemascimbooleanfeature)|true|none|none|
-|sort|[ScimBooleanFeature](#schemascimbooleanfeature)|true|none|none|
-|etag|[ScimBooleanFeature](#schemascimbooleanfeature)|true|none|none|
-|authenticationSchemes|[[ScimAuthenticationScheme](#schemascimauthenticationscheme)]|true|none|Supported authentication schemes.|
-|meta|[ScimServiceProviderConfigMeta](#schemascimserviceproviderconfigmeta)|true|none|none|
-
-<h2 id="tocS_ScimSchemaExtension">ScimSchemaExtension</h2>
-<!-- backwards compatibility -->
-<a id="schemascimschemaextension"></a>
-<a id="schema_ScimSchemaExtension"></a>
-<a id="tocSscimschemaextension"></a>
-<a id="tocsscimschemaextension"></a>
-
-```json
-{
-  "schema": "string",
-  "required": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schema|string|true|none|The URI of a schema extension.|
-|required|boolean|true|none|Whether the schema extension is required.|
-
-<h2 id="tocS_ScimResourceTypeMeta">ScimResourceTypeMeta</h2>
-<!-- backwards compatibility -->
-<a id="schemascimresourcetypemeta"></a>
-<a id="schema_ScimResourceTypeMeta"></a>
-<a id="tocSscimresourcetypemeta"></a>
-<a id="tocsscimresourcetypemeta"></a>
-
-```json
-{
-  "resourceType": "string",
-  "location": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|resourceType|string|true|none|The resource type.|
-|location|string|true|none|The URI of this resource.|
-
-<h2 id="tocS_ScimResourceType">ScimResourceType</h2>
-<!-- backwards compatibility -->
-<a id="schemascimresourcetype"></a>
-<a id="schema_ScimResourceType"></a>
-<a id="tocSscimresourcetype"></a>
-<a id="tocsscimresourcetype"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "id": "string",
-  "name": "string",
-  "endpoint": "string",
-  "description": "string",
-  "schema": "string",
-  "schemaExtensions": [
-    {
-      "schema": "string",
-      "required": true
-    }
-  ],
-  "meta": {
-    "resourceType": "string",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs.|
-|id|string|true|none|The resource type ID.|
-|name|string|true|none|The resource type name.|
-|endpoint|string|true|none|The endpoint path for this resource type.|
-|description|string|true|none|A description of the resource type.|
-|schema|string|true|none|The primary schema URI for this resource type.|
-|schemaExtensions|[[ScimSchemaExtension](#schemascimschemaextension)]|true|none|Optional schema extensions for this resource type.|
-|meta|[ScimResourceTypeMeta](#schemascimresourcetypemeta)|true|none|none|
-
-<h2 id="tocS_ScimResourceTypeListResponse">ScimResourceTypeListResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemascimresourcetypelistresponse"></a>
-<a id="schema_ScimResourceTypeListResponse"></a>
-<a id="tocSscimresourcetypelistresponse"></a>
-<a id="tocsscimresourcetypelistresponse"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "totalResults": 0,
-  "itemsPerPage": 0,
-  "startIndex": 0,
-  "Resources": [
-    {
-      "schemas": [
-        "string"
-      ],
-      "id": "string",
-      "name": "string",
-      "endpoint": "string",
-      "description": "string",
-      "schema": "string",
-      "schemaExtensions": [
-        {
-          "schema": "string",
-          "required": true
-        }
-      ],
-      "meta": {
-        "resourceType": "string",
-        "location": "string"
-      }
-    }
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs.|
-|totalResults|integer|true|none|Total number of resource types.|
-|itemsPerPage|integer|true|none|Number of resources per page.|
-|startIndex|integer|true|none|1-based start index.|
-|Resources|[[ScimResourceType](#schemascimresourcetype)]|true|none|Array of resource type definitions.|
-
-<h2 id="tocS_ScimSchemaMeta">ScimSchemaMeta</h2>
-<!-- backwards compatibility -->
-<a id="schemascimschemameta"></a>
-<a id="schema_ScimSchemaMeta"></a>
-<a id="tocSscimschemameta"></a>
-<a id="tocsscimschemameta"></a>
-
-```json
-{
-  "resourceType": "string",
-  "location": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|resourceType|string|true|none|The resource type.|
-|location|string|true|none|The URI of this schema.|
-
-<h2 id="tocS_ScimSchemaAttribute">ScimSchemaAttribute</h2>
-<!-- backwards compatibility -->
-<a id="schemascimschemaattribute"></a>
-<a id="schema_ScimSchemaAttribute"></a>
-<a id="tocSscimschemaattribute"></a>
-<a id="tocsscimschemaattribute"></a>
-
-```json
-{
-  "name": "string",
-  "type": "string",
-  "subAttributes": [
-    {
-      "name": "string",
-      "type": "string",
-      "subAttributes": [
-        {}
-      ],
-      "multiValued": true,
-      "description": "string",
-      "required": true,
-      "caseExact": true,
-      "mutability": "string",
-      "returned": "string",
-      "uniqueness": "string",
-      "referenceTypes": [
-        "string"
-      ],
-      "canonicalValues": [
-        "string"
-      ]
-    }
-  ],
-  "multiValued": true,
-  "description": "string",
-  "required": true,
-  "caseExact": true,
-  "mutability": "string",
-  "returned": "string",
-  "uniqueness": "string",
-  "referenceTypes": [
-    "string"
-  ],
-  "canonicalValues": [
-    "string"
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|The attribute name.|
-|type|string|true|none|The attribute type (e.g., "string", "boolean", "complex").|
-|subAttributes|[[ScimSchemaAttribute](#schemascimschemaattribute)]|false|none|Sub-attributes for complex attributes.|
-|multiValued|boolean|true|none|Whether the attribute can have multiple values.|
-|description|string|true|none|A human-readable description of the attribute.|
-|required|boolean|true|none|Whether the attribute is required.|
-|caseExact|boolean|false|none|Whether the string attribute is case sensitive.|
-|mutability|string|true|none|The circumstances under which the value of the attribute can be (re)defined.|
-|returned|string|true|none|The circumstances under which an attribute and associated values are returned.|
-|uniqueness|string|false|none|How the service provider enforces uniqueness of attribute values.|
-|referenceTypes|[string]|false|none|A multi-valued array of JSON strings.|
-|canonicalValues|[string]|false|none|A collection of suggested canonical values that MAY be used.|
-
-<h2 id="tocS_ScimSchema">ScimSchema</h2>
-<!-- backwards compatibility -->
-<a id="schemascimschema"></a>
-<a id="schema_ScimSchema"></a>
-<a id="tocSscimschema"></a>
-<a id="tocsscimschema"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "id": "string",
-  "name": "string",
-  "description": "string",
-  "attributes": [
-    {
-      "name": "string",
-      "type": "string",
-      "subAttributes": [
-        {}
-      ],
-      "multiValued": true,
-      "description": "string",
-      "required": true,
-      "caseExact": true,
-      "mutability": "string",
-      "returned": "string",
-      "uniqueness": "string",
-      "referenceTypes": [
-        "string"
-      ],
-      "canonicalValues": [
-        "string"
-      ]
-    }
-  ],
-  "meta": {
-    "resourceType": "string",
-    "location": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs.|
-|id|string|true|none|The unique URI of the schema.|
-|name|string|true|none|The schema name.|
-|description|string|true|none|A description of the schema.|
-|attributes|[[ScimSchemaAttribute](#schemascimschemaattribute)]|true|none|Service provider attributes comprising the schema.|
-|meta|[ScimSchemaMeta](#schemascimschemameta)|true|none|none|
-
-<h2 id="tocS_ScimSchemaListResponse">ScimSchemaListResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemascimschemalistresponse"></a>
-<a id="schema_ScimSchemaListResponse"></a>
-<a id="tocSscimschemalistresponse"></a>
-<a id="tocsscimschemalistresponse"></a>
-
-```json
-{
-  "schemas": [
-    "string"
-  ],
-  "totalResults": 0,
-  "itemsPerPage": 0,
-  "startIndex": 0,
-  "Resources": [
-    {
-      "schemas": [
-        "string"
-      ],
-      "id": "string",
-      "name": "string",
-      "description": "string",
-      "attributes": [
-        {
-          "name": "string",
-          "type": "string",
-          "subAttributes": [
-            {}
-          ],
-          "multiValued": true,
-          "description": "string",
-          "required": true,
-          "caseExact": true,
-          "mutability": "string",
-          "returned": "string",
-          "uniqueness": "string",
-          "referenceTypes": [
-            "string"
-          ],
-          "canonicalValues": [
-            "string"
-          ]
-        }
-      ],
-      "meta": {
-        "resourceType": "string",
-        "location": "string"
-      }
-    }
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|schemas|[string]|true|none|SCIM schema URIs.|
-|totalResults|integer|true|none|Total number of schemas.|
-|itemsPerPage|integer|true|none|Number of schemas per page.|
-|startIndex|integer|true|none|1-based start index.|
-|Resources|[[ScimSchema](#schemascimschema)]|true|none|Array of schema definitions.|
-
 <h2 id="tocS_ApiKey">ApiKey</h2>
 <!-- backwards compatibility -->
 <a id="schemaapikey"></a>
@@ -51602,9 +51534,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
     }
   ],
   "keySuffix": "string",
-  "createdAt": "1970-01-01T00:00:00Z",
-  "expireAt": "1970-01-01T00:00:00Z",
-  "usedAt": "1970-01-01T00:00:00Z",
+  "createdAt": "2026-03-26T20:51:16Z",
+  "expireAt": "2027-03-26T00:00:00Z",
+  "usedAt": "2026-03-26T21:04:52Z",
   "ipAccessList": [
     {
       "source": "string",
@@ -51672,10 +51604,10 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 ```json
 {
   "mode": "window",
-  "startTimestamp": "1970-01-01T00:00:00Z",
+  "startTimestamp": "2026-03-26T20:00:00Z",
   "durationSeconds": 14400,
   "allowed": true,
-  "windowEndTimestamp": "1970-01-01T00:00:00Z"
+  "windowEndTimestamp": "2026-03-26T22:00:00Z"
 }
 ```
 
@@ -51699,7 +51631,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 ```json
 {
   "mode": "window",
-  "startTimestamp": "1970-01-01T00:00:00Z",
+  "startTimestamp": "2026-03-26T20:00:00Z",
   "durationSeconds": 14400
 }
 ```
@@ -51744,7 +51676,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 {
   "actorType": "user",
   "userId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "email": "user@example.com",
+  "email": "jane.doe@example.com",
   "name": "string",
   "organizations": [
     {
@@ -51801,7 +51733,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 {
   "actorType": "user",
   "userId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "email": "user@example.com",
+  "email": "jane.doe@example.com",
   "name": "string",
   "organizations": [
     {
@@ -52053,8 +51985,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "remainingPrepaidCredits": 0,
   "totalAmount": 0,
   "amountSpent": 0,
-  "startDate": "1970-01-01T00:00:00Z",
-  "expirationDate": "1970-01-01T00:00:00Z"
+  "startDate": "2026-03-01T00:00:00Z",
+  "expirationDate": "2027-03-01T00:00:00Z"
 }
 ```
 
@@ -52085,8 +52017,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
       "remainingPrepaidCredits": 0,
       "totalAmount": 0,
       "amountSpent": 0,
-      "startDate": "1970-01-01T00:00:00Z",
-      "expirationDate": "1970-01-01T00:00:00Z"
+      "startDate": "2026-03-01T00:00:00Z",
+      "expirationDate": "2027-03-01T00:00:00Z"
     }
   ]
 }
@@ -52113,8 +52045,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "remainingCredits": 0,
   "totalAmount": 0,
   "amountSpent": 0,
-  "startDate": "1970-01-01T00:00:00Z",
-  "expirationDate": "1970-01-01T00:00:00Z"
+  "startDate": "2026-03-01T00:00:00Z",
+  "expirationDate": "2027-03-01T00:00:00Z"
 }
 ```
 
@@ -52154,8 +52086,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
       "remainingCredits": 0,
       "totalAmount": 0,
       "amountSpent": 0,
-      "startDate": "1970-01-01T00:00:00Z",
-      "expirationDate": "1970-01-01T00:00:00Z"
+      "startDate": "2026-03-01T00:00:00Z",
+      "expirationDate": "2027-03-01T00:00:00Z"
     }
   ]
 }
@@ -52269,6 +52201,111 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |grandTotalCHC|number|false|none|Grand total cost of AI inference usage in ClickHouse Credits (CHCs).|
 |costs|[[InferenceUsageCostRecord](#schemainferenceusagecostrecord)]|false|none|List of AI inference usage cost records, one per day, provider and model. Empty when the organization has no usage.|
 
+<h2 id="tocS_ObservabilityUsageCostMetric">ObservabilityUsageCostMetric</h2>
+<!-- backwards compatibility -->
+<a id="schemaobservabilityusagecostmetric"></a>
+<a id="schema_ObservabilityUsageCostMetric"></a>
+<a id="tocSobservabilityusagecostmetric"></a>
+<a id="tocsobservabilityusagecostmetric"></a>
+
+```json
+{
+  "metric": "logs",
+  "unit": "GB",
+  "usage": 0,
+  "unitPriceCHC": 0,
+  "totalCHC": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metric|string|false|none|Signal the usage is for: `logs`, `traces`, `metrics` or `sessionReplays`. New values can appear.|
+|unit|string|false|none|Unit the `usage` is measured in: `GB` for logs, traces and session replays; `datapointMillions` for metrics. New values can appear.|
+|usage|number|false|none|Amount of usage, measured in `unit`. For example, 1.5 with unit `GB` means 1.5 GB ingested.|
+|unitPriceCHC|number|false|none|Average price per unit in ClickHouse Credits (CHCs): `totalCHC` divided by `usage`. It is an average because the price can change within a day. Zero when there was no usage.|
+|totalCHC|number|false|none|Cost of this signal in ClickHouse Credits (CHCs).|
+
+<h2 id="tocS_ObservabilityUsageCostRecord">ObservabilityUsageCostRecord</h2>
+<!-- backwards compatibility -->
+<a id="schemaobservabilityusagecostrecord"></a>
+<a id="schema_ObservabilityUsageCostRecord"></a>
+<a id="tocSobservabilityusagecostrecord"></a>
+<a id="tocsobservabilityusagecostrecord"></a>
+
+```json
+{
+  "date": "2024-12-19",
+  "entityId": "string",
+  "entityName": "string",
+  "cloudProvider": "aws",
+  "metrics": [
+    {
+      "metric": "logs",
+      "unit": "GB",
+      "usage": 0,
+      "unitPriceCHC": 0,
+      "totalCHC": 0
+    }
+  ],
+  "totalCHC": 0,
+  "locked": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|date|string(date)|false|none|Date of the usage. ISO-8601 date, based on the UTC timezone.|
+|entityId|string|false|none|Unique ID of the ClickStack service.|
+|entityName|string|false|none|Name of the ClickStack service.|
+|cloudProvider|string|false|none|Cloud provider in which the ClickStack service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values.|
+|metrics|[[ObservabilityUsageCostMetric](#schemaobservabilityusagecostmetric)]|false|none|Usage and cost for each signal that has usage. The costs add up to `totalCHC`.|
+|totalCHC|number|false|none|Total cost of usage in ClickHouse Credits (CHCs) for this service.|
+|locked|boolean|false|none|When true, the record is immutable. Unlocked records are subject to change until locked.|
+
+<h2 id="tocS_ObservabilityUsageCost">ObservabilityUsageCost</h2>
+<!-- backwards compatibility -->
+<a id="schemaobservabilityusagecost"></a>
+<a id="schema_ObservabilityUsageCost"></a>
+<a id="tocSobservabilityusagecost"></a>
+<a id="tocsobservabilityusagecost"></a>
+
+```json
+{
+  "grandTotalCHC": 0,
+  "costs": [
+    {
+      "date": "2024-12-19",
+      "entityId": "string",
+      "entityName": "string",
+      "cloudProvider": "aws",
+      "metrics": [
+        {
+          "metric": "logs",
+          "unit": "GB",
+          "usage": 0,
+          "unitPriceCHC": 0,
+          "totalCHC": 0
+        }
+      ],
+      "totalCHC": 0,
+      "locked": true
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|grandTotalCHC|number|false|none|Grand total cost of usage in ClickHouse Credits (CHCs).|
+|costs|[[ObservabilityUsageCostRecord](#schemaobservabilityusagecostrecord)]|false|none|List of daily, per-service observability (ClickStack) usage cost records.|
+
 <h2 id="tocS_ServiceClickhouseSettingValue">ServiceClickhouseSettingValue</h2>
 <!-- backwards compatibility -->
 <a id="schemaserviceclickhousesettingvalue"></a>
@@ -52303,7 +52340,7 @@ Setting value in its native JSON type. Use the settings schema endpoint for per-
 }
 ```
 
-Nonempty object mapping configurable setting names to their values. Use DELETE to reset a setting.
+Nonempty object mapping configurable setting names to their values. To reset a setting, list it in `resetSettings` or use DELETE.
 
 ### Properties
 
@@ -52403,8 +52440,8 @@ Nonempty object mapping configurable setting names to their values. Use DELETE t
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|settings|[ServiceClickhouseSettingsMap](#schemaserviceclickhousesettingsmap)|false|none|Nonempty object mapping configurable setting names to their values. Use DELETE to reset a setting.|
-|warnings|[[ServiceClickhouseSettingWarning](#schemaserviceclickhousesettingwarning)]|false|none|Warnings for settings that may have disruptive effects.|
+|settings|[ServiceClickhouseSettingsMap](#schemaserviceclickhousesettingsmap)|false|none|Nonempty object mapping configurable setting names to their values. To reset a setting, list it in `resetSettings` or use DELETE.|
+|warnings|[[ServiceClickhouseSettingWarning](#schemaserviceclickhousesettingwarning)]|false|none|Warnings about how each set setting, and each reset setting that was configured, takes effect.|
 
 <h2 id="tocS_ServiceClickhouseSettingDeleteResponse">ServiceClickhouseSettingDeleteResponse</h2>
 <!-- backwards compatibility -->
@@ -52888,252 +52925,6 @@ True if this service is the primary service in the data warehouse
 "2026-03-26T20:51:16.384Z"
 ```
 
-<h2 id="tocS_BasePostgresService">BasePostgresService</h2>
-<!-- backwards compatibility -->
-<a id="schemabasepostgresservice"></a>
-<a id="schema_BasePostgresService"></a>
-<a id="tocSbasepostgresservice"></a>
-<a id="tocsbasepostgresservice"></a>
-
-```json
-{
-  "name": "string",
-  "provider": "aws",
-  "region": "string",
-  "postgresVersion": "19",
-  "size": "c6gd.large",
-  "haType": "none",
-  "standbyCount": 0,
-  "tags": [
-    {
-      "key": "Environment",
-      "value": "staging"
-    }
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|[pgNameProperty](#schemapgnameproperty)|false|none|Name of the Postgres service. Alphanumerical string with whitespaces up to 50 characters.|
-|provider|[pgProvider](#schemapgprovider)|false|none|The cloud provider for a Postgres service.|
-|region|[pgRegion](#schemapgregion)|false|none|The cloud region for a Postgres service.|
-|postgresVersion|[pgVersion](#schemapgversion)|false|none|none|
-|size|[pgSize](#schemapgsize)|false|none|The VM size for a Postgres service.|
-|haType|[pgHaType](#schemapghatype)|false|none|Type of high availability: “none” for no replication, “async” for asynchronous replication to a single standby, and “sync” for synchronous replication to the number of standbys in `standbyCount` (two by default).|
-|standbyCount|[pgStandbyCount](#schemapgstandbycount)|false|none|Number of hot standby instances. Accepted values and defaults depend on `haType`:<br>- “none”: 0 (default)<br>- “async”: 1 (default)<br>- “sync”: 1, or 2 (default)<br><br>When `haType` is updated without `standbyCount`, the default for the new `haType` applies.|
-|tags|[pgTags](#schemapgtags)|false|none|Tags associated with the Postgres service. Tag keys starting with “chc_” are reserved for internal use.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|provider|aws|
-|provider|gcp|
-|postgresVersion|19|
-|postgresVersion|18|
-|postgresVersion|17|
-|size|c6gd.large|
-|size|c6gd.xlarge|
-|size|c6gd.2xlarge|
-|size|c6gd.4xlarge|
-|size|c6gd.8xlarge|
-|size|c6gd.16xlarge|
-|size|i7i.large|
-|size|i7i.xlarge|
-|size|i7i.2xlarge|
-|size|i7i.4xlarge|
-|size|i7i.8xlarge|
-|size|i7i.12xlarge|
-|size|i7i.16xlarge|
-|size|i7i.24xlarge|
-|size|i7ie.large|
-|size|i7ie.xlarge|
-|size|i7ie.2xlarge|
-|size|i7ie.3xlarge|
-|size|i7ie.6xlarge|
-|size|i7ie.12xlarge|
-|size|i7ie.18xlarge|
-|size|i7ie.24xlarge|
-|size|i8g.large|
-|size|i8g.xlarge|
-|size|i8g.2xlarge|
-|size|i8g.4xlarge|
-|size|i8g.8xlarge|
-|size|i8g.16xlarge|
-|size|i8g.24xlarge|
-|size|i8ge.large|
-|size|i8ge.xlarge|
-|size|i8ge.2xlarge|
-|size|i8ge.3xlarge|
-|size|i8ge.6xlarge|
-|size|i8ge.12xlarge|
-|size|i8ge.18xlarge|
-|size|i8ge.24xlarge|
-|size|m6gd.large|
-|size|m6gd.xlarge|
-|size|m6gd.2xlarge|
-|size|m6gd.4xlarge|
-|size|m6gd.8xlarge|
-|size|m6gd.16xlarge|
-|size|m6id.large|
-|size|m6id.xlarge|
-|size|m6id.2xlarge|
-|size|m6id.4xlarge|
-|size|m6id.8xlarge|
-|size|m6id.16xlarge|
-|size|m8gd.large|
-|size|m8gd.xlarge|
-|size|m8gd.2xlarge|
-|size|m8gd.4xlarge|
-|size|m8gd.8xlarge|
-|size|m8gd.16xlarge|
-|size|r6gd.medium|
-|size|r6gd.large|
-|size|r6gd.xlarge|
-|size|r6gd.2xlarge|
-|size|r6gd.4xlarge|
-|size|r6gd.8xlarge|
-|size|r6gd.12xlarge|
-|size|r6gd.16xlarge|
-|size|r6id.large|
-|size|r6id.xlarge|
-|size|r6id.2xlarge|
-|size|r6id.4xlarge|
-|size|r6id.8xlarge|
-|size|r6id.12xlarge|
-|size|r6id.16xlarge|
-|size|r6id.24xlarge|
-|size|r6id.32xlarge|
-|size|r8gd.medium|
-|size|r8gd.large|
-|size|r8gd.xlarge|
-|size|r8gd.2xlarge|
-|size|r8gd.4xlarge|
-|size|r8gd.8xlarge|
-|size|r8gd.12xlarge|
-|size|r8gd.16xlarge|
-|size|r8gd.24xlarge|
-|size|r8gd.48xlarge|
-|size|c4a-highmem-lssd-4|
-|size|c4a-highmem-lssd-8|
-|size|c4a-highmem-lssd-16|
-|size|c4a-highmem-lssd-32|
-|size|c4a-highmem-lssd-48|
-|size|c4a-highmem-lssd-64|
-|size|c4a-highmem-lssd-72|
-|size|c4a-standard-lssd-4|
-|size|c4a-standard-lssd-8|
-|size|c4a-standard-lssd-16|
-|size|c4a-standard-lssd-32|
-|size|c4a-standard-lssd-48|
-|size|c4a-standard-lssd-64|
-|size|c4a-standard-lssd-72|
-|size|c4-highmem-lssd-4|
-|size|c4-highmem-lssd-8|
-|size|c4-highmem-lssd-16|
-|size|c4-highmem-lssd-24|
-|size|c4-highmem-lssd-32|
-|size|c4-highmem-lssd-48|
-|size|c4-highmem-lssd-96|
-|size|c4-highmem-lssd-144|
-|size|c4-highmem-lssd-192|
-|size|c4-highmem-lssd-288|
-|size|c4-standard-lssd-4|
-|size|c4-standard-lssd-8|
-|size|c4-standard-lssd-16|
-|size|c4-standard-lssd-24|
-|size|c4-standard-lssd-32|
-|size|c4-standard-lssd-48|
-|size|c4-standard-lssd-96|
-|size|c4-standard-lssd-144|
-|size|c4-standard-lssd-192|
-|size|c4-standard-lssd-288|
-|size|c4d-highmem-lssd-8|
-|size|c4d-highmem-lssd-16|
-|size|c4d-highmem-lssd-32|
-|size|c4d-highmem-lssd-48|
-|size|c4d-highmem-lssd-64|
-|size|c4d-highmem-lssd-96|
-|size|c4d-highmem-lssd-192|
-|size|c4d-highmem-lssd-384|
-|size|c4d-standard-lssd-8|
-|size|c4d-standard-lssd-16|
-|size|c4d-standard-lssd-32|
-|size|c4d-standard-lssd-48|
-|size|c4d-standard-lssd-64|
-|size|c4d-standard-lssd-96|
-|size|c4d-standard-lssd-192|
-|size|c4d-standard-lssd-384|
-|size|c3-standard-lssd-4|
-|size|c3-standard-lssd-8|
-|size|c3-standard-lssd-22|
-|size|c3-standard-lssd-44|
-|size|c3-standard-lssd-88|
-|size|c3-standard-lssd-176|
-|size|c3d-highmem-lssd-8|
-|size|c3d-highmem-lssd-16|
-|size|c3d-highmem-lssd-30|
-|size|c3d-highmem-lssd-60|
-|size|c3d-highmem-lssd-90|
-|size|c3d-highmem-lssd-180|
-|size|c3d-highmem-lssd-360|
-|size|c3d-standard-lssd-8|
-|size|c3d-standard-lssd-16|
-|size|c3d-standard-lssd-30|
-|size|c3d-standard-lssd-60|
-|size|c3d-standard-lssd-90|
-|size|c3d-standard-lssd-180|
-|size|c3d-standard-lssd-360|
-|size|z3-highmem-highlssd-8|
-|size|z3-highmem-highlssd-16|
-|size|z3-highmem-highlssd-22|
-|size|z3-highmem-highlssd-32|
-|size|z3-highmem-highlssd-44|
-|size|z3-highmem-highlssd-88|
-|size|z3-highmem-standardlssd-14|
-|size|z3-highmem-standardlssd-22|
-|size|z3-highmem-standardlssd-44|
-|size|z3-highmem-standardlssd-88|
-|size|z3-highmem-standardlssd-176|
-|size|n2-highmem-2xlssd-4|
-|size|n2-highmem-2xlssd-8|
-|size|n2-highmem-2xlssd-16|
-|size|n2-highmem-2xlssd-32|
-|size|n2-highmem-2xlssd-48|
-|size|n2-highmem-2xlssd-64|
-|size|n2-highmem-2xlssd-96|
-|size|n2-standard-2xlssd-4|
-|size|n2-standard-2xlssd-8|
-|size|n2-standard-2xlssd-16|
-|size|n2-standard-2xlssd-32|
-|size|n2-standard-2xlssd-48|
-|size|n2-standard-2xlssd-64|
-|size|n2-standard-2xlssd-96|
-|size|n2-highmem-4xlssd-2|
-|size|n2-highmem-4xlssd-4|
-|size|n2-highmem-4xlssd-8|
-|size|n2-highmem-4xlssd-16|
-|size|n2-highmem-4xlssd-32|
-|size|n2-highmem-4xlssd-48|
-|size|n2-highmem-8xlssd-2|
-|size|n2-highmem-8xlssd-4|
-|size|n2-highmem-8xlssd-8|
-|size|n2-highmem-8xlssd-16|
-|size|n2-highmem-8xlssd-32|
-|size|n2-highmem-16xlssd-2|
-|size|n2-highmem-16xlssd-4|
-|size|n2-highmem-16xlssd-8|
-|size|n2-highmem-16xlssd-16|
-|haType|none|
-|haType|async|
-|haType|sync|
-|standbyCount|0|
-|standbyCount|1|
-|standbyCount|2|
-
 <h2 id="tocS_PostgresService">PostgresService</h2>
 <!-- backwards compatibility -->
 <a id="schemapostgresservice"></a>
@@ -53174,7 +52965,7 @@ True if this service is the primary service in the data warehouse
   "password": "string",
   "hostname": "string",
   "deletionProtection": true,
-  "earliestRestoreTime": "1970-01-01T00:00:00Z"
+  "earliestRestoreTime": "2026-03-19T20:51:16Z"
 }
 ```
 
@@ -54766,7 +54557,7 @@ Optional password. If not provided a new password is generated and provided in t
 
 ```json
 {
-  "timestamp": "1970-01-01T00:00:00Z",
+  "timestamp": "2026-03-26T20:51:16Z",
   "queryId": "string",
   "dbName": "string",
   "dbUser": "string",
@@ -54892,7 +54683,7 @@ Optional password. If not provided a new password is generated and provided in t
   },
   "recentExecutions": [
     {
-      "timestamp": "1970-01-01T00:00:00Z",
+      "timestamp": "2026-03-26T20:51:16Z",
       "queryId": "string",
       "dbName": "string",
       "dbUser": "string",
@@ -54956,7 +54747,7 @@ Optional password. If not provided a new password is generated and provided in t
 
 ```json
 {
-  "timestamp": "1970-01-01T00:00:00Z",
+  "timestamp": "2026-03-26T20:51:16Z",
   "severity": "string",
   "body": "string"
 }
@@ -55217,7 +55008,8 @@ Optional password. If not provided a new password is generated and provided in t
       }
     ]
   },
-  "enableCoreDumps": true
+  "enableCoreDumps": true,
+  "isPciEnabled": true
 }
 ```
 
@@ -55228,6 +55020,7 @@ Optional password. If not provided a new password is generated and provided in t
 |name|string|false|none|Name of the organization.|
 |privateEndpoints|[OrganizationPrivateEndpointsPatch](#schemaorganizationprivateendpointspatch)|false|none|none|
 |enableCoreDumps|boolean|false|none|Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports.|
+|isPciEnabled|boolean|false|none|Turns PCI compliance on or off for the organization. Sending the current value changes nothing. Turning it on requires the Enterprise tier. Turning it off is always allowed, and existing PCI services keep running.|
 
 <h2 id="tocS_PublicPreviewPatchRequest">PublicPreviewPatchRequest</h2>
 <!-- backwards compatibility -->
@@ -55324,7 +55117,7 @@ Optional password. If not provided a new password is generated and provided in t
         "description": "string"
       }
     ],
-    "createdAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
     "encryptionKey": "string",
     "encryptionAssumedRoleIdentifier": "string",
     "iamRole": "string",
@@ -55481,10 +55274,10 @@ Optional password. If not provided a new password is generated and provided in t
 |name|string|true|none|Name of the service. Alphanumerical string with whitespaces up to 50 characters.|
 |provider|string|true|none|Cloud provider|
 |region|string|true|none|Service region.|
-|tier|string|false|none|**Deprecated.** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier|
+|tier|string|false|none|**Deprecated.** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier|
 |ipAccessList|[[IpAccessListEntry](#schemaipaccesslistentry)]|true|none|List of IP addresses allowed to access the service|
-|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
-|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
+|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
+|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
 |autoscalingMode|string|false|none|Autoscaling mode. "vertical" (the default when omitted) runs a fixed replica count while memory scales between minReplicaMemoryGb and maxReplicaMemoryGb; "horizontal" scales the replica count between minReplicas and maxReplicas at a fixed per-replica memory (minReplicaMemoryGb equal to maxReplicaMemoryGb). Horizontal requires the feature to be enabled for the organization.|
 |minReplicaMemoryGb|number|false|none|Minimum total memory of each replica during auto-scaling in Gb. A range in vertical autoscaling; equal to maxReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). Must be a multiple of 4 and greater than or equal to 8.|
 |maxReplicaMemoryGb|number|false|none|Maximum total memory of each replica during auto-scaling in Gb. A range in vertical autoscaling; equal to minReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). Must be a multiple of 4 and lower than or equal to 120* for non paid services or 356* for paid services.* - maximum replica size subject to cloud provider hardware availability in your selected region. |
@@ -55679,8 +55472,8 @@ Optional password. If not provided a new password is generated and provided in t
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
-|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
+|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
+|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
 |numReplicas|integer|false|none|Number of replicas for the service. The number of replicas must be between 1 and 50. Further restrictions may apply based on your organization's tier and its per-warehouse replica limit. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers.|
 |idleScaling|boolean|false|none|When set to true the service is allowed to scale down to zero when idle. True by default.|
 |idleTimeoutMinutes|number|false|none|Set minimum idling timeout (in minutes). Must be >= 5 minutes.|
@@ -55726,7 +55519,7 @@ Optional password. If not provided a new password is generated and provided in t
       "description": "string"
     }
   ],
-  "createdAt": "1970-01-01T00:00:00Z",
+  "createdAt": "2026-03-26T20:51:16Z",
   "encryptionKey": "string",
   "encryptionAssumedRoleIdentifier": "string",
   "iamRole": "string",
@@ -55809,9 +55602,9 @@ Optional password. If not provided a new password is generated and provided in t
 |state|string|false|none|Current state of the service.|
 |clickhouseVersion|string|false|none|ClickHouse version of the service.|
 |endpoints|[[ServiceEndpoint](#schemaserviceendpoint)]|false|none|List of all service endpoints.|
-|tier|string|false|none|**Deprecated.** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier|
-|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
-|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
+|tier|string|false|none|**Deprecated.** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier|
+|minTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).|
+|maxTotalMemoryGb|number|false|none|**Deprecated.** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).|
 |minReplicaMemoryGb|number|false|none|Minimum auto-scaling memory in Gb for a single replica. Available only for 'production' services. Must be a multiple of 4 and greater than or equal to 8. A range in vertical autoscaling; equal to maxReplicaMemoryGb in horizontal (memory is fixed while the replica count scales).|
 |maxReplicaMemoryGb|number|false|none|Maximum auto-scaling memory in Gb for a single replica. Available only for 'production' services. Must be a multiple of 4 and lower than or equal to 120 for non paid services or 356 for paid services. A range in vertical autoscaling; equal to minReplicaMemoryGb in horizontal (memory is fixed while the replica count scales).|
 |numReplicas|integer|false|none|Number of replicas for the service. The number of replicas must be between 1 and 50. Further restrictions may apply based on your organization's tier and its per-warehouse replica limit. It defaults to 1 for the BASIC tier and 3 for the SCALE and ENTERPRISE tiers. Present only when the service uses vertical autoscaling. For horizontal autoscaling, use minReplicas and maxReplicas instead.|
@@ -56023,7 +55816,11 @@ Optional password. If not provided a new password is generated and provided in t
   "settings": {
     "compatibility": "26.2",
     "max_query_size": 262144
-  }
+  },
+  "resetSettings": [
+    "compatibility",
+    "keep_alive_timeout"
+  ]
 }
 ```
 
@@ -56031,7 +55828,8 @@ Optional password. If not provided a new password is generated and provided in t
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|settings|[ServiceClickhouseSettingsMap](#schemaserviceclickhousesettingsmap)|true|none|Nonempty object mapping configurable setting names to their values. Use DELETE to reset a setting.|
+|settings|[ServiceClickhouseSettingsMap](#schemaserviceclickhousesettingsmap)|false|none|Nonempty object mapping configurable setting names to their values. To reset a setting, list it in `resetSettings` or use DELETE.|
+|resetSettings|[string]|false|none|Nonempty list of setting names to reset to their platform default. A setting that is not configured returns no warning; the reset is still applied so it can finish an earlier failed update.|
 
 <h2 id="tocS_BackupConfigurationPatchRequest">BackupConfigurationPatchRequest</h2>
 <!-- backwards compatibility -->
@@ -56103,9 +55901,9 @@ Optional password. If not provided a new password is generated and provided in t
       }
     ],
     "keySuffix": "string",
-    "createdAt": "1970-01-01T00:00:00Z",
-    "expireAt": "1970-01-01T00:00:00Z",
-    "usedAt": "1970-01-01T00:00:00Z",
+    "createdAt": "2026-03-26T20:51:16Z",
+    "expireAt": "2027-03-26T00:00:00Z",
+    "usedAt": "2026-03-26T21:04:52Z",
     "ipAccessList": [
       {
         "source": "string",
@@ -56136,7 +55934,7 @@ Optional password. If not provided a new password is generated and provided in t
 ```json
 {
   "name": "string",
-  "expireAt": "1970-01-01T00:00:00Z",
+  "expireAt": "2027-03-26T00:00:00Z",
   "state": "enabled",
   "hashData": {
     "keyIdHash": "string",
@@ -56196,7 +55994,7 @@ Optional password. If not provided a new password is generated and provided in t
   "assignedRoleIds": [
     "497f6eca-6276-4993-bfeb-53cbbbba6f08"
   ],
-  "expireAt": "1970-01-01T00:00:00Z",
+  "expireAt": "2027-03-26T00:00:00Z",
   "state": "enabled",
   "ipAccessList": [
     {
@@ -56267,7 +56065,7 @@ Optional password. If not provided a new password is generated and provided in t
 
 ```json
 {
-  "email": "user@example.com",
+  "email": "jane.doe@example.com",
   "role": "admin",
   "assignedRoleIds": [
     "string"
@@ -56863,6 +56661,8 @@ Optional password. If not provided a new password is generated and provided in t
       "host": "my-postgres-server.example.com",
       "port": 5432,
       "database": "production_db",
+      "authentication": "IAM_ROLE",
+      "iamRole": "arn:aws:iam::123456789012:role/MyApplicationRole",
       "tlsHost": "my-postgres-server.example.com",
       "caCertificate": "-----BEGIN CERTIFICATE-----\n...",
       "disableTls": false,
@@ -56895,6 +56695,25 @@ Optional password. If not provided a new password is generated and provided in t
           "sourceSchemaName": "public",
           "sourceTable": "users",
           "targetTable": "public_users",
+          "tableEngine": "ReplacingMergeTree",
+          "partitionKey": "id",
+          "partitionByExpr": "toYYYYMM(created_at)"
+        }
+      ],
+      "tableMappingsToResync": [
+        {
+          "sourceSchemaName": "public",
+          "sourceTable": "users",
+          "targetTable": "public_users",
+          "excludedColumns": [
+            "internal_id",
+            "temp_data"
+          ],
+          "useCustomSortingKey": false,
+          "sortingKeys": [
+            "created_at_date",
+            "event_id"
+          ],
           "tableEngine": "ReplacingMergeTree",
           "partitionKey": "id",
           "partitionByExpr": "toYYYYMM(created_at)"
@@ -56944,6 +56763,25 @@ Optional password. If not provided a new password is generated and provided in t
           "sourceSchemaName": "my_database",
           "sourceTable": "users",
           "targetTable": "my_database_users",
+          "tableEngine": "ReplacingMergeTree",
+          "partitionKey": "id",
+          "partitionByExpr": "toYYYYMM(created_at)"
+        }
+      ],
+      "tableMappingsToResync": [
+        {
+          "sourceSchemaName": "my_database",
+          "sourceTable": "users",
+          "targetTable": "my_database_users",
+          "excludedColumns": [
+            "internal_id",
+            "temp_data"
+          ],
+          "useCustomSortingKey": false,
+          "sortingKeys": [
+            "created_at_date",
+            "event_id"
+          ],
           "tableEngine": "ReplacingMergeTree",
           "partitionKey": "id",
           "partitionByExpr": "toYYYYMM(created_at)"
@@ -57000,6 +56838,36 @@ Optional password. If not provided a new password is generated and provided in t
           "sourceCollection": "users",
           "targetTable": "mydb_users",
           "tableEngine": "ReplacingMergeTree"
+        }
+      ],
+      "tableMappingsToResync": [
+        {
+          "sourceDatabaseName": "mydb",
+          "sourceCollection": "users",
+          "targetTable": "mydb_users",
+          "tableEngine": "ReplacingMergeTree",
+          "structuredIngestion": {
+            "enabled": true,
+            "dropUnexpectedValues": false,
+            "columns": [
+              {
+                "name": "amount",
+                "type": "Float64"
+              }
+            ],
+            "excludedColumns": [
+              "internal_notes"
+            ],
+            "sortingKeys": [
+              "_id",
+              "created_at"
+            ],
+            "partitionByExpr": "toYYYYMM(created_at)",
+            "reinferColumns": false
+          },
+          "mongoConfig": {
+            "persistDeletedDocuments": false
+          }
         }
       ]
     },
@@ -57069,7 +56937,7 @@ Optional password. If not provided a new password is generated and provided in t
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |replicas|integer|false|none|Number of replicas to scale to. Use to scale Kafka pipes.|
-|concurrency|integer|false|none|**Deprecated.** Number of concurrency to scale to. Use to scale S3 pipes.|
+|concurrency|integer|false|none|**Deprecated.** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Number of concurrency to scale to. Only for S3 pipes.|
 |replicaCpuMillicores|integer|false|none|CPU in millicores for each replica. Use to scale streaming pipes.|
 |replicaMemoryGb|number|false|none|Memory in GB for each replica. Use to scale streaming pipes.|
 
@@ -57499,38 +57367,38 @@ Optional password. If not provided a new password is generated and provided in t
 |---|---|---|---|---|
 |*oneOf*|object|false|none|none|
 |uploadId|string(uuid)|true|none|Identifier of the uploaded source archive.|
-|runtime|string|true|none|none|
-|arguments|[[UdfArgument](#schemaudfargument)]|true|none|none|
-|returnType|string|true|none|none|
-|returnName|string \| null|false|none|none|
-|commandReadTimeout|integer|false|none|none|
-|commandWriteTimeout|integer|false|none|none|
-|memoryLimitMib|integer \| null|false|none|none|
-|sendChunkHeader|boolean|false|none|none|
+|runtime|string|true|none|Runtime used to execute the UDF command.|
+|arguments|[[UdfArgument](#schemaudfargument)]|true|none|Arguments passed to the UDF command.|
+|returnType|string|true|none|ClickHouse data type of the returned value.|
+|returnName|string \| null|false|none|Name of the returned value, or null when unnamed.|
+|commandReadTimeout|integer|false|none|Command stdout read timeout in milliseconds.|
+|commandWriteTimeout|integer|false|none|Command stdin write timeout in milliseconds.|
+|memoryLimitMib|integer \| null|false|none|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
+|sendChunkHeader|boolean|false|none|Whether ClickHouse sends a row-count chunk header.|
 |deterministic|boolean|false|none|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|format|string|false|none|none|
-|sandboxType|string|false|none|none|
-|type|string|true|none|none|
+|format|string|false|none|Input and output format used by the UDF command.|
+|sandboxType|string|false|none|Sandbox isolation level.|
+|type|string|true|none|Executable UDF type.|
 |poolSize|null|false|none|Always null — an executable UDF has no command pool.|
-|maxCommandExecutionTime|integer \| null|false|none|none|
-|functionName|string|true|none|none|
+|maxCommandExecutionTime|integer \| null|false|none|Maximum command execution time in seconds.|
+|functionName|string|true|none|Name of the UDF. Unique within the organization.|
 |*oneOf*|object|false|none|none|
 |uploadId|string(uuid)|true|none|Identifier of the uploaded source archive.|
-|runtime|string|true|none|none|
-|arguments|[[UdfArgument](#schemaudfargument)]|true|none|none|
-|returnType|string|true|none|none|
-|returnName|string \| null|false|none|none|
-|commandReadTimeout|integer|false|none|none|
-|commandWriteTimeout|integer|false|none|none|
-|memoryLimitMib|integer \| null|false|none|none|
-|sendChunkHeader|boolean|false|none|none|
+|runtime|string|true|none|Runtime used to execute the UDF command.|
+|arguments|[[UdfArgument](#schemaudfargument)]|true|none|Arguments passed to the UDF command.|
+|returnType|string|true|none|ClickHouse data type of the returned value.|
+|returnName|string \| null|false|none|Name of the returned value, or null when unnamed.|
+|commandReadTimeout|integer|false|none|Command stdout read timeout in milliseconds.|
+|commandWriteTimeout|integer|false|none|Command stdin write timeout in milliseconds.|
+|memoryLimitMib|integer \| null|false|none|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
+|sendChunkHeader|boolean|false|none|Whether ClickHouse sends a row-count chunk header.|
 |deterministic|boolean|false|none|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|format|string|false|none|none|
-|sandboxType|string|false|none|none|
-|type|string|true|none|none|
-|poolSize|integer|false|none|none|
-|maxCommandExecutionTime|integer|false|none|none|
-|functionName|string|true|none|none|
+|format|string|false|none|Input and output format used by the UDF command.|
+|sandboxType|string|false|none|Sandbox isolation level.|
+|type|string|true|none|Executable UDF type.|
+|poolSize|integer|false|none|Command pool size.|
+|maxCommandExecutionTime|integer|false|none|Maximum command execution time in seconds.|
+|functionName|string|true|none|Name of the UDF. Unique within the organization.|
 
 #### Enumerated Values
 
@@ -57604,36 +57472,36 @@ Optional password. If not provided a new password is generated and provided in t
 |---|---|---|---|---|
 |*oneOf*|object|false|none|none|
 |uploadId|string(uuid)|true|none|Identifier of the uploaded source archive.|
-|runtime|string|true|none|none|
-|arguments|[[UdfArgument](#schemaudfargument)]|true|none|none|
-|returnType|string|true|none|none|
-|returnName|string \| null|false|none|none|
-|commandReadTimeout|integer|false|none|none|
-|commandWriteTimeout|integer|false|none|none|
-|memoryLimitMib|integer \| null|false|none|none|
-|sendChunkHeader|boolean|false|none|none|
+|runtime|string|true|none|Runtime used to execute the UDF command.|
+|arguments|[[UdfArgument](#schemaudfargument)]|true|none|Arguments passed to the UDF command.|
+|returnType|string|true|none|ClickHouse data type of the returned value.|
+|returnName|string \| null|false|none|Name of the returned value, or null when unnamed.|
+|commandReadTimeout|integer|false|none|Command stdout read timeout in milliseconds.|
+|commandWriteTimeout|integer|false|none|Command stdin write timeout in milliseconds.|
+|memoryLimitMib|integer \| null|false|none|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
+|sendChunkHeader|boolean|false|none|Whether ClickHouse sends a row-count chunk header.|
 |deterministic|boolean|false|none|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|format|string|false|none|none|
-|sandboxType|string|false|none|none|
-|type|string|true|none|none|
+|format|string|false|none|Input and output format used by the UDF command.|
+|sandboxType|string|false|none|Sandbox isolation level.|
+|type|string|true|none|Executable UDF type.|
 |poolSize|null|false|none|Always null — an executable UDF has no command pool.|
-|maxCommandExecutionTime|integer \| null|false|none|none|
+|maxCommandExecutionTime|integer \| null|false|none|Maximum command execution time in seconds.|
 |*oneOf*|object|false|none|none|
 |uploadId|string(uuid)|true|none|Identifier of the uploaded source archive.|
-|runtime|string|true|none|none|
-|arguments|[[UdfArgument](#schemaudfargument)]|true|none|none|
-|returnType|string|true|none|none|
-|returnName|string \| null|false|none|none|
-|commandReadTimeout|integer|false|none|none|
-|commandWriteTimeout|integer|false|none|none|
-|memoryLimitMib|integer \| null|false|none|none|
-|sendChunkHeader|boolean|false|none|none|
+|runtime|string|true|none|Runtime used to execute the UDF command.|
+|arguments|[[UdfArgument](#schemaudfargument)]|true|none|Arguments passed to the UDF command.|
+|returnType|string|true|none|ClickHouse data type of the returned value.|
+|returnName|string \| null|false|none|Name of the returned value, or null when unnamed.|
+|commandReadTimeout|integer|false|none|Command stdout read timeout in milliseconds.|
+|commandWriteTimeout|integer|false|none|Command stdin write timeout in milliseconds.|
+|memoryLimitMib|integer \| null|false|none|Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.|
+|sendChunkHeader|boolean|false|none|Whether ClickHouse sends a row-count chunk header.|
 |deterministic|boolean|false|none|Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.|
-|format|string|false|none|none|
-|sandboxType|string|false|none|none|
-|type|string|true|none|none|
-|poolSize|integer|false|none|none|
-|maxCommandExecutionTime|integer|false|none|none|
+|format|string|false|none|Input and output format used by the UDF command.|
+|sandboxType|string|false|none|Sandbox isolation level.|
+|type|string|true|none|Executable UDF type.|
+|poolSize|integer|false|none|Command pool size.|
+|maxCommandExecutionTime|integer|false|none|Maximum command execution time in seconds.|
 
 #### Enumerated Values
 

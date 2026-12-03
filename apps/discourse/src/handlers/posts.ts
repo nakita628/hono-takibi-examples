@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deletePostsIdJsonRoute,
   getPostsIdJsonRoute,
-  getPostsIdRepliesJsonRoute,
   putPostsIdJsonRoute,
+  deletePostsIdJsonRoute,
+  getPostsIdRepliesJsonRoute,
   putPostsIdLockedJsonRoute,
 } from '../routes'
 

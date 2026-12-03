@@ -758,6 +758,8 @@ type OAuth2ProviderRequest = {
   access_token_validity?: string
   refresh_token_validity?: string
   refresh_token_threshold?: string
+  refresh_token_revoke_family_on_reuse?: boolean
+  refresh_token_reuse_grace_period?: string
   include_claims_in_id_token?: boolean
   signing_key?: string | null
   encryption_key?: string | null
@@ -4484,6 +4486,8 @@ type OAuth2Provider = {
   access_token_validity?: string
   refresh_token_validity?: string
   refresh_token_threshold?: string
+  refresh_token_revoke_family_on_reuse?: boolean
+  refresh_token_reuse_grace_period?: string
   include_claims_in_id_token?: boolean
   signing_key?: string | null
   encryption_key?: string | null
@@ -4553,6 +4557,8 @@ type PatchedOAuth2ProviderRequest = {
   access_token_validity?: string
   refresh_token_validity?: string
   refresh_token_threshold?: string
+  refresh_token_revoke_family_on_reuse?: boolean
+  refresh_token_reuse_grace_period?: string
   include_claims_in_id_token?: boolean
   signing_key?: string | null
   encryption_key?: string | null

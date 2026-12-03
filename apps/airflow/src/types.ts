@@ -292,6 +292,18 @@ type BulkResponse = {
   update?: BulkActionResponse | null
   delete?: BulkActionResponse | null
 }
+type ConnectionTestBody = {
+  connection_id: string
+  conn_type?: string | null
+  description?: string | null
+  host?: string | null
+  login?: string | null
+  schema?: string | null
+  port?: number | null
+  password?: string | null
+  extra?: string | null
+  team_name?: string | null
+}
 type ConnectionTestResponse = { status: boolean; message: string }
 type DagRunMutableStates = 'queued' | 'success' | 'failed'
 type DAGRunPatchBody = { state?: DagRunMutableStates | null; note?: string | null }
@@ -2855,31 +2867,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/connections/test': {
       $post:
         | {
-            input: { json: ConnectionBody }
+            input: { json: ConnectionTestBody }
             output: ConnectionTestResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: ConnectionBody }
-            output: HTTPExceptionResponse
-            outputFormat: 'json'
-            status: 400
-          }
-        | {
-            input: { json: ConnectionBody }
+            input: { json: ConnectionTestBody }
             output: HTTPExceptionResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: ConnectionBody }
+            input: { json: ConnectionTestBody }
             output: HTTPExceptionResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: ConnectionBody }
+            input: { json: ConnectionTestBody }
+            output: HTTPExceptionResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { json: ConnectionTestBody }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422

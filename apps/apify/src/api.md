@@ -1,4 +1,4 @@
-<h1 id="apify-api">Apify API v2-2026-11-18T151559Z</h1>
+<h1 id="apify-api">Apify API v2-2026-12-02T102104Z</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 

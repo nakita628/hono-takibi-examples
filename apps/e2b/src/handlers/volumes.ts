@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteVolumesVolumeIDRoute,
   getVolumesRoute,
-  getVolumesVolumeIDRoute,
   postVolumesRoute,
+  getVolumesVolumeIDRoute,
+  deleteVolumesVolumeIDRoute,
 } from '../routes'
 
 export const getVolumesRouteHandler: RouteHandler<typeof getVolumesRoute> = async (c) => {

@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postTransactionalSMSSendRoute,
+  postTransactionalSMSSmsRoute,
   getTransactionalSMSStatisticsAggregatedReportRoute,
   getTransactionalSMSStatisticsEventsRoute,
   getTransactionalSMSStatisticsReportsRoute,
   getTransactionalSMSTemplatesRoute,
-  postTransactionalSMSSendRoute,
-  postTransactionalSMSSmsRoute,
 } from '../routes'
 
 export const postTransactionalSMSSendRouteHandler: RouteHandler<

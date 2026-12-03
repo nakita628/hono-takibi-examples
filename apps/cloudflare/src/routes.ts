@@ -1353,6 +1353,24 @@ const AccessDomainSchema = z
 
 const AccessOauthConfigurationSchema = z
   .object({
+    device_authorization: z
+      .object({
+        enabled: z
+          .boolean()
+          .default(false)
+          .exactOptional()
+          .openapi({
+            description:
+              'Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.\n',
+            'x-auditable': true,
+          }),
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.\n',
+        required: [],
+      }),
     dynamic_client_registration: z
       .object({
         allow_any_on_localhost: z
@@ -7990,6 +8008,16 @@ const ManagedDefenseVulnerabilityDiscoveryReportObservedWafRuleSchema = z
   .strictObject({
     hit_volume: z.number().min(0),
     id: z.string().min(1),
+    name: z
+      .string()
+      .min(1)
+      .max(200)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "Name of the rule from its definition fetched during the scan. For a custom rule this is the account's own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule's definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included.",
+      }),
     paths: z.array(ManagedDefenseVulnerabilityDiscoveryReportObservedPathSchema),
     rule_id: z.string().min(1),
     rule_version: z.int().min(0).nullable(),
@@ -40779,6 +40807,28 @@ const CcCustomerImageRegistrySchema = z
   })
   .openapi('CcCustomerImageRegistry')
 
+const CcSnapshotIDSchema = z
+  .string()
+  .regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/)
+  .min(1)
+  .max(128)
+  .openapi({ description: 'The ID of a snapshot.' })
+  .openapi('CcSnapshotID')
+
+const CcDeletedSnapshotSchema = z
+  .object({
+    bytes_reclaimed: z
+      .int()
+      .min(0)
+      .openapi({
+        description:
+          'The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.',
+      }),
+    id: CcSnapshotIDSchema,
+  })
+  .openapi({ required: ['id', 'bytes_reclaimed'] })
+  .openapi('CcDeletedSnapshot')
+
 const CcImageRegistryPermissionsSchema = z
   .enum(['pull', 'push', 'list'])
   .openapi({ description: 'Specifies what permissions the credentials carry.' })
@@ -40809,6 +40859,69 @@ const CcImageRegistryCredentialsConfigurationSchema = z
   })
   .openapi('CcImageRegistryCredentialsConfiguration')
 
+const CcSnapshotSchema = z
+  .object({
+    application_id: CcApplicationIDSchema,
+    blob_size_bytes: z
+      .int()
+      .min(0)
+      .openapi({ description: "The size of the snapshot's own data, without its parents." }),
+    created_at: CcISO8601TimestampSchema.openapi({
+      description: 'When the snapshot was created, to the second.',
+    }),
+    dir_id: z
+      .string()
+      .nullable()
+      .openapi({
+        description: 'The directory a directory snapshot is of. Null for a rootfs snapshot.',
+      }),
+    id: CcSnapshotIDSchema,
+    image_digest: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'The digest of the image a rootfs snapshot was taken from. Null for a directory snapshot.',
+      }),
+    image_ref: z
+      .string()
+      .nullable()
+      .openapi({
+        description: 'The image a rootfs snapshot was taken from. Null for a directory snapshot.',
+      }),
+    parent_snapshot_id: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'The snapshot this one is built on. Restoring it also needs its parent. Null for the first snapshot of a chain.',
+      }),
+    snapshot_type: z
+      .enum(['rootfs', 'directory'])
+      .openapi({
+        description: "A snapshot of a container's root filesystem, or of one of its directories.",
+      }),
+  })
+  .openapi({
+    required: [
+      'id',
+      'parent_snapshot_id',
+      'application_id',
+      'snapshot_type',
+      'dir_id',
+      'image_ref',
+      'image_digest',
+      'created_at',
+      'blob_size_bytes',
+    ],
+  })
+  .openapi('CcSnapshot')
+
+const CcListSnapshotsSchema = z
+  .array(CcSnapshotSchema)
+  .openapi({ description: 'A page of snapshots.' })
+  .openapi('CcListSnapshots')
+
 const CcMessagesSchema = z
   .array(
     z
@@ -40833,6 +40946,11 @@ const CcPrepareContainerImageRequestBodySchema = z
     required: ['image'],
   })
   .openapi('CcPrepareContainerImageRequestBody')
+
+const CcSnapshotRegistryJurisdictionSchema = z
+  .enum(['eu', 'fedramp', 'us'])
+  .openapi({ description: 'The jurisdiction of a managed registry.' })
+  .openapi('CcSnapshotRegistryJurisdiction')
 
 const CcV4BaseErrorResponseSchema = z
   .object({
@@ -72570,11 +72688,10 @@ const LoadBalancingLoadSheddingSchema = z
       .number()
       .min(0)
       .max(100)
-      .default(0)
       .exactOptional()
       .openapi({
         description:
-          'The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity.',
+          'The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic.',
         'x-auditable': true,
       }),
     default_policy: z
@@ -72583,33 +72700,58 @@ const LoadBalancingLoadSheddingSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs.',
+          'The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported.',
+        'x-auditable': true,
+      }),
+    mode: z
+      .literal('dynamic')
+      .exactOptional()
+      .openapi({
+        description:
+          "How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.",
+        'x-auditable': true,
+      }),
+    scaling_factor: z
+      .number()
+      .positive()
+      .exactOptional()
+      .openapi({
+        description:
+          'Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise.',
         'x-auditable': true,
       }),
     session_percent: z
       .number()
       .min(0)
       .max(100)
-      .default(0)
       .exactOptional()
       .openapi({
         description:
-          'The percent of existing sessions to shed from the pool, according to the session policy.',
+          'The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic.',
         'x-auditable': true,
       }),
     session_policy: z
       .literal('hash')
-      .default('hash')
       .exactOptional()
       .openapi({
         description:
-          'Only the hash policy is supported for existing sessions (to avoid exponential decay).',
+          'Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic.',
+        'x-auditable': true,
+      }),
+    target_load: z
+      .number()
+      .min(0)
+      .exactOptional()
+      .openapi({
+        description:
+          'The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header.',
         'x-auditable': true,
       }),
   })
   .nullable()
   .openapi({
-    description: 'Configures load shedding policies and percentages for the pool.',
+    description:
+      "Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.",
     'x-stainless-terraform-configurability': 'computed_optional',
     required: [],
   })
@@ -78320,7 +78462,11 @@ const ManagedDefenseVulnerabilityDiscoveryUploadCredentialsSchema = z
   .object({
     expires_in: z.literal(3600),
     remote: z.url().max(2048),
-    token: z.string().min(1).max(8192),
+    token: z
+      .string()
+      .min(1)
+      .max(8192)
+      .openapi({ 'x-auditable': false, 'x-forge-sensitive': true, 'x-sensitive': true }),
   })
   .openapi({ required: ['remote', 'token', 'expires_in'] })
   .openapi('ManagedDefenseVulnerabilityDiscoveryUploadCredentials')
@@ -78403,7 +78549,11 @@ const ManagedDefenseVulnerabilityDiscoveryCreateScanSchema = z
         }
       })
       .openapi({ description: 'Repository names must be unique within a request.' }),
-    telemetry_window: ManagedDefenseVulnerabilityDiscoveryTelemetryWindowSchema.exactOptional(),
+    telemetry_window:
+      ManagedDefenseVulnerabilityDiscoveryTelemetryWindowSchema.exactOptional().openapi({
+        description:
+          'Telemetry interval to analyze. Defaults to the 24 hours before the request is accepted, fixed at acceptance.',
+      }),
   })
   .openapi({ required: ['repos'] })
   .openapi('ManagedDefenseVulnerabilityDiscoveryCreateScan')
@@ -78507,7 +78657,11 @@ const ManagedDefenseVulnerabilityDiscoveryScanSchema = z
       'cancelled',
     ]),
     submitted_at: z.iso.datetime({ offset: true }).openapi({ readOnly: true }),
-    telemetry_window: ManagedDefenseVulnerabilityDiscoveryTelemetryWindowSchema.exactOptional(),
+    telemetry_window:
+      ManagedDefenseVulnerabilityDiscoveryTelemetryWindowSchema.exactOptional().openapi({
+        description:
+          'Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.',
+      }),
   })
   .openapi({
     required: [
@@ -80749,6 +80903,7 @@ const NetworkqualityTokenResultSchema = z
       .openapi({
         example:
           'eyJhbGciOiJFUzI1NiIsInR5cCI6ImNmc3BlZWQrand0Iiwia2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDAiLCJleWViYWxsX2lkIjoiZXllYmFsbC03ZjNhIiwic291cmNlX2lwcyI6WyIyMDMuMC4xMTMuNDIiLCIyMDAxOmRiODo6LzMyIl0sImlzcyI6InVybjpjbG91ZGZsYXJlOmNmc3BlZWQtYXBpOnN0YWdpbmciLCJhdWQiOiJ1cm46Y2xvdWRmbGFyZTpzcGVlZHRlc3Q6c3RhZ2luZyIsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMCIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzY3MjI2MjAwLCJieXRlcyI6MTAwMDAwMDAwMH0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -87343,6 +87498,7 @@ const PostureApiWebhookHeaderInputSchema = z
           'Header value. Required on Create and Evaluate. On Update, omit or set to null to keep existing value.',
         example: 'Bearer token123',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -87388,6 +87544,7 @@ const PostureApiCreateWebhookRequestSchema = z
         description: 'Secret key used for HMAC signing when authentication_type is "HMAC-Signing".',
         example: 'my-secret-key',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -87446,6 +87603,7 @@ const PostureApiEvaluateNewWebhookRequestSchema = z
         description: 'Secret key used for HMAC signing when authentication_type is "HMAC-Signing".',
         example: 'my-secret-key',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -88768,6 +88926,7 @@ const PostureApiUpdateWebhookRequestSchema = z
         description: 'Secret key used for HMAC signing when authentication_type is "HMAC-Signing".',
         example: 'my-secret-key',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -88839,6 +88998,7 @@ const PostureApiWebhookSchema = z
                   'Header value. This field is never returned in API responses for security reasons.',
                 example: 'my-authorization-value',
                 writeOnly: true,
+                'x-auditable': false,
                 'x-forge-sensitive': true,
                 'x-sensitive': true,
               }),
@@ -102506,7 +102666,7 @@ const SecretsStoreSecretNameSchema = z
   .openapi('SecretsStoreSecretName')
 
 const SecretsStoreScopesSchema = z
-  .array(z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch']))
+  .array(z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents']))
   .openapi({
     description:
       "The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret.",
@@ -102522,6 +102682,7 @@ const SecretsStoreValueSchema = z
       "The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - the API never returns this value; it exists only to create or modify secrets.",
     example: 'api-token-secret-123',
     writeOnly: true,
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -102602,7 +102763,7 @@ const SecretsStoreDuplicateSecretObjectSchema = z
   .openapi('SecretsStoreDuplicateSecretObject')
 
 const SecretsStoreInheritableScopesSchema = z
-  .array(z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch']))
+  .array(z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents']))
   .nullable()
   .openapi({
     description:
@@ -105485,12 +105646,12 @@ const SpectrumConfigPaygoAppConfigSchema = SpectrumConfigBaseAppConfigSchema.and
       origin_worker_status: SpectrumConfigOriginWorkerStatusSchema.exactOptional(),
       protocol: SpectrumConfigProtocolSchema,
       traffic_type: z
-        .union([z.enum(['direct', 'worker']), z.string().max(0)])
+        .enum(['direct', 'worker'])
         .default('direct')
         .exactOptional()
         .openapi({
           description:
-            'Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.',
+            'Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.',
         }),
     })
     .openapi({ required: ['protocol', 'dns'] }),
@@ -108350,6 +108511,26 @@ const TeamsDevicesAllowedToLeaveSchema = z
   })
   .openapi('TeamsDevicesAllowedToLeave')
 
+const TeamsDevicesAlwaysExcludeRequestSchema = z
+  .array(z.looseObject({}))
+  .nullable()
+  .openapi({
+    description: 'Deprecated and unused. This field is ignored by the server.',
+    deprecated: true,
+    'x-fern-deprecated': true,
+  })
+  .openapi('TeamsDevicesAlwaysExcludeRequest')
+
+const TeamsDevicesAlwaysIncludeRequestSchema = z
+  .array(z.looseObject({}))
+  .nullable()
+  .openapi({
+    description: 'Deprecated and unused. This field is ignored by the server.',
+    deprecated: true,
+    'x-fern-deprecated': true,
+  })
+  .openapi('TeamsDevicesAlwaysIncludeRequest')
+
 const TeamsDevicesAntivirusInputRequestSchema = z
   .object({
     update_window_days: z
@@ -109239,6 +109420,16 @@ const TeamsDevicesDefaultSchema = z
   })
   .openapi('TeamsDevicesDefault')
 
+const TeamsDevicesSchemasDescriptionSchema = z
+  .string()
+  .max(500)
+  .openapi({
+    description: 'A description of the profile.',
+    example: 'Policy for test teams.',
+    'x-auditable': true,
+  })
+  .openapi('TeamsDevicesSchemasDescription')
+
 const TeamsDevicesDisableAutoFallbackSchema = z
   .boolean()
   .default(false)
@@ -109602,7 +109793,7 @@ const TeamsDevicesProfileTypeSchema = z
   .default('warp')
   .openapi({
     description:
-      'The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.',
+      'The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.',
     example: 'warp',
     'x-auditable': true,
   })
@@ -109742,6 +109933,7 @@ const TeamsDevicesDefaultDeviceSettingsPolicySchema = z
         example: true,
         'x-auditable': true,
       }),
+    description: TeamsDevicesSchemasDescriptionSchema.exactOptional(),
     disable_auto_fallback: TeamsDevicesDisableAutoFallbackSchema.exactOptional(),
     dns_search_suffixes: TeamsDevicesDnsSearchSuffixesSchema.exactOptional(),
     enable_device_credential_authentication:
@@ -110550,16 +110742,6 @@ const TeamsDevicesDeviceResponseSchema = TeamsDevicesApiResponseSingleSchema.and
   z.object({ result: TeamsDevicesDeviceSchema.exactOptional() }).openapi({ required: [] }),
 ).openapi('TeamsDevicesDeviceResponse')
 
-const TeamsDevicesSchemasDescriptionSchema = z
-  .string()
-  .max(500)
-  .openapi({
-    description: 'A description of the policy.',
-    example: 'Policy for test teams.',
-    'x-auditable': true,
-  })
-  .openapi('TeamsDevicesSchemasDescription')
-
 const TeamsDevicesSchemasMatchSchema = z
   .string()
   .max(10000)
@@ -110764,23 +110946,53 @@ const TeamsDevicesDisableForTimeSchema = z
     '1': z
       .string()
       .exactOptional()
-      .openapi({ description: 'Override code that is valid for 1 hour.', example: '9106681' }),
+      .openapi({
+        description: 'Override code that is valid for 1 hour.',
+        example: '9106681',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
     '3': z
       .string()
       .exactOptional()
-      .openapi({ description: 'Override code that is valid for 3 hours.', example: '5356247' }),
+      .openapi({
+        description: 'Override code that is valid for 3 hours.',
+        example: '5356247',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
     '6': z
       .string()
       .exactOptional()
-      .openapi({ description: 'Override code that is valid for 6 hours.', example: '9478972' }),
+      .openapi({
+        description: 'Override code that is valid for 6 hours.',
+        example: '9478972',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
     '12': z
       .string()
       .exactOptional()
-      .openapi({ description: 'Override code that is valid for 12 hour2.', example: '3424359' }),
+      .openapi({
+        description: 'Override code that is valid for 12 hour2.',
+        example: '3424359',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
     '24': z
       .string()
       .exactOptional()
-      .openapi({ description: 'Override code that is valid for 24 hour.2.', example: '2887634' }),
+      .openapi({
+        description: 'Override code that is valid for 24 hour.2.',
+        example: '2887634',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
   })
   .openapi({ required: [] })
   .openapi('TeamsDevicesDisableForTime')
@@ -110809,27 +111021,16 @@ const TeamsDevicesSplitTunnelDescriptionRequestSchema = z
   })
   .openapi('TeamsDevicesSplitTunnelDescriptionRequest')
 
-const TeamsDevicesExcludeSplitTunnelWithAddressRequestSchema = z
-  .strictObject({
-    address: TeamsDevicesSplitTunnelAddressSchema,
-    description: TeamsDevicesSplitTunnelDescriptionRequestSchema.exactOptional(),
-  })
-  .openapi({ required: ['address'] })
-  .openapi('TeamsDevicesExcludeSplitTunnelWithAddressRequest')
-
-const TeamsDevicesExcludeSplitTunnelWithHostRequestSchema = z
-  .strictObject({
-    description: TeamsDevicesSplitTunnelDescriptionRequestSchema.exactOptional(),
-    host: TeamsDevicesSplitTunnelHostSchema,
-  })
-  .openapi({ required: ['host'] })
-  .openapi('TeamsDevicesExcludeSplitTunnelWithHostRequest')
-
 const TeamsDevicesSplitTunnelRequestSchema = z
-  .xor([
-    TeamsDevicesExcludeSplitTunnelWithAddressRequestSchema,
-    TeamsDevicesExcludeSplitTunnelWithHostRequestSchema,
-  ])
+  .looseObject({
+    address: TeamsDevicesSplitTunnelAddressSchema.exactOptional(),
+    description: TeamsDevicesSplitTunnelDescriptionRequestSchema.exactOptional(),
+    host: TeamsDevicesSplitTunnelHostSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.',
+    required: [],
+  })
   .openapi('TeamsDevicesSplitTunnelRequest')
 
 const TeamsDevicesExcludeRequestSchema = z
@@ -110847,6 +111048,57 @@ const TeamsDevicesFallbackDomainResponseCollectionSchema =
       .object({ result: z.array(TeamsDevicesFallbackDomainSchema).exactOptional() })
       .openapi({ required: [] }),
   ).openapi('TeamsDevicesFallbackDomainResponseCollection')
+
+const TeamsDevicesFallbackDomainsRequestSchema = z
+  .array(
+    z
+      .object({
+        description: z
+          .string()
+          .max(100)
+          .nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              'A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.',
+            example: 'Domain bypass for local development',
+            'x-auditable': true,
+          }),
+        dns_server: z
+          .array(TeamsDevicesIpSchema)
+          .nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              'A list of IP addresses to handle domain resolution. Null is treated as an empty list.',
+          }),
+        suffix: z
+          .string()
+          .openapi({
+            description: 'The domain suffix to match when resolving locally.',
+            example: 'example.com',
+            'x-auditable': true,
+          }),
+      })
+      .openapi({ required: ['suffix'] }),
+  )
+  .default([
+    { suffix: 'intranet' },
+    { suffix: 'internal' },
+    { suffix: 'private' },
+    { suffix: 'localdomain' },
+    { suffix: 'domain' },
+    { suffix: 'lan' },
+    { suffix: 'home' },
+    { suffix: 'host' },
+    { suffix: 'corp' },
+    { suffix: 'local' },
+    { suffix: 'localhost' },
+    { suffix: 'home.arpa' },
+    { suffix: 'invalid' },
+    { suffix: 'test' },
+  ])
+  .openapi('TeamsDevicesFallbackDomainsRequest')
 
 const TeamsDevicesTimestampSchema = z.iso
   .datetime({ offset: true })
@@ -110918,27 +111170,16 @@ const TeamsDevicesIncludeSplitTunnelDescriptionRequestSchema = z
   })
   .openapi('TeamsDevicesIncludeSplitTunnelDescriptionRequest')
 
-const TeamsDevicesIncludeSplitTunnelWithAddressRequestSchema = z
-  .strictObject({
-    address: TeamsDevicesIncludeSplitTunnelAddressSchema,
-    description: TeamsDevicesIncludeSplitTunnelDescriptionRequestSchema.exactOptional(),
-  })
-  .openapi({ required: ['address'] })
-  .openapi('TeamsDevicesIncludeSplitTunnelWithAddressRequest')
-
-const TeamsDevicesIncludeSplitTunnelWithHostRequestSchema = z
-  .strictObject({
-    description: TeamsDevicesIncludeSplitTunnelDescriptionRequestSchema.exactOptional(),
-    host: TeamsDevicesIncludeSplitTunnelHostSchema,
-  })
-  .openapi({ required: ['host'] })
-  .openapi('TeamsDevicesIncludeSplitTunnelWithHostRequest')
-
 const TeamsDevicesSplitTunnelIncludeRequestSchema = z
-  .xor([
-    TeamsDevicesIncludeSplitTunnelWithAddressRequestSchema,
-    TeamsDevicesIncludeSplitTunnelWithHostRequestSchema,
-  ])
+  .looseObject({
+    address: TeamsDevicesIncludeSplitTunnelAddressSchema.exactOptional(),
+    description: TeamsDevicesIncludeSplitTunnelDescriptionRequestSchema.exactOptional(),
+    host: TeamsDevicesIncludeSplitTunnelHostSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'A Split Tunnel include entry. Only one of `address` or `host` can be provided.',
+    required: [],
+  })
   .openapi('TeamsDevicesSplitTunnelIncludeRequest')
 
 const TeamsDevicesIncludeRequestSchema = z
@@ -111178,7 +111419,17 @@ const TeamsDevicesOverrideCodeCreateRequestSchema = z
   .openapi('TeamsDevicesOverrideCodeCreateRequest')
 
 const TeamsDevicesOverrideCodesSchema = z
-  .object({ disable_for_time: z.record(z.string(), z.string()).exactOptional() })
+  .object({
+    disable_for_time: z
+      .record(z.string(), z.string())
+      .exactOptional()
+      .openapi({
+        description: 'Admin override codes keyed by the number of hours they remain valid.',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
+  })
   .openapi({ required: [] })
   .openapi('TeamsDevicesOverrideCodes')
 
@@ -111642,6 +111893,17 @@ const TeamsDevicesSchemasConfigRequestSchema = z
   })
   .openapi('TeamsDevicesSchemasConfigRequest')
 
+const TeamsDevicesSchemasDescriptionRequestSchema = z
+  .string()
+  .max(500)
+  .nullable()
+  .openapi({
+    description: 'A description of the profile. Set to null to unset.',
+    example: 'Policy for test teams.',
+    'x-auditable': true,
+  })
+  .openapi('TeamsDevicesSchemasDescriptionRequest')
+
 const TeamsDevicesSchemasIdResponseSchema = TeamsDevicesApiResponseSingleSchema.and(
   z.object({ result: z.looseObject({}).nullable().exactOptional() }).openapi({ required: [] }),
 ).openapi('TeamsDevicesSchemasIdResponse')
@@ -111663,6 +111925,16 @@ const TeamsDevicesSingleResponseSchema = TeamsDevicesApiResponseSingleSchema.and
     .object({ result: TeamsDevicesDevicePostureRulesSchema.exactOptional() })
     .openapi({ required: [] }),
 ).openapi('TeamsDevicesSingleResponse')
+
+const TeamsDevicesSpeedTestSettingsRequestSchema = z
+  .looseObject({})
+  .nullable()
+  .openapi({
+    description: 'Deprecated and unused. This field is ignored by the server.',
+    deprecated: true,
+    'x-fern-deprecated': true,
+  })
+  .openapi('TeamsDevicesSpeedTestSettingsRequest')
 
 const TeamsDevicesSplitTunnelIncludeResponseCollectionSchema =
   TeamsDevicesApiResponseCollectionSchema.and(
@@ -111715,6 +111987,42 @@ const TeamsDevicesV4ErrorResponseSchema = z
   })
   .openapi({ required: ['result', 'success', 'errors', 'messages'] })
   .openapi('TeamsDevicesV4ErrorResponse')
+
+const TeamsDevicesVirtualNetworksUpdateRequestSchema = z
+  .strictObject({
+    allowed: z
+      .array(z.uuid().openapi({ 'x-auditable': true }))
+      .min(1)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.',
+        example: ['f174e90a-fafe-4643-bbbc-4a0ed4fc8415'],
+      }),
+    default: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        description: 'The default virtual network ID. Must be included in the `allowed` list.',
+        example: 'f174e90a-fafe-4643-bbbc-4a0ed4fc8415',
+        'x-auditable': true,
+      }),
+  })
+  .nullable()
+  .openapi({
+    description:
+      'Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.',
+    required: [],
+  })
+  .openapi('TeamsDevicesVirtualNetworksUpdateRequest')
 
 const TeamsDevicesZeroTrustAccountDeviceSettingsSchema = z
   .object({
@@ -125251,6 +125559,114 @@ const WorkersUsageModelSchema = z
   })
   .openapi('WorkersUsageModel')
 
+const WorkersMultipartScriptMetadataSchema = z
+  .object({
+    assets: WorkersAssets_2Schema.exactOptional(),
+    bindings: WorkersBindingsSchema.exactOptional(),
+    body_part: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.',
+        example: 'worker.js',
+      }),
+    cache_options: WorkersCacheOptionsSchema.exactOptional(),
+    code_update_strategy: z
+      .xor([WorkersCodeUpdateStrategySchema, z.literal(null).nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.',
+      }),
+    compatibility_date: WorkersCompatibilityDateSchema.exactOptional(),
+    compatibility_flags: WorkersCompatibilityFlagsSchema.exactOptional(),
+    exports: WorkersExportsConfigMapSchema.exactOptional().openapi({
+      description:
+        'Declarative exports for the Worker. Worker entrypoint\nentries (`type: worker`) carry cache configuration for\nthat entrypoint.\n',
+      writeOnly: true,
+    }),
+    exports_reconciliation: WorkersExportsReconciliationResultSchema.exactOptional().openapi({
+      description:
+        'Summary of the declarative exports reconciliation that ran\non this upload. Populated only when the uploaded metadata\nincluded an `exports` block. Durable Object entries drive\nreconciliation; `type: worker` entries do not contribute to\nthis summary.\n',
+    }),
+    keep_assets: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.',
+        example: false,
+      }),
+    keep_bindings: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description: 'List of binding types to keep from previous_upload.',
+        'x-stainless-collection-type': 'set',
+      }),
+    limits: WorkersLimitsSchema.exactOptional(),
+    logpush: WorkersLogpushSchema.exactOptional(),
+    main_module: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.',
+        example: 'worker.js',
+      }),
+    migrations: z
+      .xor([WorkersSingleStepMigrationsSchema, WorkersMultipleStepMigrationsSchema])
+      .exactOptional()
+      .openapi({
+        description: 'Migrations to apply for Durable Objects associated with this Worker.',
+        writeOnly: true,
+      }),
+    observability: WorkersObservability_2Schema.exactOptional(),
+    package_dependencies: z
+      .array(
+        z
+          .object({
+            installedVersion: z
+              .string()
+              .openapi({
+                description:
+                  'The exact version that was resolved and installed by the package manager.',
+                example: '4.17.22',
+              }),
+            name: z.string().openapi({ description: 'The npm package name.', example: 'lodash' }),
+            packageJsonVersion: z
+              .string()
+              .openapi({
+                description: 'The version constraint as written in package.json.',
+                example: '^4.17.21',
+              }),
+          })
+          .openapi({ required: ['name', 'packageJsonVersion', 'installedVersion'] }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          'The list of npm packages that were installed and used when this Worker\nversion was built.\n',
+        'x-auditable': true,
+      }),
+    placement: WorkersPlacementInfoSchema.exactOptional(),
+    tags: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description: 'List of strings to use as tags for this Worker.',
+        'x-stainless-collection-type': 'set',
+      }),
+    tail_consumers: WorkersTailConsumersSchema.exactOptional(),
+    usage_model: WorkersUsageModelSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'JSON-encoded metadata about the uploaded parts and Worker configuration.',
+    required: [],
+  })
+  .openapi('WorkersMultipartScriptMetadata')
+
 const WorkersMultipartScriptSchema = z
   .object({
     files: z
@@ -125261,114 +125677,7 @@ const WorkersMultipartScriptSchema = z
           'An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.',
         'x-stainless-collection-type': 'set',
       }),
-    metadata: z
-      .object({
-        assets: WorkersAssets_2Schema.exactOptional(),
-        bindings: WorkersBindingsSchema.exactOptional(),
-        body_part: z
-          .string()
-          .exactOptional()
-          .openapi({
-            description:
-              'Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.',
-            example: 'worker.js',
-          }),
-        cache_options: WorkersCacheOptionsSchema.exactOptional(),
-        code_update_strategy: z
-          .xor([WorkersCodeUpdateStrategySchema, z.literal(null).nullable()])
-          .exactOptional()
-          .openapi({
-            description:
-              'Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.',
-          }),
-        compatibility_date: WorkersCompatibilityDateSchema.exactOptional(),
-        compatibility_flags: WorkersCompatibilityFlagsSchema.exactOptional(),
-        exports: WorkersExportsConfigMapSchema.exactOptional().openapi({
-          description:
-            'Declarative exports for the Worker. Worker entrypoint\nentries (`type: worker`) carry cache configuration for\nthat entrypoint.\n',
-          writeOnly: true,
-        }),
-        exports_reconciliation: WorkersExportsReconciliationResultSchema.exactOptional().openapi({
-          description:
-            'Summary of the declarative exports reconciliation that ran\non this upload. Populated only when the uploaded metadata\nincluded an `exports` block. Durable Object entries drive\nreconciliation; `type: worker` entries do not contribute to\nthis summary.\n',
-        }),
-        keep_assets: z
-          .boolean()
-          .exactOptional()
-          .openapi({
-            description:
-              'Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.',
-            example: false,
-          }),
-        keep_bindings: z
-          .array(z.string())
-          .exactOptional()
-          .openapi({
-            description: 'List of binding types to keep from previous_upload.',
-            'x-stainless-collection-type': 'set',
-          }),
-        limits: WorkersLimitsSchema.exactOptional(),
-        logpush: WorkersLogpushSchema.exactOptional(),
-        main_module: z
-          .string()
-          .exactOptional()
-          .openapi({
-            description:
-              'Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.',
-            example: 'worker.js',
-          }),
-        migrations: z
-          .xor([WorkersSingleStepMigrationsSchema, WorkersMultipleStepMigrationsSchema])
-          .exactOptional()
-          .openapi({
-            description: 'Migrations to apply for Durable Objects associated with this Worker.',
-            writeOnly: true,
-          }),
-        observability: WorkersObservability_2Schema.exactOptional(),
-        package_dependencies: z
-          .array(
-            z
-              .object({
-                installedVersion: z
-                  .string()
-                  .openapi({
-                    description:
-                      'The exact version that was resolved and installed by the package manager.',
-                    example: '4.17.22',
-                  }),
-                name: z
-                  .string()
-                  .openapi({ description: 'The npm package name.', example: 'lodash' }),
-                packageJsonVersion: z
-                  .string()
-                  .openapi({
-                    description: 'The version constraint as written in package.json.',
-                    example: '^4.17.21',
-                  }),
-              })
-              .openapi({ required: ['name', 'packageJsonVersion', 'installedVersion'] }),
-          )
-          .exactOptional()
-          .openapi({
-            description:
-              'The list of npm packages that were installed and used when this Worker\nversion was built.\n',
-            'x-auditable': true,
-          }),
-        placement: WorkersPlacementInfoSchema.exactOptional(),
-        tags: z
-          .array(z.string())
-          .exactOptional()
-          .openapi({
-            description: 'List of strings to use as tags for this Worker.',
-            'x-stainless-collection-type': 'set',
-          }),
-        tail_consumers: WorkersTailConsumersSchema.exactOptional(),
-        usage_model: WorkersUsageModelSchema.exactOptional(),
-      })
-      .openapi({
-        description: 'JSON-encoded metadata about the uploaded parts and Worker configuration.',
-        required: [],
-      }),
+    metadata: WorkersMultipartScriptMetadataSchema,
   })
   .openapi({
     example: {
@@ -140856,7 +141165,9 @@ const SecretsStoreScopesQueryParamsSchema = z
         : (Array.isArray(val) ? val : [val]).flatMap((item) =>
             typeof item === 'string' ? item.split(',') : [item],
           ),
-    z.array(z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch'])),
+    z.array(
+      z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents']),
+    ),
   )
   .exactOptional()
   .openapi({
@@ -140868,7 +141179,7 @@ const SecretsStoreScopesQueryParamsSchema = z
       schema: {
         type: 'array',
         items: {
-          enum: ['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch'],
+          enum: ['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents'],
           type: 'string',
         },
       },
@@ -145502,25 +145813,9 @@ const WorkersScriptUploadRequestBody = {
               description:
                 'JSON-encoded metadata about the uploaded parts and Worker configuration.',
               required: [],
-            }),
-        })
-        .openapi({
-          example: {
-            files: [
-              'export default {\n  async fetch(request, env, ctx) {\n    return new Response("Hello, world!");\n  }\n};',
-            ],
-            metadata: {
-              compatibility_date: {},
-              compatibility_flags: ['nodejs_compat'],
-              main_module: 'worker.js',
-            },
-          },
-          required: ['metadata'],
-        })
-        .and(
-          z
-            .object({
-              metadata: z
+            })
+            .and(
+              z
                 .object({
                   annotations: z
                     .object({
@@ -145549,11 +145844,22 @@ const WorkersScriptUploadRequestBody = {
                       required: [],
                     }),
                 })
-                .exactOptional()
                 .openapi({ required: [] }),
-            })
-            .openapi({ required: [] }),
-        ),
+            ),
+        })
+        .openapi({
+          example: {
+            files: [
+              'export default {\n  async fetch(request, env, ctx) {\n    return new Response("Hello, world!");\n  }\n};',
+            ],
+            metadata: {
+              compatibility_date: {},
+              compatibility_flags: ['nodejs_compat'],
+              main_module: 'worker.js',
+            },
+          },
+          required: ['metadata'],
+        }),
       encoding: {
         files: {
           contentType:
@@ -179853,7 +180159,7 @@ export const postAccountsAccountIdAiSearchInstancesRoute = createRoute({
                     .exactOptional()
                     .openapi({
                       description:
-                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                     }),
                   use_ocr: z
                     .boolean()
@@ -180510,7 +180816,7 @@ export const postAccountsAccountIdAiSearchInstancesRoute = createRoute({
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -181339,7 +181645,7 @@ export const getAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -182049,7 +182355,7 @@ export const putAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                     .exactOptional()
                     .openapi({
                       description:
-                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                     }),
                   use_ocr: z
                     .boolean()
@@ -182738,7 +183044,7 @@ export const putAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -183548,7 +183854,7 @@ export const deleteAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -187296,7 +187602,7 @@ export const postAccountsAccountIdAiSearchNamespacesNamespaceInstancesRoute = cr
                     .exactOptional()
                     .openapi({
                       description:
-                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                     }),
                   use_ocr: z
                     .boolean()
@@ -187953,7 +188259,7 @@ export const postAccountsAccountIdAiSearchNamespacesNamespaceInstancesRoute = cr
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -188800,7 +189106,7 @@ export const getAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute = c
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -189528,7 +189834,7 @@ export const putAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute = c
                     .exactOptional()
                     .openapi({
                       description:
-                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                        'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                     }),
                   use_ocr: z
                     .boolean()
@@ -190217,7 +190523,7 @@ export const putAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute = c
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -191045,7 +191351,7 @@ export const deleteAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute 
                         .exactOptional()
                         .openapi({
                           description:
-                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.',
+                            'Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.',
                         }),
                       use_ocr: z
                         .boolean()
@@ -217061,7 +217367,7 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     interestingOnly: z.boolean().exactOptional(),
@@ -217293,6 +217599,37 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -217677,7 +218014,7 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     rejectRequestPattern: z
@@ -217901,6 +218238,37 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -218662,6 +219030,37 @@ export const postAccountsAccountIdBrowserRenderingCrawlRoute = createRoute({
         },
       },
     },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
+        },
+      },
+    },
     429: {
       description:
         'Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.',
@@ -219071,6 +219470,28 @@ export const getAccountsAccountIdBrowserRenderingCrawlJobIdRoute = createRoute({
         },
       },
     },
+    404: {
+      description: 'Crawl job not found.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+        },
+      },
+    },
     500: {
       description: 'Internal server error.',
       content: {
@@ -219408,6 +219829,37 @@ export const postAccountsAccountIdBrowserRenderingDevtoolsBrowserRoute = createR
                 .openapi({ description: 'WebSocket URL for the session.' }),
             })
             .openapi({ required: ['sessionId'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -220785,6 +221237,37 @@ export const postAccountsAccountIdBrowserRenderingDevtoolsBrowserSessionIdLiveVi
           },
         },
       },
+      413: {
+        description: 'The request body exceeds the 32 MiB limit.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                errors: z
+                  .array(
+                    z
+                      .object({
+                        code: z.number().openapi({ description: 'Error code.' }),
+                        message: z.string().openapi({ description: 'Error message.' }),
+                      })
+                      .openapi({ required: ['message', 'code'] }),
+                  )
+                  .exactOptional(),
+                success: z.boolean().openapi({ description: 'Response status.' }),
+              })
+              .openapi({ required: ['success'] }),
+            example: {
+              errors: [
+                {
+                  code: 2000,
+                  message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+                },
+              ],
+              success: false,
+            },
+          },
+        },
+      },
       500: {
         description: 'Internal server error',
         content: {
@@ -221341,7 +221824,7 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     prompt: z.string().exactOptional(),
@@ -221583,6 +222066,37 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -221974,7 +222488,7 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     rejectRequestPattern: z
@@ -222201,6 +222715,37 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -222585,7 +223130,7 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     rejectRequestPattern: z
@@ -222815,6 +223360,37 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -223199,7 +223775,7 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     pdfOptions: z
@@ -223485,6 +224061,37 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -224137,7 +224744,7 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     rejectRequestPattern: z
@@ -224394,6 +225001,37 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -224778,7 +225416,7 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     rejectRequestPattern: z
@@ -225005,6 +225643,37 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -225873,7 +226542,7 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
   tags: ['brapi'],
   summary: 'Capture multiple page formats.',
   description:
-    'Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.',
+    'Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.',
   operationId: 'brapi-post_Snapshot',
   request: {
     params: z.object({
@@ -226212,7 +226881,7 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                       .exactOptional()
                       .openapi({
                         description:
-                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.',
+                          'Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.',
                         example: '<h1>Hello World!</h1>',
                       }),
                     interestingOnly: z.boolean().exactOptional(),
@@ -226681,6 +227350,37 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
               success: z.boolean().openapi({ description: 'Response status.' }),
             })
             .openapi({ required: ['success'] }),
+        },
+      },
+    },
+    413: {
+      description: 'The request body exceeds the 32 MiB limit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z
+                .array(
+                  z
+                    .object({
+                      code: z.number().openapi({ description: 'Error code.' }),
+                      message: z.string().openapi({ description: 'Error message.' }),
+                    })
+                    .openapi({ required: ['message', 'code'] }),
+                )
+                .exactOptional(),
+              success: z.boolean().openapi({ description: 'Response status.' }),
+            })
+            .openapi({ required: ['success'] }),
+          example: {
+            errors: [
+              {
+                code: 2000,
+                message: 'Request body of 41943040 bytes exceeds the 33554432-byte limit',
+              },
+            ],
+            success: false,
+          },
         },
       },
     },
@@ -232659,7 +233359,7 @@ export const postAccountsAccountIdCloudforceOneEventsCategoriesCategoryIdRoute =
   tags: ['Category'],
   summary: 'Update an event category (legacy)',
   description:
-    'Legacy. Use `threat-intel events categories update` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.',
+    'Legacy. Use `threat-intel events categories edit` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.',
   operationId: 'post_LegacyCategoryUpdate',
   request: {
     params: z.object({
@@ -232823,7 +233523,7 @@ export const patchAccountsAccountIdCloudforceOneEventsCategoriesCategoryIdRoute 
   tags: ['Category'],
   summary: 'Update an event category (legacy)',
   description:
-    'Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.',
+    'Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.',
   operationId: 'patch_LegacyCategoryUpdate',
   request: {
     params: z.object({
@@ -244819,7 +245519,7 @@ export const patchAccountsAccountIdCloudforceOneEventsTagsCategoriesCategoryUuid
     tags: ['TagCategory'],
     summary: 'Update a tag category (legacy)',
     description:
-      'Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.',
+      'Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.',
     operationId: 'patch_LegacyTagCategoryUpdate',
     request: {
       params: z.object({
@@ -248191,7 +248891,7 @@ export const deleteAccountsAccountIdCloudforceOneEventsDatasetIdDeleteRoute = cr
   tags: ['Event'],
   summary: 'Delete events (legacy)',
   description:
-    'Legacy. Use `threat-intel events delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.',
+    'Legacy. Use `threat-intel events bulk-delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.',
   operationId: 'delete_LegacyEventDelete',
   request: {
     params: z.object({
@@ -256124,9 +256824,9 @@ export const getAccountsAccountIdCloudforceOneV2BrandProtectionUrlInfoRoute = cr
   method: 'get',
   path: '/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/info',
   tags: ['Brand Protection'],
-  summary: 'Get URL scan information',
+  summary: '[Deprecated] Get URL scan information',
   description:
-    'Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.',
+    'DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL info remains the supported path. Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.',
   operationId: 'get_BrandProtectionUrlInfo',
   request: {
     params: z.object({
@@ -256207,6 +256907,7 @@ export const getAccountsAccountIdCloudforceOneV2BrandProtectionUrlInfoRoute = cr
     },
     429: { description: 'URL information rate limit exceeded' },
   },
+  deprecated: true,
   security: [{ api_token: [] }],
 })
 
@@ -256214,9 +256915,9 @@ export const postAccountsAccountIdCloudforceOneV2BrandProtectionUrlSubmitRoute =
   method: 'post',
   path: '/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit',
   tags: ['Brand Protection'],
-  summary: 'Submit a URL for scanning',
+  summary: '[Deprecated] Submit a URL for scanning',
   description:
-    'Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.',
+    'DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.',
   operationId: 'post_BrandProtectionUrlSubmit',
   request: {
     params: z.object({
@@ -256288,6 +256989,7 @@ export const postAccountsAccountIdCloudforceOneV2BrandProtectionUrlSubmitRoute =
     409: { description: 'The hostname was scanned recently' },
     429: { description: 'URL submission rate limit exceeded' },
   },
+  deprecated: true,
   security: [{ api_token: [] }],
 })
 
@@ -263966,26 +264668,42 @@ export const getAccountsAccountIdCloudforceOneV2RequestsProjectTypeRequestIdMess
       }),
       query: z.object({
         page: z
-          .string()
-          .default('1')
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int().min(1),
+          )
+          .default(1)
           .exactOptional()
           .openapi({
             param: {
               name: 'page',
               in: 'query',
-              schema: { type: 'string', default: '1' },
+              schema: { type: 'integer', default: 1, minimum: 1 },
               required: false,
             },
           }),
         per_page: z
-          .string()
-          .default('10')
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int().min(1),
+          )
+          .default(10)
           .exactOptional()
           .openapi({
             param: {
               name: 'per_page',
               in: 'query',
-              schema: { type: 'string', default: '10' },
+              schema: { type: 'integer', default: 10, minimum: 1 },
               required: false,
             },
           }),
@@ -265204,6 +265922,39 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesRoute = cre
                         fetched_at: z.string(),
                         id: z.uuid(),
                         link: z.string().nullable(),
+                        processing: z
+                          .object({
+                            content: z
+                              .enum(['pending', 'running', 'succeeded', 'failed', 'skipped'])
+                              .openapi({
+                                description:
+                                  'pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.',
+                              }),
+                            done: z
+                              .boolean()
+                              .openapi({
+                                description:
+                                  'True when every stage succeeded, failed or was skipped. Clients can stop polling then.',
+                              }),
+                            enrichment: z
+                              .enum(['pending', 'running', 'succeeded', 'failed', 'skipped'])
+                              .openapi({
+                                description:
+                                  'pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.',
+                              }),
+                            indicators: z
+                              .enum(['pending', 'running', 'succeeded', 'failed', 'skipped'])
+                              .openapi({
+                                description:
+                                  'pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.',
+                              }),
+                          })
+                          .nullable()
+                          .openapi({
+                            description:
+                              'Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read.',
+                            required: ['done', 'content', 'indicators', 'enrichment'],
+                          }),
                         published_at: z.string().nullable(),
                         read: z.boolean(),
                         read_at: z.string().nullable(),
@@ -265303,6 +266054,7 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesRoute = cre
                           'dataset_id',
                           'relevance',
                           'relevance_coverage',
+                          'processing',
                         ],
                       }),
                   ),
@@ -265733,7 +266485,7 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRo
   tags: ['Threat Signals'],
   summary: 'Get Threat Signals article',
   description:
-    "Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account's Priority Intelligence Requirements.",
+    "Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account's Priority Intelligence Requirements.",
   operationId: 'rssArticleGet',
   request: {
     params: z.object({
@@ -265786,6 +266538,189 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRo
                     }),
                   link: z.string().nullable(),
                   metadata: z.looseObject({}).nullable(),
+                  processing: z
+                    .object({
+                      counts: z
+                        .object({
+                          failed: z.int(),
+                          not_recorded: z.int(),
+                          pending: z.int(),
+                          running: z.int(),
+                          skipped: z.int(),
+                          succeeded: z.int(),
+                          total: z.int(),
+                        })
+                        .openapi({
+                          description:
+                            'Step counts by status. Custom skills count once they start; the other steps always count.',
+                          required: [
+                            'total',
+                            'pending',
+                            'running',
+                            'succeeded',
+                            'failed',
+                            'skipped',
+                            'not_recorded',
+                          ],
+                        }),
+                      done: z
+                        .boolean()
+                        .openapi({
+                          description:
+                            'True when every stage succeeded, failed or was skipped. Clients can stop polling then.',
+                        }),
+                      stages: z
+                        .object({
+                          content: z
+                            .object({
+                              counts: z
+                                .object({
+                                  failed: z.int(),
+                                  not_recorded: z.int(),
+                                  pending: z.int(),
+                                  running: z.int(),
+                                  skipped: z.int(),
+                                  succeeded: z.int(),
+                                  total: z.int(),
+                                })
+                                .openapi({
+                                  description:
+                                    'Step counts by status. Custom skills count once they start; the other steps always count.',
+                                  required: [
+                                    'total',
+                                    'pending',
+                                    'running',
+                                    'succeeded',
+                                    'failed',
+                                    'skipped',
+                                    'not_recorded',
+                                  ],
+                                }),
+                              finished_at: z
+                                .string()
+                                .nullable()
+                                .openapi({
+                                  description:
+                                    "When the stage's last step finished. Null until the stage is done.",
+                                }),
+                              started_at: z
+                                .string()
+                                .nullable()
+                                .openapi({ description: "When the stage's first step started." }),
+                              status: z
+                                .enum(['pending', 'running', 'succeeded', 'failed', 'skipped'])
+                                .openapi({
+                                  description:
+                                    'pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.',
+                                }),
+                            })
+                            .openapi({
+                              required: ['status', 'started_at', 'finished_at', 'counts'],
+                            }),
+                          enrichment: z
+                            .object({
+                              counts: z
+                                .object({
+                                  failed: z.int(),
+                                  not_recorded: z.int(),
+                                  pending: z.int(),
+                                  running: z.int(),
+                                  skipped: z.int(),
+                                  succeeded: z.int(),
+                                  total: z.int(),
+                                })
+                                .openapi({
+                                  description:
+                                    'Step counts by status. Custom skills count once they start; the other steps always count.',
+                                  required: [
+                                    'total',
+                                    'pending',
+                                    'running',
+                                    'succeeded',
+                                    'failed',
+                                    'skipped',
+                                    'not_recorded',
+                                  ],
+                                }),
+                              finished_at: z
+                                .string()
+                                .nullable()
+                                .openapi({
+                                  description:
+                                    "When the stage's last step finished. Null until the stage is done.",
+                                }),
+                              started_at: z
+                                .string()
+                                .nullable()
+                                .openapi({ description: "When the stage's first step started." }),
+                              status: z
+                                .enum(['pending', 'running', 'succeeded', 'failed', 'skipped'])
+                                .openapi({
+                                  description:
+                                    'pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.',
+                                }),
+                            })
+                            .openapi({
+                              required: ['status', 'started_at', 'finished_at', 'counts'],
+                            }),
+                          indicators: z
+                            .object({
+                              counts: z
+                                .object({
+                                  failed: z.int(),
+                                  not_recorded: z.int(),
+                                  pending: z.int(),
+                                  running: z.int(),
+                                  skipped: z.int(),
+                                  succeeded: z.int(),
+                                  total: z.int(),
+                                })
+                                .openapi({
+                                  description:
+                                    'Step counts by status. Custom skills count once they start; the other steps always count.',
+                                  required: [
+                                    'total',
+                                    'pending',
+                                    'running',
+                                    'succeeded',
+                                    'failed',
+                                    'skipped',
+                                    'not_recorded',
+                                  ],
+                                }),
+                              finished_at: z
+                                .string()
+                                .nullable()
+                                .openapi({
+                                  description:
+                                    "When the stage's last step finished. Null until the stage is done.",
+                                }),
+                              started_at: z
+                                .string()
+                                .nullable()
+                                .openapi({ description: "When the stage's first step started." }),
+                              status: z
+                                .enum(['pending', 'running', 'succeeded', 'failed', 'skipped'])
+                                .openapi({
+                                  description:
+                                    'pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.',
+                                }),
+                            })
+                            .openapi({
+                              required: ['status', 'started_at', 'finished_at', 'counts'],
+                            }),
+                        })
+                        .openapi({ required: ['content', 'indicators', 'enrichment'] }),
+                      updated_at: z
+                        .string()
+                        .openapi({ description: "When the article's processing last changed." }),
+                    })
+                    .nullable()
+                    .openapi({
+                      description:
+                        'Processing status of each stage, with times and step counts. Every step is at /articles/{article_id}/processing. Null when it could not be read.',
+                      required: ['done', 'updated_at', 'counts', 'stages'],
+                    }),
                   published_at: z.string().nullable(),
                   read: z.boolean(),
                   read_at: z.string().nullable(),
@@ -265893,6 +266828,7 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRo
                     'indicator_extraction_status',
                     'relevance',
                     'relevance_coverage',
+                    'processing',
                   ],
                 }),
               success: z.literal(true),
@@ -266108,6 +267044,199 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdCo
       200: {
         description: 'Threat Signals response.',
         content: { 'text/html': { schema: z.string() }, 'text/plain': { schema: z.string() } },
+      },
+      '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+    },
+    security: [{ api_token: [] }],
+  })
+
+export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRoute =
+  createRoute({
+    method: 'get',
+    path: '/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing',
+    tags: ['Threat Signals'],
+    summary: 'Get Threat Signals article processing',
+    description:
+      "Retrieves a Threat Signals article's processing: the status and times of each stage (content, indicators, enrichment), step counts, and every step. Free Threat Signals accounts do not see custom skill steps.",
+    operationId: 'rssArticleProcessingGet',
+    request: {
+      params: z.object({
+        account_id: z
+          .string()
+          .openapi({
+            param: { name: 'account_id', in: 'path', required: true, schema: { type: 'string' } },
+          }),
+        article_id: z
+          .uuid()
+          .openapi({
+            param: {
+              name: 'article_id',
+              in: 'path',
+              required: true,
+              schema: {
+                description: 'Threat Signals article UUID',
+                type: 'string',
+                format: 'uuid',
+              },
+            },
+            description: 'Threat Signals article UUID',
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Threat Signals response.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                errors: z.array(
+                  z.object({ message: z.string() }).openapi({ required: ['message'] }),
+                ),
+                result: z
+                  .object({
+                    counts: z
+                      .object({
+                        failed: z.int(),
+                        not_recorded: z.int(),
+                        pending: z.int(),
+                        running: z.int(),
+                        skipped: z.int(),
+                        succeeded: z.int(),
+                        total: z.int(),
+                      })
+                      .openapi({
+                        description:
+                          'Step counts by status. Custom skills count once they start; the other steps always count.',
+                        required: [
+                          'total',
+                          'pending',
+                          'running',
+                          'succeeded',
+                          'failed',
+                          'skipped',
+                          'not_recorded',
+                        ],
+                      }),
+                    done: z
+                      .boolean()
+                      .openapi({
+                        description:
+                          'True when every stage succeeded, failed or was skipped. Clients can stop polling then.',
+                      }),
+                    stages: z
+                      .array(
+                        z
+                          .object({
+                            counts: z
+                              .object({
+                                failed: z.int(),
+                                not_recorded: z.int(),
+                                pending: z.int(),
+                                running: z.int(),
+                                skipped: z.int(),
+                                succeeded: z.int(),
+                                total: z.int(),
+                              })
+                              .openapi({
+                                description:
+                                  'Step counts by status. Custom skills count once they start; the other steps always count.',
+                                required: [
+                                  'total',
+                                  'pending',
+                                  'running',
+                                  'succeeded',
+                                  'failed',
+                                  'skipped',
+                                  'not_recorded',
+                                ],
+                              }),
+                            finished_at: z
+                              .string()
+                              .nullable()
+                              .openapi({
+                                description:
+                                  "When the stage's last step finished. Null until the stage is done.",
+                              }),
+                            stage: z.enum(['content', 'indicators', 'enrichment']),
+                            started_at: z
+                              .string()
+                              .nullable()
+                              .openapi({ description: "When the stage's first step started." }),
+                            status: z
+                              .enum(['pending', 'running', 'succeeded', 'failed', 'skipped'])
+                              .openapi({
+                                description:
+                                  'pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.',
+                              }),
+                            steps: z
+                              .array(
+                                z
+                                  .object({
+                                    finished_at: z.string().nullable(),
+                                    key: z
+                                      .string()
+                                      .openapi({
+                                        description:
+                                          'The custom skill ID for skill steps; empty otherwise.',
+                                      }),
+                                    started_at: z.string().nullable(),
+                                    status: z
+                                      .enum([
+                                        'pending',
+                                        'running',
+                                        'succeeded',
+                                        'failed',
+                                        'skipped',
+                                        'not_recorded',
+                                      ])
+                                      .openapi({
+                                        description:
+                                          'pending: not reached yet. skipped: did no work, for example because there was nothing to work on. not_recorded: the article was processed before steps were recorded.',
+                                      }),
+                                    step: z
+                                      .string()
+                                      .openapi({
+                                        description:
+                                          'content: pull, clean. indicators: extract, filter, cves, event. enrichment: summary, tags, ioc_context, skill, pir.',
+                                      }),
+                                  })
+                                  .openapi({
+                                    required: [
+                                      'step',
+                                      'key',
+                                      'status',
+                                      'started_at',
+                                      'finished_at',
+                                    ],
+                                  }),
+                              )
+                              .openapi({ description: 'In the order they started.' }),
+                          })
+                          .openapi({
+                            required: [
+                              'status',
+                              'started_at',
+                              'finished_at',
+                              'counts',
+                              'stage',
+                              'steps',
+                            ],
+                          }),
+                      )
+                      .openapi({
+                        description: 'content, indicators and enrichment, in that order.',
+                      }),
+                    updated_at: z
+                      .string()
+                      .openapi({ description: "When the article's processing last changed." }),
+                  })
+                  .openapi({ required: ['done', 'updated_at', 'counts', 'stages'] }),
+                success: z.literal(true),
+              })
+              .openapi({ required: ['result', 'success', 'errors'] }),
+          },
+        },
       },
       '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
     },
@@ -272306,6 +273435,253 @@ export const postAccountsAccountIdContainersRegistriesDomainCredentialsRoute = c
     },
     409: {
       description: 'The registry was configured as public, so credentials can not be generated.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    500: {
+      description: 'An internal error has occurred.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdContainersSnapshotsRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/containers/snapshots',
+  tags: ['Snapshots'],
+  summary: 'List snapshots',
+  description:
+    "Lists the account's snapshots in a managed registry, by application and newest\nfirst within each. A new snapshot can take up to a minute to appear, and a\ndeleted one to disappear.\n",
+  operationId: 'listSnapshots',
+  request: {
+    params: z.object({ account_id: CcAccountIdParamsSchema }),
+    query: z.object({
+      application_id: z
+        .string()
+        .regex(/^[A-Za-z0-9._-]{1,128}$/)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'application_id',
+            in: 'query',
+            description: 'Only list the snapshots of this application.',
+            schema: { type: 'string', pattern: '^[A-Za-z0-9._-]{1,128}$' },
+            required: false,
+          },
+        }),
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(1000),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'per_page',
+            in: 'query',
+            description: 'Maximum number of snapshots to return. Defaults to 100.',
+            schema: { type: 'integer', maximum: 1000, minimum: 1 },
+            required: false,
+          },
+        }),
+      page_token: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_token',
+            in: 'query',
+            description: 'Opaque token from a previous response to retrieve the next page.',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      jurisdiction: CcSnapshotRegistryJurisdictionSchema.openapi({
+        param: {
+          name: 'jurisdiction',
+          in: 'query',
+          description:
+            'The jurisdiction of the managed registry to list. Without it, the default managed registry is listed.',
+          schema: { $ref: '#/components/schemas/cc_SnapshotRegistryJurisdiction' },
+          required: false,
+        },
+      }).exactOptional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: "A page of the account's snapshots.",
+      content: {
+        'application/json': {
+          schema: CcV4BaseResponseSchema.and(
+            z
+              .object({ result: CcListSnapshotsSchema, result_info: CcV4PaginatedResultInfoSchema })
+              .openapi({ required: ['result', 'result_info'] }),
+          ),
+        },
+      },
+    },
+    400: {
+      description:
+        'Bad Request that contains a specific constant code and details object about the error.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    401: {
+      description: 'Unauthorized.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    403: {
+      description: 'The account does not have the required capability for this operation.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    500: {
+      description: 'An internal error has occurred.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    503: {
+      description: "The account's snapshots are still being indexed. Retry later.",
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdContainersSnapshotsSnapshotIdRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/containers/snapshots/{snapshot_id}',
+  tags: ['Snapshots'],
+  summary: 'Get a snapshot',
+  description: 'Returns a snapshot from the managed registry it was saved in.',
+  operationId: 'getSnapshot',
+  request: {
+    params: z.object({
+      account_id: CcAccountIdParamsSchema,
+      snapshot_id: CcSnapshotIDSchema.openapi({
+        param: {
+          name: 'snapshot_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/cc_SnapshotID' },
+        },
+      }),
+    }),
+    query: z.object({
+      jurisdiction: CcSnapshotRegistryJurisdictionSchema.openapi({
+        param: {
+          name: 'jurisdiction',
+          in: 'query',
+          description:
+            'The jurisdiction of the managed registry that holds the snapshot. Without it, the default managed registry is read.',
+          schema: { $ref: '#/components/schemas/cc_SnapshotRegistryJurisdiction' },
+          required: false,
+        },
+      }).exactOptional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'The snapshot.',
+      content: {
+        'application/json': {
+          schema: CcV4BaseResponseSchema.and(
+            z.object({ result: CcSnapshotSchema }).openapi({ required: ['result'] }),
+          ),
+        },
+      },
+    },
+    400: {
+      description:
+        'Bad Request that contains a specific constant code and details object about the error.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    401: {
+      description: 'Unauthorized.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    403: {
+      description: 'The account does not have the required capability for this operation.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    404: {
+      description: 'The snapshot does not exist.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    500: {
+      description: 'An internal error has occurred.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const deleteAccountsAccountIdContainersSnapshotsSnapshotIdRoute = createRoute({
+  method: 'delete',
+  path: '/accounts/{account_id}/containers/snapshots/{snapshot_id}',
+  tags: ['Snapshots'],
+  summary: 'Delete a snapshot',
+  description:
+    "Deletes a snapshot and its data from the managed registry it was saved in.\nA snapshot can't be deleted while other snapshots are built on it, or while\na container lazy loads it.\n",
+  operationId: 'deleteSnapshot',
+  request: {
+    params: z.object({
+      account_id: CcAccountIdParamsSchema,
+      snapshot_id: CcSnapshotIDSchema.openapi({
+        param: {
+          name: 'snapshot_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/cc_SnapshotID' },
+        },
+      }),
+    }),
+    query: z.object({
+      jurisdiction: CcSnapshotRegistryJurisdictionSchema.openapi({
+        param: {
+          name: 'jurisdiction',
+          in: 'query',
+          description:
+            'The jurisdiction of the managed registry that holds the snapshot. Without it, the snapshot is deleted from the default managed registry.',
+          schema: { $ref: '#/components/schemas/cc_SnapshotRegistryJurisdiction' },
+          required: false,
+        },
+      }).exactOptional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'The snapshot was deleted.',
+      content: {
+        'application/json': {
+          schema: CcV4BaseResponseSchema.and(
+            z.object({ result: CcDeletedSnapshotSchema }).openapi({ required: ['result'] }),
+          ),
+        },
+      },
+    },
+    400: {
+      description:
+        'Bad Request that contains a specific constant code and details object about the error.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    401: {
+      description: 'Unauthorized.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    403: {
+      description: 'The account does not have the required capability for this operation.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    404: {
+      description: 'The snapshot does not exist.',
+      content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
+    },
+    409: {
+      description: 'The snapshot has children, or a container is lazy loading it.',
       content: { 'application/json': { schema: CcV4BaseErrorResponseSchema } },
     },
     500: {
@@ -283157,6 +284533,8 @@ export const postAccountsAccountIdDevicesPolicyRoute = createRoute({
               allow_mode_switch: TeamsDevicesAllowModeSwitchSchema.exactOptional(),
               allow_updates: TeamsDevicesAllowUpdatesSchema.exactOptional(),
               allowed_to_leave: TeamsDevicesAllowedToLeaveSchema.exactOptional(),
+              always_exclude: TeamsDevicesAlwaysExcludeRequestSchema.exactOptional(),
+              always_include: TeamsDevicesAlwaysIncludeRequestSchema.exactOptional(),
               auto_connect: TeamsDevicesAutoConnectSchema.exactOptional(),
               browser_extension_config: TeamsDevicesBrowserExtensionConfigSchema.exactOptional(),
               captive_portal: TeamsDevicesCaptivePortalSchema.exactOptional(),
@@ -283187,7 +284565,7 @@ export const postAccountsAccountIdDevicesPolicyRoute = createRoute({
                 }),
               exclude: TeamsDevicesExcludeRequestSchema.exactOptional(),
               exclude_office_ips: TeamsDevicesExcludeOfficeIpsSchema.exactOptional(),
-              fallback_domains: TeamsDevicesFallbackDomainsSchema.exactOptional(),
+              fallback_domains: TeamsDevicesFallbackDomainsRequestSchema.exactOptional(),
               global_acceleration: TeamsDevicesGlobalAccelerationSchema.exactOptional(),
               include: TeamsDevicesIncludeRequestSchema.exactOptional(),
               lan_allow_minutes: TeamsDevicesLanAllowMinutesRequestSchema.exactOptional(),
@@ -283207,6 +284585,7 @@ export const postAccountsAccountIdDevicesPolicyRoute = createRoute({
                 TeamsDevicesRegisterInterfaceIpWithDnsSchema.exactOptional(),
               sccm_vpn_boundary_support: TeamsDevicesSccmVpnBoundarySupportSchema.exactOptional(),
               service_mode_v2: TeamsDevicesServiceModeV2Schema.exactOptional(),
+              speed_test_settings: TeamsDevicesSpeedTestSettingsRequestSchema.exactOptional(),
               support_url: TeamsDevicesSupportUrlSchema.exactOptional(),
               switch_locked: TeamsDevicesSwitchLockedSchema.exactOptional(),
               tunnel_protocol: TeamsDevicesTunnelProtocolSchema.exactOptional(),
@@ -283258,8 +284637,11 @@ export const patchAccountsAccountIdDevicesPolicyRoute = createRoute({
               allow_mode_switch: TeamsDevicesAllowModeSwitchSchema.exactOptional(),
               allow_updates: TeamsDevicesAllowUpdatesSchema.exactOptional(),
               allowed_to_leave: TeamsDevicesAllowedToLeaveSchema.exactOptional(),
+              always_exclude: TeamsDevicesAlwaysExcludeRequestSchema.exactOptional(),
+              always_include: TeamsDevicesAlwaysIncludeRequestSchema.exactOptional(),
               auto_connect: TeamsDevicesAutoConnectSchema.exactOptional(),
               captive_portal: TeamsDevicesCaptivePortalSchema.exactOptional(),
+              description: TeamsDevicesSchemasDescriptionRequestSchema.exactOptional(),
               disable_auto_fallback: TeamsDevicesDisableAutoFallbackSchema.exactOptional(),
               dns_search_suffixes: TeamsDevicesDnsSearchSuffixesSchema.exactOptional(),
               enable_device_credential_authentication:
@@ -283275,11 +284657,12 @@ export const patchAccountsAccountIdDevicesPolicyRoute = createRoute({
                 TeamsDevicesRegisterInterfaceIpWithDnsSchema.exactOptional(),
               sccm_vpn_boundary_support: TeamsDevicesSccmVpnBoundarySupportSchema.exactOptional(),
               service_mode_v2: TeamsDevicesServiceModeV2Schema.exactOptional(),
+              speed_test_settings: TeamsDevicesSpeedTestSettingsRequestSchema.exactOptional(),
               support_url: TeamsDevicesSupportUrlSchema.exactOptional(),
               switch_locked: TeamsDevicesSwitchLockedSchema.exactOptional(),
               tunnel_protocol: TeamsDevicesTunnelProtocolSchema.exactOptional(),
               uninstall_protection: TeamsDevicesUninstallProtectionSchema.exactOptional(),
-              virtual_networks: TeamsDevicesVirtualNetworksSchema.exactOptional(),
+              virtual_networks: TeamsDevicesVirtualNetworksUpdateRequestSchema.exactOptional(),
             })
             .openapi({ required: [] }),
         },
@@ -283351,7 +284734,9 @@ export const putAccountsAccountIdDevicesPolicyExcludeRoute = createRoute({
       }),
     }),
     body: {
-      content: { 'application/json': { schema: z.array(TeamsDevicesSplitTunnelRequestSchema) } },
+      content: {
+        'application/json': { schema: z.array(TeamsDevicesSplitTunnelRequestSchema).nullable() },
+      },
       required: true,
     },
   },
@@ -283471,7 +284856,7 @@ export const putAccountsAccountIdDevicesPolicyFallbackDomainsRoute = createRoute
       }),
     }),
     body: {
-      content: { 'application/json': { schema: z.array(TeamsDevicesFallbackDomainSchema) } },
+      content: { 'application/json': { schema: TeamsDevicesFallbackDomainsRequestSchema } },
       required: true,
     },
   },
@@ -283594,7 +284979,9 @@ export const putAccountsAccountIdDevicesPolicyIncludeRoute = createRoute({
     }),
     body: {
       content: {
-        'application/json': { schema: z.array(TeamsDevicesSplitTunnelIncludeRequestSchema) },
+        'application/json': {
+          schema: z.array(TeamsDevicesSplitTunnelIncludeRequestSchema).nullable(),
+        },
       },
       required: true,
     },
@@ -283731,11 +285118,13 @@ export const patchAccountsAccountIdDevicesPolicyPolicyIdRoute = createRoute({
               allow_mode_switch: TeamsDevicesAllowModeSwitchSchema.exactOptional(),
               allow_updates: TeamsDevicesAllowUpdatesSchema.exactOptional(),
               allowed_to_leave: TeamsDevicesAllowedToLeaveSchema.exactOptional(),
+              always_exclude: TeamsDevicesAlwaysExcludeRequestSchema.exactOptional(),
+              always_include: TeamsDevicesAlwaysIncludeRequestSchema.exactOptional(),
               auto_connect: TeamsDevicesAutoConnectSchema.exactOptional(),
               browser_extension_config: TeamsDevicesBrowserExtensionConfigSchema.exactOptional(),
               captive_portal: TeamsDevicesCaptivePortalSchema.exactOptional(),
               default: TeamsDevicesDefaultSchema.exactOptional(),
-              description: TeamsDevicesSchemasDescriptionSchema.exactOptional(),
+              description: TeamsDevicesSchemasDescriptionRequestSchema.exactOptional(),
               disable_auto_fallback: TeamsDevicesDisableAutoFallbackSchema.exactOptional(),
               dns_search_suffixes: TeamsDevicesDnsSearchSuffixesSchema.exactOptional(),
               enable_device_credential_authentication:
@@ -283766,15 +285155,17 @@ export const patchAccountsAccountIdDevicesPolicyPolicyIdRoute = createRoute({
                   'x-auditable': true,
                 }),
               precedence: TeamsDevicesPrecedenceSchema.exactOptional(),
+              profile_type: TeamsDevicesProfileTypeSchema.exactOptional(),
               register_interface_ip_with_dns:
                 TeamsDevicesRegisterInterfaceIpWithDnsSchema.exactOptional(),
               sccm_vpn_boundary_support: TeamsDevicesSccmVpnBoundarySupportSchema.exactOptional(),
               service_mode_v2: TeamsDevicesServiceModeV2Schema.exactOptional(),
+              speed_test_settings: TeamsDevicesSpeedTestSettingsRequestSchema.exactOptional(),
               support_url: TeamsDevicesSupportUrlSchema.exactOptional(),
               switch_locked: TeamsDevicesSwitchLockedSchema.exactOptional(),
               tunnel_protocol: TeamsDevicesTunnelProtocolSchema.exactOptional(),
               uninstall_protection: TeamsDevicesUninstallProtectionSchema.exactOptional(),
-              virtual_networks: TeamsDevicesVirtualNetworksSchema.exactOptional(),
+              virtual_networks: TeamsDevicesVirtualNetworksUpdateRequestSchema.exactOptional(),
             })
             .openapi({ required: [] }),
         },
@@ -283865,7 +285256,9 @@ export const putAccountsAccountIdDevicesPolicyPolicyIdExcludeRoute = createRoute
       }),
     }),
     body: {
-      content: { 'application/json': { schema: z.array(TeamsDevicesSplitTunnelRequestSchema) } },
+      content: {
+        'application/json': { schema: z.array(TeamsDevicesSplitTunnelRequestSchema).nullable() },
+      },
       required: true,
     },
   },
@@ -284013,7 +285406,7 @@ export const putAccountsAccountIdDevicesPolicyPolicyIdFallbackDomainsRoute = cre
       }),
     }),
     body: {
-      content: { 'application/json': { schema: z.array(TeamsDevicesFallbackDomainSchema) } },
+      content: { 'application/json': { schema: TeamsDevicesFallbackDomainsRequestSchema } },
       required: true,
     },
   },
@@ -284165,7 +285558,9 @@ export const putAccountsAccountIdDevicesPolicyPolicyIdIncludeRoute = createRoute
     }),
     body: {
       content: {
-        'application/json': { schema: z.array(TeamsDevicesSplitTunnelIncludeRequestSchema) },
+        'application/json': {
+          schema: z.array(TeamsDevicesSplitTunnelIncludeRequestSchema).nullable(),
+        },
       },
       required: true,
     },
@@ -328443,7 +329838,7 @@ export const postAccountsAccountIdManagedDefenseVulnerabilityDiscoveryScansRoute
   tags: ['Vulnerability Discovery'],
   summary: 'Create scan',
   description:
-    'Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted.',
+    'Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted. A request without `telemetry_window` is fixed to the 24 hours before it is accepted; the response, idempotent replays, and later reads return that window, and review timing never moves it.',
   operationId: 'createAccountVulnerabilityDiscoveryScan',
   request: {
     params: z.object({ account_id: ManagedDefenseVulnerabilityDiscoveryAccountIdParamsSchema }),
@@ -352626,7 +354021,7 @@ export const postAccountsAccountIdRegistrarRegistrationsRoute = createRoute({
   tags: ['Registrar Registration'],
   summary: 'Create Registration',
   description:
-    "Starts a domain registration workflow. This is a billable operation — successful\nregistration charges the account's default payment method. All successful\ndomain registrations are non-refundable — once the workflow completes with\n`state: succeeded`, the charge cannot be reversed.\n\n### Prerequisites\n- The account must have a billing profile with a valid default payment method.\n  Set this up at `https://dash.cloudflare.com/{account_id}/billing/payment-info`.\n- The account must not already be at the maximum supported domain limit.\n  A single account may own up to 500 domains in total across registrations\n  created through either the dashboard or this API.\n- The domain must be on a supported extension for programmatic registration.\n- Use `POST /domain-check` immediately before calling this endpoint to confirm\n  real-time availability and pricing.\n\n### Supported extensions\n\nThis API supports programmatic registration for all extensions supported by\nthe dashboard experience, with the following exceptions:\n\n`giving`, `mom`, `inc`, `lol`, `sh`, `link`, `cc`, `new`\n\nCloudflare Registrar supports 400+ extensions in the dashboard. Extensions\nlisted above can be registered at\n`https://dash.cloudflare.com/{account_id}/domains/registrations`.\n\n### Express mode\nThe only required field is `domain_name`. If `contacts` is omitted, the system\nuses the account's default address book entry as the registrant. If no default\nexists and no contact is provided, the request fails. Set up a default address\nbook entry and accept the required agreement at\n`https://dash.cloudflare.com/{account_id}/domains/registrations`.\n\n### Defaults\n- `years`: defaults to the extension's minimum registration period (1 year for\n  most extensions, but varies — for example, `.ai` (if supported) requires a minimum of 2 years).\n- `auto_renew`: defaults to `false`. Setting it to `true` is an explicit\n  opt-in authorizing Cloudflare to charge the account's default payment\n  method up to 30 days before domain expiry to renew the registration.\n  Renewal pricing may change over time based on registry pricing.\n- `privacy_mode`: defaults to `redaction`.\n\n### Premium domains\nPremium domain registration is not currently supported by this API.\nIf `POST /domain-check` returns `tier: premium`, do not call this\nendpoint for that domain.\n\n### Response behavior\nBy default, the server holds the connection for a bounded, server-defined\namount of time while the registration completes. Most registrations finish\nwithin this window and return `201 Created` with a completed workflow status.\n\nIf the registration is still processing after this synchronous wait window,\nthe server returns `202 Accepted`. Poll the URL in `links.self` to track progress.\n\nTo skip the wait and receive an immediate `202`, send `Prefer: respond-async`.\n",
+    "Starts a domain registration workflow. This is a billable operation — successful\nregistration charges the account's default payment method. All successful\ndomain registrations are non-refundable — once the workflow completes with\n`state: succeeded`, the charge cannot be reversed.\n\n### Prerequisites\n- The account must have a billing profile with a valid default payment method.\n  Set this up at `https://dash.cloudflare.com/{account_id}/billing/payment-info`.\n- The account must not already be at the maximum supported domain limit.\n  A single account may own up to 500 domains in total across registrations\n  created through either the dashboard or this API.\n- The domain must be on a supported extension for programmatic registration.\n- Use `POST /domain-check` immediately before calling this endpoint to confirm\n  real-time availability and pricing.\n\n### Supported extensions\n\nThis API supports programmatic registration for all extensions supported by\nthe dashboard experience.\n\n### Express mode\nThe only required field is `domain_name`. If `contacts` is omitted, the system\nuses the account's default address book entry as the registrant. If no default\nexists and no contact is provided, the request fails. Set up a default address\nbook entry and accept the required agreement at\n`https://dash.cloudflare.com/{account_id}/domains/registrations`.\n\n### Defaults\n- `years`: defaults to the extension's minimum registration period (1 year for\n  most extensions, but varies — for example, `.ai` (if supported) requires a minimum of 2 years).\n- `auto_renew`: defaults to `false`. Setting it to `true` is an explicit\n  opt-in authorizing Cloudflare to charge the account's default payment\n  method up to 30 days before domain expiry to renew the registration.\n  Renewal pricing may change over time based on registry pricing.\n- `privacy_mode`: defaults to `redaction`.\n\n### Premium domains\nPremium domain registration is not currently supported by this API.\nIf `POST /domain-check` returns `tier: premium`, do not call this\nendpoint for that domain.\n\n### Response behavior\nBy default, the server holds the connection for a bounded, server-defined\namount of time while the registration completes. Most registrations finish\nwithin this window and return `201 Created` with a completed workflow status.\n\nIf the registration is still processing after this synchronous wait window,\nthe server returns `202 Accepted`. Poll the URL in `links.self` to track progress.\n\nTo skip the wait and receive an immediate `202`, send `Prefer: respond-async`.\n",
   operationId: 'registrar-domain-registration-create',
   request: {
     params: z.object({
@@ -581304,7 +582699,7 @@ export const patchZonesZoneIdSettingsAegisRoute = createRoute({
   tags: ['Zone Settings'],
   summary: 'Change aegis setting',
   description:
-    'Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses.',
+    "Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses.\n\nSend a `value` with every request:\n\n- `enabled: false` turns Aegis off and removes its `pool_id`, whatever else the request sets.\n- A `pool_id` sets the pool, which must belong to your account. Send `enabled: true` with it. Currently a `pool_id` without `enabled` also turns Aegis on while it's off, but don't rely on that: it may be rejected in the future.\n- A request without `pool_id` is rejected unless it sends `enabled: false` to turn Aegis off.",
   operationId: 'zone-cache-settings-change-aegis-setting',
   request: {
     params: z.object({

@@ -3238,8 +3238,11 @@ export async function putApiTelemetry(
   return await parseResponse(client.api.telemetry.$put(args, options))
 }
 
-export async function getApiTelemetryReport(options?: ClientRequestOptions) {
-  return await parseResponse(client.api.telemetry.report.$get(undefined, options))
+export async function getApiTelemetryReport(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.telemetry.report.$get(args, options))
 }
 
 export async function getApiUser(options?: ClientRequestOptions) {

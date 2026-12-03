@@ -946,6 +946,17 @@ export async function getV1OrganizationsOrganizationIdUsageCost(
   )
 }
 
+export async function getV1OrganizationsOrganizationIdObservabilityUsageCost(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.organizations[':organizationId'].observabilityUsageCost.$get(args, options),
+  )
+}
+
 export async function getV1OrganizationsOrganizationIdInferenceUsageCost(
   args: InferRequestType<
     (typeof client.v1.organizations)[':organizationId']['inferenceUsageCost']['$get']
@@ -1589,6 +1600,86 @@ export async function deleteV1OrganizationsOrganizationIdServicesServiceIdClicks
     client.v1.organizations[':organizationId'].services[':serviceId'].clickstack['saved-searches'][
       ':clickStackSavedSearchId'
     ].$delete(args, options),
+  )
+}
+
+export async function getV1OrganizationsOrganizationIdServicesServiceIdClickstackApps(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postV1OrganizationsOrganizationIdServicesServiceIdClickstackApps(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+      ':clickStackAppId'
+    ].$get(args, options),
+  )
+}
+
+export async function putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+      ':clickStackAppId'
+    ].$put(args, options),
+  )
+}
+
+export async function deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+      ':clickStackAppId'
+    ].$delete(args, options),
+  )
+}
+
+export async function postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidate(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.organizations[':organizationId'].services[
+      ':serviceId'
+    ].clickstack.apps.validate.$post(args, options),
   )
 }
 

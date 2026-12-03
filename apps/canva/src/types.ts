@@ -320,6 +320,7 @@ type DatasetFilter = 'any' | 'non_empty'
 type BrandTemplate = {
   id: string
   title: string
+  description?: string
   view_url: string
   create_url: string
   thumbnail?: Thumbnail
@@ -602,6 +603,26 @@ type ImageToDesignImportJob = {
 }
 type CreateImageToDesignImportJobResponse = { job: ImageToDesignImportJob }
 type GetImageToDesignImportJobResponse = { job: ImageToDesignImportJob }
+type ReviewStatusFilter = 'needs_review'
+type ReviewSortBy =
+  | 'created_ascending'
+  | 'created_descending'
+  | 'due_at_ascending'
+  | 'due_at_descending'
+type ReviewStatusType = 'needs_review' | 'approved' | 'requested_changes'
+type DesignReview = {
+  design: DesignSummary
+  status: ReviewStatusType
+  team_id: string
+  requested_at?: bigint
+  requested_message?: string
+  due_at?: bigint
+  updated_at?: bigint
+}
+type ListDesignReviewsResponse = { items: DesignReview[]; continuation?: string }
+type ReviewDecision = 'approve' | 'request_changes'
+type UpdateDesignReviewRequest = { review_decision: ReviewDecision; review_note?: string }
+type UpdateDesignReviewResponse = { review: DesignReview }
 type ExportQuality = 'regular' | 'pro'
 type ExportPageSize = 'a4' | 'a3' | 'letter' | 'legal'
 type PdfExportFormat = {
@@ -730,6 +751,7 @@ type ImageItem = { type: 'image'; image: AssetSummary }
 type BrandTemplateSummary = {
   id: string
   title: string
+  description?: string
   view_url: string
   create_url: string
   thumbnail?: Thumbnail
@@ -742,6 +764,9 @@ type ListFolderItemsResponse = { items: FolderItemSummary[]; continuation?: stri
 type MoveFolderItemRequest = { to_folder_id: string; item_id: string }
 type CreateFolderRequest = { name: string; parent_folder_id: string }
 type CreateFolderResponse = { folder?: Folder }
+type AssetImageGenerationImageInput = { type: 'asset'; asset_id: string }
+type UrlImageGenerationImageInput = { type: 'url'; url: string }
+type ImageGenerationImageInput = AssetImageGenerationImageInput | UrlImageGenerationImageInput
 type ImageGenerationAspectRatio =
   | 'square'
   | 'landscape'
@@ -760,6 +785,7 @@ type UploadImageGenerationAssetUpload = { type: 'upload'; asset_name?: string }
 type ImageGenerationAssetUpload = NoneImageGenerationAssetUpload | UploadImageGenerationAssetUpload
 type CreateImageGenerationJobRequest = {
   prompt: string
+  images?: ImageGenerationImageInput[]
   aspect_ratio?: ImageGenerationAspectRatio
   model?: ImageGenerationModel
   idempotency_key: string
@@ -1292,6 +1318,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { designId: string } } & {
               query: { limit?: unknown; continuation?: string }
             }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v1/api-specifications/:version': {
+      $get:
+        | { input: { param: { version: string } }; output: {}; outputFormat: string; status: 200 }
+        | {
+            input: { param: { version: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2329,6 +2366,121 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { jobId: string } }; output: Error; outputFormat: 'json'; status: 200 }
     }
   } & {
+    '/v1/reviews': {
+      $get:
+        | {
+            input: {
+              query: {
+                status: ReviewStatusFilter
+                sort_by?: ReviewSortBy
+                continuation?: string
+                limit?: unknown
+              }
+            }
+            output: ListDesignReviewsResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                status: ReviewStatusFilter
+                sort_by?: ReviewSortBy
+                continuation?: string
+                limit?: unknown
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                status: ReviewStatusFilter
+                sort_by?: ReviewSortBy
+                continuation?: string
+                limit?: unknown
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              query: {
+                status: ReviewStatusFilter
+                sort_by?: ReviewSortBy
+                continuation?: string
+                limit?: unknown
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: {
+              query: {
+                status: ReviewStatusFilter
+                sort_by?: ReviewSortBy
+                continuation?: string
+                limit?: unknown
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v1/designs/:designId/review': {
+      $patch:
+        | {
+            input: { param: { designId: string } } & { json: UpdateDesignReviewRequest }
+            output: UpdateDesignReviewResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { designId: string } } & { json: UpdateDesignReviewRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { designId: string } } & { json: UpdateDesignReviewRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { designId: string } } & { json: UpdateDesignReviewRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { designId: string } } & { json: UpdateDesignReviewRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { designId: string } } & { json: UpdateDesignReviewRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { designId: string } } & { json: UpdateDesignReviewRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
     '/v1/exports': {
       $post:
         | {
@@ -2676,6 +2828,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: Error
             outputFormat: 'json'
             status: 403
+          }
+        | {
+            input: { json: CreateImageGenerationJobRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
           }
         | {
             input: { json: CreateImageGenerationJobRequest }

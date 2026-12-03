@@ -30674,8 +30674,10 @@ export function injectPutApiTelemetry<TError = DefaultError, TOnMutateResult = u
   })
 }
 
-export function getApiTelemetryReportQueryKey() {
-  return ['api', '/api/telemetry/report'] as const
+export function getApiTelemetryReportQueryKey(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
+) {
+  return ['api', '/api/telemetry/report', args] as const
 }
 
 export function getApiTelemetryReportQueryOptions<
@@ -30683,7 +30685,7 @@ export function getApiTelemetryReportQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>>
   >,
   TError = DefaultError,
->(options?: ClientRequestOptions) {
+>(args: InferRequestType<typeof client.api.telemetry.report.$get>, options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<
       ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>>
@@ -30692,13 +30694,10 @@ export function getApiTelemetryReportQueryOptions<
     TData,
     ReturnType<typeof getApiTelemetryReportQueryKey>
   >({
-    queryKey: getApiTelemetryReportQueryKey(),
+    queryKey: getApiTelemetryReportQueryKey(args),
     queryFn({ signal }) {
       return parseResponse(
-        client.api.telemetry.report.$get(undefined, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
+        client.api.telemetry.report.$get(args, { ...options, init: { ...options?.init, signal } }),
       )
     },
   })
@@ -30710,6 +30709,7 @@ export function injectApiTelemetryReport<
   >,
   TError = DefaultError,
 >(
+  args: () => InferRequestType<typeof client.api.telemetry.report.$get>,
   options?: () => {
     query?: Omit<
       CreateQueryOptions<
@@ -30729,7 +30729,7 @@ export function injectApiTelemetryReport<
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getApiTelemetryReportQueryOptions<TData, TError>(clientOptions), ...query }
+    return { ...getApiTelemetryReportQueryOptions<TData, TError>(args(), clientOptions), ...query }
   })
 }
 

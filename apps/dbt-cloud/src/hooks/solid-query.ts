@@ -80,6 +80,489 @@ export function createApiV3AccountsIndex<
   }, queryClient)
 }
 
+export function getApiV3AccountsAccountIdAnalyticsCredentialsIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/', args] as const
+}
+
+export function getApiV3AccountsAccountIdAnalyticsCredentialsIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV3AccountsAccountIdAnalyticsCredentialsIndexQueryKey>
+  >({
+    queryKey: getApiV3AccountsAccountIdAnalyticsCredentialsIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['analytics-credentials'].index.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV3AccountsAccountIdAnalyticsCredentialsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          ReturnType<typeof getApiV3AccountsAccountIdAnalyticsCredentialsIndexQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV3AccountsAccountIdAnalyticsCredentialsIndexQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV3AccountsAccountIdAnalyticsCredentialsIndexMutationKey() {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/', 'POST'] as const
+}
+
+export function getPostApiV3AccountsAccountIdAnalyticsCredentialsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV3AccountsAccountIdAnalyticsCredentialsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['analytics-credentials'].index.$post(args, options),
+      )
+    },
+  })
+}
+
+export function createPostApiV3AccountsAccountIdAnalyticsCredentialsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+          >,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostApiV3AccountsAccountIdAnalyticsCredentialsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getApiV3AccountsAccountIdAnalyticsCredentialsIdIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/:id/', args] as const
+}
+
+export function getApiV3AccountsAccountIdAnalyticsCredentialsIdIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV3AccountsAccountIdAnalyticsCredentialsIdIndexQueryKey>
+  >({
+    queryKey: getApiV3AccountsAccountIdAnalyticsCredentialsIdIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV3AccountsAccountIdAnalyticsCredentialsIdIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          ReturnType<typeof getApiV3AccountsAccountIdAnalyticsCredentialsIdIndexQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV3AccountsAccountIdAnalyticsCredentialsIdIndexQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationKey() {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/:id/', 'DELETE'] as const
+}
+
+export function getDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+          >,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationKey() {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/:id/', 'PATCH'] as const
+}
+
+export function getPatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$patch(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createPatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+          >,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getPostApiV3AccountsAccountIdAssignGroupsIndexMutationKey() {
   return ['api', '/api/v3/accounts/:account_id/assign-groups/', 'POST'] as const
 }
@@ -1361,6 +1844,490 @@ export function createApiV3AccountsAccountIdFavoriteAssetsIndex<
         clientOptions,
       ),
       ...query,
+    }
+  }, queryClient)
+}
+
+export function getApiV3AccountsAccountIdGithubApplicationsIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/', args] as const
+}
+
+export function getApiV3AccountsAccountIdGithubApplicationsIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV3AccountsAccountIdGithubApplicationsIndexQueryKey>
+  >({
+    queryKey: getApiV3AccountsAccountIdGithubApplicationsIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['github-applications'].index.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV3AccountsAccountIdGithubApplicationsIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          ReturnType<typeof getApiV3AccountsAccountIdGithubApplicationsIndexQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV3AccountsAccountIdGithubApplicationsIndexQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV3AccountsAccountIdGithubApplicationsIndexMutationKey() {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/', 'POST'] as const
+}
+
+export function getPostApiV3AccountsAccountIdGithubApplicationsIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV3AccountsAccountIdGithubApplicationsIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['github-applications'].index.$post(args, options),
+      )
+    },
+  })
+}
+
+export function createPostApiV3AccountsAccountIdGithubApplicationsIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+          >,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostApiV3AccountsAccountIdGithubApplicationsIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getApiV3AccountsAccountIdGithubApplicationsIdIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/:id/', args] as const
+}
+
+export function getApiV3AccountsAccountIdGithubApplicationsIdIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV3AccountsAccountIdGithubApplicationsIdIndexQueryKey>
+  >({
+    queryKey: getApiV3AccountsAccountIdGithubApplicationsIdIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV3AccountsAccountIdGithubApplicationsIdIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          ReturnType<typeof getApiV3AccountsAccountIdGithubApplicationsIdIndexQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV3AccountsAccountIdGithubApplicationsIdIndexQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getDeleteApiV3AccountsAccountIdGithubApplicationsIdIndexMutationKey() {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/:id/', 'DELETE'] as const
+}
+
+export function getDeleteApiV3AccountsAccountIdGithubApplicationsIdIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV3AccountsAccountIdGithubApplicationsIdIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createDeleteApiV3AccountsAccountIdGithubApplicationsIdIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+          >,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteApiV3AccountsAccountIdGithubApplicationsIdIndexMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPatchApiV3AccountsAccountIdGithubApplicationsIdIndexMutationKey() {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/:id/', 'PATCH'] as const
+}
+
+export function getPatchApiV3AccountsAccountIdGithubApplicationsIdIndexMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchApiV3AccountsAccountIdGithubApplicationsIdIndexMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$patch(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createPatchApiV3AccountsAccountIdGithubApplicationsIdIndex<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+          >,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPatchApiV3AccountsAccountIdGithubApplicationsIdIndexMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
   }, queryClient)
 }
@@ -2682,6 +3649,116 @@ export function createDeleteApiV3AccountsAccountIdIpRestrictionsId<
       ...mutation,
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getApiV3AccountsAccountIdJobsTimezonesIndexQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/jobs/timezones/', args] as const
+}
+
+export function getApiV3AccountsAccountIdJobsTimezonesIndexQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV3AccountsAccountIdJobsTimezonesIndexQueryKey>
+  >({
+    queryKey: getApiV3AccountsAccountIdJobsTimezonesIndexQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v3.accounts[':account_id'].jobs.timezones.index.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV3AccountsAccountIdJobsTimezonesIndex<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          ReturnType<typeof getApiV3AccountsAccountIdJobsTimezonesIndexQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV3AccountsAccountIdJobsTimezonesIndexQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
     }
   }, queryClient)
 }

@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-03",
+    "generated": true,
+    "config": "9e13795a5ad07151a2c89269049d780accbd19fab3925b07f3e4902cea17601e",
+    "sources": {
+      "https://raw.githubusercontent.com/drakkan/sftpgo/main/openapi/openapi.yaml": {
+        "etag": "W/\"68d24e729abda5080a8b5b5cf33511fdda24c7671cffc5c22877157c997c4914\"",
+        "sha256": "fc1f7b3e47ad99f00955bcefe2339d12d4252a2a558f5cfd6ebf5991b645f71d"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

@@ -4730,6 +4730,8 @@ export const getSiteJsonRoute = createRoute({
         'application/json': {
           schema: z
             .strictObject({
+              tos_url: z.string().exactOptional(),
+              privacy_policy_url: z.string().exactOptional(),
               default_archetype: z.string(),
               notification_types: z
                 .strictObject({
@@ -8014,6 +8016,12 @@ export const getUUsernameJsonRoute = createRoute({
                   created_at: z.string(),
                   ignored: z.boolean(),
                   muted: z.boolean(),
+                  available_profile_flag_ids: z.array(z.int()).exactOptional(),
+                  pending_profile_flag_id: z.int().exactOptional(),
+                  pending_profile_report_id: z.int().exactOptional(),
+                  pending_profile_report_flag_count: z.int().exactOptional(),
+                  can_report_profile_by_email: z.boolean().exactOptional(),
+                  can_submit_profile_dsa_notice: z.boolean().exactOptional(),
                   can_ignore_user: z.boolean(),
                   can_ignore_users: z.boolean().exactOptional(),
                   can_mute_user: z.boolean(),
@@ -8070,6 +8078,7 @@ export const getUUsernameJsonRoute = createRoute({
                   topic_count: z.int(),
                   can_be_deleted: z.boolean(),
                   can_delete_all_posts: z.boolean(),
+                  staff_only_settings: z.array(z.string()).exactOptional(),
                   locale: z.string().nullable(),
                   muted_category_ids: z.array(z.any()),
                   regular_category_ids: z.array(z.any()),
@@ -8546,6 +8555,12 @@ export const getUByExternalExternalIdJsonRoute = createRoute({
                   created_at: z.string(),
                   ignored: z.boolean(),
                   muted: z.boolean(),
+                  available_profile_flag_ids: z.array(z.int()).exactOptional(),
+                  pending_profile_flag_id: z.int().exactOptional(),
+                  pending_profile_report_id: z.int().exactOptional(),
+                  pending_profile_report_flag_count: z.int().exactOptional(),
+                  can_report_profile_by_email: z.boolean().exactOptional(),
+                  can_submit_profile_dsa_notice: z.boolean().exactOptional(),
                   can_ignore_user: z.boolean(),
                   can_ignore_users: z.boolean().exactOptional(),
                   can_mute_user: z.boolean(),
@@ -8602,6 +8617,7 @@ export const getUByExternalExternalIdJsonRoute = createRoute({
                   topic_count: z.int(),
                   can_be_deleted: z.boolean(),
                   can_delete_all_posts: z.boolean(),
+                  staff_only_settings: z.array(z.string()).exactOptional(),
                   locale: z.string().nullable(),
                   muted_category_ids: z.array(z.any()),
                   regular_category_ids: z.array(z.any()),
@@ -9037,6 +9053,12 @@ export const getUByExternalProviderExternalIdJsonRoute = createRoute({
                   created_at: z.string(),
                   ignored: z.boolean(),
                   muted: z.boolean(),
+                  available_profile_flag_ids: z.array(z.int()).exactOptional(),
+                  pending_profile_flag_id: z.int().exactOptional(),
+                  pending_profile_report_id: z.int().exactOptional(),
+                  pending_profile_report_flag_count: z.int().exactOptional(),
+                  can_report_profile_by_email: z.boolean().exactOptional(),
+                  can_submit_profile_dsa_notice: z.boolean().exactOptional(),
                   can_ignore_user: z.boolean(),
                   can_ignore_users: z.boolean().exactOptional(),
                   can_mute_user: z.boolean(),
@@ -9093,6 +9115,7 @@ export const getUByExternalProviderExternalIdJsonRoute = createRoute({
                   topic_count: z.int(),
                   can_be_deleted: z.boolean(),
                   can_delete_all_posts: z.boolean(),
+                  staff_only_settings: z.array(z.string()).exactOptional(),
                   locale: z.string().nullable(),
                   muted_category_ids: z.array(z.any()),
                   regular_category_ids: z.array(z.any()),
@@ -9772,6 +9795,12 @@ export const getAdminUsersIdJsonRoute = createRoute({
               avatar_template: z.string(),
               active: z.boolean(),
               admin: z.boolean(),
+              interactive_bot: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description: 'Whether the bot is interactive. Only present for\nbot users.',
+                }),
               moderator: z.boolean(),
               last_seen_at: z.string().nullable(),
               last_emailed_at: z.string().nullable(),

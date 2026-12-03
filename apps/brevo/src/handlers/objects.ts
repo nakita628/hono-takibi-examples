@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getObjectsObjectTypeAssociatedRecordsRoute,
+  postObjectsObjectTypeBatchUpsertRoute,
   getObjectsObjectTypeRecordsRoute,
   postObjectsObjectTypeBatchDeleteRoute,
-  postObjectsObjectTypeBatchUpsertRoute,
+  getObjectsObjectTypeAssociatedRecordsRoute,
 } from '../routes'
 
 export const postObjectsObjectTypeBatchUpsertRouteHandler: RouteHandler<

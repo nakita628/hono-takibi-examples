@@ -9,6 +9,67 @@ export async function getApiV3AccountsIndex(
   return await parseResponse(client.api.v3.accounts.index.$get(args, options))
 }
 
+export async function getApiV3AccountsAccountIdAnalyticsCredentialsIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['analytics-credentials'].index.$get(args, options),
+  )
+}
+
+export async function postApiV3AccountsAccountIdAnalyticsCredentialsIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['analytics-credentials'].index.$post(args, options),
+  )
+}
+
+export async function getApiV3AccountsAccountIdAnalyticsCredentialsIdIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$get(args, options),
+  )
+}
+
+export async function deleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function patchApiV3AccountsAccountIdAnalyticsCredentialsIdIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$patch(
+      args,
+      options,
+    ),
+  )
+}
+
 export async function postApiV3AccountsAccountIdAssignGroupsIndex(
   args: InferRequestType<
     (typeof client.api.v3.accounts)[':account_id']['assign-groups']['index']['$post']
@@ -153,6 +214,64 @@ export async function getApiV3AccountsAccountIdFavoriteAssetsIndex(
 ) {
   return await parseResponse(
     client.api.v3.accounts[':account_id']['favorite-assets'].index.$get(args, options),
+  )
+}
+
+export async function getApiV3AccountsAccountIdGithubApplicationsIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['github-applications'].index.$get(args, options),
+  )
+}
+
+export async function postApiV3AccountsAccountIdGithubApplicationsIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['github-applications'].index.$post(args, options),
+  )
+}
+
+export async function getApiV3AccountsAccountIdGithubApplicationsIdIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$get(args, options),
+  )
+}
+
+export async function deleteApiV3AccountsAccountIdGithubApplicationsIdIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function patchApiV3AccountsAccountIdGithubApplicationsIdIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$patch(args, options),
   )
 }
 
@@ -312,6 +431,17 @@ export async function deleteApiV3AccountsAccountIdIpRestrictionsId(
 ) {
   return await parseResponse(
     client.api.v3.accounts[':account_id']['ip-restrictions'][':id'].$delete(args, options),
+  )
+}
+
+export async function getApiV3AccountsAccountIdJobsTimezonesIndex(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v3.accounts[':account_id'].jobs.timezones.index.$get(args, options),
   )
 }
 

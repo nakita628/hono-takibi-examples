@@ -35054,16 +35054,21 @@ export function usePutApiTelemetry<TError = DefaultError, TOnMutateResult = unkn
   )
 }
 
-export function getApiTelemetryReportQueryKey() {
-  return ['api', '/api/telemetry/report'] as const
+export function getApiTelemetryReportQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.api.telemetry.report.$get>>,
+) {
+  return ['api', '/api/telemetry/report', toValue(args)] as const
 }
 
-export function getApiTelemetryReportQueryOptions(options?: ClientRequestOptions) {
+export function getApiTelemetryReportQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.api.telemetry.report.$get>>,
+  options?: ClientRequestOptions,
+) {
   return {
-    queryKey: getApiTelemetryReportQueryKey(),
+    queryKey: computed(() => getApiTelemetryReportQueryKey(args)),
     queryFn({ signal }: QueryFunctionContext) {
       return parseResponse(
-        client.api.telemetry.report.$get(undefined, {
+        client.api.telemetry.report.$get(toValue(args), {
           ...options,
           init: { ...options?.init, signal },
         }),
@@ -35078,6 +35083,7 @@ export function useApiTelemetryReport<
   >,
   TError = DefaultError,
 >(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.api.telemetry.report.$get>>,
   options?: {
     query?: Omit<
       Extract<
@@ -35115,10 +35121,10 @@ export function useApiTelemetryReport<
   >(
     {
       ...queryOptions,
-      queryKey: getApiTelemetryReportQueryKey(),
+      queryKey: computed(() => getApiTelemetryReportQueryKey(args)),
       queryFn({ signal }) {
         return parseResponse(
-          client.api.telemetry.report.$get(undefined, {
+          client.api.telemetry.report.$get(toValue(args), {
             ...clientOptions,
             init: { ...clientOptions?.init, signal },
           }),

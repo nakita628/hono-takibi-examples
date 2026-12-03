@@ -42,6 +42,7 @@ License: ©2023 All Rights Reserved
 |---|---|
 |design:content:read|View the contents of the user's designs.|
 |design:meta:read|View the metadata of the user's designs.|
+|design:meta:write|Update the metadata of the user's designs.|
 |design:content:write|Create designs on the user's behalf.|
 |folder:read|View the metadata and contents of the user's folders, including their **Projects**<br>folder.|
 |folder:write|Add, move, or remove the user's folders. It also lets you edit folder metadata,<br>such as the folder's name.|
@@ -747,6 +748,51 @@ Lists trackable links and their metrics for a design.
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 oauthAuthCode ( Scopes: design:content:read )
+</aside>
+
+<h1 id="canva-rest-apis-apispecification">api_specification</h1>
+
+## getApiSpecification
+
+<a id="opIdgetApiSpecification"></a>
+
+> Code samples
+
+```bash
+curl https://api.canva.com/rest/v1/api-specifications/2024-06-18 \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/api-specifications/{version}`
+
+Returns the OpenAPI specification for the requested API version as a YAML document. Use this to download the machine-readable contract for the Canva Connect API.
+
+<h3 id="getapispecification-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|version|path|string|true|The API version to return the specification for, for example `2024-06-18`.|
+
+> Example responses
+
+> default Response
+
+```json
+{
+  "code": "internal_error",
+  "message": "string"
+}
+```
+
+<h3 id="getapispecification-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|Inline|
+|default|Default|Error Response|[Error](#schemaerror)|
+
+<aside class="success">
+This operation does not require authentication
 </aside>
 
 <h1 id="canva-rest-apis-app">app</h1>
@@ -2080,6 +2126,7 @@ Get a list of the [brand templates](https://www.canva.com/help/publish-team-temp
     {
       "id": "DEMzWSwy3BI",
       "title": "Advertisement Template",
+      "description": "A template for social media advertisements.",
       "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
       "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
       "thumbnail": {
@@ -2295,6 +2342,7 @@ Retrieves the metadata for a brand template.
   "brand_template": {
     "id": "DEMzWSwy3BI",
     "title": "Advertisement Template",
+    "description": "A template for social media advertisements.",
     "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
     "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
     "thumbnail": {
@@ -5285,6 +5333,305 @@ To perform this operation, you must be authenticated by means of one of the foll
 oauthClientCredentials ( Scopes: service:design:content:write ), oauthAuthCode ( Scopes: design:content:write )
 </aside>
 
+<h1 id="canva-rest-apis-designreview">design_review</h1>
+
+## listDesignReviews
+
+<a id="opIdlistDesignReviews"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.canva.com/rest/v1/reviews?status=needs_review' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v1/reviews`
+
+<Warning>
+
+This API is currently provided as a preview. Be aware of the following:
+
+- There might be unannounced breaking changes.
+- Any breaking changes to preview APIs won't produce a new [API version](https://www.canva.dev/docs/apps/rest-apis/versions/).
+- Public integrations that use preview APIs will not pass the review process, and can't be made available to all Canva users.
+
+</Warning>
+
+AVAILABILITY: To use this API, your integration must act on behalf of a user that's on a Canva plan with design approvals (such as Canva Pro, Canva Teams, or Canva Enterprise). This API isn't available to Canva for Education users.
+
+Lists design reviews where the user is an assigned reviewer.
+This doesn't include reviews that the user has requested from others.
+Reviews can be sorted and paginated.
+
+<h3 id="listdesignreviews-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|status|query|[ReviewStatusFilter](#schemareviewstatusfilter)|true|Filter reviews by their current status. Currently, only `needs_review` is supported, but other values will be added in the future.|
+|sort_by|query|[ReviewSortBy](#schemareviewsortby)|false|The field and direction used to sort results. Determines both what property<br>the results are ordered by and whether the order is ascending or descending.<br>If omitted, results are sorted by `created_ascending`.|
+|continuation|query|string|false|If the success response contains a continuation token, the list contains more reviews<br>you can list. You can use this token as a query parameter and retrieve more reviews<br>from the list, for example `?continuation={continuation}`.<br><br>To retrieve all reviews, you might need to make multiple requests.|
+|limit|query|integer(int32)|false|The maximum number of reviews to return. The presence of a continuation token<br>in the response indicates that more reviews are available, even if the number<br>returned is less than this limit.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|status|needs_review|
+|sort_by|created_ascending|
+|sort_by|created_descending|
+|sort_by|due_at_ascending|
+|sort_by|due_at_descending|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "items": [
+    {
+      "design": {
+        "id": "DAFVztcvd9z",
+        "title": "My summer holiday",
+        "url": "https://www.canva.com/design/DAFVztcvd9z/edit",
+        "thumbnail": {
+          "width": 595,
+          "height": 335,
+          "url": "https://document-export.canva.com/Vczz9/zF9vzVtdADc/2/thumbnail/0001.png?<query-string>"
+        },
+        "urls": {
+          "edit_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/edit",
+          "view_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/view"
+        },
+        "created_at": 1377396000,
+        "updated_at": 1692928800,
+        "page_count": 3
+      },
+      "status": "needs_review",
+      "team_id": "Oi2RJILTrKk0KRhRUZozX",
+      "requested_at": 1692928800,
+      "requested_message": "Please review this design for our upcoming campaign",
+      "due_at": 1693533600,
+      "updated_at": 1692928800
+    }
+  ],
+  "continuation": "RkFGMgXlsVTDbMd"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "bad_query_params",
+  "message": "Invalid continuation token"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "permission_denied",
+  "message": "Design reviews are not available for Canva for Education accounts."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "code": "too_many_requests",
+  "message": "Too many requests to {operation}"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": "internal_error",
+  "message": "string"
+}
+```
+
+<h3 id="listdesignreviews-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[ListDesignReviewsResponse](#schemalistdesignreviewsresponse)|
+|400|Bad Request|Bad Request|[Error](#schemaerror)|
+|403|Forbidden|Forbidden|[Error](#schemaerror)|
+|429|Too Many Requests|Too Many Requests|[Error](#schemaerror)|
+|default|Default|Error Response|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauthAuthCode ( Scopes: design:meta:read )
+</aside>
+
+## updateDesignReview
+
+<a id="opIdupdateDesignReview"></a>
+
+> Code samples
+
+```bash
+curl https://api.canva.com/rest/v1/designs/string/review \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "review_decision": "approve",
+    "review_note": "Looks great, approved!"
+  }'
+```
+
+`PATCH /v1/designs/{designId}/review`
+
+<Warning>
+
+This API is currently provided as a preview. Be aware of the following:
+
+- There might be unannounced breaking changes.
+- Any breaking changes to preview APIs won't produce a new [API version](https://www.canva.dev/docs/apps/rest-apis/versions/).
+- Public integrations that use preview APIs will not pass the review process, and can't be made available to all Canva users.
+
+</Warning>
+
+AVAILABILITY: To use this API, your integration must act on behalf of a user that's on a Canva plan with design approvals (such as Canva Pro, Canva Teams, or Canva Enterprise). This API isn't available to Canva for Education users.
+
+Updates a design review by approving the design or requesting changes. The request can optionally include a feedback message from the reviewer.
+
+You can get a list of pending reviews for a user with the [List design reviews API](https://www.canva.dev/docs/apps/rest-apis/reference/design-reviews/list-design-reviews/).
+
+> Body parameter
+
+```json
+{
+  "review_decision": "approve",
+  "review_note": "Looks great, approved!"
+}
+```
+
+<h3 id="updatedesignreview-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|designId|path|string|true|The design ID.|
+|body|body|[UpdateDesignReviewRequest](#schemaupdatedesignreviewrequest)|true|none|
+|» review_decision|body|[ReviewDecision](#schemareviewdecision)|true|The decision submitted by the reviewer.|
+|» review_note|body|string|false|A feedback message from the reviewer explaining their decision.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» review_decision|approve|
+|» review_decision|request_changes|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "review": {
+    "design": {
+      "id": "DAFVztcvd9z",
+      "title": "My summer holiday",
+      "url": "https://www.canva.com/design/DAFVztcvd9z/edit",
+      "urls": {
+        "edit_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/edit",
+        "view_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/view"
+      },
+      "created_at": 1377396000,
+      "updated_at": 1692928800
+    },
+    "status": "approved",
+    "team_id": "Oi2RJILTrKk0KRhRUZozX",
+    "requested_at": 1692928800,
+    "requested_message": "Please review this design for our upcoming campaign",
+    "due_at": 1693533600,
+    "updated_at": 1693137600
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "invalid_field",
+  "message": "'review_decision' must not be null."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "permission_denied",
+  "message": "Design reviews are not available for Canva for Education accounts."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "not_found",
+  "message": "The specified review was not found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": "review_dismissed",
+  "message": "This review has been dismissed and can no longer be updated."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "code": "too_many_requests",
+  "message": "Too many requests to {operation}"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": "internal_error",
+  "message": "string"
+}
+```
+
+<h3 id="updatedesignreview-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[UpdateDesignReviewResponse](#schemaupdatedesignreviewresponse)|
+|400|Bad Request|Bad Request|[Error](#schemaerror)|
+|403|Forbidden|Forbidden|[Error](#schemaerror)|
+|404|Not Found|Not Found|[Error](#schemaerror)|
+|409|Conflict|Conflict|[Error](#schemaerror)|
+|429|Too Many Requests|Too Many Requests|[Error](#schemaerror)|
+|default|Default|Error Response|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauthAuthCode ( Scopes: design:meta:write )
+</aside>
+
 <h1 id="canva-rest-apis-export">export</h1>
 
 ## createDesignExportJob
@@ -6326,6 +6673,12 @@ curl https://api.canva.com/rest/v1/image-generations \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "prompt": "string",
+    "images": [
+      {
+        "type": "asset",
+        "asset_id": "Msd59349ff"
+      }
+    ],
     "aspect_ratio": "square",
     "model": "craft_v1_2k",
     "idempotency_key": "550e8400-e29b-41d4-a716-446655440000",
@@ -6351,9 +6704,11 @@ Starts a new [asynchronous job](https://www.canva.dev/docs/apps/rest-apis/reques
 
 The request requires a prompt and an idempotency key. Call this API with a user access token that has the `asset:write` scope.
 
-To also save the generated image to the user's Canva account as an image asset, set `asset_upload` to `type: upload`. The job then returns the asset alongside the download URL. Saving the asset requires a user access token.
+To also save the generated image to the user's Canva account as an image asset, set `asset_upload` to `type: upload`. The job then returns the asset alongside the download URL.
 
-Starting a job consumes the user's [AI credit allowance](https://www.canva.com/help/ai-access/). If the user has reached their AI allowance limit, the request returns a `402` error with the `credit_quota_exceeded` code.
+To edit an image instead of generating one from the prompt alone, provide `images` with the `craft_v1_2k` model. The first image is the one to edit and any further images are references the prompt can refer to.
+
+Starting a job consumes the user's [AI credit allowance](https://www.canva.com/help/ai-access/). An edit with more than one input image consumes additional credits for each image after the first. If the user has reached their AI allowance limit, the request returns a `402` error with the `credit_quota_exceeded` code.
 
 <Note>
 
@@ -6366,6 +6721,12 @@ For more information on the workflow for using asynchronous jobs, see [API reque
 ```json
 {
   "prompt": "string",
+  "images": [
+    {
+      "type": "asset",
+      "asset_id": "Msd59349ff"
+    }
+  ],
   "aspect_ratio": "square",
   "model": "craft_v1_2k",
   "idempotency_key": "550e8400-e29b-41d4-a716-446655440000",
@@ -6381,10 +6742,11 @@ For more information on the workflow for using asynchronous jobs, see [API reque
 |---|---|---|---|---|
 |body|body|[CreateImageGenerationJobRequest](#schemacreateimagegenerationjobrequest)|false|none|
 |» prompt|body|string|true|A plain-text description of the image to generate.|
+|» images|body|[[ImageGenerationImageInput](#schemaimagegenerationimageinput)]|false|Input images to edit. When present, the generated image is the first image changed<br>as described by the prompt. Further images are references that the prompt can refer<br>to by position, for example "the logo in the second image". The generated image<br>has the shape `aspect_ratio` names. If you omit `aspect_ratio`, the model chooses<br>the shape from the prompt and the input images, usually the shape of the first<br>image. Omit `images` to generate an image from the prompt alone.<br><br>Only the `craft_v1_2k` model accepts input images, so set `model` to `craft_v1_2k`<br>when you provide `images`. Each image is either an image asset in the user's Canva<br>account or an image at a publicly accessible HTTPS URL. Asset inputs require a user<br>access token with the `asset:read` scope.|
 |» aspect_ratio|body|[ImageGenerationAspectRatio](#schemaimagegenerationaspectratio)|false|The aspect ratio of the generated image. Every aspect ratio is supported by every model<br>you can select with `model`, so the choice of model never limits the aspect ratios you<br>can use. The pixel dimensions of the output depend on the model. The job result reports<br>the actual `width` and `height`. If you omit the aspect ratio, Canva chooses one for the<br>image. Don't rely on a specific default: set the aspect ratio when the shape matters.|
-|» model|body|[ImageGenerationModel](#schemaimagegenerationmodel)|false|The model to use for image generation. We recommend omitting this parameter: Canva<br>then selects the best available model for the request and falls back to another<br>model if one is temporarily unavailable. Set it only if you need a specific model's<br>output. If the requested model can't serve the request, the job fails. Canva never<br>uses a different model to serve the request.<br><br>The model strengths below are based on Canva's evaluations. Results vary by<br>prompt, so test with your own prompts before pinning a model.|
+|» model|body|[ImageGenerationModel](#schemaimagegenerationmodel)|false|The model to use for image generation. We recommend omitting this parameter: Canva<br>then selects the best available model for the request and falls back to another<br>model if one is temporarily unavailable. Set it only if you need a specific model's<br>output, or if you provide `images`. If the requested model can't serve the request,<br>the job fails. Canva never uses a different model to serve the request.<br><br>To edit an image with `images`, you must set this parameter to `craft_v1_2k`, the<br>only model that accepts input images. A request with `images` and no `model` is<br>rejected.<br><br>The model strengths below are based on Canva's evaluations. Results vary by<br>prompt, so test with your own prompts before pinning a model.|
 |» idempotency_key|body|string(uuid)|true|A key to make create requests idempotent. Retrying with the same key returns the<br>original job without creating a duplicate, even if the other request parameters<br>differ. Keys are held for 24 hours from job creation.|
-|» asset_upload|body|[ImageGenerationAssetUpload](#schemaimagegenerationassetupload)|false|Whether to save the generated image as an image asset in the user's Canva account.<br>Omitting `asset_upload` (or using `type: none`) returns only a download URL.<br><br>Saving the asset (`type: upload`) requires a user access token.|
+|» asset_upload|body|[ImageGenerationAssetUpload](#schemaimagegenerationassetupload)|false|Whether to save the generated image as an image asset in the user's Canva account.<br>Omitting `asset_upload` (or using `type: none`) returns only a download URL.|
 
 #### Enumerated Values
 
@@ -6486,6 +6848,15 @@ For more information on the workflow for using asynchronous jobs, see [API reque
 }
 ```
 
+> 404 Response
+
+```json
+{
+  "code": "asset_not_found",
+  "message": "Asset not found"
+}
+```
+
 > 429 Response
 
 ```json
@@ -6513,12 +6884,13 @@ For more information on the workflow for using asynchronous jobs, see [API reque
 |401|Unauthorized|Unauthorized|[Error](#schemaerror)|
 |402|Payment Required|Payment Required|[Error](#schemaerror)|
 |403|Forbidden|Forbidden|[Error](#schemaerror)|
+|404|Not Found|Not Found|[Error](#schemaerror)|
 |429|Too Many Requests|Too Many Requests|[Error](#schemaerror)|
 |default|Default|Error Response|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauthClientCredentials ( Scopes: service:asset:write ), oauthAuthCode ( Scopes: asset:write )
+oauthClientCredentials ( Scopes: service:asset:write ), oauthAuthCode ( Scopes: asset:write ), oauthAuthCode ( Scopes: asset:read asset:write )
 </aside>
 
 ## getImageGenerationJob
@@ -6817,7 +7189,7 @@ For more information on the workflow for using asynchronous jobs, see [API reque
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauthAuthCode ( Scopes: asset:read asset:write )
+oauthClientCredentials ( Scopes: service:asset:read service:asset:write ), oauthAuthCode ( Scopes: asset:read asset:write )
 </aside>
 
 ## getImageTransformationJob
@@ -6917,7 +7289,7 @@ You might need to make multiple requests to this endpoint until you get a `succe
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauthAuthCode ( Scopes: asset:read )
+oauthClientCredentials ( Scopes: service:asset:read ), oauthAuthCode ( Scopes: asset:read )
 </aside>
 
 <h1 id="canva-rest-apis-merge">merge</h1>
@@ -11412,6 +11784,7 @@ continue using the Autofill API.
     {
       "id": "DEMzWSwy3BI",
       "title": "Advertisement Template",
+      "description": "A template for social media advertisements.",
       "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
       "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
       "thumbnail": {
@@ -11445,6 +11818,7 @@ continue using the Autofill API.
   "brand_template": {
     "id": "DEMzWSwy3BI",
     "title": "Advertisement Template",
+    "description": "A template for social media advertisements.",
     "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
     "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
     "thumbnail": {
@@ -11477,6 +11851,7 @@ Successful response from a `getBrandTemplate` request.
 {
   "id": "DEMzWSwy3BI",
   "title": "Advertisement Template",
+  "description": "A template for social media advertisements.",
   "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
   "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
   "thumbnail": {
@@ -11497,6 +11872,7 @@ An object representing a brand template with associated metadata.
 |---|---|---|---|---|
 |id|string|true|none|The brand template ID.|
 |title|string|true|none|The brand template title, as shown in the Canva UI.|
+|description|string|false|none|The brand template description, as shown in the Canva UI.|
 |view_url|string|true|none|A URL Canva users can visit to view the brand template.|
 |create_url|string|true|none|A URL Canva users can visit to create a new design from the template.|
 |thumbnail|[Thumbnail](#schemathumbnail)|false|none|A thumbnail image representing the object.|
@@ -11514,6 +11890,7 @@ An object representing a brand template with associated metadata.
 {
   "id": "DEMzWSwy3BI",
   "title": "Advertisement Template",
+  "description": "A template for social media advertisements.",
   "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
   "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
   "thumbnail": {
@@ -11534,6 +11911,7 @@ An object representing a brand template with associated metadata.
 |---|---|---|---|---|
 |id|string|true|none|The brand template ID.|
 |title|string|true|none|The brand template title, as shown in the Canva UI.|
+|description|string|false|none|The brand template description, as shown in the Canva UI.|
 |view_url|string|true|none|A URL Canva users can visit to view the brand template.|
 |create_url|string|true|none|A URL Canva users can visit to create a new design from the template.|
 |thumbnail|[Thumbnail](#schemathumbnail)|false|none|A thumbnail image representing the object.|
@@ -11604,6 +11982,7 @@ Request body for publishing a design as a brand template
   "brand_template": {
     "id": "DEMzWSwy3BI",
     "title": "Advertisement Template",
+    "description": "A template for social media advertisements.",
     "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
     "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
     "thumbnail": {
@@ -16622,6 +17001,227 @@ If the import job fails, this object provides details about the error.
 A short string about why the import failed. This field can be used to handle errors
 programmatically.
 
+<h2 id="tocS_ListDesignReviewsResponse">ListDesignReviewsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemalistdesignreviewsresponse"></a>
+<a id="schema_ListDesignReviewsResponse"></a>
+<a id="tocSlistdesignreviewsresponse"></a>
+<a id="tocslistdesignreviewsresponse"></a>
+
+```json
+{
+  "items": [
+    {
+      "design": {
+        "id": "DAFVztcvd9z",
+        "title": "My summer holiday",
+        "url": "https://www.canva.com/design/DAFVztcvd9z/edit",
+        "thumbnail": {
+          "width": 595,
+          "height": 335,
+          "url": "https://document-export.canva.com/Vczz9/zF9vzVtdADc/2/thumbnail/0001.png?<query-string>"
+        },
+        "urls": {
+          "edit_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/edit",
+          "view_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/view"
+        },
+        "created_at": 1377396000,
+        "updated_at": 1692928800,
+        "page_count": 3
+      },
+      "status": "needs_review",
+      "team_id": "Oi2RJILTrKk0KRhRUZozX",
+      "requested_at": 1692928800,
+      "requested_message": "Please review this design for our upcoming campaign",
+      "due_at": 1693533600,
+      "updated_at": 1692928800
+    }
+  ],
+  "continuation": "RkFGMgXlsVTDbMd"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|items|[[DesignReview](#schemadesignreview)]|true|none|The list of design reviews matching the specified filters.|
+|continuation|string|false|none|A continuation token. If present, more reviews are available and can be<br>retrieved by passing this token in a subsequent request.|
+
+<h2 id="tocS_DesignReview">DesignReview</h2>
+<!-- backwards compatibility -->
+<a id="schemadesignreview"></a>
+<a id="schema_DesignReview"></a>
+<a id="tocSdesignreview"></a>
+<a id="tocsdesignreview"></a>
+
+```json
+{
+  "design": {
+    "id": "DAFVztcvd9z",
+    "title": "My summer holiday",
+    "url": "https://www.canva.com/design/DAFVztcvd9z/edit",
+    "thumbnail": {
+      "width": 595,
+      "height": 335,
+      "url": "https://document-export.canva.com/Vczz9/zF9vzVtdADc/2/thumbnail/0001.png?<query-string>"
+    },
+    "urls": {
+      "edit_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/edit",
+      "view_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/view"
+    },
+    "created_at": 1377396000,
+    "updated_at": 1692928800,
+    "page_count": 3
+  },
+  "status": "needs_review",
+  "team_id": "Oi2RJILTrKk0KRhRUZozX",
+  "requested_at": 1692928800,
+  "requested_message": "Please review this design for our upcoming campaign",
+  "due_at": 1693533600,
+  "updated_at": 1692928800
+}
+```
+
+A review record representing a reviewer's assessment of a single design.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|design|[DesignSummary](#schemadesignsummary)|true|none|Basic details about the design, such as the design's ID, title, and URL.|
+|status|[ReviewStatusType](#schemareviewstatustype)|true|none|none|
+|team_id|string|true|none|The ID of the team that owns the design.|
+|requested_at|integer(int64)|false|none|When the review was requested, as a Unix timestamp (in seconds since the Unix Epoch).<br>Absent if the review request date isn't available.|
+|requested_message|string|false|none|A message from the author to the reviewer, provided when the review was requested.<br>Absent if no message was included.|
+|due_at|integer(int64)|false|none|The deadline for completing this review, as a Unix timestamp (in seconds since the Unix Epoch).<br>Absent if no deadline was set for the review.|
+|updated_at|integer(int64)|false|none|When the review was last updated, as a Unix timestamp (in seconds since the Unix Epoch).<br>Absent if the review has never been updated.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|needs_review|
+|status|approved|
+|status|requested_changes|
+
+<h2 id="tocS_ReviewStatusFilter">ReviewStatusFilter</h2>
+<!-- backwards compatibility -->
+<a id="schemareviewstatusfilter"></a>
+<a id="schema_ReviewStatusFilter"></a>
+<a id="tocSreviewstatusfilter"></a>
+<a id="tocsreviewstatusfilter"></a>
+
+```json
+"needs_review"
+```
+
+<h2 id="tocS_ReviewStatusType">ReviewStatusType</h2>
+<!-- backwards compatibility -->
+<a id="schemareviewstatustype"></a>
+<a id="schema_ReviewStatusType"></a>
+<a id="tocSreviewstatustype"></a>
+<a id="tocsreviewstatustype"></a>
+
+```json
+"needs_review"
+```
+
+<h2 id="tocS_ReviewSortBy">ReviewSortBy</h2>
+<!-- backwards compatibility -->
+<a id="schemareviewsortby"></a>
+<a id="schema_ReviewSortBy"></a>
+<a id="tocSreviewsortby"></a>
+<a id="tocsreviewsortby"></a>
+
+```json
+"created_ascending"
+```
+
+<h2 id="tocS_UpdateDesignReviewRequest">UpdateDesignReviewRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatedesignreviewrequest"></a>
+<a id="schema_UpdateDesignReviewRequest"></a>
+<a id="tocSupdatedesignreviewrequest"></a>
+<a id="tocsupdatedesignreviewrequest"></a>
+
+```json
+{
+  "review_decision": "approve",
+  "review_note": "Looks great, approved!"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|review_decision|[ReviewDecision](#schemareviewdecision)|true|none|The decision submitted by the reviewer.|
+|review_note|string|false|none|A feedback message from the reviewer explaining their decision.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|review_decision|approve|
+|review_decision|request_changes|
+
+<h2 id="tocS_UpdateDesignReviewResponse">UpdateDesignReviewResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatedesignreviewresponse"></a>
+<a id="schema_UpdateDesignReviewResponse"></a>
+<a id="tocSupdatedesignreviewresponse"></a>
+<a id="tocsupdatedesignreviewresponse"></a>
+
+```json
+{
+  "review": {
+    "design": {
+      "id": "DAFVztcvd9z",
+      "title": "My summer holiday",
+      "url": "https://www.canva.com/design/DAFVztcvd9z/edit",
+      "thumbnail": {
+        "width": 595,
+        "height": 335,
+        "url": "https://document-export.canva.com/Vczz9/zF9vzVtdADc/2/thumbnail/0001.png?<query-string>"
+      },
+      "urls": {
+        "edit_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/edit",
+        "view_url": "https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/view"
+      },
+      "created_at": 1377396000,
+      "updated_at": 1692928800,
+      "page_count": 3
+    },
+    "status": "needs_review",
+    "team_id": "Oi2RJILTrKk0KRhRUZozX",
+    "requested_at": 1692928800,
+    "requested_message": "Please review this design for our upcoming campaign",
+    "due_at": 1693533600,
+    "updated_at": 1692928800
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|review|[DesignReview](#schemadesignreview)|true|none|A review record representing a reviewer's assessment of a single design.|
+
+<h2 id="tocS_ReviewDecision">ReviewDecision</h2>
+<!-- backwards compatibility -->
+<a id="schemareviewdecision"></a>
+<a id="schema_ReviewDecision"></a>
+<a id="tocSreviewdecision"></a>
+<a id="tocsreviewdecision"></a>
+
+```json
+"approve"
+```
+
+The decision submitted by the reviewer.
+
 <h2 id="tocS_DesignTypeInput">DesignTypeInput</h2>
 <!-- backwards compatibility -->
 <a id="schemadesigntypeinput"></a>
@@ -18733,6 +19333,7 @@ Details about the image asset.
   "brand_template": {
     "id": "DEMzWSwy3BI",
     "title": "Advertisement Template",
+    "description": "A template for social media advertisements.",
     "view_url": "https://www.canva.com/design/DAE35hE8FA4/view",
     "create_url": "https://www.canva.com/design/DAE35hE8FA4/remix",
     "thumbnail": {
@@ -18885,6 +19486,12 @@ display name, and whether it's an external Canva Group.
 ```json
 {
   "prompt": "string",
+  "images": [
+    {
+      "type": "asset",
+      "asset_id": "Msd59349ff"
+    }
+  ],
   "aspect_ratio": "square",
   "model": "craft_v1_2k",
   "idempotency_key": "550e8400-e29b-41d4-a716-446655440000",
@@ -18899,10 +19506,11 @@ display name, and whether it's an external Canva Group.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |prompt|string|true|none|A plain-text description of the image to generate.|
+|images|[[ImageGenerationImageInput](#schemaimagegenerationimageinput)]|false|none|Input images to edit. When present, the generated image is the first image changed<br>as described by the prompt. Further images are references that the prompt can refer<br>to by position, for example "the logo in the second image". The generated image<br>has the shape `aspect_ratio` names. If you omit `aspect_ratio`, the model chooses<br>the shape from the prompt and the input images, usually the shape of the first<br>image. Omit `images` to generate an image from the prompt alone.<br><br>Only the `craft_v1_2k` model accepts input images, so set `model` to `craft_v1_2k`<br>when you provide `images`. Each image is either an image asset in the user's Canva<br>account or an image at a publicly accessible HTTPS URL. Asset inputs require a user<br>access token with the `asset:read` scope.|
 |aspect_ratio|[ImageGenerationAspectRatio](#schemaimagegenerationaspectratio)|false|none|The aspect ratio of the generated image. Every aspect ratio is supported by every model<br>you can select with `model`, so the choice of model never limits the aspect ratios you<br>can use. The pixel dimensions of the output depend on the model. The job result reports<br>the actual `width` and `height`. If you omit the aspect ratio, Canva chooses one for the<br>image. Don't rely on a specific default: set the aspect ratio when the shape matters.|
-|model|[ImageGenerationModel](#schemaimagegenerationmodel)|false|none|The model to use for image generation. We recommend omitting this parameter: Canva<br>then selects the best available model for the request and falls back to another<br>model if one is temporarily unavailable. Set it only if you need a specific model's<br>output. If the requested model can't serve the request, the job fails. Canva never<br>uses a different model to serve the request.<br><br>The model strengths below are based on Canva's evaluations. Results vary by<br>prompt, so test with your own prompts before pinning a model.|
+|model|[ImageGenerationModel](#schemaimagegenerationmodel)|false|none|The model to use for image generation. We recommend omitting this parameter: Canva<br>then selects the best available model for the request and falls back to another<br>model if one is temporarily unavailable. Set it only if you need a specific model's<br>output, or if you provide `images`. If the requested model can't serve the request,<br>the job fails. Canva never uses a different model to serve the request.<br><br>To edit an image with `images`, you must set this parameter to `craft_v1_2k`, the<br>only model that accepts input images. A request with `images` and no `model` is<br>rejected.<br><br>The model strengths below are based on Canva's evaluations. Results vary by<br>prompt, so test with your own prompts before pinning a model.|
 |idempotency_key|string(uuid)|true|none|A key to make create requests idempotent. Retrying with the same key returns the<br>original job without creating a duplicate, even if the other request parameters<br>differ. Keys are held for 24 hours from job creation.|
-|asset_upload|[ImageGenerationAssetUpload](#schemaimagegenerationassetupload)|false|none|Whether to save the generated image as an image asset in the user's Canva account.<br>Omitting `asset_upload` (or using `type: none`) returns only a download URL.<br><br>Saving the asset (`type: upload`) requires a user access token.|
+|asset_upload|[ImageGenerationAssetUpload](#schemaimagegenerationassetupload)|false|none|Whether to save the generated image as an image asset in the user's Canva account.<br>Omitting `asset_upload` (or using `type: none`) returns only a download URL.|
 
 #### Enumerated Values
 
@@ -18923,6 +19531,89 @@ display name, and whether it's an external Canva Group.
 |model|lucid_origin|
 |model|z_image_turbo|
 
+<h2 id="tocS_ImageGenerationImageInput">ImageGenerationImageInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaimagegenerationimageinput"></a>
+<a id="schema_ImageGenerationImageInput"></a>
+<a id="tocSimagegenerationimageinput"></a>
+<a id="tocsimagegenerationimageinput"></a>
+
+```json
+{
+  "type": "asset",
+  "asset_id": "Msd59349ff"
+}
+```
+
+An input image, either an image asset in the user's Canva account or an image at an HTTPS URL.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|[AssetImageGenerationImageInput](#schemaassetimagegenerationimageinput)|false|none|An image asset in the user's Canva account. The asset must be an image, not a video or a<br>vector graphic, and must have finished uploading. Requires a user access token that has<br>the `asset:read` scope.|
+|*oneOf*|[UrlImageGenerationImageInput](#schemaurlimagegenerationimageinput)|false|none|An image available at an HTTPS URL. Canva downloads the image before generation.|
+
+<h2 id="tocS_AssetImageGenerationImageInput">AssetImageGenerationImageInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaassetimagegenerationimageinput"></a>
+<a id="schema_AssetImageGenerationImageInput"></a>
+<a id="tocSassetimagegenerationimageinput"></a>
+<a id="tocsassetimagegenerationimageinput"></a>
+
+```json
+{
+  "type": "asset",
+  "asset_id": "Msd59349ff"
+}
+```
+
+An image asset in the user's Canva account. The asset must be an image, not a video or a
+vector graphic, and must have finished uploading. Requires a user access token that has
+the `asset:read` scope.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|asset_id|string|true|none|The ID of the image asset.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|asset|
+
+<h2 id="tocS_UrlImageGenerationImageInput">UrlImageGenerationImageInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaurlimagegenerationimageinput"></a>
+<a id="schema_UrlImageGenerationImageInput"></a>
+<a id="tocSurlimagegenerationimageinput"></a>
+<a id="tocsurlimagegenerationimageinput"></a>
+
+```json
+{
+  "type": "url",
+  "url": "https://example.com/images/photo.png"
+}
+```
+
+An image available at an HTTPS URL. Canva downloads the image before generation.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|url|string|true|none|A publicly accessible HTTPS URL for a JPEG or PNG image of up to 50 MB. The URL must be fetchable without additional request headers.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|url|
+
 <h2 id="tocS_ImageGenerationAssetUpload">ImageGenerationAssetUpload</h2>
 <!-- backwards compatibility -->
 <a id="schemaimagegenerationassetupload"></a>
@@ -18938,8 +19629,6 @@ display name, and whether it's an external Canva Group.
 
 Whether to save the generated image as an image asset in the user's Canva account.
 Omitting `asset_upload` (or using `type: none`) returns only a download URL.
-
-Saving the asset (`type: upload`) requires a user access token.
 
 ### Properties
 
@@ -19287,8 +19976,12 @@ will eventually become `success` or `failed`. If the status is `success`, the jo
 The model to use for image generation. We recommend omitting this parameter: Canva
 then selects the best available model for the request and falls back to another
 model if one is temporarily unavailable. Set it only if you need a specific model's
-output. If the requested model can't serve the request, the job fails. Canva never
-uses a different model to serve the request.
+output, or if you provide `images`. If the requested model can't serve the request,
+the job fails. Canva never uses a different model to serve the request.
+
+To edit an image with `images`, you must set this parameter to `craft_v1_2k`, the
+only model that accepts input images. A request with `images` and no `model` is
+rejected.
 
 The model strengths below are based on Canva's evaluations. Results vary by
 prompt, so test with your own prompts before pinning a model.
@@ -19317,7 +20010,7 @@ different model, or omit `model` to let Canva select one.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|model|[ImageGenerationModel](#schemaimagegenerationmodel)|true|none|The model to use for image generation. We recommend omitting this parameter: Canva<br>then selects the best available model for the request and falls back to another<br>model if one is temporarily unavailable. Set it only if you need a specific model's<br>output. If the requested model can't serve the request, the job fails. Canva never<br>uses a different model to serve the request.<br><br>The model strengths below are based on Canva's evaluations. Results vary by<br>prompt, so test with your own prompts before pinning a model.|
+|model|[ImageGenerationModel](#schemaimagegenerationmodel)|true|none|The model to use for image generation. We recommend omitting this parameter: Canva<br>then selects the best available model for the request and falls back to another<br>model if one is temporarily unavailable. Set it only if you need a specific model's<br>output, or if you provide `images`. If the requested model can't serve the request,<br>the job fails. Canva never uses a different model to serve the request.<br><br>To edit an image with `images`, you must set this parameter to `craft_v1_2k`, the<br>only model that accepts input images. A request with `images` and no `model` is<br>rejected.<br><br>The model strengths below are based on Canva's evaluations. Results vary by<br>prompt, so test with your own prompts before pinning a model.|
 |expires_at|integer(int64)|true|none|When the model stops being available, as a Unix timestamp (in seconds since the Unix<br>Epoch).|
 
 #### Enumerated Values

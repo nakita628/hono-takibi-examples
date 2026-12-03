@@ -1443,10 +1443,12 @@ const LockCauseEnumSchema = z
     'other',
     'migrated',
     'workshop',
+    'frozen',
+    'fivetran',
   ])
   .openapi({
     description:
-      '* `trial_expired` - TRIAL_EXPIRED\n* `cancelled` - CANCELLED\n* `unpaid` - UNPAID\n* `provisioned_team_annual` - PROVISIONED_TEAM_ANNUAL\n* `other` - OTHER\n* `migrated` - MIGRATED\n* `workshop` - WORKSHOP',
+      '* `trial_expired` - TRIAL_EXPIRED\n* `cancelled` - CANCELLED\n* `unpaid` - UNPAID\n* `provisioned_team_annual` - PROVISIONED_TEAM_ANNUAL\n* `other` - OTHER\n* `migrated` - MIGRATED\n* `workshop` - WORKSHOP\n* `frozen` - FROZEN\n* `fivetran` - FIVETRAN',
   })
   .openapi('LockCauseEnum')
 
@@ -1551,7 +1553,7 @@ const AccountResponseSchema = z
     lock_cause: LockCauseEnumSchema.openapi({
       readOnly: true,
       description:
-        'Why the account is locked\n\n* `trial_expired` - TRIAL_EXPIRED\n* `cancelled` - CANCELLED\n* `unpaid` - UNPAID\n* `provisioned_team_annual` - PROVISIONED_TEAM_ANNUAL\n* `other` - OTHER\n* `migrated` - MIGRATED\n* `workshop` - WORKSHOP',
+        'Why the account is locked\n\n* `trial_expired` - TRIAL_EXPIRED\n* `cancelled` - CANCELLED\n* `unpaid` - UNPAID\n* `provisioned_team_annual` - PROVISIONED_TEAM_ANNUAL\n* `other` - OTHER\n* `migrated` - MIGRATED\n* `workshop` - WORKSHOP\n* `frozen` - FROZEN\n* `fivetran` - FIVETRAN',
     }),
     unlocked_at: z.iso.datetime({ offset: true }).openapi({ readOnly: true }),
     pending_cancel: z
@@ -1603,7 +1605,7 @@ const AccountResponseSchema = z
         readOnly: true,
         description: 'Whether this account is on a Business Critical plan',
       }),
-    default_license_type: DefaultLicenseTypeEnumSchema.default('developer')
+    default_license_type: DefaultLicenseTypeEnumSchema.default('read_only')
       .exactOptional()
       .openapi({
         description:
@@ -2130,6 +2132,11 @@ const AdapterSchema = z
   .openapi({ required: ['metadata'] })
   .openapi('Adapter')
 
+const AdapterConfigSchemaSchema = z
+  .looseObject({})
+  .openapi({ title: 'AdapterConfigSchema' })
+  .openapi('AdapterConfigSchema')
+
 const AdapterSchemaResponseSchema = z
   .object({ adapter: AdapterSchema.exactOptional() })
   .openapi({ required: [] })
@@ -2215,6 +2222,223 @@ const AllEnvironmentOverridesResourceSchema = z
     ],
   })
   .openapi('AllEnvironmentOverridesResource')
+
+const AnalyticsCredentialsDeleteSchema = z
+  .object({
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Id',
+        description: 'The id of the deleted credentials',
+      }),
+  })
+  .openapi({ title: 'AnalyticsCredentialsDelete', required: ['id'] })
+  .openapi('AnalyticsCredentialsDelete')
+
+const AnalyticsCredentialsDeleteResponseSchema = z
+  .object({
+    status: StatusSchema.exactOptional(),
+    data: AnalyticsCredentialsDeleteSchema,
+    extra: z.looseObject({}).exactOptional().openapi({ title: 'Extra' }),
+    error_code: z.int().exactOptional().openapi({ title: 'Error Code' }),
+  })
+  .openapi({ title: 'AnalyticsCredentialsDeleteResponse', required: ['data'] })
+  .openapi('AnalyticsCredentialsDeleteResponse')
+
+const AnalyticsCredentialsDetailSchema = z
+  .object({
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Id',
+        description: 'The ID for the credential',
+      }),
+    created_at: z.iso.datetime({ offset: true }).openapi({ title: 'Created At' }),
+    updated_at: z.iso.datetime({ offset: true }).openapi({ title: 'Updated At' }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Account Id',
+        description: 'The ID of the associated account',
+      }),
+    connection_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Connection Id',
+        description: 'The Connection ID',
+      }),
+    adapter_version: z
+      .string()
+      .openapi({ title: 'Adapter Version', description: 'The adapter version' }),
+    config: AdapterConfigSchemaSchema.openapi({
+      title: 'Config',
+      description: 'The adapter-specific configuration for the credentials',
+    }),
+  })
+  .openapi({
+    title: 'AnalyticsCredentialsDetail',
+    required: [
+      'id',
+      'created_at',
+      'updated_at',
+      'account_id',
+      'connection_id',
+      'adapter_version',
+      'config',
+    ],
+  })
+  .openapi('AnalyticsCredentialsDetail')
+
+const AnalyticsCredentialsDetailResponseSchema = z
+  .object({
+    status: StatusSchema.exactOptional(),
+    data: AnalyticsCredentialsDetailSchema,
+    extra: z.looseObject({}).exactOptional().openapi({ title: 'Extra' }),
+    error_code: z.int().exactOptional().openapi({ title: 'Error Code' }),
+  })
+  .openapi({ title: 'AnalyticsCredentialsDetailResponse', required: ['data'] })
+  .openapi('AnalyticsCredentialsDetailResponse')
+
+const AnalyticsCredentialsListSchema = z
+  .object({
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Id',
+        description: 'The ID for the credential',
+      }),
+    created_at: z.iso.datetime({ offset: true }).openapi({ title: 'Created At' }),
+    updated_at: z.iso.datetime({ offset: true }).openapi({ title: 'Updated At' }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Account Id',
+        description: 'The ID of the associated account',
+      }),
+    connection_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Connection Id',
+        description: 'The Connection ID',
+      }),
+    adapter_version: z
+      .string()
+      .openapi({ title: 'Adapter Version', description: 'The adapter version' }),
+  })
+  .openapi({
+    title: 'AnalyticsCredentialsList',
+    required: ['id', 'created_at', 'updated_at', 'account_id', 'connection_id', 'adapter_version'],
+  })
+  .openapi('AnalyticsCredentialsList')
+
+const V3RequestParamsSchema = z
+  .looseObject({})
+  .openapi({
+    title: 'V3RequestParams',
+    description:
+      'Base class for all URL request parameters.\nIt is expected that each endpoint extends this class to define its own parameters format',
+  })
+  .openapi('V3RequestParams')
+
+const V3ResponsePaginationSchema = z
+  .object({
+    count: z.int().openapi({ title: 'Count' }),
+    total_count: z.int().openapi({ title: 'Total Count' }),
+  })
+  .openapi({ title: 'V3ResponsePagination', required: ['count', 'total_count'] })
+  .openapi('V3ResponsePagination')
+
+const V3ResponseExtraDataSchema = z
+  .object({
+    filters: V3RequestParamsSchema.exactOptional(),
+    order_by: z
+      .union([z.string(), z.array(z.string())])
+      .exactOptional()
+      .openapi({ title: 'Order By' }),
+    pagination: V3ResponsePaginationSchema,
+  })
+  .openapi({ title: 'V3ResponseExtraData', required: ['pagination'] })
+  .openapi('V3ResponseExtraData')
+
+const AnalyticsCredentialsListResponseSchema = z
+  .object({
+    status: StatusSchema.exactOptional(),
+    data: z.array(AnalyticsCredentialsListSchema).openapi({ title: 'Data' }),
+    extra: V3ResponseExtraDataSchema,
+    error_code: z.int().exactOptional().openapi({ title: 'Error Code' }),
+  })
+  .openapi({ title: 'AnalyticsCredentialsListResponse', required: ['data', 'extra'] })
+  .openapi('AnalyticsCredentialsListResponse')
 
 const AssignGroupsRequestRequestSchema = z
   .object({
@@ -2943,6 +3167,173 @@ const CreateAccountScopedPATBodyRequestSchema = z
   })
   .openapi('CreateAccountScopedPATBodyRequest')
 
+const CreateAnalyticsCredentialBodyRequestSchema = z
+  .strictObject({
+    connection_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Connection Id',
+        description: 'The Connection ID',
+      }),
+    config: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({
+        title: 'Config',
+        description: 'The adapter-specific configuration for the credentials',
+      }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Account Id',
+        description: 'Read-only, ignored.',
+      }),
+  })
+  .openapi({
+    title: 'CreateAnalyticsCredentialBody',
+    description: 'Analytics credentials for a connection.',
+    required: ['connection_id'],
+  })
+  .openapi('CreateAnalyticsCredentialBodyRequest')
+
+const CreateEnvironmentVariableValuesBodySchema = z
+  .object({
+    new_name: z
+      .string()
+      .openapi({ title: 'New Name', description: 'Name of the variable to create.' }),
+    project: z
+      .string()
+      .exactOptional()
+      .openapi({ title: 'Project', description: 'The project-wide default value.' }),
+  })
+  .catchall(
+    z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'Value keyed by either an existing env var ID (to update) or an environment name (to create a new override). Set a value to empty string or null to delete that variable override.',
+      }),
+  )
+  .openapi({
+    title: 'CreateEnvironmentVariableValuesBody',
+    description: 'A new variable, keyed by `new_name`, and its value per environment name.',
+    required: ['new_name'],
+  })
+  .openapi('CreateEnvironmentVariableValuesBody')
+
+const CreateEnvironmentVariablesBulkBodyRequestSchema = z
+  .strictObject({
+    env_var: z
+      .union([
+        z.array(CreateEnvironmentVariableValuesBodySchema),
+        CreateEnvironmentVariableValuesBodySchema,
+      ])
+      .openapi({ title: 'Env Var' }),
+  })
+  .openapi({
+    title: 'CreateEnvironmentVariablesBulkBody',
+    description: 'One variable, or a list of variables, to create.',
+    required: ['env_var'],
+  })
+  .openapi('CreateEnvironmentVariablesBulkBodyRequest')
+
+const CreateGroupBodyRequestSchema = z
+  .strictObject({
+    name: z.string().openapi({ title: 'Name' }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Account Id',
+        description: 'Defaults to the account in the path.',
+      }),
+    state: z
+      .int()
+      .default(1)
+      .exactOptional()
+      .openapi({ title: 'State', description: '1 is active, 2 deletes the group.' }),
+    assign_by_default: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ title: 'Assign By Default' }),
+    sso_mapping_groups: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ title: 'Sso Mapping Groups' }),
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Id',
+        description: 'Read-only, ignored.',
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ title: 'Created At', description: 'Read-only, ignored.' }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ title: 'Updated At', description: 'Read-only, ignored.' }),
+    group_permissions: z
+      .array(z.looseObject({}))
+      .exactOptional()
+      .openapi({ title: 'Group Permissions', description: 'Read-only, ignored.' }),
+    member_count: z
+      .int()
+      .exactOptional()
+      .openapi({ title: 'Member Count', description: 'Read-only, ignored.' }),
+    scim_managed: z
+      .boolean()
+      .exactOptional()
+      .openapi({ title: 'Scim Managed', description: 'Read-only, ignored.' }),
+  })
+  .openapi({ title: 'CreateGroupBody', description: 'A permission group.', required: ['name'] })
+  .openapi('CreateGroupBodyRequest')
+
 const IPRestrictionTypeSchema = z
   .union([z.literal(1), z.literal(2)])
   .openapi({ title: 'IPRestrictionType', description: 'An enumeration.' })
@@ -3124,6 +3515,106 @@ const CreateOrReplaceGroupSCIMRequestRequestSchema = z
     required: ['schemas', 'displayName'],
   })
   .openapi('CreateOrReplaceGroupSCIMRequestRequest')
+
+const CreateProfileBodyRequestSchema = z
+  .strictObject({
+    key: z
+      .string()
+      .openapi({
+        title: 'Key',
+        description:
+          'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
+      }),
+    connection_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Connection Id',
+        description: 'The ID of the connection',
+      }),
+    credentials_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Credentials Id',
+        description: 'The ID of the credentials',
+      }),
+    extended_attributes_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Extended Attributes Id',
+        description: 'The ID of the extended attributes',
+      }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Account Id',
+        description: 'Read-only, ignored.',
+      }),
+    project_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Project Id',
+        description: 'Read-only, ignored.',
+      }),
+  })
+  .openapi({
+    title: 'CreateProfileBody',
+    description: 'A profile: a connection, credentials and optional extended attributes.',
+    required: ['key', 'connection_id', 'credentials_id'],
+  })
+  .openapi('CreateProfileBodyRequest')
 
 const CreateSCIMConfigurationRequestRequestSchema = z
   .strictObject({
@@ -3316,6 +3807,24 @@ const CreateServiceTokenSchema = z
         description: 'Deprecated. Use the metadata_only permission set instead.',
       }),
     webhooks_only: z.boolean().default(false).exactOptional().openapi({ title: 'Webhooks Only' }),
+    service_principal_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Service Principal Id',
+        description: 'The service principal the token acts as, if any.',
+      }),
+    is_expired: z.boolean().default(false).exactOptional().openapi({ title: 'Is Expired' }),
     token: z
       .string()
       .exactOptional()
@@ -3381,6 +3890,24 @@ const CreateServiceTokenRequestRequestSchema = z
         title: 'Expires At',
         description:
           'When the token stops authenticating. Omit for no expiry. Must be in the future, no more than 365 days out, with a timezone offset.',
+      }),
+    service_principal_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Service Principal Id',
+        description:
+          'Issues the token on this service principal, which holds its permissions. Takes no permission grants.',
       }),
     metadata_only: z
       .boolean()
@@ -4135,35 +4662,6 @@ const CredentialsResponseListEnvelopedSchema = z
   .openapi({ required: ['data', 'extra', 'status'] })
   .openapi('CredentialsResponseListEnveloped')
 
-const CustomEnvironmentVariableBulkRequestSchema = z
-  .object({
-    new_name: z.string().min(1),
-    project: z.string().min(1).exactOptional(),
-    environmentNameExample1: z
-      .string()
-      .min(1)
-      .exactOptional()
-      .openapi({
-        description:
-          'This key must match the name of the environment you want to set this environment variable for.',
-      }),
-    environmentNameExample2: z
-      .string()
-      .min(1)
-      .exactOptional()
-      .openapi({
-        description:
-          'This key must match the name of the environment you want to set this environment variable for.',
-      }),
-  })
-  .openapi({ required: ['new_name'] })
-  .openapi('CustomEnvironmentVariableBulkRequest')
-
-const CustomEnvironmentVariableBulkRequestRequestSchema = z
-  .object({ env_var: z.array(CustomEnvironmentVariableBulkRequestSchema) })
-  .openapi({ required: ['env_var'] })
-  .openapi('CustomEnvironmentVariableBulkRequestRequest')
-
 const ResponseDataSchema = z
   .object({
     message: z.string(),
@@ -4333,7 +4831,14 @@ const EnvironmentV3Schema = z
     supports_docs: z.boolean(),
     deployment_type: DeploymentTypeEnumSchema.exactOptional(),
     enable_model_query_history: z.boolean().default(false).exactOptional(),
-    enable_dbt_state: z.boolean().default(false).exactOptional(),
+    enable_dbt_state: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.',
+      }),
     enable_dbt_state_model_lock: z.boolean(),
     state: z
       .int()
@@ -4847,6 +5352,79 @@ const DetailFavoriteAssetResponseSchema = z
   .openapi({ title: 'DetailFavoriteAssetResponse', required: ['data'] })
   .openapi('DetailFavoriteAssetResponse')
 
+const GithubApplicationSchema = z
+  .object({
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', title: 'Id' }),
+    created_at: z.iso.datetime({ offset: true }).openapi({ title: 'Created At' }),
+    updated_at: z.iso.datetime({ offset: true }).openapi({ title: 'Updated At' }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', title: 'Account Id' }),
+    app_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', title: 'App Id' }),
+    github_base_url: z.string().openapi({ title: 'Github Base Url' }),
+    github_api_url: z.string().openapi({ title: 'Github Api Url' }),
+    install_url: z.string().exactOptional().openapi({ title: 'Install Url' }),
+    client_id: z.string().openapi({ title: 'Client Id' }),
+    oauth_redirect_uri: z.string().openapi({ title: 'Oauth Redirect Uri' }),
+    private_link_endpoint_id: z
+      .string()
+      .exactOptional()
+      .openapi({ title: 'Private Link Endpoint Id' }),
+  })
+  .openapi({
+    title: 'GithubApplication',
+    required: [
+      'id',
+      'created_at',
+      'updated_at',
+      'account_id',
+      'app_id',
+      'github_base_url',
+      'github_api_url',
+      'client_id',
+      'oauth_redirect_uri',
+    ],
+  })
+  .openapi('GithubApplication')
+
+const DetailGithubApplicationResponseSchema = z
+  .object({
+    status: StatusSchema.exactOptional(),
+    data: GithubApplicationSchema,
+    extra: z.looseObject({}).exactOptional().openapi({ title: 'Extra' }),
+    error_code: z.int().exactOptional().openapi({ title: 'Error Code' }),
+  })
+  .openapi({ title: 'DetailGithubApplicationResponse', required: ['data'] })
+  .openapi('DetailGithubApplicationResponse')
+
 const MetaComponentSchema = z
   .object({
     resourceType: z
@@ -5205,6 +5783,24 @@ const ServiceTokenSchema = z
         description: 'Deprecated. Use the metadata_only permission set instead.',
       }),
     webhooks_only: z.boolean().default(false).exactOptional().openapi({ title: 'Webhooks Only' }),
+    service_principal_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Service Principal Id',
+        description: 'The service principal the token acts as, if any.',
+      }),
+    is_expired: z.boolean().default(false).exactOptional().openapi({ title: 'Is Expired' }),
   })
   .openapi({
     title: 'ServiceToken',
@@ -5332,9 +5928,8 @@ const ViewEnumSchema = z.enum(['all', 'enabled']).openapi('ViewEnum')
 const DisableEnvironmentOverridesBodyRequestSchema = (() => {
   const Schema = z
     .xor([
-      z
-        .any()
-        .refine(
+      (() => {
+        const Schema = z.any().refine(
           (val) =>
             !z
               .union([
@@ -5381,20 +5976,58 @@ const DisableEnvironmentOverridesBodyRequestSchema = (() => {
               ])
               .safeParse(val).success,
         )
-        .openapi({
-          required: ['environment_ids'],
-          not: {
-            anyOf: [
-              { required: ['view'] },
-              { required: ['project_id'] },
-              { required: ['excluded_environment_ids'] },
-              { required: ['cursor'] },
-            ],
-          },
-        }),
-      z
-        .any()
-        .refine(
+        return z
+          .transform((val: z.input<typeof Schema>) => val)
+          .check((ctx: z.core.ParsePayload) => {
+            const reported = ctx.issues.length
+            try {
+              return ((ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'environment_ids')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All597EnumSchema
+                    if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            } catch (error) {
+              if (!(error instanceof z.core.$ZodAsyncError)) throw error
+              ctx.issues.length = reported
+              return (async (ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'environment_ids')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All597EnumSchema
+                    if (!(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            }
+          })
+          .pipe(Schema)
+      })().openapi({
+        required: ['environment_ids'],
+        not: {
+          anyOf: [
+            { required: ['view'] },
+            { required: ['project_id'] },
+            { required: ['excluded_environment_ids'] },
+            { required: ['cursor'] },
+          ],
+        },
+      }),
+      (() => {
+        const Schema = z.any().refine(
           (val) =>
             !z
               .unknown()
@@ -5408,7 +6041,52 @@ const DisableEnvironmentOverridesBodyRequestSchema = (() => {
               .openapi({ required: ['environment_ids'] })
               .safeParse(val).success,
         )
-        .openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
+        return z
+          .transform((val: z.input<typeof Schema>) => val)
+          .check((ctx: z.core.ParsePayload) => {
+            const reported = ctx.issues.length
+            try {
+              return ((ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'all')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (!Object.hasOwn(val, 'view')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All61dEnumSchema
+                    if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            } catch (error) {
+              if (!(error instanceof z.core.$ZodAsyncError)) throw error
+              ctx.issues.length = reported
+              return (async (ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'all')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (!Object.hasOwn(val, 'view')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All61dEnumSchema
+                    if (!(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            }
+          })
+          .pipe(Schema)
+      })().openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
     ])
     .and(
       z
@@ -5501,9 +6179,8 @@ const TargetDbtVersionEnumSchema = z.literal('latest').openapi('TargetDbtVersion
 const EnableEnvironmentOverridesBodyRequestSchema = (() => {
   const Schema = z
     .xor([
-      z
-        .any()
-        .refine(
+      (() => {
+        const Schema = z.any().refine(
           (val) =>
             !z
               .union([
@@ -5550,20 +6227,58 @@ const EnableEnvironmentOverridesBodyRequestSchema = (() => {
               ])
               .safeParse(val).success,
         )
-        .openapi({
-          required: ['environment_ids'],
-          not: {
-            anyOf: [
-              { required: ['view'] },
-              { required: ['project_id'] },
-              { required: ['excluded_environment_ids'] },
-              { required: ['cursor'] },
-            ],
-          },
-        }),
-      z
-        .any()
-        .refine(
+        return z
+          .transform((val: z.input<typeof Schema>) => val)
+          .check((ctx: z.core.ParsePayload) => {
+            const reported = ctx.issues.length
+            try {
+              return ((ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'environment_ids')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All597EnumSchema
+                    if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            } catch (error) {
+              if (!(error instanceof z.core.$ZodAsyncError)) throw error
+              ctx.issues.length = reported
+              return (async (ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'environment_ids')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All597EnumSchema
+                    if (!(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            }
+          })
+          .pipe(Schema)
+      })().openapi({
+        required: ['environment_ids'],
+        not: {
+          anyOf: [
+            { required: ['view'] },
+            { required: ['project_id'] },
+            { required: ['excluded_environment_ids'] },
+            { required: ['cursor'] },
+          ],
+        },
+      }),
+      (() => {
+        const Schema = z.any().refine(
           (val) =>
             !z
               .unknown()
@@ -5577,7 +6292,52 @@ const EnableEnvironmentOverridesBodyRequestSchema = (() => {
               .openapi({ required: ['environment_ids'] })
               .safeParse(val).success,
         )
-        .openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
+        return z
+          .transform((val: z.input<typeof Schema>) => val)
+          .check((ctx: z.core.ParsePayload) => {
+            const reported = ctx.issues.length
+            try {
+              return ((ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'all')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (!Object.hasOwn(val, 'view')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All61dEnumSchema
+                    if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            } catch (error) {
+              if (!(error instanceof z.core.$ZodAsyncError)) throw error
+              ctx.issues.length = reported
+              return (async (ctx) => {
+                const val = ctx.value
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'all')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (!Object.hasOwn(val, 'view')) {
+                    ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                  }
+                  if (Object.hasOwn(val, 'all')) {
+                    const Schema = All61dEnumSchema
+                    if (!(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              })(ctx)
+            }
+          })
+          .pipe(Schema)
+      })().openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
     ])
     .and(
       z
@@ -6141,7 +6901,14 @@ const EnvironmentV3ResponseSchema = z
     deployment_type: DeploymentTypeEnumSchema.exactOptional(),
     is_deferrable: z.boolean().openapi({ readOnly: true }),
     enable_model_query_history: z.boolean().default(false).exactOptional(),
-    enable_dbt_state: z.boolean().default(false).exactOptional(),
+    enable_dbt_state: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.',
+      }),
     enable_dbt_state_model_lock: z.boolean().default(true).exactOptional(),
     state: z
       .int()
@@ -6291,7 +7058,14 @@ const EnvironmentV3RequestSchema = z
     supports_docs: z.boolean(),
     deployment_type: DeploymentTypeEnumSchema.exactOptional(),
     enable_model_query_history: z.boolean().default(false).exactOptional(),
-    enable_dbt_state: z.boolean().default(false).exactOptional(),
+    enable_dbt_state: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.',
+      }),
     enable_dbt_state_model_lock: z.boolean(),
     state: z
       .int()
@@ -7400,23 +8174,6 @@ const InventoryEnvironmentSchema = z
   })
   .openapi('InventoryEnvironment')
 
-const V3RequestParamsSchema = z
-  .looseObject({})
-  .openapi({
-    title: 'V3RequestParams',
-    description:
-      'Base class for all URL request parameters.\nIt is expected that each endpoint extends this class to define its own parameters format',
-  })
-  .openapi('V3RequestParams')
-
-const V3ResponsePaginationSchema = z
-  .object({
-    count: z.int().openapi({ title: 'Count' }),
-    total_count: z.int().openapi({ title: 'Total Count' }),
-  })
-  .openapi({ title: 'V3ResponsePagination', required: ['count', 'total_count'] })
-  .openapi('V3ResponsePagination')
-
 const OverrideActionCountsResourceSchema = z
   .object({
     eligible_environment_count: z.int().openapi({ title: 'Eligible Environment Count' }),
@@ -7987,6 +8744,30 @@ const JobDefinitionV2Schema = z
   })
   .openapi('JobDefinitionV2')
 
+const JobTimezonesSchema = z
+  .object({
+    timezones: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Timezones',
+        description: 'Sorted IANA timezone names a job schedule may use, including UTC.',
+        readOnly: true,
+      }),
+  })
+  .openapi({ title: 'JobTimezones', required: [] })
+  .openapi('JobTimezones')
+
+const JobTimezonesResponseSchema = z
+  .object({
+    status: StatusSchema.exactOptional(),
+    data: JobTimezonesSchema,
+    extra: z.looseObject({}).exactOptional().openapi({ title: 'Extra' }),
+    error_code: z.int().exactOptional().openapi({ title: 'Error Code' }),
+  })
+  .openapi({ title: 'JobTimezonesResponse', required: ['data'] })
+  .openapi('JobTimezonesResponse')
+
 const LicenseMapResponseSchema = z
   .object({
     id: z
@@ -8105,17 +8886,15 @@ const LineageIntegrationTypeSchema = z
   .openapi({ title: 'LineageIntegrationType', description: 'An enumeration.' })
   .openapi('LineageIntegrationType')
 
-const V3ResponseExtraDataSchema = z
+const ListGithubApplicationResponseSchema = z
   .object({
-    filters: V3RequestParamsSchema.exactOptional(),
-    order_by: z
-      .union([z.string(), z.array(z.string())])
-      .exactOptional()
-      .openapi({ title: 'Order By' }),
-    pagination: V3ResponsePaginationSchema,
+    status: StatusSchema.exactOptional(),
+    data: z.array(GithubApplicationSchema).openapi({ title: 'Data' }),
+    extra: V3ResponseExtraDataSchema,
+    error_code: z.int().exactOptional().openapi({ title: 'Error Code' }),
   })
-  .openapi({ title: 'V3ResponseExtraData', required: ['pagination'] })
-  .openapi('V3ResponseExtraData')
+  .openapi({ title: 'ListGithubApplicationResponse', required: ['data', 'extra'] })
+  .openapi('ListGithubApplicationResponse')
 
 const ListGroupSCIMResponseSchema = z
   .object({
@@ -8408,6 +9187,85 @@ const PaginatedWebhooksSubscriptionsSchema = z
   .openapi({ required: ['data', 'extra', 'status'] })
   .openapi('PaginatedWebhooksSubscriptions')
 
+const PatchGithubApplicationRequestRequestSchema = z
+  .strictObject({
+    app_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .default(null)
+      .exactOptional()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        default: null,
+        title: 'App Id',
+        description: "The GitHub App's ID",
+      }),
+    github_base_url: z
+      .string()
+      .nullable()
+      .default(null)
+      .exactOptional()
+      .openapi({ title: 'Github Base Url', description: 'The base URL of the GitHub instance' }),
+    install_url: z
+      .string()
+      .nullable()
+      .default(null)
+      .exactOptional()
+      .openapi({ title: 'Install Url', description: 'The URL used to install the GitHub App' }),
+    client_id: z
+      .string()
+      .nullable()
+      .default(null)
+      .exactOptional()
+      .openapi({ title: 'Client Id', description: 'The OAuth client ID for the GitHub App' }),
+    client_secret: z
+      .string()
+      .nullable()
+      .default(null)
+      .exactOptional()
+      .openapi({
+        title: 'Client Secret',
+        description: 'The OAuth client secret for the GitHub App',
+        writeOnly: true,
+      }),
+    private_key: z
+      .string()
+      .nullable()
+      .default(null)
+      .exactOptional()
+      .openapi({
+        title: 'Private Key',
+        description: 'The private key for the GitHub App',
+        writeOnly: true,
+      }),
+    private_link_endpoint_id: z
+      .string()
+      .nullable()
+      .default(null)
+      .exactOptional()
+      .openapi({
+        title: 'Private Link Endpoint Id',
+        description:
+          'The PrivateLink endpoint used to reach a GitHub Enterprise Server; null unlinks it',
+      }),
+  })
+  .openapi({
+    title: 'PatchGithubApplicationRequest',
+    description:
+      'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
+    required: [],
+  })
+  .openapi('PatchGithubApplicationRequestRequest')
+
 const PatchOpSchema = z
   .enum(['add', 'remove', 'replace'])
   .openapi({ title: 'PatchOp', description: 'An enumeration.' })
@@ -8498,6 +9356,37 @@ const PatchLineageIntegrationRequestSchema = z
     required: [],
   })
   .openapi('PatchLineageIntegrationRequest')
+
+const PostGithubApplicationRequestRequestSchema = z
+  .strictObject({
+    github_base_url: z.string().openapi({ title: 'Github Base Url' }),
+    app_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', title: 'App Id' }),
+    client_id: z.string().openapi({ title: 'Client Id' }),
+    private_key: z.string().openapi({ title: 'Private Key', writeOnly: true }),
+    client_secret: z.string().openapi({ title: 'Client Secret', writeOnly: true }),
+    install_url: z.string().exactOptional().openapi({ title: 'Install Url' }),
+    private_link_endpoint_id: z
+      .string()
+      .exactOptional()
+      .openapi({ title: 'Private Link Endpoint Id' }),
+  })
+  .openapi({
+    title: 'PostGithubApplicationRequest',
+    description:
+      'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
+    required: ['github_base_url', 'app_id', 'client_id', 'private_key', 'client_secret'],
+  })
+  .openapi('PostGithubApplicationRequestRequest')
 
 const PostLineageIntegrationRequestSchema = z
   .strictObject({
@@ -8819,105 +9708,6 @@ const PrivateEndpointListResponseSchema = z
   .openapi({ title: 'PrivateEndpointListResponse', required: ['data', 'extra'] })
   .openapi('PrivateEndpointListResponse')
 
-const ProfileCreateBodyRequestSchema = z
-  .strictObject({
-    account_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Account Id',
-        description: 'The ID of the account',
-      }),
-    project_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Project Id',
-        description: 'The ID of the project',
-      }),
-    connection_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Connection Id',
-        description: 'The ID of the connection',
-      }),
-    key: z
-      .string()
-      .openapi({
-        title: 'Key',
-        description:
-          'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
-      }),
-    credentials_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Credentials Id',
-        description: 'The ID of the credentials',
-      }),
-    extended_attributes_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Extended Attributes Id',
-        description: 'The ID of the extended attributes',
-      }),
-  })
-  .openapi({
-    title: 'ProfileCreateBody',
-    description:
-      'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
-    required: ['account_id', 'project_id', 'connection_id', 'key', 'credentials_id'],
-  })
-  .openapi('ProfileCreateBodyRequest')
-
 const ProfileEnvironmentBindingSchema = z
   .object({
     id: z
@@ -9226,137 +10016,6 @@ const ProfileListResponseSchema = z
   })
   .openapi({ title: 'ProfileListResponse', required: ['data'] })
   .openapi('ProfileListResponse')
-
-const ProfileUpdateBodyRequestSchema = z
-  .strictObject({
-    pk: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Pk',
-        description: 'The ID of the Profile to be changed',
-      }),
-    account_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Account Id',
-        description: 'The ID of the account',
-      }),
-    project_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        title: 'Project Id',
-        description: 'The ID of the project',
-      }),
-    key: z
-      .string()
-      .nullable()
-      .default(null)
-      .exactOptional()
-      .openapi({
-        title: 'Key',
-        description:
-          'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
-      }),
-    connection_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .nullable()
-      .default(null)
-      .exactOptional()
-      .openapi({
-        type: ['integer', 'null'],
-        format: 'int64',
-        default: null,
-        title: 'Connection Id',
-        description:
-          "The ID of the connection. Null is only accepted for a profile that has no connection; a profile's connection cannot be removed once set.",
-      }),
-    credentials_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .nullable()
-      .default(null)
-      .exactOptional()
-      .openapi({
-        type: ['integer', 'null'],
-        format: 'int64',
-        default: null,
-        title: 'Credentials Id',
-        description:
-          'The ID of the credentials. Null is only accepted for a profile that has no credentials; credentials cannot be removed once set.',
-      }),
-    extended_attributes_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .nullable()
-      .default(null)
-      .exactOptional()
-      .openapi({
-        type: ['integer', 'null'],
-        format: 'int64',
-        default: null,
-        title: 'Extended Attributes Id',
-        description: 'The ID of the extended attributes. Set to null to unset.',
-      }),
-  })
-  .openapi({
-    title: 'ProfileUpdateBody',
-    description:
-      'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
-    required: ['pk', 'account_id', 'project_id'],
-  })
-  .openapi('ProfileUpdateBodyRequest')
 
 const RemoteBackendEnumSchema = z
   .enum(['ado', 'github', 'managed', 'gitlab', 'manual_config'])
@@ -10569,6 +11228,82 @@ const TestSubscriptionResponseEnvelopeSchema = z
   .openapi({ required: ['data', 'status'] })
   .openapi('TestSubscriptionResponseEnvelope')
 
+const UpdateAnalyticsCredentialBodyRequestSchema = z
+  .strictObject({
+    config: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({
+        title: 'Config',
+        description: 'The adapter-specific configuration for the credentials',
+      }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Account Id',
+        description: 'Read-only, ignored.',
+      }),
+  })
+  .openapi({
+    title: 'UpdateAnalyticsCredentialBody',
+    description: 'New values for analytics credentials.',
+    required: [],
+  })
+  .openapi('UpdateAnalyticsCredentialBodyRequest')
+
+const UpdateEnvironmentVariableValuesBodySchema = z
+  .object({
+    name: z
+      .string()
+      .openapi({ title: 'Name', description: 'Current name of the environment variable.' }),
+    new_name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        title: 'New Name',
+        description: "New name for the environment variable. Requires 'name' to also be set.",
+      }),
+    ids: z
+      .array(z.any())
+      .exactOptional()
+      .openapi({ title: 'Ids', description: 'Read-only, ignored.' }),
+  })
+  .catchall(
+    z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'Value keyed by either an existing env var ID (to update) or an environment name (to create a new override). Set a value to empty string or null to delete that variable override.',
+      }),
+  )
+  .openapi({
+    title: 'UpdateEnvironmentVariableValuesBody',
+    description: 'A variable, keyed by its current `name`, and its new name and values.',
+    required: ['name'],
+  })
+  .openapi('UpdateEnvironmentVariableValuesBody')
+
+const UpdateEnvironmentVariablesBulkBodyRequestSchema = z
+  .strictObject({ env_vars: UpdateEnvironmentVariableValuesBodySchema })
+  .openapi({
+    title: 'UpdateEnvironmentVariablesBulkBody',
+    description: 'The environment variable to update.',
+    required: ['env_vars'],
+  })
+  .openapi('UpdateEnvironmentVariablesBulkBodyRequest')
+
 const UpdateIPRestrictionBodyRequestSchema = z
   .strictObject({
     name: z.string().min(1).openapi({ title: 'Name' }),
@@ -10660,6 +11395,141 @@ const UpdateIPRestrictionBodyRequestSchema = z
     required: ['name', 'type'],
   })
   .openapi('UpdateIPRestrictionBodyRequest')
+
+const UpdateProfileBodyRequestSchema = z
+  .strictObject({
+    key: z
+      .string()
+      .exactOptional()
+      .openapi({
+        title: 'Key',
+        description:
+          'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
+      }),
+    connection_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Connection Id',
+        description:
+          "The ID of the connection. Null is only accepted for a profile that has no connection; a profile's connection cannot be removed once set.",
+      }),
+    credentials_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Credentials Id',
+        description:
+          'The ID of the credentials. Null is only accepted for a profile that has no credentials; credentials cannot be removed once set.',
+      }),
+    extended_attributes_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Extended Attributes Id',
+        description: 'The ID of the extended attributes. Set to null to unset.',
+      }),
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Id',
+        description: 'Read-only, ignored.',
+      }),
+    pk: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Pk',
+        description: 'Read-only, ignored.',
+      }),
+    account_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Account Id',
+        description: 'Read-only, ignored.',
+      }),
+    project_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        title: 'Project Id',
+        description: 'Read-only, ignored.',
+      }),
+  })
+  .openapi({ title: 'UpdateProfileBody', description: 'New values for a profile.', required: [] })
+  .openapi('UpdateProfileBodyRequest')
 
 const UpdateServiceTokenRequestRequestSchema = z
   .object({
@@ -11038,6 +11908,470 @@ export const getApiV3AccountsIndexRoute = createRoute({
     200: {
       description: '',
       content: { 'application/json': { schema: AccountListEnvelopedSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const getApiV3AccountsAccountIdAnalyticsCredentialsIndexRoute = createRoute({
+  method: 'get',
+  path: '/api/v3/accounts/{account_id}/analytics-credentials/',
+  tags: ['Analytics Credentials'],
+  description: 'List all Analytics Credentialss.',
+  operationId: 'List Analytics Credentialss',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    query: z.object({
+      adapter_version: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'adapter_version',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      connection_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'connection_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: false,
+          },
+        }),
+      include_related: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'include_related',
+            schema: { type: 'string' },
+            description: 'Comma-separated list of related objects to include in the response.',
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: AnalyticsCredentialsListResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const postApiV3AccountsAccountIdAnalyticsCredentialsIndexRoute = createRoute({
+  method: 'post',
+  path: '/api/v3/accounts/{account_id}/analytics-credentials/',
+  tags: ['Analytics Credentials'],
+  description: 'Create a new Analytics Credentials.',
+  operationId: 'Create Analytics Credentials',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': { schema: CreateAnalyticsCredentialBodyRequestSchema },
+        'application/x-www-form-urlencoded': {
+          schema: z
+            .strictObject({
+              connection_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Connection Id',
+                  description: 'The Connection ID',
+                }),
+              config: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  title: 'Config',
+                  description: 'The adapter-specific configuration for the credentials',
+                }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+            })
+            .openapi({
+              title: 'CreateAnalyticsCredentialBody',
+              description: 'Analytics credentials for a connection.',
+              required: ['connection_id'],
+            }),
+        },
+        'multipart/form-data': {
+          schema: z
+            .strictObject({
+              connection_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Connection Id',
+                  description: 'The Connection ID',
+                }),
+              config: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  title: 'Config',
+                  description: 'The adapter-specific configuration for the credentials',
+                }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+            })
+            .openapi({
+              title: 'CreateAnalyticsCredentialBody',
+              description: 'Analytics credentials for a connection.',
+              required: ['connection_id'],
+            }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: AnalyticsCredentialsDetailResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const getApiV3AccountsAccountIdAnalyticsCredentialsIdIndexRoute = createRoute({
+  method: 'get',
+  path: '/api/v3/accounts/{account_id}/analytics-credentials/{id}/',
+  tags: ['Analytics Credentials'],
+  description: 'Retrieve details of a specific Analytics Credentials.',
+  operationId: 'Retrieve Analytics Credentials',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+      id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    query: z.object({
+      include_related: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'include_related',
+            schema: { type: 'string' },
+            description: 'Comma-separated list of related objects to include in the response.',
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: AnalyticsCredentialsDetailResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const deleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndexRoute = createRoute({
+  method: 'delete',
+  path: '/api/v3/accounts/{account_id}/analytics-credentials/{id}/',
+  tags: ['Analytics Credentials'],
+  description: 'Delete an existing Analytics Credentials Detail View.',
+  operationId: 'Delete Analytics Credentials Detail View',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+      id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: AnalyticsCredentialsDeleteResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const patchApiV3AccountsAccountIdAnalyticsCredentialsIdIndexRoute = createRoute({
+  method: 'patch',
+  path: '/api/v3/accounts/{account_id}/analytics-credentials/{id}/',
+  tags: ['Analytics Credentials'],
+  description: 'Update an existing Analytics Credentials.',
+  operationId: 'Update Analytics Credentials',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+      id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': { schema: UpdateAnalyticsCredentialBodyRequestSchema },
+        'application/x-www-form-urlencoded': {
+          schema: z
+            .strictObject({
+              config: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  title: 'Config',
+                  description: 'The adapter-specific configuration for the credentials',
+                }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+            })
+            .openapi({
+              title: 'UpdateAnalyticsCredentialBody',
+              description: 'New values for analytics credentials.',
+              required: [],
+            }),
+        },
+        'multipart/form-data': {
+          schema: z
+            .strictObject({
+              config: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  title: 'Config',
+                  description: 'The adapter-specific configuration for the credentials',
+                }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+            })
+            .openapi({
+              title: 'UpdateAnalyticsCredentialBody',
+              description: 'New values for analytics credentials.',
+              required: [],
+            }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: AnalyticsCredentialsDetailResponseSchema } },
     },
   },
   security: [{ BearerAuthentication: [] }],
@@ -16110,6 +17444,547 @@ export const getApiV3AccountsAccountIdFavoriteAssetsIndexRoute = createRoute({
   security: [{ BearerAuthentication: [] }],
 })
 
+export const getApiV3AccountsAccountIdGithubApplicationsIndexRoute = createRoute({
+  method: 'get',
+  path: '/api/v3/accounts/{account_id}/github-applications/',
+  tags: ['Github Applications'],
+  description: 'List all Github Applications.',
+  operationId: 'List Github Applications',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    query: z.object({
+      app_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'app_id',
+            schema: { type: 'integer', format: 'int64' },
+            description: "Filter by the GitHub App's ID",
+            required: false,
+          },
+        }),
+      github_base_url: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'github_base_url',
+            schema: { type: 'string' },
+            description: 'Filter by the GitHub base URL',
+            required: false,
+          },
+        }),
+      include_related: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'include_related',
+            schema: { type: 'string' },
+            description: 'Comma-separated list of related objects to include in the response.',
+            required: false,
+          },
+        }),
+      install_url: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'install_url',
+            schema: { type: 'string' },
+            description: 'Filter by the GitHub App install URL',
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: ListGithubApplicationResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const postApiV3AccountsAccountIdGithubApplicationsIndexRoute = createRoute({
+  method: 'post',
+  path: '/api/v3/accounts/{account_id}/github-applications/',
+  tags: ['Github Applications'],
+  description: 'Create a new Github Application.',
+  operationId: 'Create Github Application',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': { schema: PostGithubApplicationRequestRequestSchema },
+        'application/x-www-form-urlencoded': {
+          schema: z
+            .strictObject({
+              github_base_url: z.string().openapi({ title: 'Github Base Url' }),
+              app_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .openapi({ type: 'integer', format: 'int64', title: 'App Id' }),
+              client_id: z.string().openapi({ title: 'Client Id' }),
+              private_key: z.string().openapi({ title: 'Private Key', writeOnly: true }),
+              client_secret: z.string().openapi({ title: 'Client Secret', writeOnly: true }),
+              install_url: z.string().exactOptional().openapi({ title: 'Install Url' }),
+              private_link_endpoint_id: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Private Link Endpoint Id' }),
+            })
+            .openapi({
+              title: 'PostGithubApplicationRequest',
+              description:
+                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
+              required: ['github_base_url', 'app_id', 'client_id', 'private_key', 'client_secret'],
+            }),
+        },
+        'multipart/form-data': {
+          schema: z
+            .strictObject({
+              github_base_url: z.string().openapi({ title: 'Github Base Url' }),
+              app_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .openapi({ type: 'integer', format: 'int64', title: 'App Id' }),
+              client_id: z.string().openapi({ title: 'Client Id' }),
+              private_key: z.string().openapi({ title: 'Private Key', writeOnly: true }),
+              client_secret: z.string().openapi({ title: 'Client Secret', writeOnly: true }),
+              install_url: z.string().exactOptional().openapi({ title: 'Install Url' }),
+              private_link_endpoint_id: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Private Link Endpoint Id' }),
+            })
+            .openapi({
+              title: 'PostGithubApplicationRequest',
+              description:
+                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
+              required: ['github_base_url', 'app_id', 'client_id', 'private_key', 'client_secret'],
+            }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: DetailGithubApplicationResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const getApiV3AccountsAccountIdGithubApplicationsIdIndexRoute = createRoute({
+  method: 'get',
+  path: '/api/v3/accounts/{account_id}/github-applications/{id}/',
+  tags: ['Github Applications'],
+  description: 'Retrieve details of a specific Github Application.',
+  operationId: 'Retrieve Github Application',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+      id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    query: z.object({
+      include_related: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'include_related',
+            schema: { type: 'string' },
+            description: 'Comma-separated list of related objects to include in the response.',
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: DetailGithubApplicationResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const deleteApiV3AccountsAccountIdGithubApplicationsIdIndexRoute = createRoute({
+  method: 'delete',
+  path: '/api/v3/accounts/{account_id}/github-applications/{id}/',
+  tags: ['Github Applications'],
+  description: 'Delete an existing Github Application.',
+  operationId: 'Delete Github Application',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+      id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+  },
+  responses: { 204: { description: 'No response body' } },
+  security: [{ BearerAuthentication: [] }],
+})
+
+export const patchApiV3AccountsAccountIdGithubApplicationsIdIndexRoute = createRoute({
+  method: 'patch',
+  path: '/api/v3/accounts/{account_id}/github-applications/{id}/',
+  tags: ['Github Applications'],
+  description: 'Update an existing Github Application.',
+  operationId: 'Update Github Application',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+      id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': { schema: PatchGithubApplicationRequestRequestSchema },
+        'application/x-www-form-urlencoded': {
+          schema: z
+            .strictObject({
+              app_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  default: null,
+                  title: 'App Id',
+                  description: "The GitHub App's ID",
+                }),
+              github_base_url: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Github Base Url',
+                  description: 'The base URL of the GitHub instance',
+                }),
+              install_url: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Install Url',
+                  description: 'The URL used to install the GitHub App',
+                }),
+              client_id: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Client Id',
+                  description: 'The OAuth client ID for the GitHub App',
+                }),
+              client_secret: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Client Secret',
+                  description: 'The OAuth client secret for the GitHub App',
+                  writeOnly: true,
+                }),
+              private_key: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Private Key',
+                  description: 'The private key for the GitHub App',
+                  writeOnly: true,
+                }),
+              private_link_endpoint_id: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Private Link Endpoint Id',
+                  description:
+                    'The PrivateLink endpoint used to reach a GitHub Enterprise Server; null unlinks it',
+                }),
+            })
+            .openapi({
+              title: 'PatchGithubApplicationRequest',
+              description:
+                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
+              required: [],
+            }),
+        },
+        'multipart/form-data': {
+          schema: z
+            .strictObject({
+              app_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  default: null,
+                  title: 'App Id',
+                  description: "The GitHub App's ID",
+                }),
+              github_base_url: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Github Base Url',
+                  description: 'The base URL of the GitHub instance',
+                }),
+              install_url: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Install Url',
+                  description: 'The URL used to install the GitHub App',
+                }),
+              client_id: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Client Id',
+                  description: 'The OAuth client ID for the GitHub App',
+                }),
+              client_secret: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Client Secret',
+                  description: 'The OAuth client secret for the GitHub App',
+                  writeOnly: true,
+                }),
+              private_key: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Private Key',
+                  description: 'The private key for the GitHub App',
+                  writeOnly: true,
+                }),
+              private_link_endpoint_id: z
+                .string()
+                .nullable()
+                .default(null)
+                .exactOptional()
+                .openapi({
+                  title: 'Private Link Endpoint Id',
+                  description:
+                    'The PrivateLink endpoint used to reach a GitHub Enterprise Server; null unlinks it',
+                }),
+            })
+            .openapi({
+              title: 'PatchGithubApplicationRequest',
+              description:
+                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
+              required: [],
+            }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: DetailGithubApplicationResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
 export const postApiV3AccountsAccountIdGroupPermissionsGroupIdIndexRoute = createRoute({
   method: 'post',
   path: '/api/v3/accounts/{account_id}/group-permissions/{group_id}/',
@@ -16587,10 +18462,11 @@ export const postApiV3AccountsAccountIdGroupsIndexRoute = createRoute({
     }),
     body: {
       content: {
-        'application/json': { schema: GroupRequestSchema },
+        'application/json': { schema: CreateGroupBodyRequestSchema },
         'application/x-www-form-urlencoded': {
           schema: z
-            .object({
+            .strictObject({
+              name: z.string().openapi({ title: 'Name' }),
               account_id: z
                 .preprocess((val) => {
                   if (
@@ -16602,8 +18478,13 @@ export const postApiV3AccountsAccountIdGroupsIndexRoute = createRoute({
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .openapi({ type: 'integer', format: 'int64' }),
-              name: z.string().min(1),
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Defaults to the account in the path.',
+                }),
               state: z
                 .preprocess(
                   (val) =>
@@ -16614,30 +18495,93 @@ export const postApiV3AccountsAccountIdGroupsIndexRoute = createRoute({
                       : val,
                   z.int(),
                 )
-                .openapi({
-                  example: 1,
-                  description:
-                    'A value of 1 means this entity is active and a value of 2 means this entity is deleted',
-                }),
-              assign_by_default: z.preprocess(
-                ((read) => (val: unknown) => {
-                  const result = read.safeParse(val)
-                  return result.success ? result.data : val
-                })(z.stringbool()),
-                z.boolean(),
-              ),
+                .default(1)
+                .exactOptional()
+                .openapi({ title: 'State', description: '1 is active, 2 deletes the group.' }),
+              assign_by_default: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .default(false)
+                .exactOptional()
+                .openapi({ title: 'Assign By Default' }),
               sso_mapping_groups: z
                 .preprocess(
                   (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-                  z.array(z.string().min(1)),
+                  z.array(z.string()),
                 )
-                .exactOptional(),
+                .exactOptional()
+                .openapi({ title: 'Sso Mapping Groups' }),
+              id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Id',
+                  description: 'Read-only, ignored.',
+                }),
+              created_at: z.iso
+                .datetime({ offset: true })
+                .exactOptional()
+                .openapi({ title: 'Created At', description: 'Read-only, ignored.' }),
+              updated_at: z.iso
+                .datetime({ offset: true })
+                .exactOptional()
+                .openapi({ title: 'Updated At', description: 'Read-only, ignored.' }),
+              group_permissions: z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.looseObject({})),
+                )
+                .exactOptional()
+                .openapi({ title: 'Group Permissions', description: 'Read-only, ignored.' }),
+              member_count: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({ title: 'Member Count', description: 'Read-only, ignored.' }),
+              scim_managed: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .exactOptional()
+                .openapi({ title: 'Scim Managed', description: 'Read-only, ignored.' }),
             })
-            .openapi({ required: ['account_id', 'assign_by_default', 'name', 'state'] }),
+            .openapi({
+              title: 'CreateGroupBody',
+              description: 'A permission group.',
+              required: ['name'],
+            }),
         },
         'multipart/form-data': {
           schema: z
-            .object({
+            .strictObject({
+              name: z.string().openapi({ title: 'Name' }),
               account_id: z
                 .preprocess((val) => {
                   if (
@@ -16649,8 +18593,13 @@ export const postApiV3AccountsAccountIdGroupsIndexRoute = createRoute({
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .openapi({ type: 'integer', format: 'int64' }),
-              name: z.string().min(1),
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Defaults to the account in the path.',
+                }),
               state: z
                 .preprocess(
                   (val) =>
@@ -16661,26 +18610,88 @@ export const postApiV3AccountsAccountIdGroupsIndexRoute = createRoute({
                       : val,
                   z.int(),
                 )
-                .openapi({
-                  example: 1,
-                  description:
-                    'A value of 1 means this entity is active and a value of 2 means this entity is deleted',
-                }),
-              assign_by_default: z.preprocess(
-                ((read) => (val: unknown) => {
-                  const result = read.safeParse(val)
-                  return result.success ? result.data : val
-                })(z.stringbool()),
-                z.boolean(),
-              ),
+                .default(1)
+                .exactOptional()
+                .openapi({ title: 'State', description: '1 is active, 2 deletes the group.' }),
+              assign_by_default: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .default(false)
+                .exactOptional()
+                .openapi({ title: 'Assign By Default' }),
               sso_mapping_groups: z
                 .preprocess(
                   (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-                  z.array(z.string().min(1)),
+                  z.array(z.string()),
                 )
-                .exactOptional(),
+                .exactOptional()
+                .openapi({ title: 'Sso Mapping Groups' }),
+              id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Id',
+                  description: 'Read-only, ignored.',
+                }),
+              created_at: z.iso
+                .datetime({ offset: true })
+                .exactOptional()
+                .openapi({ title: 'Created At', description: 'Read-only, ignored.' }),
+              updated_at: z.iso
+                .datetime({ offset: true })
+                .exactOptional()
+                .openapi({ title: 'Updated At', description: 'Read-only, ignored.' }),
+              group_permissions: z
+                .preprocess(
+                  (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                  z.array(z.looseObject({})),
+                )
+                .exactOptional()
+                .openapi({ title: 'Group Permissions', description: 'Read-only, ignored.' }),
+              member_count: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({ title: 'Member Count', description: 'Read-only, ignored.' }),
+              scim_managed: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .exactOptional()
+                .openapi({ title: 'Scim Managed', description: 'Read-only, ignored.' }),
             })
-            .openapi({ required: ['account_id', 'assign_by_default', 'name', 'state'] }),
+            .openapi({
+              title: 'CreateGroupBody',
+              description: 'A permission group.',
+              required: ['name'],
+            }),
         },
       },
       required: true,
@@ -18405,6 +20416,55 @@ export const deleteApiV3AccountsAccountIdIpRestrictionsIdRoute = createRoute({
   security: [{ BearerAuthentication: [] }],
 })
 
+export const getApiV3AccountsAccountIdJobsTimezonesIndexRoute = createRoute({
+  method: 'get',
+  path: '/api/v3/accounts/{account_id}/jobs/timezones/',
+  tags: ['Jobs'],
+  description: 'The IANA timezone names a job schedule may use.',
+  operationId: 'Retrieve Job Timezones',
+  request: {
+    params: z.object({
+      account_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'account_id',
+            schema: { type: 'integer', format: 'int64' },
+            required: true,
+          },
+        }),
+    }),
+    query: z.object({
+      include_related: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'include_related',
+            schema: { type: 'string' },
+            description: 'Comma-separated list of related objects to include in the response.',
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: '',
+      content: { 'application/json': { schema: JobTimezonesResponseSchema } },
+    },
+  },
+  security: [{ BearerAuthentication: [] }],
+})
+
 export const getApiV3AccountsAccountIdLicenseMapsIndexRoute = createRoute({
   method: 'get',
   path: '/api/v3/accounts/{account_id}/license-maps/',
@@ -19048,9 +21108,8 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesDis
             schema: (() => {
               const Schema = z
                 .xor([
-                  z
-                    .any()
-                    .refine(
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .union([
@@ -19113,20 +21172,72 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesDis
                           ])
                           .safeParse(val).success,
                     )
-                    .openapi({
-                      required: ['environment_ids'],
-                      not: {
-                        anyOf: [
-                          { required: ['view'] },
-                          { required: ['project_id'] },
-                          { required: ['excluded_environment_ids'] },
-                          { required: ['cursor'] },
-                        ],
-                      },
-                    }),
-                  z
-                    .any()
-                    .refine(
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['environment_ids'],
+                    not: {
+                      anyOf: [
+                        { required: ['view'] },
+                        { required: ['project_id'] },
+                        { required: ['excluded_environment_ids'] },
+                        { required: ['cursor'] },
+                      ],
+                    },
+                  }),
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .unknown()
@@ -19140,7 +21251,69 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesDis
                           .openapi({ required: ['environment_ids'] })
                           .safeParse(val).success,
                     )
-                    .openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['all', 'view'],
+                    not: { required: ['environment_ids'] },
+                  }),
                 ])
                 .and(
                   z
@@ -19252,9 +21425,8 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesDis
             schema: (() => {
               const Schema = z
                 .xor([
-                  z
-                    .any()
-                    .refine(
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .union([
@@ -19317,20 +21489,72 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesDis
                           ])
                           .safeParse(val).success,
                     )
-                    .openapi({
-                      required: ['environment_ids'],
-                      not: {
-                        anyOf: [
-                          { required: ['view'] },
-                          { required: ['project_id'] },
-                          { required: ['excluded_environment_ids'] },
-                          { required: ['cursor'] },
-                        ],
-                      },
-                    }),
-                  z
-                    .any()
-                    .refine(
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['environment_ids'],
+                    not: {
+                      anyOf: [
+                        { required: ['view'] },
+                        { required: ['project_id'] },
+                        { required: ['excluded_environment_ids'] },
+                        { required: ['cursor'] },
+                      ],
+                    },
+                  }),
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .unknown()
@@ -19344,7 +21568,69 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesDis
                           .openapi({ required: ['environment_ids'] })
                           .safeParse(val).success,
                     )
-                    .openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['all', 'view'],
+                    not: { required: ['environment_ids'] },
+                  }),
                 ])
                 .and(
                   z
@@ -19498,9 +21784,8 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesEna
             schema: (() => {
               const Schema = z
                 .xor([
-                  z
-                    .any()
-                    .refine(
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .union([
@@ -19563,20 +21848,72 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesEna
                           ])
                           .safeParse(val).success,
                     )
-                    .openapi({
-                      required: ['environment_ids'],
-                      not: {
-                        anyOf: [
-                          { required: ['view'] },
-                          { required: ['project_id'] },
-                          { required: ['excluded_environment_ids'] },
-                          { required: ['cursor'] },
-                        ],
-                      },
-                    }),
-                  z
-                    .any()
-                    .refine(
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['environment_ids'],
+                    not: {
+                      anyOf: [
+                        { required: ['view'] },
+                        { required: ['project_id'] },
+                        { required: ['excluded_environment_ids'] },
+                        { required: ['cursor'] },
+                      ],
+                    },
+                  }),
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .unknown()
@@ -19590,7 +21927,69 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesEna
                           .openapi({ required: ['environment_ids'] })
                           .safeParse(val).success,
                     )
-                    .openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['all', 'view'],
+                    not: { required: ['environment_ids'] },
+                  }),
                 ])
                 .and(
                   z
@@ -19708,9 +22107,8 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesEna
             schema: (() => {
               const Schema = z
                 .xor([
-                  z
-                    .any()
-                    .refine(
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .union([
@@ -19773,20 +22171,72 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesEna
                           ])
                           .safeParse(val).success,
                     )
-                    .openapi({
-                      required: ['environment_ids'],
-                      not: {
-                        anyOf: [
-                          { required: ['view'] },
-                          { required: ['project_id'] },
-                          { required: ['excluded_environment_ids'] },
-                          { required: ['cursor'] },
-                        ],
-                      },
-                    }),
-                  z
-                    .any()
-                    .refine(
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'environment_ids')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All597EnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['environment_ids'],
+                    not: {
+                      anyOf: [
+                        { required: ['view'] },
+                        { required: ['project_id'] },
+                        { required: ['excluded_environment_ids'] },
+                        { required: ['cursor'] },
+                      ],
+                    },
+                  }),
+                  (() => {
+                    const Schema = z.any().refine(
                       (val) =>
                         !z
                           .unknown()
@@ -19800,7 +22250,69 @@ export const postApiV3AccountsAccountIdMigrationInventoryEnvironmentOverridesEna
                           .openapi({ required: ['environment_ids'] })
                           .safeParse(val).success,
                     )
-                    .openapi({ required: ['all', 'view'], not: { required: ['environment_ids'] } }),
+                    return z
+                      .transform((val: z.input<typeof Schema>) => val)
+                      .check((ctx: z.core.ParsePayload) => {
+                        const reported = ctx.issues.length
+                        try {
+                          return ((ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (!Schema.safeParse(Reflect.get(val, 'all')).success) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        } catch (error) {
+                          if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                          ctx.issues.length = reported
+                          return (async (ctx) => {
+                            const val = ctx.value
+                            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                              if (!Object.hasOwn(val, 'all')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (!Object.hasOwn(val, 'view')) {
+                                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                              }
+                              if (Object.hasOwn(val, 'all')) {
+                                const Schema = z.preprocess(
+                                  ((read) => (val: unknown) => {
+                                    const result = read.safeParse(val)
+                                    return result.success ? result.data : val
+                                  })(z.stringbool()),
+                                  All61dEnumSchema,
+                                )
+                                if (
+                                  !(await Schema.safeParseAsync(Reflect.get(val, 'all'))).success
+                                ) {
+                                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                                }
+                              }
+                            }
+                          })(ctx)
+                        }
+                      })
+                      .pipe(Schema)
+                  })().openapi({
+                    required: ['all', 'view'],
+                    not: { required: ['environment_ids'] },
+                  }),
                 ])
                 .and(
                   z
@@ -23630,7 +26142,8 @@ export const getApiV3AccountsAccountIdProjectsProjectIdCredentialsIndexRoute = c
   method: 'get',
   path: '/api/v3/accounts/{account_id}/projects/{project_id}/credentials/',
   tags: ['Credentials'],
-  description: 'List the credentials for a given project.',
+  description:
+    'List the credentials for a given project.\n\nFor adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. To view non-secret settings in `unencrypted_credential_details`, call Get Credentials for a specific credential ID.',
   operationId: 'List Credentials',
   request: {
     params: z.object({
@@ -23695,7 +26208,8 @@ export const postApiV3AccountsAccountIdProjectsProjectIdCredentialsIndexRoute = 
   method: 'post',
   path: '/api/v3/accounts/{account_id}/projects/{project_id}/credentials/',
   tags: ['Credentials'],
-  description: 'Create a new set of credentials to associate with a user or environment.',
+  description:
+    'Create a new set of credentials to associate with a user or environment.\n\nFor adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. Call Get Credentials for the credential ID to view non-secret settings.',
   operationId: 'Create Credentials',
   request: {
     params: z.object({
@@ -24533,7 +27047,8 @@ export const getApiV3AccountsAccountIdProjectsProjectIdCredentialsIdIndexRoute =
   method: 'get',
   path: '/api/v3/accounts/{account_id}/projects/{project_id}/credentials/{id}/',
   tags: ['Credentials'],
-  description: 'Fetch a specific set of credentials.',
+  description:
+    'Fetch a specific set of credentials.\n\nFor adapter credentials (`type: "adapter"`), this endpoint returns non-secret settings in `unencrypted_credential_details`. Non-adapter credential types omit this field. Other project credentials endpoints (List, Create, Update, and Partial Update) return `null` for `unencrypted_credential_details`.',
   operationId: 'Get Credentials',
   request: {
     params: z.object({
@@ -24614,7 +27129,8 @@ export const postApiV3AccountsAccountIdProjectsProjectIdCredentialsIdIndexRoute 
   method: 'post',
   path: '/api/v3/accounts/{account_id}/projects/{project_id}/credentials/{id}/',
   tags: ['Credentials'],
-  description: 'Update a set of credentials.',
+  description:
+    'Update a set of credentials.\n\nFor adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. Call Get Credentials for the credential ID to view non-secret settings.',
   operationId: 'Update Credentials',
   request: {
     params: z.object({
@@ -25530,7 +28046,8 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdCredentialsIdIndexRoute
   method: 'patch',
   path: '/api/v3/accounts/{account_id}/projects/{project_id}/credentials/{id}/',
   tags: ['Credentials'],
-  description: 'Partially update a set of credentials.',
+  description:
+    'Partially update a set of credentials.\n\nFor adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. Call Get Credentials for the credential ID to view non-secret settings.',
   operationId: 'Partial Update Credentials',
   request: {
     params: z.object({
@@ -26975,40 +29492,13 @@ export const putApiV3AccountsAccountIdProjectsProjectIdEnvironmentVariablesBulkI
       }),
       body: {
         content: {
-          'application/json': {
-            schema: z
-              .object({
-                env_vars: z
-                  .object({
-                    name: z
-                      .string()
-                      .openapi({ description: 'Current name of the environment variable.' }),
-                    new_name: z
-                      .string()
-                      .exactOptional()
-                      .openapi({
-                        description:
-                          "New name for the environment variable. Requires 'name' to also be set.",
-                      }),
-                  })
-                  .catchall(
-                    z
-                      .string()
-                      .nullable()
-                      .openapi({
-                        description:
-                          'Value keyed by either an existing env var ID (to update) or an environment name (to create a new override).',
-                      }),
-                  )
-                  .openapi({
-                    description:
-                      "Environment variable update payload. 'name' is the current variable name (required). 'new_name' is the rename target (optional). All other keys are either existing environment variable IDs (numeric strings) whose values should be updated, or environment names whose values should be created. Set a value to empty string or null to delete that variable override.",
-                    required: ['name'],
-                  }),
-              })
-              .openapi({ required: ['env_vars'] }),
+          'application/json': { schema: UpdateEnvironmentVariablesBulkBodyRequestSchema },
+          'application/x-www-form-urlencoded': {
+            schema: UpdateEnvironmentVariablesBulkBodyRequestSchema,
           },
+          'multipart/form-data': { schema: UpdateEnvironmentVariablesBulkBodyRequestSchema },
         },
+        required: true,
       },
     },
     responses: {
@@ -27067,11 +29557,11 @@ export const postApiV3AccountsAccountIdProjectsProjectIdEnvironmentVariablesBulk
       }),
       body: {
         content: {
-          'application/json': { schema: CustomEnvironmentVariableBulkRequestRequestSchema },
+          'application/json': { schema: CreateEnvironmentVariablesBulkBodyRequestSchema },
           'application/x-www-form-urlencoded': {
-            schema: CustomEnvironmentVariableBulkRequestRequestSchema,
+            schema: CreateEnvironmentVariablesBulkBodyRequestSchema,
           },
-          'multipart/form-data': { schema: CustomEnvironmentVariableBulkRequestRequestSchema },
+          'multipart/form-data': { schema: CreateEnvironmentVariablesBulkBodyRequestSchema },
         },
         required: true,
       },
@@ -27937,7 +30427,11 @@ export const postApiV3AccountsAccountIdProjectsProjectIdEnvironmentsIndexRoute =
                   z.boolean(),
                 )
                 .default(false)
-                .exactOptional(),
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.',
+                }),
               enable_dbt_state_model_lock: z.preprocess(
                 ((read) => (val: unknown) => {
                   const result = read.safeParse(val)
@@ -28117,7 +30611,11 @@ export const postApiV3AccountsAccountIdProjectsProjectIdEnvironmentsIndexRoute =
                   z.boolean(),
                 )
                 .default(false)
-                .exactOptional(),
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.',
+                }),
               enable_dbt_state_model_lock: z.preprocess(
                 ((read) => (val: unknown) => {
                   const result = read.safeParse(val)
@@ -28272,7 +30770,7 @@ export const postApiV3AccountsAccountIdProjectsProjectIdEnvironmentsIdIndexRoute
   path: '/api/v3/accounts/{account_id}/projects/{project_id}/environments/{id}/',
   tags: ['Environments'],
   description:
-    'Replace an Environment. This is a full replace operation — all fields must be provided. Any omitted fields will be reset to their default values (typically null). To avoid unintentionally clearing fields such as credentials_id or connection_id, first retrieve the environment with a GET request and include all current values in the update payload.',
+    'Replace an Environment. This is a full replace operation — all fields must be provided. Any omitted fields will be reset to their default values (typically null), except enable_dbt_state and enable_dbt_state_model_lock, which keep their current values; send enable_dbt_state: false to turn dbt State off. To avoid unintentionally clearing fields such as credentials_id or connection_id, first retrieve the environment with a GET request and include all current values in the update payload.',
   operationId: 'Update Environment',
   request: {
     params: z.object({
@@ -28453,7 +30951,11 @@ export const postApiV3AccountsAccountIdProjectsProjectIdEnvironmentsIdIndexRoute
                   z.boolean(),
                 )
                 .default(false)
-                .exactOptional(),
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.',
+                }),
               enable_dbt_state_model_lock: z.preprocess(
                 ((read) => (val: unknown) => {
                   const result = read.safeParse(val)
@@ -28633,7 +31135,11 @@ export const postApiV3AccountsAccountIdProjectsProjectIdEnvironmentsIdIndexRoute
                   z.boolean(),
                 )
                 .default(false)
-                .exactOptional(),
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.',
+                }),
               enable_dbt_state_model_lock: z.preprocess(
                 ((read) => (val: unknown) => {
                   const result = read.safeParse(val)
@@ -30383,43 +32889,16 @@ export const postApiV3AccountsAccountIdProjectsProjectIdProfilesIndexRoute = cre
     }),
     body: {
       content: {
-        'application/json': { schema: ProfileCreateBodyRequestSchema },
+        'application/json': { schema: CreateProfileBodyRequestSchema },
         'application/x-www-form-urlencoded': {
           schema: z
             .strictObject({
-              account_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
+              key: z
+                .string()
                 .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Account Id',
-                  description: 'The ID of the account',
-                }),
-              project_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Project Id',
-                  description: 'The ID of the project',
+                  title: 'Key',
+                  description:
+                    'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
                 }),
               connection_id: z
                 .preprocess((val) => {
@@ -30437,13 +32916,6 @@ export const postApiV3AccountsAccountIdProjectsProjectIdProfilesIndexRoute = cre
                   format: 'int64',
                   title: 'Connection Id',
                   description: 'The ID of the connection',
-                }),
-              key: z
-                .string()
-                .openapi({
-                  title: 'Key',
-                  description:
-                    'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
                 }),
               credentials_id: z
                 .preprocess((val) => {
@@ -30480,50 +32952,58 @@ export const postApiV3AccountsAccountIdProjectsProjectIdProfilesIndexRoute = cre
                   title: 'Extended Attributes Id',
                   description: 'The ID of the extended attributes',
                 }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+              project_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Project Id',
+                  description: 'Read-only, ignored.',
+                }),
             })
             .openapi({
-              title: 'ProfileCreateBody',
-              description:
-                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
-              required: ['account_id', 'project_id', 'connection_id', 'key', 'credentials_id'],
+              title: 'CreateProfileBody',
+              description: 'A profile: a connection, credentials and optional extended attributes.',
+              required: ['key', 'connection_id', 'credentials_id'],
             }),
         },
         'multipart/form-data': {
           schema: z
             .strictObject({
-              account_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
+              key: z
+                .string()
                 .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Account Id',
-                  description: 'The ID of the account',
-                }),
-              project_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Project Id',
-                  description: 'The ID of the project',
+                  title: 'Key',
+                  description:
+                    'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
                 }),
               connection_id: z
                 .preprocess((val) => {
@@ -30541,13 +33021,6 @@ export const postApiV3AccountsAccountIdProjectsProjectIdProfilesIndexRoute = cre
                   format: 'int64',
                   title: 'Connection Id',
                   description: 'The ID of the connection',
-                }),
-              key: z
-                .string()
-                .openapi({
-                  title: 'Key',
-                  description:
-                    'Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.',
                 }),
               credentials_id: z
                 .preprocess((val) => {
@@ -30584,12 +33057,47 @@ export const postApiV3AccountsAccountIdProjectsProjectIdProfilesIndexRoute = cre
                   title: 'Extended Attributes Id',
                   description: 'The ID of the extended attributes',
                 }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+              project_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Project Id',
+                  description: 'Read-only, ignored.',
+                }),
             })
             .openapi({
-              title: 'ProfileCreateBody',
-              description:
-                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
-              required: ['account_id', 'project_id', 'connection_id', 'key', 'credentials_id'],
+              title: 'CreateProfileBody',
+              description: 'A profile: a connection, credentials and optional extended attributes.',
+              required: ['key', 'connection_id', 'credentials_id'],
             }),
         },
       },
@@ -30810,65 +33318,12 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdProfilesIdIndexRoute = 
     }),
     body: {
       content: {
-        'application/json': { schema: ProfileUpdateBodyRequestSchema },
+        'application/json': { schema: UpdateProfileBodyRequestSchema },
         'application/x-www-form-urlencoded': {
           schema: z
             .strictObject({
-              pk: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Pk',
-                  description: 'The ID of the Profile to be changed',
-                }),
-              account_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Account Id',
-                  description: 'The ID of the account',
-                }),
-              project_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Project Id',
-                  description: 'The ID of the project',
-                }),
               key: z
                 .string()
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
                   title: 'Key',
@@ -30886,13 +33341,10 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdProfilesIdIndexRoute = 
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
-                  type: ['integer', 'null'],
+                  type: 'integer',
                   format: 'int64',
-                  default: null,
                   title: 'Connection Id',
                   description:
                     "The ID of the connection. Null is only accepted for a profile that has no connection; a profile's connection cannot be removed once set.",
@@ -30908,13 +33360,10 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdProfilesIdIndexRoute = 
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
-                  type: ['integer', 'null'],
+                  type: 'integer',
                   format: 'int64',
-                  default: null,
                   title: 'Credentials Id',
                   description:
                     'The ID of the credentials. Null is only accepted for a profile that has no credentials; credentials cannot be removed once set.',
@@ -30930,82 +33379,97 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdProfilesIdIndexRoute = 
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
-                  type: ['integer', 'null'],
+                  type: 'integer',
                   format: 'int64',
-                  default: null,
                   title: 'Extended Attributes Id',
                   description: 'The ID of the extended attributes. Set to null to unset.',
                 }),
+              id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Id',
+                  description: 'Read-only, ignored.',
+                }),
+              pk: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Pk',
+                  description: 'Read-only, ignored.',
+                }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+              project_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Project Id',
+                  description: 'Read-only, ignored.',
+                }),
             })
             .openapi({
-              title: 'ProfileUpdateBody',
-              description:
-                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
-              required: ['pk', 'account_id', 'project_id'],
+              title: 'UpdateProfileBody',
+              description: 'New values for a profile.',
+              required: [],
             }),
         },
         'multipart/form-data': {
           schema: z
             .strictObject({
-              pk: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Pk',
-                  description: 'The ID of the Profile to be changed',
-                }),
-              account_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Account Id',
-                  description: 'The ID of the account',
-                }),
-              project_id: z
-                .preprocess((val) => {
-                  if (
-                    typeof val !== 'string' ||
-                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
-                  )
-                    return val
-                  if (/^-?\d+$/.test(val)) return BigInt(val)
-                  const num = Number(val)
-                  return Number.isSafeInteger(num) ? BigInt(num) : val
-                }, z.int64())
-                .openapi({
-                  type: 'integer',
-                  format: 'int64',
-                  title: 'Project Id',
-                  description: 'The ID of the project',
-                }),
               key: z
                 .string()
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
                   title: 'Key',
@@ -31023,13 +33487,10 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdProfilesIdIndexRoute = 
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
-                  type: ['integer', 'null'],
+                  type: 'integer',
                   format: 'int64',
-                  default: null,
                   title: 'Connection Id',
                   description:
                     "The ID of the connection. Null is only accepted for a profile that has no connection; a profile's connection cannot be removed once set.",
@@ -31045,13 +33506,10 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdProfilesIdIndexRoute = 
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
-                  type: ['integer', 'null'],
+                  type: 'integer',
                   format: 'int64',
-                  default: null,
                   title: 'Credentials Id',
                   description:
                     'The ID of the credentials. Null is only accepted for a profile that has no credentials; credentials cannot be removed once set.',
@@ -31067,26 +33525,93 @@ export const patchApiV3AccountsAccountIdProjectsProjectIdProfilesIdIndexRoute = 
                   const num = Number(val)
                   return Number.isSafeInteger(num) ? BigInt(num) : val
                 }, z.int64())
-                .nullable()
-                .default(null)
                 .exactOptional()
                 .openapi({
-                  type: ['integer', 'null'],
+                  type: 'integer',
                   format: 'int64',
-                  default: null,
                   title: 'Extended Attributes Id',
                   description: 'The ID of the extended attributes. Set to null to unset.',
                 }),
+              id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Id',
+                  description: 'Read-only, ignored.',
+                }),
+              pk: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Pk',
+                  description: 'Read-only, ignored.',
+                }),
+              account_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Account Id',
+                  description: 'Read-only, ignored.',
+                }),
+              project_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Project Id',
+                  description: 'Read-only, ignored.',
+                }),
             })
             .openapi({
-              title: 'ProfileUpdateBody',
-              description:
-                'Base class for all request payloads.\nIt is expected that each endpoint extends this class to define its own payload format',
-              required: ['pk', 'account_id', 'project_id'],
+              title: 'UpdateProfileBody',
+              description: 'New values for a profile.',
+              required: [],
             }),
         },
       },
-      required: true,
     },
   },
   responses: {
@@ -33407,6 +35932,8 @@ export const getApiV3AccountsAccountIdServiceTokensIndexRoute = createRoute({
   method: 'get',
   path: '/api/v3/accounts/{account_id}/service-tokens/',
   tags: ['Service Tokens'],
+  description:
+    "Lists the tokens the caller can see. With `service_principal_id`, that principal's tokens, or\nnone if the caller can't see it. Without it, a caller who can read service tokens gets the\naccount's tokens as before; anyone else gets the tokens of every principal they can see.",
   operationId: 'List Service Tokens',
   request: {
     params: z.object({
@@ -33437,6 +35964,46 @@ export const getApiV3AccountsAccountIdServiceTokensIndexRoute = createRoute({
             name: 'include_related',
             schema: { type: 'string' },
             description: 'Comma-separated list of related objects to include in the response.',
+            required: false,
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'limit',
+            schema: { type: 'integer' },
+            description: 'The maximum number of items to return.',
+            required: false,
+          },
+        }),
+      offset: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'offset',
+            schema: { type: 'integer' },
+            description: 'The number of items to skip before starting to collect the result set.',
             required: false,
           },
         }),
@@ -33473,6 +36040,48 @@ export const postApiV3AccountsAccountIdServiceTokensIndexRoute = createRoute({
             name: 'account_id',
             schema: { type: 'integer', format: 'int64' },
             required: true,
+          },
+        }),
+    }),
+    query: z.object({
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'limit',
+            schema: { type: 'integer' },
+            description: 'The maximum number of items to return.',
+            required: false,
+          },
+        }),
+      offset: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'offset',
+            schema: { type: 'integer' },
+            description: 'The number of items to skip before starting to collect the result set.',
+            required: false,
           },
         }),
     }),
@@ -33541,6 +36150,25 @@ export const postApiV3AccountsAccountIdServiceTokensIndexRoute = createRoute({
                   title: 'Expires At',
                   description:
                     'When the token stops authenticating. Omit for no expiry. Must be in the future, no more than 365 days out, with a timezone offset.',
+                }),
+              service_principal_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Service Principal Id',
+                  description:
+                    'Issues the token on this service principal, which holds its permissions. Takes no permission grants.',
                 }),
               metadata_only: z
                 .preprocess(
@@ -33637,6 +36265,25 @@ export const postApiV3AccountsAccountIdServiceTokensIndexRoute = createRoute({
                   title: 'Expires At',
                   description:
                     'When the token stops authenticating. Omit for no expiry. Must be in the future, no more than 365 days out, with a timezone offset.',
+                }),
+              service_principal_id: z
+                .preprocess((val) => {
+                  if (
+                    typeof val !== 'string' ||
+                    !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)
+                  )
+                    return val
+                  if (/^-?\d+$/.test(val)) return BigInt(val)
+                  const num = Number(val)
+                  return Number.isSafeInteger(num) ? BigInt(num) : val
+                }, z.int64())
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  title: 'Service Principal Id',
+                  description:
+                    'Issues the token on this service principal, which holds its permissions. Takes no permission grants.',
                 }),
               metadata_only: z
                 .preprocess(

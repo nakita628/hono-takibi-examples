@@ -476,6 +476,7 @@ type AccessEndUserDestinations = (
 type AccessDomain = string
 type AccessName_8 = string
 type AccessOauthConfiguration = {
+  device_authorization?: { enabled?: boolean }
   dynamic_client_registration?: {
     allow_any_on_localhost?: boolean
     allow_any_on_loopback?: boolean
@@ -5687,6 +5688,21 @@ type CcContainersAccountRegistryToken = {
   registry_host: string
   username: string
 }
+type CcSnapshotRegistryJurisdiction = 'eu' | 'fedramp' | 'us'
+type CcSnapshotID = string
+type CcSnapshot = {
+  application_id: CcApplicationID
+  blob_size_bytes: number
+  created_at: CcISO8601Timestamp
+  dir_id: string | null
+  id: CcSnapshotID
+  image_digest: string | null
+  image_ref: string | null
+  parent_snapshot_id: string | null
+  snapshot_type: 'rootfs' | 'directory'
+}
+type CcListSnapshots = CcSnapshot[]
+type CcDeletedSnapshot = { bytes_reclaimed: number; id: CcSnapshotID }
 type CcAccountUsageMaximum = { disk_mb: number; memory_mib: number; vcpus: number }
 type CcAccountUsageResources = {
   disk_mb: number
@@ -7364,6 +7380,7 @@ type TeamsDevicesDefaultDeviceSettingsPolicy = {
   auto_connect?: TeamsDevicesAutoConnect
   captive_portal?: TeamsDevicesCaptivePortal
   default?: boolean
+  description?: TeamsDevicesSchemasDescription
   disable_auto_fallback?: TeamsDevicesDisableAutoFallback
   dns_search_suffixes?: TeamsDevicesDnsSearchSuffixes
   enable_device_credential_authentication?: TeamsDevicesEnableDeviceCredentialAuthentication
@@ -7391,34 +7408,32 @@ type TeamsDevicesDefaultDeviceSettingsPolicy = {
 type TeamsDevicesDefaultDeviceSettingsResponse = TeamsDevicesApiResponseSingle & {
   result?: TeamsDevicesDefaultDeviceSettingsPolicy
 }
+type TeamsDevicesAlwaysExcludeRequest = { [key: string]: unknown }[] | null
+type TeamsDevicesAlwaysIncludeRequest = { [key: string]: unknown }[] | null
+type TeamsDevicesSchemasDescriptionRequest = string | null
 type TeamsDevicesSplitTunnelDescriptionRequest = string | null
-type TeamsDevicesExcludeSplitTunnelWithAddressRequest = {
-  address: TeamsDevicesSplitTunnelAddress
+type TeamsDevicesSplitTunnelRequest = {
+  address?: TeamsDevicesSplitTunnelAddress
   description?: TeamsDevicesSplitTunnelDescriptionRequest
+  host?: TeamsDevicesSplitTunnelHost
 }
-type TeamsDevicesExcludeSplitTunnelWithHostRequest = {
-  description?: TeamsDevicesSplitTunnelDescriptionRequest
-  host: TeamsDevicesSplitTunnelHost
-}
-type TeamsDevicesSplitTunnelRequest =
-  | TeamsDevicesExcludeSplitTunnelWithAddressRequest
-  | TeamsDevicesExcludeSplitTunnelWithHostRequest
 type TeamsDevicesExcludeRequest = TeamsDevicesSplitTunnelRequest[]
 type TeamsDevicesIncludeSplitTunnelDescriptionRequest = string | null
-type TeamsDevicesIncludeSplitTunnelWithAddressRequest = {
-  address: TeamsDevicesIncludeSplitTunnelAddress
+type TeamsDevicesSplitTunnelIncludeRequest = {
+  address?: TeamsDevicesIncludeSplitTunnelAddress
   description?: TeamsDevicesIncludeSplitTunnelDescriptionRequest
+  host?: TeamsDevicesIncludeSplitTunnelHost
 }
-type TeamsDevicesIncludeSplitTunnelWithHostRequest = {
-  description?: TeamsDevicesIncludeSplitTunnelDescriptionRequest
-  host: TeamsDevicesIncludeSplitTunnelHost
-}
-type TeamsDevicesSplitTunnelIncludeRequest =
-  | TeamsDevicesIncludeSplitTunnelWithAddressRequest
-  | TeamsDevicesIncludeSplitTunnelWithHostRequest
 type TeamsDevicesIncludeRequest = TeamsDevicesSplitTunnelIncludeRequest[]
 type TeamsDevicesLanAllowMinutesRequest = number | null
 type TeamsDevicesLanAllowSubnetSizeRequest = number | null
+type TeamsDevicesSpeedTestSettingsRequest = { [key: string]: unknown } | null
+type TeamsDevicesVirtualNetworksUpdateRequest = { allowed?: string[]; default?: string } | null
+type TeamsDevicesFallbackDomainsRequest = {
+  description?: string | null
+  dns_server?: TeamsDevicesIp[] | null
+  suffix: string
+}[]
 type TeamsDevicesDeviceSettingsResponse = TeamsDevicesApiResponseSingle & {
   result?: TeamsDevicesDeviceSettingsPolicy
 }
@@ -12604,8 +12619,11 @@ type LoadBalancingLatitude = number
 type LoadBalancingLoadShedding = {
   default_percent?: number
   default_policy?: 'random' | 'hash'
+  mode?: 'dynamic'
+  scaling_factor?: number
   session_percent?: number
   session_policy?: 'hash'
+  target_load?: number
 } | null
 type LoadBalancingLongitude = number
 type LoadBalancingMinimumOrigins = number
@@ -14667,6 +14685,7 @@ type ManagedDefenseVulnerabilityDiscoveryReportObservedPath = {
 type ManagedDefenseVulnerabilityDiscoveryReportObservedWafRule = {
   hit_volume: number
   id: string
+  name?: string | null
   paths: ManagedDefenseVulnerabilityDiscoveryReportObservedPath[]
   rule_id: string
   rule_version: number | null
@@ -19379,7 +19398,7 @@ type SecretsStoreDeleteSecretsRequest = { ids: SecretsStoreIdentifier[] }
 type SecretsStoreComment = string
 type SecretsStoreSecretName = string
 type SecretsStoreInheritableScopes =
-  | ('workers' | 'ai_gateway' | 'dex' | 'access' | 'containers' | 'websearch')[]
+  | ('workers' | 'ai_gateway' | 'dex' | 'access' | 'containers' | 'websearch' | 'agents')[]
   | null
 type SecretsStoreSecretStatus = 'pending' | 'active' | 'deleted'
 type SecretsStoreSecretObject = {
@@ -19402,6 +19421,7 @@ type SecretsStoreScopes = (
   | 'access'
   | 'containers'
   | 'websearch'
+  | 'agents'
 )[]
 type SecretsStoreValue = string
 type SecretsStoreCreateSecretObject = {
@@ -21877,32 +21897,30 @@ type WorkersSingleStepMigrations = WorkersMigrationTagConditions & WorkersMigrat
 type WorkersMultipleStepMigrations = WorkersMigrationTagConditions & {
   steps?: WorkersMigrationStep[]
 }
-type WorkersMultipartScript = {
-  files?: File[]
-  metadata: {
-    assets?: WorkersAssets_2
-    bindings?: WorkersBindings
-    body_part?: string
-    cache_options?: WorkersCacheOptions
-    code_update_strategy?: WorkersCodeUpdateStrategy | null
-    compatibility_date?: WorkersCompatibilityDate
-    compatibility_flags?: WorkersCompatibilityFlags
-    exports?: WorkersExportsConfigMap
-    exports_reconciliation?: WorkersExportsReconciliationResult
-    keep_assets?: boolean
-    keep_bindings?: string[]
-    limits?: WorkersLimits
-    logpush?: WorkersLogpush
-    main_module?: string
-    migrations?: WorkersSingleStepMigrations | WorkersMultipleStepMigrations
-    observability?: WorkersObservability_2
-    package_dependencies?: { installedVersion: string; name: string; packageJsonVersion: string }[]
-    placement?: WorkersPlacementInfo
-    tags?: string[]
-    tail_consumers?: WorkersTailConsumers
-    usage_model?: WorkersUsageModel
-  }
+type WorkersMultipartScriptMetadata = {
+  assets?: WorkersAssets_2
+  bindings?: WorkersBindings
+  body_part?: string
+  cache_options?: WorkersCacheOptions
+  code_update_strategy?: WorkersCodeUpdateStrategy | null
+  compatibility_date?: WorkersCompatibilityDate
+  compatibility_flags?: WorkersCompatibilityFlags
+  exports?: WorkersExportsConfigMap
+  exports_reconciliation?: WorkersExportsReconciliationResult
+  keep_assets?: boolean
+  keep_bindings?: string[]
+  limits?: WorkersLimits
+  logpush?: WorkersLogpush
+  main_module?: string
+  migrations?: WorkersSingleStepMigrations | WorkersMultipleStepMigrations
+  observability?: WorkersObservability_2
+  package_dependencies?: { installedVersion: string; name: string; packageJsonVersion: string }[]
+  placement?: WorkersPlacementInfo
+  tags?: string[]
+  tail_consumers?: WorkersTailConsumers
+  usage_model?: WorkersUsageModel
 }
+type WorkersMultipartScript = { files?: File[]; metadata: WorkersMultipartScriptMetadata }
 type WorkersScriptResponseUpload = WorkersScriptResponse & {
   entry_point?: string
   startup_time_ms: number
@@ -29047,7 +29065,7 @@ type SpectrumConfigPaygoAppConfig = SpectrumConfigBaseAppConfig & {
   origin_worker_name?: SpectrumConfigOriginWorkerName
   origin_worker_status?: SpectrumConfigOriginWorkerStatus
   protocol: SpectrumConfigProtocol
-  traffic_type?: 'direct' | 'worker' | string
+  traffic_type?: 'direct' | 'worker'
 }
 type SpectrumConfigAppConfigCollection = SpectrumConfigApiResponseCollection & {
   result?: SpectrumConfigAppConfig[] | SpectrumConfigPaygoAppConfig[]
@@ -58069,6 +58087,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             } & { json: { html?: string; url: string } | { html: string; url?: string } }
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
             status: 422
           }
         | {
@@ -58121,6 +58147,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
             status: 400
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 413
           }
         | {
             input: { param: { account_id: string } } & {
@@ -58611,6 +58645,159 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: { param: { account_id: string } } & { query: { cacheTTL?: unknown } } & {
+              json:
+                | {
+                    actionTimeout?: number
+                    addScriptTag?: { content?: string; id?: string; type?: string; url?: string }[]
+                    addStyleTag?: { content?: string; url?: string }[]
+                    allowRequestPattern?: string[]
+                    allowResourceTypes?: (
+                      | 'document'
+                      | 'stylesheet'
+                      | 'image'
+                      | 'media'
+                      | 'font'
+                      | 'script'
+                      | 'texttrack'
+                      | 'xhr'
+                      | 'fetch'
+                      | 'prefetch'
+                      | 'eventsource'
+                      | 'websocket'
+                      | 'manifest'
+                      | 'signedexchange'
+                      | 'ping'
+                      | 'cspviolationreport'
+                      | 'preflight'
+                      | 'other'
+                    )[]
+                    authenticate?: { password: string; username: string }
+                    bestAttempt?: boolean
+                    browser?: 'kitesurf'
+                    contentUse?: 'reference' | 'full'
+                    cookies?: {
+                      domain?: string
+                      expires?: number
+                      httpOnly?: boolean
+                      name: string
+                      partitionKey?: string
+                      path?: string
+                      priority?: 'Low' | 'Medium' | 'High'
+                      sameParty?: boolean
+                      sameSite?: 'Strict' | 'Lax' | 'None'
+                      secure?: boolean
+                      sourcePort?: number
+                      sourceScheme?: 'Unset' | 'NonSecure' | 'Secure'
+                      url?: string
+                      value: string
+                    }[]
+                    crawlPurposes?: ('search' | 'ai-input' | 'ai-train')[]
+                    depth?: number
+                    emulateMediaType?: string
+                    formats?: ('html' | 'markdown' | 'json')[]
+                    gotoOptions?: {
+                      referer?: string
+                      referrerPolicy?: string
+                      timeout?: number
+                      waitUntil?:
+                        | 'load'
+                        | 'domcontentloaded'
+                        | 'networkidle0'
+                        | 'networkidle2'
+                        | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]
+                    }
+                    jsonOptions?: {
+                      custom_ai?: { authorization?: string; model: string }[]
+                      prompt?: string
+                      response_format?: {
+                        json_schema?: { [key: string]: unknown } | null
+                        type: string
+                      }
+                    }
+                    limit?: number
+                    maxAge?: number
+                    modifiedSince?: number
+                    options?: {
+                      excludePatterns?: string[]
+                      includeExternalLinks?: boolean
+                      includePatterns?: string[]
+                      includeSubdomains?: boolean
+                    }
+                    rejectRequestPattern?: string[]
+                    rejectResourceTypes?: (
+                      | 'document'
+                      | 'stylesheet'
+                      | 'image'
+                      | 'media'
+                      | 'font'
+                      | 'script'
+                      | 'texttrack'
+                      | 'xhr'
+                      | 'fetch'
+                      | 'prefetch'
+                      | 'eventsource'
+                      | 'websocket'
+                      | 'manifest'
+                      | 'signedexchange'
+                      | 'ping'
+                      | 'cspviolationreport'
+                      | 'preflight'
+                      | 'other'
+                    )[]
+                    render?: true
+                    setExtraHTTPHeaders?: { [key: string]: string }
+                    setJavaScriptEnabled?: boolean
+                    source?: 'sitemaps' | 'links' | 'all'
+                    url: string
+                    viewport?: {
+                      deviceScaleFactor?: number
+                      hasTouch?: boolean
+                      height: number
+                      isLandscape?: boolean
+                      isMobile?: boolean
+                      width: number
+                    }
+                    waitForSelector?: {
+                      hidden?: true
+                      selector: string
+                      timeout?: number
+                      visible?: true
+                    }
+                    waitForTimeout?: number
+                  }
+                | {
+                    contentUse?: 'reference' | 'full'
+                    crawlPurposes?: ('search' | 'ai-input' | 'ai-train')[]
+                    depth?: number
+                    formats?: ('html' | 'markdown' | 'json')[]
+                    jsonOptions?: {
+                      custom_ai?: { authorization?: string; model: string }[]
+                      prompt?: string
+                      response_format?: {
+                        json_schema?: { [key: string]: unknown } | null
+                        type: string
+                      }
+                    }
+                    limit?: number
+                    maxAge?: number
+                    modifiedSince?: number
+                    options?: {
+                      excludePatterns?: string[]
+                      includeExternalLinks?: boolean
+                      includePatterns?: string[]
+                      includeSubdomains?: boolean
+                    }
+                    render: false
+                    source?: 'sitemaps' | 'links' | 'all'
+                    url: string
+                  }
+            }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
             status: 429
           }
         | {
@@ -58893,6 +59080,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { account_id: string; job_id: string } } & {
+              query: {
+                cacheTTL?: unknown
+                status?: 'queued' | 'errored' | 'completed' | 'disallowed' | 'skipped' | 'cancelled'
+                cursor?: unknown
+                limit?: unknown
+              }
+            }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
             status: 500
           }
     }
@@ -58914,6 +59114,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { sessionId: string; webSocketDebuggerUrl?: string }
             outputFormat: 'json'
             status: 200
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: {
+                keep_alive?: unknown
+                lab?: string
+                targets?: string
+                liveViewUrlExpiresInMs?: unknown
+                recording?: string
+              }
+            } & {
+              json: { guardrails?: { allowedDomainSets?: string[]; allowedDomains?: string[] } }
+            }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 413
           }
         | {
             input: { param: { account_id: string } } & {
@@ -59267,6 +59483,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: { param: { account_id: string; session_id: string } } & {
+              json: {
+                expiresInMs?: number
+                guardrails?: { mode: 'readonly' }
+                mode?: 'devtools' | 'tab' | 'full'
+                targetId?: string
+              }
+            }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
             status: 500
           }
     }
@@ -59376,6 +59605,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { account_id: string } } & {
               query: { cacheTTL?: unknown; browser?: 'kitesurf' }
             } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
             output: {
               errors?: { code: number; message: string }[]
               rawAiResponse?: string
@@ -59434,6 +59671,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
             status: 400
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 413
           }
         | {
             input: { param: { account_id: string } } & {
@@ -59500,6 +59745,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             } & { json: { html?: string; url: string } | { html: string; url?: string } }
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
             status: 422
           }
         | {
@@ -59537,6 +59790,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
             status: 400
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 413
           }
         | {
             input: { param: { account_id: string } } & {
@@ -59678,6 +59939,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             } & { json: { html?: string; url: string } | { html: string; url?: string } }
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
             status: 422
           }
         | {
@@ -59731,6 +60000,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
             status: 400
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 413
           }
         | {
             input: { param: { account_id: string } } & {
@@ -60118,6 +60395,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: { errors?: { code: number; message: string }[]; success: boolean }
             outputFormat: 'json'
             status: 400
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: { cacheTTL?: unknown; browser?: 'kitesurf' }
+            } & { json: { html?: string; url: string } | { html: string; url?: string } }
+            output: { errors?: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 413
           }
         | {
             input: { param: { account_id: string } } & {
@@ -75991,7 +76276,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { account_id: string; project_type: string; request_id: string } } & {
-              query: { page?: string; per_page?: string }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: {
               messages: {
@@ -76026,7 +76311,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string; project_type: string; request_id: string } } & {
-              query: { page?: string; per_page?: string }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: {}
             outputFormat: string
@@ -76034,7 +76319,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string; project_type: string; request_id: string } } & {
-              query: { page?: string; per_page?: string }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: {}
             outputFormat: string
@@ -76482,6 +76767,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   fetched_at: string
                   id: string
                   link: string | null
+                  processing: {
+                    content: 'pending' | 'running' | 'succeeded' | 'failed' | 'skipped'
+                    done: boolean
+                    enrichment: 'pending' | 'running' | 'succeeded' | 'failed' | 'skipped'
+                    indicators: 'pending' | 'running' | 'succeeded' | 'failed' | 'skipped'
+                  } | null
                   published_at: string | null
                   read: boolean
                   read_at: string | null
@@ -76679,6 +76970,63 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 indicator_extraction_status: 'in_progress' | 'complete' | 'failed' | 'unknown'
                 link: string | null
                 metadata: { [key: string]: unknown } | null
+                processing: {
+                  counts: {
+                    failed: number
+                    not_recorded: number
+                    pending: number
+                    running: number
+                    skipped: number
+                    succeeded: number
+                    total: number
+                  }
+                  done: boolean
+                  stages: {
+                    content: {
+                      counts: {
+                        failed: number
+                        not_recorded: number
+                        pending: number
+                        running: number
+                        skipped: number
+                        succeeded: number
+                        total: number
+                      }
+                      finished_at: string | null
+                      started_at: string | null
+                      status: 'pending' | 'running' | 'succeeded' | 'failed' | 'skipped'
+                    }
+                    enrichment: {
+                      counts: {
+                        failed: number
+                        not_recorded: number
+                        pending: number
+                        running: number
+                        skipped: number
+                        succeeded: number
+                        total: number
+                      }
+                      finished_at: string | null
+                      started_at: string | null
+                      status: 'pending' | 'running' | 'succeeded' | 'failed' | 'skipped'
+                    }
+                    indicators: {
+                      counts: {
+                        failed: number
+                        not_recorded: number
+                        pending: number
+                        running: number
+                        skipped: number
+                        succeeded: number
+                        total: number
+                      }
+                      finished_at: string | null
+                      started_at: string | null
+                      status: 'pending' | 'running' | 'succeeded' | 'failed' | 'skipped'
+                    }
+                  }
+                  updated_at: string
+                } | null
                 published_at: string | null
                 read: boolean
                 read_at: string | null
@@ -76792,6 +77140,66 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { account_id: string; article_id: string } } & {
               query: { format?: 'text' | 'html' }
             }
+            output: {}
+            outputFormat: string
+            status: 400
+          }
+    }
+  } & {
+    '/accounts/:account_id/cloudforce-one/v2/threat-signals/articles/:article_id/processing': {
+      $get:
+        | {
+            input: { param: { account_id: string; article_id: string } }
+            output: {
+              errors: { message: string }[]
+              result: {
+                counts: {
+                  failed: number
+                  not_recorded: number
+                  pending: number
+                  running: number
+                  skipped: number
+                  succeeded: number
+                  total: number
+                }
+                done: boolean
+                stages: {
+                  counts: {
+                    failed: number
+                    not_recorded: number
+                    pending: number
+                    running: number
+                    skipped: number
+                    succeeded: number
+                    total: number
+                  }
+                  finished_at: string | null
+                  stage: 'content' | 'indicators' | 'enrichment'
+                  started_at: string | null
+                  status: 'pending' | 'running' | 'succeeded' | 'failed' | 'skipped'
+                  steps: {
+                    finished_at: string | null
+                    key: string
+                    started_at: string | null
+                    status:
+                      | 'pending'
+                      | 'running'
+                      | 'succeeded'
+                      | 'failed'
+                      | 'skipped'
+                      | 'not_recorded'
+                    step: string
+                  }[]
+                }[]
+                updated_at: string
+              }
+              success: true
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; article_id: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -79399,6 +79807,200 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { domain: string; account_id: string } } & {
               json: CcImageRegistryCredentialsConfiguration
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/accounts/:account_id/containers/snapshots': {
+      $get:
+        | {
+            input: { param: { account_id: string } } & {
+              query: {
+                application_id?: string
+                per_page?: unknown
+                page_token?: string
+                jurisdiction?: CcSnapshotRegistryJurisdiction
+              }
+            }
+            output: CcV4BaseResponse & {
+              result: CcListSnapshots
+              result_info: CcV4PaginatedResultInfo
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: {
+                application_id?: string
+                per_page?: unknown
+                page_token?: string
+                jurisdiction?: CcSnapshotRegistryJurisdiction
+              }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: {
+                application_id?: string
+                per_page?: unknown
+                page_token?: string
+                jurisdiction?: CcSnapshotRegistryJurisdiction
+              }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: {
+                application_id?: string
+                per_page?: unknown
+                page_token?: string
+                jurisdiction?: CcSnapshotRegistryJurisdiction
+              }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: {
+                application_id?: string
+                per_page?: unknown
+                page_token?: string
+                jurisdiction?: CcSnapshotRegistryJurisdiction
+              }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { account_id: string } } & {
+              query: {
+                application_id?: string
+                per_page?: unknown
+                page_token?: string
+                jurisdiction?: CcSnapshotRegistryJurisdiction
+              }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/accounts/:account_id/containers/snapshots/:snapshot_id': {
+      $delete:
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseResponse & { result: CcDeletedSnapshot }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $get:
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseResponse & { result: CcSnapshot }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
             }
             output: CcV4BaseErrorResponse
             outputFormat: 'json'
@@ -84449,8 +85051,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 allow_mode_switch?: TeamsDevicesAllowModeSwitch
                 allow_updates?: TeamsDevicesAllowUpdates
                 allowed_to_leave?: TeamsDevicesAllowedToLeave
+                always_exclude?: TeamsDevicesAlwaysExcludeRequest
+                always_include?: TeamsDevicesAlwaysIncludeRequest
                 auto_connect?: TeamsDevicesAutoConnect
                 captive_portal?: TeamsDevicesCaptivePortal
+                description?: TeamsDevicesSchemasDescriptionRequest
                 disable_auto_fallback?: TeamsDevicesDisableAutoFallback
                 dns_search_suffixes?: TeamsDevicesDnsSearchSuffixes
                 enable_device_credential_authentication?: TeamsDevicesEnableDeviceCredentialAuthentication
@@ -84464,11 +85069,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 register_interface_ip_with_dns?: TeamsDevicesRegisterInterfaceIpWithDns
                 sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport
                 service_mode_v2?: TeamsDevicesServiceModeV2
+                speed_test_settings?: TeamsDevicesSpeedTestSettingsRequest
                 support_url?: TeamsDevicesSupportUrl
                 switch_locked?: TeamsDevicesSwitchLocked
                 tunnel_protocol?: TeamsDevicesTunnelProtocol
                 uninstall_protection?: TeamsDevicesUninstallProtection
-                virtual_networks?: TeamsDevicesVirtualNetworks
+                virtual_networks?: TeamsDevicesVirtualNetworksUpdateRequest
               }
             }
             output: TeamsDevicesDefaultDeviceSettingsResponse
@@ -84481,8 +85087,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 allow_mode_switch?: TeamsDevicesAllowModeSwitch
                 allow_updates?: TeamsDevicesAllowUpdates
                 allowed_to_leave?: TeamsDevicesAllowedToLeave
+                always_exclude?: TeamsDevicesAlwaysExcludeRequest
+                always_include?: TeamsDevicesAlwaysIncludeRequest
                 auto_connect?: TeamsDevicesAutoConnect
                 captive_portal?: TeamsDevicesCaptivePortal
+                description?: TeamsDevicesSchemasDescriptionRequest
                 disable_auto_fallback?: TeamsDevicesDisableAutoFallback
                 dns_search_suffixes?: TeamsDevicesDnsSearchSuffixes
                 enable_device_credential_authentication?: TeamsDevicesEnableDeviceCredentialAuthentication
@@ -84496,11 +85105,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 register_interface_ip_with_dns?: TeamsDevicesRegisterInterfaceIpWithDns
                 sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport
                 service_mode_v2?: TeamsDevicesServiceModeV2
+                speed_test_settings?: TeamsDevicesSpeedTestSettingsRequest
                 support_url?: TeamsDevicesSupportUrl
                 switch_locked?: TeamsDevicesSwitchLocked
                 tunnel_protocol?: TeamsDevicesTunnelProtocol
                 uninstall_protection?: TeamsDevicesUninstallProtection
-                virtual_networks?: TeamsDevicesVirtualNetworks
+                virtual_networks?: TeamsDevicesVirtualNetworksUpdateRequest
               }
             }
             output: TeamsDevicesApiResponseCommonFailure
@@ -84514,6 +85124,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 allow_mode_switch?: TeamsDevicesAllowModeSwitch
                 allow_updates?: TeamsDevicesAllowUpdates
                 allowed_to_leave?: TeamsDevicesAllowedToLeave
+                always_exclude?: TeamsDevicesAlwaysExcludeRequest
+                always_include?: TeamsDevicesAlwaysIncludeRequest
                 auto_connect?: TeamsDevicesAutoConnect
                 browser_extension_config?: TeamsDevicesBrowserExtensionConfig
                 captive_portal?: TeamsDevicesCaptivePortal
@@ -84526,7 +85138,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 enabled?: boolean
                 exclude?: TeamsDevicesExcludeRequest
                 exclude_office_ips?: TeamsDevicesExcludeOfficeIps
-                fallback_domains?: TeamsDevicesFallbackDomains
+                fallback_domains?: TeamsDevicesFallbackDomainsRequest
                 global_acceleration?: TeamsDevicesGlobalAcceleration
                 include?: TeamsDevicesIncludeRequest
                 lan_allow_minutes?: TeamsDevicesLanAllowMinutesRequest
@@ -84538,6 +85150,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 register_interface_ip_with_dns?: TeamsDevicesRegisterInterfaceIpWithDns
                 sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport
                 service_mode_v2?: TeamsDevicesServiceModeV2
+                speed_test_settings?: TeamsDevicesSpeedTestSettingsRequest
                 support_url?: TeamsDevicesSupportUrl
                 switch_locked?: TeamsDevicesSwitchLocked
                 tunnel_protocol?: TeamsDevicesTunnelProtocol
@@ -84555,6 +85168,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 allow_mode_switch?: TeamsDevicesAllowModeSwitch
                 allow_updates?: TeamsDevicesAllowUpdates
                 allowed_to_leave?: TeamsDevicesAllowedToLeave
+                always_exclude?: TeamsDevicesAlwaysExcludeRequest
+                always_include?: TeamsDevicesAlwaysIncludeRequest
                 auto_connect?: TeamsDevicesAutoConnect
                 browser_extension_config?: TeamsDevicesBrowserExtensionConfig
                 captive_portal?: TeamsDevicesCaptivePortal
@@ -84567,7 +85182,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 enabled?: boolean
                 exclude?: TeamsDevicesExcludeRequest
                 exclude_office_ips?: TeamsDevicesExcludeOfficeIps
-                fallback_domains?: TeamsDevicesFallbackDomains
+                fallback_domains?: TeamsDevicesFallbackDomainsRequest
                 global_acceleration?: TeamsDevicesGlobalAcceleration
                 include?: TeamsDevicesIncludeRequest
                 lan_allow_minutes?: TeamsDevicesLanAllowMinutesRequest
@@ -84579,6 +85194,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 register_interface_ip_with_dns?: TeamsDevicesRegisterInterfaceIpWithDns
                 sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport
                 service_mode_v2?: TeamsDevicesServiceModeV2
+                speed_test_settings?: TeamsDevicesSpeedTestSettingsRequest
                 support_url?: TeamsDevicesSupportUrl
                 switch_locked?: TeamsDevicesSwitchLocked
                 tunnel_protocol?: TeamsDevicesTunnelProtocol
@@ -84626,7 +85242,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { account_id: TeamsDevicesIdentifier } } & {
-              json: TeamsDevicesSplitTunnelRequest[]
+              json: TeamsDevicesSplitTunnelRequest[] | null
             }
             output: TeamsDevicesSplitTunnelResponseCollection
             outputFormat: 'json'
@@ -84634,7 +85250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: TeamsDevicesIdentifier } } & {
-              json: TeamsDevicesSplitTunnelRequest[]
+              json: TeamsDevicesSplitTunnelRequest[] | null
             }
             output: TeamsDevicesApiResponseCommonFailure
             outputFormat: 'json'
@@ -84676,7 +85292,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { account_id: TeamsDevicesIdentifier } } & {
-              json: TeamsDevicesFallbackDomain[]
+              json: TeamsDevicesFallbackDomainsRequest
             }
             output: TeamsDevicesFallbackDomainResponseCollection
             outputFormat: 'json'
@@ -84684,7 +85300,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: TeamsDevicesIdentifier } } & {
-              json: TeamsDevicesFallbackDomain[]
+              json: TeamsDevicesFallbackDomainsRequest
             }
             output: TeamsDevicesApiResponseCommonFailure
             outputFormat: 'json'
@@ -84709,7 +85325,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { account_id: TeamsDevicesIdentifier } } & {
-              json: TeamsDevicesSplitTunnelIncludeRequest[]
+              json: TeamsDevicesSplitTunnelIncludeRequest[] | null
             }
             output: TeamsDevicesSplitTunnelIncludeResponseCollection
             outputFormat: 'json'
@@ -84717,7 +85333,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: TeamsDevicesIdentifier } } & {
-              json: TeamsDevicesSplitTunnelIncludeRequest[]
+              json: TeamsDevicesSplitTunnelIncludeRequest[] | null
             }
             output: TeamsDevicesApiResponseCommonFailure
             outputFormat: 'json'
@@ -84769,11 +85385,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 allow_mode_switch?: TeamsDevicesAllowModeSwitch
                 allow_updates?: TeamsDevicesAllowUpdates
                 allowed_to_leave?: TeamsDevicesAllowedToLeave
+                always_exclude?: TeamsDevicesAlwaysExcludeRequest
+                always_include?: TeamsDevicesAlwaysIncludeRequest
                 auto_connect?: TeamsDevicesAutoConnect
                 browser_extension_config?: TeamsDevicesBrowserExtensionConfig
                 captive_portal?: TeamsDevicesCaptivePortal
                 default?: TeamsDevicesDefault
-                description?: TeamsDevicesSchemasDescription
+                description?: TeamsDevicesSchemasDescriptionRequest
                 disable_auto_fallback?: TeamsDevicesDisableAutoFallback
                 dns_search_suffixes?: TeamsDevicesDnsSearchSuffixes
                 enable_device_credential_authentication?: TeamsDevicesEnableDeviceCredentialAuthentication
@@ -84788,14 +85406,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 match?: TeamsDevicesSchemasMatch
                 name?: string
                 precedence?: TeamsDevicesPrecedence
+                profile_type?: TeamsDevicesProfileType
                 register_interface_ip_with_dns?: TeamsDevicesRegisterInterfaceIpWithDns
                 sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport
                 service_mode_v2?: TeamsDevicesServiceModeV2
+                speed_test_settings?: TeamsDevicesSpeedTestSettingsRequest
                 support_url?: TeamsDevicesSupportUrl
                 switch_locked?: TeamsDevicesSwitchLocked
                 tunnel_protocol?: TeamsDevicesTunnelProtocol
                 uninstall_protection?: TeamsDevicesUninstallProtection
-                virtual_networks?: TeamsDevicesVirtualNetworks
+                virtual_networks?: TeamsDevicesVirtualNetworksUpdateRequest
               }
             }
             output: TeamsDevicesDeviceSettingsResponse
@@ -84810,11 +85430,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 allow_mode_switch?: TeamsDevicesAllowModeSwitch
                 allow_updates?: TeamsDevicesAllowUpdates
                 allowed_to_leave?: TeamsDevicesAllowedToLeave
+                always_exclude?: TeamsDevicesAlwaysExcludeRequest
+                always_include?: TeamsDevicesAlwaysIncludeRequest
                 auto_connect?: TeamsDevicesAutoConnect
                 browser_extension_config?: TeamsDevicesBrowserExtensionConfig
                 captive_portal?: TeamsDevicesCaptivePortal
                 default?: TeamsDevicesDefault
-                description?: TeamsDevicesSchemasDescription
+                description?: TeamsDevicesSchemasDescriptionRequest
                 disable_auto_fallback?: TeamsDevicesDisableAutoFallback
                 dns_search_suffixes?: TeamsDevicesDnsSearchSuffixes
                 enable_device_credential_authentication?: TeamsDevicesEnableDeviceCredentialAuthentication
@@ -84829,14 +85451,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 match?: TeamsDevicesSchemasMatch
                 name?: string
                 precedence?: TeamsDevicesPrecedence
+                profile_type?: TeamsDevicesProfileType
                 register_interface_ip_with_dns?: TeamsDevicesRegisterInterfaceIpWithDns
                 sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport
                 service_mode_v2?: TeamsDevicesServiceModeV2
+                speed_test_settings?: TeamsDevicesSpeedTestSettingsRequest
                 support_url?: TeamsDevicesSupportUrl
                 switch_locked?: TeamsDevicesSwitchLocked
                 tunnel_protocol?: TeamsDevicesTunnelProtocol
                 uninstall_protection?: TeamsDevicesUninstallProtection
-                virtual_networks?: TeamsDevicesVirtualNetworks
+                virtual_networks?: TeamsDevicesVirtualNetworksUpdateRequest
               }
             }
             output: TeamsDevicesApiResponseCommonFailure
@@ -84884,7 +85508,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { policy_id: TeamsDevicesSchemasUuid; account_id: TeamsDevicesIdentifier }
-            } & { json: TeamsDevicesSplitTunnelRequest[] }
+            } & { json: TeamsDevicesSplitTunnelRequest[] | null }
             output: TeamsDevicesSplitTunnelResponseCollection
             outputFormat: 'json'
             status: 200
@@ -84892,7 +85516,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { policy_id: TeamsDevicesSchemasUuid; account_id: TeamsDevicesIdentifier }
-            } & { json: TeamsDevicesSplitTunnelRequest[] }
+            } & { json: TeamsDevicesSplitTunnelRequest[] | null }
             output: TeamsDevicesApiResponseCommonFailure
             outputFormat: 'json'
             status: 400
@@ -84938,7 +85562,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { policy_id: TeamsDevicesSchemasUuid; account_id: TeamsDevicesIdentifier }
-            } & { json: TeamsDevicesFallbackDomain[] }
+            } & { json: TeamsDevicesFallbackDomainsRequest }
             output: TeamsDevicesFallbackDomainResponseCollection
             outputFormat: 'json'
             status: 200
@@ -84946,7 +85570,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { policy_id: TeamsDevicesSchemasUuid; account_id: TeamsDevicesIdentifier }
-            } & { json: TeamsDevicesFallbackDomain[] }
+            } & { json: TeamsDevicesFallbackDomainsRequest }
             output: TeamsDevicesApiResponseCommonFailure
             outputFormat: 'json'
             status: 400
@@ -84975,7 +85599,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { policy_id: TeamsDevicesSchemasUuid; account_id: TeamsDevicesIdentifier }
-            } & { json: TeamsDevicesSplitTunnelIncludeRequest[] }
+            } & { json: TeamsDevicesSplitTunnelIncludeRequest[] | null }
             output: TeamsDevicesSplitTunnelIncludeResponseCollection
             outputFormat: 'json'
             status: 200
@@ -84983,7 +85607,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { policy_id: TeamsDevicesSchemasUuid; account_id: TeamsDevicesIdentifier }
-            } & { json: TeamsDevicesSplitTunnelIncludeRequest[] }
+            } & { json: TeamsDevicesSplitTunnelIncludeRequest[] | null }
             output: TeamsDevicesApiResponseCommonFailure
             outputFormat: 'json'
             status: 400
@@ -130616,8 +131240,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { account_id: WorkersIdentifier; script_name: WorkersScriptName } } & {
               query: { bindings_inherit?: 'strict' }
             } & {
-              form: WorkersMultipartScript & {
-                metadata?: { annotations?: { 'workers/message'?: string; 'workers/tag'?: string } }
+              form: {
+                files?: File[]
+                metadata: WorkersMultipartScriptMetadata & {
+                  annotations?: { 'workers/message'?: string; 'workers/tag'?: string }
+                }
               }
             }
             output: WorkersScriptResponseUploadSingle & { [key: string]: unknown }
@@ -130628,8 +131255,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { account_id: WorkersIdentifier; script_name: WorkersScriptName } } & {
               query: { bindings_inherit?: 'strict' }
             } & {
-              form: WorkersMultipartScript & {
-                metadata?: { annotations?: { 'workers/message'?: string; 'workers/tag'?: string } }
+              form: {
+                files?: File[]
+                metadata: WorkersMultipartScriptMetadata & {
+                  annotations?: { 'workers/message'?: string; 'workers/tag'?: string }
+                }
               }
             }
             output: WorkersApiResponseCommonFailure | WorkersExportsReconciliationErrorResponse

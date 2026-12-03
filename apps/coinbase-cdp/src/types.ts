@@ -6,10 +6,11 @@ type Account = {
   accountId: AccountId
   type: AccountType
   owner: Owner
-  name?: AccountName | undefined
+  name?: AccountName
   createdAt: string
   updatedAt: string
 }
+type ListResponse = { nextPageToken?: string }
 type ErrorType =
   | 'already_exists'
   | 'authorization_expired'
@@ -116,6 +117,8 @@ type ErrorType =
   | 'mandate_canceled'
   | 'mandate_revoked'
   | 'mandate_invalid_status'
+  | 'policy_not_applicable'
+type Url = string
 type CapabilityName =
   | 'custodyCrypto'
   | 'custodyFiat'
@@ -128,23 +131,170 @@ type CapabilityName =
 type Error = {
   errorType: ErrorType
   errorMessage: string
-  correlationId?: string | undefined
-  errorLink?: {} | undefined
-  unauthorizedCapabilities?: CapabilityName[] | undefined
+  correlationId?: string
+  errorLink?: Url
+  unauthorizedCapabilities?: CapabilityName[]
 }
-type Compliance = { requesterIpAddress?: string | undefined }
-type CreateAccountRequest = {
-  owner?: {} | undefined
-  name?: AccountName | undefined
-  compliance?: Compliance | undefined
-}
+type Compliance = { requesterIpAddress?: string }
+type CreateAccountRequest = { owner?: Owner; name?: AccountName; compliance?: Compliance }
+type AccountPolicyId = string
+type AppliedAccountPolicy = { accountId: AccountId; accountPolicyId?: AccountPolicyId }
+type UpdateAccountPolicyRequest = { accountPolicyId: AccountPolicyId }
+type AccountPolicy = { accountId: AccountId; accountPolicyId: AccountPolicyId }
 type Asset = string
 type AssetType = 'fiat' | 'crypto'
 type BalancesAsset = { symbol: Asset; type: AssetType; name: string; decimals: number }
 type AmountDetail = { available: string; total: string }
-type Balance = { asset: BalancesAsset; amount: { [x: string]: AmountDetail } }
+type Balance = { asset: BalancesAsset; amount: { [key: string]: AmountDetail } }
+type Balances = { balances: Balance[] }
+type CustomerType = 'individual'
+type CapabilityInput = { requested: boolean }
+type CapabilitiesMapInput = {
+  custodyCrypto?: CapabilityInput
+  custodyFiat?: CapabilityInput
+  custodyStablecoin?: CapabilityInput
+  tradeCrypto?: CapabilityInput
+  tradeStablecoin?: CapabilityInput
+  transferCrypto?: CapabilityInput
+  transferFiat?: CapabilityInput
+  transferStablecoin?: CapabilityInput
+}
+type PhysicalAddress = {
+  line1?: string
+  line2?: string
+  city?: string
+  state?: string
+  postCode?: string
+  countryCode?: string
+}
+type CustomerAddress = PhysicalAddress & {
+  line1?: unknown
+  line2?: unknown
+  city?: unknown
+  postCode?: unknown
+  countryCode?: 'US'
+  state?: unknown
+}
+type DateOfBirthLenient = { day?: string; month?: string; year?: string }
+type CountryCode = string
+type Email = string
+type PhoneNumber = string
+type IndividualInput = {
+  firstName?: string
+  lastName?: string
+  address?: CustomerAddress
+  ssnLast4?: string
+  dateOfBirth?: DateOfBirthLenient
+  fullSsn?: string
+  citizenship?: CountryCode
+  email?: Email
+  phoneNumber?: PhoneNumber
+  purposeOfAccount?:
+    | 'investing'
+    | 'long_term_investment'
+    | 'short_term_investment'
+    | 'trading'
+    | 'trading_on_coinbase'
+    | 'trading_on_other_exchanges'
+    | 'day_trading'
+    | 'arbitrage_trading'
+    | 'online_purchases'
+    | 'online_payments'
+    | 'payments_or_gifts'
+    | 'payments_to_friends'
+    | 'transfer_crypto'
+    | 'investing_on_other_exchanges'
+    | 'business'
+    | 'other'
+  sourceOfFunds?:
+    | 'salary'
+    | 'employment_business_income'
+    | 'investments'
+    | 'savings'
+    | 'pension'
+    | 'business_earnings'
+    | 'crypto_assets'
+    | 'inheritance'
+    | 'sale_of_assets'
+    | 'sale_of_company_shares_or_dividends'
+    | 'sale_of_property'
+    | 'sale_of_other_assets'
+    | 'credit_or_loan'
+    | 'government_benefits_or_credits'
+    | 'legal_settlement'
+    | 'family_or_third_party'
+    | 'lottery_or_gambling'
+    | 'crypto_mining'
+    | 'other'
+  employmentStatus?:
+    | 'employed_fulltime'
+    | 'employed_parttime'
+    | 'self_employed'
+    | 'employed_government_official'
+    | 'employed_company_officer_or_board_member'
+    | 'employed_crypto_related_business'
+    | 'personal_trader_or_angel_investor'
+    | 'crypto_miner'
+    | 'student'
+    | 'retired'
+    | 'homemaker'
+    | 'unemployed'
+    | 'dependent'
+  occupation?:
+    | 'agriculture'
+    | 'arts_and_media'
+    | 'casinos_and_gaming'
+    | 'construction'
+    | 'cryptocurrency'
+    | 'defense'
+    | 'education'
+    | 'energy_oil_and_gas'
+    | 'energy_other'
+    | 'entertainment'
+    | 'finance'
+    | 'financial_services_non_crypto'
+    | 'fintech_non_crypto_software_development'
+    | 'fintech_non_crypto_internet_only_financial_institution'
+    | 'fintech_non_crypto_other'
+    | 'food_and_hospitality'
+    | 'government'
+    | 'health_and_fitness'
+    | 'healthcare'
+    | 'healthcare_other'
+    | 'healthcare_pharmaceuticals'
+    | 'mining'
+    | 'mining_crypto'
+    | 'non_profit_and_charity'
+    | 'pharma_industry'
+    | 'politics'
+    | 'professional_services'
+    | 'property_and_construction_building_work'
+    | 'property_and_construction_commercial_and_management'
+    | 'property_and_construction_design'
+    | 'real_estate'
+    | 'retail_fashion'
+    | 'retail_food_and_beverage'
+    | 'retail_jewelry_and_antiques'
+    | 'retail_other'
+    | 'retail_pharmacy'
+    | 'technology'
+    | 'technology_and_it'
+    | 'transportation'
+    | 'all_other_industries_and_services'
+    | 'dependent_student_unemployed'
+    | 'other'
+  expectedVolume?:
+    | 'under_1k'
+    | '1k_to_10k'
+    | '10k_to_100k'
+    | '100k_to_250k'
+    | '250k_to_750k'
+    | '750k_to_1_5m'
+    | '1_5m_plus'
+}
 type ProjectId = string
-type TosAcceptance = { versionId: {}; language: string; acceptedAt: string }
+type TosVersionId = string
+type TosAcceptance = { versionId: TosVersionId; language: string; acceptedAt: string }
 type UsW9Attestation = {
   form: 'us_w9'
   edeliveryConsent: boolean
@@ -152,345 +302,53 @@ type UsW9Attestation = {
   isExemptBackupWithholding: boolean
 }
 type TaxAttestation = UsW9Attestation
-type CreateCustomerRequest = {
-  type?: {} | undefined
-  capabilities?:
-    | {
-        custodyCrypto?: { requested: boolean } | undefined
-        custodyFiat?: { requested: boolean } | undefined
-        custodyStablecoin?: { requested: boolean } | undefined
-        tradeCrypto?: { requested: boolean } | undefined
-        tradeStablecoin?: { requested: boolean } | undefined
-        transferCrypto?: { requested: boolean } | undefined
-        transferFiat?: { requested: boolean } | undefined
-        transferStablecoin?: { requested: boolean } | undefined
-      }
-    | undefined
-  individual?:
-    | {
-        firstName?: string | undefined
-        lastName?: string | undefined
-        address?:
-          | {
-              line1?: string | undefined
-              line2?: string | undefined
-              city?: string | undefined
-              state?: string | undefined
-              postCode?: string | undefined
-              countryCode?: 'US' | undefined
-            }
-          | undefined
-        ssnLast4?: string | undefined
-        dateOfBirth?:
-          | { day?: string | undefined; month?: string | undefined; year?: string | undefined }
-          | undefined
-        fullSsn?: string | undefined
-        citizenship?: {} | undefined
-        email?: {} | undefined
-        phoneNumber?: {} | undefined
-        purposeOfAccount?:
-          | 'investing'
-          | 'long_term_investment'
-          | 'short_term_investment'
-          | 'trading'
-          | 'trading_on_coinbase'
-          | 'trading_on_other_exchanges'
-          | 'day_trading'
-          | 'arbitrage_trading'
-          | 'online_purchases'
-          | 'online_payments'
-          | 'payments_or_gifts'
-          | 'payments_to_friends'
-          | 'transfer_crypto'
-          | 'investing_on_other_exchanges'
-          | 'business'
-          | 'other'
-          | undefined
-        sourceOfFunds?:
-          | 'salary'
-          | 'employment_business_income'
-          | 'investments'
-          | 'savings'
-          | 'pension'
-          | 'business_earnings'
-          | 'crypto_assets'
-          | 'inheritance'
-          | 'sale_of_assets'
-          | 'sale_of_company_shares_or_dividends'
-          | 'sale_of_property'
-          | 'sale_of_other_assets'
-          | 'credit_or_loan'
-          | 'government_benefits_or_credits'
-          | 'legal_settlement'
-          | 'family_or_third_party'
-          | 'lottery_or_gambling'
-          | 'crypto_mining'
-          | 'other'
-          | undefined
-        employmentStatus?:
-          | 'employed_fulltime'
-          | 'employed_parttime'
-          | 'self_employed'
-          | 'employed_government_official'
-          | 'employed_company_officer_or_board_member'
-          | 'employed_crypto_related_business'
-          | 'personal_trader_or_angel_investor'
-          | 'crypto_miner'
-          | 'student'
-          | 'retired'
-          | 'homemaker'
-          | 'unemployed'
-          | 'dependent'
-          | undefined
-        occupation?:
-          | 'agriculture'
-          | 'arts_and_media'
-          | 'casinos_and_gaming'
-          | 'construction'
-          | 'cryptocurrency'
-          | 'defense'
-          | 'education'
-          | 'energy_oil_and_gas'
-          | 'energy_other'
-          | 'entertainment'
-          | 'finance'
-          | 'financial_services_non_crypto'
-          | 'fintech_non_crypto_software_development'
-          | 'fintech_non_crypto_internet_only_financial_institution'
-          | 'fintech_non_crypto_other'
-          | 'food_and_hospitality'
-          | 'government'
-          | 'health_and_fitness'
-          | 'healthcare'
-          | 'healthcare_other'
-          | 'healthcare_pharmaceuticals'
-          | 'mining'
-          | 'mining_crypto'
-          | 'non_profit_and_charity'
-          | 'pharma_industry'
-          | 'politics'
-          | 'professional_services'
-          | 'property_and_construction_building_work'
-          | 'property_and_construction_commercial_and_management'
-          | 'property_and_construction_design'
-          | 'real_estate'
-          | 'retail_fashion'
-          | 'retail_food_and_beverage'
-          | 'retail_jewelry_and_antiques'
-          | 'retail_other'
-          | 'retail_pharmacy'
-          | 'technology'
-          | 'technology_and_it'
-          | 'transportation'
-          | 'all_other_industries_and_services'
-          | 'dependent_student_unemployed'
-          | 'other'
-          | undefined
-        expectedVolume?:
-          | 'under_1k'
-          | '1k_to_10k'
-          | '10k_to_100k'
-          | '100k_to_250k'
-          | '250k_to_750k'
-          | '750k_to_1_5m'
-          | '1_5m_plus'
-          | undefined
-      }
-    | undefined
-  projectIds?: ProjectId[] | undefined
-  tosAcceptances?: TosAcceptance[] | undefined
-  taxAttestations?: TaxAttestation[] | undefined
-  compliance?: Compliance | undefined
+type CustomerWriteBase = {
+  type?: CustomerType
+  capabilities?: CapabilitiesMapInput
+  individual?: IndividualInput
+  projectIds?: ProjectId[]
+  tosAcceptances?: TosAcceptance[]
+  taxAttestations?: TaxAttestation[]
+  compliance?: Compliance
 }
+type CreateCustomerRequest = CustomerWriteBase & { [key: string]: unknown }
 type CustomerId = string
-type CustomerType = 'individual'
-type Individual = {
-  firstName?: string | undefined
-  lastName?: string | undefined
-  email?: {} | undefined
+type CapabilityStatus = 'unrequested' | 'pending' | 'active' | 'inactive'
+type Capability = { requested: boolean; status: CapabilityStatus }
+type CapabilitiesMap = {
+  custodyCrypto?: Capability
+  custodyFiat?: Capability
+  custodyStablecoin?: Capability
+  tradeCrypto?: Capability
+  tradeStablecoin?: Capability
+  transferCrypto?: Capability
+  transferFiat?: Capability
+  transferStablecoin?: Capability
 }
-type Customer = {
-  customerId: CustomerId
-  type: CustomerType
-  capabilities: {
-    custodyCrypto?: { requested: boolean; status: {} } | undefined
-    custodyFiat?: { requested: boolean; status: {} } | undefined
-    custodyStablecoin?: { requested: boolean; status: {} } | undefined
-    tradeCrypto?: { requested: boolean; status: {} } | undefined
-    tradeStablecoin?: { requested: boolean; status: {} } | undefined
-    transferCrypto?: { requested: boolean; status: {} } | undefined
-    transferFiat?: { requested: boolean; status: {} } | undefined
-    transferStablecoin?: { requested: boolean; status: {} } | undefined
-  }
-  requirements: {}
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
-  individual?: Individual | undefined
-  projectIds?: ProjectId[] | undefined
-  tosAcceptances?: TosAcceptance[] | undefined
-}
-type CountryCode = string
 type RequirementStatus = 'due' | 'past_due' | 'pending' | 'rejected'
-type TermsOfService = { versionId: {}; deadline?: string | undefined; languages: string[]; url: {} }
+type TermsOfService = { versionId: TosVersionId; deadline?: string; languages: string[]; url: Url }
 type TaxForm = 'us_w9'
 type Requirement = {
   status: RequirementStatus
-  deadline?: string | undefined
-  impact?: CapabilityName[] | undefined
-  tosVersions?: TermsOfService[] | undefined
-  taxForms?: TaxForm[] | undefined
+  deadline?: string
+  impact?: CapabilityName[]
+  tosVersions?: TermsOfService[]
+  taxForms?: TaxForm[]
 }
-type RequirementsMap = { [x: string]: Requirement }
-type UpdateCustomerRequest = {
-  type?: {} | undefined
-  capabilities?:
-    | {
-        custodyCrypto?: { requested: boolean } | undefined
-        custodyFiat?: { requested: boolean } | undefined
-        custodyStablecoin?: { requested: boolean } | undefined
-        tradeCrypto?: { requested: boolean } | undefined
-        tradeStablecoin?: { requested: boolean } | undefined
-        transferCrypto?: { requested: boolean } | undefined
-        transferFiat?: { requested: boolean } | undefined
-        transferStablecoin?: { requested: boolean } | undefined
-      }
-    | undefined
-  individual?:
-    | {
-        firstName?: string | undefined
-        lastName?: string | undefined
-        address?:
-          | {
-              line1?: string | undefined
-              line2?: string | undefined
-              city?: string | undefined
-              state?: string | undefined
-              postCode?: string | undefined
-              countryCode?: 'US' | undefined
-            }
-          | undefined
-        ssnLast4?: string | undefined
-        dateOfBirth?:
-          | { day?: string | undefined; month?: string | undefined; year?: string | undefined }
-          | undefined
-        fullSsn?: string | undefined
-        citizenship?: {} | undefined
-        email?: {} | undefined
-        phoneNumber?: {} | undefined
-        purposeOfAccount?:
-          | 'investing'
-          | 'long_term_investment'
-          | 'short_term_investment'
-          | 'trading'
-          | 'trading_on_coinbase'
-          | 'trading_on_other_exchanges'
-          | 'day_trading'
-          | 'arbitrage_trading'
-          | 'online_purchases'
-          | 'online_payments'
-          | 'payments_or_gifts'
-          | 'payments_to_friends'
-          | 'transfer_crypto'
-          | 'investing_on_other_exchanges'
-          | 'business'
-          | 'other'
-          | undefined
-        sourceOfFunds?:
-          | 'salary'
-          | 'employment_business_income'
-          | 'investments'
-          | 'savings'
-          | 'pension'
-          | 'business_earnings'
-          | 'crypto_assets'
-          | 'inheritance'
-          | 'sale_of_assets'
-          | 'sale_of_company_shares_or_dividends'
-          | 'sale_of_property'
-          | 'sale_of_other_assets'
-          | 'credit_or_loan'
-          | 'government_benefits_or_credits'
-          | 'legal_settlement'
-          | 'family_or_third_party'
-          | 'lottery_or_gambling'
-          | 'crypto_mining'
-          | 'other'
-          | undefined
-        employmentStatus?:
-          | 'employed_fulltime'
-          | 'employed_parttime'
-          | 'self_employed'
-          | 'employed_government_official'
-          | 'employed_company_officer_or_board_member'
-          | 'employed_crypto_related_business'
-          | 'personal_trader_or_angel_investor'
-          | 'crypto_miner'
-          | 'student'
-          | 'retired'
-          | 'homemaker'
-          | 'unemployed'
-          | 'dependent'
-          | undefined
-        occupation?:
-          | 'agriculture'
-          | 'arts_and_media'
-          | 'casinos_and_gaming'
-          | 'construction'
-          | 'cryptocurrency'
-          | 'defense'
-          | 'education'
-          | 'energy_oil_and_gas'
-          | 'energy_other'
-          | 'entertainment'
-          | 'finance'
-          | 'financial_services_non_crypto'
-          | 'fintech_non_crypto_software_development'
-          | 'fintech_non_crypto_internet_only_financial_institution'
-          | 'fintech_non_crypto_other'
-          | 'food_and_hospitality'
-          | 'government'
-          | 'health_and_fitness'
-          | 'healthcare'
-          | 'healthcare_other'
-          | 'healthcare_pharmaceuticals'
-          | 'mining'
-          | 'mining_crypto'
-          | 'non_profit_and_charity'
-          | 'pharma_industry'
-          | 'politics'
-          | 'professional_services'
-          | 'property_and_construction_building_work'
-          | 'property_and_construction_commercial_and_management'
-          | 'property_and_construction_design'
-          | 'real_estate'
-          | 'retail_fashion'
-          | 'retail_food_and_beverage'
-          | 'retail_jewelry_and_antiques'
-          | 'retail_other'
-          | 'retail_pharmacy'
-          | 'technology'
-          | 'technology_and_it'
-          | 'transportation'
-          | 'all_other_industries_and_services'
-          | 'dependent_student_unemployed'
-          | 'other'
-          | undefined
-        expectedVolume?:
-          | 'under_1k'
-          | '1k_to_10k'
-          | '10k_to_100k'
-          | '100k_to_250k'
-          | '250k_to_750k'
-          | '750k_to_1_5m'
-          | '1_5m_plus'
-          | undefined
-      }
-    | undefined
-  projectIds?: ProjectId[] | undefined
-  tosAcceptances?: TosAcceptance[] | undefined
-  taxAttestations?: TaxAttestation[] | undefined
-  compliance?: Compliance | undefined
+type RequirementsMap = { [key: string]: Requirement }
+type Individual = { firstName?: string; lastName?: string; email?: Email }
+type Customer = {
+  customerId: CustomerId
+  type: CustomerType
+  capabilities: CapabilitiesMap
+  requirements: RequirementsMap
+  createdAt?: string
+  updatedAt?: string
+  individual?: Individual
+  projectIds?: ProjectId[]
+  tosAcceptances?: TosAcceptance[]
 }
+type UpdateCustomerRequest = CustomerWriteBase
 type DepositDestinationType = 'crypto' | 'fiat'
 type DepositDestinationStatus = 'active' | 'inactive' | 'pending'
 type DepositDestinationId = string
@@ -500,30 +358,34 @@ type PaymentNetwork =
   | 'solana'
   | 'arbitrum'
   | 'optimism'
+  | 'polygon'
   | 'monad'
   | 'sui'
   | 'avacchain'
   | 'tempo'
 type BlockchainAddress = string
-type DepositDestinationTargetAccount = { accountId?: {} | undefined; asset: {} }
-type DepositDestinationTargetOnchainAddress = {
-  address: {}
+type DepositDestinationCrypto = { network: PaymentNetwork; address: BlockchainAddress }
+type DepositDestinationTargetAccount = { accountId?: AccountId; asset: Asset }
+type DestinationTag = string
+type OnchainAddress = {
+  address: BlockchainAddress
   network: PaymentNetwork
-  destinationTag?: string | undefined
-  asset: {}
+  destinationTag?: DestinationTag
+  asset: Asset
 }
+type DepositDestinationTargetOnchainAddress = OnchainAddress
 type DepositDestinationTarget =
   | DepositDestinationTargetAccount
   | DepositDestinationTargetOnchainAddress
-type Metadata = { [x: string]: string }
+type Metadata = { [key: string]: string }
 type CryptoDepositDestination = {
   depositDestinationId: DepositDestinationId
   accountId: AccountId
   type: 'crypto'
-  crypto: { network: PaymentNetwork; address: BlockchainAddress }
-  target?: DepositDestinationTarget | undefined
+  crypto: DepositDestinationCrypto
+  target?: DepositDestinationTarget
   status: DepositDestinationStatus
-  metadata?: Metadata | undefined
+  metadata?: Metadata
   createdAt: string
   updatedAt: string
 }
@@ -536,8 +398,8 @@ type BankAccountUS = {
   beneficiaryName: string
   routingNumber: string
   accountNumber: FiatAccountNumber
-  bankAddress?: string | undefined
-  referenceCode?: string | undefined
+  bankAddress?: string
+  referenceCode?: string
   supportedRails: DepositDestinationPaymentRail[]
 }
 type DepositDestinationFiat = BankAccountUS
@@ -546,106 +408,93 @@ type FiatDepositDestination = {
   accountId: AccountId
   type: 'fiat'
   fiat: DepositDestinationFiat
-  target?: DepositDestinationTarget | undefined
+  target?: DepositDestinationTarget
   status: DepositDestinationStatus
-  metadata?: Metadata | undefined
+  metadata?: Metadata
   createdAt: string
   updatedAt: string
 }
 type DepositDestination = CryptoDepositDestination | FiatDepositDestination
-type CreateCryptoDepositDestinationRequest = {
+type CreateDepositDestinationRequestBase = {
   accountId: AccountId
-  type: 'crypto'
-  target?: DepositDestinationTarget | undefined
-  metadata?: Metadata | undefined
-  compliance?: Compliance | undefined
-  crypto: { network: PaymentNetwork }
+  type: DepositDestinationType
+  target?: DepositDestinationTarget
+  metadata?: Metadata
+  compliance?: Compliance
 }
-type CreateFiatDepositDestinationRequest = {
-  accountId: AccountId
-  type: 'fiat'
-  target?: DepositDestinationTarget | undefined
-  metadata?: Metadata | undefined
-  compliance?: Compliance | undefined
-  fiat: { currency: 'usd'; paymentRail?: {} | undefined }
+type CreateDepositDestinationCrypto = { network: PaymentNetwork }
+type CreateCryptoDepositDestinationRequest = CreateDepositDestinationRequestBase & {
+  type?: 'crypto'
+  crypto: CreateDepositDestinationCrypto
+}
+type CreateDepositDestinationFiat = { currency: 'usd'; paymentRail?: DepositDestinationPaymentRail }
+type CreateFiatDepositDestinationRequest = CreateDepositDestinationRequestBase & {
+  type?: 'fiat'
+  fiat: CreateDepositDestinationFiat
 }
 type CreateDepositDestinationRequest =
   | CreateCryptoDepositDestinationRequest
   | CreateFiatDepositDestinationRequest
-type TransfersAccount = { accountId: {}; asset: {} }
+type TransfersAccount = { accountId: AccountId; asset: Asset }
 type CreateTransferSource = TransfersAccount
-type PaymentMethod = { paymentMethodId: {}; asset: {} }
-type OnchainAddress = {
-  address: {}
-  network: PaymentNetwork
-  destinationTag?: string | undefined
-  asset: {}
-}
-type EmailInstrument = { email: {}; asset: {} }
+type PaymentMethodId = string
+type PaymentMethod = { paymentMethodId: PaymentMethodId; asset: Asset }
+type EmailAddress = { email: Email }
+type EmailInstrument = EmailAddress & { asset: Asset }
 type TransferTarget = TransfersAccount | PaymentMethod | OnchainAddress | EmailInstrument
+type PositiveDecimal = string
 type IsIntermediary = boolean
-type PhysicalAddress = {
-  line1?: string | undefined
-  line2?: string | undefined
-  city?: string | undefined
-  state?: string | undefined
-  postCode?: string | undefined
-  countryCode?: string | undefined
+type FinancialServiceProviderIdentifier = { type: 'registry_id' | 'lei'; value: string }
+type FinancialServiceProvider = {
+  name?: string
+  identifier?: FinancialServiceProviderIdentifier
+  address?: PhysicalAddress
 }
-type TravelRuleOriginator = {
-  name?: string | undefined
-  address?: PhysicalAddress | undefined
-  financialInstitution?: string | undefined
-  virtualAssetServiceProvider?:
-    | {
-        identifier?: string | undefined
-        name?: string | undefined
-        address?: PhysicalAddress | undefined
-      }
-    | undefined
-  personalId?: string | undefined
-  dateOfBirth?:
-    | { day?: string | undefined; month?: string | undefined; year?: string | undefined }
-    | undefined
+type TravelRuleParty = {
+  name?: string
+  address?: PhysicalAddress
+  financialInstitution?: string
+  financialServiceProvider?: FinancialServiceProvider
 }
-type TravelRuleBeneficiary = {
-  name?: string | undefined
-  address?: PhysicalAddress | undefined
-  financialInstitution?: string | undefined
-  walletType?: 'custodial' | 'self_custody' | undefined
+type DateOfBirth = { day?: string; month?: string; year?: string }
+type TravelRuleOriginator = TravelRuleParty & {
+  accountNumber?: string
+  virtualAssetServiceProvider?: { identifier?: string; name?: string; address?: PhysicalAddress }
+  personalId?: string
+  dateOfBirth?: DateOfBirth
+}
+type TravelRuleBeneficiary = TravelRuleParty & { walletType?: 'custodial' | 'self_custody' }
+type TravelRule = {
+  isSelf?: boolean
+  isIntermediary?: IsIntermediary
+  attestVerifiedWalletOwnership?: boolean
+  originator?: TravelRuleOriginator
+  beneficiary?: TravelRuleBeneficiary
 }
 type TransferRequest = {
   source: CreateTransferSource
   target: TransferTarget
-  amount: {}
-  asset: {}
-  amountType?: 'target' | 'source' | undefined
-  validateOnly?: boolean | undefined
+  amount: PositiveDecimal
+  asset: Asset
+  amountType?: 'target' | 'source'
+  validateOnly?: boolean
   execute: boolean
-  metadata?: Metadata | undefined
-  travelRule?:
-    | {
-        isSelf?: boolean | undefined
-        isIntermediary?: IsIntermediary | undefined
-        attestVerifiedWalletOwnership?: boolean | undefined
-        originator?: TravelRuleOriginator | undefined
-        beneficiary?: TravelRuleBeneficiary | undefined
-      }
-    | undefined
+  metadata?: Metadata
+  travelRule?: TravelRule
 }
 type TransferStatus = 'quoted' | 'processing' | 'completed' | 'failed'
 type AchDepositSource = {
-  currency: {}
+  currency: Asset
   companyName: string
   companyEntryDescription: string
-  individualIdentificationNumber?: string | undefined
+  individualIdentificationNumber?: string
 }
 type FedwireDepositSource = {
-  currency: {}
+  currency: Asset
   omad: string
   accountNumber: string
   originatorName: string
-  originatorToBeneficiary?: string[] | undefined
+  originatorToBeneficiary?: string[]
 }
 type TransferSource =
   | TransfersAccount
@@ -653,210 +502,119 @@ type TransferSource =
   | OnchainAddress
   | AchDepositSource
   | FedwireDepositSource
-type TransferExchangeRate = { sourceAsset: {}; targetAsset: {}; rate: string }
-type TransferFee = { type: 'bank' | 'conversion' | 'network' | 'other'; amount: string; asset: {} }
+type TransferExchangeRate = { sourceAsset: Asset; targetAsset: Asset; rate: string }
+type TransferFee = {
+  type: 'bank' | 'conversion' | 'network' | 'other'
+  amount: string
+  asset: Asset
+}
 type TransferFees = TransferFee[]
 type TransferEstimate = {
-  exchangeRate?: TransferExchangeRate | undefined
-  targetAmount?: string | undefined
-  targetAsset?: {} | undefined
-  fees?: TransferFees | undefined
+  exchangeRate?: TransferExchangeRate
+  targetAmount?: string
+  targetAsset?: Asset
+  fees?: TransferFees
   estimatedAt: string
+}
+type TransferFailureCode =
+  | 'risk_review_rejected'
+  | 'insufficient_balance'
+  | 'quote_validation_failed'
+  | 'validation_failed'
+  | 'timeout'
+  | 'reversed'
+  | 'provider_error'
+  | 'internal_error'
+  | 'capability_rejected'
+  | 'generic_failure'
+type TransferFailureDetails = {
+  failureCode: TransferFailureCode
+  failureMessage: string
+  failureLink: Url
 }
 type DepositDestinationReference = { id: DepositDestinationId }
 type TravelRuleStatus = 'incomplete' | 'completed'
 type TransferDetails = {
-  depositDestination?: DepositDestinationReference | undefined
-  onchainTransactions?: { transactionHash: string; network: PaymentNetwork }[] | undefined
-  travelRule?:
-    | { status?: TravelRuleStatus | undefined; statusMessage?: string | undefined }
-    | undefined
+  depositDestination?: DepositDestinationReference
+  onchainTransactions?: { transactionHash: string; network: PaymentNetwork }[]
+  travelRule?: { status?: TravelRuleStatus; statusMessage?: string }
 }
 type Transfer = {
-  transferId?: string | undefined
-  status?: TransferStatus | undefined
+  transferId?: string
+  status?: TransferStatus
   source: TransferSource
   target: TransferTarget
-  sourceAmount?: string | undefined
-  sourceAsset?: {} | undefined
-  targetAmount?: string | undefined
-  targetAsset?: {} | undefined
-  exchangeRate?: TransferExchangeRate | undefined
-  fees?: TransferFees | undefined
-  estimate?: TransferEstimate | undefined
-  completedAt?: string | undefined
-  failureReason?: string | undefined
-  expiresAt?: string | undefined
-  executedAt?: string | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
-  metadata?: Metadata | undefined
-  details?: TransferDetails | undefined
+  sourceAmount?: string
+  sourceAsset?: Asset
+  targetAmount?: string
+  targetAsset?: Asset
+  exchangeRate?: TransferExchangeRate
+  fees?: TransferFees
+  estimate?: TransferEstimate
+  completedAt?: string
+  failureReason?: string
+  failureDetails?: TransferFailureDetails
+  expiresAt?: string
+  executedAt?: string
+  createdAt?: string
+  updatedAt?: string
+  metadata?: Metadata
+  details?: TransferDetails
 }
-type Email = string
-type DepositTravelRuleVasp = { identifier?: string | undefined; name?: string | undefined }
+type DepositTravelRuleVasp = { identifier?: string; name?: string }
+type DepositTravelRuleOriginator = {
+  accountNumber?: string
+  name?: string
+  address?: PhysicalAddress
+  financialInstitution?: string
+  virtualAssetServiceProvider?: DepositTravelRuleVasp
+  financialServiceProvider?: FinancialServiceProvider
+  personalId?: string
+  dateOfBirth?: DateOfBirth
+  walletType?: 'custodial' | 'self_custody'
+}
+type DepositTravelRuleBeneficiary = { name?: string }
 type DepositTravelRuleRequest = {
-  isSelf?: boolean | undefined
-  isIntermediary?: IsIntermediary | undefined
-  attestVerifiedWalletOwnership?: boolean | undefined
-  originator?:
-    | {
-        name?: string | undefined
-        address?: PhysicalAddress | undefined
-        financialInstitution?: string | undefined
-        virtualAssetServiceProvider?: DepositTravelRuleVasp | undefined
-        personalId?: string | undefined
-        dateOfBirth?:
-          | { day?: string | undefined; month?: string | undefined; year?: string | undefined }
-          | undefined
-        walletType?: 'custodial' | 'self_custody' | undefined
-      }
-    | undefined
-  beneficiary?: { name?: string | undefined } | undefined
+  isSelf?: boolean
+  isIntermediary?: IsIntermediary
+  attestVerifiedWalletOwnership?: boolean
+  originator?: DepositTravelRuleOriginator
+  beneficiary?: DepositTravelRuleBeneficiary
 }
 type DepositTravelRuleResponse = {
   status: TravelRuleStatus
-  missingFields?: string[] | undefined
-  reason?: string | undefined
+  missingFields?: string[]
+  reason?: string
 }
+type PaymentTargetNetwork = 'base' | 'base-sepolia'
+type PaymentTargetWallet = { address: BlockchainAddress; network?: PaymentTargetNetwork }
+type PaymentSessionTarget = PaymentTargetWallet | TransfersAccount
 type PaymentExpiries = {
-  authorizationExpiresAt?: string | undefined
-  captureExpiresAt?: string | undefined
-  refundExpiresAt?: string | undefined
+  authorizationExpiresAt?: string
+  captureExpiresAt?: string
+  refundExpiresAt?: string
 }
-type PaymentRedirect = { failureUrl?: {} | undefined; successUrl?: {} | undefined }
+type PaymentRedirect = { failureUrl?: Url; successUrl?: Url }
 type CustomerDisplay = {
-  merchantName?: string | undefined
-  displayAmount?: { amount: string; currency: string } | undefined
-  orderCode?: string | undefined
+  merchantName?: string
+  displayAmount?: { amount: string; currency: string }
+  orderCode?: string
 }
+type Person = { name?: string; address?: PhysicalAddress }
+type PaymentSessionCompliance = Compliance & { buyer?: Person }
 type CreatePaymentSessionRequest = {
   amount: string
-  asset: {}
-  target: {}
-  expiries?: PaymentExpiries | undefined
-  redirect?: PaymentRedirect | undefined
-  autoCapture?: boolean | undefined
-  externalReferenceId?: string | undefined
-  customerDisplay?: CustomerDisplay | undefined
-  metadata?: Metadata | undefined
-  compliance?:
-    | {
-        requesterIpAddress?: string | undefined
-        buyer?:
-          | {
-              name?: string | undefined
-              address?:
-                | {
-                    line1?: string | undefined
-                    line2?: string | undefined
-                    city?: string | undefined
-                    state?: string | undefined
-                    postCode?: string | undefined
-                    countryCode?: string | undefined
-                  }
-                | undefined
-            }
-          | undefined
-      }
-    | undefined
-}
-type PaymentSessionBalances = {
-  capturable?: string | undefined
-  captured?: string | undefined
-  refundable?: string | undefined
-  refunded?: string | undefined
-}
-type PaymentError = {
-  code?: string | undefined
-  message?: string | undefined
-  occurredAt?: string | undefined
-}
-type OnchainTransaction = { transactionHash: string; network: {} }
-type Authorization = {
-  authorizationId?: {} | undefined
-  paymentSessionId?: {} | undefined
-  status?: {} | undefined
-  amount?: string | undefined
-  error?: PaymentError | undefined
-  message?: string | undefined
-  metadata?: Metadata | undefined
-  externalReferenceId?: {} | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
-  source?: {} | undefined
-  onchainTransactions?: OnchainTransaction[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
-}
-type Capture = {
-  captureId?: {} | undefined
-  paymentSessionId?: {} | undefined
-  status?: {} | undefined
-  amount?: string | undefined
-  finalCapture: boolean
-  error?: PaymentError | undefined
-  metadata?: Metadata | undefined
-  externalReferenceId?: {} | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
-  onchainTransactions?: OnchainTransaction[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
-}
-type Void = {
-  voidId?: {} | undefined
-  paymentSessionId?: {} | undefined
-  status?: {} | undefined
-  amount?: string | undefined
-  error?: PaymentError | undefined
-  metadata?: Metadata | undefined
-  externalReferenceId?: {} | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
-  onchainTransactions?: OnchainTransaction[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
-}
-type Refund = {
-  refundId?: {} | undefined
-  paymentSessionId?: {} | undefined
-  source?: {} | undefined
-  status?: {} | undefined
-  amount?: string | undefined
-  reason?: string | undefined
-  error?: PaymentError | undefined
-  metadata?: Metadata | undefined
-  externalReferenceId?: {} | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
-  onchainTransactions?: OnchainTransaction[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
-}
-type PaymentSession = {
-  paymentSessionId?: {} | undefined
-  entityId?: string | undefined
-  amount?: string | undefined
-  asset?: {} | undefined
-  target?: {} | undefined
-  autoCapture?: boolean | undefined
-  expiries?: PaymentExpiries | undefined
-  source?: {} | undefined
-  status?: {} | undefined
-  balances?: PaymentSessionBalances | undefined
-  authorizations?: Authorization[] | undefined
-  captures?: Capture[] | undefined
-  voids?: Void[] | undefined
-  refunds?: Refund[] | undefined
-  url?: {} | undefined
-  x402Url?: {} | undefined
-  redirect?: PaymentRedirect | undefined
-  customerDisplay?: CustomerDisplay | undefined
-  metadata?: Metadata | undefined
-  externalReferenceId?: string | undefined
-  cancellationReason?: string | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  asset: Asset
+  target: PaymentSessionTarget
+  expiries?: PaymentExpiries
+  redirect?: PaymentRedirect
+  autoCapture?: boolean
+  externalReferenceId?: string
+  customerDisplay?: CustomerDisplay
+  metadata?: Metadata
+  compliance?: PaymentSessionCompliance
 }
 type PaymentSessionId = string
-type CancelPaymentSessionRequest = { cancellationReason?: string | undefined }
 type PaymentSourceNetwork =
   | 'arbitrum'
   | 'arbitrum-sepolia'
@@ -871,34 +629,146 @@ type PaymentSourceNetwork =
   | 'polygon-amoy'
   | 'solana'
   | 'solana-devnet'
+type PaymentSourceWallet = {
+  address: BlockchainAddress
+  network?: PaymentSourceNetwork
+  asset?: Asset
+}
+type PaymentSourceCoinbase = { coinbaseUserId: string }
+type PaymentSessionSource = PaymentSourceWallet | PaymentSourceCoinbase
+type PaymentSessionStatus =
+  | 'created'
+  | 'canceled'
+  | 'authorization_pending'
+  | 'authorization_succeeded'
+  | 'authorization_failed'
+  | 'capture_pending'
+  | 'capture_succeeded'
+  | 'capture_failed'
+  | 'void_pending'
+  | 'void_succeeded'
+  | 'void_failed'
+  | 'refund_pending'
+  | 'refund_succeeded'
+  | 'refund_failed'
+type PaymentSessionBalances = {
+  capturable?: string
+  captured?: string
+  refundable?: string
+  refunded?: string
+}
+type AuthorizationId = string
+type PaymentActionStatus = 'pending' | 'succeeded' | 'failed'
+type PaymentError = { code?: string; message?: string; occurredAt?: string }
+type ExternalReferenceId = string
+type CustomerReferenceCode = string
+type OperationCustomerDisplay = { referenceCode?: CustomerReferenceCode }
+type OnchainTransaction = { transactionHash: string; network: PaymentSourceNetwork }
+type Authorization = {
+  authorizationId?: AuthorizationId
+  paymentSessionId?: PaymentSessionId
+  status?: PaymentActionStatus
+  amount?: string
+  error?: PaymentError
+  message?: string
+  metadata?: Metadata
+  externalReferenceId?: ExternalReferenceId
+  customerDisplay?: OperationCustomerDisplay
+  source?: PaymentSessionSource
+  onchainTransactions?: OnchainTransaction[]
+  createdAt?: string
+  updatedAt?: string
+}
+type CaptureId = string
+type Capture = {
+  captureId?: CaptureId
+  paymentSessionId?: PaymentSessionId
+  status?: PaymentActionStatus
+  amount?: string
+  finalCapture: boolean
+  error?: PaymentError
+  metadata?: Metadata
+  externalReferenceId?: ExternalReferenceId
+  customerDisplay?: OperationCustomerDisplay
+  onchainTransactions?: OnchainTransaction[]
+  createdAt?: string
+  updatedAt?: string
+}
+type VoidId = string
+type Void = {
+  voidId?: VoidId
+  paymentSessionId?: PaymentSessionId
+  status?: PaymentActionStatus
+  amount?: string
+  error?: PaymentError
+  metadata?: Metadata
+  externalReferenceId?: ExternalReferenceId
+  customerDisplay?: OperationCustomerDisplay
+  onchainTransactions?: OnchainTransaction[]
+  createdAt?: string
+  updatedAt?: string
+}
+type RefundId = string
+type RefundWallet = { address: BlockchainAddress }
+type RefundCoinbase = { coinbaseUserId: string; asset: Asset }
+type RefundSource = TransfersAccount | RefundWallet | RefundCoinbase
+type Refund = {
+  refundId?: RefundId
+  paymentSessionId?: PaymentSessionId
+  source?: RefundSource
+  status?: PaymentActionStatus
+  amount?: string
+  reason?: string
+  error?: PaymentError
+  metadata?: Metadata
+  externalReferenceId?: ExternalReferenceId
+  customerDisplay?: OperationCustomerDisplay
+  onchainTransactions?: OnchainTransaction[]
+  createdAt?: string
+  updatedAt?: string
+}
+type PaymentSession = {
+  paymentSessionId?: PaymentSessionId
+  entityId?: string
+  amount?: string
+  asset?: Asset
+  target?: PaymentSessionTarget
+  autoCapture?: boolean
+  expiries?: PaymentExpiries
+  source?: PaymentSessionSource
+  status?: PaymentSessionStatus
+  balances?: PaymentSessionBalances
+  authorizations?: Authorization[]
+  captures?: Capture[]
+  voids?: Void[]
+  refunds?: Refund[]
+  url?: Url
+  x402Url?: Url
+  redirect?: PaymentRedirect
+  customerDisplay?: CustomerDisplay
+  metadata?: Metadata
+  externalReferenceId?: string
+  cancellationReason?: string
+  createdAt?: string
+  updatedAt?: string
+}
+type CancelPaymentSessionRequest = { cancellationReason?: string }
 type EIP712Domain = {
-  name?: string | undefined
-  version?: string | undefined
-  chainId?: bigint | undefined
-  verifyingContract?: string | undefined
-  salt?: string | undefined
+  name?: string
+  version?: string
+  chainId?: bigint
+  verifyingContract?: string
+  salt?: string
 }
-type EIP712Types = { [x: string]: unknown }
-type EIP3009Payload = {
-  payloadId: string
-  type: 'eip3009'
-  data: {
-    domain: EIP712Domain
-    types: EIP712Types
-    primaryType: string
-    message: { [x: string]: unknown }
-  }
+type EIP712Types = { [key: string]: unknown }
+type EIP712Message = {
+  domain: EIP712Domain
+  types: EIP712Types
+  primaryType: string
+  message: { [key: string]: unknown }
 }
-type Permit2Payload = {
-  payloadId: string
-  type: 'permit2'
-  data: {
-    domain: EIP712Domain
-    types: EIP712Types
-    primaryType: string
-    message: { [x: string]: unknown }
-  }
-}
+type EIP3009Payload = { payloadId: string; type: 'eip3009'; data: EIP712Message }
+type Permit2Payload = { payloadId: string; type: 'permit2'; data: EIP712Message }
 type Erc20ApprovalPayload = {
   payloadId: string
   type: 'erc20_approval'
@@ -907,21 +777,12 @@ type Erc20ApprovalPayload = {
     to: string
     data: string
     value: string
-    gas?: string | undefined
-    maxFeePerGas?: string | undefined
-    maxPriorityFeePerGas?: string | undefined
+    gas?: string
+    maxFeePerGas?: string
+    maxPriorityFeePerGas?: string
   }
 }
-type SpendPermissionPayload = {
-  payloadId: string
-  type: 'spend_permission'
-  data: {
-    domain: EIP712Domain
-    types: EIP712Types
-    primaryType: string
-    message: { [x: string]: unknown }
-  }
-}
+type SpendPermissionPayload = { payloadId: string; type: 'spend_permission'; data: EIP712Message }
 type OnchainSignaturePayload =
   | EIP3009Payload
   | Permit2Payload
@@ -929,111 +790,87 @@ type OnchainSignaturePayload =
   | SpendPermissionPayload
 type WalletAuthorizationOption = {
   optionId: string
-  source: { address: {}; network?: {} | undefined; asset?: {} | undefined }
+  source: PaymentSourceWallet
   amount: string
-  asset: {}
-  network: {}
+  asset: Asset
+  network: PaymentSourceNetwork
   payloads: OnchainSignaturePayload[]
 }
 type WalletAuthorizationFundsRequirement = {
-  asset: {}
-  network: {}
+  asset: Asset
+  network: PaymentSourceNetwork
   currentBalance: string
   requiredBalance: string
 }
 type IneligibleWalletAuthorizationAddress = {
-  address: {}
-  code: 'insufficient_funds' | 'superseded_by_preferred_option'
+  address: BlockchainAddress
+  code: 'insufficient_funds' | 'superseded_by_preferred_option' | 'option_unavailable'
   message: string
-  fundsRequired?: WalletAuthorizationFundsRequirement[] | undefined
+  fundsRequired?: WalletAuthorizationFundsRequirement[]
 }
 type WalletAuthorizationOptionsResponse = {
   options: WalletAuthorizationOption[]
   ineligibleAddresses: IneligibleWalletAuthorizationAddress[]
 }
-type OnchainSignedPayload = { payloadId?: string | undefined; signature?: string | undefined }
+type OnchainSignedPayload = { payloadId?: string; signature?: string }
 type WalletAuthorizationRequest = {
   optionId: string
   signedPayloads: OnchainSignedPayload[]
-  metadata?: Metadata | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
-  externalReferenceId?: {} | undefined
+  metadata?: Metadata
+  customerDisplay?: OperationCustomerDisplay
+  externalReferenceId?: ExternalReferenceId
 }
 type CoinbaseAuthorizationRequest = {
-  metadata?: Metadata | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
-  externalReferenceId?: {} | undefined
+  metadata?: Metadata
+  customerDisplay?: OperationCustomerDisplay
+  externalReferenceId?: ExternalReferenceId
 }
+type MandateId = string
 type MandateAuthorizationRequest = {
-  mandateId: {}
-  metadata?: Metadata | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
-  externalReferenceId?: {} | undefined
+  mandateId: MandateId
+  metadata?: Metadata
+  customerDisplay?: OperationCustomerDisplay
+  externalReferenceId?: ExternalReferenceId
 }
-type AuthorizationId = string
 type CreateCaptureRequest = {
-  amount?: string | undefined
+  amount?: string
   finalCapture: boolean
-  metadata?: Metadata | undefined
-  externalReferenceId?: {} | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
+  metadata?: Metadata
+  externalReferenceId?: ExternalReferenceId
+  customerDisplay?: OperationCustomerDisplay
 }
-type CaptureId = string
 type CreateVoidRequest = {
-  metadata?: Metadata | undefined
-  externalReferenceId?: {} | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
+  metadata?: Metadata
+  externalReferenceId?: ExternalReferenceId
+  customerDisplay?: OperationCustomerDisplay
 }
-type VoidId = string
 type CreateRefundRequest = {
-  source: {}
-  amount?: string | undefined
-  reason?: string | undefined
-  metadata?: Metadata | undefined
-  externalReferenceId?: {} | undefined
-  customerDisplay?: { referenceCode?: {} | undefined } | undefined
+  source: RefundSource
+  amount?: string
+  reason?: string
+  metadata?: Metadata
+  externalReferenceId?: ExternalReferenceId
+  customerDisplay?: OperationCustomerDisplay
 }
-type RefundId = string
 type MandatePolicyPeriod = 'day' | 'week' | 'month' | 'year'
-type MandateCustomerDisplay = { merchantName?: string | undefined }
+type MandatePolicyPeriodCap = { amount: string; period: MandatePolicyPeriod }
+type MandatePolicy = {
+  maxPerAuthorization?: string
+  maxPerPeriod?: MandatePolicyPeriodCap
+  minSetupBalance?: string
+}
+type MandateCustomerDisplay = { merchantName?: string }
 type CreateMandateRequest = {
-  asset: {}
-  policy?:
-    | {
-        maxPerAuthorization?: string | undefined
-        maxPerPeriod?: { amount: string; period: MandatePolicyPeriod } | undefined
-        minSetupBalance?: string | undefined
-      }
-    | undefined
-  expiresAt?: string | undefined
-  approvalRedirect?: { failureUrl?: {} | undefined; successUrl?: {} | undefined } | undefined
-  revocationRedirect?: { failureUrl?: {} | undefined; successUrl?: {} | undefined } | undefined
-  customerDisplay?: MandateCustomerDisplay | undefined
-  metadata?: Metadata | undefined
+  asset: Asset
+  policy?: MandatePolicy
+  expiresAt?: string
+  approvalRedirect?: PaymentRedirect
+  revocationRedirect?: PaymentRedirect
+  customerDisplay?: MandateCustomerDisplay
+  metadata?: Metadata
 }
-type Mandate = {
-  mandateId: {}
-  asset: {}
-  source?: {} | undefined
-  policy: {
-    maxPerAuthorization?: string | undefined
-    maxPerPeriod?: { amount: string; period: MandatePolicyPeriod } | undefined
-    minSetupBalance?: string | undefined
-  }
-  status: {}
-  expiresAt?: string | undefined
-  url?: {} | undefined
-  revocationUrl?: {} | undefined
-  approvalRedirect?: { failureUrl?: {} | undefined; successUrl?: {} | undefined } | undefined
-  revocationRedirect?: { failureUrl?: {} | undefined; successUrl?: {} | undefined } | undefined
-  customerDisplay?: MandateCustomerDisplay | undefined
-  approvedAt?: string | undefined
-  canceledAt?: string | undefined
-  revokedAt?: string | undefined
-  metadata?: Metadata | undefined
-  createdAt: string
-  updatedAt: string
-}
+type MandateSourceWallet = PaymentSourceWallet
+type MandateSource = MandateSourceWallet
 type MandateStatus =
   | 'created'
   | 'approval_pending'
@@ -1043,47 +880,46 @@ type MandateStatus =
   | 'revocation_succeeded'
   | 'revocation_failed'
   | 'canceled'
-type MandateId = string
-type CancelMandateRequest = { reason?: string | undefined }
-type Revocation = {
-  revocationId: {}
-  mandateId: {}
-  status: {}
-  onchainTransactions?: OnchainTransaction[] | undefined
-  error?:
-    | { code?: string | undefined; message?: string | undefined; occurredAt?: string | undefined }
-    | undefined
-  metadata?: Metadata | undefined
+type Mandate = {
+  mandateId: MandateId
+  asset: Asset
+  source?: MandateSource
+  policy: MandatePolicy
+  status: MandateStatus
+  expiresAt?: string
+  url?: Url
+  revocationUrl?: Url
+  approvalRedirect?: PaymentRedirect
+  revocationRedirect?: PaymentRedirect
+  customerDisplay?: MandateCustomerDisplay
+  approvedAt?: string
+  canceledAt?: string
+  revokedAt?: string
+  metadata?: Metadata
   createdAt: string
   updatedAt: string
 }
+type CancelMandateRequest = { reason?: string }
 type RevocationId = string
+type RevocationStatus = 'pending' | 'succeeded' | 'failed'
+type Revocation = {
+  revocationId: RevocationId
+  mandateId: MandateId
+  status: RevocationStatus
+  onchainTransactions?: OnchainTransaction[]
+  error?: PaymentError
+  metadata?: Metadata
+  createdAt: string
+  updatedAt: string
+}
 type WalletRevocationRequest = {
   optionId: string
   signedPayloads: OnchainSignedPayload[]
-  reason?: string | undefined
-  metadata?: Metadata | undefined
+  reason?: string
+  metadata?: Metadata
 }
-type EIP2612Payload = {
-  payloadId: string
-  type: 'eip2612'
-  data: {
-    domain: EIP712Domain
-    types: EIP712Types
-    primaryType: string
-    message: { [x: string]: unknown }
-  }
-}
-type Permit2AllowancePayload = {
-  payloadId: string
-  type: 'permit2'
-  data: {
-    domain: EIP712Domain
-    types: EIP712Types
-    primaryType: string
-    message: { [x: string]: unknown }
-  }
-}
+type EIP2612Payload = { payloadId: string; type: 'eip2612'; data: EIP712Message }
+type Permit2AllowancePayload = { payloadId: string; type: 'permit2'; data: EIP712Message }
 type SolanaSubscriptionPayloadData = { transaction: string }
 type SolanaSubscriptionPayload = {
   payloadId: string
@@ -1097,27 +933,26 @@ type RevocationPayload =
   | SolanaSubscriptionPayload
 type WalletMandateRevocationOption = {
   optionId: string
-  source: { address: {}; network?: {} | undefined; asset?: {} | undefined }
+  source: MandateSourceWallet
   payloads: RevocationPayload[]
 }
 type WalletMandateRevocationOptionsResponse = { options: WalletMandateRevocationOption[] }
+type ApprovalId = string
+type ApprovalStatus = 'pending' | 'succeeded' | 'failed'
 type Approval = {
-  approvalId: {}
-  status: {}
-  source?: {} | undefined
-  onchainTransactions?: OnchainTransaction[] | undefined
-  error?:
-    | { code?: string | undefined; message?: string | undefined; occurredAt?: string | undefined }
-    | undefined
-  metadata?: Metadata | undefined
+  approvalId: ApprovalId
+  status: ApprovalStatus
+  source?: MandateSource
+  onchainTransactions?: OnchainTransaction[]
+  error?: PaymentError
+  metadata?: Metadata
   createdAt: string
   updatedAt: string
 }
-type ApprovalId = string
 type WalletApprovalRequest = {
   optionId: string
   signedPayloads: OnchainSignedPayload[]
-  metadata?: Metadata | undefined
+  metadata?: Metadata
 }
 type ApprovalPayload =
   | EIP2612Payload
@@ -1126,121 +961,114 @@ type ApprovalPayload =
   | SolanaSubscriptionPayload
 type WalletMandateApprovalOption = {
   optionId: string
-  source: { address: {}; network?: {} | undefined; asset?: {} | undefined }
+  source: MandateSourceWallet
   payloads: ApprovalPayload[]
 }
 type WalletMandateApprovalFundsRequirement = {
-  asset: {}
-  network: {}
+  asset: Asset
+  network: PaymentSourceNetwork
   currentBalance: string
   requiredBalance: string
 }
 type IneligibleWalletMandateApprovalAddresses = {
-  address: {}
+  address: BlockchainAddress
   code: 'insufficient_funds' | 'superseded_by_preferred_option'
   message: string
-  fundsRequired?: WalletMandateApprovalFundsRequirement[] | undefined
+  fundsRequired?: WalletMandateApprovalFundsRequirement[]
 }
 type WalletMandateApprovalOptionsResponse = {
   options: WalletMandateApprovalOption[]
   ineligibleAddresses: IneligibleWalletMandateApprovalAddresses[]
 }
-type TopUpCustomerDisplayInput = { merchantName?: string | undefined }
+type TopUpLinkAmount = PositiveDecimal & string
+type TopUpLinkAsset = Asset & 'usdc'
+type HttpsUrl = string
+type TopUpCustomerDisplayInput = { merchantName?: string }
 type CreateTopUpLinkRequest = {
-  topUpAmount: {}
-  orderTotalAmount?: {} | undefined
-  asset: {}
-  redirectUrl?: {} | undefined
-  customerDisplay?: TopUpCustomerDisplayInput | undefined
+  topUpAmount: TopUpLinkAmount
+  orderTotalAmount?: TopUpLinkAmount
+  asset: TopUpLinkAsset
+  redirectUrl?: HttpsUrl
+  customerDisplay?: TopUpCustomerDisplayInput
 }
 type TopUpLinkId = string
 type TopUpCustomerDisplay = { merchantName: string }
 type TopUpLink = {
   topUpLinkId: TopUpLinkId
-  topUpAmount: {}
-  asset: {}
-  orderTotalAmount?: {} | undefined
-  redirectUrl?: {} | undefined
+  topUpAmount: TopUpLinkAmount
+  asset: TopUpLinkAsset
+  orderTotalAmount?: TopUpLinkAmount
+  redirectUrl?: HttpsUrl
   customerDisplay: TopUpCustomerDisplay
-  topUpUrl: {}
+  topUpUrl: HttpsUrl
   expiresAt: string
   createdAt: string
 }
+type DisbursementSource = TransfersAccount
+type DisbursementCoinbaseTarget = { coinbaseUserId: string }
+type Network =
+  | 'base'
+  | 'ethereum'
+  | 'solana'
+  | 'aptos'
+  | 'arbitrum'
+  | 'arbitrum-sepolia'
+  | 'optimism'
+  | 'polygon'
+  | 'world'
+  | 'world-sepolia'
+type DisbursementWalletTarget = { address: BlockchainAddress; network: Network }
+type DisbursementTarget = DisbursementCoinbaseTarget | DisbursementWalletTarget
+type DisbursementCompliance = Compliance & { recipient?: Person }
 type CreateDisbursementRequest = {
-  source: {}
-  target: {}
+  source: DisbursementSource
+  target: DisbursementTarget
   amount: string
-  asset: {}
-  reason?: string | undefined
-  externalReferenceId?: string | undefined
-  customerDisplay?:
-    | { referenceCode?: {} | undefined; merchantName?: string | undefined }
-    | undefined
-  metadata?: Metadata | undefined
-  compliance?:
-    | {
-        requesterIpAddress?: string | undefined
-        recipient?:
-          | {
-              name?: string | undefined
-              address?:
-                | {
-                    line1?: string | undefined
-                    line2?: string | undefined
-                    city?: string | undefined
-                    state?: string | undefined
-                    postCode?: string | undefined
-                    countryCode?: string | undefined
-                  }
-                | undefined
-            }
-          | undefined
-      }
-    | undefined
+  asset: Asset
+  reason?: string
+  externalReferenceId?: string
+  customerDisplay?: OperationCustomerDisplay & { merchantName?: string }
+  metadata?: Metadata
+  compliance?: DisbursementCompliance
 }
+type DisbursementId = string
 type Disbursement = {
-  disbursementId: {}
-  source: {}
-  target: {}
+  disbursementId: DisbursementId
+  source: DisbursementSource
+  target: DisbursementTarget
   amount: string
-  asset: {}
-  status: {}
-  reason?: string | undefined
-  externalReferenceId?: string | undefined
-  customerDisplay?:
-    | { referenceCode?: {} | undefined; merchantName?: string | undefined }
-    | undefined
-  metadata?: Metadata | undefined
-  error?:
-    | { code?: string | undefined; message?: string | undefined; occurredAt?: string | undefined }
-    | undefined
-  onchainTransactions?: OnchainTransaction[] | undefined
+  asset: Asset
+  status: PaymentActionStatus
+  reason?: string
+  externalReferenceId?: string
+  customerDisplay?: OperationCustomerDisplay & { merchantName?: string }
+  metadata?: Metadata
+  error?: PaymentError
+  onchainTransactions?: OnchainTransaction[]
   createdAt: string
   updatedAt: string
 }
-type PaymentActionStatus = 'pending' | 'succeeded' | 'failed'
-type DisbursementId = string
-type EmailAuthentication = { type: 'email'; email: {} }
-type SmsAuthentication = { type: 'sms'; phoneNumber: {} }
+type EmailAuthentication = { type: 'email'; email: Email }
+type SmsAuthentication = { type: 'sms'; phoneNumber: PhoneNumber }
 type DeveloperJWTAuthentication = { type: 'jwt'; kid: string; sub: string }
 type OAuth2ProviderType = 'google' | 'apple' | 'x' | 'telegram' | 'github'
 type OAuth2Authentication = {
   type: OAuth2ProviderType
   sub: string
-  email?: string | undefined
-  name?: string | undefined
-  username?: string | undefined
+  email?: string
+  name?: string
+  username?: string
 }
 type TelegramAuthentication = {
   type: OAuth2ProviderType
   id: number
-  firstName?: string | undefined
-  lastName?: string | undefined
-  photoUrl?: string | undefined
+  firstName?: string
+  lastName?: string
+  photoUrl?: string
   authDate: number
-  username?: string | undefined
+  username?: string
 }
-type SiweAuthentication = { type: 'siwe'; address: {} }
+type SiweAuthentication = { type: 'siwe'; address: BlockchainAddress }
 type AuthenticationMethod =
   | EmailAuthentication
   | SmsAuthentication
@@ -1250,27 +1078,27 @@ type AuthenticationMethod =
   | SiweAuthentication
 type AuthenticationMethods = AuthenticationMethod[]
 type MFAMethods = {
-  enrollmentPromptedAt?: string | undefined
-  totp?: { enrolledAt: string } | undefined
-  sms?: { enrolledAt: string } | undefined
+  enrollmentPromptedAt?: string
+  totp?: { enrolledAt: string }
+  sms?: { enrolledAt: string }
 }
 type EndUserEvmAccount = {
   address: string
   createdAt: string
-  exportedAt?: (string | null) | undefined
-  ejectedAt?: (string | null) | undefined
+  exportedAt?: string | null
+  ejectedAt?: string | null
 }
 type EndUserEvmSmartAccount = { address: string; ownerAddresses: string[]; createdAt: string }
 type EndUserSolanaAccount = {
   address: string
   createdAt: string
-  exportedAt?: (string | null) | undefined
-  ejectedAt?: (string | null) | undefined
+  exportedAt?: string | null
+  ejectedAt?: string | null
 }
 type EndUser = {
   userId: string
   authenticationMethods: AuthenticationMethods
-  mfaMethods?: MFAMethods | undefined
+  mfaMethods?: MFAMethods
   evmAccounts: string[]
   evmAccountObjects: EndUserEvmAccount[]
   evmSmartAccounts: string[]
@@ -1279,7 +1107,6 @@ type EndUser = {
   solanaAccountObjects: EndUserSolanaAccount[]
   createdAt: string
 }
-type PhoneNumber = string
 type BorrowProductNetwork = 'base'
 type BorrowProductProtocol = 'morpho_blue'
 type BorrowProductId = string
@@ -1316,14 +1143,43 @@ type BorrowProduct = {
   snapshot: BorrowProductSnapshot
   protocolDetails: BorrowProductProtocolDetails
 }
-type PaymasterContext = { [x: string]: unknown }
-type EIP712Message = {
-  domain: EIP712Domain
-  types: EIP712Types
-  primaryType: string
-  message: { [x: string]: unknown }
+type PaymasterContext = { [key: string]: unknown }
+type VaultId = string
+type LendNetwork = 'base'
+type NonNegativeDecimal = string
+type LendPosition = {
+  vaultId: VaultId
+  network: LendNetwork
+  underlyingAsset: Asset
+  vaultShares: NonNegativeDecimal
+  assetBalance: NonNegativeDecimal
 }
-type RevokeDelegationRequest = { walletSecretId?: string | undefined }
+type VaultDepositAmount = PositiveDecimal
+type VaultDepositReceiver = BlockchainAddress
+type VaultDepositRequest = {
+  vaultId?: VaultId
+  amount?: VaultDepositAmount
+  receiver?: VaultDepositReceiver
+  walletSecretId?: string
+}
+type VaultDepositMaxSlippageBps = number
+type EoaVaultDepositRequest = VaultDepositRequest & { maxSlippageBps?: VaultDepositMaxSlippageBps }
+type EoaVaultDepositResponse = { transactionHash: string }
+type VaultWithdrawAmount = PositiveDecimal
+type VaultWithdrawAll = boolean
+type VaultWithdrawReceiver = BlockchainAddress
+type VaultWithdrawMaxSlippageBps = number
+type VaultWithdrawRequest = {
+  vaultId: VaultId
+  amount?: VaultWithdrawAmount
+  withdrawAll?: VaultWithdrawAll
+  receiver?: VaultWithdrawReceiver
+  maxSlippageBps?: VaultWithdrawMaxSlippageBps
+  walletSecretId?: string
+}
+type EoaVaultWithdrawRequest = VaultWithdrawRequest
+type EoaVaultWithdrawResponse = { transactionHash: string }
+type RevokeDelegationRequest = { walletSecretId?: string }
 type EvmEip7702DelegationNetwork =
   | 'base-sepolia'
   | 'base'
@@ -1343,39 +1199,38 @@ type EvmUserOperationNetwork =
   | 'avalanche'
   | 'ethereum'
   | 'ethereum-sepolia'
-type EvmCall = { to: string; value: string; data: string; overrideGasLimit?: string | undefined }
+type EvmCall = { to: string; value: string; data: string; overrideGasLimit?: string }
 type UserOperationReceiptRevert = { data: string; message: string }
 type UserOperationReceipt = {
-  revert?: UserOperationReceiptRevert | undefined
-  transactionHash?: string | undefined
-  blockHash?: string | undefined
-  blockNumber?: number | undefined
-  gasUsed?: string | undefined
+  revert?: UserOperationReceiptRevert
+  transactionHash?: string
+  blockHash?: string
+  blockNumber?: number
+  gasUsed?: string
 }
 type EvmUserOperation = {
   network: EvmUserOperationNetwork
   userOpHash: string
   calls: EvmCall[]
   status: 'pending' | 'signed' | 'broadcast' | 'complete' | 'dropped' | 'failed'
-  transactionHash?: string | undefined
-  receipts?: UserOperationReceipt[] | undefined
-  expiresAt?: string | undefined
+  transactionHash?: string
+  receipts?: UserOperationReceipt[]
+  expiresAt?: string
 }
-type BorrowPositionAssetAmount = { assetId: string; token: BorrowProductToken; amount: {} }
-type BorrowPositionDebt = {
+type BorrowPositionAssetAmount = {
   assetId: string
   token: BorrowProductToken
-  amount: {}
-  borrowApyBps?: number | undefined
+  amount: PositiveDecimal
 }
+type BorrowPositionDebt = BorrowPositionAssetAmount & { borrowApyBps?: number }
 type BorrowPositionHealthStatus = 'no_debt' | 'healthy' | 'undercollateralized'
 type MorphoBlueOnchainState = {
-  type: {}
+  type: BorrowProductProtocol
   collateral: BorrowPositionAssetAmount[]
   debt: BorrowPositionDebt[]
-  healthFactor?: string | undefined
-  currentLtvBps?: number | undefined
-  liquidationThresholdBps?: number | undefined
+  healthFactor?: string
+  currentLtvBps?: number
+  liquidationThresholdBps?: number
   healthStatus: BorrowPositionHealthStatus
 }
 type BorrowPositionOnchainState = MorphoBlueOnchainState
@@ -1388,75 +1243,227 @@ type BorrowPosition = {
 }
 type CreateBorrowPositionRequest = {
   borrowProductId: BorrowProductId
-  collateralAmount: {}
-  loanAmount: {}
+  collateralAmount: PositiveDecimal
+  loanAmount: PositiveDecimal
   walletSecretId: string
   useCdpPaymaster: boolean
-  paymasterUrl?: {} | undefined
-  paymasterContext?: {} | undefined
+  paymasterUrl?: Url
+  paymasterContext?: PaymasterContext
 }
 type AdjustBorrowPositionRequest = {
   borrowProductId: BorrowProductId
-  addCollateralAmount?: {} | undefined
-  removeCollateralAmount?: {} | undefined
-  repayLoanAmount?: {} | undefined
-  borrowLoanAmount?: {} | undefined
+  addCollateralAmount?: PositiveDecimal
+  removeCollateralAmount?: PositiveDecimal
+  repayLoanAmount?: PositiveDecimal
+  borrowLoanAmount?: PositiveDecimal
   walletSecretId: string
   useCdpPaymaster: boolean
-  paymasterUrl?: {} | undefined
-  paymasterContext?: {} | undefined
+  paymasterUrl?: Url
+  paymasterContext?: PaymasterContext
 }
 type CloseBorrowPositionRequest = {
   borrowProductId: BorrowProductId
   walletSecretId: string
   useCdpPaymaster: boolean
-  paymasterUrl?: {} | undefined
-  paymasterContext?: {} | undefined
+  paymasterUrl?: Url
+  paymasterContext?: PaymasterContext
 }
+type VaultDepositUseCdpPaymaster = boolean
+type VaultDepositPaymasterUrl = Url
+type SmartAccountVaultDepositRequest = VaultDepositRequest & {
+  useCdpPaymaster?: VaultDepositUseCdpPaymaster
+  paymasterUrl?: VaultDepositPaymasterUrl
+  paymasterContext?: PaymasterContext
+}
+type SmartAccountVaultDepositResponse = { userOpHash: string }
+type VaultWithdrawUseCdpPaymaster = boolean
+type VaultWithdrawPaymasterUrl = Url
+type SmartAccountVaultWithdrawRequest = VaultWithdrawRequest & {
+  useCdpPaymaster?: VaultWithdrawUseCdpPaymaster
+  paymasterUrl?: VaultWithdrawPaymasterUrl
+  paymasterContext?: PaymasterContext
+}
+type SmartAccountVaultWithdrawResponse = { userOpHash: string }
+type X402Version = 1 | 2
+type X402V2Network =
+  | 'eip155:8453'
+  | 'eip155:84532'
+  | 'eip155:137'
+  | 'eip155:42161'
+  | 'eip155:143'
+  | 'eip155:480'
+  | 'eip155:4801'
+  | 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp'
+  | 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1'
 type X402V2PaymentRequirements = {
   scheme: 'exact' | 'upto' | 'batch-settlement'
-  network: {}
-  asset: {}
+  network: X402V2Network
+  asset: BlockchainAddress
   amount: string
-  payTo: {}
+  payTo: BlockchainAddress
   maxTimeoutSeconds: number
-  extra?: { [x: string]: unknown } | undefined
+  extra?: { [key: string]: unknown }
 }
+type X402V1Network = 'base' | 'base-sepolia' | 'solana' | 'solana-devnet'
+type Description = string
 type X402V1PaymentRequirements = {
   scheme: 'exact'
-  network: {}
+  network: X402V1Network
   maxAmountRequired: string
   resource: string
-  description: {}
+  description: Description
   mimeType: string
-  outputSchema?: { [x: string]: unknown } | undefined
-  payTo: {}
+  outputSchema?: { [key: string]: unknown }
+  payTo: BlockchainAddress
   maxTimeoutSeconds: number
-  asset: {}
-  extra?: { [x: string]: unknown } | undefined
+  asset: BlockchainAddress
+  extra?: { [key: string]: unknown }
 }
 type X402PaymentRequirements = X402V2PaymentRequirements | X402V1PaymentRequirements
+type X402ResourceInfo = { url?: string; description?: Description; mimeType?: string }
+type X402PaymentRequired = {
+  x402Version: X402Version
+  accepts: X402PaymentRequirements[]
+  resource?: X402ResourceInfo
+  error?: string
+  extensions?: { [key: string]: unknown }
+}
+type X402ExactEvmPayload = {
+  signature: string
+  authorization: {
+    from: string
+    to: string
+    value: string
+    validAfter: string
+    validBefore: string
+    nonce: string
+  }
+}
+type X402ExactEvmPermit2Payload = {
+  signature: string
+  permit2Authorization: {
+    from: string
+    permitted: { token: string; amount: string }
+    spender: string
+    nonce: string
+    deadline: string
+    witness: { to: string; validAfter: string; extra?: string }
+  }
+}
+type X402ExactSolanaPayload = { transaction: string }
+type X402UptoEvmPermit2Payload = {
+  signature: string
+  permit2Authorization: {
+    from: string
+    permitted: { token: string; amount: string }
+    spender: string
+    nonce: string
+    deadline: string
+    witness: { to: string; facilitator: string; validAfter: string }
+  }
+}
+type X402BatchSettlementChannelConfig = {
+  payer: string
+  payerAuthorizer: string
+  receiver: string
+  receiverAuthorizer: string
+  token: string
+  withdrawDelay: number
+  salt: string
+}
+type X402BatchSettlementVoucher = {
+  channelId: string
+  maxClaimableAmount: string
+  signature: string
+}
+type X402BatchSettlementDepositPayload = {
+  type: 'deposit'
+  channelConfig: X402BatchSettlementChannelConfig
+  voucher: X402BatchSettlementVoucher
+  deposit: {
+    amount: string
+    authorization: {
+      erc3009Authorization?: {
+        validAfter: string
+        validBefore: string
+        salt: string
+        signature: string
+      }
+    }
+  }
+}
+type X402BatchSettlementVoucherPayload = {
+  type: 'voucher'
+  channelConfig: X402BatchSettlementChannelConfig
+  voucher: X402BatchSettlementVoucher
+}
+type X402BatchSettlementClaim = {
+  voucher: { channel: X402BatchSettlementChannelConfig; maxClaimableAmount: string }
+  signature: string
+  totalClaimed: string
+}
+type X402BatchSettlementRefundPayload = {
+  type: 'refund'
+  channelConfig: X402BatchSettlementChannelConfig
+  voucher: X402BatchSettlementVoucher
+  amount?: string
+  refundNonce?: string
+  claims?: X402BatchSettlementClaim[]
+  refundAuthorizerSignature?: string
+  claimAuthorizerSignature?: string
+}
+type X402BatchSettlementClaimPayload = {
+  type: 'claim'
+  claims: X402BatchSettlementClaim[]
+  claimAuthorizerSignature?: string
+}
+type X402BatchSettlementSettlePayload = { type: 'settle'; receiver: string; token: string }
+type X402BatchSettlementEvmPayload =
+  | X402BatchSettlementDepositPayload
+  | X402BatchSettlementVoucherPayload
+  | X402BatchSettlementRefundPayload
+  | X402BatchSettlementClaimPayload
+  | X402BatchSettlementSettlePayload
+type X402V2PaymentPayload = {
+  x402Version: X402Version
+  payload:
+    | X402ExactEvmPayload
+    | X402ExactEvmPermit2Payload
+    | X402ExactSolanaPayload
+    | X402UptoEvmPermit2Payload
+    | X402BatchSettlementEvmPayload
+  accepted: X402V2PaymentRequirements
+  resource?: X402ResourceInfo
+  extensions?: { [key: string]: unknown }
+}
+type X402V1PaymentPayload = {
+  x402Version: X402Version
+  scheme: 'exact'
+  network: X402V1Network
+  payload: X402ExactEvmPayload | X402ExactEvmPermit2Payload | X402ExactSolanaPayload
+}
+type X402PaymentPayload = X402V2PaymentPayload | X402V1PaymentPayload
 type EvmAccount = {
   address: string
-  name?: string | undefined
-  policies?: string[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  name?: string
+  policies?: string[]
+  createdAt?: string
+  updatedAt?: string
 }
 type EvmEip7702DelegationOperation = {
   delegationOperationId: string
   status: 'UNSPECIFIED' | 'PENDING' | 'SUBMITTED' | 'COMPLETED' | 'FAILED'
-  transactionHash?: string | undefined
+  transactionHash?: string
   network: EvmEip7702DelegationNetwork
-  delegateAddress?: string | undefined
+  delegateAddress?: string
 }
 type EvmSmartAccount = {
   address: string
   owners: string[]
-  name?: string | undefined
-  policies?: string[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  name?: string
+  policies?: string[]
+  createdAt?: string
+  updatedAt?: string
 }
 type SpendPermissionNetwork =
   | 'base'
@@ -1475,9 +1482,9 @@ type CreateSpendPermissionRequest = {
   period: string
   start: string
   end: string
-  salt?: string | undefined
-  extraData?: string | undefined
-  paymasterUrl?: {} | undefined
+  salt?: string
+  extraData?: string
+  paymasterUrl?: Url
 }
 type SpendPermission = {
   account: string
@@ -1494,26 +1501,19 @@ type SpendPermissionResponseObject = {
   permission: SpendPermission
   permissionHash: string
   revoked: boolean
-  revokedAt?: string | undefined
+  revokedAt?: string
   createdAt: string
   network: SpendPermissionNetwork
 }
 type RevokeSpendPermissionRequest = {
   network: SpendPermissionNetwork
   permissionHash: string
-  paymasterUrl?: {} | undefined
-}
-type VaultId = string
-type LendNetwork = 'base'
-type LendPosition = {
-  vaultId: VaultId
-  network: LendNetwork
-  underlyingAsset: {}
-  vaultShares: {}
-  assetBalance: {}
+  paymasterUrl?: Url
 }
 type CatalogVaultId = string
 type VaultStatus = 'pending' | 'active' | 'failed'
+type ApyMetrics = { apyBps?: number; apyUpdatedAt?: string }
+type VaultMetrics = ApyMetrics & { tvl?: NonNegativeDecimal; tvlUpdatedAt?: string }
 type Vault = {
   vaultId: VaultId
   address: string
@@ -1523,72 +1523,46 @@ type Vault = {
   network: LendNetwork
   status: VaultStatus
   createdAt: string
-  underlyingAsset: {}
-  metrics?:
-    | {
-        apyBps?: number | undefined
-        apyUpdatedAt?: string | undefined
-        tvl?: {} | undefined
-        tvlUpdatedAt?: string | undefined
-      }
-    | undefined
+  underlyingAsset: Asset
+  metrics?: VaultMetrics
 }
-type EoaVaultRedeemFeesRequest = { vaultId: VaultId; maxSlippageBps?: number | undefined }
+type VaultRedeemFeesRequest = { vaultId: VaultId; maxSlippageBps?: number }
+type EoaVaultRedeemFeesRequest = VaultRedeemFeesRequest & { [key: string]: unknown }
 type EoaVaultRedeemFeesResponse = { transactionHash: string }
-type SmartAccountVaultRedeemFeesRequest = {
-  vaultId: VaultId
-  maxSlippageBps?: number | undefined
-  useCdpPaymaster?: boolean | undefined
-  paymasterUrl?: {} | undefined
-  paymasterContext?: PaymasterContext | undefined
+type SmartAccountVaultRedeemFeesRequest = VaultRedeemFeesRequest & {
+  useCdpPaymaster?: boolean
+  paymasterUrl?: Url
+  paymasterContext?: PaymasterContext
 }
 type SmartAccountVaultRedeemFeesResponse = { userOpHash: string }
-type VaultDepositAmount = {}
-type VaultDepositReceiver = {}
-type VaultDepositMaxSlippageBps = number
-type DepositToVaultWithEvmAccountRequest = {
-  vaultId?: VaultId | undefined
-  amount?: VaultDepositAmount | undefined
-  receiver?: VaultDepositReceiver | undefined
-  maxSlippageBps?: VaultDepositMaxSlippageBps | undefined
+type DepositToVaultBaseRequest = {
+  vaultId?: VaultId
+  amount?: VaultDepositAmount
+  receiver?: VaultDepositReceiver
 }
-type EoaVaultDepositResponse = { transactionHash: string }
-type VaultDepositUseCdpPaymaster = boolean
-type VaultDepositPaymasterUrl = {}
-type DepositToVaultWithEvmSmartAccountRequest = {
-  vaultId?: VaultId | undefined
-  amount?: VaultDepositAmount | undefined
-  receiver?: VaultDepositReceiver | undefined
-  useCdpPaymaster?: VaultDepositUseCdpPaymaster | undefined
-  paymasterUrl?: VaultDepositPaymasterUrl | undefined
-  paymasterContext?: PaymasterContext | undefined
+type DepositToVaultWithEvmAccountRequest = DepositToVaultBaseRequest & {
+  maxSlippageBps?: VaultDepositMaxSlippageBps
 }
-type SmartAccountVaultDepositResponse = { userOpHash: string }
-type VaultWithdrawAmount = {}
-type VaultWithdrawAll = boolean
-type VaultWithdrawReceiver = {}
-type VaultWithdrawMaxSlippageBps = number
-type WithdrawFromVaultWithEvmAccountRequest = {
+type DepositToVaultWithEvmSmartAccountRequest = DepositToVaultBaseRequest & {
+  useCdpPaymaster?: VaultDepositUseCdpPaymaster
+  paymasterUrl?: VaultDepositPaymasterUrl
+  paymasterContext?: PaymasterContext
+}
+type WithdrawFromVaultBaseRequest = {
   vaultId: VaultId
-  amount?: VaultWithdrawAmount | undefined
-  withdrawAll?: VaultWithdrawAll | undefined
-  receiver?: VaultWithdrawReceiver | undefined
-  maxSlippageBps?: VaultWithdrawMaxSlippageBps | undefined
+  amount?: VaultWithdrawAmount
+  withdrawAll?: VaultWithdrawAll
+  receiver?: VaultWithdrawReceiver
+  maxSlippageBps?: VaultWithdrawMaxSlippageBps
 }
-type EoaVaultWithdrawResponse = { transactionHash: string }
-type VaultWithdrawUseCdpPaymaster = boolean
-type VaultWithdrawPaymasterUrl = {}
-type WithdrawFromVaultWithEvmSmartAccountRequest = {
-  vaultId: VaultId
-  amount?: VaultWithdrawAmount | undefined
-  withdrawAll?: VaultWithdrawAll | undefined
-  receiver?: VaultWithdrawReceiver | undefined
-  maxSlippageBps?: VaultWithdrawMaxSlippageBps | undefined
-  useCdpPaymaster?: VaultWithdrawUseCdpPaymaster | undefined
-  paymasterUrl?: VaultWithdrawPaymasterUrl | undefined
-  paymasterContext?: PaymasterContext | undefined
+type WithdrawFromVaultWithEvmAccountRequest = WithdrawFromVaultBaseRequest & {
+  [key: string]: unknown
 }
-type SmartAccountVaultWithdrawResponse = { userOpHash: string }
+type WithdrawFromVaultWithEvmSmartAccountRequest = WithdrawFromVaultBaseRequest & {
+  useCdpPaymaster?: VaultWithdrawUseCdpPaymaster
+  paymasterUrl?: VaultWithdrawPaymasterUrl
+  paymasterContext?: PaymasterContext
+}
 type EvmSwapsNetwork = 'base' | 'ethereum' | 'arbitrum' | 'optimism' | 'polygon'
 type ToToken = string
 type FromToken = string
@@ -1596,7 +1570,6 @@ type FromAmount = string
 type Taker = string
 type SignerAddress = string
 type GasPrice = string
-type SlippageBps = number
 type TokenFee = { amount: string; token: string }
 type CommonSwapResponseIssuesAllowance = { currentAllowance: string; spender: string }
 type CommonSwapResponseIssuesBalance = {
@@ -1604,49 +1577,29 @@ type CommonSwapResponseIssuesBalance = {
   currentBalance: string
   requiredBalance: string
 }
-type GetSwapPriceResponse = {
+type CommonSwapResponse = {
   blockNumber: string
   toAmount: string
   toToken: string
-  fees: {
-    gasFee: TokenFee | ({ [x: string]: unknown } | null)
-    protocolFee: TokenFee | ({ [x: string]: unknown } | null)
-  }
+  fees: { gasFee: TokenFee | null; protocolFee: TokenFee | null }
   issues: {
-    allowance: CommonSwapResponseIssuesAllowance | ({ [x: string]: unknown } | null)
-    balance: CommonSwapResponseIssuesBalance | ({ [x: string]: unknown } | null)
+    allowance: CommonSwapResponseIssuesAllowance | null
+    balance: CommonSwapResponseIssuesBalance | null
     simulationIncomplete: boolean
   }
   liquidityAvailable: boolean
   minToAmount: string
   fromAmount: string
   fromToken: string
-  gas: string | ({ [x: string]: unknown } | null)
-  gasPrice: string
 }
+type GetSwapPriceResponse = CommonSwapResponse & { gas: string | null; gasPrice: string }
 type SwapUnavailableResponse = { liquidityAvailable: boolean }
 type GetSwapPriceResponseWrapper = GetSwapPriceResponse | SwapUnavailableResponse
 type SwapPermit2Approval = { hash: string; eip712: EIP712Message }
 type CreateSwapQuoteResponse = {
-  permit2: SwapPermit2Approval | ({ [x: string]: unknown } | null)
+  permit2: SwapPermit2Approval | null
   transaction: { to: string; data: string; gas: string; gasPrice: string; value: string }
-  blockNumber: string
-  toAmount: string
-  toToken: string
-  fees: {
-    gasFee: TokenFee | ({ [x: string]: unknown } | null)
-    protocolFee: TokenFee | ({ [x: string]: unknown } | null)
-  }
-  issues: {
-    allowance: CommonSwapResponseIssuesAllowance | ({ [x: string]: unknown } | null)
-    balance: CommonSwapResponseIssuesBalance | ({ [x: string]: unknown } | null)
-    simulationIncomplete: boolean
-  }
-  liquidityAvailable: boolean
-  minToAmount: string
-  fromAmount: string
-  fromToken: string
-}
+} & CommonSwapResponse
 type CreateSwapQuoteResponseWrapper = CreateSwapQuoteResponse | SwapUnavailableResponse
 type ListEvmTokenBalancesNetwork =
   | 'base'
@@ -1658,11 +1611,12 @@ type ListEvmTokenBalancesNetwork =
 type TokenAmount = { amount: string; decimals: bigint }
 type Token = {
   network: ListEvmTokenBalancesNetwork
-  symbol?: string | undefined
-  name?: string | undefined
+  symbol?: string
+  name?: string
   contractAddress: string
 }
 type TokenBalance = { amount: TokenAmount; token: Token }
+type PolicyGroupType = 'project' | 'entity'
 type EthValueCriterion = {
   type: 'ethValue'
   ethValue: string
@@ -1671,10 +1625,10 @@ type EthValueCriterion = {
 type EvmAddressCriterion = { type: 'evmAddress'; addresses: string[]; operator: 'in' | 'not in' }
 type KnownAbiType = 'erc20' | 'erc721' | 'erc1155'
 type AbiParameter = {
-  name?: string | undefined
+  name?: string
   type: string
-  internalType?: string | undefined
-  components?: AbiParameter[] | undefined
+  internalType?: string
+  components?: AbiParameter[]
 }
 type AbiStateMutability = 'pure' | 'view' | 'nonpayable' | 'payable'
 type AbiFunction = {
@@ -1682,14 +1636,14 @@ type AbiFunction = {
   name: string
   inputs: AbiParameter[]
   outputs: AbiParameter[]
-  constant?: boolean | undefined
-  payable?: boolean | undefined
+  constant?: boolean
+  payable?: boolean
   stateMutability: AbiStateMutability
-  gas?: number | undefined
+  gas?: number
 }
 type AbiInput = {
   type: 'constructor' | 'error' | 'event' | 'fallback' | 'receive'
-  additionalProperties?: { [x: string]: unknown } | undefined
+  additionalProperties?: any
 }
 type Abi = (AbiFunction | AbiInput)[]
 type EvmDataParameterCondition = {
@@ -1700,7 +1654,7 @@ type EvmDataParameterCondition = {
 type EvmDataParameterConditionList = { name: string; operator: 'in' | 'not in'; values: string[] }
 type EvmDataCondition = {
   function: string
-  params?: (EvmDataParameterCondition | EvmDataParameterConditionList)[] | undefined
+  params?: (EvmDataParameterCondition | EvmDataParameterConditionList)[]
 }
 type EvmDataCriterion = { type: 'evmData'; abi: KnownAbiType | Abi; conditions: EvmDataCondition[] }
 type NetUSDChangeCriterion = {
@@ -1766,10 +1720,7 @@ type EvmTypedNumericalCondition = {
 type EvmTypedStringCondition = { match: string; path: string }
 type SignEvmTypedDataFieldCriterion = {
   type: 'evmTypedDataField'
-  types: {
-    types: { [x: string]: { name?: string | undefined; type?: string | undefined }[] }
-    primaryType: string
-  }
+  types: { types: { [key: string]: { name?: string; type?: string }[] }; primaryType: string }
   conditions: (EvmTypedAddressCondition | EvmTypedNumericalCondition | EvmTypedStringCondition)[]
 }
 type SignEvmTypedDataVerifyingContractCriterion = {
@@ -1806,14 +1757,10 @@ type Idl = {
     name: string
     discriminator: number[]
     args: { name: string; type: string }[]
-    accounts?:
-      | { name: string; writable?: boolean | undefined; signer?: boolean | undefined }[]
-      | undefined
+    accounts?: { name: string; writable?: boolean; signer?: boolean }[]
   }[]
-  metadata?:
-    | { name?: string | undefined; version?: string | undefined; spec?: string | undefined }
-    | undefined
-  types?: { [x: string]: unknown }[] | undefined
+  metadata?: { name?: string; version?: string; spec?: string }
+  types?: { [key: string]: unknown }[]
 }
 type SolDataParameterCondition = {
   name: string
@@ -1823,7 +1770,7 @@ type SolDataParameterCondition = {
 type SolDataParameterConditionList = { name: string; operator: 'in' | 'not in'; values: string[] }
 type SolDataCondition = {
   instruction: string
-  params?: (SolDataParameterCondition | SolDataParameterConditionList)[] | undefined
+  params?: (SolDataParameterCondition | SolDataParameterConditionList)[]
 }
 type SolDataCriterion = {
   type: 'solData'
@@ -2014,6 +1961,24 @@ type CreateEndUserEvmSwapRule = {
   operation: 'createEndUserEvmSwap'
   criteria: CreateEndUserEvmSwapCriteria
 }
+type TransferAmountCriterion = {
+  type: 'transferAmount'
+  currency: 'usd' | 'eur'
+  amount: NonNegativeDecimal
+  operator: '>' | '>=' | '<' | '<=' | '=='
+}
+type TransferCriteria = (
+  | EvmAddressCriterion
+  | EvmNetworkCriterion
+  | SolAddressCriterion
+  | SolNetworkCriterion
+  | TransferAmountCriterion
+)[]
+type TransferRule = {
+  action: 'reject' | 'accept'
+  operation: 'transfer'
+  criteria: TransferCriteria
+}
 type Rule =
   | SignEvmTransactionRule
   | SendEvmTransactionRule
@@ -2037,14 +2002,15 @@ type Rule =
   | SendEndUserSolAssetRule
   | SendEndUserOperationRule
   | CreateEndUserEvmSwapRule
+  | TransferRule
 type PolicyRules = Rule[]
 type Policy = {
   id: string
-  description?: string | undefined
+  description?: string
   scope: 'project' | 'account'
-  status?: 'active' | 'paused' | undefined
-  pausedAt?: string | undefined
-  resumeAt?: string | undefined
+  status?: 'active' | 'paused'
+  pausedAt?: string
+  resumeAt?: string
   rules: PolicyRules
   createdAt: string
   updatedAt: string
@@ -2083,16 +2049,16 @@ type SignEvmTypedDataSimulationInput = {
   domain: EIP712Domain
   types: EIP712Types
   primaryType: string
-  message: { [x: string]: unknown }
+  message: { [key: string]: unknown }
 }
 type PrepareUserOperationSimulationInput = {
   operation: 'prepareUserOperation'
   address: string
   network: EvmUserOperationNetwork
   calls: EvmCall[]
-  paymasterUrl?: {} | undefined
-  paymasterContext?: PaymasterContext | undefined
-  dataSuffix?: string | undefined
+  paymasterUrl?: Url
+  paymasterContext?: PaymasterContext
+  dataSuffix?: string
 }
 type SendUserOperationSimulationInput = {
   operation: 'sendUserOperation'
@@ -2102,20 +2068,20 @@ type SendUserOperationSimulationInput = {
 type SignSolTransactionSimulationInput = {
   operation: 'signSolTransaction'
   address: string
-  network?: 'solana' | 'solana-devnet' | undefined
+  network?: 'solana' | 'solana-devnet'
   transaction: string
 }
 type SendSolTransactionSimulationInput = {
   operation: 'sendSolTransaction'
   network: 'solana' | 'solana-devnet'
   transaction: string
-  useCdpSponsor?: boolean | undefined
+  useCdpSponsor?: boolean
 }
 type SignSolMessageSimulationInput = {
   operation: 'signSolMessage'
   address: string
   message: string
-  encoding?: 'utf8' | 'base64' | undefined
+  encoding?: 'utf8' | 'base64'
 }
 type SignEndUserEvmHashSimulationInput = {
   operation: 'signEndUserEvmHash'
@@ -2166,15 +2132,15 @@ type SendEndUserOperationSimulationInput = {
   network: EvmUserOperationNetwork
   calls: EvmCall[]
   useCdpPaymaster: boolean
-  paymasterUrl?: {} | undefined
-  paymasterContext?: PaymasterContext | undefined
-  dataSuffix?: string | undefined
+  paymasterUrl?: Url
+  paymasterContext?: PaymasterContext
+  dataSuffix?: string
 }
 type SignEndUserSolTransactionSimulationInput = {
   operation: 'signEndUserSolTransaction'
   userId: string
   address: string
-  network?: 'solana' | 'solana-devnet' | undefined
+  network?: 'solana' | 'solana-devnet'
   transaction: string
 }
 type SendEndUserSolTransactionSimulationInput = {
@@ -2183,7 +2149,7 @@ type SendEndUserSolTransactionSimulationInput = {
   address: string
   network: 'solana' | 'solana-devnet'
   transaction: string
-  useCdpSponsor?: boolean | undefined
+  useCdpSponsor?: boolean
 }
 type SignEndUserSolMessageSimulationInput = {
   operation: 'signEndUserSolMessage'
@@ -2194,9 +2160,9 @@ type SignEndUserSolMessageSimulationInput = {
 type SendEndUserEvmAssetSimulationInput = {
   operation: 'sendEndUserEvmAsset'
   userId: string
-  address: {}
-  asset: {}
-  to: {}
+  address: BlockchainAddress
+  asset: Asset
+  to: BlockchainAddress
   amount: string
   network:
     | 'base'
@@ -2210,20 +2176,20 @@ type SendEndUserEvmAssetSimulationInput = {
     | 'arbitrum-sepolia'
     | 'world'
     | 'world-sepolia'
-  useCdpPaymaster?: boolean | undefined
-  paymasterUrl?: {} | undefined
-  paymasterContext?: PaymasterContext | undefined
+  useCdpPaymaster?: boolean
+  paymasterUrl?: Url
+  paymasterContext?: PaymasterContext
 }
 type SendEndUserSolAssetSimulationInput = {
   operation: 'sendEndUserSolAsset'
   userId: string
-  address: {}
-  asset: {}
-  to: {}
+  address: BlockchainAddress
+  asset: Asset
+  to: BlockchainAddress
   amount: string
   network: 'solana' | 'solana-devnet'
-  createRecipientAta?: boolean | undefined
-  useCdpSponsor?: boolean | undefined
+  createRecipientAta?: boolean
+  useCdpSponsor?: boolean
 }
 type CreateEndUserEvmSwapSimulationInput = {
   operation: 'createEndUserEvmSwap'
@@ -2233,9 +2199,9 @@ type CreateEndUserEvmSwapSimulationInput = {
   fromToken: string
   toToken: string
   fromAmount: string
-  slippageBps?: number | undefined
-  useCdpPaymaster?: boolean | undefined
-  paymasterUrl?: {} | undefined
+  slippageBps?: number
+  useCdpPaymaster?: boolean
+  paymasterUrl?: Url
 }
 type SimulatePoliciesRequest =
   | SignEvmTransactionSimulationInput
@@ -2262,17 +2228,13 @@ type SimulatePoliciesRequest =
   | CreateEndUserEvmSwapSimulationInput
 type EvaluatedPolicy = { id: string; scope: 'project' | 'account'; updatedAt: string }
 type EthValueObservation = { type: 'ethValue'; ethValue: string }
-type EvmAddressObservation = { type: 'evmAddress'; address?: string | undefined }
-type EvmNetworkObservation = {
-  type: 'evmNetwork'
-  network?: string | undefined
-  chainId?: number | undefined
-}
+type EvmAddressObservation = { type: 'evmAddress'; address?: string }
+type EvmNetworkObservation = { type: 'evmNetwork'; network?: string; chainId?: number }
 type ObservedArgument = { name: string; type: string; value: string; truncated: boolean }
 type EvmDataObservation = {
   type: 'evmData'
-  selector?: string | undefined
-  function?: string | undefined
+  selector?: string
+  function?: string
   arguments: ObservedArgument[]
 }
 type ObservedMessageText = string
@@ -2283,11 +2245,7 @@ type EvmMessageObservation = {
   encoding: ObservedMessageEncoding
   truncated: boolean
 }
-type ObservedTypedDataField = {
-  conditionIndex: number
-  value?: string | undefined
-  truncated: boolean
-}
+type ObservedTypedDataField = { conditionIndex: number; value?: string; truncated: boolean }
 type EvmTypedDataFieldObservation = {
   type: 'evmTypedDataField'
   typesMatched: boolean
@@ -2295,13 +2253,9 @@ type EvmTypedDataFieldObservation = {
 }
 type EvmTypedDataVerifyingContractObservation = {
   type: 'evmTypedDataVerifyingContract'
-  address?: string | undefined
+  address?: string
 }
-type NetUSDChangeObservation = {
-  type: 'netUSDChange'
-  skipped: boolean
-  changeCents?: number | undefined
-}
+type NetUSDChangeObservation = { type: 'netUSDChange'; skipped: boolean; changeCents?: number }
 type SolAddressObservation = { type: 'solAddress'; addresses: string[] }
 type SolValueObservation = { type: 'solValue'; solValues: string[] }
 type SplAddressObservation = { type: 'splAddress'; addresses: string[] }
@@ -2310,7 +2264,7 @@ type MintAddressObservation = { type: 'mintAddress'; addresses: string[] }
 type ObservedInstruction = {
   index: number
   programId: string
-  instruction?: string | undefined
+  instruction?: string
   arguments: ObservedArgument[]
 }
 type SolDataObservation = {
@@ -2325,7 +2279,7 @@ type SolMessageObservation = {
   truncated: boolean
 }
 type ProgramIdObservation = { type: 'programId'; programIds: string[] }
-type SolNetworkObservation = { type: 'solNetwork'; network?: string | undefined }
+type SolNetworkObservation = { type: 'solNetwork'; network?: string }
 type RateLimitCountUsage = { type: 'count'; windowCount: number; pendingCount: number }
 type RateLimitValueUsage = {
   type: 'value'
@@ -2361,8 +2315,8 @@ type PolicyCriterionObservation =
 type MatchedPolicyRule = {
   policy: EvaluatedPolicy
   ruleIndex: number
-  rule: {}
-  observations?: PolicyCriterionObservation[] | undefined
+  rule: Rule
+  observations?: PolicyCriterionObservation[]
 }
 type PolicyCriterion =
   | EthValueCriterion
@@ -2387,89 +2341,82 @@ type UnmatchedPolicyRule = {
   ruleIndex: number
   criterionIndex: number
   criterion: PolicyCriterion
-  observed?: PolicyCriterionObservation | undefined
+  observed?: PolicyCriterionObservation
 }
-type EvaluatedUnit = { index: number; count: number; address?: string | undefined }
+type EvaluatedUnit = { index: number; count: number; address?: string }
 type PolicySimulationResult = {
   action: 'accept' | 'reject'
   reason: 'rule_accepted' | 'rule_rejected' | 'no_rule_matched' | 'no_rule_for_operation'
-  matchedRule?: MatchedPolicyRule | undefined
+  matchedRule?: MatchedPolicyRule
   unmatchedRules: UnmatchedPolicyRule[]
   evaluatedPolicies: EvaluatedPolicy[]
-  evaluatedUnit?: EvaluatedUnit | undefined
+  evaluatedUnit?: EvaluatedUnit
 }
-type PausePolicyRequest = { resumeAt?: string | undefined }
+type PausePolicyRequest = { resumeAt?: string }
 type SolanaAccount = {
   address: string
-  name?: string | undefined
-  policies?: string[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  name?: string
+  policies?: string[]
+  createdAt?: string
+  updatedAt?: string
 }
 type ListSolanaTokenBalancesNetwork = 'solana' | 'solana-devnet'
 type SolanaTokenAmount = { amount: string; decimals: bigint }
-type SolanaToken = { symbol?: string | undefined; name?: string | undefined; mintAddress: string }
+type SolanaToken = { symbol?: string; name?: string; mintAddress: string }
 type SolanaTokenBalance = { amount: SolanaTokenAmount; token: SolanaToken }
-type OnchainDataQuery = { sql: string; cache?: { maxAgeMs?: number | undefined } | undefined }
+type OnchainDataQuery = { sql: string; cache?: { maxAgeMs?: number } }
 type OnchainDataResult = {
-  result?: { [x: string]: unknown }[] | undefined
-  schema?:
-    | {
-        columns?:
-          | {
-              name?: string | undefined
-              type?:
-                | 'String'
-                | 'UInt8'
-                | 'UInt16'
-                | 'UInt32'
-                | 'UInt64'
-                | 'UInt128'
-                | 'UInt256'
-                | 'Int8'
-                | 'Int16'
-                | 'Int32'
-                | 'Int64'
-                | 'Int128'
-                | 'Int256'
-                | 'Float32'
-                | 'Float64'
-                | 'Bool'
-                | 'Date'
-                | 'DateTime'
-                | 'DateTime64'
-                | 'UUID'
-                | undefined
-            }[]
-          | undefined
-      }
-    | undefined
-  metadata?:
-    | {
-        cached?: boolean | undefined
-        executionTimestamp?: string | undefined
-        executionTimeMs?: number | undefined
-        rowCount?: number | undefined
-      }
-    | undefined
+  result?: { [key: string]: unknown }[]
+  schema?: {
+    columns?: {
+      name?: string
+      type?:
+        | 'String'
+        | 'UInt8'
+        | 'UInt16'
+        | 'UInt32'
+        | 'UInt64'
+        | 'UInt128'
+        | 'UInt256'
+        | 'Int8'
+        | 'Int16'
+        | 'Int32'
+        | 'Int64'
+        | 'Int128'
+        | 'Int256'
+        | 'Float32'
+        | 'Float64'
+        | 'Bool'
+        | 'Date'
+        | 'DateTime'
+        | 'DateTime64'
+        | 'UUID'
+    }[]
+  }
+  metadata?: {
+    cached?: boolean
+    executionTimestamp?: string
+    executionTimeMs?: number
+    rowCount?: number
+  }
 }
 type OnchainDataColumnSchema = {
-  name?: string | undefined
-  type?: string | undefined
-  nullable?: boolean | undefined
-  description?: {} | undefined
-  indexOrder?: number | undefined
+  name?: string
+  type?: string
+  nullable?: boolean
+  description?: Description
+  indexOrder?: number
 }
 type OnchainDataTableSchema = {
-  database?: string | undefined
-  table?: string | undefined
-  columns?: OnchainDataColumnSchema[] | undefined
+  database?: string
+  table?: string
+  columns?: OnchainDataColumnSchema[]
 }
-type OnchainDataSchemaResponse = { tables?: OnchainDataTableSchema[] | undefined }
+type OnchainDataSchemaResponse = { tables?: OnchainDataTableSchema[] }
 type AccountTokenAddressesResponse = {
-  accountAddress?: string | undefined
-  tokenAddresses?: string[] | undefined
-  totalCount?: number | undefined
+  accountAddress?: string
+  tokenAddresses?: string[]
+  totalCount?: number
 }
 type WebhookDescription = string
 type EventType =
@@ -2495,6 +2442,9 @@ type EventType =
   | 'payments.transfers.expired'
   | 'payments.transfers.travel_rule_incomplete'
   | 'payments.transfers.travel_rule_completed'
+  | 'payments.deposit_destinations.initiated'
+  | 'payments.deposit_destinations.activated'
+  | 'payments.deposit_destinations.deactivated'
   | 'onramp.transaction.created'
   | 'onramp.transaction.updated'
   | 'onramp.transaction.success'
@@ -2538,176 +2488,90 @@ type EventType =
   | 'customers.capability.changed'
   | 'customers.customer.deleted'
   | 'customers.requirement.changed'
-type WebhookTarget = { url: {}; headers?: { [x: string]: string } | undefined }
-type WebhookResponseLabels = { [x: string]: string }
+type WebhookTarget = { url: Url; headers?: { [key: string]: string } }
+type WebhookResponseLabels = { [key: string]: string }
 type WebhookSubscriptionResponse = {
   createdAt: string
-  updatedAt?: string | undefined
-  description?: WebhookDescription | undefined
+  updatedAt?: string
+  description?: WebhookDescription
   eventTypes: EventType[]
   isEnabled: boolean
-  metadata?: { secret?: string | undefined } | undefined
+  metadata?: Metadata & { secret?: string }
   secret: string
   subscriptionId: string
   target: WebhookTarget
-  labels?: WebhookResponseLabels | undefined
+  labels?: WebhookResponseLabels
 }
 type WebhookSubscriptionListResponse = {
   subscriptions: WebhookSubscriptionResponse[]
-  nextPageToken?: string | undefined
-}
-type WebhookMetadata = { [x: string]: string }
-type WebhookRequestLabels = { [x: string]: string }
+} & ListResponse
+type WebhookMetadata = { [key: string]: string }
+type WebhookRequestLabels = { [key: string]: string }
 type WebhookSubscriptionRequest = {
-  description?: WebhookDescription | undefined
+  description?: WebhookDescription
   eventTypes: EventType[]
   isEnabled: boolean
   target: WebhookTarget
-  metadata?: WebhookMetadata | undefined
-  labels?: WebhookRequestLabels | undefined
+  metadata?: WebhookMetadata
+  labels?: WebhookRequestLabels
 }
 type WebhookSubscriptionUpdateRequest = {
-  description?: WebhookDescription | undefined
+  description?: WebhookDescription
   eventTypes: EventType[]
   isEnabled: boolean
   target: WebhookTarget
-  metadata?: WebhookMetadata | undefined
-  labels?: WebhookRequestLabels | undefined
+  metadata?: WebhookMetadata
+  labels?: WebhookRequestLabels
 }
 type WebhookEventResponseDetail = {
-  httpCode?: number | undefined
-  elapsedTimeMs?: number | undefined
-  body?: string | undefined
-  errorName?: string | undefined
+  httpCode?: number
+  elapsedTimeMs?: number
+  body?: string
+  errorName?: string
 }
 type WebhookEventResponse = {
   eventId: string
   eventTypeName: string
   status: 'pending' | 'processing' | 'succeeded' | 'failed' | 'retrying'
   createdAt: string
-  succeededAt?: string | undefined
+  succeededAt?: string
   retryCount: number
-  response?: WebhookEventResponseDetail | undefined
+  response?: WebhookEventResponseDetail
 }
 type WebhookEventListResponse = { events: WebhookEventResponse[] }
-type X402Version = 1 | 2
-type X402ExactEvmPayload = {
-  signature: string
-  authorization: {
-    from: string
-    to: string
-    value: string
-    validAfter: string
-    validBefore: string
-    nonce: string
-  }
+type WebhookMatchStatus = 'retrying' | 'abandoned' | 'succeeded' | 'failed'
+type WebhookDeliveryAttempt = {
+  result: 'success' | 'retryable_failure' | 'permanent_failure'
+  errorMessage?: string
+  attemptedAt: string
+  statusCode?: number
+  attemptNumber: number
+  requestHeaders?: { name: string; value: string }[]
+  targetUrl?: string
 }
-type X402ExactEvmPermit2Payload = {
-  signature: string
-  permit2Authorization: {
-    from: string
-    permitted: { token: string; amount: string }
-    spender: string
-    nonce: string
-    deadline: string
-    witness: { to: string; validAfter: string; extra?: string | undefined }
-  }
+type WebhookMatchResponse = {
+  eventId: string
+  matchId: string
+  subscriptionId: string
+  eventType: string
+  status: WebhookMatchStatus
+  createdAt: string
+  occurredAt: string
+  succeededAt?: string
+  attemptCount: number
+  payload?: { [key: string]: unknown }
+  latestAttempt?: WebhookDeliveryAttempt
+  nextAttemptAt?: string
 }
-type X402ExactSolanaPayload = { transaction: string }
-type X402UptoEvmPermit2Payload = {
-  signature: string
-  permit2Authorization: {
-    from: string
-    permitted: { token: string; amount: string }
-    spender: string
-    nonce: string
-    deadline: string
-    witness: { to: string; facilitator: string; validAfter: string }
-  }
+type WebhookMatchListResponse = { matches: WebhookMatchResponse[] } & ListResponse
+type WebhookDeliveryResponse = {
+  deliveryId: string
+  matchId: string
+  eventId: string
+  subscriptionId: string
+  attempt: WebhookDeliveryAttempt
 }
-type X402BatchSettlementChannelConfig = {
-  payer: string
-  payerAuthorizer: string
-  receiver: string
-  receiverAuthorizer: string
-  token: string
-  withdrawDelay: number
-  salt: string
-}
-type X402BatchSettlementVoucher = {
-  channelId: string
-  maxClaimableAmount: string
-  signature: string
-}
-type X402BatchSettlementDepositPayload = {
-  type: 'deposit'
-  channelConfig: X402BatchSettlementChannelConfig
-  voucher: X402BatchSettlementVoucher
-  deposit: {
-    amount: string
-    authorization: {
-      erc3009Authorization?:
-        | { validAfter: string; validBefore: string; salt: string; signature: string }
-        | undefined
-    }
-  }
-}
-type X402BatchSettlementVoucherPayload = {
-  type: 'voucher'
-  channelConfig: X402BatchSettlementChannelConfig
-  voucher: X402BatchSettlementVoucher
-}
-type X402BatchSettlementClaim = {
-  voucher: { channel: X402BatchSettlementChannelConfig; maxClaimableAmount: string }
-  signature: string
-  totalClaimed: string
-}
-type X402BatchSettlementRefundPayload = {
-  type: 'refund'
-  channelConfig: X402BatchSettlementChannelConfig
-  voucher: X402BatchSettlementVoucher
-  amount?: string | undefined
-  refundNonce?: string | undefined
-  claims?: X402BatchSettlementClaim[] | undefined
-  refundAuthorizerSignature?: string | undefined
-  claimAuthorizerSignature?: string | undefined
-}
-type X402BatchSettlementClaimPayload = {
-  type: 'claim'
-  claims: X402BatchSettlementClaim[]
-  claimAuthorizerSignature?: string | undefined
-}
-type X402BatchSettlementSettlePayload = { type: 'settle'; receiver: string; token: string }
-type X402BatchSettlementEvmPayload =
-  | X402BatchSettlementDepositPayload
-  | X402BatchSettlementVoucherPayload
-  | X402BatchSettlementRefundPayload
-  | X402BatchSettlementClaimPayload
-  | X402BatchSettlementSettlePayload
-type X402ResourceInfo = {
-  url?: string | undefined
-  description?: {} | undefined
-  mimeType?: string | undefined
-}
-type X402V2PaymentPayload = {
-  x402Version: {}
-  payload:
-    | X402ExactEvmPayload
-    | X402ExactEvmPermit2Payload
-    | X402ExactSolanaPayload
-    | X402UptoEvmPermit2Payload
-    | X402BatchSettlementEvmPayload
-  accepted: X402V2PaymentRequirements
-  resource?: X402ResourceInfo | undefined
-  extensions?: { [x: string]: unknown } | undefined
-}
-type X402V1PaymentPayload = {
-  x402Version: {}
-  scheme: 'exact'
-  network: {}
-  payload: X402ExactEvmPayload | X402ExactEvmPermit2Payload | X402ExactSolanaPayload
-}
-type X402PaymentPayload = X402V2PaymentPayload | X402V1PaymentPayload
+type WebhookDeliveryListResponse = { deliveries: WebhookDeliveryResponse[] } & ListResponse
 type X402VerifyInvalidReason =
   | 'insufficient_funds'
   | 'invalid_scheme'
@@ -2908,8 +2772,8 @@ type X402VerifyInvalidReason =
 type X402VerifyPaymentRejection = {
   isValid: boolean
   invalidReason: X402VerifyInvalidReason
-  invalidMessage?: string | undefined
-  payer?: {} | undefined
+  invalidMessage?: string
+  payer?: BlockchainAddress
 }
 type X402SettleErrorReason =
   | 'insufficient_funds'
@@ -3130,10 +2994,10 @@ type X402SettleErrorReason =
 type X402SettlePaymentRejection = {
   success: boolean
   errorReason: X402SettleErrorReason
-  errorMessage?: string | undefined
-  payer?: {} | undefined
-  transaction?: string | undefined
-  network?: string | undefined
+  errorMessage?: string
+  payer?: BlockchainAddress
+  transaction?: string
+  network?: string
 }
 type X402SupportedPaymentKind = {
   x402Version: X402Version
@@ -3152,117 +3016,100 @@ type X402SupportedPaymentKind = {
     | 'eip155:4801'
     | 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp'
     | 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1'
-  extra?: { [x: string]: unknown } | undefined
+  extra?: { [key: string]: unknown }
 }
 type X402ResourceQuality = {
-  l30DaysTotalCalls?: number | undefined
-  l30DaysUniquePayers?: number | undefined
-  lastCalledAt?: string | undefined
+  l30DaysTotalCalls?: number
+  l30DaysUniquePayers?: number
+  lastCalledAt?: string
 }
 type X402DiscoveryResource = {
   resource: string
-  description?: string | undefined
+  description?: string
   type: 'http' | 'mcp'
   x402Version: X402Version
-  lastUpdated?: string | undefined
-  accepts?: X402PaymentRequirements[] | undefined
-  extensions?: { [x: string]: unknown } | undefined
-  quality?: X402ResourceQuality | undefined
-  serviceName?: string | undefined
-  tags?: string[] | undefined
-  bundleSlugs?: string[] | undefined
-  iconUrl?: {} | undefined
-  curated?: boolean | undefined
-  skillUrl?: {} | undefined
+  lastUpdated?: string
+  accepts?: X402PaymentRequirements[]
+  extensions?: { [key: string]: unknown }
+  quality?: X402ResourceQuality
+  serviceName?: string
+  tags?: string[]
+  bundleSlugs?: string[]
+  iconUrl?: Url
+  curated?: boolean
+  skillUrl?: Url
 }
 type X402DiscoveryResourcesResponse = {
   x402Version: X402Version
   items: X402DiscoveryResource[]
-  pagination: {
-    limit?: number | undefined
-    offset?: number | undefined
-    total?: number | undefined
-  }
+  pagination: { limit?: number; offset?: number; total?: number }
 }
 type X402DiscoveryMerchantResponse = {
   x402Version: X402Version
   payTo: BlockchainAddress
   resources: X402DiscoveryResource[]
-  pagination: {
-    limit?: number | undefined
-    offset?: number | undefined
-    total?: number | undefined
-  }
+  pagination: { limit?: number; offset?: number; total?: number }
 }
 type X402SearchResourcesResponse = {
   resources: X402DiscoveryResource[]
   partialResults: boolean
-  searchMethod?: 'text' | 'vector' | 'hybrid' | undefined
+  searchMethod?: 'text' | 'vector' | 'hybrid'
   x402Version: X402Version
 }
 type X402McpRequest = {
   jsonrpc: '2.0'
-  id?: string | number | undefined
+  id?: string | number
   method: string
-  params?: { [x: string]: unknown } | undefined
+  params?: { [key: string]: unknown }
 }
-type X402McpError = { code: number; message: string; data?: { [x: string]: unknown } | undefined }
+type X402McpError = { code: number; message: string; data?: { [key: string]: unknown } }
 type X402McpResponse = {
   jsonrpc: '2.0'
-  id?: string | number | undefined
-  result?: { [x: string]: unknown } | undefined
-  error?: X402McpError | undefined
+  id?: (string | number) | null
+  result?: { [key: string]: unknown }
+  error?: X402McpError
 }
-type X402Bundle = { slug: string; name: string; description?: string | undefined }
+type X402Bundle = { slug: string; name: string; description?: string }
 type X402BundlesResponse = { bundles: X402Bundle[] }
-type X402BundleResponse = {
-  slug: string
-  name: string
-  description?: string | undefined
-  resources: X402DiscoveryResource[]
-}
-type X402ValidateRequest = { resource: {}; method?: 'GET' | 'POST' | undefined }
+type X402BundleResponse = X402Bundle & { resources: X402DiscoveryResource[] }
+type X402ValidateRequest = { resource: HttpsUrl; method?: 'GET' | 'POST' }
 type X402ValidateCheck = {
   check: 'reachable' | 'returns_402' | 'has_bazaar_extension' | 'parse'
   passed: boolean
   detail: string
-  expected?: string | undefined
-  actual?: string | undefined
+  expected?: string
+  actual?: string
   severity: 'required' | 'advisory'
 }
-type X402ValidateSimulation = {
-  outcome: 'accepted' | 'rejected'
-  rejectionReason?: string | undefined
+type X402ValidateSimulation = { outcome: 'accepted' | 'rejected'; rejectionReason?: string }
+type X402ValidateIndex = {
+  active: boolean
+  lastCrawledAt: string | null
+  quality?: X402ResourceQuality
 }
 type X402ValidateResponse = {
   valid: boolean
   statusCode: number | null
   x402Version: number | null
   preflight: X402ValidateCheck[]
-  paymentRequirements: {}
-  bazaarExtension: { [x: string]: unknown } | null
+  paymentRequirements: X402PaymentRequirements | null
+  bazaarExtension: { [key: string]: unknown } | null
   simulation: X402ValidateSimulation
-  index: {
-    active: boolean
-    lastCrawledAt: string | null
-    quality?:
-      | {
-          l30DaysTotalCalls?: number | undefined
-          l30DaysUniquePayers?: number | undefined
-          lastCalledAt?: string | undefined
-        }
-      | undefined
-  }
+  index: X402ValidateIndex | null
 }
 type InitiateOnrampVerificationRequest = {
   channel: 'sms' | 'email'
   destination: PhoneNumber | Email
 }
-type OnrampVerificationInitiation = { verificationId: {}; otpExpiresAt: string }
 type OnrampVerificationId = string
+type OnrampVerificationInitiation = { verificationId: OnrampVerificationId; otpExpiresAt: string }
 type SubmitOnrampVerificationRequest = { otpCode: string }
-type OnrampVerificationConfirmation = { verificationId: {}; verificationExpiresAt: string }
+type OnrampVerificationConfirmation = {
+  verificationId: OnrampVerificationId
+  verificationExpiresAt: string
+}
 type OnrampOrderPaymentMethodTypeId = 'GUEST_CHECKOUT_APPLE_PAY' | 'GUEST_CHECKOUT_GOOGLE_PAY'
+type OnrampUserAuthToken = string
 type OnrampOrderFee = {
   type: 'FEE_TYPE_NETWORK' | 'FEE_TYPE_EXCHANGE'
   amount: string
@@ -3285,42 +3132,44 @@ type OnrampOrder = {
   purchaseCurrency: string
   fees: OnrampOrderFee[]
   exchangeRate: string
-  destinationAddress: {}
+  destinationAddress: BlockchainAddress
   destinationNetwork: string
   status: OnrampOrderStatus
-  txHash?: string | undefined
+  txHash?: string
   createdAt: string
   updatedAt: string
-  partnerUserRef?: string | undefined
-  partnerId?: string | undefined
+  partnerUserRef?: string
+  partnerId?: string
 }
 type OnrampPaymentLinkType =
   | 'PAYMENT_LINK_TYPE_APPLE_PAY_BUTTON'
   | 'PAYMENT_LINK_TYPE_GOOGLE_PAY_BUTTON'
   | 'PAYMENT_LINK_TYPE_EMBEDDED_ORDER'
-type OnrampPaymentLink = { url: {}; paymentLinkType: OnrampPaymentLinkType }
+type OnrampPaymentLink = { url: Url; paymentLinkType: OnrampPaymentLinkType }
 type OnrampQuotePaymentMethodTypeId =
   | 'CARD'
   | 'ACH'
   | 'APPLE_PAY'
+  | 'GOOGLE_PAY'
   | 'PAYPAL'
   | 'FIAT_WALLET'
   | 'CRYPTO_WALLET'
+type Uri = string
 type OnrampSessionRequest = {
   purchaseCurrency: string
   destinationNetwork: string
-  destinationAddress: {}
-  paymentAmount?: string | undefined
-  purchaseAmount?: string | undefined
-  paymentCurrency?: string | undefined
-  paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-  country?: string | undefined
-  subdivision?: string | undefined
-  redirectUrl?: {} | undefined
-  clientIp?: string | undefined
-  partnerUserRef?: string | undefined
+  destinationAddress: BlockchainAddress
+  paymentAmount?: string
+  purchaseAmount?: string
+  paymentCurrency?: string
+  paymentMethod?: OnrampQuotePaymentMethodTypeId
+  country?: string
+  subdivision?: string
+  redirectUrl?: Uri
+  clientIp?: string
+  partnerUserRef?: string
 }
-type OnrampSession = { onrampUrl: {} }
+type OnrampSession = { onrampUrl: Url }
 type OnrampQuote = {
   paymentTotal: string
   paymentSubtotal: string
@@ -3331,8 +3180,9 @@ type OnrampQuote = {
   fees: OnrampOrderFee[]
   exchangeRate: string
 }
-type OnrampMobileChallenge = { challenge: {}; expiresAt: string }
-type CreateOnrampMobileSessionRequest = { [x: string]: unknown } | { [x: string]: unknown }
+type OnrampMobileChallengeToken = string
+type OnrampMobileChallenge = { challenge: OnrampMobileChallengeToken; expiresAt: string }
+type CreateOnrampMobileSessionRequest = unknown | unknown
 type IosAttestationChallenge = { challenge: string; expiresAt: string }
 type IosBundleId = string
 type IosAttestationPayload = { keyId: string; attestation: string; bundleId: IosBundleId }
@@ -3347,7 +3197,7 @@ type OnrampUserIdType = 'phone_number'
 type OnrampLimitType = 'weekly_spending' | 'lifetime_transactions'
 type OnrampUserLimit = {
   limitType: OnrampLimitType
-  currency?: string | undefined
+  currency?: string
   limit: string
   remaining: string
 }
@@ -3359,50 +3209,38 @@ type OnrampLimitUpgradeOption = {
   fields: OnrampLimitUpgradeIdentityFieldKey[]
   limitUpgrades: OnrampLimitUpgrade[]
 }
-type OnrampLimitUpgradeIdentityFields = {
-  ssnLast4?: string | undefined
-  dateOfBirth?:
-    | { day?: string | undefined; month?: string | undefined; year?: string | undefined }
-    | undefined
-}
+type OnrampLimitUpgradeInteractionMode = 'api' | 'embedded'
+type OnrampLimitUpgradeIdentityFields = { ssnLast4?: string; dateOfBirth?: DateOfBirth }
 type OnrampLimitUpgradeRequest = {
   userId: string
   userIdType: OnrampUserIdType
-  interactionMode?: {} | undefined
-  fields?: OnrampLimitUpgradeIdentityFields | undefined
+  interactionMode?: OnrampLimitUpgradeInteractionMode
+  fields?: OnrampLimitUpgradeIdentityFields
 }
-type OnrampLimitUpgradeEmbeddedResponse = { upgradeUrl: {}; expiresAt: string }
-type PaymentMethodId = string
-type FedwirePaymentMethod = {
+type OnrampLimitUpgradeEmbeddedResponse = { upgradeUrl: Url; expiresAt: string }
+type PaymentMethodBase = {
   paymentMethodId: PaymentMethodId
   active: boolean
   createdAt: string
   updatedAt: string
-  paymentRail: 'fedwire'
-  fedwire: { asset: string; bankName: string; accountLast4: string; routingNumber: string }
 }
-type SwiftPaymentMethod = {
-  paymentMethodId: PaymentMethodId
-  active: boolean
-  createdAt: string
-  updatedAt: string
-  paymentRail: 'swift'
-  swift: {
-    asset: string
-    bankName: string
-    accountLast4: string
-    ibanLast4?: string | undefined
-    bic: string
-  }
+type FedwireDetails = {
+  asset: string
+  bankName: string
+  accountLast4: string
+  routingNumber: string
 }
-type SepaPaymentMethod = {
-  paymentMethodId: PaymentMethodId
-  active: boolean
-  createdAt: string
-  updatedAt: string
-  paymentRail: 'sepa'
-  sepa: { asset: string; bankName: string; ibanLast4: string; bic: string }
+type FedwirePaymentMethod = PaymentMethodBase & { paymentRail: 'fedwire'; fedwire: FedwireDetails }
+type SwiftDetails = {
+  asset: string
+  bankName: string
+  accountLast4: string
+  ibanLast4?: string
+  bic: string
 }
+type SwiftPaymentMethod = PaymentMethodBase & { paymentRail: 'swift'; swift: SwiftDetails }
+type SepaDetails = { asset: string; bankName: string; ibanLast4: string; bic: string }
+type SepaPaymentMethod = PaymentMethodBase & { paymentRail: 'sepa'; sepa: SepaDetails }
 type PaymentMethodsPaymentMethod = FedwirePaymentMethod | SwiftPaymentMethod | SepaPaymentMethod
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -3411,25 +3249,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                owner?: string[] | undefined
-                type?: AccountType | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; owner?: unknown; type?: AccountType }
             }
-            output: { accounts: Account[]; nextPageToken?: string | undefined }
+            output: { accounts: Account[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                owner?: string[] | undefined
-                type?: AccountType | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; owner?: unknown; type?: AccountType }
             }
             output: Error
             outputFormat: 'json'
@@ -3437,41 +3265,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateAccountRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateAccountRequest }
             output: Account
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateAccountRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateAccountRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateAccountRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateAccountRequest }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateAccountRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateAccountRequest }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateAccountRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateAccountRequest }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -3500,19 +3318,163 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/v2/accounts/:accountId/balances': {
+    '/v2/accounts/:accountId/policy': {
       $get:
         | {
+            input: { param: { accountId: AccountId } }
+            output: AppliedAccountPolicy
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { accountId: AccountId } }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+      $put:
+        | {
             input: { param: { accountId: AccountId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
-            }
-            output: { balances: Balance[]; nextPageToken?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: AccountPolicy
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { accountId: AccountId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: UpdateAccountPolicyRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+      $delete:
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            }
+            output: {}
+            outputFormat: string
+            status: 204
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3520,7 +3482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { accountId: AccountId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3528,7 +3490,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { accountId: AccountId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3536,7 +3506,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { accountId: AccountId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3544,7 +3514,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { accountId: AccountId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3552,7 +3538,75 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { accountId: AccountId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/v2/accounts/:accountId/balances': {
+      $get:
+        | {
+            input: { param: { accountId: AccountId } } & {
+              query: { pageSize?: unknown; pageToken?: string }
+            }
+            output: Balances & ListResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              query: { pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              query: { pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              query: { pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              query: { pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              query: { pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { accountId: AccountId } } & {
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3603,94 +3657,80 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/customers': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateCustomerRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateCustomerRequest }
             output: Customer
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateCustomerRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateCustomerRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateCustomerRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateCustomerRequest }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateCustomerRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateCustomerRequest }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateCustomerRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateCustomerRequest }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateCustomerRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateCustomerRequest }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateCustomerRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateCustomerRequest }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
-            output: { customers: Customer[]; nextPageToken?: string | undefined }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
+            output: { customers: Customer[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -3703,9 +3743,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 customerType: CustomerType
-                capabilities: CapabilityName[]
-                countryCode?: CountryCode | undefined
-                citizenship?: CountryCode | undefined
+                capabilities: unknown
+                countryCode?: CountryCode
+                citizenship?: CountryCode
               }
             }
             output: RequirementsMap
@@ -3716,9 +3756,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 customerType: CustomerType
-                capabilities: CapabilityName[]
-                countryCode?: CountryCode | undefined
-                citizenship?: CountryCode | undefined
+                capabilities: unknown
+                countryCode?: CountryCode
+                citizenship?: CountryCode
               }
             }
             output: Error
@@ -3729,9 +3769,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 customerType: CustomerType
-                capabilities: CapabilityName[]
-                countryCode?: CountryCode | undefined
-                citizenship?: CountryCode | undefined
+                capabilities: unknown
+                countryCode?: CountryCode
+                citizenship?: CountryCode
               }
             }
             output: Error
@@ -3742,9 +3782,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 customerType: CustomerType
-                capabilities: CapabilityName[]
-                countryCode?: CountryCode | undefined
-                citizenship?: CountryCode | undefined
+                capabilities: unknown
+                countryCode?: CountryCode
+                citizenship?: CountryCode
               }
             }
             output: Error
@@ -3755,9 +3795,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 customerType: CustomerType
-                capabilities: CapabilityName[]
-                countryCode?: CountryCode | undefined
-                citizenship?: CountryCode | undefined
+                capabilities: unknown
+                countryCode?: CountryCode
+                citizenship?: CountryCode
               }
             }
             output: Error
@@ -3768,9 +3808,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 customerType: CustomerType
-                capabilities: CapabilityName[]
-                countryCode?: CountryCode | undefined
-                citizenship?: CountryCode | undefined
+                capabilities: unknown
+                countryCode?: CountryCode
+                citizenship?: CountryCode
               }
             }
             output: Error
@@ -3826,7 +3866,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: {}
             outputFormat: string
@@ -3834,7 +3874,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3842,7 +3882,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3850,7 +3890,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3858,7 +3898,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3866,7 +3906,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3874,7 +3914,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3883,7 +3923,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Customer
             outputFormat: 'json'
@@ -3891,7 +3931,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3899,7 +3939,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3907,7 +3947,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3915,7 +3955,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3923,7 +3963,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3931,7 +3971,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3939,7 +3979,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3947,7 +3987,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3955,7 +3995,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { customerId: CustomerId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: UpdateCustomerRequest }
             output: Error
             outputFormat: 'json'
@@ -3968,32 +4008,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                accountId?: AccountId | undefined
-                address?: string | undefined
-                type?: DepositDestinationType | undefined
-                network?: string | undefined
-                status?: DepositDestinationStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                accountId?: AccountId
+                address?: string
+                type?: DepositDestinationType
+                network?: string
+                status?: DepositDestinationStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
-            output: {
-              depositDestinations: DepositDestination[]
-              nextPageToken?: string | undefined
-            }
+            output: { depositDestinations: DepositDestination[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                accountId?: AccountId | undefined
-                address?: string | undefined
-                type?: DepositDestinationType | undefined
-                network?: string | undefined
-                status?: DepositDestinationStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                accountId?: AccountId
+                address?: string
+                type?: DepositDestinationType
+                network?: string
+                status?: DepositDestinationStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -4003,13 +4040,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                accountId?: AccountId | undefined
-                address?: string | undefined
-                type?: DepositDestinationType | undefined
-                network?: string | undefined
-                status?: DepositDestinationStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                accountId?: AccountId
+                address?: string
+                type?: DepositDestinationType
+                network?: string
+                status?: DepositDestinationStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -4019,13 +4056,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                accountId?: AccountId | undefined
-                address?: string | undefined
-                type?: DepositDestinationType | undefined
-                network?: string | undefined
-                status?: DepositDestinationStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                accountId?: AccountId
+                address?: string
+                type?: DepositDestinationType
+                network?: string
+                status?: DepositDestinationStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -4034,7 +4071,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: DepositDestination
@@ -4042,7 +4079,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4050,7 +4087,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4058,7 +4095,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4066,7 +4103,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4074,7 +4111,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4082,7 +4119,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4090,7 +4127,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4098,7 +4135,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDepositDestinationRequest
             }
             output: Error
@@ -4144,33 +4181,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/transfers': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: TransferRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: TransferRequest }
             output: Transfer
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: TransferRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: TransferRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: TransferRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: TransferRequest }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: TransferRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: TransferRequest }
             output: Error
             outputFormat: 'json'
             status: 422
@@ -4179,47 +4208,47 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                status?: TransferStatus | undefined
-                accountId?: AccountId | undefined
-                sourceAccountId?: AccountId | undefined
-                targetAccountId?: AccountId | undefined
-                createdAfter?: string | undefined
-                createdBefore?: string | undefined
-                updatedAfter?: string | undefined
-                updatedBefore?: string | undefined
-                sourceAsset?: string | undefined
-                targetAsset?: string | undefined
-                sourceAddress?: BlockchainAddress | undefined
-                targetAddress?: BlockchainAddress | undefined
-                targetEmail?: Email | undefined
-                transferId?: string | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                status?: TransferStatus
+                accountId?: AccountId
+                sourceAccountId?: AccountId
+                targetAccountId?: AccountId
+                createdAfter?: string
+                createdBefore?: string
+                updatedAfter?: string
+                updatedBefore?: string
+                sourceAsset?: string
+                targetAsset?: string
+                sourceAddress?: BlockchainAddress
+                targetAddress?: BlockchainAddress
+                targetEmail?: Email
+                transferId?: string
+                pageSize?: unknown
+                pageToken?: string
               }
             }
-            output: { transfers: Transfer[]; nextPageToken?: string | undefined }
+            output: { transfers: Transfer[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                status?: TransferStatus | undefined
-                accountId?: AccountId | undefined
-                sourceAccountId?: AccountId | undefined
-                targetAccountId?: AccountId | undefined
-                createdAfter?: string | undefined
-                createdBefore?: string | undefined
-                updatedAfter?: string | undefined
-                updatedBefore?: string | undefined
-                sourceAsset?: string | undefined
-                targetAsset?: string | undefined
-                sourceAddress?: BlockchainAddress | undefined
-                targetAddress?: BlockchainAddress | undefined
-                targetEmail?: Email | undefined
-                transferId?: string | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                status?: TransferStatus
+                accountId?: AccountId
+                sourceAccountId?: AccountId
+                targetAccountId?: AccountId
+                createdAfter?: string
+                createdBefore?: string
+                updatedAfter?: string
+                updatedBefore?: string
+                sourceAsset?: string
+                targetAsset?: string
+                sourceAddress?: BlockchainAddress
+                targetAddress?: BlockchainAddress
+                targetEmail?: Email
+                transferId?: string
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -4253,81 +4282,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/transfers/:transferId/execute': {
       $post:
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Transfer
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            }
+            input: { param: { transferId: string } } & { header: { 'X-Idempotency-Key'?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -4338,7 +4347,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: DepositTravelRuleRequest }
             output: DepositTravelRuleResponse
             outputFormat: 'json'
@@ -4346,7 +4355,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: DepositTravelRuleRequest }
             output: Error
             outputFormat: 'json'
@@ -4354,7 +4363,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: DepositTravelRuleRequest }
             output: Error
             outputFormat: 'json'
@@ -4362,7 +4371,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { transferId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: DepositTravelRuleRequest }
             output: Error
             outputFormat: 'json'
@@ -4373,7 +4382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/payment-sessions': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreatePaymentSessionRequest
             }
             output: PaymentSession
@@ -4381,7 +4390,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreatePaymentSessionRequest
             }
             output: Error
@@ -4389,7 +4398,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreatePaymentSessionRequest
             }
             output: Error
@@ -4397,7 +4406,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreatePaymentSessionRequest
             }
             output: Error
@@ -4405,7 +4414,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreatePaymentSessionRequest
             }
             output: Error
@@ -4413,7 +4422,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreatePaymentSessionRequest
             }
             output: Error
@@ -4422,31 +4431,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
-            output: { paymentSessions: PaymentSession[]; nextPageToken?: string | undefined }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
+            output: { paymentSessions: PaymentSession[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -4497,7 +4506,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelPaymentSessionRequest }
             output: PaymentSession
             outputFormat: 'json'
@@ -4505,7 +4514,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelPaymentSessionRequest }
             output: Error
             outputFormat: 'json'
@@ -4513,7 +4522,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelPaymentSessionRequest }
             output: Error
             outputFormat: 'json'
@@ -4521,7 +4530,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelPaymentSessionRequest }
             output: Error
             outputFormat: 'json'
@@ -4529,7 +4538,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelPaymentSessionRequest }
             output: Error
             outputFormat: 'json'
@@ -4537,7 +4546,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelPaymentSessionRequest }
             output: Error
             outputFormat: 'json'
@@ -4545,7 +4554,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelPaymentSessionRequest }
             output: Error
             outputFormat: 'json'
@@ -4557,11 +4566,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: WalletAuthorizationOptionsResponse
             outputFormat: 'json'
@@ -4569,11 +4574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -4581,11 +4582,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -4593,11 +4590,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -4605,11 +4598,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -4617,11 +4606,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -4633,7 +4618,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletAuthorizationRequest }
             output: Authorization
             outputFormat: 'json'
@@ -4641,7 +4626,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4649,7 +4634,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4657,7 +4642,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4665,7 +4650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4673,7 +4658,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4681,7 +4666,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4694,10 +4679,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Authorization
@@ -4707,10 +4692,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Error
@@ -4720,10 +4705,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Error
@@ -4733,10 +4718,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Error
@@ -4746,10 +4731,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Error
@@ -4759,10 +4744,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Error
@@ -4772,10 +4757,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Error
@@ -4785,10 +4770,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
               header: {
-                'PAYMENT-SIGNATURE'?: string | undefined
-                'X-External-Reference-Id'?: {} | undefined
-                'X-Customer-Display-Reference-Code'?: {} | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'PAYMENT-SIGNATURE'?: string
+                'X-External-Reference-Id'?: ExternalReferenceId
+                'X-Customer-Display-Reference-Code'?: CustomerReferenceCode
+                'X-Idempotency-Key'?: string
               }
             }
             output: Error
@@ -4801,7 +4786,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Authorization
             outputFormat: 'json'
@@ -4809,7 +4794,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4817,7 +4802,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4825,7 +4810,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4833,7 +4818,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4841,7 +4826,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4849,7 +4834,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4857,7 +4842,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'cb-authz-id': string; 'X-Idempotency-Key'?: string }
             } & { json: CoinbaseAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4869,7 +4854,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Authorization
             outputFormat: 'json'
@@ -4877,7 +4862,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4885,7 +4870,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4893,7 +4878,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4901,7 +4886,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4909,7 +4894,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4917,7 +4902,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4925,7 +4910,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: MandateAuthorizationRequest }
             output: Error
             outputFormat: 'json'
@@ -4937,15 +4922,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { authorizations: Authorization[]; nextPageToken?: string | undefined }
+            output: { authorizations: Authorization[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -4953,7 +4938,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -4961,7 +4946,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -4969,7 +4954,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -4977,7 +4962,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5033,7 +5018,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateCaptureRequest }
             output: Capture
             outputFormat: 'json'
@@ -5041,7 +5026,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateCaptureRequest }
             output: Error
             outputFormat: 'json'
@@ -5049,7 +5034,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateCaptureRequest }
             output: Error
             outputFormat: 'json'
@@ -5057,7 +5042,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateCaptureRequest }
             output: Error
             outputFormat: 'json'
@@ -5065,7 +5050,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateCaptureRequest }
             output: Error
             outputFormat: 'json'
@@ -5073,7 +5058,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateCaptureRequest }
             output: Error
             outputFormat: 'json'
@@ -5081,7 +5066,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateCaptureRequest }
             output: Error
             outputFormat: 'json'
@@ -5090,15 +5075,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { captures: Capture[]; nextPageToken?: string | undefined }
+            output: { captures: Capture[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5106,7 +5091,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5114,7 +5099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5122,7 +5107,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5130,7 +5115,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5176,7 +5161,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateVoidRequest }
             output: Void
             outputFormat: 'json'
@@ -5184,7 +5169,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateVoidRequest }
             output: Error
             outputFormat: 'json'
@@ -5192,7 +5177,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateVoidRequest }
             output: Error
             outputFormat: 'json'
@@ -5200,7 +5185,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateVoidRequest }
             output: Error
             outputFormat: 'json'
@@ -5208,7 +5193,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateVoidRequest }
             output: Error
             outputFormat: 'json'
@@ -5216,7 +5201,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateVoidRequest }
             output: Error
             outputFormat: 'json'
@@ -5224,7 +5209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateVoidRequest }
             output: Error
             outputFormat: 'json'
@@ -5233,15 +5218,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { voids: Void[]; nextPageToken?: string | undefined }
+            output: { voids: Void[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5249,7 +5234,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5257,7 +5242,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5265,7 +5250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5273,7 +5258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5319,7 +5304,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateRefundRequest }
             output: Refund
             outputFormat: 'json'
@@ -5327,7 +5312,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateRefundRequest }
             output: Error
             outputFormat: 'json'
@@ -5335,7 +5320,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateRefundRequest }
             output: Error
             outputFormat: 'json'
@@ -5343,7 +5328,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateRefundRequest }
             output: Error
             outputFormat: 'json'
@@ -5351,7 +5336,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateRefundRequest }
             output: Error
             outputFormat: 'json'
@@ -5359,7 +5344,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateRefundRequest }
             output: Error
             outputFormat: 'json'
@@ -5367,7 +5352,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CreateRefundRequest }
             output: Error
             outputFormat: 'json'
@@ -5376,15 +5361,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { refunds: Refund[]; nextPageToken?: string | undefined }
+            output: { refunds: Refund[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5392,7 +5377,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5400,7 +5385,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5408,7 +5393,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5416,7 +5401,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentSessionId: PaymentSessionId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5461,49 +5446,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/mandates': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateMandateRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateMandateRequest }
             output: Mandate
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateMandateRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateMandateRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateMandateRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateMandateRequest }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateMandateRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateMandateRequest }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateMandateRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateMandateRequest }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateMandateRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateMandateRequest }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -5512,25 +5485,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                address?: BlockchainAddress | undefined
-                network?: PaymentSourceNetwork | undefined
-                status?: MandateStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                address?: BlockchainAddress
+                network?: PaymentSourceNetwork
+                status?: MandateStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
-            output: { mandates: Mandate[]; nextPageToken?: string | undefined }
+            output: { mandates: Mandate[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                address?: BlockchainAddress | undefined
-                network?: PaymentSourceNetwork | undefined
-                status?: MandateStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                address?: BlockchainAddress
+                network?: PaymentSourceNetwork
+                status?: MandateStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -5540,11 +5513,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                address?: BlockchainAddress | undefined
-                network?: PaymentSourceNetwork | undefined
-                status?: MandateStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                address?: BlockchainAddress
+                network?: PaymentSourceNetwork
+                status?: MandateStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -5554,11 +5527,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                address?: BlockchainAddress | undefined
-                network?: PaymentSourceNetwork | undefined
-                status?: MandateStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                address?: BlockchainAddress
+                network?: PaymentSourceNetwork
+                status?: MandateStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -5568,11 +5541,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                address?: BlockchainAddress | undefined
-                network?: PaymentSourceNetwork | undefined
-                status?: MandateStatus | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                address?: BlockchainAddress
+                network?: PaymentSourceNetwork
+                status?: MandateStatus
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -5619,7 +5592,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelMandateRequest }
             output: Mandate
             outputFormat: 'json'
@@ -5627,7 +5600,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelMandateRequest }
             output: Error
             outputFormat: 'json'
@@ -5635,7 +5608,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelMandateRequest }
             output: Error
             outputFormat: 'json'
@@ -5643,7 +5616,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelMandateRequest }
             output: Error
             outputFormat: 'json'
@@ -5651,7 +5624,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelMandateRequest }
             output: Error
             outputFormat: 'json'
@@ -5659,7 +5632,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: CancelMandateRequest }
             output: Error
             outputFormat: 'json'
@@ -5671,15 +5644,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { revocations: Revocation[]; nextPageToken?: string | undefined }
+            output: { revocations: Revocation[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5687,7 +5660,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5695,7 +5668,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5703,7 +5676,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5749,7 +5722,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletRevocationRequest }
             output: Revocation
             outputFormat: 'json'
@@ -5757,7 +5730,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletRevocationRequest }
             output: Error
             outputFormat: 'json'
@@ -5765,7 +5738,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletRevocationRequest }
             output: Error
             outputFormat: 'json'
@@ -5773,7 +5746,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletRevocationRequest }
             output: Error
             outputFormat: 'json'
@@ -5781,7 +5754,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletRevocationRequest }
             output: Error
             outputFormat: 'json'
@@ -5789,7 +5762,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletRevocationRequest }
             output: Error
             outputFormat: 'json'
@@ -5797,7 +5770,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletRevocationRequest }
             output: Error
             outputFormat: 'json'
@@ -5855,15 +5828,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { approvals: Approval[]; nextPageToken?: string | undefined }
+            output: { approvals: Approval[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5871,7 +5844,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5879,7 +5852,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5887,7 +5860,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5933,7 +5906,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Approval
             outputFormat: 'json'
@@ -5941,7 +5914,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Error
             outputFormat: 'json'
@@ -5949,7 +5922,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Error
             outputFormat: 'json'
@@ -5957,7 +5930,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Error
             outputFormat: 'json'
@@ -5965,7 +5938,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Error
             outputFormat: 'json'
@@ -5973,7 +5946,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Error
             outputFormat: 'json'
@@ -5981,7 +5954,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Error
             outputFormat: 'json'
@@ -5989,7 +5962,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: WalletApprovalRequest }
             output: Error
             outputFormat: 'json'
@@ -6001,11 +5974,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: WalletMandateApprovalOptionsResponse
             outputFormat: 'json'
@@ -6013,11 +5982,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -6025,11 +5990,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -6037,11 +5998,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -6049,11 +6006,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -6061,11 +6014,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -6073,11 +6022,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -6085,11 +6030,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { mandateId: MandateId } } & {
-              query: {
-                addresses: BlockchainAddress[]
-                network?: PaymentSourceNetwork | undefined
-                asset?: Asset | undefined
-              }
+              query: { addresses: unknown; network?: PaymentSourceNetwork; asset?: Asset }
             }
             output: Error
             outputFormat: 'json'
@@ -6097,76 +6038,58 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/v2/top-up-links': {
+    '/v2/acceptance/top-up-links': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: TopUpLink
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: CreateTopUpLinkRequest
-            }
+            input: { header: { 'X-Idempotency-Key'?: string } } & { json: CreateTopUpLinkRequest }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -6176,7 +6099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/disbursements': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDisbursementRequest
             }
             output: Disbursement
@@ -6184,7 +6107,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDisbursementRequest
             }
             output: Error
@@ -6192,7 +6115,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDisbursementRequest
             }
             output: Error
@@ -6200,7 +6123,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDisbursementRequest
             }
             output: Error
@@ -6208,7 +6131,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDisbursementRequest
             }
             output: Error
@@ -6216,7 +6139,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: CreateDisbursementRequest
             }
             output: Error
@@ -6227,25 +6150,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                status?: PaymentActionStatus | undefined
-                sourceAccountId?: string | undefined
-                externalReferenceId?: string | undefined
+                pageSize?: unknown
+                pageToken?: string
+                status?: PaymentActionStatus
+                sourceAccountId?: string
+                externalReferenceId?: string
               }
             }
-            output: { disbursements: Disbursement[]; nextPageToken?: string | undefined }
+            output: { disbursements: Disbursement[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                status?: PaymentActionStatus | undefined
-                sourceAccountId?: string | undefined
-                externalReferenceId?: string | undefined
+                pageSize?: unknown
+                pageToken?: string
+                status?: PaymentActionStatus
+                sourceAccountId?: string
+                externalReferenceId?: string
               }
             }
             output: Error
@@ -6255,11 +6178,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                status?: PaymentActionStatus | undefined
-                sourceAccountId?: string | undefined
-                externalReferenceId?: string | undefined
+                pageSize?: unknown
+                pageToken?: string
+                status?: PaymentActionStatus
+                sourceAccountId?: string
+                externalReferenceId?: string
               }
             }
             output: Error
@@ -6269,11 +6192,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                status?: PaymentActionStatus | undefined
-                sourceAccountId?: string | undefined
-                externalReferenceId?: string | undefined
+                pageSize?: unknown
+                pageToken?: string
+                status?: PaymentActionStatus
+                sourceAccountId?: string
+                externalReferenceId?: string
               }
             }
             output: Error
@@ -6283,11 +6206,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                status?: PaymentActionStatus | undefined
-                sourceAccountId?: string | undefined
-                externalReferenceId?: string | undefined
+                pageSize?: unknown
+                pageToken?: string
+                status?: PaymentActionStatus
+                sourceAccountId?: string
+                externalReferenceId?: string
               }
             }
             output: Error
@@ -6333,19 +6256,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/end-users': {
       $post:
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
-                userId?: string | undefined
+                userId?: string
                 authenticationMethods: AuthenticationMethods
-                evmAccount?:
-                  | {
-                      createSmartAccount?: boolean | undefined
-                      enableSpendPermissions?: boolean | undefined
-                    }
-                  | undefined
-                solanaAccount?: { createSmartAccount?: boolean | undefined } | undefined
+                evmAccount?: { createSmartAccount?: boolean; enableSpendPermissions?: boolean }
+                solanaAccount?: { createSmartAccount?: boolean }
               }
             }
             output: EndUser
@@ -6353,19 +6269,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
-                userId?: string | undefined
+                userId?: string
                 authenticationMethods: AuthenticationMethods
-                evmAccount?:
-                  | {
-                      createSmartAccount?: boolean | undefined
-                      enableSpendPermissions?: boolean | undefined
-                    }
-                  | undefined
-                solanaAccount?: { createSmartAccount?: boolean | undefined } | undefined
+                evmAccount?: { createSmartAccount?: boolean; enableSpendPermissions?: boolean }
+                solanaAccount?: { createSmartAccount?: boolean }
               }
             }
             output: Error
@@ -6373,19 +6282,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
-                userId?: string | undefined
+                userId?: string
                 authenticationMethods: AuthenticationMethods
-                evmAccount?:
-                  | {
-                      createSmartAccount?: boolean | undefined
-                      enableSpendPermissions?: boolean | undefined
-                    }
-                  | undefined
-                solanaAccount?: { createSmartAccount?: boolean | undefined } | undefined
+                evmAccount?: { createSmartAccount?: boolean; enableSpendPermissions?: boolean }
+                solanaAccount?: { createSmartAccount?: boolean }
               }
             }
             output: Error
@@ -6393,19 +6295,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
-                userId?: string | undefined
+                userId?: string
                 authenticationMethods: AuthenticationMethods
-                evmAccount?:
-                  | {
-                      createSmartAccount?: boolean | undefined
-                      enableSpendPermissions?: boolean | undefined
-                    }
-                  | undefined
-                solanaAccount?: { createSmartAccount?: boolean | undefined } | undefined
+                evmAccount?: { createSmartAccount?: boolean; enableSpendPermissions?: boolean }
+                solanaAccount?: { createSmartAccount?: boolean }
               }
             }
             output: Error
@@ -6413,19 +6308,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
-                userId?: string | undefined
+                userId?: string
                 authenticationMethods: AuthenticationMethods
-                evmAccount?:
-                  | {
-                      createSmartAccount?: boolean | undefined
-                      enableSpendPermissions?: boolean | undefined
-                    }
-                  | undefined
-                solanaAccount?: { createSmartAccount?: boolean | undefined } | undefined
+                evmAccount?: { createSmartAccount?: boolean; enableSpendPermissions?: boolean }
+                solanaAccount?: { createSmartAccount?: boolean }
               }
             }
             output: Error
@@ -6433,19 +6321,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
-                userId?: string | undefined
+                userId?: string
                 authenticationMethods: AuthenticationMethods
-                evmAccount?:
-                  | {
-                      createSmartAccount?: boolean | undefined
-                      enableSpendPermissions?: boolean | undefined
-                    }
-                  | undefined
-                solanaAccount?: { createSmartAccount?: boolean | undefined } | undefined
+                evmAccount?: { createSmartAccount?: boolean; enableSpendPermissions?: boolean }
+                solanaAccount?: { createSmartAccount?: boolean }
               }
             }
             output: Error
@@ -6454,73 +6335,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                sort?: ('createdAt=asc' | 'createdAt=desc')[] | undefined
-              }
-            }
-            output: { endUsers: EndUser[]; nextPageToken?: string | undefined }
+            input: { query: { pageSize?: unknown; pageToken?: string; sort?: unknown } }
+            output: { endUsers: EndUser[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                sort?: ('createdAt=asc' | 'createdAt=desc')[] | undefined
-              }
-            }
+            input: { query: { pageSize?: unknown; pageToken?: string; sort?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                sort?: ('createdAt=asc' | 'createdAt=desc')[] | undefined
-              }
-            }
+            input: { query: { pageSize?: unknown; pageToken?: string; sort?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                sort?: ('createdAt=asc' | 'createdAt=desc')[] | undefined
-              }
-            }
+            input: { query: { pageSize?: unknown; pageToken?: string; sort?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                sort?: ('createdAt=asc' | 'createdAt=desc')[] | undefined
-              }
-            }
+            input: { query: { pageSize?: unknown; pageToken?: string; sort?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                sort?: ('createdAt=asc' | 'createdAt=desc')[] | undefined
-              }
-            }
+            input: { query: { pageSize?: unknown; pageToken?: string; sort?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -6578,11 +6423,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                email?: Email | undefined
-                oauthProvider?: OAuth2ProviderType | undefined
-                oauthSubject?: string | undefined
-                phoneNumber?: PhoneNumber | undefined
-                siweAddress?: BlockchainAddress | undefined
+                email?: Email
+                oauthProvider?: OAuth2ProviderType
+                oauthSubject?: string
+                phoneNumber?: PhoneNumber
+                siweAddress?: BlockchainAddress
               }
             }
             output: { endUsers: EndUser[] }
@@ -6592,11 +6437,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                email?: Email | undefined
-                oauthProvider?: OAuth2ProviderType | undefined
-                oauthSubject?: string | undefined
-                phoneNumber?: PhoneNumber | undefined
-                siweAddress?: BlockchainAddress | undefined
+                email?: Email
+                oauthProvider?: OAuth2ProviderType
+                oauthSubject?: string
+                phoneNumber?: PhoneNumber
+                siweAddress?: BlockchainAddress
               }
             }
             output: Error
@@ -6606,11 +6451,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                email?: Email | undefined
-                oauthProvider?: OAuth2ProviderType | undefined
-                oauthSubject?: string | undefined
-                phoneNumber?: PhoneNumber | undefined
-                siweAddress?: BlockchainAddress | undefined
+                email?: Email
+                oauthProvider?: OAuth2ProviderType
+                oauthSubject?: string
+                phoneNumber?: PhoneNumber
+                siweAddress?: BlockchainAddress
               }
             }
             output: Error
@@ -6620,11 +6465,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                email?: Email | undefined
-                oauthProvider?: OAuth2ProviderType | undefined
-                oauthSubject?: string | undefined
-                phoneNumber?: PhoneNumber | undefined
-                siweAddress?: BlockchainAddress | undefined
+                email?: Email
+                oauthProvider?: OAuth2ProviderType
+                oauthSubject?: string
+                phoneNumber?: PhoneNumber
+                siweAddress?: BlockchainAddress
               }
             }
             output: Error
@@ -6637,72 +6482,72 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: { evmAccount: EndUserEvmAccount }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -6713,72 +6558,72 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: { evmSmartAccount: EndUserEvmSmartAccount }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { enableSpendPermissions?: boolean | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -6789,72 +6634,72 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: { solanaAccount: EndUserSolanaAccount }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
             input: { param: { userId: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { [x: string]: unknown } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -6864,9 +6709,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/end-users/import': {
       $post:
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6879,9 +6722,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6894,9 +6735,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6909,9 +6748,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6924,9 +6761,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6939,9 +6774,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6954,9 +6787,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6969,9 +6800,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -6984,9 +6813,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 userId: string
                 authenticationMethods: AuthenticationMethods
@@ -7005,25 +6832,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                projectID?: string | undefined
-                network?: BorrowProductNetwork | undefined
-                protocol?: BorrowProductProtocol | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                projectID?: string
+                network?: BorrowProductNetwork
+                protocol?: BorrowProductProtocol
+                pageSize?: unknown
+                pageToken?: string
               }
             }
-            output: { borrowProducts: BorrowProduct[]; nextPageToken?: string | undefined }
+            output: { borrowProducts: BorrowProduct[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                projectID?: string | undefined
-                network?: BorrowProductNetwork | undefined
-                protocol?: BorrowProductProtocol | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                projectID?: string
+                network?: BorrowProductNetwork
+                protocol?: BorrowProductProtocol
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -7033,11 +6860,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                projectID?: string | undefined
-                network?: BorrowProductNetwork | undefined
-                protocol?: BorrowProductProtocol | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                projectID?: string
+                network?: BorrowProductNetwork
+                protocol?: BorrowProductProtocol
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -7047,11 +6874,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                projectID?: string | undefined
-                network?: BorrowProductNetwork | undefined
-                protocol?: BorrowProductProtocol | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                projectID?: string
+                network?: BorrowProductNetwork
+                protocol?: BorrowProductProtocol
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -7061,11 +6888,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                projectID?: string | undefined
-                network?: BorrowProductNetwork | undefined
-                protocol?: BorrowProductProtocol | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                projectID?: string
+                network?: BorrowProductNetwork
+                protocol?: BorrowProductProtocol
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -7075,11 +6902,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                projectID?: string | undefined
-                network?: BorrowProductNetwork | undefined
-                protocol?: BorrowProductProtocol | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
+                projectID?: string
+                network?: BorrowProductNetwork
+                protocol?: BorrowProductProtocol
+                pageSize?: unknown
+                pageToken?: string
               }
             }
             output: Error
@@ -7092,7 +6919,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { borrowProductId: BorrowProductId } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: BorrowProduct
             outputFormat: 'json'
@@ -7100,7 +6927,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { borrowProductId: BorrowProductId } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -7108,7 +6935,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { borrowProductId: BorrowProductId } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -7116,7 +6943,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { borrowProductId: BorrowProductId } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -7124,7 +6951,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { borrowProductId: BorrowProductId } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -7132,7 +6959,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { borrowProductId: BorrowProductId } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -7140,7 +6967,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { borrowProductId: BorrowProductId } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -7151,155 +6978,133 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/evm/sign/transaction': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: { signedTransaction: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: { address: string; transaction: string; walletSecretId?: string | undefined }
-            }
+            } & { json: { address: string; transaction: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -7309,11 +7114,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/evm/send/transaction': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7330,7 +7135,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7339,11 +7144,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7360,7 +7165,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7369,11 +7174,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7390,7 +7195,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7399,11 +7204,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7420,7 +7225,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7429,11 +7234,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7450,7 +7255,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7459,11 +7264,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7480,7 +7285,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7489,11 +7294,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7510,7 +7315,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7519,11 +7324,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7540,7 +7345,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7549,11 +7354,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7570,7 +7375,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7579,11 +7384,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7600,7 +7405,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7609,11 +7414,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
@@ -7630,7 +7435,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
               }
             }
@@ -7643,17 +7448,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/evm/:address/send/:asset': {
       $post:
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7667,31 +7472,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
-            output: {
-              transactionHash?: (string | null) | undefined
-              userOpHash?: (string | null) | undefined
-            }
+            output: { transactionHash?: string | null; userOpHash?: string | null }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7705,10 +7507,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7716,17 +7518,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7740,10 +7542,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7751,17 +7553,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7775,10 +7577,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7786,17 +7588,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7810,10 +7612,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7821,17 +7623,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7845,10 +7647,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7856,17 +7658,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7880,10 +7682,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7891,17 +7693,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7915,10 +7717,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7926,17 +7728,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7950,10 +7752,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
             output: Error
@@ -7961,17 +7763,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network:
                   | 'base'
@@ -7985,12 +7787,301 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'arbitrum-sepolia'
                   | 'world'
                   | 'world-sepolia'
-                useCdpPaymaster?: boolean | undefined
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
+                useCdpPaymaster?: boolean
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
               }
             }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/positions': {
+      $get:
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: { lendPositions: LendPosition[] } & ListResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+        | {
+            input: { param: { userId: string; address: string } } & {
+              query: {
+                vaultIds?: unknown
+                pageSize?: unknown
+                pageToken?: string
+                projectID?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 504
+          }
+    }
+  } & {
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/deposit': {
+      $post:
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: EoaVaultDepositResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 402
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/withdraw': {
+      $post:
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: EoaVaultWithdrawResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 402
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: EoaVaultWithdrawRequest }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -8000,121 +8091,121 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/evm/sign/message': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: { signature: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -8124,181 +8215,121 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/evm/sign/typed-data': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: { signature: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & {
-              json: {
-                address: string
-                typedData: EIP712Message
-                walletSecretId?: string | undefined
-              }
-            }
+            } & { json: { address: string; typedData: EIP712Message; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -8308,48 +8339,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/delegation': {
       $get:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } }
+            input: { param: { userId: string } } & { query: { projectID?: string } }
             output: { expiresAt: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } }
+            input: { param: { userId: string } } & { query: { projectID?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } }
+            input: { param: { userId: string } } & { query: { projectID?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } }
+            input: { param: { userId: string } } & { query: { projectID?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } }
+            input: { param: { userId: string } } & { query: { projectID?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } }
+            input: { param: { userId: string } } & { query: { projectID?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $delete:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: {}
@@ -8357,11 +8388,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8369,11 +8400,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8381,11 +8412,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8393,11 +8424,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8405,11 +8436,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8421,11 +8452,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/delegation/revoke': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: {}
@@ -8433,11 +8464,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 204
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8445,11 +8476,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8457,11 +8488,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8469,11 +8500,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8481,11 +8512,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8498,110 +8529,110 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: { expiresAt: string }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
-            } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { expiresAt: string; walletSecretId: string } }
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { expiresAt: string; walletSecretId: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -8609,7 +8640,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: { expiresAt: string }
             outputFormat: 'json'
@@ -8617,7 +8648,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -8625,7 +8656,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -8633,7 +8664,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -8641,7 +8672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -8649,7 +8680,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -8658,12 +8689,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: {}
@@ -8672,12 +8703,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8686,12 +8717,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8700,12 +8731,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8714,12 +8745,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8728,12 +8759,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8746,12 +8777,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: {}
@@ -8760,12 +8791,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8774,12 +8805,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8788,12 +8819,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8802,12 +8833,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8816,12 +8847,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: BlockchainAddress } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
+                'X-Idempotency-Key'?: string
               }
             } & { json: RevokeDelegationRequest }
             output: Error
@@ -8833,18 +8864,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/evm/eip7702/delegation': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: { delegationOperationId: string }
@@ -8852,18 +8883,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -8871,18 +8902,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -8890,18 +8921,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -8909,18 +8940,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -8928,18 +8959,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -8947,18 +8978,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -8966,18 +8997,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -8985,18 +9016,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9004,18 +9035,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 429
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9023,18 +9054,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9042,18 +9073,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-                walletSecretId?: string | undefined
+                enableSpendPermissions?: boolean
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9066,7 +9097,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { userId: string; address: string; userOpHash: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: EvmUserOperation
             outputFormat: 'json'
@@ -9074,7 +9105,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string; userOpHash: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9082,7 +9113,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string; userOpHash: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9090,7 +9121,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string; userOpHash: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9098,7 +9129,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string; userOpHash: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9106,7 +9137,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string; userOpHash: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9114,7 +9145,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string; userOpHash: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9126,22 +9157,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: EvmUserOperation
@@ -9150,22 +9181,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9174,22 +9205,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9198,22 +9229,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9222,22 +9253,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9246,22 +9277,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9270,22 +9301,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9294,22 +9325,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9318,22 +9349,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9342,22 +9373,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Idempotency-Key'?: string | undefined
-                'X-Wallet-Auth'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Idempotency-Key'?: string
+                'X-Wallet-Auth'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
                 useCdpPaymaster: boolean
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                walletSecretId?: string | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                walletSecretId?: string
+                dataSuffix?: string
               }
             }
             output: Error
@@ -9370,23 +9401,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { userId: string; address: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                projectID?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; projectID?: string }
             }
-            output: { borrowPositions: BorrowPosition[]; nextPageToken?: string | undefined }
+            output: { borrowPositions: BorrowPosition[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                projectID?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9394,11 +9417,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                projectID?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9406,11 +9425,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                projectID?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9418,11 +9433,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                projectID?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9430,11 +9441,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                projectID?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9442,11 +9449,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                projectID?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; projectID?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -9455,7 +9458,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: EvmUserOperation
             outputFormat: 'json'
@@ -9463,7 +9466,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9471,7 +9474,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9479,7 +9482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9487,7 +9490,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9495,7 +9498,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9503,7 +9506,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9511,7 +9514,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9519,7 +9522,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9527,7 +9530,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CreateBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9539,7 +9542,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: EvmUserOperation
             outputFormat: 'json'
@@ -9547,7 +9550,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9555,7 +9558,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9563,7 +9566,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9571,7 +9574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9579,7 +9582,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9587,7 +9590,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9595,7 +9598,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9603,7 +9606,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: AdjustBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9615,7 +9618,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: EvmUserOperation
             outputFormat: 'json'
@@ -9623,7 +9626,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9631,7 +9634,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9639,7 +9642,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9647,7 +9650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9655,7 +9658,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9663,7 +9666,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9671,7 +9674,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
             output: Error
             outputFormat: 'json'
@@ -9679,8 +9682,176 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { userId: string; address: string } } & {
-              query: { projectID?: string | undefined }
+              query: { projectID?: string }
             } & { header: { 'X-Wallet-Auth': string } } & { json: CloseBorrowPositionRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/v2/embedded-wallet-api/end-users/:userId/evm/smart-accounts/:address/lend/deposit': {
+      $post:
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: SmartAccountVaultDepositResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 402
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultDepositRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/v2/embedded-wallet-api/end-users/:userId/evm/smart-accounts/:address/lend/withdraw': {
+      $post:
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: SmartAccountVaultWithdrawResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 402
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: { param: { userId: string; address: unknown } } & {
+              query: { projectID?: string }
+            } & { header: { 'X-Wallet-Auth': string } } & { json: SmartAccountVaultWithdrawRequest }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -9690,133 +9861,133 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/solana/sign/message': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: { signature: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
-            } & { json: { address: string; message: string; walletSecretId?: string | undefined } }
+            } & { json: { address: string; message: string; walletSecretId?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -9826,18 +9997,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/solana/sign/transaction': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: { signedTransaction: string }
@@ -9845,18 +10016,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9864,18 +10035,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9883,18 +10054,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9902,18 +10073,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9921,18 +10092,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9940,18 +10111,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9959,18 +10130,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9978,18 +10149,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -9997,18 +10168,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10016,18 +10187,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
-                network?: 'solana' | 'solana-devnet' | undefined
+                network?: 'solana' | 'solana-devnet'
                 transaction: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10039,61 +10210,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/solana/sign/x402-payment': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
-            output: { paymentPayload: {} }
+            output: { paymentPayload: X402PaymentPayload }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10101,30 +10248,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10132,30 +10267,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10163,30 +10286,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10194,30 +10305,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10225,30 +10324,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10256,30 +10343,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10287,30 +10362,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10318,30 +10381,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10349,30 +10400,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                paymentRequired: {
-                  x402Version: {}
-                  accepts: X402PaymentRequirements[]
-                  resource?:
-                    | {
-                        url?: string | undefined
-                        description?: {} | undefined
-                        mimeType?: string | undefined
-                      }
-                    | undefined
-                  error?: string | undefined
-                  extensions?: { [x: string]: unknown } | undefined
-                }
+                paymentRequired: X402PaymentRequired
                 acceptsIndex: number
                 address: string
-                walletSecretId?: string | undefined
+                walletSecretId?: string
               }
             }
             output: Error
@@ -10384,19 +10423,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/solana/send/transaction': {
       $post:
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: { transactionSignature: string }
@@ -10404,19 +10443,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10424,19 +10463,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10444,19 +10483,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10464,19 +10503,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10484,19 +10523,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10504,19 +10543,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10524,19 +10563,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10544,19 +10583,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10564,19 +10603,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string } } & { query: { projectID?: string | undefined } } & {
+            input: { param: { userId: string } } & { query: { projectID?: string } } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
                 address: string
                 network: 'solana' | 'solana-devnet'
-                walletSecretId?: string | undefined
+                walletSecretId?: string
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10588,22 +10627,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embedded-wallet-api/end-users/:userId/solana/:address/send/:asset': {
       $post:
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: { transactionSignature: string }
@@ -10611,22 +10650,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10634,22 +10673,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10657,22 +10696,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10680,22 +10719,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10703,22 +10742,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10726,22 +10765,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10749,22 +10788,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10772,22 +10811,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10795,22 +10834,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { param: { userId: string; address: {}; asset: {} } } & {
-              query: { projectID?: string | undefined }
+            input: { param: { userId: string; address: unknown; asset: unknown } } & {
+              query: { projectID?: string }
             } & {
               header: {
-                'X-Wallet-Auth'?: string | undefined
-                'X-Idempotency-Key'?: string | undefined
-                'X-Developer-Auth'?: string | undefined
+                'X-Wallet-Auth'?: string
+                'X-Idempotency-Key'?: string
+                'X-Developer-Auth'?: string
               }
             } & {
               json: {
-                to: {}
+                to: BlockchainAddress
                 amount: string
                 network: 'solana' | 'solana-devnet'
-                createRecipientAta?: boolean | undefined
-                walletSecretId?: string | undefined
-                useCdpSponsor?: boolean | undefined
+                createRecipientAta?: boolean
+                walletSecretId?: string
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -10822,98 +10861,98 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/evm/accounts': {
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
-            output: { accounts: EvmAccount[]; nextPageToken?: string | undefined }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
+            output: { accounts: EvmAccount[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $post:
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: EvmAccount
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -10960,65 +10999,65 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: EvmAccount
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -11044,7 +11083,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11068,7 +11107,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11092,7 +11131,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11116,7 +11155,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11140,7 +11179,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11164,7 +11203,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11188,7 +11227,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11212,7 +11251,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11236,7 +11275,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11260,7 +11299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11284,7 +11323,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & {
               json: {
                 network:
@@ -11312,7 +11351,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: { signedTransaction: string }
             outputFormat: 'json'
@@ -11320,7 +11359,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11328,7 +11367,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11336,7 +11375,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11344,7 +11383,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11352,7 +11391,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11360,7 +11399,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11368,7 +11407,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11376,7 +11415,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11384,7 +11423,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11392,7 +11431,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { transaction: string } }
             output: Error
             outputFormat: 'json'
@@ -11404,7 +11443,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: { signature: string }
             outputFormat: 'json'
@@ -11412,7 +11451,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11420,7 +11459,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11428,7 +11467,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11436,7 +11475,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11444,7 +11483,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11452,7 +11491,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11460,7 +11499,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11468,7 +11507,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { hash: string } }
             output: Error
             outputFormat: 'json'
@@ -11480,7 +11519,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: { signature: string }
             outputFormat: 'json'
@@ -11488,7 +11527,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11496,7 +11535,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11504,7 +11543,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11512,7 +11551,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11520,7 +11559,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11528,7 +11567,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11536,7 +11575,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11544,7 +11583,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { message: string } }
             output: Error
             outputFormat: 'json'
@@ -11556,7 +11595,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: { signature: string }
             outputFormat: 'json'
@@ -11564,7 +11603,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11572,7 +11611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11580,7 +11619,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11588,7 +11627,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11596,7 +11635,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11604,7 +11643,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11612,7 +11651,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11620,7 +11659,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EIP712Message }
             output: Error
             outputFormat: 'json'
@@ -11632,130 +11671,80 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: { delegationOperationId: string }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                network: EvmEip7702DelegationNetwork
-                enableSpendPermissions?: boolean | undefined
-              }
-            }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network: EvmEip7702DelegationNetwork; enableSpendPermissions?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -11805,79 +11794,79 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/evm/smart-accounts': {
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
-            output: { accounts: EvmSmartAccount[]; nextPageToken?: string | undefined }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
+            output: { accounts: EvmSmartAccount[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: { owners: string[]; name?: string | undefined }
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { owners: string[]; name?: string }
             }
             output: EvmSmartAccount
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: { owners: string[]; name?: string | undefined }
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { owners: string[]; name?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: { owners: string[]; name?: string | undefined }
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { owners: string[]; name?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: { owners: string[]; name?: string | undefined }
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { owners: string[]; name?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: { owners: string[]; name?: string | undefined }
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { owners: string[]; name?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: { owners: string[]; name?: string | undefined }
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { owners: string[]; name?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -11903,126 +11892,72 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/evm/accounts/import': {
       $post:
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: EvmAccount
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
-              json: {
-                encryptedPrivateKey: string
-                name?: string | undefined
-                accountPolicy?: string | undefined
-              }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string; accountPolicy?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -12034,7 +11969,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: { encryptedPrivateKey: string }
             outputFormat: 'json'
@@ -12042,7 +11977,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12050,7 +11985,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12058,7 +11993,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12066,7 +12001,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12074,7 +12009,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12082,7 +12017,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12090,7 +12025,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12098,7 +12033,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12110,7 +12045,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: { encryptedPrivateKey: string }
             outputFormat: 'json'
@@ -12118,7 +12053,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12126,7 +12061,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12134,7 +12069,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12142,7 +12077,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12150,7 +12085,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12158,7 +12093,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12166,7 +12101,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12174,7 +12109,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -12222,49 +12157,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: EvmSmartAccount
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { address: string } } & { json: { name?: string | undefined } }
+            input: { param: { address: string } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -12278,9 +12213,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                dataSuffix?: string
               }
             }
             output: EvmUserOperation
@@ -12292,9 +12227,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                dataSuffix?: string
               }
             }
             output: Error
@@ -12306,9 +12241,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                dataSuffix?: string
               }
             }
             output: Error
@@ -12320,9 +12255,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                dataSuffix?: string
               }
             }
             output: Error
@@ -12334,9 +12269,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                dataSuffix?: string
               }
             }
             output: Error
@@ -12348,9 +12283,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                dataSuffix?: string
               }
             }
             output: Error
@@ -12362,9 +12297,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
-                dataSuffix?: string | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
+                dataSuffix?: string
               }
             }
             output: Error
@@ -12377,13 +12312,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: EvmUserOperation
@@ -12392,13 +12327,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12407,13 +12342,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12422,13 +12357,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12437,13 +12372,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12452,13 +12387,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12467,13 +12402,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12482,13 +12417,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12497,13 +12432,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12512,13 +12447,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined; 'X-Wallet-Auth': string }
+              header: { 'X-Idempotency-Key'?: string; 'X-Wallet-Auth': string }
             } & {
               json: {
                 network: EvmUserOperationNetwork
                 calls: EvmCall[]
-                paymasterUrl?: {} | undefined
-                paymasterContext?: PaymasterContext | undefined
+                paymasterUrl?: Url
+                paymasterContext?: PaymasterContext
               }
             }
             output: Error
@@ -12647,7 +12582,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: CreateSpendPermissionRequest }
             output: EvmUserOperation
             outputFormat: 'json'
@@ -12655,7 +12590,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: CreateSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12663,7 +12598,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: CreateSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12671,7 +12606,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: CreateSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12679,7 +12614,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: CreateSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12687,7 +12622,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: CreateSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12695,7 +12630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: CreateSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12707,18 +12642,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { address: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: {
-              spendPermissions: SpendPermissionResponseObject[]
-              nextPageToken?: string | undefined
-            }
+            output: { spendPermissions: SpendPermissionResponseObject[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { address: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -12726,7 +12658,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -12734,7 +12666,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -12742,7 +12674,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -12750,7 +12682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -12762,7 +12694,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: RevokeSpendPermissionRequest }
             output: EvmUserOperation
             outputFormat: 'json'
@@ -12770,7 +12702,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: RevokeSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12778,7 +12710,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: RevokeSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12786,7 +12718,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: RevokeSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12794,7 +12726,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: RevokeSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12802,7 +12734,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: RevokeSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
@@ -12810,163 +12742,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: RevokeSpendPermissionRequest }
             output: Error
             outputFormat: 'json'
             status: 503
-          }
-    }
-  } & {
-    '/v2/lend/positions': {
-      $get:
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: { lendPositions: LendPosition[]; nextPageToken?: string | undefined }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 400
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 401
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 404
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 500
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 502
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 503
-          }
-        | {
-            input: {
-              query: {
-                address: string
-                vaultIds?: VaultId[] | undefined
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 504
           }
     }
   } & {
     '/v2/lend/vaults': {
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
-            output: { vaults: Vault[]; nextPageToken?: string | undefined }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
+            output: { vaults: Vault[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -13007,11 +12818,87 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/v2/lend/positions': {
+      $get:
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: { lendPositions: LendPosition[] } & ListResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 502
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 503
+          }
+        | {
+            input: {
+              query: { address: string; vaultIds?: unknown; pageSize?: unknown; pageToken?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 504
+          }
+    }
+  } & {
     '/v2/evm/accounts/:address/lend/redeem-fees': {
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: EoaVaultRedeemFeesResponse
             outputFormat: 'json'
@@ -13019,7 +12906,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13027,7 +12914,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13035,7 +12922,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13043,7 +12930,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13051,7 +12938,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13059,7 +12946,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13067,7 +12954,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13075,7 +12962,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13083,7 +12970,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13091,7 +12978,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: EoaVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13103,7 +12990,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: SmartAccountVaultRedeemFeesResponse
             outputFormat: 'json'
@@ -13111,7 +12998,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13119,7 +13006,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13127,7 +13014,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13135,7 +13022,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13143,7 +13030,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13151,7 +13038,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13159,7 +13046,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13167,7 +13054,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13175,7 +13062,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13183,7 +13070,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: SmartAccountVaultRedeemFeesRequest }
             output: Error
             outputFormat: 'json'
@@ -13195,7 +13082,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: EoaVaultDepositResponse
             outputFormat: 'json'
@@ -13203,7 +13090,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13211,7 +13098,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13219,7 +13106,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13227,7 +13114,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13235,7 +13122,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13243,7 +13130,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13251,7 +13138,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13259,7 +13146,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13267,7 +13154,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13275,7 +13162,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13287,7 +13174,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: SmartAccountVaultDepositResponse
             outputFormat: 'json'
@@ -13295,7 +13182,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13303,7 +13190,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13311,7 +13198,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13319,7 +13206,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13327,7 +13214,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13335,7 +13222,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13343,7 +13230,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13351,7 +13238,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13359,7 +13246,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13367,7 +13254,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: DepositToVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13379,7 +13266,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: EoaVaultWithdrawResponse
             outputFormat: 'json'
@@ -13387,7 +13274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13395,7 +13282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13403,7 +13290,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13411,7 +13298,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13419,7 +13306,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13427,7 +13314,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13435,7 +13322,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13443,7 +13330,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13451,7 +13338,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13459,7 +13346,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13471,7 +13358,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: SmartAccountVaultWithdrawResponse
             outputFormat: 'json'
@@ -13479,7 +13366,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13487,7 +13374,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13495,7 +13382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13503,7 +13390,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13511,7 +13398,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13519,7 +13406,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13527,7 +13414,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13535,7 +13422,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13543,7 +13430,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13551,7 +13438,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: WithdrawFromVaultWithEvmSmartAccountRequest }
             output: Error
             outputFormat: 'json'
@@ -13569,9 +13456,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fromToken: FromToken
                 fromAmount: FromAmount
                 taker: Taker
-                signerAddress?: SignerAddress | undefined
-                gasPrice?: GasPrice | undefined
-                slippageBps?: SlippageBps | undefined
+                signerAddress?: SignerAddress
+                gasPrice?: GasPrice
+                slippageBps?: unknown
               }
             }
             output: GetSwapPriceResponseWrapper
@@ -13586,9 +13473,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fromToken: FromToken
                 fromAmount: FromAmount
                 taker: Taker
-                signerAddress?: SignerAddress | undefined
-                gasPrice?: GasPrice | undefined
-                slippageBps?: SlippageBps | undefined
+                signerAddress?: SignerAddress
+                gasPrice?: GasPrice
+                slippageBps?: unknown
               }
             }
             output: Error
@@ -13603,9 +13490,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fromToken: FromToken
                 fromAmount: FromAmount
                 taker: Taker
-                signerAddress?: SignerAddress | undefined
-                gasPrice?: GasPrice | undefined
-                slippageBps?: SlippageBps | undefined
+                signerAddress?: SignerAddress
+                gasPrice?: GasPrice
+                slippageBps?: unknown
               }
             }
             output: Error
@@ -13620,9 +13507,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fromToken: FromToken
                 fromAmount: FromAmount
                 taker: Taker
-                signerAddress?: SignerAddress | undefined
-                gasPrice?: GasPrice | undefined
-                slippageBps?: SlippageBps | undefined
+                signerAddress?: SignerAddress
+                gasPrice?: GasPrice
+                slippageBps?: unknown
               }
             }
             output: Error
@@ -13637,9 +13524,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fromToken: FromToken
                 fromAmount: FromAmount
                 taker: Taker
-                signerAddress?: SignerAddress | undefined
-                gasPrice?: GasPrice | undefined
-                slippageBps?: SlippageBps | undefined
+                signerAddress?: SignerAddress
+                gasPrice?: GasPrice
+                slippageBps?: unknown
               }
             }
             output: Error
@@ -13654,9 +13541,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fromToken: FromToken
                 fromAmount: FromAmount
                 taker: Taker
-                signerAddress?: SignerAddress | undefined
-                gasPrice?: GasPrice | undefined
-                slippageBps?: SlippageBps | undefined
+                signerAddress?: SignerAddress
+                gasPrice?: GasPrice
+                slippageBps?: unknown
               }
             }
             output: Error
@@ -13668,16 +13555,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/evm/swaps': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: EvmSwapsNetwork
                 toToken: string
                 fromToken: string
                 fromAmount: string
                 taker: string
-                signerAddress?: string | undefined
-                gasPrice?: string | undefined
-                slippageBps?: number | undefined
+                signerAddress?: string
+                gasPrice?: string
+                slippageBps?: number
               }
             }
             output: CreateSwapQuoteResponseWrapper
@@ -13685,16 +13572,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: EvmSwapsNetwork
                 toToken: string
                 fromToken: string
                 fromAmount: string
                 taker: string
-                signerAddress?: string | undefined
-                gasPrice?: string | undefined
-                slippageBps?: number | undefined
+                signerAddress?: string
+                gasPrice?: string
+                slippageBps?: number
               }
             }
             output: Error
@@ -13702,16 +13589,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: EvmSwapsNetwork
                 toToken: string
                 fromToken: string
                 fromAmount: string
                 taker: string
-                signerAddress?: string | undefined
-                gasPrice?: string | undefined
-                slippageBps?: number | undefined
+                signerAddress?: string
+                gasPrice?: string
+                slippageBps?: number
               }
             }
             output: Error
@@ -13719,16 +13606,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: EvmSwapsNetwork
                 toToken: string
                 fromToken: string
                 fromAmount: string
                 taker: string
-                signerAddress?: string | undefined
-                gasPrice?: string | undefined
-                slippageBps?: number | undefined
+                signerAddress?: string
+                gasPrice?: string
+                slippageBps?: number
               }
             }
             output: Error
@@ -13736,16 +13623,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: EvmSwapsNetwork
                 toToken: string
                 fromToken: string
                 fromAmount: string
                 taker: string
-                signerAddress?: string | undefined
-                gasPrice?: string | undefined
-                slippageBps?: number | undefined
+                signerAddress?: string
+                gasPrice?: string
+                slippageBps?: number
               }
             }
             output: Error
@@ -13753,16 +13640,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: EvmSwapsNetwork
                 toToken: string
                 fromToken: string
                 fromAmount: string
                 taker: string
-                signerAddress?: string | undefined
-                gasPrice?: string | undefined
-                slippageBps?: number | undefined
+                signerAddress?: string
+                gasPrice?: string
+                slippageBps?: number
               }
             }
             output: Error
@@ -13775,15 +13662,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { balances: TokenBalance[]; nextPageToken?: string | undefined }
+            output: { balances: TokenBalance[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -13791,7 +13678,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -13799,7 +13686,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -13807,7 +13694,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -13815,7 +13702,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -13916,21 +13803,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                scope?: 'project' | 'account' | undefined
+                groupType?: PolicyGroupType
+                pageSize?: unknown
+                pageToken?: string
+                scope?: 'project' | 'account'
               }
             }
-            output: { policies: Policy[]; nextPageToken?: string | undefined }
+            output: { policies: Policy[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                scope?: 'project' | 'account' | undefined
+                groupType?: PolicyGroupType
+                pageSize?: unknown
+                pageToken?: string
+                scope?: 'project' | 'account'
               }
             }
             output: Error
@@ -13940,9 +13829,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                scope?: 'project' | 'account' | undefined
+                groupType?: PolicyGroupType
+                pageSize?: unknown
+                pageToken?: string
+                scope?: 'project' | 'account'
               }
             }
             output: Error
@@ -13952,9 +13842,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                scope?: 'project' | 'account' | undefined
+                groupType?: PolicyGroupType
+                pageSize?: unknown
+                pageToken?: string
+                scope?: 'project' | 'account'
               }
             }
             output: Error
@@ -13963,85 +13854,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: {
-                scope: 'project' | 'account'
-                description?: string | undefined
-                rules: PolicyRules
-              }
-            }
+            input: { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { scope: 'project' | 'account'; description?: string; rules: PolicyRules } }
             output: Policy
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: {
-                scope: 'project' | 'account'
-                description?: string | undefined
-                rules: PolicyRules
-              }
-            }
+            input: { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { scope: 'project' | 'account'; description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: {
-                scope: 'project' | 'account'
-                description?: string | undefined
-                rules: PolicyRules
-              }
-            }
+            input: { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { scope: 'project' | 'account'; description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: {
-                scope: 'project' | 'account'
-                description?: string | undefined
-                rules: PolicyRules
-              }
-            }
+            input: { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { scope: 'project' | 'account'; description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: {
-                scope: 'project' | 'account'
-                description?: string | undefined
-                rules: PolicyRules
-              }
-            }
+            input: { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { scope: 'project' | 'account'; description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: {
-                scope: 'project' | 'account'
-                description?: string | undefined
-                rules: PolicyRules
-              }
-            }
+            input: { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { scope: 'project' | 'account'; description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
-              json: {
-                scope: 'project' | 'account'
-                description?: string | undefined
-                rules: PolicyRules
-              }
-            }
+            input: { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { scope: 'project' | 'account'; description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -14051,55 +13914,55 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/policy-engine/simulate': {
       $post:
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: PolicySimulationResult
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { json: SimulatePoliciesRequest }
+            input: { query: { groupType?: PolicyGroupType } } & { json: SimulatePoliciesRequest }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -14109,95 +13972,95 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/policy-engine/policies/:policyId': {
       $get:
         | {
-            input: { param: { policyId: string } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } }
             output: Policy
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { policyId: string } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { policyId: string } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { policyId: string } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { policyId: string } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $delete:
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -14205,65 +14068,65 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Policy
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { description?: string | undefined; rules: PolicyRules } }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
+            } & { json: { description?: string; rules: PolicyRules } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -14273,56 +14136,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/policy-engine/policies/:policyId/pause': {
       $post:
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: PausePolicyRequest }
             output: Policy
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: PausePolicyRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: PausePolicyRequest }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: PausePolicyRequest }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: PausePolicyRequest }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: PausePolicyRequest }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: PausePolicyRequest }
             output: Error
             outputFormat: 'json'
@@ -14333,56 +14196,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/policy-engine/policies/:policyId/resume': {
       $post:
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Policy
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { policyId: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+            input: { param: { policyId: string } } & { query: { groupType?: PolicyGroupType } } & {
+              header: { 'X-Idempotency-Key'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -14393,98 +14256,98 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/solana/accounts': {
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
-            output: { accounts: SolanaAccount[]; nextPageToken?: string | undefined }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
+            output: { accounts: SolanaAccount[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $post:
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: SolanaAccount
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -14531,65 +14394,65 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: SolanaAccount
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: { param: { address: string } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { name?: string | undefined; accountPolicy?: string | undefined } }
+            input: { param: { address: string } } & { header: { 'X-Idempotency-Key'?: string } } & {
+              json: { name?: string; accountPolicy?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -14614,73 +14477,73 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/solana/accounts/import': {
       $post:
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: SolanaAccount
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { encryptedPrivateKey: string; name?: string | undefined } }
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
+              json: { encryptedPrivateKey: string; name?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -14691,7 +14554,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: { encryptedPrivateKey: string }
             outputFormat: 'json'
@@ -14699,7 +14562,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14707,7 +14570,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14715,7 +14578,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14723,7 +14586,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14731,7 +14594,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14739,7 +14602,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14747,7 +14610,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14755,7 +14618,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14767,7 +14630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: { encryptedPrivateKey: string }
             outputFormat: 'json'
@@ -14775,7 +14638,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14783,7 +14646,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14791,7 +14654,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14799,7 +14662,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14807,7 +14670,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14815,7 +14678,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14823,7 +14686,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14831,7 +14694,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
             } & { json: { exportEncryptionKey: string } }
             output: Error
             outputFormat: 'json'
@@ -14843,88 +14706,88 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: { signedTransaction: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { network?: 'solana' | 'solana-devnet' | undefined; transaction: string } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { network?: 'solana' | 'solana-devnet'; transaction: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -14935,80 +14798,80 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: { signature: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 409
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
             input: { param: { address: string } } & {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & { json: { message: string; encoding?: 'utf8' | 'base64' | undefined } }
+              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string }
+            } & { json: { message: string; encoding?: 'utf8' | 'base64' } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -15018,13 +14881,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/solana/accounts/send/transaction': {
       $post:
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: { transactionSignature: string }
@@ -15032,13 +14893,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15046,13 +14905,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15060,13 +14917,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15074,13 +14929,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 402
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15088,13 +14941,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15102,13 +14953,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15116,13 +14965,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15130,13 +14977,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15144,13 +14989,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 502
           }
         | {
-            input: {
-              header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string | undefined }
-            } & {
+            input: { header: { 'X-Wallet-Auth': string; 'X-Idempotency-Key'?: string } } & {
               json: {
                 network: 'solana' | 'solana-devnet'
                 transaction: string
-                useCdpSponsor?: boolean | undefined
+                useCdpSponsor?: boolean
               }
             }
             output: Error
@@ -15209,15 +15052,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { address: string; network: ListSolanaTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { balances: SolanaTokenBalance[]; nextPageToken?: string | undefined }
+            output: { balances: SolanaTokenBalance[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { address: string; network: ListSolanaTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15225,7 +15068,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListSolanaTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15233,7 +15076,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListSolanaTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15241,7 +15084,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListSolanaTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15249,7 +15092,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListSolanaTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15287,10 +15130,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                database?: 'base' | 'base_sepolia' | 'solana' | 'hyperevm' | undefined
-                table?: string | undefined
-              }
+              query: { database?: 'base' | 'base_sepolia' | 'solana' | 'hyperevm'; table?: string }
             }
             output: OnchainDataSchemaResponse
             outputFormat: 'json'
@@ -15298,10 +15138,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                database?: 'base' | 'base_sepolia' | 'solana' | 'hyperevm' | undefined
-                table?: string | undefined
-              }
+              query: { database?: 'base' | 'base_sepolia' | 'solana' | 'hyperevm'; table?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15309,10 +15146,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                database?: 'base' | 'base_sepolia' | 'solana' | 'hyperevm' | undefined
-                table?: string | undefined
-              }
+              query: { database?: 'base' | 'base_sepolia' | 'solana' | 'hyperevm'; table?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15358,15 +15192,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
-            output: { balances: TokenBalance[]; nextPageToken?: string | undefined }
+            output: { balances: TokenBalance[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15374,7 +15208,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15382,7 +15216,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15390,7 +15224,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15398,7 +15232,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { address: string; network: ListEvmTokenBalancesNetwork } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -15409,31 +15243,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/data/webhooks/subscriptions': {
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: WebhookSubscriptionListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -15590,10 +15424,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { subscriptionId: string } } & {
               query: {
-                eventId?: string | undefined
-                minCreatedAt?: string | undefined
-                maxCreatedAt?: string | undefined
-                eventTypeNames?: string | undefined
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypeNames?: string
               }
             }
             output: WebhookEventListResponse
@@ -15603,10 +15437,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { subscriptionId: string } } & {
               query: {
-                eventId?: string | undefined
-                minCreatedAt?: string | undefined
-                maxCreatedAt?: string | undefined
-                eventTypeNames?: string | undefined
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypeNames?: string
               }
             }
             output: Error
@@ -15616,10 +15450,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { subscriptionId: string } } & {
               query: {
-                eventId?: string | undefined
-                minCreatedAt?: string | undefined
-                maxCreatedAt?: string | undefined
-                eventTypeNames?: string | undefined
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypeNames?: string
               }
             }
             output: Error
@@ -15629,10 +15463,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { subscriptionId: string } } & {
               query: {
-                eventId?: string | undefined
-                minCreatedAt?: string | undefined
-                maxCreatedAt?: string | undefined
-                eventTypeNames?: string | undefined
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypeNames?: string
               }
             }
             output: Error
@@ -15642,10 +15476,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { subscriptionId: string } } & {
               query: {
-                eventId?: string | undefined
-                minCreatedAt?: string | undefined
-                maxCreatedAt?: string | undefined
-                eventTypeNames?: string | undefined
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypeNames?: string
               }
             }
             output: Error
@@ -15655,12 +15489,244 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { subscriptionId: string } } & {
               query: {
-                eventId?: string | undefined
-                minCreatedAt?: string | undefined
-                maxCreatedAt?: string | undefined
-                eventTypeNames?: string | undefined
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypeNames?: string
               }
             }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/v2/data/webhooks/subscriptions/:subscriptionId/matches': {
+      $get:
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: {
+                pageSize?: unknown
+                pageToken?: string
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypes?: string
+                status?: WebhookMatchStatus
+              }
+            }
+            output: WebhookMatchListResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: {
+                pageSize?: unknown
+                pageToken?: string
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypes?: string
+                status?: WebhookMatchStatus
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: {
+                pageSize?: unknown
+                pageToken?: string
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypes?: string
+                status?: WebhookMatchStatus
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: {
+                pageSize?: unknown
+                pageToken?: string
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypes?: string
+                status?: WebhookMatchStatus
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: {
+                pageSize?: unknown
+                pageToken?: string
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypes?: string
+                status?: WebhookMatchStatus
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: {
+                pageSize?: unknown
+                pageToken?: string
+                eventId?: string
+                minCreatedAt?: string
+                maxCreatedAt?: string
+                eventTypes?: string
+                status?: WebhookMatchStatus
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/v2/data/webhooks/subscriptions/:subscriptionId/matches/:matchId': {
+      $get:
+        | {
+            input: { param: { subscriptionId: string; matchId: string } }
+            output: WebhookMatchResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { subscriptionId: string; matchId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { subscriptionId: string; matchId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { subscriptionId: string; matchId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { subscriptionId: string; matchId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { subscriptionId: string; matchId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/v2/data/webhooks/subscriptions/:subscriptionId/deliveries': {
+      $get:
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: { pageSize?: unknown; pageToken?: string; matchId?: string }
+            }
+            output: WebhookDeliveryListResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: { pageSize?: unknown; pageToken?: string; matchId?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: { pageSize?: unknown; pageToken?: string; matchId?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: { pageSize?: unknown; pageToken?: string; matchId?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: { pageSize?: unknown; pageToken?: string; matchId?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { subscriptionId: string } } & {
+              query: { pageSize?: unknown; pageToken?: string; matchId?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/v2/data/webhooks/subscriptions/:subscriptionId/deliveries/:deliveryId': {
+      $get:
+        | {
+            input: { param: { subscriptionId: string; deliveryId: string } }
+            output: WebhookDeliveryResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { subscriptionId: string; deliveryId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { subscriptionId: string; deliveryId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { subscriptionId: string; deliveryId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { subscriptionId: string; deliveryId: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { subscriptionId: string; deliveryId: string } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -15679,10 +15745,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: {
               isValid: boolean
-              invalidReason?: X402VerifyInvalidReason | undefined
-              invalidMessage?: string | undefined
-              payer: {}
-              extra?: { [x: string]: unknown } | undefined
+              invalidReason?: X402VerifyInvalidReason
+              invalidMessage?: string
+              payer: BlockchainAddress
+              extra?: { [key: string]: unknown }
             }
             outputFormat: 'json'
             status: 200
@@ -15749,13 +15815,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: {
               success: boolean
-              errorReason?: X402SettleErrorReason | undefined
-              errorMessage?: string | undefined
-              payer: {}
+              errorReason?: X402SettleErrorReason
+              errorMessage?: string
+              payer: BlockchainAddress
               transaction: string
               network: string
-              amount?: string | undefined
-              extra?: { [x: string]: unknown } | undefined
+              amount?: string
+              extra?: { [key: string]: unknown }
             }
             outputFormat: 'json'
             status: 200
@@ -15829,7 +15895,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               kinds: X402SupportedPaymentKind[]
               extensions: string[]
-              signers: { [x: string]: string[] }
+              signers: { [key: string]: string[] }
             }
             outputFormat: 'json'
             status: 200
@@ -15842,61 +15908,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/x402/discovery/resources': {
       $get:
         | {
-            input: {
-              query: {
-                type?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { type?: string; limit?: unknown; offset?: unknown } }
             output: X402DiscoveryResourcesResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                type?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { type?: string; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                type?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { type?: string; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              query: {
-                type?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { type?: string; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: {
-              query: {
-                type?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { type?: string; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -15906,61 +15942,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/x402/discovery/merchant': {
       $get:
         | {
-            input: {
-              query: {
-                payTo: BlockchainAddress
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { payTo: BlockchainAddress; limit?: unknown; offset?: unknown } }
             output: X402DiscoveryMerchantResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                payTo: BlockchainAddress
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { payTo: BlockchainAddress; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                payTo: BlockchainAddress
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { payTo: BlockchainAddress; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              query: {
-                payTo: BlockchainAddress
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { payTo: BlockchainAddress; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 502
           }
         | {
-            input: {
-              query: {
-                payTo: BlockchainAddress
-                limit?: number | undefined
-                offset?: number | undefined
-              }
-            }
+            input: { query: { payTo: BlockchainAddress; limit?: unknown; offset?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -15972,18 +15978,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                network?: string | undefined
-                asset?: string | undefined
-                scheme?: string | undefined
-                payTo?: BlockchainAddress | undefined
-                urlSubstring?: string | undefined
-                maxUsdPrice?: string | undefined
-                extensions?: string[] | undefined
-                tags?: string[] | undefined
-                bundleSlugs?: string[] | undefined
-                curatedOnly?: boolean | undefined
-                limit?: number | undefined
+                query?: string
+                network?: string
+                asset?: string
+                scheme?: string
+                payTo?: BlockchainAddress
+                urlSubstring?: string
+                maxUsdPrice?: string
+                extensions?: unknown
+                tags?: unknown
+                bundleSlugs?: unknown
+                curatedOnly?: string
+                limit?: unknown
               }
             }
             output: X402SearchResourcesResponse
@@ -15993,18 +15999,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                network?: string | undefined
-                asset?: string | undefined
-                scheme?: string | undefined
-                payTo?: BlockchainAddress | undefined
-                urlSubstring?: string | undefined
-                maxUsdPrice?: string | undefined
-                extensions?: string[] | undefined
-                tags?: string[] | undefined
-                bundleSlugs?: string[] | undefined
-                curatedOnly?: boolean | undefined
-                limit?: number | undefined
+                query?: string
+                network?: string
+                asset?: string
+                scheme?: string
+                payTo?: BlockchainAddress
+                urlSubstring?: string
+                maxUsdPrice?: string
+                extensions?: unknown
+                tags?: unknown
+                bundleSlugs?: unknown
+                curatedOnly?: string
+                limit?: unknown
               }
             }
             output: Error
@@ -16014,18 +16020,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                network?: string | undefined
-                asset?: string | undefined
-                scheme?: string | undefined
-                payTo?: BlockchainAddress | undefined
-                urlSubstring?: string | undefined
-                maxUsdPrice?: string | undefined
-                extensions?: string[] | undefined
-                tags?: string[] | undefined
-                bundleSlugs?: string[] | undefined
-                curatedOnly?: boolean | undefined
-                limit?: number | undefined
+                query?: string
+                network?: string
+                asset?: string
+                scheme?: string
+                payTo?: BlockchainAddress
+                urlSubstring?: string
+                maxUsdPrice?: string
+                extensions?: unknown
+                tags?: unknown
+                bundleSlugs?: unknown
+                curatedOnly?: string
+                limit?: unknown
               }
             }
             output: Error
@@ -16035,18 +16041,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                network?: string | undefined
-                asset?: string | undefined
-                scheme?: string | undefined
-                payTo?: BlockchainAddress | undefined
-                urlSubstring?: string | undefined
-                maxUsdPrice?: string | undefined
-                extensions?: string[] | undefined
-                tags?: string[] | undefined
-                bundleSlugs?: string[] | undefined
-                curatedOnly?: boolean | undefined
-                limit?: number | undefined
+                query?: string
+                network?: string
+                asset?: string
+                scheme?: string
+                payTo?: BlockchainAddress
+                urlSubstring?: string
+                maxUsdPrice?: string
+                extensions?: unknown
+                tags?: unknown
+                bundleSlugs?: unknown
+                curatedOnly?: string
+                limit?: unknown
               }
             }
             output: Error
@@ -16056,18 +16062,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                network?: string | undefined
-                asset?: string | undefined
-                scheme?: string | undefined
-                payTo?: BlockchainAddress | undefined
-                urlSubstring?: string | undefined
-                maxUsdPrice?: string | undefined
-                extensions?: string[] | undefined
-                tags?: string[] | undefined
-                bundleSlugs?: string[] | undefined
-                curatedOnly?: boolean | undefined
-                limit?: number | undefined
+                query?: string
+                network?: string
+                asset?: string
+                scheme?: string
+                payTo?: BlockchainAddress
+                urlSubstring?: string
+                maxUsdPrice?: string
+                extensions?: unknown
+                tags?: unknown
+                bundleSlugs?: unknown
+                curatedOnly?: string
+                limit?: unknown
               }
             }
             output: Error
@@ -16153,7 +16159,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/onramp/verifications': {
       $post:
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: InitiateOnrampVerificationRequest
             }
             output: OnrampVerificationInitiation
@@ -16161,7 +16167,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: InitiateOnrampVerificationRequest
             }
             output: Error
@@ -16169,7 +16175,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: InitiateOnrampVerificationRequest
             }
             output: Error
@@ -16177,7 +16183,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: InitiateOnrampVerificationRequest
             }
             output: Error
@@ -16185,7 +16191,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: InitiateOnrampVerificationRequest
             }
             output: Error
@@ -16193,7 +16199,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: InitiateOnrampVerificationRequest
             }
             output: Error
@@ -16201,7 +16207,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 429
           }
         | {
-            input: { header: { 'X-Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'X-Idempotency-Key'?: string } } & {
               json: InitiateOnrampVerificationRequest
             }
             output: Error
@@ -16214,7 +16220,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: OnrampVerificationConfirmation
             outputFormat: 'json'
@@ -16222,7 +16228,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: Error
             outputFormat: 'json'
@@ -16230,7 +16236,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: Error
             outputFormat: 'json'
@@ -16238,7 +16244,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: Error
             outputFormat: 'json'
@@ -16246,7 +16252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: Error
             outputFormat: 'json'
@@ -16254,7 +16260,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: Error
             outputFormat: 'json'
@@ -16262,7 +16268,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: Error
             outputFormat: 'json'
@@ -16270,7 +16276,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { verificationId: OnrampVerificationId } } & {
-              header: { 'X-Idempotency-Key'?: string | undefined }
+              header: { 'X-Idempotency-Key'?: string }
             } & { json: SubmitOnrampVerificationRequest }
             output: Error
             outputFormat: 'json'
@@ -16281,61 +16287,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/onramp/orders': {
       $post:
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & {
               json: {
-                agreementAcceptedAt?: string | undefined
-                destinationAddress: {}
+                agreementAcceptedAt?: string
+                destinationAddress: BlockchainAddress
                 destinationNetwork: string
-                email?: string | undefined
-                isQuote?: boolean | undefined
-                partnerOrderRef?: string | undefined
+                email?: string
+                isQuote?: boolean
+                partnerOrderRef?: string
                 partnerUserRef: string
-                paymentAmount?: string | undefined
+                paymentAmount?: string
                 paymentCurrency: string
                 paymentMethod: OnrampOrderPaymentMethodTypeId
-                phoneNumber?: string | undefined
-                phoneNumberVerifiedAt?: string | undefined
-                smsVerificationId?: {} | undefined
-                emailVerificationId?: {} | undefined
-                purchaseAmount?: string | undefined
+                phoneNumber?: string
+                phoneNumberVerifiedAt?: string
+                smsVerificationId?: OnrampVerificationId
+                emailVerificationId?: OnrampVerificationId
+                purchaseAmount?: string
                 purchaseCurrency: string
-                clientIp?: string | undefined
-                domain?: string | undefined
-                locale?: string | undefined
-                userAuthToken?: {} | undefined
+                clientIp?: string
+                domain?: string
+                locale?: string
+                userAuthToken?: OnrampUserAuthToken
               }
             }
             output: {
               order: OnrampOrder
-              paymentLink?: OnrampPaymentLink | undefined
-              userAuthToken?: {} | undefined
+              paymentLink?: OnrampPaymentLink
+              userAuthToken?: OnrampUserAuthToken
             }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & {
               json: {
-                agreementAcceptedAt?: string | undefined
-                destinationAddress: {}
+                agreementAcceptedAt?: string
+                destinationAddress: BlockchainAddress
                 destinationNetwork: string
-                email?: string | undefined
-                isQuote?: boolean | undefined
-                partnerOrderRef?: string | undefined
+                email?: string
+                isQuote?: boolean
+                partnerOrderRef?: string
                 partnerUserRef: string
-                paymentAmount?: string | undefined
+                paymentAmount?: string
                 paymentCurrency: string
                 paymentMethod: OnrampOrderPaymentMethodTypeId
-                phoneNumber?: string | undefined
-                phoneNumberVerifiedAt?: string | undefined
-                smsVerificationId?: {} | undefined
-                emailVerificationId?: {} | undefined
-                purchaseAmount?: string | undefined
+                phoneNumber?: string
+                phoneNumberVerifiedAt?: string
+                smsVerificationId?: OnrampVerificationId
+                emailVerificationId?: OnrampVerificationId
+                purchaseAmount?: string
                 purchaseCurrency: string
-                clientIp?: string | undefined
-                domain?: string | undefined
-                locale?: string | undefined
-                userAuthToken?: {} | undefined
+                clientIp?: string
+                domain?: string
+                locale?: string
+                userAuthToken?: OnrampUserAuthToken
               }
             }
             output: Error
@@ -16343,28 +16349,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & {
               json: {
-                agreementAcceptedAt?: string | undefined
-                destinationAddress: {}
+                agreementAcceptedAt?: string
+                destinationAddress: BlockchainAddress
                 destinationNetwork: string
-                email?: string | undefined
-                isQuote?: boolean | undefined
-                partnerOrderRef?: string | undefined
+                email?: string
+                isQuote?: boolean
+                partnerOrderRef?: string
                 partnerUserRef: string
-                paymentAmount?: string | undefined
+                paymentAmount?: string
                 paymentCurrency: string
                 paymentMethod: OnrampOrderPaymentMethodTypeId
-                phoneNumber?: string | undefined
-                phoneNumberVerifiedAt?: string | undefined
-                smsVerificationId?: {} | undefined
-                emailVerificationId?: {} | undefined
-                purchaseAmount?: string | undefined
+                phoneNumber?: string
+                phoneNumberVerifiedAt?: string
+                smsVerificationId?: OnrampVerificationId
+                emailVerificationId?: OnrampVerificationId
+                purchaseAmount?: string
                 purchaseCurrency: string
-                clientIp?: string | undefined
-                domain?: string | undefined
-                locale?: string | undefined
-                userAuthToken?: {} | undefined
+                clientIp?: string
+                domain?: string
+                locale?: string
+                userAuthToken?: OnrampUserAuthToken
               }
             }
             output: Error
@@ -16372,28 +16378,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & {
               json: {
-                agreementAcceptedAt?: string | undefined
-                destinationAddress: {}
+                agreementAcceptedAt?: string
+                destinationAddress: BlockchainAddress
                 destinationNetwork: string
-                email?: string | undefined
-                isQuote?: boolean | undefined
-                partnerOrderRef?: string | undefined
+                email?: string
+                isQuote?: boolean
+                partnerOrderRef?: string
                 partnerUserRef: string
-                paymentAmount?: string | undefined
+                paymentAmount?: string
                 paymentCurrency: string
                 paymentMethod: OnrampOrderPaymentMethodTypeId
-                phoneNumber?: string | undefined
-                phoneNumberVerifiedAt?: string | undefined
-                smsVerificationId?: {} | undefined
-                emailVerificationId?: {} | undefined
-                purchaseAmount?: string | undefined
+                phoneNumber?: string
+                phoneNumberVerifiedAt?: string
+                smsVerificationId?: OnrampVerificationId
+                emailVerificationId?: OnrampVerificationId
+                purchaseAmount?: string
                 purchaseCurrency: string
-                clientIp?: string | undefined
-                domain?: string | undefined
-                locale?: string | undefined
-                userAuthToken?: {} | undefined
+                clientIp?: string
+                domain?: string
+                locale?: string
+                userAuthToken?: OnrampUserAuthToken
               }
             }
             output: Error
@@ -16401,28 +16407,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & {
               json: {
-                agreementAcceptedAt?: string | undefined
-                destinationAddress: {}
+                agreementAcceptedAt?: string
+                destinationAddress: BlockchainAddress
                 destinationNetwork: string
-                email?: string | undefined
-                isQuote?: boolean | undefined
-                partnerOrderRef?: string | undefined
+                email?: string
+                isQuote?: boolean
+                partnerOrderRef?: string
                 partnerUserRef: string
-                paymentAmount?: string | undefined
+                paymentAmount?: string
                 paymentCurrency: string
                 paymentMethod: OnrampOrderPaymentMethodTypeId
-                phoneNumber?: string | undefined
-                phoneNumberVerifiedAt?: string | undefined
-                smsVerificationId?: {} | undefined
-                emailVerificationId?: {} | undefined
-                purchaseAmount?: string | undefined
+                phoneNumber?: string
+                phoneNumberVerifiedAt?: string
+                smsVerificationId?: OnrampVerificationId
+                emailVerificationId?: OnrampVerificationId
+                purchaseAmount?: string
                 purchaseCurrency: string
-                clientIp?: string | undefined
-                domain?: string | undefined
-                locale?: string | undefined
-                userAuthToken?: {} | undefined
+                clientIp?: string
+                domain?: string
+                locale?: string
+                userAuthToken?: OnrampUserAuthToken
               }
             }
             output: Error
@@ -16430,28 +16436,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 429
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & {
               json: {
-                agreementAcceptedAt?: string | undefined
-                destinationAddress: {}
+                agreementAcceptedAt?: string
+                destinationAddress: BlockchainAddress
                 destinationNetwork: string
-                email?: string | undefined
-                isQuote?: boolean | undefined
-                partnerOrderRef?: string | undefined
+                email?: string
+                isQuote?: boolean
+                partnerOrderRef?: string
                 partnerUserRef: string
-                paymentAmount?: string | undefined
+                paymentAmount?: string
                 paymentCurrency: string
                 paymentMethod: OnrampOrderPaymentMethodTypeId
-                phoneNumber?: string | undefined
-                phoneNumberVerifiedAt?: string | undefined
-                smsVerificationId?: {} | undefined
-                emailVerificationId?: {} | undefined
-                purchaseAmount?: string | undefined
+                phoneNumber?: string
+                phoneNumberVerifiedAt?: string
+                smsVerificationId?: OnrampVerificationId
+                emailVerificationId?: OnrampVerificationId
+                purchaseAmount?: string
                 purchaseCurrency: string
-                clientIp?: string | undefined
-                domain?: string | undefined
-                locale?: string | undefined
-                userAuthToken?: {} | undefined
+                clientIp?: string
+                domain?: string
+                locale?: string
+                userAuthToken?: OnrampUserAuthToken
               }
             }
             output: Error
@@ -16491,49 +16497,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/onramp/sessions': {
       $post:
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
-              json: OnrampSessionRequest
-            }
-            output: { session: OnrampSession; quote?: OnrampQuote | undefined }
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & { json: OnrampSessionRequest }
+            output: { session: OnrampSession; quote?: OnrampQuote }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
-              json: OnrampSessionRequest
-            }
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & { json: OnrampSessionRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
-              json: OnrampSessionRequest
-            }
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & { json: OnrampSessionRequest }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
-              json: OnrampSessionRequest
-            }
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & { json: OnrampSessionRequest }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
-              json: OnrampSessionRequest
-            }
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & { json: OnrampSessionRequest }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Onramp-Partner-Id'?: string | undefined } } & {
-              json: OnrampSessionRequest
-            }
+            input: { header: { 'X-Onramp-Partner-Id'?: string } } & { json: OnrampSessionRequest }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -16543,148 +16537,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/onramp/mobile/sessions/challenges': {
       $post:
         | {
-            input: {
-              json: {
-                purchaseCurrency: string
-                destinationNetwork: string
-                destinationAddress: {}
-                paymentAmount?: string | undefined
-                purchaseAmount?: string | undefined
-                paymentCurrency?: string | undefined
-                paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-                country?: string | undefined
-                subdivision?: string | undefined
-                redirectUrl?: {} | undefined
-                clientIp?: string | undefined
-                partnerUserRef?: string | undefined
-              }
-            }
+            input: { json: OnrampSessionRequest & { [key: string]: unknown } }
             output: OnrampMobileChallenge
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              json: {
-                purchaseCurrency: string
-                destinationNetwork: string
-                destinationAddress: {}
-                paymentAmount?: string | undefined
-                purchaseAmount?: string | undefined
-                paymentCurrency?: string | undefined
-                paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-                country?: string | undefined
-                subdivision?: string | undefined
-                redirectUrl?: {} | undefined
-                clientIp?: string | undefined
-                partnerUserRef?: string | undefined
-              }
-            }
+            input: { json: OnrampSessionRequest & { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              json: {
-                purchaseCurrency: string
-                destinationNetwork: string
-                destinationAddress: {}
-                paymentAmount?: string | undefined
-                purchaseAmount?: string | undefined
-                paymentCurrency?: string | undefined
-                paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-                country?: string | undefined
-                subdivision?: string | undefined
-                redirectUrl?: {} | undefined
-                clientIp?: string | undefined
-                partnerUserRef?: string | undefined
-              }
-            }
+            input: { json: OnrampSessionRequest & { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              json: {
-                purchaseCurrency: string
-                destinationNetwork: string
-                destinationAddress: {}
-                paymentAmount?: string | undefined
-                purchaseAmount?: string | undefined
-                paymentCurrency?: string | undefined
-                paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-                country?: string | undefined
-                subdivision?: string | undefined
-                redirectUrl?: {} | undefined
-                clientIp?: string | undefined
-                partnerUserRef?: string | undefined
-              }
-            }
+            input: { json: OnrampSessionRequest & { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              json: {
-                purchaseCurrency: string
-                destinationNetwork: string
-                destinationAddress: {}
-                paymentAmount?: string | undefined
-                purchaseAmount?: string | undefined
-                paymentCurrency?: string | undefined
-                paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-                country?: string | undefined
-                subdivision?: string | undefined
-                redirectUrl?: {} | undefined
-                clientIp?: string | undefined
-                partnerUserRef?: string | undefined
-              }
-            }
+            input: { json: OnrampSessionRequest & { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              json: {
-                purchaseCurrency: string
-                destinationNetwork: string
-                destinationAddress: {}
-                paymentAmount?: string | undefined
-                purchaseAmount?: string | undefined
-                paymentCurrency?: string | undefined
-                paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-                country?: string | undefined
-                subdivision?: string | undefined
-                redirectUrl?: {} | undefined
-                clientIp?: string | undefined
-                partnerUserRef?: string | undefined
-              }
-            }
+            input: { json: OnrampSessionRequest & { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              json: {
-                purchaseCurrency: string
-                destinationNetwork: string
-                destinationAddress: {}
-                paymentAmount?: string | undefined
-                purchaseAmount?: string | undefined
-                paymentCurrency?: string | undefined
-                paymentMethod?: OnrampQuotePaymentMethodTypeId | undefined
-                country?: string | undefined
-                subdivision?: string | undefined
-                redirectUrl?: {} | undefined
-                clientIp?: string | undefined
-                partnerUserRef?: string | undefined
-              }
-            }
+            input: { json: OnrampSessionRequest & { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -16784,10 +16673,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 userIdType: OnrampUserIdType
               }
             }
-            output: {
-              limits: OnrampUserLimit[]
-              limitUpgradeOptions?: OnrampLimitUpgradeOption[] | undefined
-            }
+            output: { limits: OnrampUserLimit[]; limitUpgradeOptions?: OnrampLimitUpgradeOption[] }
             outputFormat: 'json'
             status: 200
           }
@@ -16884,28 +16770,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/payment-methods': {
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
-            output: {
-              paymentMethods: PaymentMethodsPaymentMethod[]
-              nextPageToken?: string | undefined
-            }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
+            output: { paymentMethods: PaymentMethodsPaymentMethod[] } & ListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Error
             outputFormat: 'json'
             status: 500

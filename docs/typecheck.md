@@ -6,7 +6,7 @@ the repository's (`strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAcc
 no CI: `scripts/typecheck.sh` records each result in the app's `generated.json`, and `scripts/typecheck.mjs write`
 writes this file from them.
 
-Generated with hono-takibi 0.35.24 (34), 0.35.13 (18), 0.35.12 (13), 0.35.6 (17), 0.33.7 (1959); each app's `generated.json` has the version of each document. 2041 documents: 2008 with no errors, 28 with errors, 5 not checked.
+Generated with hono-takibi 0.35.24 (46), 0.35.13 (18), 0.35.12 (13), 0.35.6 (17), 0.33.7 (1950); each app's `generated.json` has the version of each document. 2044 documents: 2011 with no errors, 29 with errors, 4 not checked.
 
 ## Errors
 
@@ -36,6 +36,7 @@ Generated with hono-takibi 0.35.24 (34), 0.35.13 (18), 0.35.12 (13), 0.35.6 (17)
 | [apis-guru-misc](../apps/apis-guru-misc) · slack | 1 | `hooks/*` | TS2589 ×1 | deep types (TS2589) |
 | [apis-guru-misc](../apps/apis-guru-misc) · vercel | 1 | `index.ts` | TS2589 ×1 | deep types (TS2589) |
 | [apis-guru-misc](../apps/apis-guru-misc) · wealthreader | 1 | `hooks/*` | TS2589 ×1 | deep types (TS2589) |
+| [datadog](../apps/datadog) | 1 | `client.ts` | TS2589 ×1 | deep types (TS2589) |
 | [exa](../apps/exa) | 1 | `index.ts` | TS2589 ×1 | deep types (TS2589) |
 | [kserve-open-inference](../apps/kserve-open-inference) | 1 | `client.ts` | TS2589 ×1 | spec: `tensor_data` is a recursive array, so the client type is TS2589 |
 | [supabase](../apps/supabase) | 1 | `client.ts` | TS2589 ×1 | deep types (TS2589) |
@@ -48,7 +49,6 @@ Generated with hono-takibi 0.35.24 (34), 0.35.13 (18), 0.35.12 (13), 0.35.6 (17)
 | [apis-guru-misc](../apps/apis-guru-misc) · loket-nl | killed for lack of memory (15 GB) |
 | [apis-guru-misc](../apps/apis-guru-misc) · microsoft-graph | killed for lack of memory (15 GB) |
 | [cloudflare](../apps/cloudflare) | killed for lack of memory (16 GB) |
-| [datadog](../apps/datadog) | killed for lack of memory (15 GB) |
 | [msgraph](../apps/msgraph) | killed for lack of memory (15 GB) |
 
 ## No errors
@@ -237,6 +237,7 @@ Generated with hono-takibi 0.35.24 (34), 0.35.13 (18), 0.35.12 (13), 0.35.6 (17)
 - [ory](../apps/ory)
 - [ory-hydra](../apps/ory-hydra)
 - [ory-keto](../apps/ory-keto)
+- [ory-oathkeeper](../apps/ory-oathkeeper)
 - [ote-godaddy](../apps/ote-godaddy): abuse, aftermarket, agreements, certificates, countries, domains, orders, shoppers, subscriptions
 - [outline](../apps/outline)
 - [overseerr](../apps/overseerr)
@@ -263,6 +264,7 @@ Generated with hono-takibi 0.35.24 (34), 0.35.13 (18), 0.35.12 (13), 0.35.6 (17)
 - [qstash](../apps/qstash)
 - [radarr](../apps/radarr)
 - [ray-jobs](../apps/ray-jobs)
+- [readarr](../apps/readarr)
 - [readme-oas-examples](../apps/readme-oas-examples): 3-0-callbacks, 3-0-circular, 3-0-circular-paths, 3-0-complex-nesting, 3-0-discriminators, 3-0-file-uploads, 3-0-form-data, 3-0-link-example, 3-0-parameters-common, 3-0-parameters-cookies, 3-0-parameters-extreme, 3-0-parameters-style, 3-0-petstore, 3-0-petstore-expanded, 3-0-petstore-simple, 3-0-petstore-simple-no-tags, 3-0-polymorphism, 3-0-readme, 3-0-readme-extensions, 3-0-request-examples, 3-0-response-examples, 3-0-response-http-behavior, 3-0-response-multiple-mediatypes, 3-0-response-schemas, 3-0-schema-additional-properties, 3-0-schema-circular, 3-0-schema-deprecated, 3-0-schema-encoding-style, 3-0-schema-enums, 3-0-schema-types, 3-0-schema-validation, 3-0-schema-visibility, 3-0-security, 3-0-security-multiple, 3-0-server-variables, 3-0-star-trek, 3-0-uspto, 3-1-parameters-style, 3-1-petstore, 3-1-petstore-simple, 3-1-readme-extensions, 3-1-schema-encoding-style, 3-1-schema-types, 3-1-schema-validation-local, 3-1-schema-validation-top-level, 3-1-security, 3-1-train-travel, 3-1-webhooks
 - [redocly-museum](../apps/redocly-museum)
 - [render](../apps/render)
@@ -274,6 +276,7 @@ Generated with hono-takibi 0.35.24 (34), 0.35.13 (18), 0.35.12 (13), 0.35.6 (17)
 - [rocket-chat](../apps/rocket-chat): authentication, content-management, integrations, marketplace-apps, messaging, miscellaneous, notifications, omnichannel, rooms, settings, statistics, user-management
 - [sendgrid](../apps/sendgrid)
 - [sentry](../apps/sentry)
+- [sftpgo](../apps/sftpgo)
 - [sonarr](../apps/sonarr)
 - [sportsdata](../apps/sportsdata): cbb-v3-scores, cbb-v3-stats, cfb-v3-scores, csgo-v3-scores, csgo-v3-stats, golf-v2, lol-v3-projections, lol-v3-scores, lol-v3-stats, mlb-v3-play-by-play, mlb-v3-projections, mlb-v3-rotoballer-articles, mlb-v3-rotoballer-premium-news, mlb-v3-scores, mlb-v3-stats, nascar-v2, nba-v3-play-by-play, nba-v3-projections, nba-v3-rotoballer-articles, nba-v3-rotoballer-premium-news, nba-v3-scores, nba-v3-stats, nfl-v3-play-by-play, nfl-v3-projections, nfl-v3-rotoballer-articles, nfl-v3-rotoballer-premium-news, nfl-v3-scores, nfl-v3-stats, nhl-v3-play-by-play, nhl-v3-projections, nhl-v3-scores, nhl-v3-stats, soccer-v3-projections, soccer-v3-scores, soccer-v3-stats
 - [spotify](../apps/spotify)

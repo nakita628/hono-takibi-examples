@@ -11,6 +11,10 @@ export function getAccountKey() {
   return ['account'] as const
 }
 
+export function getAutomationKey() {
+  return ['automation'] as const
+}
+
 export function getCategoriesKey() {
   return ['categories'] as const
 }
@@ -1621,6 +1625,277 @@ export function useImmutableGetOrganizationInvitedUsers<TError = unknown>(option
       swrKey,
       async () => parseResponse(client.organization.invited.users.$get(undefined, clientOptions)),
       restSwrOptions,
+    ),
+  }
+}
+
+export function getGetOrganizationRolesKey(
+  args: InferRequestType<typeof client.organization.roles.$get>,
+) {
+  return ['organization', '/organization/roles', args] as const
+}
+
+export function useGetOrganizationRoles<TError = unknown>(
+  args: InferRequestType<typeof client.organization.roles.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationRolesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.organization.roles.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationRoles<TError = unknown>(
+  args: InferRequestType<typeof client.organization.roles.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationRolesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.organization.roles.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostOrganizationRolesKey() {
+  return ['organization', '/organization/roles', 'POST'] as const
+}
+
+export function usePostOrganizationRoles<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.organization.roles.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostOrganizationRolesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.organization.roles.$post> }) =>
+        parseResponse(client.organization.roles.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetOrganizationRolesRoleIdKey(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+) {
+  return ['organization', '/organization/roles/:roleId', args] as const
+}
+
+export function useGetOrganizationRolesRoleId<TError = unknown>(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationRolesRoleIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.organization.roles[':roleId'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationRolesRoleId<TError = unknown>(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationRolesRoleIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.organization.roles[':roleId'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutOrganizationRolesRoleIdKey() {
+  return ['organization', '/organization/roles/:roleId', 'PUT'] as const
+}
+
+export function usePutOrganizationRolesRoleId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$put']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutOrganizationRolesRoleIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.organization.roles)[':roleId']['$put']> },
+      ) => parseResponse(client.organization.roles[':roleId'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteOrganizationRolesRoleIdKey() {
+  return ['organization', '/organization/roles/:roleId', 'DELETE'] as const
+}
+
+export function useDeleteOrganizationRolesRoleId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteOrganizationRolesRoleIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']> },
+      ) => parseResponse(client.organization.roles[':roleId'].$delete(arg, clientOptions)),
+      restMutationOptions,
     ),
   }
 }
@@ -11173,6 +11448,601 @@ export function usePostWalletPassesInstallationIdRedeem<TError = unknown>(option
           arg: InferRequestType<(typeof client.wallet.passes)[':installationId']['redeem']['$post']>
         },
       ) => parseResponse(client.wallet.passes[':installationId'].redeem.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAutomationCatalogKey(
+  args: InferRequestType<typeof client.automation.catalog.$get>,
+) {
+  return ['automation', '/automation/catalog', args] as const
+}
+
+export function useGetAutomationCatalog<TError = unknown>(
+  args: InferRequestType<typeof client.automation.catalog.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationCatalogKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.automation.catalog.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAutomationCatalog<TError = unknown>(
+  args: InferRequestType<typeof client.automation.catalog.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationCatalogKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.automation.catalog.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetAutomationCatalogTypeSchemaKey(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+) {
+  return ['automation', '/automation/catalog/:type/schema', args] as const
+}
+
+export function useGetAutomationCatalogTypeSchema<TError = unknown>(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationCatalogTypeSchemaKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.automation.catalog[':type'].schema.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAutomationCatalogTypeSchema<TError = unknown>(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationCatalogTypeSchemaKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.automation.catalog[':type'].schema.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetAutomationWorkflowsKey(
+  args: InferRequestType<typeof client.automation.workflows.$get>,
+) {
+  return ['automation', '/automation/workflows', args] as const
+}
+
+export function useGetAutomationWorkflows<TError = unknown>(
+  args: InferRequestType<typeof client.automation.workflows.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationWorkflowsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.automation.workflows.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAutomationWorkflows<TError = unknown>(
+  args: InferRequestType<typeof client.automation.workflows.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationWorkflowsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.automation.workflows.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostAutomationWorkflowsKey() {
+  return ['automation', '/automation/workflows', 'POST'] as const
+}
+
+export function usePostAutomationWorkflows<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.automation.workflows.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostAutomationWorkflowsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.automation.workflows.$post> },
+      ) => parseResponse(client.automation.workflows.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostAutomationWorkflowsValidateKey() {
+  return ['automation', '/automation/workflows/validate', 'POST'] as const
+}
+
+export function usePostAutomationWorkflowsValidate<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.validate.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.automation.workflows.validate.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostAutomationWorkflowsValidateKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.automation.workflows.validate.$post> },
+      ) => parseResponse(client.automation.workflows.validate.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAutomationWorkflowsWorkflowIdKey(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+) {
+  return ['automation', '/automation/workflows/:workflowId', args] as const
+}
+
+export function useGetAutomationWorkflowsWorkflowId<TError = unknown>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationWorkflowsWorkflowIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.automation.workflows[':workflowId'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAutomationWorkflowsWorkflowId<TError = unknown>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationWorkflowsWorkflowIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.automation.workflows[':workflowId'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutAutomationWorkflowsWorkflowIdKey() {
+  return ['automation', '/automation/workflows/:workflowId', 'PUT'] as const
+}
+
+export function usePutAutomationWorkflowsWorkflowId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutAutomationWorkflowsWorkflowIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']> },
+      ) => parseResponse(client.automation.workflows[':workflowId'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAutomationWorkflowsWorkflowIdMetricsKey(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+) {
+  return ['automation', '/automation/workflows/:workflowId/metrics', args] as const
+}
+
+export function useGetAutomationWorkflowsWorkflowIdMetrics<TError = unknown>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationWorkflowsWorkflowIdMetricsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.automation.workflows[':workflowId'].metrics.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAutomationWorkflowsWorkflowIdMetrics<TError = unknown>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAutomationWorkflowsWorkflowIdMetricsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.automation.workflows[':workflowId'].metrics.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutAutomationWorkflowsWorkflowIdStatusKey() {
+  return ['automation', '/automation/workflows/:workflowId/status', 'PUT'] as const
+}
+
+export function usePutAutomationWorkflowsWorkflowIdStatus<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutAutomationWorkflowsWorkflowIdStatusKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.automation.workflows)[':workflowId']['status']['$put']
+          >
+        },
+      ) =>
+        parseResponse(client.automation.workflows[':workflowId'].status.$put(arg, clientOptions)),
       restMutationOptions,
     ),
   }

@@ -45186,6 +45186,419 @@ export function usePatchApiV2IntegrationInterfacesElasticCloudAccountsAccountId<
   }
 }
 
+export function getGetApiV2IntegrationInterfacesGithubCostsAccountsKey() {
+  return ['api', '/api/v2/integration-interfaces/github-costs/accounts'] as const
+}
+
+export function useGetApiV2IntegrationInterfacesGithubCostsAccounts<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2IntegrationInterfacesGithubCostsAccountsKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts.$get(
+            undefined,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2IntegrationInterfacesGithubCostsAccounts<
+  TError = unknown,
+>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2IntegrationInterfacesGithubCostsAccountsKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts.$get(
+            undefined,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV2IntegrationInterfacesGithubCostsAccountsKey() {
+  return ['api', '/api/v2/integration-interfaces/github-costs/accounts', 'POST'] as const
+}
+
+export function usePostApiV2IntegrationInterfacesGithubCostsAccounts<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV2IntegrationInterfacesGithubCostsAccountsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV2IntegrationInterfacesGithubCostsAccountsAccountIdKey(
+  args: InferRequestType<
+    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+  >,
+) {
+  return ['api', '/api/v2/integration-interfaces/github-costs/accounts/:account_id', args] as const
+}
+
+export function useGetApiV2IntegrationInterfacesGithubCostsAccountsAccountId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2IntegrationInterfacesGithubCostsAccountsAccountIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2IntegrationInterfacesGithubCostsAccountsAccountId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2IntegrationInterfacesGithubCostsAccountsAccountIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountIdKey() {
+  return [
+    'api',
+    '/api/v2/integration-interfaces/github-costs/accounts/:account_id',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchApiV2IntegrationInterfacesGithubCostsAccountsAccountIdKey() {
+  return [
+    'api',
+    '/api/v2/integration-interfaces/github-costs/accounts/:account_id',
+    'PATCH',
+  ] as const
+}
+
+export function usePatchApiV2IntegrationInterfacesGithubCostsAccountsAccountId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchApiV2IntegrationInterfacesGithubCostsAccountsAccountIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$patch(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetApiV2IntegrationInterfacesNebiusCloudAccountsKey() {
   return ['api', '/api/v2/integration-interfaces/nebius-cloud/accounts'] as const
 }
@@ -80602,6 +81015,290 @@ export function usePatchApiV2ProvidersId<TError = unknown>(options?: {
   }
 }
 
+export function getDeleteApiV2ProvidersProviderIdModelKey() {
+  return ['api', '/api/v2/providers/:provider_id/model', 'DELETE'] as const
+}
+
+export function useDeleteApiV2ProvidersProviderIdModel<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV2ProvidersProviderIdModelKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.providers)[':provider_id']['model']['$delete']
+          >
+        },
+      ) => parseResponse(client.api.v2.providers[':provider_id'].model.$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchApiV2ProvidersProviderIdModelKey() {
+  return ['api', '/api/v2/providers/:provider_id/model', 'PATCH'] as const
+}
+
+export function usePatchApiV2ProvidersProviderIdModel<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchApiV2ProvidersProviderIdModelKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>
+        },
+      ) => parseResponse(client.api.v2.providers[':provider_id'].model.$patch(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV2ProvidersProviderIdModelPricingKey(
+  args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>,
+) {
+  return ['api', '/api/v2/providers/:provider_id/model-pricing', args] as const
+}
+
+export function useGetApiV2ProvidersProviderIdModelPricing<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2ProvidersProviderIdModelPricingKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.providers[':provider_id']['model-pricing'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2ProvidersProviderIdModelPricing<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2ProvidersProviderIdModelPricingKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.providers[':provider_id']['model-pricing'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV2ProvidersProviderIdModelPricingKey() {
+  return ['api', '/api/v2/providers/:provider_id/model-pricing', 'PUT'] as const
+}
+
+export function usePutApiV2ProvidersProviderIdModelPricing<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV2ProvidersProviderIdModelPricingKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.providers[':provider_id']['model-pricing'].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV2ProvidersProviderIdModelPricingKey() {
+  return ['api', '/api/v2/providers/:provider_id/model-pricing', 'DELETE'] as const
+}
+
+export function useDeleteApiV2ProvidersProviderIdModelPricing<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV2ProvidersProviderIdModelPricingKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.providers[':provider_id']['model-pricing'].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetApiV2ProvidersProviderIdModelsKey(
   args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['models']['$get']>,
 ) {
@@ -100568,6 +101265,125 @@ export function usePostApiV2SecurityMonitoringConfigurationIntegrationConfig<
   }
 }
 
+export function getGetApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/configuration/integration_config/aws_identity_center/aws_accounts',
+  ] as const
+}
+
+export function useGetApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccounts<
+  TError = unknown,
+>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+            >
+          >
+        >
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get(
+            undefined,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccounts<
+  TError = unknown,
+>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+            >
+          >
+        >
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get(
+            undefined,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetApiV2SecurityMonitoringConfigurationIntegrationConfigEntraIdAzureAppRegistrationsKey() {
   return [
     'api',
@@ -105628,6 +106444,345 @@ export function useImmutableGetApiV2SecurityMonitoringSecurityAgentInvestigation
   }
 }
 
+export function getGetApiV2SecurityMonitoringSecurityAgentOutreachPolicyKey() {
+  return ['api', '/api/v2/security_monitoring/security_agent/outreach_policy'] as const
+}
+
+export function useGetApiV2SecurityMonitoringSecurityAgentOutreachPolicy<
+  TError = unknown,
+>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get>
+          >
+        >
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SecurityMonitoringSecurityAgentOutreachPolicyKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.security_monitoring.security_agent.outreach_policy.$get(
+            undefined,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2SecurityMonitoringSecurityAgentOutreachPolicy<
+  TError = unknown,
+>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get>
+          >
+        >
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SecurityMonitoringSecurityAgentOutreachPolicyKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.security_monitoring.security_agent.outreach_policy.$get(
+            undefined,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV2SecurityMonitoringSecurityAgentOutreachPolicyKey() {
+  return ['api', '/api/v2/security_monitoring/security_agent/outreach_policy', 'PUT'] as const
+}
+
+export function usePutApiV2SecurityMonitoringSecurityAgentOutreachPolicy<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV2SecurityMonitoringSecurityAgentOutreachPolicyKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.security_monitoring.security_agent.outreach_policy.$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/security_agent/outreach_policy/allowed_domains',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomains<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomainKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/security_agent/outreach_policy/allowed_domains/:domain',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomain<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ??
+    getDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomainKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains[
+            ':domain'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRulesKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/security_agent/outreach_policy/rules',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRules<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRulesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetApiV2SecurityMonitoringSignalsKey(
   args: InferRequestType<typeof client.api.v2.security_monitoring.signals.$get>,
 ) {
@@ -107371,6 +108526,220 @@ export function useImmutableGetApiV2SensitiveDataScannerConfigStandardPatterns<
             undefined,
             clientOptions,
           ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV2SensitiveDataScannerGroupsKey(
+  args: InferRequestType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>,
+) {
+  return ['api', '/api/v2/sensitive-data-scanner/groups', args] as const
+}
+
+export function useGetApiV2SensitiveDataScannerGroups<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SensitiveDataScannerGroupsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2['sensitive-data-scanner'].groups.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2SensitiveDataScannerGroups<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SensitiveDataScannerGroupsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2['sensitive-data-scanner'].groups.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV2SensitiveDataScannerGroupsGroupIdKey(
+  args: InferRequestType<
+    (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+  >,
+) {
+  return ['api', '/api/v2/sensitive-data-scanner/groups/:group_id', args] as const
+}
+
+export function useGetApiV2SensitiveDataScannerGroupsGroupId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SensitiveDataScannerGroupsGroupIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2['sensitive-data-scanner'].groups[':group_id'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2SensitiveDataScannerGroupsGroupId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2SensitiveDataScannerGroupsGroupIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2['sensitive-data-scanner'].groups[':group_id'].$get(args, clientOptions),
         ),
       restSwrOptions,
     ),
@@ -127164,6 +128533,294 @@ export function useDeleteApiV2WifGithubPersonaMappingPersonaMappingId<TError = u
             arg,
             clientOptions,
           ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV2WifOidcIntakeMappingKey() {
+  return ['api', '/api/v2/wif/oidc/intake_mapping'] as const
+}
+
+export function useGetApiV2WifOidcIntakeMapping<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2WifOidcIntakeMappingKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.wif.oidc.intake_mapping.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2WifOidcIntakeMapping<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2WifOidcIntakeMappingKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.wif.oidc.intake_mapping.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV2WifOidcIntakeMappingKey() {
+  return ['api', '/api/v2/wif/oidc/intake_mapping', 'POST'] as const
+}
+
+export function usePostApiV2WifOidcIntakeMapping<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.api.v2.wif.oidc.intake_mapping.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV2WifOidcIntakeMappingKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.api.v2.wif.oidc.intake_mapping.$post> },
+      ) => parseResponse(client.api.v2.wif.oidc.intake_mapping.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV2WifOidcIntakeMappingIntakeMappingIdKey(
+  args: InferRequestType<
+    (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+  >,
+) {
+  return ['api', '/api/v2/wif/oidc/intake_mapping/:intake_mapping_id', args] as const
+}
+
+export function useGetApiV2WifOidcIntakeMappingIntakeMappingId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2WifOidcIntakeMappingIntakeMappingIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2WifOidcIntakeMappingIntakeMappingId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2WifOidcIntakeMappingIntakeMappingIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV2WifOidcIntakeMappingIntakeMappingIdKey() {
+  return ['api', '/api/v2/wif/oidc/intake_mapping/:intake_mapping_id', 'DELETE'] as const
+}
+
+export function useDeleteApiV2WifOidcIntakeMappingIntakeMappingId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV2WifOidcIntakeMappingIntakeMappingIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$delete(arg, clientOptions),
         ),
       restMutationOptions,
     ),

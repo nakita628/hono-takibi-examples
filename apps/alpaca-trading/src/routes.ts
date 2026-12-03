@@ -1992,6 +1992,7 @@ const AssetClassSchema = z
     'crypto',
     'crypto_perp',
     'treasury',
+    'event_contract',
     'corporate',
     'global_equity',
     'us_index',
@@ -2000,7 +2001,7 @@ const AssetClassSchema = z
   ])
   .openapi({
     description:
-      'This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.',
+      'This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, "event_contract" for prediction-market event contracts (currently available for paper trading only), and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.',
     example: 'us_equity',
     examples: ['us_equity'],
     title: 'AssetClass',
@@ -2022,11 +2023,12 @@ const ExchangeSchema = z
     'CRXL',
     'ASCX',
     'INDEX',
+    'kalshi',
     '',
   ])
   .openapi({
     description:
-      'Represents the current exchanges Alpaca supports. List is currently:\n\nUS equities:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nCrypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nCrypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.\n\nCan be empty if not applicable (e.g., for options contracts in a watchlist)',
+      'Represents the current exchanges Alpaca supports. List is currently:\n\nUS equities:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nEvent contracts:\n- kalshi\n\nCrypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nCrypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.\n\nCan be empty if not applicable (e.g., for options contracts in a watchlist)',
     example: 'NYSE',
     title: 'Exchange',
   })
@@ -2316,6 +2318,16 @@ const CreateLocateRequestSchema = z
   })
   .openapi('CreateLocateRequest')
 
+const EventOutcomeSchema = z
+  .enum(['yes', 'no'])
+  .openapi({
+    description:
+      'Which side of an event contract this order or position is for. Required when placing an event contract order and rejected for other asset classes. Omitted from orders and positions for other asset classes. Use it with `side`:\n- `buy` and `yes` buys Yes.\n- `buy` and `no` buys No.\n- `sell` and `yes` sells Yes contracts you hold.\n- `sell` and `no` sells No contracts you hold.\nYes and No holdings are both returned as `long` positions. `event_outcome` is what tells them apart. You cannot hold Yes and No on the same contract at the same time: an order to buy one outcome is rejected while you hold the other or have an opening order for it, and an order to sell one outcome is rejected while you hold the other.',
+    example: 'yes',
+    title: 'EventOutcome',
+  })
+  .openapi('EventOutcome')
+
 const PositionIntentSchema = z
   .enum(['buy_to_open', 'buy_to_close', 'sell_to_open', 'sell_to_close'])
   .openapi({
@@ -2360,17 +2372,17 @@ const OrderClassSchema = z
   .enum(['simple', 'bracket', 'oco', 'oto', 'mleg', ''])
   .openapi({
     description:
-      'The order classes supported by Alpaca vary based on the order\'s security type. The following provides a comprehensive breakdown of the supported order classes for each category:\n  - Equity trading: simple (or ""), oco, oto, bracket.\n  - Options trading:\n    - simple (or "")\n    - mleg (required for multi-leg complex option strategies)\n  - Crypto trading: simple (or "").',
+      'The order classes supported by Alpaca vary based on the order\'s security type. The following provides a comprehensive breakdown of the supported order classes for each category:\n  - Equity trading: simple (or ""), oco, oto, bracket.\n  - Options trading:\n    - simple (or "")\n    - mleg (required for multi-leg complex option strategies)\n  - Crypto trading: simple (or "").\n  - Event contract trading: simple (or "").',
     example: 'bracket',
     title: 'OrderClass',
   })
   .openapi('OrderClass')
 
 const TimeInForceSchema = z
-  .enum(['day', 'gtc', 'opg', 'cls', 'ioc', 'fok'])
+  .enum(['day', 'gtc', 'opg', 'cls', 'ioc', 'fok', 'gtd'])
   .openapi({
     description:
-      'The Time-In-Force values supported by Alpaca vary based on the order\'s security type. Here is a breakdown of the supported TIFs for each specific security type:\n- Equity trading: day, gtc, opg, cls, ioc, fok.\n- Options trading: day, gtc.\n- Crypto trading: gtc, ioc.\n\nBelow are the descriptions of each TIF:\n- day:\n  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.\n\n- gtc:\n  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.\n\n- opg:\n  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day\'s opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange\'s auction rules.\n\n- cls:\n  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day\'s closing auction. Only available with API v2.\n\n- ioc:\n  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.\n\n- fok:\n  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.',
+      'The Time-In-Force values supported by Alpaca vary based on the order\'s security type. Here is a breakdown of the supported TIFs for each specific security type:\n- Equity trading: day, gtc, opg, cls, ioc, fok.\n- Options trading: day, gtc.\n- Crypto trading: gtc, ioc.\n- Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.\n\nBelow are the descriptions of each TIF:\n- day:\n  A day order is eligible for execution only on the day it is live. By default, the order is only valid during Regular Trading Hours (9:30am - 4:00pm ET). If unfilled after the closing auction, it is automatically canceled. If submitted after the close, it is queued and submitted the following trading day. However, if marked as eligible for extended hours, the order can also execute during supported extended hours.\n\n- gtc:\n  The order is good until canceled. Non-marketable GTC limit orders are subject to price adjustments to offset corporate actions affecting the issue. We do not currently support Do Not Reduce (DNR) orders to opt out of such price adjustments.\n\n- opg:\n  Use this TIF with a market/limit order type to submit "market on open" (MOO) and "limit on open" (LOO) orders. This order is eligible to execute only in the market opening auction. Any unfilled orders after the open will be cancelled. OPG orders submitted after 9:28am but before 7:00pm ET will be rejected. OPG orders submitted after 7:00pm will be queued and routed to the following day\'s opening auction. On open/on close orders are routed to the primary exchange. Such orders do not necessarily execute exactly at 9:30am / 4:00pm ET but execute per the exchange\'s auction rules.\n\n- cls:\n  Use this TIF with a market/limit order type to submit "market on close" (MOC) and "limit on close" (LOC) orders. This order is eligible to execute only in the market closing auction. Any unfilled orders after the close will be cancelled. CLS orders submitted after 3:50pm but before 7:00pm ET will be rejected. CLS orders submitted after 7:00pm will be queued and routed to the following day\'s closing auction. Only available with API v2.\n\n- ioc:\n  An Immediate Or Cancel (IOC) order requires all or part of the order to be executed immediately. Any unfilled portion of the order is canceled. Only available with API v2. Most market makers who receive IOC orders will attempt to fill the order on a principal basis only, and cancel any unfilled balance. On occasion, this can result in the entire order being cancelled if the market maker does not have any existing inventory of the security in question.\n\n- fok:\n  A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.\n\n- gtd:\n  A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.',
     example: 'day',
     title: 'TimeInForce',
   })
@@ -2380,7 +2392,7 @@ const OrderTypeSchema = z
   .enum(['market', 'limit', 'stop', 'stop_limit', 'trailing_stop'])
   .openapi({
     description:
-      "The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:\n - Equity trading: market, limit, stop, stop_limit, trailing_stop.\n - Options trading: market, limit, stop, stop_limit.\n - Multileg Options trading: market, limit.\n - Crypto trading: market, limit, stop_limit.",
+      "The order types supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order types for each category:\n - Equity trading: market, limit, stop, stop_limit, trailing_stop.\n - Options trading: market, limit, stop, stop_limit.\n - Multileg Options trading: market, limit.\n - Crypto trading: market, limit, stop_limit.\n - Event contract trading: limit.",
     example: 'market',
     title: 'OrderType',
   })
@@ -2398,12 +2410,21 @@ const CreateOrderRequestSchema = z
           'A unique identifier for the order. Automatically generated if not sent. (<= 128 characters)',
         example: '5680c4bc-9ac1-4a12-a44c-df427ba53032',
       }),
+    event_outcome: EventOutcomeSchema.exactOptional(),
+    expires_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Required when `time_in_force` is `gtd`. Must be in the future. Rejected for every other time in force.',
+        example: '2026-12-31T21:00:00Z',
+      }),
     extended_hours: z
       .boolean()
       .exactOptional()
       .openapi({
         description:
-          '(default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type `limit` and time_in_force set to either `day` or `gtc`',
+          '(default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type `limit` and time_in_force set to either `day` or `gtc`. Event contracts do not support extended hours.',
         example: false,
       }),
     legs: z
@@ -2426,7 +2447,7 @@ const CreateOrderRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Required if type is `limit` or `stop_limit`.\nIn case of `mleg`, the limit_price parameter is expressed with the following notation:\n- A positive value indicates a debit, representing a cost or payment to be made.\n- A negative value signifies a credit, reflecting an amount to be received.',
+          'Required if type is `limit` or `stop_limit`.\nIn case of `mleg`, the limit_price parameter is expressed with the following notation:\n- A positive value indicates a debit, representing a cost or payment to be made.\n- A negative value signifies a credit, reflecting an amount to be received.\nEvent contract limit prices must be from 0.01 to 0.99.',
         example: '150',
       }),
     notional: z
@@ -2434,7 +2455,7 @@ const CreateOrderRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force.',
+          'dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force. Event contract orders do not accept `notional`.',
         example: '500',
       }),
     order_class: OrderClassSchema.exactOptional(),
@@ -2444,7 +2465,7 @@ const CreateOrderRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy.',
+          'number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy. Event contract orders require a whole number of contracts.',
         example: '2',
       }),
     side: OrderSideSchema.exactOptional(),
@@ -2758,6 +2779,7 @@ const ExchangeForPositionSchema = z
     'NYSEARCA',
     'OTC',
     'CRYPTO',
+    'kalshi',
     'TXSE',
     'ERSX',
     'CRXL',
@@ -2767,7 +2789,7 @@ const ExchangeForPositionSchema = z
   ])
   .openapi({
     description:
-      'Represents the current exchanges Alpaca supports. List is currently:\n\nUS equities:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nCrypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nCrypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.\n\nCan be empty if not applicable (e.g., for options contracts)',
+      'Represents the current exchanges Alpaca supports. List is currently:\n\nUS equities:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nEvent contracts:\n- kalshi\n\nCrypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nCrypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.\n\nCan be empty if not applicable (e.g., for options contracts)',
     example: 'NYSE',
     title: 'Exchange',
   })
@@ -3559,8 +3581,15 @@ const OrderSchema = z
       .exactOptional()
       .openapi({ description: 'Client unique order ID' }),
     created_at: z.iso.datetime({ offset: true }).exactOptional(),
+    event_outcome: EventOutcomeSchema.exactOptional(),
     expired_at: z.iso.datetime({ offset: true }).nullable().exactOptional(),
-    expires_at: z.iso.datetime({ offset: true }).exactOptional(),
+    expires_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          "When the order expires. Set on every order. For `gtd`, this is the `expires_at` from the request. For other time in force values, Alpaca sets it from the time in force and the asset's trading session.",
+      }),
     extended_hours: z
       .boolean()
       .exactOptional()
@@ -3908,6 +3937,7 @@ const PositionSchema = z
       .openapi({ description: 'Percent change from last day price (by a factor of 1)' }),
     cost_basis: z.string().min(1).openapi({ description: 'Total cost basis in dollar' }),
     current_price: z.string().min(1).openapi({ description: 'Current asset price per share' }),
+    event_outcome: EventOutcomeSchema.exactOptional(),
     exchange: ExchangeForPositionSchema,
     lastday_price: z
       .string()
@@ -3999,6 +4029,27 @@ const PositionSchema = z
         unrealized_intraday_plpc: '-0.0028035244307129',
         unrealized_pl: '-0.98',
         unrealized_plpc: '-0.0028035244307129',
+      },
+      {
+        asset_class: 'event_contract',
+        asset_id: 'c3d91a07-5e42-4b88-a1f6-7e0b2c4d8a90',
+        asset_marginable: false,
+        avg_entry_price: '0.65',
+        change_today: '0.00',
+        cost_basis: '6.50',
+        current_price: '0.65',
+        event_outcome: 'yes',
+        exchange: 'kalshi',
+        lastday_price: '0.65',
+        market_value: '6.50',
+        qty: '10',
+        qty_available: '10',
+        side: 'long',
+        symbol: 'KXFED-26DEC-T4.00',
+        unrealized_intraday_pl: '0.00',
+        unrealized_intraday_plpc: '0.00',
+        unrealized_pl: '0.00',
+        unrealized_plpc: '0.00',
       },
     ],
     required: [
@@ -5418,6 +5469,48 @@ const EquityOrderResponseExample = {
   },
 }
 
+const EventContractOrderResponseExample = {
+  description: 'A limit order to buy Yes on an event contract.',
+  value: {
+    asset_class: 'event_contract',
+    asset_id: 'c3d91a07-5e42-4b88-a1f6-7e0b2c4d8a90',
+    canceled_at: null,
+    client_order_id: '4f2c9a10-8e7b-4d61-a3c5-91b0e6d27f48',
+    created_at: '2026-11-24T15:04:12.418372Z',
+    event_outcome: 'yes',
+    expired_at: null,
+    extended_hours: false,
+    failed_at: null,
+    filled_at: null,
+    filled_avg_price: null,
+    filled_qty: '0',
+    hwm: null,
+    id: 'a1c4e8b2-6d3f-4a90-9c17-2b8e5f0d4a61',
+    legs: null,
+    limit_price: '0.65',
+    notional: null,
+    order_class: '',
+    order_type: 'limit',
+    position_intent: 'buy_to_open',
+    qty: '10',
+    replaced_at: null,
+    replaced_by: null,
+    replaces: null,
+    side: 'buy',
+    source: null,
+    status: 'accepted',
+    stop_price: null,
+    submitted_at: '2026-11-24T15:04:12.402119Z',
+    subtag: null,
+    symbol: 'KXFED-26DEC-T4.00',
+    time_in_force: 'day',
+    trail_percent: null,
+    trail_price: null,
+    type: 'limit',
+    updated_at: '2026-11-24T15:04:12.418372Z',
+  },
+}
+
 const IPOOrderResponseExample = {
   value: {
     asset_class: 'ipo',
@@ -6541,17 +6634,22 @@ export const getV2AccountPortfolioHistoryRoute = createRoute({
     query: z.object({
       period: z
         .string()
+        .regex(/^((INTRADAY|intraday)|(ALL|all|All)|[1-9][0-9]*[DdWwMmAaYy])$/)
         .exactOptional()
         .openapi({
           param: {
             description:
-              'The total duration of history being requested defined as `number` + `unit`.\nValid units are: `D`, `W`, `M`, and `A` (annum).\n\nThe following restrictions apply:\n- MUST NOT be included if both `start` and `end` are provided.\n- Default value is `1M` when `start` or `end` is omitted.\n',
+              'The total duration of history being requested defined as `number` + `unit`.\nValid units are: `D`, `W`, `M`, `Y` and `A` (annum).\n\nThe following restrictions apply:\n- MUST NOT be included if both `start` and `end` are provided.\n- Default value is `1M` when `start` or `end` is omitted.\n- "all" always returns `1D` intervals and ignores `timeframe`, `start`, `end`, and `cashflow_types`.\n- "intraday" returns `5Min` intervals from the most recent market or session open until now (the last 24 hours when `intraday_reporting=continuous`), and ignores `timeframe` and `cashflow_types`.\n',
             in: 'query',
             name: 'period',
-            schema: { examples: ['7D', '4W', '1M', '1A'], type: 'string' },
+            schema: {
+              examples: ['7D', '4W', '1M', '1A', 'all', 'intraday'],
+              pattern: '^((INTRADAY|intraday)|(ALL|all|All)|[1-9][0-9]*[DdWwMmAaYy])$',
+              type: 'string',
+            },
             required: false,
           },
-          examples: ['7D', '4W', '1M', '1A'],
+          examples: ['7D', '4W', '1M', '1A', 'all', 'intraday'],
         }),
       timeframe: PortfolioHistoryTimeframeSchema.openapi({
         param: {
@@ -6674,11 +6772,18 @@ export const getV2AccountPortfolioHistoryRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
+            deprecated: true,
             description:
-              '**deprecated**: Users are strongly advised to **rely on the `intraday_reporting` query parameter** for better control\nof the reporting range.\n\nIf true, include extended hours in the result. This is effective only for timeframe less than 1D.\n',
+              '**Deprecation notice:**\nSuperseded by `intraday_reporting`.\n\nReplace:\n- `extended_hours=true` with `intraday_reporting=extended_hours`\n- `extended_hours=false` with `intraday_reporting=market_hours`\n\n\nSince: 2026-01-15\nSunset: 2027-05-31\n\n---\n\nCompute equity for extended market hours (e.g. 04:00-09:30 and 16:00-20:00 ET).\nAccepts `true` or `false`. Has no effect when the effective timeframe is `1D`.',
             in: 'query',
             name: 'extended_hours',
             schema: { type: 'string' },
+            'x-deprecation': {
+              reason:
+                'Superseded by `intraday_reporting`.\n\nReplace:\n- `extended_hours=true` with `intraday_reporting=extended_hours`\n- `extended_hours=false` with `intraday_reporting=market_hours`\n',
+              since: '2026-01-15',
+              sunset: '2027-05-31',
+            },
             required: false,
           },
         }),
@@ -6697,6 +6802,46 @@ export const getV2AccountPortfolioHistoryRoute = createRoute({
             in: 'query',
             name: 'cashflow_types',
             schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      date_start: z.iso
+        .date()
+        .exactOptional()
+        .openapi({
+          param: {
+            deprecated: true,
+            description:
+              '**Deprecation notice:**\nUse `start` with an explicit UTC offset. To match `date_start=2026-03-16`, send New York midnight: `start=2026-03-16T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `start` is parsed as midnight UTC instead.\n\n\nSince: 2026-01-15\nSunset: 2027-05-31\n\n---\n\nLegacy date-only start parameter, parsed as midnight in `America/New_York`.',
+            in: 'query',
+            name: 'date_start',
+            schema: { format: 'date', type: 'string' },
+            'x-deprecation': {
+              reason:
+                'Use `start` with an explicit UTC offset. To match `date_start=2026-03-16`, send New York midnight: `start=2026-03-16T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `start` is parsed as midnight UTC instead.\n',
+              since: '2026-01-15',
+              sunset: '2027-05-31',
+            },
+            required: false,
+          },
+        }),
+      date_end: z.iso
+        .date()
+        .exactOptional()
+        .openapi({
+          param: {
+            deprecated: true,
+            description:
+              '**Deprecation notice:**\nUse `end` with an explicit UTC offset. To match `date_end=2026-03-17`, send New York midnight: `end=2026-03-17T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `end` is parsed as midnight UTC instead.\n\n\nSince: 2026-01-15\nSunset: 2027-05-31\n\n---\n\nLegacy date-only end parameter, parsed as midnight in `America/New_York`.',
+            in: 'query',
+            name: 'date_end',
+            schema: { format: 'date', type: 'string' },
+            'x-deprecation': {
+              reason:
+                'Use `end` with an explicit UTC offset. To match `date_end=2026-03-17`, send New York midnight: `end=2026-03-17T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `end` is parsed as midnight UTC instead.\n',
+              since: '2026-01-15',
+              sunset: '2027-05-31',
+            },
             required: false,
           },
         }),
@@ -7604,6 +7749,7 @@ export const getV2OrdersRoute = createRoute({
               'crypto',
               'crypto_perp',
               'treasury',
+              'event_contract',
               'corporate',
               'global_equity',
               'us_index',
@@ -7628,6 +7774,7 @@ export const getV2OrdersRoute = createRoute({
                   'crypto',
                   'crypto_perp',
                   'treasury',
+                  'event_contract',
                   'corporate',
                   'global_equity',
                   'us_index',
@@ -7679,6 +7826,48 @@ export const getV2OrdersRoute = createRoute({
           examples: {
             Crypto: CryptoOrderResponseExample,
             Equity: EquityOrderResponseExample,
+            'Event Contract': {
+              value: [
+                {
+                  asset_class: 'event_contract',
+                  asset_id: 'c3d91a07-5e42-4b88-a1f6-7e0b2c4d8a90',
+                  canceled_at: null,
+                  client_order_id: '4f2c9a10-8e7b-4d61-a3c5-91b0e6d27f48',
+                  created_at: '2026-11-24T15:04:12.418372Z',
+                  event_outcome: 'yes',
+                  expired_at: null,
+                  extended_hours: false,
+                  failed_at: null,
+                  filled_at: null,
+                  filled_avg_price: null,
+                  filled_qty: '0',
+                  hwm: null,
+                  id: 'a1c4e8b2-6d3f-4a90-9c17-2b8e5f0d4a61',
+                  legs: null,
+                  limit_price: '0.65',
+                  notional: null,
+                  order_class: '',
+                  order_type: 'limit',
+                  position_intent: 'buy_to_open',
+                  qty: '10',
+                  replaced_at: null,
+                  replaced_by: null,
+                  replaces: null,
+                  side: 'buy',
+                  source: null,
+                  status: 'accepted',
+                  stop_price: null,
+                  submitted_at: '2026-11-24T15:04:12.402119Z',
+                  subtag: null,
+                  symbol: 'KXFED-26DEC-T4.00',
+                  time_in_force: 'day',
+                  trail_percent: null,
+                  trail_price: null,
+                  type: 'limit',
+                  updated_at: '2026-11-24T15:04:12.418372Z',
+                },
+              ],
+            },
             IPO: IPOOrderResponseExample,
             MultilegOptions: MultilegOptionsOrderResponseExample,
             Options: OptionOrderResponseExample,
@@ -7723,6 +7912,18 @@ export const postV2OrdersRoute = createRoute({
                 side: 'buy',
                 symbol: 'AAPL',
                 time_in_force: 'gtc',
+                type: 'limit',
+              },
+            },
+            'Event Contract': {
+              summary: 'Buy an event contract',
+              value: {
+                event_outcome: 'yes',
+                limit_price: '0.65',
+                qty: '10',
+                side: 'buy',
+                symbol: 'KXFED-26DEC-T4.00',
+                time_in_force: 'day',
                 type: 'limit',
               },
             },
@@ -7787,6 +7988,7 @@ export const postV2OrdersRoute = createRoute({
             Bracket: BracketOrderResponseExample,
             Crypto: CryptoOrderResponseExample,
             Equity: EquityOrderResponseExample,
+            'Event Contract': EventContractOrderResponseExample,
             IPO: IPOOrderResponseExample,
             MultilegOptions: MultilegOptionsOrderResponseExample,
             Options: OptionOrderResponseExample,
@@ -7794,7 +7996,44 @@ export const postV2OrdersRoute = createRoute({
         },
       },
     },
-    403: { description: 'Forbidden\n\nBuying power or shares is not sufficient.' },
+    403: {
+      description:
+        'Forbidden\n\nBuying power or shares is not sufficient, a new limit would cross an open order on the other side of the same symbol (a potential wash trade), or the order conflicts with an existing position or open order on the other outcome of the same event contract.\n\nThe wash-trade message says to use a complex order. Event contracts cannot. Price the new order so it does not cross, or cancel the open order.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Insufficient Buying Power': {
+              value: { code: 40310000, message: 'insufficient buying power' },
+            },
+            'Opposite Opening Order Active': {
+              value: {
+                code: 40310000,
+                message: 'cannot open no while an opening yes order is active for this market',
+              },
+            },
+            'Opposite Outcome Held': {
+              value: {
+                code: 40310000,
+                message: 'cannot open no while yes is held for this market',
+              },
+            },
+            'Opposite Outcome Sell': {
+              value: {
+                code: 40310000,
+                message: 'cannot sell no while yes is held for this market',
+              },
+            },
+            'Potential Wash Trade': {
+              value: {
+                code: 40310000,
+                message: 'potential wash trade detected. use complex orders',
+              },
+            },
+          },
+        },
+      },
+    },
     422: { description: 'Unprocessable\n\nInput parameters are not recognized.' },
   },
 })
@@ -7864,6 +8103,7 @@ export const getV2OrdersOrderIdRoute = createRoute({
             Bracket: BracketOrderResponseExample,
             Crypto: CryptoOrderResponseExample,
             Equity: EquityOrderResponseExample,
+            'Event Contract': EventContractOrderResponseExample,
             IPO: IPOOrderResponseExample,
             MultilegOptions: MultilegOptionsOrderResponseExample,
             Options: OptionOrderResponseExample,
@@ -7934,6 +8174,10 @@ export const patchV2OrdersOrderIdRoute = createRoute({
               summary: 'Increase qty and limit price on an equity order',
               value: { limit_price: '155', qty: '4', time_in_force: 'gtc' },
             },
+            'Event Contract': {
+              summary: "Adjust an event contract's limit price",
+              value: { limit_price: '0.70', time_in_force: 'day' },
+            },
             IPO: {
               summary: 'Update notional on an IPO indication of interest',
               value: { notional: '750' },
@@ -7956,6 +8200,7 @@ export const patchV2OrdersOrderIdRoute = createRoute({
           schema: OrderSchema,
           examples: {
             Equity: EquityOrderResponseExample,
+            'Event Contract': EventContractOrderResponseExample,
             IPO: IPOOrderResponseExample,
             Options: OptionOrderResponseExample,
           },

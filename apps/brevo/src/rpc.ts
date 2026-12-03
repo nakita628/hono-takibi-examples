@@ -198,6 +198,41 @@ export async function getOrganizationInvitedUsers(options?: ClientRequestOptions
   return await parseResponse(client.organization.invited.users.$get(undefined, options))
 }
 
+export async function getOrganizationRoles(
+  args: InferRequestType<typeof client.organization.roles.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.organization.roles.$get(args, options))
+}
+
+export async function postOrganizationRoles(
+  args: InferRequestType<typeof client.organization.roles.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.organization.roles.$post(args, options))
+}
+
+export async function getOrganizationRolesRoleId(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.organization.roles[':roleId'].$get(args, options))
+}
+
+export async function putOrganizationRolesRoleId(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.organization.roles[':roleId'].$put(args, options))
+}
+
+export async function deleteOrganizationRolesRoleId(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.organization.roles[':roleId'].$delete(args, options))
+}
+
 export async function putOrganizationUserInvitationRevokeEmail(
   args: InferRequestType<(typeof client.organization.user.invitation.revoke)[':email']['$put']>,
   options?: ClientRequestOptions,
@@ -1512,6 +1547,69 @@ export async function postWalletPassesInstallationIdRedeem(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.wallet.passes[':installationId'].redeem.$post(args, options))
+}
+
+export async function getAutomationCatalog(
+  args: InferRequestType<typeof client.automation.catalog.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.catalog.$get(args, options))
+}
+
+export async function getAutomationCatalogTypeSchema(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.catalog[':type'].schema.$get(args, options))
+}
+
+export async function getAutomationWorkflows(
+  args: InferRequestType<typeof client.automation.workflows.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.workflows.$get(args, options))
+}
+
+export async function postAutomationWorkflows(
+  args: InferRequestType<typeof client.automation.workflows.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.workflows.$post(args, options))
+}
+
+export async function postAutomationWorkflowsValidate(
+  args: InferRequestType<typeof client.automation.workflows.validate.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.workflows.validate.$post(args, options))
+}
+
+export async function getAutomationWorkflowsWorkflowId(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.workflows[':workflowId'].$get(args, options))
+}
+
+export async function putAutomationWorkflowsWorkflowId(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.workflows[':workflowId'].$put(args, options))
+}
+
+export async function getAutomationWorkflowsWorkflowIdMetrics(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.workflows[':workflowId'].metrics.$get(args, options))
+}
+
+export async function putAutomationWorkflowsWorkflowIdStatus(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.automation.workflows[':workflowId'].status.$put(args, options))
 }
 
 export async function getEmailCampaigns(

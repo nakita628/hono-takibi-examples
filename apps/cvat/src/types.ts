@@ -1,52 +1,44 @@
 type AssetWriteRequest = { guide_id: number; file: File }
 type BasicUser = {
-  url?: string | undefined
-  id?: number | undefined
+  url?: string
+  id?: number
   username: string
-  first_name?: string | undefined
-  last_name?: string | undefined
+  first_name?: string
+  last_name?: string
 }
 type AssetRead = {
-  uuid?: string | undefined
+  uuid?: string
   filename: string
-  created_date?: string | undefined
-  owner?: BasicUser | undefined
-  guide_id?: number | undefined
+  created_date?: string
+  owner?: BasicUser
+  guide_id?: number
 }
 type AccessTokenRead = {
-  id?: number | undefined
-  name?: string | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
-  expiry_date?: (string | null) | undefined
-  last_used_date?: (string | null) | undefined
-  read_only?: boolean | undefined
-  owner?: BasicUser | undefined
-  value?: string | undefined
+  id?: number
+  name?: string
+  created_date?: string
+  updated_date?: string
+  expiry_date?: string | null
+  last_used_date?: string | null
+  read_only?: boolean
+  owner?: BasicUser
+  value?: string
 }
 type PaginatedAccessTokenReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: AccessTokenRead[]
 }
-type AccessTokenWriteRequest = {
-  name: string
-  expiry_date?: (string | null) | undefined
-  read_only?: boolean | undefined
-}
+type AccessTokenWriteRequest = { name: string; expiry_date?: string | null; read_only?: boolean }
 type PatchedAccessTokenWriteRequest = {
-  name?: string | undefined
-  expiry_date?: (string | null) | undefined
-  read_only?: boolean | undefined
+  name?: string
+  expiry_date?: string | null
+  read_only?: boolean
 }
-type LoginSerializerExRequest = {
-  username?: string | undefined
-  email?: string | undefined
-  password: string
-}
+type LoginSerializerExRequest = { username?: string; email?: string; password: string }
 type Token = { key: string }
-type RestAuthDetail = { detail?: string | undefined }
+type RestAuthDetail = { detail?: string }
 type PasswordChangeRequest = { old_password: string; new_password1: string; new_password2: string }
 type PasswordResetSerializerExRequest = { email: string }
 type PasswordResetConfirmRequest = {
@@ -57,19 +49,19 @@ type PasswordResetConfirmRequest = {
 }
 type RegisterSerializerExRequest = {
   username: string
-  email?: string | undefined
+  email?: string
   password1: string
   password2: string
-  first_name?: string | undefined
-  last_name?: string | undefined
+  first_name?: string
+  last_name?: string
 }
 type RegisterSerializerEx = {
   username: string
-  email?: string | undefined
-  first_name?: string | undefined
-  last_name?: string | undefined
-  email_verification_required?: boolean | undefined
-  key?: (string | null) | undefined
+  email?: string
+  first_name?: string
+  last_name?: string
+  email_verification_required?: boolean
+  key?: string | null
 }
 type ProviderTypeEnum = 'AWS_S3_BUCKET' | 'AZURE_CONTAINER' | 'GOOGLE_CLOUD_STORAGE'
 type CredentialsTypeEnum =
@@ -79,395 +71,305 @@ type CredentialsTypeEnum =
   | 'ANONYMOUS_ACCESS'
   | 'CONNECTION_STRING'
 type CloudStorageRead = {
-  id?: number | undefined
-  owner?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  manifests?: string[] | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
+  id?: number
+  owner?: BasicUser | null
+  manifests?: string[]
+  created_date?: string
+  updated_date?: string
   provider_type: ProviderTypeEnum
   resource: string
   display_name: string
   credentials_type: CredentialsTypeEnum
-  specific_attributes?: string | undefined
-  description?: string | undefined
-  organization?: (number | null) | undefined
+  specific_attributes?: string
+  description?: string
+  organization?: number | null
 }
 type PaginatedCloudStorageReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: CloudStorageRead[]
 }
-type BasicUserRequest = {
-  username: string
-  first_name?: string | undefined
-  last_name?: string | undefined
-}
+type BasicUserRequest = { username: string; first_name?: string; last_name?: string }
 type CloudStorageWriteRequest = {
   provider_type: ProviderTypeEnum
   resource: string
   display_name: string
-  owner?: BasicUserRequest | undefined
+  owner?: BasicUserRequest
   credentials_type: CredentialsTypeEnum
-  session_token?: string | undefined
-  account_name?: string | undefined
-  key?: string | undefined
-  secret_key?: string | undefined
-  connection_string?: string | undefined
-  key_file?: File | undefined
-  specific_attributes?: string | undefined
-  description?: string | undefined
-  manifests?: string[] | undefined
+  session_token?: string
+  account_name?: string
+  key?: string
+  secret_key?: string
+  connection_string?: string
+  key_file?: File
+  specific_attributes?: string
+  description?: string
+  manifests?: string[]
 }
 type PatchedCloudStorageWriteRequest = {
-  provider_type?: ProviderTypeEnum | undefined
-  resource?: string | undefined
-  display_name?: string | undefined
-  owner?: BasicUserRequest | undefined
-  credentials_type?: CredentialsTypeEnum | undefined
-  session_token?: string | undefined
-  account_name?: string | undefined
-  key?: string | undefined
-  secret_key?: string | undefined
-  connection_string?: string | undefined
-  key_file?: File | undefined
-  specific_attributes?: string | undefined
-  description?: string | undefined
-  manifests?: string[] | undefined
+  provider_type?: ProviderTypeEnum
+  resource?: string
+  display_name?: string
+  owner?: BasicUserRequest
+  credentials_type?: CredentialsTypeEnum
+  session_token?: string
+  account_name?: string
+  key?: string
+  secret_key?: string
+  connection_string?: string
+  key_file?: File
+  specific_attributes?: string
+  description?: string
+  manifests?: string[]
 }
 type FileInfoTypeEnum = 'REG' | 'DIR'
 type FileInfo = { name: string; type: FileInfoTypeEnum; mime_type: string }
-type CloudStorageContent = { next?: (string | null) | undefined; content: FileInfo[] }
+type CloudStorageContent = { next?: string | null; content: FileInfo[] }
 type CommentRead = {
-  id?: number | undefined
-  issue?: number | undefined
-  owner?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  message?: string | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
+  id?: number
+  issue?: number
+  owner?: BasicUser | null
+  message?: string
+  created_date?: string
+  updated_date?: string
 }
 type PaginatedCommentReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: CommentRead[]
 }
-type CommentWriteRequest = { issue: number; message?: string | undefined }
-type PatchedCommentWriteRequest = { message?: string | undefined }
-type ConsensusMergeCreateRequest = { task_id?: number | undefined; job_id?: number | undefined }
+type CommentWriteRequest = { issue: number; message?: string }
+type PatchedCommentWriteRequest = { message?: string }
+type ConsensusMergeCreateRequest = { task_id?: number; job_id?: number }
 type RqId = { rq_id: string }
-type ConsensusSettings = {
-  id?: number | undefined
-  task_id?: number | undefined
-  iou_threshold?: number | undefined
-}
+type ConsensusSettings = { id?: number; task_id?: number; iou_threshold?: number }
 type PaginatedConsensusSettingsList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: ConsensusSettings[]
 }
-type PatchedConsensusSettingsRequest = { iou_threshold?: number | undefined }
+type PatchedConsensusSettingsRequest = { iou_threshold?: number }
 type EventRequest = {
   scope: string
-  obj_name?: (string | null) | undefined
-  obj_id?: (number | null) | undefined
-  obj_val?: (string | null) | undefined
-  source?: (string | null) | undefined
+  obj_name?: string | null
+  obj_id?: number | null
+  obj_val?: string | null
+  source?: string | null
   timestamp: string
-  count?: (number | null) | undefined
-  duration?: number | undefined
-  project_id?: (number | null) | undefined
-  task_id?: (number | null) | undefined
-  job_id?: (number | null) | undefined
-  user_id?: (number | null) | undefined
-  user_name?: (string | null) | undefined
-  user_email?: (string | null) | undefined
-  org_id?: (number | null) | undefined
-  org_slug?: (string | null) | undefined
-  payload?: (string | null) | undefined
+  count?: number | null
+  duration?: number
+  project_id?: number | null
+  task_id?: number | null
+  job_id?: number | null
+  user_id?: number | null
+  user_name?: string | null
+  user_email?: string | null
+  org_id?: number | null
+  org_slug?: string | null
+  payload?: string | null
 }
 type ClientEventsRequest = {
-  events?: EventRequest[] | undefined
-  previous_event?:
-    | {
-        scope: string
-        obj_name?: (string | null) | undefined
-        obj_id?: (number | null) | undefined
-        obj_val?: (string | null) | undefined
-        source?: (string | null) | undefined
-        timestamp: string
-        count?: (number | null) | undefined
-        duration?: number | undefined
-        project_id?: (number | null) | undefined
-        task_id?: (number | null) | undefined
-        job_id?: (number | null) | undefined
-        user_id?: (number | null) | undefined
-        user_name?: (string | null) | undefined
-        user_email?: (string | null) | undefined
-        org_id?: (number | null) | undefined
-        org_slug?: (string | null) | undefined
-        payload?: (string | null) | undefined
-      }
-    | undefined
+  events?: EventRequest[]
+  previous_event?: EventRequest | null
   timestamp: string
 }
 type Event = {
   scope: string
-  obj_name?: (string | null) | undefined
-  obj_id?: (number | null) | undefined
-  obj_val?: (string | null) | undefined
-  source?: (string | null) | undefined
+  obj_name?: string | null
+  obj_id?: number | null
+  obj_val?: string | null
+  source?: string | null
   timestamp: string
-  count?: (number | null) | undefined
-  duration?: number | undefined
-  project_id?: (number | null) | undefined
-  task_id?: (number | null) | undefined
-  job_id?: (number | null) | undefined
-  user_id?: (number | null) | undefined
-  user_name?: (string | null) | undefined
-  user_email?: (string | null) | undefined
-  org_id?: (number | null) | undefined
-  org_slug?: (string | null) | undefined
-  payload?: (string | null) | undefined
+  count?: number | null
+  duration?: number
+  project_id?: number | null
+  task_id?: number | null
+  job_id?: number | null
+  user_id?: number | null
+  user_name?: string | null
+  user_email?: string | null
+  org_id?: number | null
+  org_slug?: string | null
+  payload?: string | null
 }
-type ClientEvents = { events?: Event[] | undefined; timestamp: string }
+type ClientEvents = { events?: Event[]; timestamp: string }
 type UserGrowthData = {
-  id?: number | undefined
-  owner?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  github_prompt_shown?: boolean | undefined
-  github_prompt_support_clicked?: boolean | undefined
-  github_prompt_enabled?: boolean | undefined
-  promotion_notifications_allowed?: boolean | undefined
+  id?: number
+  owner?: BasicUser
+  github_prompt_shown?: boolean
+  github_prompt_support_clicked?: boolean
+  github_prompt_enabled?: boolean
+  promotion_notifications_allowed?: boolean
 }
 type PaginatedUserGrowthDataList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: UserGrowthData[]
 }
 type PatchedUserGrowthDataRequest = {
-  github_prompt_shown?: boolean | undefined
-  github_prompt_support_clicked?: boolean | undefined
-  promotion_notifications_allowed?: boolean | undefined
+  github_prompt_shown?: boolean
+  github_prompt_support_clicked?: boolean
+  promotion_notifications_allowed?: boolean
 }
 type AnnotationGuideWriteRequest = {
-  task_id?: (number | null) | undefined
-  project_id?: (number | null) | undefined
-  markdown?: string | undefined
+  task_id?: number | null
+  project_id?: number | null
+  markdown?: string
 }
 type AnnotationGuideRead = {
-  id?: number | undefined
-  task_id?: (number | null) | undefined
-  project_id?: (number | null) | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
-  markdown?: string | undefined
+  id?: number
+  task_id?: number | null
+  project_id?: number | null
+  created_date?: string
+  updated_date?: string
+  markdown?: string
 }
 type PatchedAnnotationGuideWriteRequest = {
-  task_id?: (number | null) | undefined
-  project_id?: (number | null) | undefined
-  markdown?: string | undefined
+  task_id?: number | null
+  project_id?: number | null
+  markdown?: string
 }
 type RoleEnum = 'worker' | 'supervisor' | 'maintainer' | 'owner'
-type BasicOrganization = { id?: number | undefined; slug?: string | undefined }
+type BasicOrganization = { id?: number; slug?: string }
 type InvitationRead = {
-  key?: string | undefined
-  created_date?: string | undefined
-  owner: {
-    url?: string | undefined
-    id?: number | undefined
-    username: string
-    first_name?: string | undefined
-    last_name?: string | undefined
-  }
+  key?: string
+  created_date?: string
+  owner: BasicUser | null
   role: RoleEnum
   user: BasicUser
   organization: number
-  expired?: (boolean | null) | undefined
-  accepted?: boolean | undefined
+  expired?: boolean | null
+  accepted?: boolean
   organization_info: BasicOrganization
 }
 type PaginatedInvitationReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: InvitationRead[]
 }
 type InvitationWriteRequest = { role: RoleEnum; email: string }
 type AcceptInvitationRead = { organization_slug: string }
-type CommentsSummary = { count?: number | undefined; url?: string | undefined }
+type CommentsSummary = { count?: number; url?: string }
 type IssueRead = {
-  id?: number | undefined
-  frame?: number | undefined
+  id?: number
+  frame?: number
   position: number[]
-  job?: number | undefined
-  owner?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  assignee?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  created_date?: (string | null) | undefined
-  updated_date?: (string | null) | undefined
-  resolved?: boolean | undefined
+  job?: number
+  owner?: BasicUser | null
+  assignee?: BasicUser | null
+  created_date?: string | null
+  updated_date?: string | null
+  resolved?: boolean
   comments: CommentsSummary
 }
 type PaginatedIssueReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: IssueRead[]
 }
 type IssueWriteRequest = {
   frame: number
   position: number[]
   job: number
-  assignee?: (number | null) | undefined
+  assignee?: number | null
   message: string
-  resolved?: boolean | undefined
+  resolved?: boolean
 }
 type PatchedIssueWriteRequest = {
-  position?: number[] | undefined
-  assignee?: (number | null) | undefined
-  resolved?: boolean | undefined
+  position?: number[]
+  assignee?: number | null
+  resolved?: boolean
 }
-type IssuesSummary = { url?: string | undefined; count?: number | undefined }
-type LabelsSummary = { url?: string | undefined }
+type JobStatus = 'annotation' | 'validation' | 'completed'
+type JobStage = 'annotation' | 'validation' | 'acceptance'
+type OperationStatus = 'new' | 'in progress' | 'completed' | 'rejected'
+type ChunkType = 'video' | 'imageset' | 'audio_mp3'
+type IssuesSummary = { url?: string; count?: number }
+type LabelsSummary = { url?: string }
+type JobType = 'annotation' | 'ground_truth' | 'replica'
 type LocationEnum = 'cloud_storage' | 'local'
+type Storage = { id?: number; location?: LocationEnum; cloud_storage_id?: number | null }
 type JobRead = {
-  url?: string | undefined
-  id?: number | undefined
-  task_id?: number | undefined
-  task_name?: (string | null) | undefined
-  project_id?: (number | null) | undefined
-  project_name?: (string | null) | undefined
-  assignee?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  guide_id?: (number | null) | undefined
-  dimension?: string | undefined
-  mode?: string | undefined
-  media_type?: string | undefined
-  bug_tracker?: (string | null) | undefined
-  status?: {} | undefined
-  stage?: {} | undefined
-  state?: {} | undefined
-  frame_count?: number | undefined
-  start_frame?: number | undefined
-  stop_frame?: number | undefined
-  data_chunk_size?: (number | null) | undefined
-  data_compressed_chunk_type?: {} | undefined
-  data_original_chunk_type?: {} | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
+  url?: string
+  id?: number
+  task_id?: number
+  task_name?: string | null
+  project_id?: number | null
+  project_name?: string | null
+  assignee?: BasicUser | null
+  guide_id?: number | null
+  dimension?: string
+  mode?: string
+  media_type?: string
+  bug_tracker?: string | null
+  status?: JobStatus
+  stage?: JobStage
+  state?: OperationStatus
+  frame_count?: number
+  start_frame?: number
+  stop_frame?: number
+  data_chunk_size?: number | null
+  data_compressed_chunk_type?: ChunkType
+  data_original_chunk_type?: ChunkType
+  created_date?: string
+  updated_date?: string
   issues: IssuesSummary
   labels: LabelsSummary
-  type?: {} | undefined
-  organization?: (number | null) | undefined
-  target_storage?:
-    | {
-        id?: number | undefined
-        location?: LocationEnum | undefined
-        cloud_storage_id?: (number | null) | undefined
-      }
-    | undefined
-  source_storage?:
-    | {
-        id?: number | undefined
-        location?: LocationEnum | undefined
-        cloud_storage_id?: (number | null) | undefined
-      }
-    | undefined
-  assignee_updated_date?: (string | null) | undefined
-  parent_job_id?: (number | null) | undefined
-  replicas_count?: number | undefined
+  type?: JobType
+  organization?: number | null
+  target_storage?: Storage | null
+  source_storage?: Storage | null
+  assignee_updated_date?: string | null
+  parent_job_id?: number | null
+  replicas_count?: number
 }
 type PaginatedJobReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: JobRead[]
 }
 type GroundTruthJobCreateTypeEnum = 'ground_truth'
 type FrameSelectionMethod = 'random_uniform' | 'random_per_job' | 'manual'
 type GroundTruthJobCreateRequest = {
-  assignee?: (number | null) | undefined
+  assignee?: number | null
   type: GroundTruthJobCreateTypeEnum
   task_id: number
-  frame_selection_method?: FrameSelectionMethod | undefined
-  frames?: number[] | undefined
-  frame_count?: number | undefined
-  frame_share?: number | undefined
-  frames_per_job_count?: number | undefined
-  frames_per_job_share?: number | undefined
-  random_seed?: number | undefined
+  frame_selection_method?: FrameSelectionMethod
+  frames?: number[]
+  frame_count?: number
+  frame_share?: number
+  frames_per_job_count?: number
+  frames_per_job_share?: number
+  random_seed?: number
 }
 type ReplicaJobCreateTypeEnum = 'replica'
 type ReplicaJobCreateRequest = {
-  assignee?: (number | null) | undefined
+  assignee?: number | null
   type: ReplicaJobCreateTypeEnum
   task_id: number
   parent_job_id: number
 }
 type JobWriteRequest = GroundTruthJobCreateRequest | ReplicaJobCreateRequest
-type JobStage = 'annotation' | 'validation' | 'acceptance'
-type OperationStatus = 'new' | 'in progress' | 'completed' | 'rejected'
 type PatchedJobWriteRequest = {
-  assignee?: (number | null) | undefined
-  stage?: JobStage | undefined
-  state?: OperationStatus | undefined
+  assignee?: number | null
+  stage?: JobStage
+  state?: OperationStatus
 }
 type AttributeVal = { spec_id: number; value: string }
 type LabeledImage = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeVal[] | undefined
+  attributes?: AttributeVal[]
 }
 type ShapeType =
   | 'rectangle'
@@ -480,481 +382,472 @@ type ShapeType =
   | 'skeleton'
 type SubLabeledShape = {
   type: ShapeType
-  occluded?: boolean | undefined
-  outside?: boolean | undefined
-  z_order?: number | undefined
-  rotation?: number | undefined
-  points?: number[] | undefined
-  id?: (number | null) | undefined
+  occluded?: boolean
+  outside?: boolean
+  z_order?: number
+  rotation?: number
+  points?: number[]
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeVal[] | undefined
-  score?: number | undefined
+  attributes?: AttributeVal[]
+  score?: number
 }
 type LabeledShape = {
   type: ShapeType
-  occluded?: boolean | undefined
-  outside?: boolean | undefined
-  z_order?: number | undefined
-  rotation?: number | undefined
-  points?: number[] | undefined
-  id?: (number | null) | undefined
+  occluded?: boolean
+  outside?: boolean
+  z_order?: number
+  rotation?: number
+  points?: number[]
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeVal[] | undefined
-  score?: number | undefined
-  elements?: SubLabeledShape[] | undefined
+  attributes?: AttributeVal[]
+  score?: number
+  elements?: SubLabeledShape[]
 }
 type TrackedShape = {
   type: ShapeType
-  occluded?: boolean | undefined
-  outside?: boolean | undefined
-  z_order?: number | undefined
-  rotation?: number | undefined
-  points?: number[] | undefined
-  attributes?: AttributeVal[] | undefined
-  id?: (number | null) | undefined
+  occluded?: boolean
+  outside?: boolean
+  z_order?: number
+  rotation?: number
+  points?: number[]
+  attributes?: AttributeVal[]
+  id?: number | null
   frame: number
 }
 type SubLabeledTrack = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeVal[] | undefined
+  attributes?: AttributeVal[]
   shapes: TrackedShape[]
 }
 type LabeledTrack = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeVal[] | undefined
+  attributes?: AttributeVal[]
   shapes: TrackedShape[]
-  elements?: SubLabeledTrack[] | undefined
+  elements?: SubLabeledTrack[]
 }
 type LabeledInterval = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
-  attributes?: AttributeVal[] | undefined
-  score?: number | undefined
+  group?: number | null
+  source?: string
+  attributes?: AttributeVal[]
+  score?: number
   start: number
   stop: number | null
 }
 type LabeledData = {
-  version?: number | undefined
-  tags?: LabeledImage[] | undefined
-  shapes?: LabeledShape[] | undefined
-  tracks?: LabeledTrack[] | undefined
-  intervals?: LabeledInterval[] | undefined
+  version?: number
+  tags?: LabeledImage[]
+  shapes?: LabeledShape[]
+  tracks?: LabeledTrack[]
+  intervals?: LabeledInterval[]
 }
 type AnnotationFileRequest = { annotation_file: File }
 type AttributeValRequest = { spec_id: number; value: string }
 type LabeledImageRequest = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeValRequest[] | undefined
+  attributes?: AttributeValRequest[]
 }
 type SubLabeledShapeRequest = {
   type: ShapeType
-  occluded?: boolean | undefined
-  outside?: boolean | undefined
-  z_order?: number | undefined
-  rotation?: number | undefined
-  points?: number[] | undefined
-  id?: (number | null) | undefined
+  occluded?: boolean
+  outside?: boolean
+  z_order?: number
+  rotation?: number
+  points?: number[]
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeValRequest[] | undefined
-  score?: number | undefined
+  attributes?: AttributeValRequest[]
+  score?: number
 }
 type LabeledShapeRequest = {
   type: ShapeType
-  occluded?: boolean | undefined
-  outside?: boolean | undefined
-  z_order?: number | undefined
-  rotation?: number | undefined
-  points?: number[] | undefined
-  id?: (number | null) | undefined
+  occluded?: boolean
+  outside?: boolean
+  z_order?: number
+  rotation?: number
+  points?: number[]
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeValRequest[] | undefined
-  score?: number | undefined
-  elements?: SubLabeledShapeRequest[] | undefined
+  attributes?: AttributeValRequest[]
+  score?: number
+  elements?: SubLabeledShapeRequest[]
 }
 type TrackedShapeRequest = {
   type: ShapeType
-  occluded?: boolean | undefined
-  outside?: boolean | undefined
-  z_order?: number | undefined
-  rotation?: number | undefined
-  points?: number[] | undefined
-  attributes?: AttributeValRequest[] | undefined
-  id?: (number | null) | undefined
+  occluded?: boolean
+  outside?: boolean
+  z_order?: number
+  rotation?: number
+  points?: number[]
+  attributes?: AttributeValRequest[]
+  id?: number | null
   frame: number
 }
 type SubLabeledTrackRequest = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeValRequest[] | undefined
+  attributes?: AttributeValRequest[]
   shapes: TrackedShapeRequest[]
 }
 type LabeledTrackRequest = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
+  group?: number | null
+  source?: string
   frame: number
-  attributes?: AttributeValRequest[] | undefined
+  attributes?: AttributeValRequest[]
   shapes: TrackedShapeRequest[]
-  elements?: SubLabeledTrackRequest[] | undefined
+  elements?: SubLabeledTrackRequest[]
 }
 type LabeledIntervalRequest = {
-  id?: (number | null) | undefined
+  id?: number | null
   label_id: number
-  group?: (number | null) | undefined
-  source?: string | undefined
-  attributes?: AttributeValRequest[] | undefined
-  score?: number | undefined
+  group?: number | null
+  source?: string
+  attributes?: AttributeValRequest[]
+  score?: number
   start: number
   stop: number | null
 }
 type LabeledDataRequest = {
-  version?: number | undefined
-  tags?: LabeledImageRequest[] | undefined
-  shapes?: LabeledShapeRequest[] | undefined
-  tracks?: LabeledTrackRequest[] | undefined
-  intervals?: LabeledIntervalRequest[] | undefined
+  version?: number
+  tags?: LabeledImageRequest[]
+  shapes?: LabeledShapeRequest[]
+  tracks?: LabeledTrackRequest[]
+  intervals?: LabeledIntervalRequest[]
 }
 type PatchedLabeledDataRequest = {
-  version?: number | undefined
-  tags?: LabeledImageRequest[] | undefined
-  shapes?: LabeledShapeRequest[] | undefined
-  tracks?: LabeledTrackRequest[] | undefined
-  intervals?: LabeledIntervalRequest[] | undefined
+  version?: number
+  tags?: LabeledImageRequest[]
+  shapes?: LabeledShapeRequest[]
+  tracks?: LabeledTrackRequest[]
+  intervals?: LabeledIntervalRequest[]
 }
-type ChapterMetadata = { title?: string | undefined }
+type ChapterMetadata = { title?: string }
 type Chapter = { id: number; start: number; stop: number; metadata: ChapterMetadata }
-type FileMetadata = { name: string; type?: {} | undefined }
+type FileMetadataTypeEnum = 'file'
+type FileMetadata = { name: string; type?: FileMetadataTypeEnum }
+type RelatedImageMetadataTypeEnum = 'related_image'
 type RelatedImageMetadata = {
   name: string
-  type?: {} | undefined
-  intrinsic_matrix?: number[][] | undefined
-  extrinsic_matrix?: number[][] | undefined
+  type?: RelatedImageMetadataTypeEnum
+  intrinsic_matrix?: number[][]
+  extrinsic_matrix?: number[][]
 }
 type RelatedFileMetadata = FileMetadata | RelatedImageMetadata
 type FrameMeta = {
-  width?: number | undefined
-  height?: number | undefined
+  width?: number
+  height?: number
   name: string
   related_files: number
-  related_files_metadata?: RelatedFileMetadata[] | undefined
-  has_related_context?: boolean | undefined
+  related_files_metadata?: RelatedFileMetadata[]
+  has_related_context?: boolean
 }
+type StorageType = 'cloud_storage' | 'local' | 'share'
 type DataMetaRead = {
-  chapters?: (Chapter[] | null) | undefined
+  chapters?: Chapter[] | null
   chunks_updated_date: string
-  chunk_size?: (number | null) | undefined
-  size?: number | undefined
-  image_quality?: number | undefined
-  start_frame?: number | undefined
-  stop_frame?: number | undefined
-  frame_filter?: string | undefined
+  chunk_size?: number | null
+  size?: number
+  image_quality?: number
+  start_frame?: number
+  stop_frame?: number
+  frame_filter?: string
   frames: FrameMeta[] | null
   deleted_frames: number[]
-  included_frames?: (number[] | null) | undefined
-  storage?: {} | undefined
-  cloud_storage_id?: (number | null) | undefined
+  included_frames?: number[] | null
+  storage?: StorageType
+  cloud_storage_id?: number | null
 }
-type PatchedJobDataMetaWriteRequest = { deleted_frames?: number[] | undefined }
+type PatchedJobDataMetaWriteRequest = { deleted_frames?: number[] }
 type JobValidationLayoutRead = {
-  honeypot_count?: number | undefined
-  honeypot_frames?: number[] | undefined
-  honeypot_real_frames?: number[] | undefined
+  honeypot_count?: number
+  honeypot_frames?: number[]
+  honeypot_real_frames?: number[]
 }
 type PatchedJobValidationLayoutWriteRequest = {
-  frame_selection_method?: {} | undefined
-  honeypot_real_frames?: number[] | undefined
+  frame_selection_method?: FrameSelectionMethod
+  honeypot_real_frames?: number[]
 }
 type InputTypeEnum = 'checkbox' | 'radio' | 'number' | 'text' | 'select'
 type Attribute = {
-  id?: number | undefined
+  id?: number
   name: string
   mutable: boolean
   input_type: InputTypeEnum
-  default_value?: string | undefined
+  default_value?: string
   values: string[]
 }
+type LabelType =
+  | 'any'
+  | 'cuboid'
+  | 'ellipse'
+  | 'mask'
+  | 'points'
+  | 'polygon'
+  | 'polyline'
+  | 'rectangle'
+  | 'skeleton'
+  | 'interval'
+  | 'tag'
 type Sublabel = {
-  id?: number | undefined
+  id?: number
   name: string
-  color?: string | undefined
-  attributes?: Attribute[] | undefined
-  type?: {} | undefined
-  has_parent?: boolean | undefined
+  color?: string
+  attributes?: Attribute[]
+  type?: LabelType
+  has_parent?: boolean
 }
 type Label = {
-  id?: number | undefined
+  id?: number
   name: string
-  color?: string | undefined
-  attributes?: Attribute[] | undefined
-  type?: {} | undefined
-  svg?: string | undefined
-  sublabels?: Sublabel[] | undefined
-  project_id?: (number | null) | undefined
-  task_id?: (number | null) | undefined
-  parent_id?: (number | null) | undefined
-  has_parent?: boolean | undefined
+  color?: string
+  attributes?: Attribute[]
+  type?: LabelType
+  svg?: string
+  sublabels?: Sublabel[]
+  project_id?: number | null
+  task_id?: number | null
+  parent_id?: number | null
+  has_parent?: boolean
 }
 type PaginatedLabelList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: Label[]
 }
 type AttributeRequest = {
-  id?: number | undefined
+  id?: number
   name: string
   mutable: boolean
   input_type: InputTypeEnum
-  default_value?: string | undefined
+  default_value?: string
   values: string[]
-  deleted?: boolean | undefined
+  deleted?: boolean
 }
 type SublabelRequest = {
-  id?: number | undefined
+  id?: number
   name: string
-  color?: string | undefined
-  attributes?: AttributeRequest[] | undefined
-  type?: {} | undefined
-  has_parent?: boolean | undefined
+  color?: string
+  attributes?: AttributeRequest[]
+  type?: LabelType
+  has_parent?: boolean
 }
 type PatchedLabelRequest = {
-  id?: number | undefined
-  name?: string | undefined
-  color?: string | undefined
-  attributes?: AttributeRequest[] | undefined
-  deleted?: boolean | undefined
-  type?: {} | undefined
-  svg?: string | undefined
-  sublabels?: SublabelRequest[] | undefined
+  id?: number
+  name?: string
+  color?: string
+  attributes?: AttributeRequest[]
+  deleted?: boolean
+  type?: LabelType
+  svg?: string
+  sublabels?: SublabelRequest[]
 }
-type OnlineFunctionCallRequest = { job?: number | undefined; task?: number | undefined }
+type OnlineFunctionCallRequest = { job?: number; task?: number }
 type FunctionCallParams = {
   id: string | null
   task: number | null
-  job?: number | undefined
+  job?: number
   threshold: number | null
 }
 type FunctionCall = {
   id: string
   function: FunctionCallParams
   status: string | null
-  progress?: (number | null) | undefined
+  progress?: number | null
   enqueued: string | null
   started: string | null
   ended: string | null
-  exc_info?: (string | null) | undefined
+  exc_info?: string | null
 }
-type SublabelMappingEntryRequest = {
-  name: string
-  attributes?: { [x: string]: string } | undefined
-}
+type SublabelMappingEntryRequest = { name: string; attributes?: { [key: string]: string } }
 type LabelMappingEntryRequest = {
   name: string
-  attributes?: { [x: string]: string } | undefined
-  sublabels?: { [x: string]: SublabelMappingEntryRequest } | undefined
+  attributes?: { [key: string]: string }
+  sublabels?: { [key: string]: SublabelMappingEntryRequest }
 }
 type FunctionCallRequest = {
   function: string
   task: number
-  job?: number | undefined
-  max_distance?: number | undefined
-  threshold?: number | undefined
-  cleanup?: boolean | undefined
-  convMaskToPoly?: boolean | undefined
-  conv_mask_to_poly?: boolean | undefined
-  mapping?: { [x: string]: LabelMappingEntryRequest } | undefined
-  roi?: number[] | undefined
+  job?: number
+  max_distance?: number
+  threshold?: number
+  cleanup?: boolean
+  convMaskToPoly?: boolean
+  conv_mask_to_poly?: boolean
+  mapping?: { [key: string]: LabelMappingEntryRequest }
+  roi?: number[]
 }
 type MembershipRead = {
-  id?: number | undefined
+  id?: number
   user: BasicUser
-  organization?: number | undefined
-  is_active?: boolean | undefined
-  joined_date?: (string | null) | undefined
-  role?: {} | undefined
-  invitation?: (string | null) | undefined
+  organization?: number
+  is_active?: boolean
+  joined_date?: string | null
+  role?: RoleEnum
+  invitation?: string | null
 }
 type PaginatedMembershipReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: MembershipRead[]
 }
-type PatchedMembershipWriteRequest = { role?: RoleEnum | undefined }
+type PatchedMembershipWriteRequest = { role?: RoleEnum }
 type OrganizationRead = {
-  id?: number | undefined
-  slug?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
-  contact?: { [x: string]: unknown } | undefined
-  owner: {
-    url?: string | undefined
-    id?: number | undefined
-    username: string
-    first_name?: string | undefined
-    last_name?: string | undefined
-  }
+  id?: number
+  slug?: string
+  name?: string
+  description?: string
+  created_date?: string
+  updated_date?: string
+  contact?: any
+  owner: BasicUser | null
 }
 type PaginatedOrganizationReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: OrganizationRead[]
 }
-type OrganizationWriteRequest = {
-  slug: string
-  name?: string | undefined
-  description?: string | undefined
-  contact?: { [x: string]: unknown } | undefined
-}
+type OrganizationWriteRequest = { slug: string; name?: string; description?: string; contact?: any }
 type PatchedOrganizationWriteRequest = {
-  slug?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  contact?: { [x: string]: unknown } | undefined
+  slug?: string
+  name?: string
+  description?: string
+  contact?: any
 }
-type TasksSummary = { count?: number | undefined; url?: string | undefined }
+type TasksSummary = { count?: number; url?: string }
 type ProjectRead = {
-  url?: string | undefined
-  id?: number | undefined
-  name?: string | undefined
-  owner?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  assignee?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  guide_id?: (number | null) | undefined
-  bug_tracker?: string | undefined
-  task_subsets?: string[] | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
-  status?: {} | undefined
-  dimension?: (string | null) | undefined
-  organization?: (number | null) | undefined
-  organization_id?: (number | null) | undefined
-  target_storage?:
-    | {
-        id?: number | undefined
-        location?: LocationEnum | undefined
-        cloud_storage_id?: (number | null) | undefined
-      }
-    | undefined
-  source_storage?:
-    | {
-        id?: number | undefined
-        location?: LocationEnum | undefined
-        cloud_storage_id?: (number | null) | undefined
-      }
-    | undefined
+  url?: string
+  id?: number
+  name?: string
+  owner?: BasicUser | null
+  assignee?: BasicUser | null
+  guide_id?: number | null
+  bug_tracker?: string
+  task_subsets?: string[]
+  created_date?: string
+  updated_date?: string
+  status?: JobStatus
+  dimension?: string | null
+  organization?: number | null
+  organization_id?: number | null
+  target_storage?: Storage | null
+  source_storage?: Storage | null
   tasks: TasksSummary
   labels: LabelsSummary
-  assignee_updated_date?: (string | null) | undefined
+  assignee_updated_date?: string | null
 }
 type PaginatedProjectReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: ProjectRead[]
 }
+type StorageRequest = { location?: LocationEnum; cloud_storage_id?: number | null }
 type ProjectWriteRequest = {
   name: string
-  labels?: PatchedLabelRequest[] | undefined
-  owner_id?: (number | null) | undefined
-  assignee_id?: (number | null) | undefined
-  bug_tracker?: string | undefined
-  target_storage?:
-    | { location?: LocationEnum | undefined; cloud_storage_id?: (number | null) | undefined }
-    | undefined
-  source_storage?:
-    | { location?: LocationEnum | undefined; cloud_storage_id?: (number | null) | undefined }
-    | undefined
+  labels?: PatchedLabelRequest[]
+  owner_id?: number | null
+  assignee_id?: number | null
+  bug_tracker?: string
+  target_storage?: StorageRequest
+  source_storage?: StorageRequest
 }
 type PatchedProjectWriteRequest = {
-  name?: string | undefined
-  labels?: PatchedLabelRequest[] | undefined
-  owner_id?: (number | null) | undefined
-  assignee_id?: (number | null) | undefined
-  bug_tracker?: string | undefined
-  target_storage?:
-    | { location?: LocationEnum | undefined; cloud_storage_id?: (number | null) | undefined }
-    | undefined
-  source_storage?:
-    | { location?: LocationEnum | undefined; cloud_storage_id?: (number | null) | undefined }
-    | undefined
-  organization_id?: (number | null) | undefined
+  name?: string
+  labels?: PatchedLabelRequest[]
+  owner_id?: number | null
+  assignee_id?: number | null
+  bug_tracker?: string
+  target_storage?: StorageRequest
+  source_storage?: StorageRequest
+  organization_id?: number | null
 }
 type DatasetFileRequest = { dataset_file: File }
 type ProjectFileRequest = { project_file: File }
+type AnnotationConflictType =
+  | 'missing_annotation'
+  | 'extra_annotation'
+  | 'mismatching_label'
+  | 'mismatching_direction'
+  | 'mismatching_attributes'
+  | 'mismatching_groups'
+  | 'covered_annotation'
+type AnnotationConflictAnnotationType = 'tag' | 'shape' | 'track'
 type NullEnum = null
 type AnnotationId = {
-  obj_id?: number | undefined
-  job_id?: number | undefined
-  type?: {} | undefined
-  shape_type?: ShapeType | NullEnum | undefined
+  obj_id?: number
+  job_id?: number
+  type?: AnnotationConflictAnnotationType
+  shape_type?: (ShapeType | NullEnum) | null
 }
-type AnnotationConflictRequirement = { id?: number | undefined; name?: string | undefined }
+type AnnotationConflictSeverity = 'error'
+type AnnotationConflictRequirement = { id?: number; name?: string }
 type AnnotationConflict = {
-  id?: number | undefined
-  frame?: number | undefined
-  type?: {} | undefined
+  id?: number
+  frame?: number
+  type?: AnnotationConflictType
   annotation_ids: AnnotationId[]
-  report_id?: number | undefined
-  severity?: {} | undefined
-  attribute_names?: string[] | undefined
-  requirements?: AnnotationConflictRequirement[] | undefined
+  report_id?: number
+  severity?: AnnotationConflictSeverity
+  attribute_names?: string[]
+  requirements?: AnnotationConflictRequirement[]
 }
 type PaginatedAnnotationConflictList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: AnnotationConflict[]
 }
 type QualityReportTarget = 'job' | 'task' | 'project'
+type QualityReportTasksSummary = {
+  total: number
+  custom: number
+  not_configured: number
+  excluded: number
+  included: number
+  completed: number
+}
+type QualityReportJobsSummary = {
+  total: number
+  excluded: number
+  not_checkable: number
+  included: number
+  completed: number
+}
 type QualityTargetMetric =
   | 'accuracy'
   | 'precision'
@@ -980,7 +873,7 @@ type QualityReportRequirementCalculationStatusEnum = 'computed' | 'not_computed'
 type ReasonEnum = 'no_annotations' | 'filter_no_matches' | 'required_attributes_missing'
 type QualityReportRequirementCalculation = {
   status: QualityReportRequirementCalculationStatusEnum
-  reason?: ReasonEnum | NullEnum | undefined
+  reason?: (ReasonEnum | NullEnum) | null
 }
 type QualityReportRequirementSummaryItem = {
   requirement_id: number | null
@@ -1004,56 +897,31 @@ type QualityReportSummary = {
   validation_frame_share: number
   conflict_count: number
   error_count: number
-  conflicts_by_type: { [x: string]: number }
-  tasks?:
-    | {
-        total: number
-        custom: number
-        not_configured: number
-        excluded: number
-        included: number
-        completed: number
-      }
-    | undefined
-  jobs?:
-    | {
-        total: number
-        excluded: number
-        not_checkable: number
-        included: number
-        completed: number
-      }
-    | undefined
-  requirements?: QualityReportRequirementsSummary | undefined
+  conflicts_by_type: { [key: string]: number }
+  tasks?: QualityReportTasksSummary
+  jobs?: QualityReportJobsSummary
+  requirements?: QualityReportRequirementsSummary
 }
 type QualityReport = {
-  id?: number | undefined
-  job_id?: (number | null) | undefined
-  task_id?: (number | null) | undefined
-  project_id?: (number | null) | undefined
-  parent_id?: (number | null) | undefined
+  id?: number
+  job_id?: number | null
+  task_id?: number | null
+  project_id?: number | null
+  parent_id?: number | null
   target: QualityReportTarget
   summary: QualityReportSummary
-  created_date?: string | undefined
-  target_last_updated?: string | undefined
-  gt_last_updated?: (string | null) | undefined
-  assignee?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
+  created_date?: string
+  target_last_updated?: string
+  gt_last_updated?: string | null
+  assignee?: BasicUser | null
 }
 type PaginatedQualityReportList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: QualityReport[]
 }
-type QualityReportCreateRequest = { task_id?: number | undefined; project_id?: number | undefined }
+type QualityReportCreateRequest = { task_id?: number; project_id?: number }
 type QualityReportConfusionMatrixAxes = { cols: string; rows: string }
 type QualityReportTargetMetricSummaryMetricEnum =
   | 'accuracy'
@@ -1096,316 +964,269 @@ type AnnotationTypeEnum =
   | 'ellipse'
 type BlankEnum = ''
 type SimilarityMetricEnum = 'iou' | 'oks' | 'boundary_f' | 'equality'
+type SimilarityThresholdPolicyTypeEnum = 'iou'
 type SimilarityThresholdPolicyModeEnum = 'constant' | 'linear'
 type InputEnum = 'gt.shape_area'
 type ExtrapolationEnum = 'clamp'
 type ThresholdPolicyPoint = { x: number; y: number }
 type SimilarityThresholdPolicy = {
-  type?: {} | undefined
+  type?: SimilarityThresholdPolicyTypeEnum
   mode: SimilarityThresholdPolicyModeEnum
-  value?: number | undefined
-  input?: InputEnum | undefined
-  extrapolation?: ExtrapolationEnum | undefined
-  points?: ThresholdPolicyPoint[] | undefined
+  value?: number
+  input?: InputEnum
+  extrapolation?: ExtrapolationEnum
+  points?: ThresholdPolicyPoint[]
 }
 type QualityPointSizeBase = 'image_size' | 'group_bbox_size'
 type ComparatorEnum = 'exact' | 'levenshtein'
+type AttributeComparisonDefaultRule = {
+  enabled?: boolean | null
+  comparator?: (ComparatorEnum | NullEnum) | null
+  threshold?: number | null
+}
 type AttributeComparisonRule = {
   spec_id: number
   enabled: boolean
-  comparator?: ComparatorEnum | NullEnum | undefined
-  threshold?: (number | null) | undefined
+  comparator?: (ComparatorEnum | NullEnum) | null
+  threshold?: number | null
+}
+type AttributeComparison = {
+  default?: AttributeComparisonDefaultRule | null
+  rules?: AttributeComparisonRule[]
 }
 type QualityRequirementListItem = {
-  id?: number | undefined
-  settings_id?: number | undefined
-  task_id?: (number | null) | undefined
-  project_id?: (number | null) | undefined
-  name?: string | undefined
-  is_base?: boolean | undefined
-  sort_order?: number | undefined
-  filter?: string | undefined
-  enabled?: boolean | undefined
-  annotation_type?: AnnotationTypeEnum | BlankEnum | NullEnum | undefined
-  metric?: QualityTargetMetric | NullEnum | undefined
-  required_score?: (number | null) | undefined
-  parent_requirement?: (number | null) | undefined
-  similarity_metric?: SimilarityMetricEnum | BlankEnum | NullEnum | undefined
-  iou_threshold?: number | SimilarityThresholdPolicy | undefined
-  oks_threshold?: (number | null) | undefined
-  boundary_f_threshold?: (number | null) | undefined
-  boundary_f_tolerance?: (number | null) | undefined
-  point_size?: (number | null) | undefined
-  point_size_base?: QualityPointSizeBase | BlankEnum | NullEnum | undefined
-  line_thickness?: (number | null) | undefined
-  match_orientation?: (boolean | null) | undefined
-  line_orientation_threshold?: (number | null) | undefined
-  match_groups?: (boolean | null) | undefined
-  group_match_threshold?: (number | null) | undefined
-  check_covered_annotations?: (boolean | null) | undefined
-  object_visibility_threshold?: (number | null) | undefined
-  panoptic_comparison?: (boolean | null) | undefined
-  attribute_comparison?:
-    | {
-        default?:
-          | {
-              enabled?: (boolean | null) | undefined
-              comparator?: ComparatorEnum | NullEnum | undefined
-              threshold?: (number | null) | undefined
-            }
-          | undefined
-        rules?: AttributeComparisonRule[] | undefined
-      }
-    | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
+  id?: number
+  settings_id?: number
+  task_id?: number | null
+  project_id?: number | null
+  name?: string
+  is_base?: boolean
+  sort_order?: number
+  filter?: string
+  enabled?: boolean
+  annotation_type?: (AnnotationTypeEnum | BlankEnum | NullEnum) | null
+  metric?: (QualityTargetMetric | NullEnum) | null
+  required_score?: number | null
+  parent_requirement?: number | null
+  similarity_metric?: (SimilarityMetricEnum | BlankEnum | NullEnum) | null
+  iou_threshold?: (number | SimilarityThresholdPolicy) | null
+  oks_threshold?: number | null
+  boundary_f_threshold?: number | null
+  boundary_f_tolerance?: number | null
+  point_size?: number | null
+  point_size_base?: (QualityPointSizeBase | BlankEnum | NullEnum) | null
+  line_thickness?: number | null
+  match_orientation?: boolean | null
+  line_orientation_threshold?: number | null
+  match_groups?: boolean | null
+  group_match_threshold?: number | null
+  check_covered_annotations?: boolean | null
+  object_visibility_threshold?: number | null
+  panoptic_comparison?: boolean | null
+  attribute_comparison?: AttributeComparison | null
+  created_date?: string
+  updated_date?: string
 }
 type QualitySettings = {
-  id?: number | undefined
-  task_id?: (number | null) | undefined
-  project_id?: (number | null) | undefined
-  job_filter?: string | undefined
-  inherit?: boolean | undefined
-  max_validations_per_job?: number | undefined
-  requirements?: QualityRequirementListItem[] | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
+  id?: number
+  task_id?: number | null
+  project_id?: number | null
+  job_filter?: string
+  inherit?: boolean
+  max_validations_per_job?: number
+  requirements?: QualityRequirementListItem[]
+  created_date?: string
+  updated_date?: string
 }
 type PaginatedQualitySettingsList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: QualitySettings[]
 }
 type ThresholdPolicyPointRequest = { x: number; y: number }
 type SimilarityThresholdPolicyRequest = {
-  type?: {} | undefined
+  type?: SimilarityThresholdPolicyTypeEnum
   mode: SimilarityThresholdPolicyModeEnum
-  value?: number | undefined
-  input?: InputEnum | undefined
-  extrapolation?: ExtrapolationEnum | undefined
-  points?: ThresholdPolicyPointRequest[] | undefined
+  value?: number
+  input?: InputEnum
+  extrapolation?: ExtrapolationEnum
+  points?: ThresholdPolicyPointRequest[]
+}
+type AttributeComparisonDefaultRuleRequest = {
+  enabled?: boolean | null
+  comparator?: (ComparatorEnum | NullEnum) | null
+  threshold?: number | null
 }
 type AttributeComparisonRuleRequest = {
   spec_id: number
   enabled: boolean
-  comparator?: ComparatorEnum | NullEnum | undefined
-  threshold?: (number | null) | undefined
+  comparator?: (ComparatorEnum | NullEnum) | null
+  threshold?: number | null
+}
+type AttributeComparisonRequest = {
+  default?: AttributeComparisonDefaultRuleRequest | null
+  rules?: AttributeComparisonRuleRequest[]
 }
 type QualityRequirementListItemRequest = {
-  settings_id?: number | undefined
-  name?: string | undefined
-  sort_order?: number | undefined
-  filter?: string | undefined
-  enabled?: boolean | undefined
-  annotation_type?: AnnotationTypeEnum | BlankEnum | NullEnum | undefined
-  metric?: QualityTargetMetric | NullEnum | undefined
-  required_score?: (number | null) | undefined
-  parent_requirement?: (number | null) | undefined
-  similarity_metric?: SimilarityMetricEnum | BlankEnum | NullEnum | undefined
-  iou_threshold?: number | SimilarityThresholdPolicyRequest | undefined
-  oks_threshold?: (number | null) | undefined
-  boundary_f_threshold?: (number | null) | undefined
-  boundary_f_tolerance?: (number | null) | undefined
-  point_size?: (number | null) | undefined
-  point_size_base?: QualityPointSizeBase | BlankEnum | NullEnum | undefined
-  line_thickness?: (number | null) | undefined
-  match_orientation?: (boolean | null) | undefined
-  line_orientation_threshold?: (number | null) | undefined
-  match_groups?: (boolean | null) | undefined
-  group_match_threshold?: (number | null) | undefined
-  check_covered_annotations?: (boolean | null) | undefined
-  object_visibility_threshold?: (number | null) | undefined
-  panoptic_comparison?: (boolean | null) | undefined
-  attribute_comparison?:
-    | {
-        default?:
-          | {
-              enabled?: (boolean | null) | undefined
-              comparator?: ComparatorEnum | NullEnum | undefined
-              threshold?: (number | null) | undefined
-            }
-          | undefined
-        rules?: AttributeComparisonRuleRequest[] | undefined
-      }
-    | undefined
+  settings_id?: number
+  name?: string
+  sort_order?: number
+  filter?: string
+  enabled?: boolean
+  annotation_type?: (AnnotationTypeEnum | BlankEnum | NullEnum) | null
+  metric?: (QualityTargetMetric | NullEnum) | null
+  required_score?: number | null
+  parent_requirement?: number | null
+  similarity_metric?: (SimilarityMetricEnum | BlankEnum | NullEnum) | null
+  iou_threshold?: (number | SimilarityThresholdPolicyRequest) | null
+  oks_threshold?: number | null
+  boundary_f_threshold?: number | null
+  boundary_f_tolerance?: number | null
+  point_size?: number | null
+  point_size_base?: (QualityPointSizeBase | BlankEnum | NullEnum) | null
+  line_thickness?: number | null
+  match_orientation?: boolean | null
+  line_orientation_threshold?: number | null
+  match_groups?: boolean | null
+  group_match_threshold?: number | null
+  check_covered_annotations?: boolean | null
+  object_visibility_threshold?: number | null
+  panoptic_comparison?: boolean | null
+  attribute_comparison?: AttributeComparisonRequest | null
 }
 type QualitySettingsRequest = {
-  job_filter?: string | undefined
-  inherit?: boolean | undefined
-  max_validations_per_job?: number | undefined
-  requirements?: QualityRequirementListItemRequest[] | undefined
+  job_filter?: string
+  inherit?: boolean
+  max_validations_per_job?: number
+  requirements?: QualityRequirementListItemRequest[]
 }
 type PatchedQualitySettingsRequest = {
-  job_filter?: string | undefined
-  inherit?: boolean | undefined
-  max_validations_per_job?: number | undefined
-  requirements?: QualityRequirementListItemRequest[] | undefined
+  job_filter?: string
+  inherit?: boolean
+  max_validations_per_job?: number
+  requirements?: QualityRequirementListItemRequest[]
 }
 type PaginatedQualityRequirementListItemList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: QualityRequirementListItem[]
 }
 type QualityRequirementRequest = {
-  settings_id?: number | undefined
-  name?: string | undefined
-  sort_order?: number | undefined
-  filter?: string | undefined
-  enabled?: boolean | undefined
-  annotation_type?: AnnotationTypeEnum | BlankEnum | NullEnum | undefined
-  metric?: QualityTargetMetric | NullEnum | undefined
-  required_score?: (number | null) | undefined
-  parent_requirement?: (number | null) | undefined
-  similarity_metric?: SimilarityMetricEnum | BlankEnum | NullEnum | undefined
-  iou_threshold?: number | SimilarityThresholdPolicyRequest | undefined
-  oks_threshold?: (number | null) | undefined
-  boundary_f_threshold?: (number | null) | undefined
-  boundary_f_tolerance?: (number | null) | undefined
-  point_size?: (number | null) | undefined
-  point_size_base?: QualityPointSizeBase | BlankEnum | NullEnum | undefined
-  line_thickness?: (number | null) | undefined
-  match_orientation?: (boolean | null) | undefined
-  line_orientation_threshold?: (number | null) | undefined
-  match_groups?: (boolean | null) | undefined
-  group_match_threshold?: (number | null) | undefined
-  check_covered_annotations?: (boolean | null) | undefined
-  object_visibility_threshold?: (number | null) | undefined
-  panoptic_comparison?: (boolean | null) | undefined
-  attribute_comparison?:
-    | {
-        default?:
-          | {
-              enabled?: (boolean | null) | undefined
-              comparator?: ComparatorEnum | NullEnum | undefined
-              threshold?: (number | null) | undefined
-            }
-          | undefined
-        rules?: AttributeComparisonRuleRequest[] | undefined
-      }
-    | undefined
+  settings_id?: number
+  name?: string
+  sort_order?: number
+  filter?: string
+  enabled?: boolean
+  annotation_type?: (AnnotationTypeEnum | BlankEnum | NullEnum) | null
+  metric?: (QualityTargetMetric | NullEnum) | null
+  required_score?: number | null
+  parent_requirement?: number | null
+  similarity_metric?: (SimilarityMetricEnum | BlankEnum | NullEnum) | null
+  iou_threshold?: (number | SimilarityThresholdPolicyRequest) | null
+  oks_threshold?: number | null
+  boundary_f_threshold?: number | null
+  boundary_f_tolerance?: number | null
+  point_size?: number | null
+  point_size_base?: (QualityPointSizeBase | BlankEnum | NullEnum) | null
+  line_thickness?: number | null
+  match_orientation?: boolean | null
+  line_orientation_threshold?: number | null
+  match_groups?: boolean | null
+  group_match_threshold?: number | null
+  check_covered_annotations?: boolean | null
+  object_visibility_threshold?: number | null
+  panoptic_comparison?: boolean | null
+  attribute_comparison?: AttributeComparisonRequest | null
 }
 type QualityRequirement = {
-  id?: number | undefined
-  settings_id?: number | undefined
-  task_id?: (number | null) | undefined
-  project_id?: (number | null) | undefined
-  name?: string | undefined
-  is_base?: boolean | undefined
-  sort_order?: number | undefined
-  filter?: string | undefined
-  enabled?: boolean | undefined
-  annotation_type?: AnnotationTypeEnum | BlankEnum | NullEnum | undefined
-  metric?: QualityTargetMetric | NullEnum | undefined
-  required_score?: (number | null) | undefined
-  parent_requirement?: (number | null) | undefined
-  effective?: { [x: string]: unknown } | undefined
-  similarity_metric?: SimilarityMetricEnum | BlankEnum | NullEnum | undefined
-  iou_threshold?: number | SimilarityThresholdPolicy | undefined
-  oks_threshold?: (number | null) | undefined
-  boundary_f_threshold?: (number | null) | undefined
-  boundary_f_tolerance?: (number | null) | undefined
-  point_size?: (number | null) | undefined
-  point_size_base?: QualityPointSizeBase | BlankEnum | NullEnum | undefined
-  line_thickness?: (number | null) | undefined
-  match_orientation?: (boolean | null) | undefined
-  line_orientation_threshold?: (number | null) | undefined
-  match_groups?: (boolean | null) | undefined
-  group_match_threshold?: (number | null) | undefined
-  check_covered_annotations?: (boolean | null) | undefined
-  object_visibility_threshold?: (number | null) | undefined
-  panoptic_comparison?: (boolean | null) | undefined
-  attribute_comparison?:
-    | {
-        default?:
-          | {
-              enabled?: (boolean | null) | undefined
-              comparator?: ComparatorEnum | NullEnum | undefined
-              threshold?: (number | null) | undefined
-            }
-          | undefined
-        rules?: AttributeComparisonRule[] | undefined
-      }
-    | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
+  id?: number
+  settings_id?: number
+  task_id?: number | null
+  project_id?: number | null
+  name?: string
+  is_base?: boolean
+  sort_order?: number
+  filter?: string
+  enabled?: boolean
+  annotation_type?: (AnnotationTypeEnum | BlankEnum | NullEnum) | null
+  metric?: (QualityTargetMetric | NullEnum) | null
+  required_score?: number | null
+  parent_requirement?: number | null
+  effective?: { [key: string]: unknown }
+  similarity_metric?: (SimilarityMetricEnum | BlankEnum | NullEnum) | null
+  iou_threshold?: (number | SimilarityThresholdPolicy) | null
+  oks_threshold?: number | null
+  boundary_f_threshold?: number | null
+  boundary_f_tolerance?: number | null
+  point_size?: number | null
+  point_size_base?: (QualityPointSizeBase | BlankEnum | NullEnum) | null
+  line_thickness?: number | null
+  match_orientation?: boolean | null
+  line_orientation_threshold?: number | null
+  match_groups?: boolean | null
+  group_match_threshold?: number | null
+  check_covered_annotations?: boolean | null
+  object_visibility_threshold?: number | null
+  panoptic_comparison?: boolean | null
+  attribute_comparison?: AttributeComparison | null
+  created_date?: string
+  updated_date?: string
 }
 type PatchedQualityRequirementRequest = {
-  settings_id?: number | undefined
-  name?: string | undefined
-  sort_order?: number | undefined
-  filter?: string | undefined
-  enabled?: boolean | undefined
-  annotation_type?: AnnotationTypeEnum | BlankEnum | NullEnum | undefined
-  metric?: QualityTargetMetric | NullEnum | undefined
-  required_score?: (number | null) | undefined
-  parent_requirement?: (number | null) | undefined
-  similarity_metric?: SimilarityMetricEnum | BlankEnum | NullEnum | undefined
-  iou_threshold?: number | SimilarityThresholdPolicyRequest | undefined
-  oks_threshold?: (number | null) | undefined
-  boundary_f_threshold?: (number | null) | undefined
-  boundary_f_tolerance?: (number | null) | undefined
-  point_size?: (number | null) | undefined
-  point_size_base?: QualityPointSizeBase | BlankEnum | NullEnum | undefined
-  line_thickness?: (number | null) | undefined
-  match_orientation?: (boolean | null) | undefined
-  line_orientation_threshold?: (number | null) | undefined
-  match_groups?: (boolean | null) | undefined
-  group_match_threshold?: (number | null) | undefined
-  check_covered_annotations?: (boolean | null) | undefined
-  object_visibility_threshold?: (number | null) | undefined
-  panoptic_comparison?: (boolean | null) | undefined
-  attribute_comparison?:
-    | {
-        default?:
-          | {
-              enabled?: (boolean | null) | undefined
-              comparator?: ComparatorEnum | NullEnum | undefined
-              threshold?: (number | null) | undefined
-            }
-          | undefined
-        rules?: AttributeComparisonRuleRequest[] | undefined
-      }
-    | undefined
+  settings_id?: number
+  name?: string
+  sort_order?: number
+  filter?: string
+  enabled?: boolean
+  annotation_type?: (AnnotationTypeEnum | BlankEnum | NullEnum) | null
+  metric?: (QualityTargetMetric | NullEnum) | null
+  required_score?: number | null
+  parent_requirement?: number | null
+  similarity_metric?: (SimilarityMetricEnum | BlankEnum | NullEnum) | null
+  iou_threshold?: (number | SimilarityThresholdPolicyRequest) | null
+  oks_threshold?: number | null
+  boundary_f_threshold?: number | null
+  boundary_f_tolerance?: number | null
+  point_size?: number | null
+  point_size_base?: (QualityPointSizeBase | BlankEnum | NullEnum) | null
+  line_thickness?: number | null
+  match_orientation?: boolean | null
+  line_orientation_threshold?: number | null
+  match_groups?: boolean | null
+  group_match_threshold?: number | null
+  check_covered_annotations?: boolean | null
+  object_visibility_threshold?: number | null
+  panoptic_comparison?: boolean | null
+  attribute_comparison?: AttributeComparisonRequest | null
 }
 type QualityRequirementBulkCreateNodeRequest = {
   name: string
-  sort_order?: number | undefined
-  filter?: string | undefined
-  enabled?: boolean | undefined
-  annotation_type?: AnnotationTypeEnum | BlankEnum | NullEnum | undefined
-  metric?: QualityTargetMetric | NullEnum | undefined
-  required_score?: (number | null) | undefined
-  parent_requirement?: (number | null) | undefined
-  similarity_metric?: SimilarityMetricEnum | BlankEnum | NullEnum | undefined
-  iou_threshold?: number | SimilarityThresholdPolicyRequest | undefined
-  oks_threshold?: (number | null) | undefined
-  boundary_f_threshold?: (number | null) | undefined
-  boundary_f_tolerance?: (number | null) | undefined
-  point_size?: (number | null) | undefined
-  point_size_base?: QualityPointSizeBase | BlankEnum | NullEnum | undefined
-  line_thickness?: (number | null) | undefined
-  match_orientation?: (boolean | null) | undefined
-  line_orientation_threshold?: (number | null) | undefined
-  match_groups?: (boolean | null) | undefined
-  group_match_threshold?: (number | null) | undefined
-  check_covered_annotations?: (boolean | null) | undefined
-  object_visibility_threshold?: (number | null) | undefined
-  panoptic_comparison?: (boolean | null) | undefined
-  attribute_comparison?:
-    | {
-        default?:
-          | {
-              enabled?: (boolean | null) | undefined
-              comparator?: ComparatorEnum | NullEnum | undefined
-              threshold?: (number | null) | undefined
-            }
-          | undefined
-        rules?: AttributeComparisonRuleRequest[] | undefined
-      }
-    | undefined
-  children?: QualityRequirementBulkCreateNodeRequest[] | undefined
+  sort_order?: number
+  filter?: string
+  enabled?: boolean
+  annotation_type?: (AnnotationTypeEnum | BlankEnum | NullEnum) | null
+  metric?: (QualityTargetMetric | NullEnum) | null
+  required_score?: number | null
+  parent_requirement?: number | null
+  similarity_metric?: (SimilarityMetricEnum | BlankEnum | NullEnum) | null
+  iou_threshold?: (number | SimilarityThresholdPolicyRequest) | null
+  oks_threshold?: number | null
+  boundary_f_threshold?: number | null
+  boundary_f_tolerance?: number | null
+  point_size?: number | null
+  point_size_base?: (QualityPointSizeBase | BlankEnum | NullEnum) | null
+  line_thickness?: number | null
+  match_orientation?: boolean | null
+  line_orientation_threshold?: number | null
+  match_groups?: boolean | null
+  group_match_threshold?: number | null
+  check_covered_annotations?: boolean | null
+  object_visibility_threshold?: number | null
+  panoptic_comparison?: boolean | null
+  attribute_comparison?: AttributeComparisonRequest | null
+  children?: QualityRequirementBulkCreateNodeRequest[]
 }
 type QualityRequirementBulkCreateRequest = {
   settings_id: number
@@ -1415,32 +1236,33 @@ type RequestStatus = 'queued' | 'started' | 'failed' | 'finished'
 type RequestDataOperation = {
   type: string
   target: string
-  project_id?: (number | null) | undefined
-  task_id?: (number | null) | undefined
-  job_id?: (number | null) | undefined
-  org_id?: (number | null) | undefined
-  format?: (string | null) | undefined
-  function_id?: (string | null) | undefined
-  lightweight?: (boolean | null) | undefined
+  project_id?: number | null
+  task_id?: number | null
+  job_id?: number | null
+  org_id?: number | null
+  format?: string | null
+  function_id?: string | null
+  lightweight?: boolean | null
 }
+type UserIdentifiers = { id?: number; username: string }
 type Request = {
   status: RequestStatus
-  message?: string | undefined
+  message?: string
   id: string
   operation: RequestDataOperation
-  progress?: (number | null) | undefined
+  progress?: number | null
   created_date: string
-  started_date?: (string | null) | undefined
-  finished_date?: (string | null) | undefined
-  expiry_date?: (string | null) | undefined
-  owner?: { id?: number | undefined; username: string } | undefined
-  result_url?: (string | null) | undefined
-  result_id?: (number | null) | undefined
+  started_date?: string | null
+  finished_date?: string | null
+  expiry_date?: string | null
+  owner?: UserIdentifiers
+  result_url?: string | null
+  result_id?: number | null
 }
 type PaginatedRequestList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: Request[]
 }
 type About = {
@@ -1460,171 +1282,131 @@ type DatasetFormat = {
 type DatasetFormats = { importers: DatasetFormat[]; exporters: DatasetFormat[] }
 type Plugins = { ANALYTICS: boolean; MODELS: boolean }
 type JobsSummary = {
-  count?: number | undefined
+  count?: number
   completed: number | null
   validation: number | null
-  url?: string | undefined
+  url?: string
 }
 type TaskRead = {
-  url?: string | undefined
-  id?: number | undefined
-  name?: string | undefined
-  project_id?: (number | null) | undefined
-  project_name?: (string | null) | undefined
-  owner?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  assignee?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  bug_tracker?: string | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
-  overlap?: (number | null) | undefined
-  segment_size?: number | undefined
-  initial_replicas?: number | undefined
-  status?: {} | undefined
-  data_chunk_size?: (number | null) | undefined
-  data_original_chunk_type?: {} | undefined
-  data_compressed_chunk_type?: {} | undefined
-  data_cloud_storage_id?: (number | null) | undefined
-  guide_id?: (number | null) | undefined
-  size?: number | undefined
-  image_quality?: number | undefined
-  data?: (number | null) | undefined
-  dimension?: string | undefined
-  mode?: string | undefined
-  media_type?: string | undefined
-  subset?: string | undefined
-  organization_id?: (number | null) | undefined
-  organization?: (number | null) | undefined
-  target_storage?:
-    | {
-        id?: number | undefined
-        location?: LocationEnum | undefined
-        cloud_storage_id?: (number | null) | undefined
-      }
-    | undefined
-  source_storage?:
-    | {
-        id?: number | undefined
-        location?: LocationEnum | undefined
-        cloud_storage_id?: (number | null) | undefined
-      }
-    | undefined
+  url?: string
+  id?: number
+  name?: string
+  project_id?: number | null
+  project_name?: string | null
+  owner?: BasicUser | null
+  assignee?: BasicUser | null
+  bug_tracker?: string
+  created_date?: string
+  updated_date?: string
+  overlap?: number | null
+  segment_size?: number
+  initial_replicas?: number
+  status?: JobStatus
+  data_chunk_size?: number | null
+  data_original_chunk_type?: ChunkType
+  data_compressed_chunk_type?: ChunkType
+  data_cloud_storage_id?: number | null
+  guide_id?: number | null
+  size?: number
+  image_quality?: number
+  data?: number | null
+  dimension?: string
+  mode?: string
+  media_type?: string
+  subset?: string
+  organization_id?: number | null
+  organization?: number | null
+  target_storage?: Storage | null
+  source_storage?: Storage | null
   jobs: JobsSummary
   labels: LabelsSummary
-  assignee_updated_date?: (string | null) | undefined
-  validation_mode?: (string | null) | undefined
+  assignee_updated_date?: string | null
+  validation_mode?: string | null
 }
 type PaginatedTaskReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: TaskRead[]
-}
-type StorageRequest = {
-  location?: LocationEnum | undefined
-  cloud_storage_id?: (number | null) | undefined
 }
 type TaskWriteRequest = {
   name: string
-  project_id?: (number | null) | undefined
-  owner_id?: (number | null) | undefined
-  assignee_id?: (number | null) | undefined
-  bug_tracker?: string | undefined
-  overlap?: (number | null) | undefined
-  segment_size?: number | undefined
-  labels?: PatchedLabelRequest[] | undefined
-  subset?: string | undefined
-  target_storage?: StorageRequest | undefined
-  source_storage?: StorageRequest | undefined
-  initial_replicas?: number | undefined
-  consensus_replicas?: number | undefined
+  project_id?: number | null
+  owner_id?: number | null
+  assignee_id?: number | null
+  bug_tracker?: string
+  overlap?: number | null
+  segment_size?: number
+  labels?: PatchedLabelRequest[]
+  subset?: string
+  target_storage?: StorageRequest
+  source_storage?: StorageRequest
+  initial_replicas?: number
+  consensus_replicas?: number
 }
 type PatchedTaskWriteRequest = {
-  name?: string | undefined
-  project_id?: (number | null) | undefined
-  owner_id?: (number | null) | undefined
-  assignee_id?: (number | null) | undefined
-  bug_tracker?: string | undefined
-  labels?: PatchedLabelRequest[] | undefined
-  subset?: string | undefined
-  target_storage?: StorageRequest | undefined
-  source_storage?: StorageRequest | undefined
-  organization_id?: (number | null) | undefined
+  name?: string
+  project_id?: number | null
+  owner_id?: number | null
+  assignee_id?: number | null
+  bug_tracker?: string
+  labels?: PatchedLabelRequest[]
+  subset?: string
+  target_storage?: StorageRequest
+  source_storage?: StorageRequest
+  organization_id?: number | null
 }
 type StorageMethod = 'cache' | 'file_system'
 type SortingMethod = 'lexicographical' | 'natural' | 'predefined' | 'random'
 type ValidationMode = 'gt' | 'gt_pool'
+type ValidationParamsRequest = {
+  mode: ValidationMode
+  frame_selection_method?: FrameSelectionMethod
+  random_seed?: number
+  frames?: string[]
+  frame_count?: number
+  frame_share?: number
+  frames_per_job_count?: number
+  frames_per_job_share?: number
+}
 type DataRequest = {
-  chunk_size?: (number | null) | undefined
-  image_quality?: number | undefined
-  start_frame?: number | undefined
-  stop_frame?: number | undefined
-  frame_filter?: string | undefined
-  client_files?: File[] | undefined
-  server_files?: string[] | undefined
-  remote_files?: string[] | undefined
-  use_zip_chunks?: boolean | undefined
-  server_files_exclude?: string[] | undefined
-  cloud_storage_id?: (number | null) | undefined
-  use_cache?: boolean | undefined
-  copy_data?: boolean | undefined
-  storage_method?: StorageMethod | undefined
-  sorting_method?: SortingMethod | undefined
-  filename_pattern?: (string | null) | undefined
-  job_file_mapping?: string[][] | undefined
-  upload_file_order?: string[] | undefined
-  validation_params?:
-    | {
-        mode: ValidationMode
-        frame_selection_method?: FrameSelectionMethod | undefined
-        random_seed?: number | undefined
-        frames?: string[] | undefined
-        frame_count?: number | undefined
-        frame_share?: number | undefined
-        frames_per_job_count?: number | undefined
-        frames_per_job_share?: number | undefined
-      }
-    | undefined
+  chunk_size?: number | null
+  image_quality?: number
+  start_frame?: number
+  stop_frame?: number
+  frame_filter?: string
+  client_files?: File[]
+  server_files?: string[]
+  remote_files?: string[]
+  use_zip_chunks?: boolean
+  server_files_exclude?: string[]
+  cloud_storage_id?: number | null
+  use_cache?: boolean
+  copy_data?: boolean
+  storage_method?: StorageMethod
+  sorting_method?: SortingMethod
+  filename_pattern?: string | null
+  job_file_mapping?: string[][]
+  upload_file_order?: string[]
+  validation_params?: ValidationParamsRequest | null
 }
 type DataResponse = RqId | File
-type PatchedDataMetaWriteRequest = {
-  deleted_frames?: number[] | undefined
-  cloud_storage_id?: (number | null) | undefined
-}
+type PatchedDataMetaWriteRequest = { deleted_frames?: number[]; cloud_storage_id?: number | null }
 type RqStatusStateEnum = 'Queued' | 'Started' | 'Finished' | 'Failed'
-type RqStatus = {
-  state: RqStatusStateEnum
-  message?: string | undefined
-  progress?: number | undefined
-}
+type RqStatus = { state: RqStatusStateEnum; message?: string; progress?: number }
 type TaskValidationLayoutRead = {
-  mode?: ValidationMode | NullEnum | undefined
-  frames_per_job_count?: (number | null) | undefined
-  validation_frames?: number[] | undefined
-  disabled_frames?: number[] | undefined
-  honeypot_count?: number | undefined
-  honeypot_frames?: number[] | undefined
-  honeypot_real_frames?: number[] | undefined
+  mode?: (ValidationMode | NullEnum) | null
+  frames_per_job_count?: number | null
+  validation_frames?: number[]
+  disabled_frames?: number[]
+  honeypot_count?: number
+  honeypot_frames?: number[]
+  honeypot_real_frames?: number[]
 }
 type PatchedTaskValidationLayoutWriteRequest = {
-  disabled_frames?: number[] | undefined
-  frame_selection_method?: {} | undefined
-  honeypot_real_frames?: number[] | undefined
+  disabled_frames?: number[]
+  frame_selection_method?: FrameSelectionMethod
+  honeypot_real_frames?: number[]
 }
 type TaskFileRequest = { task_file: File }
 type CvatUsageReasonEnum =
@@ -1641,48 +1423,48 @@ type PlannedActivitiesEnum =
   | 'evaluate_for_organization'
 type CreatedViaEnum = 'registration' | 'social' | 'sso' | 'ldap' | 'invitation'
 type User = {
-  url?: string | undefined
-  id?: number | undefined
+  url?: string
+  id?: number
   username: string
-  first_name?: string | undefined
-  last_name?: string | undefined
-  email?: string | undefined
+  first_name?: string
+  last_name?: string
+  email?: string
   groups: string[]
-  is_staff?: boolean | undefined
-  is_superuser?: boolean | undefined
-  is_active?: boolean | undefined
-  last_login?: (string | null) | undefined
-  date_joined?: string | undefined
-  has_analytics_access?: (boolean | null) | undefined
-  cvat_usage_reason?: CvatUsageReasonEnum | BlankEnum | undefined
-  primary_role?: string | undefined
-  planned_activities?: PlannedActivitiesEnum[] | undefined
-  data_types?: string[] | undefined
-  discovery_source?: string | undefined
-  email_verified?: (boolean | null) | undefined
-  created_via?: CreatedViaEnum | NullEnum | undefined
+  is_staff?: boolean
+  is_superuser?: boolean
+  is_active?: boolean
+  last_login?: string | null
+  date_joined?: string
+  has_analytics_access?: boolean | null
+  cvat_usage_reason?: CvatUsageReasonEnum | BlankEnum
+  primary_role?: string
+  planned_activities?: PlannedActivitiesEnum[]
+  data_types?: string[]
+  discovery_source?: string
+  email_verified?: boolean | null
+  created_via?: (CreatedViaEnum | NullEnum) | null
 }
 type MetaUser = User | BasicUser
 type PaginatedMetaUserList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: MetaUser[]
 }
 type PatchedUserRequest = {
-  username?: string | undefined
-  first_name?: string | undefined
-  last_name?: string | undefined
-  email?: string | undefined
-  groups?: string[] | undefined
-  is_staff?: boolean | undefined
-  is_superuser?: boolean | undefined
-  is_active?: boolean | undefined
-  cvat_usage_reason?: CvatUsageReasonEnum | BlankEnum | undefined
-  primary_role?: string | undefined
-  planned_activities?: PlannedActivitiesEnum[] | undefined
-  data_types?: string[] | undefined
-  discovery_source?: string | undefined
+  username?: string
+  first_name?: string
+  last_name?: string
+  email?: string
+  groups?: string[]
+  is_staff?: boolean
+  is_superuser?: boolean
+  is_active?: boolean
+  cvat_usage_reason?: CvatUsageReasonEnum | BlankEnum
+  primary_role?: string
+  planned_activities?: PlannedActivitiesEnum[]
+  data_types?: string[]
+  discovery_source?: string
 }
 type WebhookType = 'organization' | 'project' | 'server'
 type WebhookContentType = 'application/json'
@@ -1721,83 +1503,73 @@ type EventsEnum =
   | 'update:task'
   | 'update:user'
 type WebhookRead = {
-  id?: number | undefined
-  url?: string | undefined
-  target_url?: string | undefined
-  description?: string | undefined
+  id?: number
+  url?: string
+  target_url?: string
+  description?: string
   type: WebhookType
   content_type: WebhookContentType
-  is_active?: boolean | undefined
-  enable_ssl?: boolean | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
-  owner?:
-    | {
-        url?: string | undefined
-        id?: number | undefined
-        username: string
-        first_name?: string | undefined
-        last_name?: string | undefined
-      }
-    | undefined
-  project_id?: (number | null) | undefined
-  organization?: (number | null) | undefined
-  events?: EventsEnum[] | undefined
-  last_status?: number | undefined
-  last_delivery_date?: string | undefined
+  is_active?: boolean
+  enable_ssl?: boolean
+  created_date?: string
+  updated_date?: string
+  owner?: BasicUser | null
+  project_id?: number | null
+  organization?: number | null
+  events?: EventsEnum[]
+  last_status?: number
+  last_delivery_date?: string
 }
 type PaginatedWebhookReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: WebhookRead[]
 }
 type WebhookWriteRequest = {
   target_url: string
-  description?: string | undefined
+  description?: string
   type: WebhookType
-  content_type?: WebhookContentType | undefined
-  secret?: string | undefined
-  is_active?: boolean | undefined
-  enable_ssl?: boolean | undefined
-  project_id?: (number | null) | undefined
+  content_type?: WebhookContentType
+  secret?: string
+  is_active?: boolean
+  enable_ssl?: boolean
+  project_id?: number | null
   events: EventsEnum[]
 }
 type PatchedWebhookWriteRequest = {
-  target_url?: string | undefined
-  description?: string | undefined
-  content_type?: WebhookContentType | undefined
-  secret?: string | undefined
-  is_active?: boolean | undefined
-  enable_ssl?: boolean | undefined
-  events?: EventsEnum[] | undefined
+  target_url?: string
+  description?: string
+  content_type?: WebhookContentType
+  secret?: string
+  is_active?: boolean
+  enable_ssl?: boolean
+  events?: EventsEnum[]
 }
 type WebhookDeliveryRead = {
-  id?: number | undefined
-  webhook_id?: number | undefined
-  event?: string | undefined
-  status_code?: (number | null) | undefined
-  redelivery?: boolean | undefined
-  attempt?: (number | null) | undefined
-  request_duration?: (number | null) | undefined
-  created_date?: string | undefined
-  updated_date?: string | undefined
-  changed_fields?: string | undefined
-  request?: { [x: string]: unknown } | undefined
-  response?: { [x: string]: unknown } | undefined
+  id?: number
+  webhook_id?: number
+  event?: string
+  status_code?: number | null
+  redelivery?: boolean
+  attempt?: number | null
+  request_duration?: number | null
+  created_date?: string
+  updated_date?: string
+  changed_fields?: string
+  request?: any
+  response?: any
 }
 type PaginatedWebhookDeliveryReadList = {
   count: number
-  next?: (string | null) | undefined
-  previous?: (string | null) | undefined
+  next?: string | null
+  previous?: string | null
   results: WebhookDeliveryRead[]
 }
 type AllWebhookType = 'organization' | 'project' | 'server' | 'all'
-type WebhooksEvent = {
-  key?: string | undefined
-  group?: { display_name?: string | undefined } | undefined
-}
-type Events = { webhook_type: AllWebhookType; events?: WebhooksEvent[] | undefined }
+type EventGroup = { display_name?: string }
+type WebhooksEvent = { key?: string; group?: EventGroup }
+type Events = { webhook_type: AllWebhookType; events?: WebhooksEvent[] }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -1819,13 +1591,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            name?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            read_only?: boolean | undefined
-            search?: string | undefined
-            sort?: string | undefined
+            filter?: string
+            name?: string
+            page?: unknown
+            page_size?: unknown
+            read_only?: string
+            search?: string
+            sort?: string
           }
         }
         output: PaginatedAccessTokenReadList
@@ -1842,18 +1614,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/auth/access_tokens/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: AccessTokenRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedAccessTokenWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedAccessTokenWriteRequest }
         output: AccessTokenRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/auth/access_tokens/self': {
@@ -1921,27 +1693,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'KEY_FILE_PATH'
               | 'ANONYMOUS_ACCESS'
               | 'CONNECTION_STRING'
-              | undefined
-            filter?: string | undefined
-            name?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            provider_type?: 'AWS_S3_BUCKET' | 'AZURE_CONTAINER' | 'GOOGLE_CLOUD_STORAGE' | undefined
-            resource?: string | undefined
-            search?: string | undefined
-            sort?: string | undefined
+            filter?: string
+            name?: string
+            org?: string
+            org_id?: unknown
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            provider_type?: 'AWS_S3_BUCKET' | 'AZURE_CONTAINER' | 'GOOGLE_CLOUD_STORAGE'
+            resource?: string
+            search?: string
+            sort?: string
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedCloudStorageReadList
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: CloudStorageWriteRequest } & { form: CloudStorageWriteRequest }
         output: CloudStorageRead
         outputFormat: 'json'
@@ -1951,34 +1722,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/cloudstorages/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: CloudStorageRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedCloudStorageWriteRequest } & {
+        input: { param: { id: unknown } } & { json: PatchedCloudStorageWriteRequest } & {
           form: PatchedCloudStorageWriteRequest
         }
         output: CloudStorageRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/cloudstorages/:id/actions': {
-      $get: { input: { param: { id: number } }; output: string; outputFormat: 'json'; status: 200 }
+      $get: { input: { param: { id: unknown } }; output: string; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/api/cloudstorages/:id/content-v2': {
       $get: {
-        input: { param: { id: number } } & {
+        input: { param: { id: unknown } } & {
           query: {
-            manifest_path?: string | undefined
-            next_token?: string | undefined
-            page_size?: number | undefined
-            prefix?: string | undefined
+            manifest_path?: string
+            next_token?: string
+            page_size?: unknown
+            prefix?: string
           }
         }
         output: CloudStorageContent
@@ -1989,14 +1760,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/cloudstorages/:id/preview': {
       $get:
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 400 }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/cloudstorages/:id/status': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: 'AVAILABLE' | 'NOT_FOUND' | 'FORBIDDEN'
         outputFormat: 'json'
         status: 200
@@ -2007,26 +1778,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            frame_id?: number | undefined
-            issue_id?: number | undefined
-            job_id?: number | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            search?: string | undefined
-            sort?: string | undefined
+            filter?: string
+            frame_id?: unknown
+            issue_id?: unknown
+            job_id?: unknown
+            org?: string
+            org_id?: unknown
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            search?: string
+            sort?: string
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedCommentReadList
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: CommentWriteRequest }
         output: CommentRead
         outputFormat: 'json'
@@ -2036,18 +1807,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/comments/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: CommentRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedCommentWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedCommentWriteRequest }
         output: CommentRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/consensus/merges': {
@@ -2070,15 +1841,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            sort?: string | undefined
-            task_id?: number | undefined
+            filter?: string
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            sort?: string
+            task_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedConsensusSettingsList
         outputFormat: 'json'
         status: 200
@@ -2087,13 +1858,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/consensus/settings/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: ConsensusSettings
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedConsensusSettingsRequest }
+        input: { param: { id: unknown } } & { json: PatchedConsensusSettingsRequest }
         output: ConsensusSettings
         outputFormat: 'json'
         status: 200
@@ -2105,16 +1876,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                action?: 'download' | undefined
-                filename?: string | undefined
-                from?: string | undefined
-                job_id?: number | undefined
-                org_id?: number | undefined
-                project_id?: number | undefined
-                query_id?: string | undefined
-                task_id?: number | undefined
-                to?: string | undefined
-                user_id?: number | undefined
+                action?: 'download'
+                filename?: string
+                from?: string
+                job_id?: unknown
+                org_id?: unknown
+                project_id?: unknown
+                query_id?: string
+                task_id?: unknown
+                to?: string
+                user_id?: unknown
               }
             }
             output: {}
@@ -2124,16 +1895,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                action?: 'download' | undefined
-                filename?: string | undefined
-                from?: string | undefined
-                job_id?: number | undefined
-                org_id?: number | undefined
-                project_id?: number | undefined
-                query_id?: string | undefined
-                task_id?: number | undefined
-                to?: string | undefined
-                user_id?: number | undefined
+                action?: 'download'
+                filename?: string
+                from?: string
+                job_id?: unknown
+                org_id?: unknown
+                project_id?: unknown
+                query_id?: string
+                task_id?: unknown
+                to?: string
+                user_id?: unknown
               }
             }
             output: {}
@@ -2143,16 +1914,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                action?: 'download' | undefined
-                filename?: string | undefined
-                from?: string | undefined
-                job_id?: number | undefined
-                org_id?: number | undefined
-                project_id?: number | undefined
-                query_id?: string | undefined
-                task_id?: number | undefined
-                to?: string | undefined
-                user_id?: number | undefined
+                action?: 'download'
+                filename?: string
+                from?: string
+                job_id?: unknown
+                org_id?: unknown
+                project_id?: unknown
+                query_id?: string
+                task_id?: unknown
+                to?: string
+                user_id?: unknown
               }
             }
             output: {}
@@ -2160,8 +1931,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: ClientEventsRequest }
         output: ClientEvents
         outputFormat: 'json'
@@ -2173,16 +1944,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: {
           query: {
-            cloud_storage_id?: number | undefined
-            filename?: string | undefined
-            from?: string | undefined
-            job_id?: number | undefined
-            location?: 'cloud_storage' | 'local' | undefined
-            org_id?: number | undefined
-            project_id?: number | undefined
-            task_id?: number | undefined
-            to?: string | undefined
-            user_id?: number | undefined
+            cloud_storage_id?: unknown
+            filename?: string
+            from?: string
+            job_id?: unknown
+            location?: 'cloud_storage' | 'local'
+            org_id?: unknown
+            project_id?: unknown
+            task_id?: unknown
+            to?: string
+            user_id?: unknown
           }
         }
         output: RqId
@@ -2193,14 +1964,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/growth': {
       $get: {
-        input: {
-          query: {
-            filter?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            sort?: string | undefined
-          }
-        }
+        input: { query: { filter?: string; page?: unknown; page_size?: unknown; sort?: string } }
         output: PaginatedUserGrowthDataList
         outputFormat: 'json'
         status: 200
@@ -2233,43 +1997,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/guides/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: AnnotationGuideRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedAnnotationGuideWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedAnnotationGuideWriteRequest }
         output: AnnotationGuideRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/invitations': {
       $get: {
         input: {
           query: {
-            accepted?: boolean | undefined
-            filter?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            user_id?: number | undefined
+            accepted?: string
+            filter?: string
+            org?: string
+            org_id?: unknown
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            search?: string
+            sort?: string
+            user_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedInvitationReadList
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: InvitationWriteRequest }
         output: InvitationRead
         outputFormat: 'json'
@@ -2299,7 +2063,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/invitations/:key/decline': {
-      $post: { input: { param: { key: string } }; output: {}; outputFormat: string; status: 204 }
+      $post:
+        | { input: { param: { key: string } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { key: string } }; output: {}; outputFormat: string; status: 400 }
     }
   } & {
     '/api/invitations/:key/resend': {
@@ -2312,28 +2078,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            assignee?: string | undefined
-            filter?: string | undefined
-            frame_id?: number | undefined
-            job_id?: number | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            resolved?: boolean | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            task_id?: number | undefined
+            assignee?: string
+            filter?: string
+            frame_id?: unknown
+            job_id?: unknown
+            org?: string
+            org_id?: unknown
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            resolved?: string
+            search?: string
+            sort?: string
+            task_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedIssueReadList
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: IssueWriteRequest }
         output: IssueRead
         outputFormat: 'json'
@@ -2343,45 +2109,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/issues/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: IssueRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedIssueWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedIssueWriteRequest }
         output: IssueRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/jobs': {
       $get: {
         input: {
           query: {
-            assignee?: string | undefined
-            dimension?: '1d' | '2d' | '3d' | undefined
-            filter?: string | undefined
-            media_type?: 'image' | 'point_cloud' | 'audio' | undefined
-            mode?: 'annotation' | 'interpolation' | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            parent_job_id?: number | undefined
-            project_id?: number | undefined
-            project_name?: string | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            stage?: 'annotation' | 'validation' | 'acceptance' | undefined
-            state?: 'new' | 'in progress' | 'completed' | 'rejected' | undefined
-            task_id?: number | undefined
-            task_name?: string | undefined
-            type?: 'annotation' | 'ground_truth' | 'replica' | undefined
+            assignee?: string
+            dimension?: '1d' | '2d' | '3d'
+            filter?: string
+            media_type?: 'image' | 'point_cloud' | 'audio'
+            mode?: 'annotation' | 'interpolation'
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            parent_job_id?: unknown
+            project_id?: unknown
+            project_name?: string
+            search?: string
+            sort?: string
+            stage?: 'annotation' | 'validation' | 'acceptance'
+            state?: 'new' | 'in progress' | 'completed' | 'rejected'
+            task_id?: unknown
+            task_name?: string
+            type?: 'annotation' | 'ground_truth' | 'replica'
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedJobReadList
         outputFormat: 'json'
         status: 200
@@ -2395,26 +2161,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/jobs/:id': {
-      $get: { input: { param: { id: number } }; output: JobRead; outputFormat: 'json'; status: 200 }
-      $patch: {
-        input: { param: { id: number } } & { json: PatchedJobWriteRequest }
+      $get: {
+        input: { param: { id: unknown } }
         output: JobRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $patch: {
+        input: { param: { id: unknown } } & { json: PatchedJobWriteRequest }
+        output: JobRead
+        outputFormat: 'json'
+        status: 200
+      }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/jobs/:id/annotations/': {
       $get:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                action?: string | undefined
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                action?: string
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: LabeledData
@@ -2422,13 +2193,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                action?: string | undefined
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                action?: string
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: {}
@@ -2437,14 +2208,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                import_mode?: 'append' | 'replace' | undefined
-                location?: 'cloud_storage' | 'local' | undefined
-                use_default_location?: boolean | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                import_mode?: 'append' | 'replace'
+                location?: 'cloud_storage' | 'local'
+                use_default_location?: string
               }
             } & { json: AnnotationFileRequest } & { form: AnnotationFileRequest }
             output: {}
@@ -2452,14 +2223,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                import_mode?: 'append' | 'replace' | undefined
-                location?: 'cloud_storage' | 'local' | undefined
-                use_default_location?: boolean | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                import_mode?: 'append' | 'replace'
+                location?: 'cloud_storage' | 'local'
+                use_default_location?: string
               }
             } & { json: AnnotationFileRequest } & { form: AnnotationFileRequest }
             output: RqId
@@ -2467,14 +2238,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                import_mode?: 'append' | 'replace' | undefined
-                location?: 'cloud_storage' | 'local' | undefined
-                use_default_location?: boolean | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                import_mode?: 'append' | 'replace'
+                location?: 'cloud_storage' | 'local'
+                use_default_location?: string
               }
             } & { json: AnnotationFileRequest } & { form: AnnotationFileRequest }
             output: {}
@@ -2482,7 +2253,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 405
           }
       $put: {
-        input: { param: { id: number } } & { json: LabeledDataRequest } & {
+        input: { param: { id: unknown } } & { json: LabeledDataRequest } & {
           form: LabeledDataRequest
         }
         output: {}
@@ -2490,24 +2261,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { query: { action: 'create' | 'delete' | 'update' } } & {
-          json: PatchedLabeledDataRequest
-        } & { form: PatchedLabeledDataRequest }
+        input: { param: { id: unknown } } & {
+          query: { action: 'create' | 'delete' | 'update' }
+        } & { json: PatchedLabeledDataRequest } & { form: PatchedLabeledDataRequest }
         output: {}
         outputFormat: string
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/jobs/:id/data': {
       $get:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                index?: number | undefined
-                number?: number | undefined
-                quality?: 'compressed' | 'original' | undefined
+                index?: unknown
+                number?: unknown
+                quality?: 'compressed' | 'original'
                 type: 'chunk' | 'context_image' | 'frame'
               }
             }
@@ -2516,11 +2287,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                index?: number | undefined
-                number?: number | undefined
-                quality?: 'compressed' | 'original' | undefined
+                index?: unknown
+                number?: unknown
+                quality?: 'compressed' | 'original'
                 type: 'chunk' | 'context_image' | 'frame'
               }
             }
@@ -2529,11 +2300,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 206
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                index?: number | undefined
-                number?: number | undefined
-                quality?: 'compressed' | 'original' | undefined
+                index?: unknown
+                number?: unknown
+                quality?: 'compressed' | 'original'
                 type: 'chunk' | 'context_image' | 'frame'
               }
             }
@@ -2545,13 +2316,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/jobs/:id/data/meta': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: DataMetaRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedJobDataMetaWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedJobDataMetaWriteRequest }
         output: DataMetaRead
         outputFormat: 'json'
         status: 200
@@ -2561,13 +2332,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/jobs/:id/dataset/export': {
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: RqId
@@ -2575,13 +2346,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: {}
@@ -2589,13 +2360,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 405
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: RqId
@@ -2607,13 +2378,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/jobs/:id/preview': {
       $get:
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 204
@@ -2622,13 +2393,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/jobs/:id/validation_layout': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: JobValidationLayoutRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedJobValidationLayoutWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedJobValidationLayoutWriteRequest }
         output: JobValidationLayoutRead
         outputFormat: 'json'
         status: 200
@@ -2639,20 +2410,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            color?: string | undefined
-            filter?: string | undefined
-            job_id?: number | undefined
-            name?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            parent?: string | undefined
-            parent_id?: number | undefined
-            project_id?: number | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            task_id?: number | undefined
+            color?: string
+            filter?: string
+            job_id?: unknown
+            name?: string
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            parent?: string
+            parent_id?: unknown
+            project_id?: unknown
+            search?: string
+            sort?: string
+            task_id?: unknown
             type?:
               | 'any'
               | 'cuboid'
@@ -2665,9 +2436,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'skeleton'
               | 'interval'
               | 'tag'
-              | undefined
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedLabelList
         outputFormat: 'json'
         status: 200
@@ -2675,14 +2445,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/labels/:id': {
-      $get: { input: { param: { id: number } }; output: Label; outputFormat: 'json'; status: 200 }
+      $get: { input: { param: { id: unknown } }; output: Label; outputFormat: 'json'; status: 200 }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedLabelRequest }
+        input: { param: { id: unknown } } & { json: PatchedLabelRequest }
         output: Label
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/lambda/functions': { $get: { input: {}; output: {}; outputFormat: string; status: 200 } }
@@ -2690,7 +2460,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/lambda/functions/:func_id': {
       $get: {
         input: { param: { func_id: string } }
-        output: { [x: string]: unknown }
+        output: { [key: string]: unknown }
         outputFormat: 'json'
         status: 200
       }
@@ -2705,8 +2475,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/lambda/requests': {
       $get: { input: {}; output: FunctionCall[]; outputFormat: 'json'; status: 200 }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: FunctionCallRequest }
         output: FunctionCall
         outputFormat: 'json'
@@ -2728,17 +2498,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            role?: 'worker' | 'supervisor' | 'maintainer' | 'owner' | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            user?: string | undefined
+            filter?: string
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            role?: 'worker' | 'supervisor' | 'maintainer' | 'owner'
+            search?: string
+            sort?: string
+            user?: string
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedMembershipReadList
         outputFormat: 'json'
         status: 200
@@ -2747,32 +2517,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/memberships/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: MembershipRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedMembershipWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedMembershipWriteRequest }
         output: MembershipRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/organizations': {
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            name?: string | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            search?: string | undefined
-            slug?: string | undefined
-            sort?: string | undefined
+            filter?: string
+            name?: string
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            search?: string
+            slug?: string
+            sort?: string
           }
         }
         output: PaginatedOrganizationReadList
@@ -2789,44 +2559,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/organizations/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: OrganizationRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedOrganizationWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedOrganizationWriteRequest }
         output: OrganizationRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/projects': {
       $get: {
         input: {
           query: {
-            assignee?: string | undefined
-            filter?: string | undefined
-            name?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            status?: 'annotation' | 'validation' | 'completed' | undefined
+            assignee?: string
+            filter?: string
+            name?: string
+            org?: string
+            org_id?: unknown
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            search?: string
+            sort?: string
+            status?: 'annotation' | 'validation' | 'completed'
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedProjectReadList
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: ProjectWriteRequest }
         output: ProjectRead
         outputFormat: 'json'
@@ -2836,29 +2606,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/projects/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: ProjectRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedProjectWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedProjectWriteRequest }
         output: ProjectRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/projects/:id/backup/export': {
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                lightweight?: boolean | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                lightweight?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: RqId
@@ -2866,12 +2636,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                lightweight?: boolean | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                lightweight?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: {}
@@ -2879,12 +2649,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                lightweight?: boolean | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                lightweight?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: RqId
@@ -2896,12 +2666,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/projects/:id/dataset/': {
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                location?: 'cloud_storage' | 'local'
               }
             } & { json: DatasetFileRequest } & { form: DatasetFileRequest }
             output: RqId
@@ -2909,12 +2679,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                location?: 'cloud_storage' | 'local'
               }
             } & { json: DatasetFileRequest } & { form: DatasetFileRequest }
             output: {}
@@ -2922,12 +2692,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                location?: 'cloud_storage' | 'local'
               }
             } & { json: DatasetFileRequest } & { form: DatasetFileRequest }
             output: {}
@@ -2939,13 +2709,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/projects/:id/dataset/export': {
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: RqId
@@ -2953,13 +2723,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: {}
@@ -2967,13 +2737,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 405
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: RqId
@@ -2985,19 +2755,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/projects/:id/preview': {
       $get:
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -3008,13 +2778,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: {
           query: {
-            cloud_storage_id?: number | undefined
-            filename?: string | undefined
-            location?: 'cloud_storage' | 'local' | undefined
-            org?: string | undefined
-            org_id?: number | undefined
+            cloud_storage_id?: unknown
+            filename?: string
+            location?: 'cloud_storage' | 'local'
+            org?: string
+            org_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } } & { json: ProjectFileRequest } & {
+        } & { header: { 'X-Organization'?: string } } & { json: ProjectFileRequest } & {
           form: ProjectFileRequest
         }
         output: RqId
@@ -3027,18 +2797,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            frame?: number | undefined
-            job_id?: number | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            project_id?: number | undefined
-            report_id?: number | undefined
-            severity?: 'error' | undefined
-            sort?: string | undefined
-            task_id?: number | undefined
+            filter?: string
+            frame?: unknown
+            job_id?: unknown
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            project_id?: unknown
+            report_id?: unknown
+            severity?: 'error'
+            sort?: string
+            task_id?: unknown
             type?:
               | 'missing_annotation'
               | 'extra_annotation'
@@ -3047,9 +2817,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'mismatching_attributes'
               | 'mismatching_groups'
               | 'covered_annotation'
-              | undefined
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedAnnotationConflictList
         outputFormat: 'json'
         status: 200
@@ -3060,39 +2829,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            include_legacy?: boolean | undefined
-            job_id?: number | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            parent_id?: number | undefined
-            project_id?: number | undefined
-            sort?: string | undefined
-            target?: 'job' | 'project' | 'task' | undefined
-            task_id?: number | undefined
+            filter?: string
+            include_legacy?: string
+            job_id?: unknown
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            parent_id?: unknown
+            project_id?: unknown
+            sort?: string
+            target?: 'job' | 'project' | 'task'
+            task_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedQualityReportList
         outputFormat: 'json'
         status: 200
       }
       $post:
         | {
-            input: { query: { rq_id?: string | undefined } } & { json: QualityReportCreateRequest }
+            input: { query: { rq_id?: string } } & { json: QualityReportCreateRequest }
             output: QualityReport
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { rq_id?: string | undefined } } & { json: QualityReportCreateRequest }
+            input: { query: { rq_id?: string } } & { json: QualityReportCreateRequest }
             output: RqId
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { query: { rq_id?: string | undefined } } & { json: QualityReportCreateRequest }
+            input: { query: { rq_id?: string } } & { json: QualityReportCreateRequest }
             output: {}
             outputFormat: string
             status: 400
@@ -3101,7 +2870,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/quality/reports/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: QualityReport
         outputFormat: 'json'
         status: 200
@@ -3109,30 +2878,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/quality/reports/:id/confusion': {
-      $get: { input: { param: { id: number } }; output: File; outputFormat: 'json'; status: 200 }
+      $get: { input: { param: { id: unknown } }; output: File; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/api/quality/reports/:id/confusion/matrix': {
       $get:
         | {
-            input: { param: { id: number } } & {
-              query: { format?: 'csv' | 'json' | undefined; requirement: number }
+            input: { param: { id: unknown } } & {
+              query: { format?: 'csv' | 'json'; requirement: unknown }
             }
             output: QualityReportConfusionMatrix
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: number } } & {
-              query: { format?: 'csv' | 'json' | undefined; requirement: number }
+            input: { param: { id: unknown } } & {
+              query: { format?: 'csv' | 'json'; requirement: unknown }
             }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: number } } & {
-              query: { format?: 'csv' | 'json' | undefined; requirement: number }
+            input: { param: { id: unknown } } & {
+              query: { format?: 'csv' | 'json'; requirement: unknown }
             }
             output: {}
             outputFormat: string
@@ -3142,7 +2911,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/quality/reports/:id/data': {
       $get: {
-        input: { param: { id: number } } & { query: { format?: 'json' | undefined } }
+        input: { param: { id: unknown } } & { query: { format?: 'json' } }
         output: File
         outputFormat: 'json'
         status: 200
@@ -3153,18 +2922,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            inherit?: boolean | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            parent_type?: 'project' | 'task' | undefined
-            project_id?: number | undefined
-            sort?: string | undefined
-            task_id?: number | undefined
+            filter?: string
+            inherit?: string
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            parent_type?: 'project' | 'task'
+            project_id?: unknown
+            sort?: string
+            task_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedQualitySettingsList
         outputFormat: 'json'
         status: 200
@@ -3173,19 +2942,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/quality/settings/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: QualitySettings
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { id: number } } & { json: QualitySettingsRequest }
+        input: { param: { id: unknown } } & { json: QualitySettingsRequest }
         output: QualitySettings
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedQualitySettingsRequest }
+        input: { param: { id: unknown } } & { json: PatchedQualitySettingsRequest }
         output: QualitySettings
         outputFormat: 'json'
         status: 200
@@ -3206,19 +2975,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'mask'
               | 'polygon'
               | 'ellipse'
-              | undefined
-            enabled?: boolean | undefined
-            filter?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            project_id?: number | undefined
-            settings_id?: number | undefined
-            sort?: string | undefined
-            task_id?: number | undefined
+            enabled?: string
+            filter?: string
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            project_id?: unknown
+            settings_id?: unknown
+            sort?: string
+            task_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedQualityRequirementListItemList
         outputFormat: 'json'
         status: 200
@@ -3233,24 +3001,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/quality/settings/requirements/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: QualityRequirement
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { id: number } } & { json: QualityRequirementRequest }
+        input: { param: { id: unknown } } & { json: QualityRequirementRequest }
         output: QualityRequirement
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedQualityRequirementRequest }
+        input: { param: { id: unknown } } & { json: PatchedQualityRequirementRequest }
         output: QualityRequirement
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/quality/settings/requirements/bulk': {
@@ -3266,20 +3034,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            action?: string | undefined
-            filter?: string | undefined
-            format?: string | undefined
-            job_id?: number | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            project_id?: number | undefined
-            sort?: string | undefined
-            status?: 'queued' | 'started' | 'failed' | 'finished' | undefined
-            subresource?: string | undefined
-            target?: string | undefined
-            task_id?: number | undefined
+            action?: string
+            filter?: string
+            format?: string
+            job_id?: unknown
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            project_id?: unknown
+            sort?: string
+            status?: 'queued' | 'started' | 'failed' | 'finished'
+            subresource?: string
+            target?: string
+            task_id?: unknown
           }
         }
         output: PaginatedRequestList
@@ -3401,12 +3169,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'vi'
                   | 'zh-hans'
                   | 'zh-hant'
-                  | undefined
-                scheme?: 'json' | 'yaml' | undefined
+                scheme?: 'json' | 'yaml'
               }
             }
-            output: { [x: string]: unknown }
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -3512,233 +3279,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'vi'
                   | 'zh-hans'
                   | 'zh-hant'
-                  | undefined
-                scheme?: 'json' | 'yaml' | undefined
+                scheme?: 'json' | 'yaml'
               }
             }
-            output: { [x: string]: unknown }
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                lang?:
-                  | 'af'
-                  | 'ar'
-                  | 'ar-dz'
-                  | 'ast'
-                  | 'az'
-                  | 'be'
-                  | 'bg'
-                  | 'bn'
-                  | 'br'
-                  | 'bs'
-                  | 'ca'
-                  | 'ckb'
-                  | 'cs'
-                  | 'cy'
-                  | 'da'
-                  | 'de'
-                  | 'dsb'
-                  | 'el'
-                  | 'en'
-                  | 'en-au'
-                  | 'en-gb'
-                  | 'eo'
-                  | 'es'
-                  | 'es-ar'
-                  | 'es-co'
-                  | 'es-mx'
-                  | 'es-ni'
-                  | 'es-ve'
-                  | 'et'
-                  | 'eu'
-                  | 'fa'
-                  | 'fi'
-                  | 'fr'
-                  | 'fy'
-                  | 'ga'
-                  | 'gd'
-                  | 'gl'
-                  | 'he'
-                  | 'hi'
-                  | 'hr'
-                  | 'hsb'
-                  | 'hu'
-                  | 'hy'
-                  | 'ia'
-                  | 'id'
-                  | 'ig'
-                  | 'io'
-                  | 'is'
-                  | 'it'
-                  | 'ja'
-                  | 'ka'
-                  | 'kab'
-                  | 'kk'
-                  | 'km'
-                  | 'kn'
-                  | 'ko'
-                  | 'ky'
-                  | 'lb'
-                  | 'lt'
-                  | 'lv'
-                  | 'mk'
-                  | 'ml'
-                  | 'mn'
-                  | 'mr'
-                  | 'ms'
-                  | 'my'
-                  | 'nb'
-                  | 'ne'
-                  | 'nl'
-                  | 'nn'
-                  | 'os'
-                  | 'pa'
-                  | 'pl'
-                  | 'pt'
-                  | 'pt-br'
-                  | 'ro'
-                  | 'ru'
-                  | 'sk'
-                  | 'sl'
-                  | 'sq'
-                  | 'sr'
-                  | 'sr-latn'
-                  | 'sv'
-                  | 'sw'
-                  | 'ta'
-                  | 'te'
-                  | 'tg'
-                  | 'th'
-                  | 'tk'
-                  | 'tr'
-                  | 'tt'
-                  | 'udm'
-                  | 'ug'
-                  | 'uk'
-                  | 'ur'
-                  | 'uz'
-                  | 'vi'
-                  | 'zh-hans'
-                  | 'zh-hant'
-                  | undefined
-                scheme?: 'json' | 'yaml' | undefined
-              }
-            }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                lang?:
-                  | 'af'
-                  | 'ar'
-                  | 'ar-dz'
-                  | 'ast'
-                  | 'az'
-                  | 'be'
-                  | 'bg'
-                  | 'bn'
-                  | 'br'
-                  | 'bs'
-                  | 'ca'
-                  | 'ckb'
-                  | 'cs'
-                  | 'cy'
-                  | 'da'
-                  | 'de'
-                  | 'dsb'
-                  | 'el'
-                  | 'en'
-                  | 'en-au'
-                  | 'en-gb'
-                  | 'eo'
-                  | 'es'
-                  | 'es-ar'
-                  | 'es-co'
-                  | 'es-mx'
-                  | 'es-ni'
-                  | 'es-ve'
-                  | 'et'
-                  | 'eu'
-                  | 'fa'
-                  | 'fi'
-                  | 'fr'
-                  | 'fy'
-                  | 'ga'
-                  | 'gd'
-                  | 'gl'
-                  | 'he'
-                  | 'hi'
-                  | 'hr'
-                  | 'hsb'
-                  | 'hu'
-                  | 'hy'
-                  | 'ia'
-                  | 'id'
-                  | 'ig'
-                  | 'io'
-                  | 'is'
-                  | 'it'
-                  | 'ja'
-                  | 'ka'
-                  | 'kab'
-                  | 'kk'
-                  | 'km'
-                  | 'kn'
-                  | 'ko'
-                  | 'ky'
-                  | 'lb'
-                  | 'lt'
-                  | 'lv'
-                  | 'mk'
-                  | 'ml'
-                  | 'mn'
-                  | 'mr'
-                  | 'ms'
-                  | 'my'
-                  | 'nb'
-                  | 'ne'
-                  | 'nl'
-                  | 'nn'
-                  | 'os'
-                  | 'pa'
-                  | 'pl'
-                  | 'pt'
-                  | 'pt-br'
-                  | 'ro'
-                  | 'ru'
-                  | 'sk'
-                  | 'sl'
-                  | 'sq'
-                  | 'sr'
-                  | 'sr-latn'
-                  | 'sv'
-                  | 'sw'
-                  | 'ta'
-                  | 'te'
-                  | 'tg'
-                  | 'th'
-                  | 'tk'
-                  | 'tr'
-                  | 'tt'
-                  | 'udm'
-                  | 'ug'
-                  | 'uk'
-                  | 'ur'
-                  | 'uz'
-                  | 'vi'
-                  | 'zh-hans'
-                  | 'zh-hant'
-                  | undefined
-                scheme?: 'json' | 'yaml' | undefined
-              }
-            }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
@@ -3756,7 +3300,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/server/share': {
       $get: {
-        input: { query: { directory?: string | undefined; search?: string | undefined } }
+        input: { query: { directory?: string; search?: string } }
         output: FileInfo[]
         outputFormat: 'json'
         status: 200
@@ -3767,34 +3311,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            assignee?: string | undefined
-            dimension?: '1d' | '2d' | '3d' | undefined
-            filter?: string | undefined
-            media_type?: 'image' | 'point_cloud' | 'audio' | undefined
-            mode?: 'annotation' | 'interpolation' | undefined
-            name?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            project_id?: number | undefined
-            project_name?: string | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            status?: 'annotation' | 'validation' | 'completed' | undefined
-            subset?: string | undefined
-            tracker_link?: string | undefined
-            validation_mode?: 'gt' | 'gt_pool' | undefined
+            assignee?: string
+            dimension?: '1d' | '2d' | '3d'
+            filter?: string
+            media_type?: 'image' | 'point_cloud' | 'audio'
+            mode?: 'annotation' | 'interpolation'
+            name?: string
+            org?: string
+            org_id?: unknown
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            project_id?: unknown
+            project_name?: string
+            search?: string
+            sort?: string
+            status?: 'annotation' | 'validation' | 'completed'
+            subset?: string
+            tracker_link?: string
+            validation_mode?: 'gt' | 'gt_pool'
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedTaskReadList
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: TaskWriteRequest }
         output: TaskRead
         outputFormat: 'json'
@@ -3804,40 +3348,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/tasks/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: TaskRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedTaskWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedTaskWriteRequest }
         output: TaskRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/tasks/:id/annotations/': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: LabeledData
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 400 }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 410 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 410 }
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                import_mode?: 'append' | 'replace' | undefined
-                location?: 'cloud_storage' | 'local' | undefined
-                use_default_location?: boolean | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                import_mode?: 'append' | 'replace'
+                location?: 'cloud_storage' | 'local'
+                use_default_location?: string
               }
             } & { json: AnnotationFileRequest } & { form: AnnotationFileRequest }
             output: {}
@@ -3845,14 +3389,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                import_mode?: 'append' | 'replace' | undefined
-                location?: 'cloud_storage' | 'local' | undefined
-                use_default_location?: boolean | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                import_mode?: 'append' | 'replace'
+                location?: 'cloud_storage' | 'local'
+                use_default_location?: string
               }
             } & { json: AnnotationFileRequest } & { form: AnnotationFileRequest }
             output: RqId
@@ -3860,14 +3404,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                format?: string | undefined
-                import_mode?: 'append' | 'replace' | undefined
-                location?: 'cloud_storage' | 'local' | undefined
-                use_default_location?: boolean | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                format?: string
+                import_mode?: 'append' | 'replace'
+                location?: 'cloud_storage' | 'local'
+                use_default_location?: string
               }
             } & { json: AnnotationFileRequest } & { form: AnnotationFileRequest }
             output: {}
@@ -3875,7 +3419,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 405
           }
       $put: {
-        input: { param: { id: number } } & { json: LabeledDataRequest } & {
+        input: { param: { id: unknown } } & { json: LabeledDataRequest } & {
           form: LabeledDataRequest
         }
         output: {}
@@ -3883,25 +3427,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { query: { action: 'create' | 'delete' | 'update' } } & {
-          json: PatchedLabeledDataRequest
-        } & { form: PatchedLabeledDataRequest }
+        input: { param: { id: unknown } } & {
+          query: { action: 'create' | 'delete' | 'update' }
+        } & { json: PatchedLabeledDataRequest } & { form: PatchedLabeledDataRequest }
         output: LabeledData
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/tasks/:id/backup/export': {
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                lightweight?: boolean | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                lightweight?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: RqId
@@ -3909,12 +3453,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                lightweight?: boolean | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                lightweight?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: {}
@@ -3922,12 +3466,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
-                lightweight?: boolean | undefined
-                location?: 'cloud_storage' | 'local' | undefined
+                cloud_storage_id?: unknown
+                filename?: string
+                lightweight?: string
+                location?: 'cloud_storage' | 'local'
               }
             }
             output: RqId
@@ -3939,10 +3483,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/tasks/:id/data/': {
       $get:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                number?: number | undefined
-                quality?: 'compressed' | 'original' | undefined
+                number?: unknown
+                quality?: 'compressed' | 'original'
                 type: 'chunk' | 'context_image' | 'frame'
               }
             }
@@ -3951,10 +3495,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                number?: number | undefined
-                quality?: 'compressed' | 'original' | undefined
+                number?: unknown
+                quality?: 'compressed' | 'original'
                 type: 'chunk' | 'context_image' | 'frame'
               }
             }
@@ -3963,10 +3507,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 206
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                number?: number | undefined
-                quality?: 'compressed' | 'original' | undefined
+                number?: unknown
+                quality?: 'compressed' | 'original'
                 type: 'chunk' | 'context_image' | 'frame'
               }
             }
@@ -3975,12 +3519,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 416
           }
       $post: {
-        input: { param: { id: number } } & {
-          header: {
-            'Upload-Finish'?: boolean | undefined
-            'Upload-Multiple'?: boolean | undefined
-            'Upload-Start'?: boolean | undefined
-          }
+        input: { param: { id: unknown } } & {
+          header: { 'Upload-Finish'?: string; 'Upload-Multiple'?: string; 'Upload-Start'?: string }
         } & { json: DataRequest } & { form: DataRequest }
         output: DataResponse
         outputFormat: 'json'
@@ -3990,13 +3530,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/tasks/:id/data/meta': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: DataMetaRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedDataMetaWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedDataMetaWriteRequest }
         output: DataMetaRead
         outputFormat: 'json'
         status: 200
@@ -4006,13 +3546,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/tasks/:id/dataset/export': {
       $post:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: RqId
@@ -4020,13 +3560,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: {}
@@ -4034,13 +3574,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 405
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                cloud_storage_id?: number | undefined
-                filename?: string | undefined
+                cloud_storage_id?: unknown
+                filename?: string
                 format: string
-                location?: 'cloud_storage' | 'local' | undefined
-                save_images?: boolean | undefined
+                location?: 'cloud_storage' | 'local'
+                save_images?: string
               }
             }
             output: RqId
@@ -4052,19 +3592,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/tasks/:id/preview': {
       $get:
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: number } } & { header: { Prefer?: string | undefined } }
+            input: { param: { id: unknown } } & { header: { Prefer?: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -4073,7 +3613,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/tasks/:id/status': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: RqStatus
         outputFormat: 'json'
         status: 200
@@ -4082,13 +3622,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/tasks/:id/validation_layout': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: TaskValidationLayoutRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedTaskValidationLayoutWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedTaskValidationLayoutWriteRequest }
         output: TaskValidationLayoutRead
         outputFormat: 'json'
         status: 200
@@ -4099,13 +3639,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: {
           query: {
-            cloud_storage_id?: number | undefined
-            filename?: string | undefined
-            location?: 'cloud_storage' | 'local' | undefined
-            org?: string | undefined
-            org_id?: number | undefined
+            cloud_storage_id?: unknown
+            filename?: string
+            location?: 'cloud_storage' | 'local'
+            org?: string
+            org_id?: unknown
           }
-        } & { header: { 'X-Organization'?: string | undefined } } & { json: TaskFileRequest } & {
+        } & { header: { 'X-Organization'?: string } } & { json: TaskFileRequest } & {
           form: TaskFileRequest
         }
         output: RqId
@@ -4118,19 +3658,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            first_name?: string | undefined
-            is_active?: boolean | undefined
-            last_name?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            username?: string | undefined
+            filter?: string
+            first_name?: string
+            is_active?: string
+            last_name?: string
+            org?: string
+            org_id?: unknown
+            page?: unknown
+            page_size?: unknown
+            search?: string
+            sort?: string
+            username?: string
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedMetaUserList
         outputFormat: 'json'
         status: 200
@@ -4139,20 +3679,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/users/:id': {
       $get: {
-        input: { param: { id: number } } & {
-          query: { org?: string | undefined; org_id?: number | undefined }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        input: { param: { id: unknown } } & { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
+        }
         output: MetaUser
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedUserRequest }
+        input: { param: { id: unknown } } & { json: PatchedUserRequest }
         output: MetaUser
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/users/self': { $get: { input: {}; output: MetaUser; outputFormat: 'json'; status: 200 } }
@@ -4161,26 +3701,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            filter?: string | undefined
-            org?: string | undefined
-            org_id?: number | undefined
-            owner?: string | undefined
-            page?: number | undefined
-            page_size?: number | undefined
-            project_id?: number | undefined
-            search?: string | undefined
-            sort?: string | undefined
-            target_url?: string | undefined
-            type?: 'organization' | 'project' | 'server' | undefined
+            filter?: string
+            org?: string
+            org_id?: unknown
+            owner?: string
+            page?: unknown
+            page_size?: unknown
+            project_id?: unknown
+            search?: string
+            sort?: string
+            target_url?: string
+            type?: 'organization' | 'project' | 'server'
           }
-        } & { header: { 'X-Organization'?: string | undefined } }
+        } & { header: { 'X-Organization'?: string } }
         output: PaginatedWebhookReadList
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { org?: string | undefined; org_id?: number | undefined } } & {
-          header: { 'X-Organization'?: string | undefined }
+        input: { query: { org?: string; org_id?: unknown } } & {
+          header: { 'X-Organization'?: string }
         } & { json: WebhookWriteRequest }
         output: WebhookRead
         outputFormat: 'json'
@@ -4190,31 +3730,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/webhooks/:id': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: WebhookRead
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { id: number } } & { json: WebhookWriteRequest }
+        input: { param: { id: unknown } } & { json: WebhookWriteRequest }
         output: WebhookRead
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { id: number } } & { json: PatchedWebhookWriteRequest }
+        input: { param: { id: unknown } } & { json: PatchedWebhookWriteRequest }
         output: WebhookRead
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/webhooks/:id/deliveries': {
       $get: {
-        input: { param: { id: number } } & {
-          query: { page?: number | undefined; page_size?: number | undefined }
-        }
+        input: { param: { id: unknown } } & { query: { page?: unknown; page_size?: unknown } }
         output: PaginatedWebhookDeliveryReadList
         outputFormat: 'json'
         status: 200
@@ -4223,7 +3761,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/webhooks/:id/deliveries/:delivery_id': {
       $get: {
-        input: { param: { delivery_id: string; id: number } }
+        input: { param: { delivery_id: string; id: unknown } }
         output: WebhookDeliveryRead
         outputFormat: 'json'
         status: 200
@@ -4232,7 +3770,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/webhooks/:id/deliveries/:delivery_id/redelivery': {
       $post: {
-        input: { param: { delivery_id: string; id: number } }
+        input: { param: { delivery_id: string; id: unknown } }
         output: {}
         outputFormat: string
         status: 200
@@ -4241,7 +3779,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/webhooks/:id/ping': {
       $post: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: WebhookDeliveryRead
         outputFormat: 'json'
         status: 200
@@ -4250,7 +3788,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/webhooks/events': {
       $get: {
-        input: { query: { type?: 'all' | 'organization' | 'project' | 'server' | undefined } }
+        input: { query: { type?: 'all' | 'organization' | 'project' | 'server' } }
         output: Events
         outputFormat: 'json'
         status: 200

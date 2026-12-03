@@ -4753,6 +4753,7 @@ Retrieves the settings for OAuth applications for the instance (dynamic client r
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
   "revoke_oauth_grants_on_session_end": true,
+  "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -4795,6 +4796,7 @@ curl https://api.clerk.com/v1/instance/oauth_application_settings \
     "aud_claim_refresh_backfill_enabled": true,
     "pkce_required": true,
     "revoke_oauth_grants_on_session_end": true,
+    "revoke_oauth_grants_on_password_change": true,
     "client_id_metadata_documents_advertised": true,
     "client_id_metadata_documents_only_allow_pre_registered_clients": true,
     "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -4821,6 +4823,7 @@ Updates the OAuth application settings for the instance.
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
   "revoke_oauth_grants_on_session_end": true,
+  "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -4840,6 +4843,7 @@ Updates the OAuth application settings for the instance.
 |» aud_claim_refresh_backfill_enabled|body|boolean \| null|false|Whether refresh grants without a resource can adopt the requested resource when audience claims are enabled.|
 |» pkce_required|body|boolean \| null|false|Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.|
 |» revoke_oauth_grants_on_session_end|body|boolean \| null|false|Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.|
+|» revoke_oauth_grants_on_password_change|body|boolean \| null|false|Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected.|
 |» client_id_metadata_documents_advertised|body|boolean \| null|false|Whether the instance advertises support for Client ID Metadata Documents in its OAuth authorization server metadata.|
 |» client_id_metadata_documents_only_allow_pre_registered_clients|body|boolean \| null|false|When true, new unknown CIMD clients are rejected. Previously auto-connected and pre-registered clients remain admitted; deleting a client makes it unknown again.|
 |» client_id_metadata_documents_block_implicitly_allowed_clients|body|boolean \| null|false|When true, recorded implicitly allowed CIMD clients are rejected on future client lookups. Explicitly allowed clients remain accepted. This does not revoke previously issued access tokens.|
@@ -4863,6 +4867,7 @@ Updates the OAuth application settings for the instance.
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
   "revoke_oauth_grants_on_session_end": true,
+  "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -6905,7 +6910,7 @@ value resets the client to the instance's default scopes.
 |» name|body|string \| null|false|The new name of the OAuth application.<br>Max length: 256|
 |» redirect_uris|body|[string]|false|An array of redirect URIs of the new OAuth application|
 |» callback_url|body|string \| null|false|**Deprecated.** The new callback URL of the OAuth application|
-|» scopes|body|string \| null|false|Replace the application's complete built-in and custom scope ceiling. Provide scope keys as a space-delimited string. Custom keys must exist in the instance OAuth scope catalog. Required built-in scopes, such as `offline_access`, must be included in the replacement set, otherwise the request is rejected. Omit this field to leave all scope assignments unchanged.|
+|» scopes|body|string \| null|false|Replace the application's complete built-in and custom scope ceiling. Provide scope keys as a space-delimited string. Custom keys must exist in the instance OAuth scope catalog. For applications on the new OAuth provider, Clerk adds required built-in scopes, such as `offline_access`, when they are missing. Omit this field to leave all scope assignments unchanged.|
 |» consent_screen_enabled|body|boolean \| null|false|True to enable a consent screen to display in the authentication flow. This cannot be disabled for dynamically registered OAuth Applications.|
 |» pkce_required|body|boolean \| null|false|True to require the Proof Key of Code Exchange (PKCE) flow.|
 |» audience_uri|body|string \| null|false|An absolute resource URI for a confidential application (RFC 8707 section 2). Registers a resource with no accepted scopes, or adopts an unowned resource with confirmation. Every claimed URI remains permanently reserved to this app, including retirement and deletion, and counts toward the instance resource quota. Changing it stops new exchanges from the old audience immediately. Already-issued tokens retain their lifetime. Clearing requires exchange disabled in an earlier update.|
@@ -47498,6 +47503,7 @@ Per-instance SMS communication settings, including the SMS country blocklist.
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
   "revoke_oauth_grants_on_session_end": true,
+  "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -47517,6 +47523,7 @@ Per-instance SMS communication settings, including the SMS country blocklist.
 |aud_claim_refresh_backfill_enabled|boolean|true|none|Whether refresh grants without a resource can adopt the requested resource when audience claims are enabled.|
 |pkce_required|boolean|true|none|Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.|
 |revoke_oauth_grants_on_session_end|boolean|true|none|Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.|
+|revoke_oauth_grants_on_password_change|boolean|true|none|Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected.|
 |client_id_metadata_documents_advertised|boolean|true|none|Whether the instance advertises support for Client ID Metadata Documents in its OAuth authorization server metadata.|
 |client_id_metadata_documents_only_allow_pre_registered_clients|boolean|true|none|When true, new unknown CIMD clients are rejected. Previously auto-connected and pre-registered clients remain admitted; deleting a client makes it unknown again.|
 |client_id_metadata_documents_block_implicitly_allowed_clients|boolean|true|none|When true, recorded implicitly allowed CIMD clients are rejected on future client lookups. Explicitly allowed clients remain accepted. This does not revoke previously issued access tokens.|

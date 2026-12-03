@@ -59761,6 +59761,517 @@ export function usePatchApiV2IntegrationInterfacesElasticCloudAccountsAccountId<
   )
 }
 
+export function getApiV2IntegrationInterfacesGithubCostsAccountsQueryKey() {
+  return ['api', '/api/v2/integration-interfaces/github-costs/accounts'] as const
+}
+
+export function getApiV2IntegrationInterfacesGithubCostsAccountsQueryOptions(
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: getApiV2IntegrationInterfacesGithubCostsAccountsQueryKey(),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2['integration-interfaces']['github-costs'].accounts.$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiV2IntegrationInterfacesGithubCostsAccounts<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2IntegrationInterfacesGithubCostsAccountsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2IntegrationInterfacesGithubCostsAccountsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: getApiV2IntegrationInterfacesGithubCostsAccountsQueryKey(),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts.$get(undefined, {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV2IntegrationInterfacesGithubCostsAccountsMutationKey() {
+  return ['api', '/api/v2/integration-interfaces/github-costs/accounts', 'POST'] as const
+}
+
+export function getPostApiV2IntegrationInterfacesGithubCostsAccountsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2IntegrationInterfacesGithubCostsAccountsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2['integration-interfaces']['github-costs'].accounts.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostApiV2IntegrationInterfacesGithubCostsAccounts<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostApiV2IntegrationInterfacesGithubCostsAccountsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV2IntegrationInterfacesGithubCostsAccountsAccountIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+    >
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/integration-interfaces/github-costs/accounts/:account_id',
+    toValue(args),
+  ] as const
+}
+
+export function getApiV2IntegrationInterfacesGithubCostsAccountsAccountIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getApiV2IntegrationInterfacesGithubCostsAccountsAccountIdQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useApiV2IntegrationInterfacesGithubCostsAccountsAccountId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2IntegrationInterfacesGithubCostsAccountsAccountIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2IntegrationInterfacesGithubCostsAccountsAccountIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getApiV2IntegrationInterfacesGithubCostsAccountsAccountIdQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationKey() {
+  return [
+    'api',
+    '/api/v2/integration-interfaces/github-costs/accounts/:account_id',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function useDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationKey() {
+  return [
+    'api',
+    '/api/v2/integration-interfaces/github-costs/accounts/:account_id',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$patch(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePatchApiV2IntegrationInterfacesGithubCostsAccountsAccountId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPatchApiV2IntegrationInterfacesGithubCostsAccountsAccountIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getApiV2IntegrationInterfacesNebiusCloudAccountsQueryKey() {
   return ['api', '/api/v2/integration-interfaces/nebius-cloud/accounts'] as const
 }
@@ -105248,6 +105759,437 @@ export function usePatchApiV2ProvidersId<TError = DefaultError, TOnMutateResult 
   )
 }
 
+export function getDeleteApiV2ProvidersProviderIdModelMutationKey() {
+  return ['api', '/api/v2/providers/:provider_id/model', 'DELETE'] as const
+}
+
+export function getDeleteApiV2ProvidersProviderIdModelMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV2ProvidersProviderIdModelMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>,
+    ) {
+      return parseResponse(client.api.v2.providers[':provider_id'].model.$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteApiV2ProvidersProviderIdModel<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteApiV2ProvidersProviderIdModelMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchApiV2ProvidersProviderIdModelMutationKey() {
+  return ['api', '/api/v2/providers/:provider_id/model', 'PATCH'] as const
+}
+
+export function getPatchApiV2ProvidersProviderIdModelMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchApiV2ProvidersProviderIdModelMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>,
+    ) {
+      return parseResponse(client.api.v2.providers[':provider_id'].model.$patch(args, options))
+    },
+  })
+}
+
+export function usePatchApiV2ProvidersProviderIdModel<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchApiV2ProvidersProviderIdModelMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV2ProvidersProviderIdModelPricingQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+  >,
+) {
+  return ['api', '/api/v2/providers/:provider_id/model-pricing', toValue(args)] as const
+}
+
+export function getApiV2ProvidersProviderIdModelPricingQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiV2ProvidersProviderIdModelPricingQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2.providers[':provider_id']['model-pricing'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiV2ProvidersProviderIdModelPricing<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2ProvidersProviderIdModelPricingQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2ProvidersProviderIdModelPricingQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiV2ProvidersProviderIdModelPricingQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2.providers[':provider_id']['model-pricing'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV2ProvidersProviderIdModelPricingMutationKey() {
+  return ['api', '/api/v2/providers/:provider_id/model-pricing', 'PUT'] as const
+}
+
+export function getPutApiV2ProvidersProviderIdModelPricingMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV2ProvidersProviderIdModelPricingMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.providers[':provider_id']['model-pricing'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutApiV2ProvidersProviderIdModelPricing<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutApiV2ProvidersProviderIdModelPricingMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV2ProvidersProviderIdModelPricingMutationKey() {
+  return ['api', '/api/v2/providers/:provider_id/model-pricing', 'DELETE'] as const
+}
+
+export function getDeleteApiV2ProvidersProviderIdModelPricingMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV2ProvidersProviderIdModelPricingMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.providers[':provider_id']['model-pricing'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteApiV2ProvidersProviderIdModelPricing<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteApiV2ProvidersProviderIdModelPricingMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getApiV2ProvidersProviderIdModelsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<(typeof client.api.v2.providers)[':provider_id']['models']['$get']>
@@ -131079,6 +132021,120 @@ export function usePostApiV2SecurityMonitoringConfigurationIntegrationConfig<
   )
 }
 
+export function getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsQueryKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/configuration/integration_config/aws_identity_center/aws_accounts',
+  ] as const
+}
+
+export function getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsQueryOptions(
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey:
+      getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsQueryKey(),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get(
+          undefined,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccounts<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              typeof client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsQueryKey
+    >
+  >(
+    {
+      ...queryOptions,
+      queryKey:
+        getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsQueryKey(),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get(
+            undefined,
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getApiV2SecurityMonitoringConfigurationIntegrationConfigEntraIdAzureAppRegistrationsQueryKey() {
   return [
     'api',
@@ -137350,6 +138406,473 @@ export function useApiV2SecurityMonitoringSecurityAgentInvestigationsInvestigati
   )
 }
 
+export function getApiV2SecurityMonitoringSecurityAgentOutreachPolicyQueryKey() {
+  return ['api', '/api/v2/security_monitoring/security_agent/outreach_policy'] as const
+}
+
+export function getApiV2SecurityMonitoringSecurityAgentOutreachPolicyQueryOptions(
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: getApiV2SecurityMonitoringSecurityAgentOutreachPolicyQueryKey(),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2.security_monitoring.security_agent.outreach_policy.$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiV2SecurityMonitoringSecurityAgentOutreachPolicy<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2SecurityMonitoringSecurityAgentOutreachPolicyQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$get>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2SecurityMonitoringSecurityAgentOutreachPolicyQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: getApiV2SecurityMonitoringSecurityAgentOutreachPolicyQueryKey(),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2.security_monitoring.security_agent.outreach_policy.$get(undefined, {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutApiV2SecurityMonitoringSecurityAgentOutreachPolicyMutationKey() {
+  return ['api', '/api/v2/security_monitoring/security_agent/outreach_policy', 'PUT'] as const
+}
+
+export function getPutApiV2SecurityMonitoringSecurityAgentOutreachPolicyMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV2SecurityMonitoringSecurityAgentOutreachPolicyMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.security_monitoring.security_agent.outreach_policy.$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutApiV2SecurityMonitoringSecurityAgentOutreachPolicy<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutApiV2SecurityMonitoringSecurityAgentOutreachPolicyMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsMutationKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/security_agent/outreach_policy/allowed_domains',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomains<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomainMutationKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/security_agent/outreach_policy/allowed_domains/:domain',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomainMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomainMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains[
+          ':domain'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomain<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomainMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRulesMutationKey() {
+  return [
+    'api',
+    '/api/v2/security_monitoring/security_agent/outreach_policy/rules',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostApiV2SecurityMonitoringSecurityAgentOutreachPolicyRulesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getApiV2SecurityMonitoringSignalsQueryKey(
   args: MaybeRefOrGetter<InferRequestType<typeof client.api.v2.security_monitoring.signals.$get>>,
 ) {
@@ -139656,6 +141179,230 @@ export function useApiV2SensitiveDataScannerConfigStandardPatterns<
       queryFn({ signal }) {
         return parseResponse(
           client.api.v2['sensitive-data-scanner'].config['standard-patterns'].$get(undefined, {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV2SensitiveDataScannerGroupsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>
+  >,
+) {
+  return ['api', '/api/v2/sensitive-data-scanner/groups', toValue(args)] as const
+}
+
+export function getApiV2SensitiveDataScannerGroupsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiV2SensitiveDataScannerGroupsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2['sensitive-data-scanner'].groups.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiV2SensitiveDataScannerGroups<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2SensitiveDataScannerGroupsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2SensitiveDataScannerGroupsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiV2SensitiveDataScannerGroupsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2['sensitive-data-scanner'].groups.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiV2SensitiveDataScannerGroupsGroupIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+    >
+  >,
+) {
+  return ['api', '/api/v2/sensitive-data-scanner/groups/:group_id', toValue(args)] as const
+}
+
+export function getApiV2SensitiveDataScannerGroupsGroupIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiV2SensitiveDataScannerGroupsGroupIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2['sensitive-data-scanner'].groups[':group_id'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiV2SensitiveDataScannerGroupsGroupId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2SensitiveDataScannerGroupsGroupIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2SensitiveDataScannerGroupsGroupIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiV2SensitiveDataScannerGroupsGroupIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2['sensitive-data-scanner'].groups[':group_id'].$get(toValue(args), {
             ...clientOptions,
             init: { ...clientOptions?.init, signal },
           }),
@@ -164527,6 +166274,354 @@ export function useDeleteApiV2WifGithubPersonaMappingPersonaMappingId<
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getDeleteApiV2WifGithubPersonaMappingPersonaMappingIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV2WifOidcIntakeMappingQueryKey() {
+  return ['api', '/api/v2/wif/oidc/intake_mapping'] as const
+}
+
+export function getApiV2WifOidcIntakeMappingQueryOptions(options?: ClientRequestOptions) {
+  return {
+    queryKey: getApiV2WifOidcIntakeMappingQueryKey(),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2.wif.oidc.intake_mapping.$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiV2WifOidcIntakeMapping<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2WifOidcIntakeMappingQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2WifOidcIntakeMappingQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: getApiV2WifOidcIntakeMappingQueryKey(),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2.wif.oidc.intake_mapping.$get(undefined, {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiV2WifOidcIntakeMappingMutationKey() {
+  return ['api', '/api/v2/wif/oidc/intake_mapping', 'POST'] as const
+}
+
+export function getPostApiV2WifOidcIntakeMappingMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.api.v2.wif.oidc.intake_mapping.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2WifOidcIntakeMappingMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.api.v2.wif.oidc.intake_mapping.$post>) {
+      return parseResponse(client.api.v2.wif.oidc.intake_mapping.$post(args, options))
+    },
+  })
+}
+
+export function usePostApiV2WifOidcIntakeMapping<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client.api.v2.wif.oidc.intake_mapping.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.api.v2.wif.oidc.intake_mapping.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostApiV2WifOidcIntakeMappingMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV2WifOidcIntakeMappingIntakeMappingIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']>
+  >,
+) {
+  return ['api', '/api/v2/wif/oidc/intake_mapping/:intake_mapping_id', toValue(args)] as const
+}
+
+export function getApiV2WifOidcIntakeMappingIntakeMappingIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiV2WifOidcIntakeMappingIntakeMappingIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiV2WifOidcIntakeMappingIntakeMappingId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiV2WifOidcIntakeMappingIntakeMappingIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2WifOidcIntakeMappingIntakeMappingIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiV2WifOidcIntakeMappingIntakeMappingIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteApiV2WifOidcIntakeMappingIntakeMappingIdMutationKey() {
+  return ['api', '/api/v2/wif/oidc/intake_mapping/:intake_mapping_id', 'DELETE'] as const
+}
+
+export function getDeleteApiV2WifOidcIntakeMappingIntakeMappingIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV2WifOidcIntakeMappingIntakeMappingIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteApiV2WifOidcIntakeMappingIntakeMappingId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteApiV2WifOidcIntakeMappingIntakeMappingIdMutationOptions<
     TError,
     TOnMutateResult
   >(clientOptions)

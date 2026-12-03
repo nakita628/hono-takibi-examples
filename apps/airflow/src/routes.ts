@@ -2038,6 +2038,43 @@ const ConnectionCollectionResponseSchema = z
   })
   .openapi('ConnectionCollectionResponse')
 
+const ConnectionTestBodySchema = z
+  .strictObject({
+    connection_id: z
+      .string()
+      .regex(/^[\w.-]+$/)
+      .max(200)
+      .openapi({ title: 'Connection Id' }),
+    conn_type: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Conn Type' }),
+    description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Description' }),
+    host: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Host' }),
+    login: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Login' }),
+    schema: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Schema' }),
+    port: z.union([z.int(), z.null().nullable()]).exactOptional().openapi({ title: 'Port' }),
+    password: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Password' }),
+    extra: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Extra' }),
+    team_name: z
+      .union([z.string().max(50), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Team Name' }),
+  })
+  .openapi({
+    required: ['connection_id'],
+    title: 'ConnectionTestBody',
+    description:
+      "Connection to test.\n\nEither only ``connection_id``, to test the stored connection as it is, or a complete\nconnection, tested exactly as given. A stored connection's secrets are never\ncombined with a connection supplied in the request.",
+  })
+  .openapi('ConnectionTestBody')
+
 const ConnectionTestQueuedResponseSchema = z
   .object({
     token: z.string().openapi({ title: 'Token' }),
@@ -8318,19 +8355,15 @@ export const postApiV2ConnectionsTestRoute = createRoute({
   tags: ['Connection'],
   summary: 'Test Connection',
   description:
-    'Test an API connection.\n\nThis method first creates an in-memory transient conn_id & exports that to an env var,\nas some hook classes tries to find out the `conn` from their __init__ method & errors out if not found.\nIt also deletes the conn id env connection after the test.',
+    'Test an API connection.\n\nSend only ``connection_id`` to test the stored connection as it is, or a complete connection to\ntest it exactly as given.\n\nThis method first creates an in-memory transient conn_id & exports that to an env var,\nas some hook classes tries to find out the `conn` from their __init__ method & errors out if not found.\nIt also deletes the conn id env connection after the test.',
   operationId: 'test_connection',
   request: {
-    body: { content: { 'application/json': { schema: ConnectionBodySchema } }, required: true },
+    body: { content: { 'application/json': { schema: ConnectionTestBodySchema } }, required: true },
   },
   responses: {
     200: {
       description: 'Successful Response',
       content: { 'application/json': { schema: ConnectionTestResponseSchema } },
-    },
-    400: {
-      description: 'Bad Request',
-      content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
     },
     401: {
       description: 'Unauthorized',
@@ -8338,6 +8371,10 @@ export const postApiV2ConnectionsTestRoute = createRoute({
     },
     403: {
       description: 'Forbidden',
+      content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
       content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
     },
     422: {
@@ -10725,7 +10762,8 @@ export const getApiV2DagWarningsRoute = createRoute({
   path: '/api/v2/dagWarnings',
   tags: ['DagWarning'],
   summary: 'List Dag Warnings',
-  description: 'Get a list of Dag warnings.',
+  description:
+    'Get a list of Dag warnings.\n\nSome warnings are computed for a whole Dag file rather than for a single Dag.\nTheir message is replaced with a placeholder when the file also defines Dags the user cannot read.',
   operationId: 'list_dag_warnings',
   request: {
     query: z.object({

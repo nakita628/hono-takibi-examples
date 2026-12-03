@@ -3077,7 +3077,7 @@ const CreateEmbedJobRequestSchema = z
       .openapi({
         'x-fern-audiences': ['public'],
         description:
-          'ID of the embedding model.\n\nAvailable models and corresponding embedding dimensions:\n\n- `embed-english-v3.0` : 1024\n- `embed-multilingual-v3.0` : 1024\n- `embed-english-light-v3.0` : 384\n- `embed-multilingual-light-v3.0` : 384\n',
+          'ID of one of the available [Embedding models](https://docs.cohere.com/docs/cohere-embed).\n',
       }),
     dataset_id: z
       .string()
@@ -3177,7 +3177,7 @@ const RerankRelevantSpansSchema = z
     'x-fern-audiences': ['public'],
     title: 'Rerank Relevant Spans',
     description:
-      'When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for Rerank v5 and newer models.',
+      'When enabled, the API response will include the relevant spans of each document that contributed to its rank. This feature is only supported for [Rerank v5](https://docs.cohere.com/docs/rerank) and newer models.',
     required: ['mode'],
     'x-fern-type-name': 'RerankRelevantSpans',
   })
@@ -4938,7 +4938,7 @@ const RequestBodyRequestBody = {
             .openapi({
               'x-fern-audiences': ['public'],
               description:
-                'Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to `CONTEXTUAL`.\nWhen `OFF` is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with `tools` and `documents` parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.\n',
+                'Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to `CONTEXTUAL`.\nWhen `OFF` is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with `tools` and `documents` parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.\n',
             }),
           max_tokens: z
             .int()
@@ -5319,7 +5319,7 @@ export const postV1ChatRoute = createRoute({
                   'x-fern-audiences': ['public'],
                   'x-fern-availability': 'beta',
                   description:
-                    'Used to select the [safety instruction](https://docs.cohere.com/docs/safety-modes) inserted into the prompt. Defaults to `CONTEXTUAL`.\nWhen `NONE` is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with `tools`, `tool_results` and `documents` parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.\n\nCompatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments\n',
+                    'Used to select the [safety instruction](https://docs.cohere.com/docs/safety-modes) inserted into the prompt. Defaults to `CONTEXTUAL`.\nWhen `NONE` is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with `tools`, `tool_results` and `documents` parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.\n\nCompatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments\n',
                 }),
             })
             .openapi({
@@ -5435,7 +5435,7 @@ export const postV2ChatRoute = createRoute({
                 .openapi({
                   'x-fern-audiences': ['public'],
                   description:
-                    'Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to `CONTEXTUAL`.\nWhen `OFF` is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with `tools` and `documents` parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.\n',
+                    'Used to select the [safety instruction](https://docs.cohere.com/v2/docs/safety-modes) inserted into the prompt. Defaults to `CONTEXTUAL`.\nWhen `OFF` is specified, the safety instruction will be omitted.\n\nSafety modes are not yet configurable in combination with `tools` and `documents` parameters.\n\n**Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).\n\n**Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.\n',
                 }),
               max_tokens: z
                 .int()
@@ -5583,7 +5583,10 @@ export const postV2ParseRoute = createRoute({
             .object({
               model: z
                 .string()
-                .openapi({ description: 'The name of a compatible Cohere parse model.' }),
+                .openapi({
+                  description:
+                    'The name of a compatible [Cohere Parse model](https://docs.cohere.com/docs/parse).',
+                }),
               document: ParseDocumentSchema,
               output_format: ParseOutputFormatSchema.exactOptional(),
             })
@@ -5640,7 +5643,7 @@ export const postV1GenerateRoute = createRoute({
                 .openapi({
                   'x-fern-audiences': ['public'],
                   description:
-                    'The identifier of the model to generate with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental).\nSmaller, "light" models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.',
+                    'The identifier of the model to generate with. See the available [Cohere models](https://docs.cohere.com/docs/models).\nSmaller, "light" models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.',
                   writeOnly: true,
                 }),
               num_generations: z
@@ -5987,7 +5990,7 @@ export const postV2EmbedRoute = createRoute({
                 .openapi({
                   'x-fern-audiences': ['public'],
                   description:
-                    'The number of dimensions of the output embedding. This is only available for `embed-v4` and newer models.\nFor supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.',
+                    'The number of dimensions of the output embedding. This is only available for [`embed-v4`](https://docs.cohere.com/docs/cohere-embed) and newer models.\nFor supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.',
                 }),
               embedding_types: z
                 .array(EmbeddingTypeSchema)
@@ -6068,7 +6071,8 @@ export const postV2AudioTranscriptionsRoute = createRoute({
                 .string()
                 .openapi({
                   'x-fern-audiences': ['public'],
-                  description: 'ID of the model to use.',
+                  description:
+                    'ID of one of the available [Cohere Transcribe models](https://docs.cohere.com/docs/transcribe).',
                 }),
               language: z
                 .string()
@@ -6607,7 +6611,8 @@ export const postV1RerankRoute = createRoute({
                 .exactOptional()
                 .openapi({
                   'x-fern-audiences': ['public'],
-                  description: 'The identifier of the model to use, eg `rerank-v3.5`.',
+                  description:
+                    'The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).',
                 }),
               query: z
                 .string()
@@ -6764,7 +6769,8 @@ export const postV2RerankRoute = createRoute({
                 .string()
                 .openapi({
                   'x-fern-audiences': ['public'],
-                  description: 'The identifier of the model to use, eg `rerank-v5.0-pro`.',
+                  description:
+                    'The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).',
                 }),
               query: z
                 .string()
@@ -7608,7 +7614,7 @@ export const postV1SummarizeRoute = createRoute({
                 .openapi({
                   'x-fern-audiences': ['public'],
                   description:
-                    'The identifier of the model to generate the summary with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental). Smaller, "light" models are faster, while larger models will perform better.',
+                    'The identifier of the model to generate the summary with. See the available [Cohere models](https://docs.cohere.com/docs/models). Smaller, "light" models are faster, while larger models will perform better.',
                   writeOnly: true,
                 }),
               extractiveness: z

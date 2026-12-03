@@ -7939,7 +7939,10 @@ export const postApiInvitationsKeyDeclineRoute = createRoute({
         }),
     }),
   },
-  responses: { 204: { description: 'The invitation has been declined' } },
+  responses: {
+    204: { description: 'The invitation has been declined' },
+    400: { description: 'The invitation is already accepted' },
+  },
   security: [
     { tokenAuth: [] },
     { accessTokenAuth: [] },

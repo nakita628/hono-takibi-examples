@@ -146,7 +146,7 @@ List the Accounts that your API Token is authorized to access.
       "queue_limit": 50,
       "enterprise_login_slug": "string",
       "business_critical": false,
-      "default_license_type": "developer",
+      "default_license_type": "read_only",
       "starter_repo_url": "string",
       "git_auth_level": "string",
       "identifier": "string",
@@ -192,6 +192,352 @@ List the Accounts that your API Token is authorized to access.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK||[AccountListEnveloped](#schemaaccountlistenveloped)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+<h1 id="dbt-cloud-api-v3-analytics-credentials">Analytics Credentials</h1>
+
+## List Analytics Credentialss
+
+<a id="opIdList Analytics Credentialss"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/analytics-credentials/ \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v3/accounts/{account_id}/analytics-credentials/`
+
+List all Analytics Credentialss.
+
+<h3 id="list-analytics-credentialss-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|adapter_version|query|string|false|none|
+|connection_id|query|integer(int64)|false|none|
+|include_related|query|string|false|Comma-separated list of related objects to include in the response.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": [
+    {
+      "id": 0,
+      "created_at": "1970-01-01T00:00:00Z",
+      "updated_at": "1970-01-01T00:00:00Z",
+      "account_id": 0,
+      "connection_id": 0,
+      "adapter_version": "string"
+    }
+  ],
+  "extra": {
+    "filters": {},
+    "order_by": "string",
+    "pagination": {
+      "count": 0,
+      "total_count": 0
+    }
+  },
+  "error_code": 0
+}
+```
+
+<h3 id="list-analytics-credentialss-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[AnalyticsCredentialsListResponse](#schemaanalyticscredentialslistresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Create Analytics Credentials
+
+<a id="opIdCreate Analytics Credentials"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/analytics-credentials/ \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "connection_id": 0,
+    "config": {},
+    "account_id": 0
+  }'
+```
+
+`POST /api/v3/accounts/{account_id}/analytics-credentials/`
+
+Create a new Analytics Credentials.
+
+> Body parameter
+
+```json
+{
+  "connection_id": 0,
+  "config": {},
+  "account_id": 0
+}
+```
+
+<h3 id="create-analytics-credentials-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|body|body|[CreateAnalyticsCredentialBodyRequest](#schemacreateanalyticscredentialbodyrequest)|true|none|
+|» connection_id|body|integer(int64)|true|The Connection ID|
+|» config|body|object|false|The adapter-specific configuration for the credentials|
+|» account_id|body|integer(int64)|false|Read-only, ignored.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "connection_id": 0,
+    "adapter_version": "string",
+    "config": {}
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="create-analytics-credentials-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[AnalyticsCredentialsDetailResponse](#schemaanalyticscredentialsdetailresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Retrieve Analytics Credentials
+
+<a id="opIdRetrieve Analytics Credentials"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/analytics-credentials/0/ \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v3/accounts/{account_id}/analytics-credentials/{id}/`
+
+Retrieve details of a specific Analytics Credentials.
+
+<h3 id="retrieve-analytics-credentials-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|id|path|integer(int64)|true|none|
+|include_related|query|string|false|Comma-separated list of related objects to include in the response.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "connection_id": 0,
+    "adapter_version": "string",
+    "config": {}
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="retrieve-analytics-credentials-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[AnalyticsCredentialsDetailResponse](#schemaanalyticscredentialsdetailresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Delete Analytics Credentials Detail View
+
+<a id="opIdDelete Analytics Credentials Detail View"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/analytics-credentials/0/ \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /api/v3/accounts/{account_id}/analytics-credentials/{id}/`
+
+Delete an existing Analytics Credentials Detail View.
+
+<h3 id="delete-analytics-credentials-detail-view-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|id|path|integer(int64)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="delete-analytics-credentials-detail-view-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[AnalyticsCredentialsDeleteResponse](#schemaanalyticscredentialsdeleteresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Update Analytics Credentials
+
+<a id="opIdUpdate Analytics Credentials"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/analytics-credentials/0/ \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "config": {},
+    "account_id": 0
+  }'
+```
+
+`PATCH /api/v3/accounts/{account_id}/analytics-credentials/{id}/`
+
+Update an existing Analytics Credentials.
+
+> Body parameter
+
+```json
+{
+  "config": {},
+  "account_id": 0
+}
+```
+
+<h3 id="update-analytics-credentials-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|id|path|integer(int64)|true|none|
+|body|body|[UpdateAnalyticsCredentialBodyRequest](#schemaupdateanalyticscredentialbodyrequest)|false|none|
+|» config|body|object|false|The adapter-specific configuration for the credentials|
+|» account_id|body|integer(int64)|false|Read-only, ignored.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "connection_id": 0,
+    "adapter_version": "string",
+    "config": {}
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="update-analytics-credentials-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[AnalyticsCredentialsDetailResponse](#schemaanalyticscredentialsdetailresponse)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -520,13 +866,21 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/groups/ \
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
-    "account_id": 0,
     "name": "string",
+    "account_id": 0,
     "state": 1,
-    "assign_by_default": true,
+    "assign_by_default": false,
     "sso_mapping_groups": [
       "string"
-    ]
+    ],
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "group_permissions": [
+      {}
+    ],
+    "member_count": 0,
+    "scim_managed": true
   }'
 ```
 
@@ -536,13 +890,21 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/groups/ \
 
 ```json
 {
-  "account_id": 0,
   "name": "string",
+  "account_id": 0,
   "state": 1,
-  "assign_by_default": true,
+  "assign_by_default": false,
   "sso_mapping_groups": [
     "string"
-  ]
+  ],
+  "id": 0,
+  "created_at": "1970-01-01T00:00:00Z",
+  "updated_at": "1970-01-01T00:00:00Z",
+  "group_permissions": [
+    {}
+  ],
+  "member_count": 0,
+  "scim_managed": true
 }
 ```
 
@@ -551,12 +913,18 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/groups/ \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|integer(int64)|true|none|
-|body|body|[GroupRequest](#schemagrouprequest)|true|none|
-|» account_id|body|integer(int64)|true|none|
+|body|body|[CreateGroupBodyRequest](#schemacreategroupbodyrequest)|true|none|
 |» name|body|string|true|none|
-|» state|body|integer|true|A value of 1 means this entity is active and a value of 2 means this entity is deleted|
-|» assign_by_default|body|boolean|true|none|
+|» account_id|body|integer(int64)|false|Defaults to the account in the path.|
+|» state|body|integer|false|1 is active, 2 deletes the group.|
+|» assign_by_default|body|boolean|false|none|
 |» sso_mapping_groups|body|[string]|false|none|
+|» id|body|integer(int64)|false|Read-only, ignored.|
+|» created_at|body|string(date-time)|false|Read-only, ignored.|
+|» updated_at|body|string(date-time)|false|Read-only, ignored.|
+|» group_permissions|body|[object]|false|Read-only, ignored.|
+|» member_count|body|integer|false|Read-only, ignored.|
+|» scim_managed|body|boolean|false|Read-only, ignored.|
 
 > Example responses
 
@@ -2272,7 +2640,7 @@ Create a new Environment
 |» supports_docs|body|boolean|true|none|
 |» deployment_type|body|[DeploymentTypeEnum](#schemadeploymenttypeenum)|false|* `production` - production<br>* `staging` - staging|
 |» enable_model_query_history|body|boolean|false|none|
-|» enable_dbt_state|body|boolean|false|none|
+|» enable_dbt_state|body|boolean|false|Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.|
 |» enable_dbt_state_model_lock|body|boolean|true|none|
 |» state|body|integer|true|A value of 1 means this entity is active and a value of 2 means this entity is deleted|
 |» primary_profile_id|body|integer(int64)|false|The id of the primary profile for this environment|
@@ -2496,7 +2864,7 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/environments/0/ \
 
 `POST /api/v3/accounts/{account_id}/projects/{project_id}/environments/{id}/`
 
-Replace an Environment. This is a full replace operation — all fields must be provided. Any omitted fields will be reset to their default values (typically null). To avoid unintentionally clearing fields such as credentials_id or connection_id, first retrieve the environment with a GET request and include all current values in the update payload.
+Replace an Environment. This is a full replace operation — all fields must be provided. Any omitted fields will be reset to their default values (typically null), except enable_dbt_state and enable_dbt_state_model_lock, which keep their current values; send enable_dbt_state: false to turn dbt State off. To avoid unintentionally clearing fields such as credentials_id or connection_id, first retrieve the environment with a GET request and include all current values in the update payload.
 
 > Body parameter
 
@@ -2543,7 +2911,7 @@ Replace an Environment. This is a full replace operation — all fields must be 
 |» supports_docs|body|boolean|true|none|
 |» deployment_type|body|[DeploymentTypeEnum](#schemadeploymenttypeenum)|false|* `production` - production<br>* `staging` - staging|
 |» enable_model_query_history|body|boolean|false|none|
-|» enable_dbt_state|body|boolean|false|none|
+|» enable_dbt_state|body|boolean|false|Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.|
 |» enable_dbt_state_model_lock|body|boolean|true|none|
 |» state|body|integer|true|A value of 1 means this entity is active and a value of 2 means this entity is deleted|
 |» primary_profile_id|body|integer(int64)|false|The id of the primary profile for this environment|
@@ -2730,6 +3098,376 @@ List all Favorite Asset Responses.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK||[DetailFavoriteAssetResponse](#schemadetailfavoriteassetresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+<h1 id="dbt-cloud-api-v3-github-applications">Github Applications</h1>
+
+## List Github Applications
+
+<a id="opIdList Github Applications"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/github-applications/ \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v3/accounts/{account_id}/github-applications/`
+
+List all Github Applications.
+
+<h3 id="list-github-applications-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|app_id|query|integer(int64)|false|Filter by the GitHub App's ID|
+|github_base_url|query|string|false|Filter by the GitHub base URL|
+|include_related|query|string|false|Comma-separated list of related objects to include in the response.|
+|install_url|query|string|false|Filter by the GitHub App install URL|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": [
+    {
+      "id": 0,
+      "created_at": "1970-01-01T00:00:00Z",
+      "updated_at": "1970-01-01T00:00:00Z",
+      "account_id": 0,
+      "app_id": 0,
+      "github_base_url": "string",
+      "github_api_url": "string",
+      "install_url": "string",
+      "client_id": "string",
+      "oauth_redirect_uri": "string",
+      "private_link_endpoint_id": "string"
+    }
+  ],
+  "extra": {
+    "filters": {},
+    "order_by": "string",
+    "pagination": {
+      "count": 0,
+      "total_count": 0
+    }
+  },
+  "error_code": 0
+}
+```
+
+<h3 id="list-github-applications-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[ListGithubApplicationResponse](#schemalistgithubapplicationresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Create Github Application
+
+<a id="opIdCreate Github Application"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/github-applications/ \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "github_base_url": "string",
+    "app_id": 0,
+    "client_id": "string",
+    "private_key": "password",
+    "client_secret": "password",
+    "install_url": "string",
+    "private_link_endpoint_id": "string"
+  }'
+```
+
+`POST /api/v3/accounts/{account_id}/github-applications/`
+
+Create a new Github Application.
+
+> Body parameter
+
+```json
+{
+  "github_base_url": "string",
+  "app_id": 0,
+  "client_id": "string",
+  "private_key": "password",
+  "client_secret": "password",
+  "install_url": "string",
+  "private_link_endpoint_id": "string"
+}
+```
+
+<h3 id="create-github-application-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|body|body|[PostGithubApplicationRequestRequest](#schemapostgithubapplicationrequestrequest)|true|none|
+|» github_base_url|body|string|true|none|
+|» app_id|body|integer(int64)|true|none|
+|» client_id|body|string|true|none|
+|» private_key|body|string(password)|true|none|
+|» client_secret|body|string(password)|true|none|
+|» install_url|body|string|false|none|
+|» private_link_endpoint_id|body|string|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "app_id": 0,
+    "github_base_url": "string",
+    "github_api_url": "string",
+    "install_url": "string",
+    "client_id": "string",
+    "oauth_redirect_uri": "string",
+    "private_link_endpoint_id": "string"
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="create-github-application-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[DetailGithubApplicationResponse](#schemadetailgithubapplicationresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Retrieve Github Application
+
+<a id="opIdRetrieve Github Application"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/github-applications/0/ \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v3/accounts/{account_id}/github-applications/{id}/`
+
+Retrieve details of a specific Github Application.
+
+<h3 id="retrieve-github-application-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|id|path|integer(int64)|true|none|
+|include_related|query|string|false|Comma-separated list of related objects to include in the response.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "app_id": 0,
+    "github_base_url": "string",
+    "github_api_url": "string",
+    "install_url": "string",
+    "client_id": "string",
+    "oauth_redirect_uri": "string",
+    "private_link_endpoint_id": "string"
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="retrieve-github-application-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[DetailGithubApplicationResponse](#schemadetailgithubapplicationresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Delete Github Application
+
+<a id="opIdDelete Github Application"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/github-applications/0/ \
+  -X DELETE \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /api/v3/accounts/{account_id}/github-applications/{id}/`
+
+Delete an existing Github Application.
+
+<h3 id="delete-github-application-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|id|path|integer(int64)|true|none|
+
+<h3 id="delete-github-application-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|No response body|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+## Update Github Application
+
+<a id="opIdUpdate Github Application"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/github-applications/0/ \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "app_id": null,
+    "github_base_url": null,
+    "install_url": null,
+    "client_id": null,
+    "client_secret": null,
+    "private_key": null,
+    "private_link_endpoint_id": null
+  }'
+```
+
+`PATCH /api/v3/accounts/{account_id}/github-applications/{id}/`
+
+Update an existing Github Application.
+
+> Body parameter
+
+```json
+{
+  "app_id": null,
+  "github_base_url": null,
+  "install_url": null,
+  "client_id": null,
+  "client_secret": null,
+  "private_key": null,
+  "private_link_endpoint_id": null
+}
+```
+
+<h3 id="update-github-application-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|id|path|integer(int64)|true|none|
+|body|body|[PatchGithubApplicationRequestRequest](#schemapatchgithubapplicationrequestrequest)|false|none|
+|» app_id|body|integer(int64)|false|The GitHub App's ID|
+|» github_base_url|body|string|false|The base URL of the GitHub instance|
+|» install_url|body|string|false|The URL used to install the GitHub App|
+|» client_id|body|string|false|The OAuth client ID for the GitHub App|
+|» client_secret|body|string(password)|false|The OAuth client secret for the GitHub App|
+|» private_key|body|string(password)|false|The private key for the GitHub App|
+|» private_link_endpoint_id|body|string|false|The PrivateLink endpoint used to reach a GitHub Enterprise Server; null unlinks it|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "app_id": 0,
+    "github_base_url": "string",
+    "github_api_url": "string",
+    "install_url": "string",
+    "client_id": "string",
+    "oauth_redirect_uri": "string",
+    "private_link_endpoint_id": "string"
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="update-github-application-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[DetailGithubApplicationResponse](#schemadetailgithubapplicationresponse)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3414,6 +4152,64 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/ip-restrictions/0 \
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|No response body|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BearerAuthentication
+</aside>
+
+<h1 id="dbt-cloud-api-v3-jobs">Jobs</h1>
+
+## Retrieve Job Timezones
+
+<a id="opIdRetrieve Job Timezones"></a>
+
+> Code samples
+
+```bash
+curl https://cloud.getdbt.com/api/v3/accounts/0/jobs/timezones/ \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v3/accounts/{account_id}/jobs/timezones/`
+
+The IANA timezone names a job schedule may use.
+
+<h3 id="retrieve-job-timezones-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|integer(int64)|true|none|
+|include_related|query|string|false|Comma-separated list of related objects to include in the response.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "timezones": [
+      "string"
+    ]
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+<h3 id="retrieve-job-timezones-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||[JobTimezonesResponse](#schemajobtimezonesresponse)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6499,6 +7295,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/credentials/ \
 
 List the credentials for a given project.
 
+For adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. To view non-secret settings in `unencrypted_credential_details`, call Get Credentials for a specific credential ID.
+
 <h3 id="list-credentials-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
@@ -6587,6 +7385,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/credentials/ \
 
 Create a new set of credentials to associate with a user or environment.
 
+For adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. Call Get Credentials for the credential ID to view non-secret settings.
+
 > Body parameter
 
 ```json
@@ -6670,6 +7470,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/credentials/0/ \
 
 Fetch a specific set of credentials.
 
+For adapter credentials (`type: "adapter"`), this endpoint returns non-secret settings in `unencrypted_credential_details`. Non-adapter credential types omit this field. Other project credentials endpoints (List, Create, Update, and Partial Update) return `null` for `unencrypted_credential_details`.
+
 <h3 id="get-credentials-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
@@ -6745,6 +7547,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/credentials/0/ \
 `POST /api/v3/accounts/{account_id}/projects/{project_id}/credentials/{id}/`
 
 Update a set of credentials.
+
+For adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. Call Get Credentials for the credential ID to view non-secret settings.
 
 > Body parameter
 
@@ -6878,6 +7682,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/credentials/0/ \
 `PATCH /api/v3/accounts/{account_id}/projects/{project_id}/credentials/{id}/`
 
 Partially update a set of credentials.
+
+For adapter credentials (`type: "adapter"`), this endpoint returns `null` for `unencrypted_credential_details`. Call Get Credentials for the credential ID to view non-secret settings.
 
 > Body parameter
 
@@ -7261,6 +8067,9 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/environment-variables
     "env_vars": {
       "name": "string",
       "new_name": "string",
+      "ids": [
+        null
+      ],
       "property1": "string",
       "property2": "string"
     }
@@ -7276,6 +8085,9 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/environment-variables
   "env_vars": {
     "name": "string",
     "new_name": "string",
+    "ids": [
+      null
+    ],
     "property1": "string",
     "property2": "string"
   }
@@ -7288,11 +8100,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/environment-variables
 |---|---|---|---|---|
 |account_id|path|integer(int64)|true|none|
 |project_id|path|integer(int64)|true|none|
-|body|body|object|false|none|
-|» env_vars|body|object|true|Environment variable update payload. 'name' is the current variable name (required). 'new_name' is the rename target (optional). All other keys are either existing environment variable IDs (numeric strings) whose values should be updated, or environment names whose values should be created. Set a value to empty string or null to delete that variable override.|
-|» » name|body|string|true|Current name of the environment variable.|
-|» » new_name|body|string|false|New name for the environment variable. Requires 'name' to also be set.|
-|» » **additionalProperties**|body|string \| null|false|Value keyed by either an existing env var ID (to update) or an environment name (to create a new override).|
+|body|body|[UpdateEnvironmentVariablesBulkBodyRequest](#schemaupdateenvironmentvariablesbulkbodyrequest)|true|none|
+|» env_vars|body|[UpdateEnvironmentVariableValuesBody](#schemaupdateenvironmentvariablevaluesbody)|true|A variable, keyed by its current `name`, and its new name and values.|
 
 > Example responses
 
@@ -7364,8 +8173,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/environment-variables
       {
         "new_name": "string",
         "project": "string",
-        "environmentNameExample1": "string",
-        "environmentNameExample2": "string"
+        "property1": "string",
+        "property2": "string"
       }
     ]
   }'
@@ -7381,8 +8190,8 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/environment-variables
     {
       "new_name": "string",
       "project": "string",
-      "environmentNameExample1": "string",
-      "environmentNameExample2": "string"
+      "property1": "string",
+      "property2": "string"
     }
   ]
 }
@@ -7394,8 +8203,10 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/environment-variables
 |---|---|---|---|---|
 |account_id|path|integer(int64)|true|none|
 |project_id|path|integer(int64)|true|none|
-|body|body|[CustomEnvironmentVariableBulkRequestRequest](#schemacustomenvironmentvariablebulkrequestrequest)|true|none|
-|» env_var|body|[[CustomEnvironmentVariableBulkRequest](#schemacustomenvironmentvariablebulkrequest)]|true|none|
+|body|body|[CreateEnvironmentVariablesBulkBodyRequest](#schemacreateenvironmentvariablesbulkbodyrequest)|true|none|
+|» env_var|body|[[CreateEnvironmentVariableValuesBody](#schemacreateenvironmentvariablevaluesbody)] \| [CreateEnvironmentVariableValuesBody](#schemacreateenvironmentvariablevaluesbody)|true|none|
+|» » *anyOf*|body|[[CreateEnvironmentVariableValuesBody](#schemacreateenvironmentvariablevaluesbody)]|false|none|
+|» » *anyOf*|body|[CreateEnvironmentVariableValuesBody](#schemacreateenvironmentvariablevaluesbody)|false|A new variable, keyed by `new_name`, and its value per environment name.|
 
 > Example responses
 
@@ -9238,12 +10049,12 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/profiles/ \
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
-    "account_id": 0,
-    "project_id": 0,
-    "connection_id": 0,
     "key": "string",
+    "connection_id": 0,
     "credentials_id": 0,
-    "extended_attributes_id": 0
+    "extended_attributes_id": 0,
+    "account_id": 0,
+    "project_id": 0
   }'
 ```
 
@@ -9257,12 +10068,12 @@ Profiles are the set of connection, credentials, and attributes used to connect 
 
 ```json
 {
-  "account_id": 0,
-  "project_id": 0,
-  "connection_id": 0,
   "key": "string",
+  "connection_id": 0,
   "credentials_id": 0,
-  "extended_attributes_id": 0
+  "extended_attributes_id": 0,
+  "account_id": 0,
+  "project_id": 0
 }
 ```
 
@@ -9274,13 +10085,13 @@ Profiles are the set of connection, credentials, and attributes used to connect 
 |limit|query|integer|false|The maximum number of items to return.|
 |offset|query|integer|false|The number of items to skip before starting to collect the result set.|
 |project_id|path|integer(int64)|true|none|
-|body|body|[ProfileCreateBodyRequest](#schemaprofilecreatebodyrequest)|true|none|
-|» account_id|body|integer(int64)|true|The ID of the account|
-|» project_id|body|integer(int64)|true|The ID of the project|
-|» connection_id|body|integer(int64)|true|The ID of the connection|
+|body|body|[CreateProfileBodyRequest](#schemacreateprofilebodyrequest)|true|none|
 |» key|body|string|true|Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.|
+|» connection_id|body|integer(int64)|true|The ID of the connection|
 |» credentials_id|body|integer(int64)|true|The ID of the credentials|
 |» extended_attributes_id|body|integer(int64)|false|The ID of the extended attributes|
+|» account_id|body|integer(int64)|false|Read-only, ignored.|
+|» project_id|body|integer(int64)|false|Read-only, ignored.|
 
 > Example responses
 
@@ -9451,13 +10262,14 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/projects/0/profiles/0/ \
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
+    "key": "string",
+    "connection_id": 0,
+    "credentials_id": 0,
+    "extended_attributes_id": 0,
+    "id": 0,
     "pk": 0,
     "account_id": 0,
-    "project_id": 0,
-    "key": null,
-    "connection_id": null,
-    "credentials_id": null,
-    "extended_attributes_id": null
+    "project_id": 0
   }'
 ```
 
@@ -9471,13 +10283,14 @@ Profiles are the set of connection, credentials, and attributes used to connect 
 
 ```json
 {
+  "key": "string",
+  "connection_id": 0,
+  "credentials_id": 0,
+  "extended_attributes_id": 0,
+  "id": 0,
   "pk": 0,
   "account_id": 0,
-  "project_id": 0,
-  "key": null,
-  "connection_id": null,
-  "credentials_id": null,
-  "extended_attributes_id": null
+  "project_id": 0
 }
 ```
 
@@ -9488,14 +10301,15 @@ Profiles are the set of connection, credentials, and attributes used to connect 
 |account_id|path|integer(int64)|true|none|
 |id|path|integer(int64)|true|none|
 |project_id|path|integer(int64)|true|none|
-|body|body|[ProfileUpdateBodyRequest](#schemaprofileupdatebodyrequest)|true|none|
-|» pk|body|integer(int64)|true|The ID of the Profile to be changed|
-|» account_id|body|integer(int64)|true|The ID of the account|
-|» project_id|body|integer(int64)|true|The ID of the project|
+|body|body|[UpdateProfileBodyRequest](#schemaupdateprofilebodyrequest)|false|none|
 |» key|body|string|false|Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.|
 |» connection_id|body|integer(int64)|false|The ID of the connection. Null is only accepted for a profile that has no connection; a profile's connection cannot be removed once set.|
 |» credentials_id|body|integer(int64)|false|The ID of the credentials. Null is only accepted for a profile that has no credentials; credentials cannot be removed once set.|
 |» extended_attributes_id|body|integer(int64)|false|The ID of the extended attributes. Set to null to unset.|
+|» id|body|integer(int64)|false|Read-only, ignored.|
+|» pk|body|integer(int64)|false|Read-only, ignored.|
+|» account_id|body|integer(int64)|false|Read-only, ignored.|
+|» project_id|body|integer(int64)|false|Read-only, ignored.|
 
 > Example responses
 
@@ -11458,12 +12272,18 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/service-tokens/ \
 
 `GET /api/v3/accounts/{account_id}/service-tokens/`
 
+Lists the tokens the caller can see. With `service_principal_id`, that principal's tokens, or
+none if the caller can't see it. Without it, a caller who can read service tokens gets the
+account's tokens as before; anyone else gets the tokens of every principal they can see.
+
 <h3 id="list-service-tokens-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|integer(int64)|true|none|
 |include_related|query|string|false|Comma-separated list of related objects to include in the response.|
+|limit|query|integer|false|The maximum number of items to return.|
+|offset|query|integer|false|The number of items to skip before starting to collect the result set.|
 
 > Example responses
 
@@ -11501,7 +12321,9 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/service-tokens/ \
         {}
       ],
       "metadata_only": false,
-      "webhooks_only": false
+      "webhooks_only": false,
+      "service_principal_id": 0,
+      "is_expired": false
     }
   ],
   "extra": {
@@ -11551,6 +12373,7 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/service-tokens/ \
       }
     ],
     "expires_at": "1970-01-01T00:00:00Z",
+    "service_principal_id": 0,
     "metadata_only": false,
     "webhooks_only": false
   }'
@@ -11575,6 +12398,7 @@ This endpoint is used to generate a new service token for the account.
     }
   ],
   "expires_at": "1970-01-01T00:00:00Z",
+  "service_principal_id": 0,
   "metadata_only": false,
   "webhooks_only": false
 }
@@ -11585,10 +12409,13 @@ This endpoint is used to generate a new service token for the account.
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|integer(int64)|true|none|
+|limit|query|integer|false|The maximum number of items to return.|
+|offset|query|integer|false|The number of items to skip before starting to collect the result set.|
 |body|body|[CreateServiceTokenRequestRequest](#schemacreateservicetokenrequestrequest)|true|none|
 |» name|body|string|true|The name of the service token|
 |» permission_grants|body|[[ServiceTokenPermissionGrant](#schemaservicetokenpermissiongrant)]|false|Permissions to assign to the service token|
 |» expires_at|body|string(date-time)|false|When the token stops authenticating. Omit for no expiry. Must be in the future, no more than 365 days out, with a timezone offset.|
+|» service_principal_id|body|integer(int64)|false|Issues the token on this service principal, which holds its permissions. Takes no permission grants.|
 |» metadata_only|body|boolean|false|Deprecated. Use the metadata_only permission set instead.|
 |» webhooks_only|body|boolean|false|none|
 
@@ -11628,6 +12455,8 @@ This endpoint is used to generate a new service token for the account.
     ],
     "metadata_only": false,
     "webhooks_only": false,
+    "service_principal_id": 0,
+    "is_expired": false,
     "token": "string",
     "token_string": "string",
     "last_identify": "1970-01-01T00:00:00Z",
@@ -11711,7 +12540,9 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/service-tokens/0/ \
       {}
     ],
     "metadata_only": false,
-    "webhooks_only": false
+    "webhooks_only": false,
+    "service_principal_id": 0,
+    "is_expired": false
   },
   "extra": {},
   "error_code": 0
@@ -11800,7 +12631,9 @@ curl https://cloud.getdbt.com/api/v3/accounts/0/service-tokens/0/ \
       {}
     ],
     "metadata_only": false,
-    "webhooks_only": false
+    "webhooks_only": false,
+    "service_principal_id": 0,
+    "is_expired": false
   },
   "extra": {},
   "error_code": 0
@@ -14442,7 +15275,7 @@ It is expected that each endpoint extends this class to define its own payload f
       "queue_limit": 50,
       "enterprise_login_slug": "string",
       "business_critical": false,
-      "default_license_type": "developer",
+      "default_license_type": "read_only",
       "starter_repo_url": "string",
       "git_auth_level": "string",
       "identifier": "string",
@@ -14521,7 +15354,7 @@ It is expected that each endpoint extends this class to define its own payload f
   "queue_limit": 50,
   "enterprise_login_slug": "string",
   "business_critical": false,
-  "default_license_type": "developer",
+  "default_license_type": "read_only",
   "starter_repo_url": "string",
   "git_auth_level": "string",
   "identifier": "string",
@@ -14558,7 +15391,7 @@ It is expected that each endpoint extends this class to define its own payload f
 |read_only_seats|integer|true|read-only|The total number of Read Only seats the account may use|
 |locked|boolean|true|read-only|Whether the account is currently locked|
 |lock_reason|string|true|read-only|Why the account is locked|
-|lock_cause|object|true|read-only|Why the account is locked<br><br>* `trial_expired` - TRIAL_EXPIRED<br>* `cancelled` - CANCELLED<br>* `unpaid` - UNPAID<br>* `provisioned_team_annual` - PROVISIONED_TEAM_ANNUAL<br>* `other` - OTHER<br>* `migrated` - MIGRATED<br>* `workshop` - WORKSHOP|
+|lock_cause|object|true|read-only|Why the account is locked<br><br>* `trial_expired` - TRIAL_EXPIRED<br>* `cancelled` - CANCELLED<br>* `unpaid` - UNPAID<br>* `provisioned_team_annual` - PROVISIONED_TEAM_ANNUAL<br>* `other` - OTHER<br>* `migrated` - MIGRATED<br>* `workshop` - WORKSHOP<br>* `frozen` - FROZEN<br>* `fivetran` - FIVETRAN|
 |unlocked_at|string(date-time)|true|read-only|none|
 |pending_cancel|boolean|true|read-only|Whether the account is pending cancellation|
 |billing_email_address|string|true|read-only|The email address to send billing notifications to|
@@ -14903,6 +15736,17 @@ It is expected that each endpoint extends this class to define its own payload f
 |analytics_credentials|object|false|none|The set of analytics credentials fields for this adapter|
 |semantic_layer_credentials|object|false|none|The set of semantic layer credential-level fields for this adapter|
 |cost_insights_config|object|false|none|The set of cost insights configuration fields for this adapter|
+
+<h2 id="tocS_AdapterConfigSchema">AdapterConfigSchema</h2>
+<!-- backwards compatibility -->
+<a id="schemaadapterconfigschema"></a>
+<a id="schema_AdapterConfigSchema"></a>
+<a id="tocSadapterconfigschema"></a>
+<a id="tocsadapterconfigschema"></a>
+
+```json
+{}
+```
 
 <h2 id="tocS_AdapterMetadata">AdapterMetadata</h2>
 <!-- backwards compatibility -->
@@ -15264,6 +16108,201 @@ true
 |remaining_environment_count|integer|true|none|Matching environments still after this request's slice when it committed.|
 |stop_reason|object \| null|true|none|request_limit when more environments remain; null when complete.|
 |next_cursor|string \| null|true|none|Resume with the identical all-mode selection and action.|
+
+<h2 id="tocS_AnalyticsCredentialsDelete">AnalyticsCredentialsDelete</h2>
+<!-- backwards compatibility -->
+<a id="schemaanalyticscredentialsdelete"></a>
+<a id="schema_AnalyticsCredentialsDelete"></a>
+<a id="tocSanalyticscredentialsdelete"></a>
+<a id="tocsanalyticscredentialsdelete"></a>
+
+```json
+{
+  "id": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|true|none|The id of the deleted credentials|
+
+<h2 id="tocS_AnalyticsCredentialsDeleteResponse">AnalyticsCredentialsDeleteResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaanalyticscredentialsdeleteresponse"></a>
+<a id="schema_AnalyticsCredentialsDeleteResponse"></a>
+<a id="tocSanalyticscredentialsdeleteresponse"></a>
+<a id="tocsanalyticscredentialsdeleteresponse"></a>
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[Status](#schemastatus)|false|none|none|
+|data|[AnalyticsCredentialsDelete](#schemaanalyticscredentialsdelete)|true|none|none|
+|extra|object|false|none|none|
+|error_code|integer|false|none|none|
+
+<h2 id="tocS_AnalyticsCredentialsDetail">AnalyticsCredentialsDetail</h2>
+<!-- backwards compatibility -->
+<a id="schemaanalyticscredentialsdetail"></a>
+<a id="schema_AnalyticsCredentialsDetail"></a>
+<a id="tocSanalyticscredentialsdetail"></a>
+<a id="tocsanalyticscredentialsdetail"></a>
+
+```json
+{
+  "id": 0,
+  "created_at": "1970-01-01T00:00:00Z",
+  "updated_at": "1970-01-01T00:00:00Z",
+  "account_id": 0,
+  "connection_id": 0,
+  "adapter_version": "string",
+  "config": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|true|none|The ID for the credential|
+|created_at|string(date-time)|true|none|none|
+|updated_at|string(date-time)|true|none|none|
+|account_id|integer(int64)|true|none|The ID of the associated account|
+|connection_id|integer(int64)|true|none|The Connection ID|
+|adapter_version|string|true|none|The adapter version|
+|config|object|true|none|The adapter-specific configuration for the credentials|
+
+<h2 id="tocS_AnalyticsCredentialsDetailResponse">AnalyticsCredentialsDetailResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaanalyticscredentialsdetailresponse"></a>
+<a id="schema_AnalyticsCredentialsDetailResponse"></a>
+<a id="tocSanalyticscredentialsdetailresponse"></a>
+<a id="tocsanalyticscredentialsdetailresponse"></a>
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "connection_id": 0,
+    "adapter_version": "string",
+    "config": {}
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[Status](#schemastatus)|false|none|none|
+|data|[AnalyticsCredentialsDetail](#schemaanalyticscredentialsdetail)|true|none|none|
+|extra|object|false|none|none|
+|error_code|integer|false|none|none|
+
+<h2 id="tocS_AnalyticsCredentialsList">AnalyticsCredentialsList</h2>
+<!-- backwards compatibility -->
+<a id="schemaanalyticscredentialslist"></a>
+<a id="schema_AnalyticsCredentialsList"></a>
+<a id="tocSanalyticscredentialslist"></a>
+<a id="tocsanalyticscredentialslist"></a>
+
+```json
+{
+  "id": 0,
+  "created_at": "1970-01-01T00:00:00Z",
+  "updated_at": "1970-01-01T00:00:00Z",
+  "account_id": 0,
+  "connection_id": 0,
+  "adapter_version": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|true|none|The ID for the credential|
+|created_at|string(date-time)|true|none|none|
+|updated_at|string(date-time)|true|none|none|
+|account_id|integer(int64)|true|none|The ID of the associated account|
+|connection_id|integer(int64)|true|none|The Connection ID|
+|adapter_version|string|true|none|The adapter version|
+
+<h2 id="tocS_AnalyticsCredentialsListResponse">AnalyticsCredentialsListResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaanalyticscredentialslistresponse"></a>
+<a id="schema_AnalyticsCredentialsListResponse"></a>
+<a id="tocSanalyticscredentialslistresponse"></a>
+<a id="tocsanalyticscredentialslistresponse"></a>
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": [
+    {
+      "id": 0,
+      "created_at": "1970-01-01T00:00:00Z",
+      "updated_at": "1970-01-01T00:00:00Z",
+      "account_id": 0,
+      "connection_id": 0,
+      "adapter_version": "string"
+    }
+  ],
+  "extra": {
+    "filters": {},
+    "order_by": "string",
+    "pagination": {
+      "count": 0,
+      "total_count": 0
+    }
+  },
+  "error_code": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[Status](#schemastatus)|false|none|none|
+|data|[[AnalyticsCredentialsList](#schemaanalyticscredentialslist)]|true|none|none|
+|extra|[V3ResponseExtraData](#schemav3responseextradata)|true|none|none|
+|error_code|integer|false|none|none|
 
 <h2 id="tocS_ApacheSparkConnection">ApacheSparkConnection</h2>
 <!-- backwards compatibility -->
@@ -16431,6 +17470,130 @@ Request body for creating an account-scoped personal access token.
 1
 ```
 
+<h2 id="tocS_CreateAnalyticsCredentialBodyRequest">CreateAnalyticsCredentialBodyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateanalyticscredentialbodyrequest"></a>
+<a id="schema_CreateAnalyticsCredentialBodyRequest"></a>
+<a id="tocScreateanalyticscredentialbodyrequest"></a>
+<a id="tocscreateanalyticscredentialbodyrequest"></a>
+
+```json
+{
+  "connection_id": 0,
+  "config": {},
+  "account_id": 0
+}
+```
+
+Analytics credentials for a connection.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|connection_id|integer(int64)|true|none|The Connection ID|
+|config|object|false|none|The adapter-specific configuration for the credentials|
+|account_id|integer(int64)|false|none|Read-only, ignored.|
+
+<h2 id="tocS_CreateEnvironmentVariableValuesBody">CreateEnvironmentVariableValuesBody</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateenvironmentvariablevaluesbody"></a>
+<a id="schema_CreateEnvironmentVariableValuesBody"></a>
+<a id="tocScreateenvironmentvariablevaluesbody"></a>
+<a id="tocscreateenvironmentvariablevaluesbody"></a>
+
+```json
+{
+  "new_name": "string",
+  "project": "string",
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+A new variable, keyed by `new_name`, and its value per environment name.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|new_name|string|true|none|Name of the variable to create.|
+|project|string|false|none|The project-wide default value.|
+|**additionalProperties**|string \| null|false|none|Value keyed by either an existing env var ID (to update) or an environment name (to create a new override). Set a value to empty string or null to delete that variable override.|
+
+<h2 id="tocS_CreateEnvironmentVariablesBulkBodyRequest">CreateEnvironmentVariablesBulkBodyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateenvironmentvariablesbulkbodyrequest"></a>
+<a id="schema_CreateEnvironmentVariablesBulkBodyRequest"></a>
+<a id="tocScreateenvironmentvariablesbulkbodyrequest"></a>
+<a id="tocscreateenvironmentvariablesbulkbodyrequest"></a>
+
+```json
+{
+  "env_var": [
+    {
+      "new_name": "string",
+      "project": "string",
+      "property1": "string",
+      "property2": "string"
+    }
+  ]
+}
+```
+
+One variable, or a list of variables, to create.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|env_var|[[CreateEnvironmentVariableValuesBody](#schemacreateenvironmentvariablevaluesbody)] \| [CreateEnvironmentVariableValuesBody](#schemacreateenvironmentvariablevaluesbody)|true|none|none|
+
+<h2 id="tocS_CreateGroupBodyRequest">CreateGroupBodyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreategroupbodyrequest"></a>
+<a id="schema_CreateGroupBodyRequest"></a>
+<a id="tocScreategroupbodyrequest"></a>
+<a id="tocscreategroupbodyrequest"></a>
+
+```json
+{
+  "name": "string",
+  "account_id": 0,
+  "state": 1,
+  "assign_by_default": false,
+  "sso_mapping_groups": [
+    "string"
+  ],
+  "id": 0,
+  "created_at": "1970-01-01T00:00:00Z",
+  "updated_at": "1970-01-01T00:00:00Z",
+  "group_permissions": [
+    {}
+  ],
+  "member_count": 0,
+  "scim_managed": true
+}
+```
+
+A permission group.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|none|
+|account_id|integer(int64)|false|none|Defaults to the account in the path.|
+|state|integer|false|none|1 is active, 2 deletes the group.|
+|assign_by_default|boolean|false|none|none|
+|sso_mapping_groups|[string]|false|none|none|
+|id|integer(int64)|false|none|Read-only, ignored.|
+|created_at|string(date-time)|false|none|Read-only, ignored.|
+|updated_at|string(date-time)|false|none|Read-only, ignored.|
+|group_permissions|[object]|false|none|Read-only, ignored.|
+|member_count|integer|false|none|Read-only, ignored.|
+|scim_managed|boolean|false|none|Read-only, ignored.|
+
 <h2 id="tocS_CreateIPRestrictionBodyRequest">CreateIPRestrictionBodyRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemacreateiprestrictionbodyrequest"></a>
@@ -16523,6 +17686,37 @@ It is expected that each endpoint extends this class to define its own payload f
 |externalId|string|false|none|The external ID of the group|
 |displayName|string|true|none|The display name of the group|
 |members|[[GroupMemberComponent](#schemagroupmembercomponent)]|false|none|The members of the group|
+
+<h2 id="tocS_CreateProfileBodyRequest">CreateProfileBodyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateprofilebodyrequest"></a>
+<a id="schema_CreateProfileBodyRequest"></a>
+<a id="tocScreateprofilebodyrequest"></a>
+<a id="tocscreateprofilebodyrequest"></a>
+
+```json
+{
+  "key": "string",
+  "connection_id": 0,
+  "credentials_id": 0,
+  "extended_attributes_id": 0,
+  "account_id": 0,
+  "project_id": 0
+}
+```
+
+A profile: a connection, credentials and optional extended attributes.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|key|string|true|none|Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.|
+|connection_id|integer(int64)|true|none|The ID of the connection|
+|credentials_id|integer(int64)|true|none|The ID of the credentials|
+|extended_attributes_id|integer(int64)|false|none|The ID of the extended attributes|
+|account_id|integer(int64)|false|none|Read-only, ignored.|
+|project_id|integer(int64)|false|none|Read-only, ignored.|
 
 <h2 id="tocS_CreateSCIMConfigurationRequestRequest">CreateSCIMConfigurationRequestRequest</h2>
 <!-- backwards compatibility -->
@@ -16631,6 +17825,8 @@ It is expected that each endpoint extends this class to define its own payload f
   ],
   "metadata_only": false,
   "webhooks_only": false,
+  "service_principal_id": 0,
+  "is_expired": false,
   "token": "string",
   "token_string": "string",
   "last_identify": "1970-01-01T00:00:00Z",
@@ -16660,6 +17856,8 @@ It is expected that each endpoint extends this class to define its own payload f
 |semantic_layer_credentials|[object]|false|none|none|
 |metadata_only|boolean|false|none|Deprecated. Use the metadata_only permission set instead.|
 |webhooks_only|boolean|false|none|none|
+|service_principal_id|integer(int64)|false|none|The service principal the token acts as, if any.|
+|is_expired|boolean|false|none|none|
 |token|string|false|none|The hashed token secret|
 |token_string|string|true|none|The full token string used to authenticate clients|
 |last_identify|string(date-time)|false|none|none|
@@ -16697,6 +17895,7 @@ It is expected that each endpoint extends this class to define its own payload f
     }
   ],
   "expires_at": "1970-01-01T00:00:00Z",
+  "service_principal_id": 0,
   "metadata_only": false,
   "webhooks_only": false
 }
@@ -16712,6 +17911,7 @@ It is expected that each endpoint extends this class to define its own payload f
 |name|string|true|none|The name of the service token|
 |permission_grants|[[ServiceTokenPermissionGrant](#schemaservicetokenpermissiongrant)]|false|none|Permissions to assign to the service token|
 |expires_at|string(date-time)|false|none|When the token stops authenticating. Omit for no expiry. Must be in the future, no more than 365 days out, with a timezone offset.|
+|service_principal_id|integer(int64)|false|none|Issues the token on this service principal, which holds its permissions. Takes no permission grants.|
 |metadata_only|boolean|false|none|Deprecated. Use the metadata_only permission set instead.|
 |webhooks_only|boolean|false|none|none|
 
@@ -17002,57 +18202,6 @@ It is expected that each endpoint extends this class to define its own payload f
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |licenseType|object|true|none|The license type of the user|
-
-<h2 id="tocS_CustomEnvironmentVariableBulkRequest">CustomEnvironmentVariableBulkRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemacustomenvironmentvariablebulkrequest"></a>
-<a id="schema_CustomEnvironmentVariableBulkRequest"></a>
-<a id="tocScustomenvironmentvariablebulkrequest"></a>
-<a id="tocscustomenvironmentvariablebulkrequest"></a>
-
-```json
-{
-  "new_name": "string",
-  "project": "string",
-  "environmentNameExample1": "string",
-  "environmentNameExample2": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|new_name|string|true|none|none|
-|project|string|false|none|none|
-|environmentNameExample1|string|false|none|This key must match the name of the environment you want to set this environment variable for.|
-|environmentNameExample2|string|false|none|This key must match the name of the environment you want to set this environment variable for.|
-
-<h2 id="tocS_CustomEnvironmentVariableBulkRequestRequest">CustomEnvironmentVariableBulkRequestRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemacustomenvironmentvariablebulkrequestrequest"></a>
-<a id="schema_CustomEnvironmentVariableBulkRequestRequest"></a>
-<a id="tocScustomenvironmentvariablebulkrequestrequest"></a>
-<a id="tocscustomenvironmentvariablebulkrequestrequest"></a>
-
-```json
-{
-  "env_var": [
-    {
-      "new_name": "string",
-      "project": "string",
-      "environmentNameExample1": "string",
-      "environmentNameExample2": "string"
-    }
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|env_var|[[CustomEnvironmentVariableBulkRequest](#schemacustomenvironmentvariablebulkrequest)]|true|none|none|
 
 <h2 id="tocS_CustomEnvironmentVariableBulkResponse">CustomEnvironmentVariableBulkResponse</h2>
 <!-- backwards compatibility -->
@@ -18016,6 +19165,8 @@ An enumeration.
     ],
     "metadata_only": false,
     "webhooks_only": false,
+    "service_principal_id": 0,
+    "is_expired": false,
     "token": "string",
     "token_string": "string",
     "last_identify": "1970-01-01T00:00:00Z",
@@ -18077,6 +19228,48 @@ An enumeration.
 |---|---|---|---|---|
 |status|[Status](#schemastatus)|false|none|none|
 |data|[FavoriteAsset](#schemafavoriteasset)|true|none|none|
+|extra|object|false|none|none|
+|error_code|integer|false|none|none|
+
+<h2 id="tocS_DetailGithubApplicationResponse">DetailGithubApplicationResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemadetailgithubapplicationresponse"></a>
+<a id="schema_DetailGithubApplicationResponse"></a>
+<a id="tocSdetailgithubapplicationresponse"></a>
+<a id="tocsdetailgithubapplicationresponse"></a>
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "id": 0,
+    "created_at": "1970-01-01T00:00:00Z",
+    "updated_at": "1970-01-01T00:00:00Z",
+    "account_id": 0,
+    "app_id": 0,
+    "github_base_url": "string",
+    "github_api_url": "string",
+    "install_url": "string",
+    "client_id": "string",
+    "oauth_redirect_uri": "string",
+    "private_link_endpoint_id": "string"
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[Status](#schemastatus)|false|none|none|
+|data|[GithubApplication](#schemagithubapplication)|true|none|none|
 |extra|object|false|none|none|
 |error_code|integer|false|none|none|
 
@@ -18364,7 +19557,9 @@ An enumeration.
       {}
     ],
     "metadata_only": false,
-    "webhooks_only": false
+    "webhooks_only": false,
+    "service_principal_id": 0,
+    "is_expired": false
   },
   "extra": {},
   "error_code": 0
@@ -19114,7 +20309,7 @@ A single environment variable override: its database ID and display value.
 |supports_docs|boolean|true|none|none|
 |deployment_type|[DeploymentTypeEnum](#schemadeploymenttypeenum)|false|none|* `production` - production<br>* `staging` - staging|
 |enable_model_query_history|boolean|false|none|none|
-|enable_dbt_state|boolean|false|none|none|
+|enable_dbt_state|boolean|false|none|Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.|
 |enable_dbt_state_model_lock|boolean|true|none|none|
 |state|integer|true|none|A value of 1 means this entity is active and a value of 2 means this entity is deleted|
 |primary_profile_id|integer(int64)|false|none|The id of the primary profile for this environment|
@@ -19336,7 +20531,7 @@ A single environment variable override: its database ID and display value.
 |supports_docs|boolean|true|none|none|
 |deployment_type|[DeploymentTypeEnum](#schemadeploymenttypeenum)|false|none|* `production` - production<br>* `staging` - staging|
 |enable_model_query_history|boolean|false|none|none|
-|enable_dbt_state|boolean|false|none|none|
+|enable_dbt_state|boolean|false|none|Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.|
 |enable_dbt_state_model_lock|boolean|true|none|none|
 |state|integer|true|none|A value of 1 means this entity is active and a value of 2 means this entity is deleted|
 |primary_profile_id|integer(int64)|false|none|The id of the primary profile for this environment|
@@ -19429,7 +20624,7 @@ A single environment variable override: its database ID and display value.
 |deployment_type|[DeploymentTypeEnum](#schemadeploymenttypeenum)|false|none|* `production` - production<br>* `staging` - staging|
 |is_deferrable|boolean|true|read-only|none|
 |enable_model_query_history|boolean|false|none|none|
-|enable_dbt_state|boolean|false|none|none|
+|enable_dbt_state|boolean|false|none|Turning this on for a deployment environment, on an account with dbt State, sets its jobs to inherit dbt State from the environment. Hybrid jobs, jobs that run a dbt version without dbt State, and jobs already using dbt State are unchanged.|
 |enable_dbt_state_model_lock|boolean|false|none|none|
 |state|integer|false|none|A value of 1 means this entity is active and a value of 2 means this entity is deleted|
 |created_at|string(date-time)|true|read-only|none|
@@ -19837,6 +21032,45 @@ It is expected that each endpoint extends this class to define its own payload f
 * `deploy_token` - deploy_token
 * `github_app` - github_app
 * `git_token` - git_token
+
+<h2 id="tocS_GithubApplication">GithubApplication</h2>
+<!-- backwards compatibility -->
+<a id="schemagithubapplication"></a>
+<a id="schema_GithubApplication"></a>
+<a id="tocSgithubapplication"></a>
+<a id="tocsgithubapplication"></a>
+
+```json
+{
+  "id": 0,
+  "created_at": "1970-01-01T00:00:00Z",
+  "updated_at": "1970-01-01T00:00:00Z",
+  "account_id": 0,
+  "app_id": 0,
+  "github_base_url": "string",
+  "github_api_url": "string",
+  "install_url": "string",
+  "client_id": "string",
+  "oauth_redirect_uri": "string",
+  "private_link_endpoint_id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|true|none|none|
+|created_at|string(date-time)|true|none|none|
+|updated_at|string(date-time)|true|none|none|
+|account_id|integer(int64)|true|none|none|
+|app_id|integer(int64)|true|none|none|
+|github_base_url|string|true|none|none|
+|github_api_url|string|true|none|none|
+|install_url|string|false|none|none|
+|client_id|string|true|none|none|
+|oauth_redirect_uri|string|true|none|none|
+|private_link_endpoint_id|string|false|none|none|
 
 <h2 id="tocS_Group">Group</h2>
 <!-- backwards compatibility -->
@@ -21943,6 +23177,61 @@ An enumeration.
 |job_type|adaptive|
 |job_type|hybrid|
 
+<h2 id="tocS_JobTimezones">JobTimezones</h2>
+<!-- backwards compatibility -->
+<a id="schemajobtimezones"></a>
+<a id="schema_JobTimezones"></a>
+<a id="tocSjobtimezones"></a>
+<a id="tocsjobtimezones"></a>
+
+```json
+{
+  "timezones": [
+    "string"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|timezones|[string]|false|read-only|Sorted IANA timezone names a job schedule may use, including UTC.|
+
+<h2 id="tocS_JobTimezonesResponse">JobTimezonesResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemajobtimezonesresponse"></a>
+<a id="schema_JobTimezonesResponse"></a>
+<a id="tocSjobtimezonesresponse"></a>
+<a id="tocsjobtimezonesresponse"></a>
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": {
+    "timezones": [
+      "string"
+    ]
+  },
+  "extra": {},
+  "error_code": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[Status](#schemastatus)|false|none|none|
+|data|[JobTimezones](#schemajobtimezones)|true|none|none|
+|extra|object|false|none|none|
+|error_code|integer|false|none|none|
+
 <h2 id="tocS_JobTypeEnum">JobTypeEnum</h2>
 <!-- backwards compatibility -->
 <a id="schemajobtypeenum"></a>
@@ -22288,6 +23577,57 @@ An enumeration.
 
 An enumeration.
 
+<h2 id="tocS_ListGithubApplicationResponse">ListGithubApplicationResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemalistgithubapplicationresponse"></a>
+<a id="schema_ListGithubApplicationResponse"></a>
+<a id="tocSlistgithubapplicationresponse"></a>
+<a id="tocslistgithubapplicationresponse"></a>
+
+```json
+{
+  "status": {
+    "code": 0,
+    "is_success": true,
+    "user_message": "string",
+    "developer_message": ""
+  },
+  "data": [
+    {
+      "id": 0,
+      "created_at": "1970-01-01T00:00:00Z",
+      "updated_at": "1970-01-01T00:00:00Z",
+      "account_id": 0,
+      "app_id": 0,
+      "github_base_url": "string",
+      "github_api_url": "string",
+      "install_url": "string",
+      "client_id": "string",
+      "oauth_redirect_uri": "string",
+      "private_link_endpoint_id": "string"
+    }
+  ],
+  "extra": {
+    "filters": {},
+    "order_by": "string",
+    "pagination": {
+      "count": 0,
+      "total_count": 0
+    }
+  },
+  "error_code": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[Status](#schemastatus)|false|none|none|
+|data|[[GithubApplication](#schemagithubapplication)]|true|none|none|
+|extra|[V3ResponseExtraData](#schemav3responseextradata)|true|none|none|
+|error_code|integer|false|none|none|
+
 <h2 id="tocS_ListGroupSCIMResponse">ListGroupSCIMResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemalistgroupscimresponse"></a>
@@ -22523,7 +23863,9 @@ An enumeration.
         {}
       ],
       "metadata_only": false,
-      "webhooks_only": false
+      "webhooks_only": false,
+      "service_principal_id": 0,
+      "is_expired": false
     }
   ],
   "extra": {
@@ -22674,6 +24016,8 @@ An enumeration.
 * `other` - OTHER
 * `migrated` - MIGRATED
 * `workshop` - WORKSHOP
+* `frozen` - FROZEN
+* `fivetran` - FIVETRAN
 
 <h2 id="tocS_MantleEligibility">MantleEligibility</h2>
 <!-- backwards compatibility -->
@@ -23922,6 +25266,40 @@ null
 |pagination|[Pagination](#schemapagination)|true|none|none|
 |filters|[Filters](#schemafilters)|true|none|none|
 
+<h2 id="tocS_PatchGithubApplicationRequestRequest">PatchGithubApplicationRequestRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemapatchgithubapplicationrequestrequest"></a>
+<a id="schema_PatchGithubApplicationRequestRequest"></a>
+<a id="tocSpatchgithubapplicationrequestrequest"></a>
+<a id="tocspatchgithubapplicationrequestrequest"></a>
+
+```json
+{
+  "app_id": null,
+  "github_base_url": null,
+  "install_url": null,
+  "client_id": null,
+  "client_secret": null,
+  "private_key": null,
+  "private_link_endpoint_id": null
+}
+```
+
+Base class for all request payloads.
+It is expected that each endpoint extends this class to define its own payload format
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|app_id|integer(int64)|false|none|The GitHub App's ID|
+|github_base_url|string|false|none|The base URL of the GitHub instance|
+|install_url|string|false|none|The URL used to install the GitHub App|
+|client_id|string|false|none|The OAuth client ID for the GitHub App|
+|client_secret|string(password)|false|write-only|The OAuth client secret for the GitHub App|
+|private_key|string(password)|false|write-only|The private key for the GitHub App|
+|private_link_endpoint_id|string|false|none|The PrivateLink endpoint used to reach a GitHub Enterprise Server; null unlinks it|
+
 <h2 id="tocS_PatchGroupSCIMRequestRequest">PatchGroupSCIMRequestRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemapatchgroupscimrequestrequest"></a>
@@ -24091,6 +25469,40 @@ An enumeration.
 * `trial_2025` - TRIAL_2025
 * `usage_2026` - USAGE_2026
 * `usage_managed_2026` - USAGE_MANAGED_2026
+
+<h2 id="tocS_PostGithubApplicationRequestRequest">PostGithubApplicationRequestRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemapostgithubapplicationrequestrequest"></a>
+<a id="schema_PostGithubApplicationRequestRequest"></a>
+<a id="tocSpostgithubapplicationrequestrequest"></a>
+<a id="tocspostgithubapplicationrequestrequest"></a>
+
+```json
+{
+  "github_base_url": "string",
+  "app_id": 0,
+  "client_id": "string",
+  "private_key": "password",
+  "client_secret": "password",
+  "install_url": "string",
+  "private_link_endpoint_id": "string"
+}
+```
+
+Base class for all request payloads.
+It is expected that each endpoint extends this class to define its own payload format
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|github_base_url|string|true|none|none|
+|app_id|integer(int64)|true|none|none|
+|client_id|string|true|none|none|
+|private_key|string(password)|true|write-only|none|
+|client_secret|string(password)|true|write-only|none|
+|install_url|string|false|none|none|
+|private_link_endpoint_id|string|false|none|none|
 
 <h2 id="tocS_PostLineageIntegrationRequest">PostLineageIntegrationRequest</h2>
 <!-- backwards compatibility -->
@@ -24481,38 +25893,6 @@ An enumeration.
 |extra|[V3ResponseExtraData](#schemav3responseextradata)|true|none|none|
 |error_code|integer|false|none|none|
 
-<h2 id="tocS_ProfileCreateBodyRequest">ProfileCreateBodyRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemaprofilecreatebodyrequest"></a>
-<a id="schema_ProfileCreateBodyRequest"></a>
-<a id="tocSprofilecreatebodyrequest"></a>
-<a id="tocsprofilecreatebodyrequest"></a>
-
-```json
-{
-  "account_id": 0,
-  "project_id": 0,
-  "connection_id": 0,
-  "key": "string",
-  "credentials_id": 0,
-  "extended_attributes_id": 0
-}
-```
-
-Base class for all request payloads.
-It is expected that each endpoint extends this class to define its own payload format
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|account_id|integer(int64)|true|none|The ID of the account|
-|project_id|integer(int64)|true|none|The ID of the project|
-|connection_id|integer(int64)|true|none|The ID of the connection|
-|key|string|true|none|Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.|
-|credentials_id|integer(int64)|true|none|The ID of the credentials|
-|extended_attributes_id|integer(int64)|false|none|The ID of the extended attributes|
-
 <h2 id="tocS_ProfileDetail">ProfileDetail</h2>
 <!-- backwards compatibility -->
 <a id="schemaprofiledetail"></a>
@@ -24715,40 +26095,6 @@ It is expected that each endpoint extends this class to define its own payload f
 |data|[ProfileList](#schemaprofilelist)|true|none|none|
 |extra|object|false|none|none|
 |error_code|integer|false|none|none|
-
-<h2 id="tocS_ProfileUpdateBodyRequest">ProfileUpdateBodyRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemaprofileupdatebodyrequest"></a>
-<a id="schema_ProfileUpdateBodyRequest"></a>
-<a id="tocSprofileupdatebodyrequest"></a>
-<a id="tocsprofileupdatebodyrequest"></a>
-
-```json
-{
-  "pk": 0,
-  "account_id": 0,
-  "project_id": 0,
-  "key": null,
-  "connection_id": null,
-  "credentials_id": null,
-  "extended_attributes_id": null
-}
-```
-
-Base class for all request payloads.
-It is expected that each endpoint extends this class to define its own payload format
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|pk|integer(int64)|true|none|The ID of the Profile to be changed|
-|account_id|integer(int64)|true|none|The ID of the account|
-|project_id|integer(int64)|true|none|The ID of the project|
-|key|string|false|none|Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.|
-|connection_id|integer(int64)|false|none|The ID of the connection. Null is only accepted for a profile that has no connection; a profile's connection cannot be removed once set.|
-|credentials_id|integer(int64)|false|none|The ID of the credentials. Null is only accepted for a profile that has no credentials; credentials cannot be removed once set.|
-|extended_attributes_id|integer(int64)|false|none|The ID of the extended attributes. Set to null to unset.|
 
 <h2 id="tocS_Project">Project</h2>
 <!-- backwards compatibility -->
@@ -26492,7 +27838,9 @@ It is expected that each endpoint extends this class to define its own payload f
     {}
   ],
   "metadata_only": false,
-  "webhooks_only": false
+  "webhooks_only": false,
+  "service_principal_id": 0,
+  "is_expired": false
 }
 ```
 
@@ -26513,6 +27861,8 @@ It is expected that each endpoint extends this class to define its own payload f
 |semantic_layer_credentials|[object]|false|none|The semantic layer credentials associated with the service token|
 |metadata_only|boolean|false|none|Deprecated. Use the metadata_only permission set instead.|
 |webhooks_only|boolean|false|none|none|
+|service_principal_id|integer(int64)|false|none|The service principal the token acts as, if any.|
+|is_expired|boolean|false|none|none|
 
 <h2 id="tocS_ServiceTokenListEnveloped">ServiceTokenListEnveloped</h2>
 <!-- backwards compatibility -->
@@ -27505,6 +28855,88 @@ An enumeration.
 "runs_read_denied"
 ```
 
+<h2 id="tocS_UpdateAnalyticsCredentialBodyRequest">UpdateAnalyticsCredentialBodyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateanalyticscredentialbodyrequest"></a>
+<a id="schema_UpdateAnalyticsCredentialBodyRequest"></a>
+<a id="tocSupdateanalyticscredentialbodyrequest"></a>
+<a id="tocsupdateanalyticscredentialbodyrequest"></a>
+
+```json
+{
+  "config": {},
+  "account_id": 0
+}
+```
+
+New values for analytics credentials.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|config|object|false|none|The adapter-specific configuration for the credentials|
+|account_id|integer(int64)|false|none|Read-only, ignored.|
+
+<h2 id="tocS_UpdateEnvironmentVariableValuesBody">UpdateEnvironmentVariableValuesBody</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateenvironmentvariablevaluesbody"></a>
+<a id="schema_UpdateEnvironmentVariableValuesBody"></a>
+<a id="tocSupdateenvironmentvariablevaluesbody"></a>
+<a id="tocsupdateenvironmentvariablevaluesbody"></a>
+
+```json
+{
+  "name": "string",
+  "new_name": "string",
+  "ids": [
+    null
+  ],
+  "property1": "string",
+  "property2": "string"
+}
+```
+
+A variable, keyed by its current `name`, and its new name and values.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|Current name of the environment variable.|
+|new_name|string|false|none|New name for the environment variable. Requires 'name' to also be set.|
+|ids|[object]|false|none|Read-only, ignored.|
+|**additionalProperties**|string \| null|false|none|Value keyed by either an existing env var ID (to update) or an environment name (to create a new override). Set a value to empty string or null to delete that variable override.|
+
+<h2 id="tocS_UpdateEnvironmentVariablesBulkBodyRequest">UpdateEnvironmentVariablesBulkBodyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateenvironmentvariablesbulkbodyrequest"></a>
+<a id="schema_UpdateEnvironmentVariablesBulkBodyRequest"></a>
+<a id="tocSupdateenvironmentvariablesbulkbodyrequest"></a>
+<a id="tocsupdateenvironmentvariablesbulkbodyrequest"></a>
+
+```json
+{
+  "env_vars": {
+    "name": "string",
+    "new_name": "string",
+    "ids": [
+      null
+    ],
+    "property1": "string",
+    "property2": "string"
+  }
+}
+```
+
+The environment variable to update.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|env_vars|[UpdateEnvironmentVariableValuesBody](#schemaupdateenvironmentvariablevaluesbody)|true|none|A variable, keyed by its current `name`, and its new name and values.|
+
 <h2 id="tocS_UpdateIPRestrictionBodyRequest">UpdateIPRestrictionBodyRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemaupdateiprestrictionbodyrequest"></a>
@@ -27545,6 +28977,41 @@ New values for an IP restriction rule and its CIDR ranges.
 |created_by_id|integer(int64)|false|none|Read-only, ignored.|
 |enabled_for_service_tokens|boolean|false|none|Read-only, ignored.|
 |id|integer(int64)|false|none|Read-only, ignored.|
+
+<h2 id="tocS_UpdateProfileBodyRequest">UpdateProfileBodyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateprofilebodyrequest"></a>
+<a id="schema_UpdateProfileBodyRequest"></a>
+<a id="tocSupdateprofilebodyrequest"></a>
+<a id="tocsupdateprofilebodyrequest"></a>
+
+```json
+{
+  "key": "string",
+  "connection_id": 0,
+  "credentials_id": 0,
+  "extended_attributes_id": 0,
+  "id": 0,
+  "pk": 0,
+  "account_id": 0,
+  "project_id": 0
+}
+```
+
+New values for a profile.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|key|string|false|none|Unique name for the profile. The profile key must be unique per project and can only contain letters, numbers, dashes, and underscores. It must begin with a letter and end with a letter or number. It cannot contain consecutive dashes or underscores.|
+|connection_id|integer(int64)|false|none|The ID of the connection. Null is only accepted for a profile that has no connection; a profile's connection cannot be removed once set.|
+|credentials_id|integer(int64)|false|none|The ID of the credentials. Null is only accepted for a profile that has no credentials; credentials cannot be removed once set.|
+|extended_attributes_id|integer(int64)|false|none|The ID of the extended attributes. Set to null to unset.|
+|id|integer(int64)|false|none|Read-only, ignored.|
+|pk|integer(int64)|false|none|Read-only, ignored.|
+|account_id|integer(int64)|false|none|Read-only, ignored.|
+|project_id|integer(int64)|false|none|Read-only, ignored.|
 
 <h2 id="tocS_UpdateServiceTokenRequestRequest">UpdateServiceTokenRequestRequest</h2>
 <!-- backwards compatibility -->

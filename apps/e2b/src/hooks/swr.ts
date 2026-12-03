@@ -1463,6 +1463,47 @@ export function usePostSandboxesSandboxIDTimeout<TError = unknown>(options?: {
   }
 }
 
+export function getPutSandboxesSandboxIDPausedRetentionKey() {
+  return ['sandboxes', '/sandboxes/:sandboxID/paused-retention', 'PUT'] as const
+}
+
+export function usePutSandboxesSandboxIDPausedRetention<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutSandboxesSandboxIDPausedRetentionKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>
+        },
+      ) =>
+        parseResponse(client.sandboxes[':sandboxID']['paused-retention'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPutSandboxesSandboxIDNetworkKey() {
   return ['sandboxes', '/sandboxes/:sandboxID/network', 'PUT'] as const
 }
@@ -4632,47 +4673,6 @@ export function useImmutableGetUnstableManagementTelemetryNames<TError = unknown
   }
 }
 
-export function getPutUnstableManagementClustersClusterIDKey() {
-  return ['unstable', '/unstable/management/clusters/:clusterID', 'PUT'] as const
-}
-
-export function usePutUnstableManagementClustersClusterID<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>>
-          >
-        >
-      >
-    | undefined,
-    TError,
-    Key,
-    InferRequestType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPutUnstableManagementClustersClusterIDKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>
-        },
-      ) =>
-        parseResponse(client.unstable.management.clusters[':clusterID'].$put(arg, clientOptions)),
-      restMutationOptions,
-    ),
-  }
-}
-
 export function getDeleteUnstableManagementClustersClusterIDKey() {
   return ['unstable', '/unstable/management/clusters/:clusterID', 'DELETE'] as const
 }
@@ -4720,18 +4720,20 @@ export function useDeleteUnstableManagementClustersClusterID<TError = unknown>(o
   }
 }
 
-export function getPutUnstableManagementClustersClusterIDTelemetryKey() {
-  return ['unstable', '/unstable/management/clusters/:clusterID/telemetry', 'PUT'] as const
+export function getDeleteUnstableManagementClustersClusterIDRegistrationKey() {
+  return ['unstable', '/unstable/management/clusters/:clusterID/registration', 'DELETE'] as const
 }
 
-export function usePutUnstableManagementClustersClusterIDTelemetry<TError = unknown>(options?: {
+export function useDeleteUnstableManagementClustersClusterIDRegistration<
+  TError = unknown,
+>(options?: {
   mutation?: SWRMutationConfiguration<
     | Awaited<
         ReturnType<
           typeof parseResponse<
             Awaited<
               ReturnType<
-                (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+                (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
               >
             >
           >
@@ -4741,14 +4743,14 @@ export function usePutUnstableManagementClustersClusterIDTelemetry<TError = unkn
     TError,
     Key,
     InferRequestType<
-      (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+      (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
     >
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPutUnstableManagementClustersClusterIDTelemetryKey()
+  const swrKey = customKey ?? getDeleteUnstableManagementClustersClusterIDRegistrationKey()
   return {
     swrKey,
     ...useSWRMutation(
@@ -4759,12 +4761,15 @@ export function usePutUnstableManagementClustersClusterIDTelemetry<TError = unkn
           arg,
         }: {
           arg: InferRequestType<
-            (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+            (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
           >
         },
       ) =>
         parseResponse(
-          client.unstable.management.clusters[':clusterID'].telemetry.$put(arg, clientOptions),
+          client.unstable.management.clusters[':clusterID'].registration.$delete(
+            arg,
+            clientOptions,
+          ),
         ),
       restMutationOptions,
     ),
@@ -5064,122 +5069,6 @@ export function useImmutableGetUnstableManagementClustersClusterIDDestroyReadine
           ),
         ),
       restSwrOptions,
-    ),
-  }
-}
-
-export function getPutUnstableManagementProjectsProjectIDClusterClusterIDKey() {
-  return ['unstable', '/unstable/management/projects/:projectID/cluster/:clusterID', 'PUT'] as const
-}
-
-export function usePutUnstableManagementProjectsProjectIDClusterClusterID<
-  TError = unknown,
->(options?: {
-  mutation?: SWRMutationConfiguration<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-              >
-            >
-          >
-        >
-      >
-    | undefined,
-    TError,
-    Key,
-    InferRequestType<
-      (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-    >
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPutUnstableManagementProjectsProjectIDClusterClusterIDKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<
-            (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-          >
-        },
-      ) =>
-        parseResponse(
-          client.unstable.management.projects[':projectID'].cluster[':clusterID'].$put(
-            arg,
-            clientOptions,
-          ),
-        ),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getDeleteUnstableManagementProjectsProjectIDClusterClusterIDKey() {
-  return [
-    'unstable',
-    '/unstable/management/projects/:projectID/cluster/:clusterID',
-    'DELETE',
-  ] as const
-}
-
-export function useDeleteUnstableManagementProjectsProjectIDClusterClusterID<
-  TError = unknown,
->(options?: {
-  mutation?: SWRMutationConfiguration<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-              >
-            >
-          >
-        >
-      >
-    | undefined,
-    TError,
-    Key,
-    InferRequestType<
-      (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-    >
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getDeleteUnstableManagementProjectsProjectIDClusterClusterIDKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<
-            (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-          >
-        },
-      ) =>
-        parseResponse(
-          client.unstable.management.projects[':projectID'].cluster[':clusterID'].$delete(
-            arg,
-            clientOptions,
-          ),
-        ),
-      restMutationOptions,
     ),
   }
 }
@@ -5802,326 +5691,29 @@ export function useDeleteUnstableAdminTeamsTeamIDBan<TError = unknown>(options?:
   }
 }
 
-export function getGetUnstableAdminClustersKey(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
-) {
-  return ['unstable', '/unstable/admin/clusters', args] as const
+export function getGetUnstableAdminClustersTeamCountsKey() {
+  return ['unstable', '/unstable/admin/clusters/team-counts'] as const
 }
 
-export function useGetUnstableAdminClusters<TError = unknown>(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetUnstableAdminClustersKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWR<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () => parseResponse(client.unstable.admin.clusters.$get(args, clientOptions)),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function useImmutableGetUnstableAdminClusters<TError = unknown>(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetUnstableAdminClustersKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWRImmutable<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () => parseResponse(client.unstable.admin.clusters.$get(args, clientOptions)),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function getPostUnstableAdminClustersKey() {
-  return ['unstable', '/unstable/admin/clusters', 'POST'] as const
-}
-
-export function usePostUnstableAdminClusters<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$post>>>
-      >
-    >,
-    TError,
-    Key,
-    InferRequestType<typeof client.unstable.admin.clusters.$post>
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPostUnstableAdminClustersKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        { arg }: { arg: InferRequestType<typeof client.unstable.admin.clusters.$post> },
-      ) => parseResponse(client.unstable.admin.clusters.$post(arg, clientOptions)),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getGetUnstableAdminClustersClusterIDKey(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-) {
-  return ['unstable', '/unstable/admin/clusters/:clusterID', args] as const
-}
-
-export function useGetUnstableAdminClustersClusterID<TError = unknown>(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetUnstableAdminClustersClusterIDKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWR<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(client.unstable.admin.clusters[':clusterID'].$get(args, clientOptions)),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function useImmutableGetUnstableAdminClustersClusterID<TError = unknown>(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetUnstableAdminClustersClusterIDKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWRImmutable<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(client.unstable.admin.clusters[':clusterID'].$get(args, clientOptions)),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function getDeleteUnstableAdminClustersClusterIDKey() {
-  return ['unstable', '/unstable/admin/clusters/:clusterID', 'DELETE'] as const
-}
-
-export function useDeleteUnstableAdminClustersClusterID<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>>
-          >
-        >
-      >
-    | undefined,
-    TError,
-    Key,
-    InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getDeleteUnstableAdminClustersClusterIDKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>
-        },
-      ) => parseResponse(client.unstable.admin.clusters[':clusterID'].$delete(arg, clientOptions)),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getPatchUnstableAdminClustersClusterIDKey() {
-  return ['unstable', '/unstable/admin/clusters/:clusterID', 'PATCH'] as const
-}
-
-export function usePatchUnstableAdminClustersClusterID<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
+export function useGetUnstableAdminClustersTeamCounts<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
     Awaited<
       ReturnType<
         typeof parseResponse<
-          Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>>
+          Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
         >
       >
     >,
-    TError,
-    Key,
-    InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>
-  > & { swrKey?: Key; throwOnError?: boolean }
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
   options?: ClientRequestOptions
 }) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPatchUnstableAdminClustersClusterIDKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>
-        },
-      ) => parseResponse(client.unstable.admin.clusters[':clusterID'].$patch(arg, clientOptions)),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getGetUnstableAdminClustersClusterIDMetadataKey(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-) {
-  return ['unstable', '/unstable/admin/clusters/:clusterID/metadata', args] as const
-}
-
-export function useGetUnstableAdminClustersClusterIDMetadata<TError = unknown>(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-            >
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetUnstableAdminClustersClusterIDMetadataKey(args)
+        ? getGetUnstableAdminClustersTeamCountsKey()
         : customKey
       : null
   return {
@@ -6130,9 +5722,7 @@ export function useGetUnstableAdminClustersClusterIDMetadata<TError = unknown>(
       Awaited<
         ReturnType<
           typeof parseResponse<
-            Awaited<
-              ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-            >
+            Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
           >
         >
       >,
@@ -6140,38 +5730,31 @@ export function useGetUnstableAdminClustersClusterIDMetadata<TError = unknown>(
     >(
       swrKey,
       async () =>
-        parseResponse(
-          client.unstable.admin.clusters[':clusterID'].metadata.$get(args, clientOptions),
-        ),
+        parseResponse(client.unstable.admin.clusters['team-counts'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetUnstableAdminClustersClusterIDMetadata<TError = unknown>(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-            >
-          >
+export function useImmutableGetUnstableAdminClustersTeamCounts<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
         >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetUnstableAdminClustersClusterIDMetadataKey(args)
+        ? getGetUnstableAdminClustersTeamCountsKey()
         : customKey
       : null
   return {
@@ -6180,9 +5763,7 @@ export function useImmutableGetUnstableAdminClustersClusterIDMetadata<TError = u
       Awaited<
         ReturnType<
           typeof parseResponse<
-            Awaited<
-              ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-            >
+            Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
           >
         >
       >,
@@ -6190,9 +5771,7 @@ export function useImmutableGetUnstableAdminClustersClusterIDMetadata<TError = u
     >(
       swrKey,
       async () =>
-        parseResponse(
-          client.unstable.admin.clusters[':clusterID'].metadata.$get(args, clientOptions),
-        ),
+        parseResponse(client.unstable.admin.clusters['team-counts'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
@@ -6296,51 +5875,6 @@ export function useImmutableGetUnstableAdminClustersClusterIDTeams<TError = unkn
       async () =>
         parseResponse(client.unstable.admin.clusters[':clusterID'].teams.$get(args, clientOptions)),
       restSwrOptions,
-    ),
-  }
-}
-
-export function getPutUnstableAdminClustersClusterIDTokenKey() {
-  return ['unstable', '/unstable/admin/clusters/:clusterID/token', 'PUT'] as const
-}
-
-export function usePutUnstableAdminClustersClusterIDToken<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']>
-            >
-          >
-        >
-      >
-    | undefined,
-    TError,
-    Key,
-    InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']>
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPutUnstableAdminClustersClusterIDTokenKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<
-            (typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']
-          >
-        },
-      ) =>
-        parseResponse(client.unstable.admin.clusters[':clusterID'].token.$put(arg, clientOptions)),
-      restMutationOptions,
     ),
   }
 }
@@ -6467,6 +6001,43 @@ export function usePostUnstableAdminTemplatesAliases<TError = unknown>(options?:
         _: Key,
         { arg }: { arg: InferRequestType<typeof client.unstable.admin.templates.aliases.$post> },
       ) => parseResponse(client.unstable.admin.templates.aliases.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostUnstableAdminTemplatesAliasesResolveKey() {
+  return ['unstable', '/unstable/admin/templates/aliases/resolve', 'POST'] as const
+}
+
+export function usePostUnstableAdminTemplatesAliasesResolve<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.unstable.admin.templates.aliases.resolve.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.unstable.admin.templates.aliases.resolve.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostUnstableAdminTemplatesAliasesResolveKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<typeof client.unstable.admin.templates.aliases.resolve.$post> },
+      ) => parseResponse(client.unstable.admin.templates.aliases.resolve.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }

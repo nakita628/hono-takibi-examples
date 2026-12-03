@@ -196,6 +196,175 @@ export function useImmutableGetV2AccountsAccountId<TError = unknown>(
   }
 }
 
+export function getGetV2AccountsAccountIdPolicyKey(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+) {
+  return ['v2', '/v2/accounts/:accountId/policy', args] as const
+}
+
+export function useGetV2AccountsAccountIdPolicy<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2AccountsAccountIdPolicyKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.accounts[':accountId'].policy.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2AccountsAccountIdPolicy<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2AccountsAccountIdPolicyKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.accounts[':accountId'].policy.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutV2AccountsAccountIdPolicyKey() {
+  return ['v2', '/v2/accounts/:accountId/policy', 'PUT'] as const
+}
+
+export function usePutV2AccountsAccountIdPolicy<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutV2AccountsAccountIdPolicyKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$put']> },
+      ) => parseResponse(client.v2.accounts[':accountId'].policy.$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV2AccountsAccountIdPolicyKey() {
+  return ['v2', '/v2/accounts/:accountId/policy', 'DELETE'] as const
+}
+
+export function useDeleteV2AccountsAccountIdPolicy<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2AccountsAccountIdPolicyKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>
+        },
+      ) => parseResponse(client.v2.accounts[':accountId'].policy.$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV2AccountsAccountIdBalancesKey(
   args: InferRequestType<(typeof client.v2.accounts)[':accountId']['balances']['$get']>,
 ) {
@@ -3988,34 +4157,36 @@ export function useImmutableGetV2MandatesMandateIdApprovalsWalletOptions<TError 
   }
 }
 
-export function getPostV2TopUpLinksKey() {
-  return ['v2', '/v2/top-up-links', 'POST'] as const
+export function getPostV2AcceptanceTopUpLinksKey() {
+  return ['v2', '/v2/acceptance/top-up-links', 'POST'] as const
 }
 
-export function usePostV2TopUpLinks<TError = unknown>(options?: {
+export function usePostV2AcceptanceTopUpLinks<TError = unknown>(options?: {
   mutation?: SWRMutationConfiguration<
     Awaited<
       ReturnType<
-        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['top-up-links']['$post']>>>
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.acceptance)['top-up-links']['$post']>>
+        >
       >
     >,
     TError,
     Key,
-    InferRequestType<(typeof client.v2)['top-up-links']['$post']>
+    InferRequestType<(typeof client.v2.acceptance)['top-up-links']['$post']>
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPostV2TopUpLinksKey()
+  const swrKey = customKey ?? getPostV2AcceptanceTopUpLinksKey()
   return {
     swrKey,
     ...useSWRMutation(
       swrKey,
       async (
         _: Key,
-        { arg }: { arg: InferRequestType<(typeof client.v2)['top-up-links']['$post']> },
-      ) => parseResponse(client.v2['top-up-links'].$post(arg, clientOptions)),
+        { arg }: { arg: InferRequestType<(typeof client.v2.acceptance)['top-up-links']['$post']> },
+      ) => parseResponse(client.v2.acceptance['top-up-links'].$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -5117,6 +5288,252 @@ export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAsset<
           client.v2['embedded-wallet-api']['end-users'][':userId'].evm[':address'].send[
             ':asset'
           ].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsKey(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+) {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/positions',
+    args,
+  ] as const
+}
+
+export function useGetV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositions<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2['embedded-wallet-api']['end-users'][':userId'].evm[
+            ':address'
+          ].lend.positions.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositions<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2['embedded-wallet-api']['end-users'][':userId'].evm[
+            ':address'
+          ].lend.positions.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/deposit',
+    'POST',
+  ] as const
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDeposit<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2['embedded-wallet-api']['end-users'][':userId'].evm[
+            ':address'
+          ].lend.deposit.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/withdraw',
+    'POST',
+  ] as const
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdraw<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2['embedded-wallet-api']['end-users'][':userId'].evm[
+            ':address'
+          ].lend.withdraw.$post(arg, clientOptions),
         ),
       restMutationOptions,
     ),
@@ -6330,6 +6747,124 @@ export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressB
           client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][
             ':address'
           ]['borrow-positions'].close.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/smart-accounts/:address/lend/deposit',
+    'POST',
+  ] as const
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDeposit<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][
+            ':address'
+          ].lend.deposit.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/smart-accounts/:address/lend/withdraw',
+    'POST',
+  ] as const
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdraw<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][
+            ':address'
+          ].lend.withdraw.$post(arg, clientOptions),
         ),
       restMutationOptions,
     ),
@@ -8327,82 +8862,6 @@ export function usePostV2EvmSmartAccountsAddressSpendPermissionsRevoke<TError = 
   }
 }
 
-export function getGetV2LendPositionsKey(
-  args: InferRequestType<typeof client.v2.lend.positions.$get>,
-) {
-  return ['v2', '/v2/lend/positions', args] as const
-}
-
-export function useGetV2LendPositions<TError = unknown>(
-  args: InferRequestType<typeof client.v2.lend.positions.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetV2LendPositionsKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWR<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-      >,
-      TError
-    >(
-      swrKey,
-      async () => parseResponse(client.v2.lend.positions.$get(args, clientOptions)),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function useImmutableGetV2LendPositions<TError = unknown>(
-  args: InferRequestType<typeof client.v2.lend.positions.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetV2LendPositionsKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWRImmutable<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-      >,
-      TError
-    >(
-      swrKey,
-      async () => parseResponse(client.v2.lend.positions.$get(args, clientOptions)),
-      restSwrOptions,
-    ),
-  }
-}
-
 export function getGetV2LendVaultsKey(args: InferRequestType<typeof client.v2.lend.vaults.$get>) {
   return ['v2', '/v2/lend/vaults', args] as const
 }
@@ -8556,6 +9015,82 @@ export function useImmutableGetV2LendVaultsVaultId<TError = unknown>(
     >(
       swrKey,
       async () => parseResponse(client.v2.lend.vaults[':vaultId'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2LendPositionsKey(
+  args: InferRequestType<typeof client.v2.lend.positions.$get>,
+) {
+  return ['v2', '/v2/lend/positions', args] as const
+}
+
+export function useGetV2LendPositions<TError = unknown>(
+  args: InferRequestType<typeof client.v2.lend.positions.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2LendPositionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.lend.positions.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2LendPositions<TError = unknown>(
+  args: InferRequestType<typeof client.v2.lend.positions.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2LendPositionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.lend.positions.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }
@@ -11119,6 +11654,522 @@ export function useImmutableGetV2DataWebhooksSubscriptionsSubscriptionIdEvents<T
       async () =>
         parseResponse(
           client.v2.data.webhooks.subscriptions[':subscriptionId'].events.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+) {
+  return ['v2', '/v2/data/webhooks/subscriptions/:subscriptionId/matches', args] as const
+}
+
+export function useGetV2DataWebhooksSubscriptionsSubscriptionIdMatches<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].matches.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2DataWebhooksSubscriptionsSubscriptionIdMatches<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].matches.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+) {
+  return ['v2', '/v2/data/webhooks/subscriptions/:subscriptionId/matches/:matchId', args] as const
+}
+
+export function useGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].matches[':matchId'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].matches[':matchId'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+) {
+  return ['v2', '/v2/data/webhooks/subscriptions/:subscriptionId/deliveries', args] as const
+}
+
+export function useGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveries<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveries<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+) {
+  return [
+    'v2',
+    '/v2/data/webhooks/subscriptions/:subscriptionId/deliveries/:deliveryId',
+    args,
+  ] as const
+}
+
+export function useGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries[':deliveryId'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries[':deliveryId'].$get(
+            args,
+            clientOptions,
+          ),
         ),
       restSwrOptions,
     ),

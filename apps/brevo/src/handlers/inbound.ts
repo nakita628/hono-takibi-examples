@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getInboundAttachmentsDownloadTokenRoute,
   getInboundEventsRoute,
   getInboundEventsUuidRoute,
+  getInboundAttachmentsDownloadTokenRoute,
 } from '../routes'
 
 export const getInboundEventsRouteHandler: RouteHandler<typeof getInboundEventsRoute> = async (

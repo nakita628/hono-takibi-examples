@@ -21,7 +21,13 @@ License: <a href="https://opensource.org/licenses/MIT">MIT</a>
 - HTTP Authentication, scheme: none This security scheme is used for APIs that do not require authentication, such as End User Auth flows used to initiate authentication or public, read-only endpoints.
 
 * API Key (webhookSignature)
-    - Parameter Name: **X-Hook0-Signature**, in: header. HMAC-SHA256 signature of the raw request body, computed using your webhook secret. Webhook receivers should always verify this header before processing the event. The header value is hex-encoded and prefixed by the algorithm and timestamp, e.g. `t=1700000000,v1=abc123...` (refer to the Webhook Security docs for the exact verification algorithm).
+    - Parameter Name: **X-Webhook-Signature**, in: header. HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.
+
+Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.
+
+Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.
+
+`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.
 
 This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.
 
@@ -296,6 +302,427 @@ Get an account by its ID.
 |200|OK|Successfully got account.|[Account](#schemaaccount)|
 |400|Bad Request|Invalid request.|[Error](#schemaerror)|
 |404|Not Found|Account not found.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## Get account policy
+
+<a id="opIdgetAccountPolicy"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/accounts/account_af2937b0-9846-4fe7-bfe9-ccc22d935114/policy \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/accounts/{accountId}/policy`
+
+Returns the account-scoped policy applied to an account. `accountPolicyId` is omitted when no policy is applied.
+
+<h3 id="get-account-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|accountId|path|[AccountId](#schemaaccountid)|true|The ID of the account whose policy to get.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
+  "accountPolicyId": "123e4567-e89b-12d3-a456-426614174000"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Invalid account ID. Provide `accountId` as an account ID prefixed with `account_`."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Account not found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errorType": "rate_limit_exceeded",
+  "errorMessage": "Rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+<h3 id="get-account-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully got account policy.|[AppliedAccountPolicy](#schemaappliedaccountpolicy)|
+|400|Bad Request|Invalid request.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|Account not found.|[Error](#schemaerror)|
+|429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|The endpoint cannot serve the request right now, either because the API is in an unintended outage (`service_unavailable` — dependency failure, deploy issue) or because an operator has intentionally disabled this specific endpoint via a kill switch (`endpoint_unavailable`). Clients should dispatch on `errorType`: `service_unavailable` is typically transient and safe to retry, while `endpoint_unavailable` may persist until an operator re-enables the endpoint.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## Update account policy
+
+<a id="opIdupdateAccountPolicy"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/accounts/account_af2937b0-9846-4fe7-bfe9-ccc22d935114/policy \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "accountPolicyId": "123e4567-e89b-12d3-a456-426614174000"
+  }'
+```
+
+`PUT /v2/accounts/{accountId}/policy`
+
+Applies an account-scoped policy to an account. An account can have at most one policy at a time, so applying a policy replaces any policy already applied to the account. One policy can be applied to many accounts. To remove the account's policy, use `deleteAccountPolicy`.
+
+> Body parameter
+
+```json
+{
+  "accountPolicyId": "123e4567-e89b-12d3-a456-426614174000"
+}
+```
+
+<h3 id="update-account-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|accountId|path|[AccountId](#schemaaccountid)|true|The ID of the account whose policy to update.|
+|X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
+|body|body|[UpdateAccountPolicyRequest](#schemaupdateaccountpolicyrequest)|true|none|
+|» accountPolicyId|body|[AccountPolicyId](#schemaaccountpolicyid)|true|The ID of an account-scoped policy.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
+  "accountPolicyId": "123e4567-e89b-12d3-a456-426614174000"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Invalid account policy request. Provide `accountPolicyId` as a policy ID."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Account not found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "errorType": "account_not_ready",
+  "errorMessage": "This account is still being provisioned. Please try again shortly."
+}
+```
+
+> 422 Response
+
+```json
+{
+  "errorType": "policy_not_applicable",
+  "errorMessage": "Policy not found. Provide the ID of an existing policy owned by your Entity."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errorType": "rate_limit_exceeded",
+  "errorMessage": "Rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+<h3 id="update-account-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully updated account policy.|[AccountPolicy](#schemaaccountpolicy)|
+|400|Bad Request|Invalid request.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|Account not found.|[Error](#schemaerror)|
+|409|Conflict|Account is still being provisioned.|[Error](#schemaerror)|
+|422|Unprocessable Entity|The policy cannot be applied to the account, or the idempotency key conflicts with a previous request.|[Error](#schemaerror)|
+|429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|The endpoint cannot serve the request right now, either because the API is in an unintended outage (`service_unavailable` — dependency failure, deploy issue) or because an operator has intentionally disabled this specific endpoint via a kill switch (`endpoint_unavailable`). Clients should dispatch on `errorType`: `service_unavailable` is typically transient and safe to retry, while `endpoint_unavailable` may persist until an operator re-enables the endpoint.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## Delete account policy
+
+<a id="opIddeleteAccountPolicy"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/accounts/account_af2937b0-9846-4fe7-bfe9-ccc22d935114/policy \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/accounts/{accountId}/policy`
+
+Removes the account-scoped policy applied to an account. The account is no longer governed by an account policy. The policy itself is not deleted and remains applied to other accounts. This operation is idempotent: removing the policy from an account that has no policy applied succeeds.
+
+<h3 id="delete-account-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|accountId|path|[AccountId](#schemaaccountid)|true|The ID of the account whose policy to remove.|
+|X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Invalid account ID. Provide `accountId` as an account ID prefixed with `account_`."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Account not found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "errorType": "account_not_ready",
+  "errorMessage": "This account is still being provisioned. Please try again shortly."
+}
+```
+
+> 422 Response
+
+```json
+{
+  "errorType": "idempotency_error",
+  "errorMessage": "Idempotency key '8e03978e-40d5-43e8-bc93-6894a57f9324' was already used with a different request payload. Please try again with a new idempotency key."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errorType": "rate_limit_exceeded",
+  "errorMessage": "Rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+<h3 id="delete-account-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Successfully removed the account's policy.|None|
+|400|Bad Request|Invalid request.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|Account not found.|[Error](#schemaerror)|
+|409|Conflict|Account is still being provisioned.|[Error](#schemaerror)|
+|422|Unprocessable Entity|The idempotency key conflicts with a previous request.|[Error](#schemaerror)|
+|429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|The endpoint cannot serve the request right now, either because the API is in an unintended outage (`service_unavailable` — dependency failure, deploy issue) or because an operator has intentionally disabled this specific endpoint via a kill switch (`endpoint_unavailable`). Clients should dispatch on `errorType`: `service_unavailable` is typically transient and safe to retry, while `endpoint_unavailable` may persist until an operator re-enables the endpoint.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -845,17 +1272,21 @@ This endpoint supports creating a customer with:
 |» » transferStablecoin|body|object|false|Transfer stablecoin to another party.|
 |» » » requested|body|boolean|true|Whether to request this capability.|
 |» individual|body|object|false|Information about an Individual customer. Not all fields are required<br>for all customers; the requirements depend on which capabilities are<br>requested. Submit only fields that are required by the capabilities<br>that have been requested.<br>|
-|» » firstName|body|string|false|First name (given name).|
-|» » lastName|body|string|false|Last name (family name/surname).|
-|» » address|body|object|false|Primary residential address. Only US addresses are currently<br>supported. Non-US `countryCode` values are rejected with a 400.<br>|
+|» » firstName|body|string|false|First name (given name). At most 60 characters.|
+|» » lastName|body|string|false|Last name (family name/surname). At most 60 characters.|
+|» » address|body|object|false|Primary residential address. Only US addresses are currently<br>supported. Non-US `countryCode` values are rejected with a 400.<br>`line1` and `line2` are each at most 35 characters, `city` at<br>most 40, and `postCode` at most 16. Abbreviate a long street<br>as described on `CustomerAddress`.<br>|
 |» » » line1|body|string|false|Primary street address.|
 |» » » line2|body|string|false|Secondary address information.|
 |» » » city|body|string|false|City or locality.|
 |» » » state|body|string|false|State, province, or region.|
 |» » » postCode|body|string|false|Postal or ZIP code.|
 |» » » countryCode|body|string|false|ISO 3166-1 alpha-2 country code (2 characters). See https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes.|
+|» » » line1|body|object|false|Number and street. At most 35 characters. Abbreviate a long<br>street with a postal suffix (`St`, `Ave`, `Blvd`, `Rd`) and<br>drop periods so the unit number still fits.<br>|
+|» » » line2|body|object|false|Apartment, suite, or other secondary line. At most 35<br>characters. Abbreviate the same way as `line1`. Omit this<br>field when there is no second line.<br>|
+|» » » city|body|object|false|City or locality. At most 40 characters.<br>|
+|» » » postCode|body|object|false|Postal or ZIP code. At most 16 characters.<br>|
 |» » » countryCode|body|string|false|ISO 3166-1 alpha-2 country code. Only US addresses<br>are currently supported.<br>|
-|» » » state|body|string|false|Two-letter US state or territory code (`CA`, `DC`, `PR`),<br>without a country prefix.<br>|
+|» » » state|body|object|false|Two-letter US state or territory code (`CA`, `DC`, `PR`),<br>without a country prefix.<br>|
 |» » ssnLast4|body|string|false|Last 4 digits of the Social Security Number (US only).<br>Used for identity verification.<br>|
 |» » dateOfBirth|body|object|false|Date of birth.|
 |» » » day|body|string|false|Day of birth (1-31). Both single-digit ("7") and zero-padded ("07") formats are accepted.|
@@ -1136,12 +1567,9 @@ requested `capabilities`, without creating a customer record.
 Partner onboarding UIs can use this to render the collection flow
 before any customer state exists.
 
-Today this endpoint only previews the Terms of Service requirement:
-the response's `RequirementsMap` will only ever contain a `tos` key.
-Other requirement families (PII / CDD inputs) are not yet available
-through this endpoint; use `POST /v2/customers` or
-`PUT /v2/customers/{customerId}` to discover those via
-`Customer.requirements`.
+The response is a `RequirementsMap`. Each field the requested
+capabilities still need is `due`. Terms of Service versions that
+still need acceptance appear on the `tos` key.
 
 Only `customerType: individual` customers resident in or citizens
 of the US are currently supported; every other combination returns
@@ -1498,17 +1926,21 @@ This endpoint supports partial updates. Provide only the fields you wish to chan
 |» » transferStablecoin|body|object|false|Transfer stablecoin to another party.|
 |» » » requested|body|boolean|true|Whether to request this capability.|
 |» individual|body|object|false|Information about an Individual customer. Not all fields are required<br>for all customers; the requirements depend on which capabilities are<br>requested. Submit only fields that are required by the capabilities<br>that have been requested.<br>|
-|» » firstName|body|string|false|First name (given name).|
-|» » lastName|body|string|false|Last name (family name/surname).|
-|» » address|body|object|false|Primary residential address. Only US addresses are currently<br>supported. Non-US `countryCode` values are rejected with a 400.<br>|
+|» » firstName|body|string|false|First name (given name). At most 60 characters.|
+|» » lastName|body|string|false|Last name (family name/surname). At most 60 characters.|
+|» » address|body|object|false|Primary residential address. Only US addresses are currently<br>supported. Non-US `countryCode` values are rejected with a 400.<br>`line1` and `line2` are each at most 35 characters, `city` at<br>most 40, and `postCode` at most 16. Abbreviate a long street<br>as described on `CustomerAddress`.<br>|
 |» » » line1|body|string|false|Primary street address.|
 |» » » line2|body|string|false|Secondary address information.|
 |» » » city|body|string|false|City or locality.|
 |» » » state|body|string|false|State, province, or region.|
 |» » » postCode|body|string|false|Postal or ZIP code.|
 |» » » countryCode|body|string|false|ISO 3166-1 alpha-2 country code (2 characters). See https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes.|
+|» » » line1|body|object|false|Number and street. At most 35 characters. Abbreviate a long<br>street with a postal suffix (`St`, `Ave`, `Blvd`, `Rd`) and<br>drop periods so the unit number still fits.<br>|
+|» » » line2|body|object|false|Apartment, suite, or other secondary line. At most 35<br>characters. Abbreviate the same way as `line1`. Omit this<br>field when there is no second line.<br>|
+|» » » city|body|object|false|City or locality. At most 40 characters.<br>|
+|» » » postCode|body|object|false|Postal or ZIP code. At most 16 characters.<br>|
 |» » » countryCode|body|string|false|ISO 3166-1 alpha-2 country code. Only US addresses<br>are currently supported.<br>|
-|» » » state|body|string|false|Two-letter US state or territory code (`CA`, `DC`, `PR`),<br>without a country prefix.<br>|
+|» » » state|body|object|false|Two-letter US state or territory code (`CA`, `DC`, `PR`),<br>without a country prefix.<br>|
 |» » ssnLast4|body|string|false|Last 4 digits of the Social Security Number (US only).<br>Used for identity verification.<br>|
 |» » dateOfBirth|body|object|false|Date of birth.|
 |» » » day|body|string|false|Day of birth (1-31). Both single-digit ("7") and zero-padded ("07") formats are accepted.|
@@ -2145,9 +2577,14 @@ Create a new deposit destination for an account. Two types are supported:
   eligibility; pass `fiat.paymentRail` to influence partner selection.
   The returned `fiat` object contains the bank account details the
   depositor needs to send funds. For Customer-owned accounts, the Customer
-  must have the `custodyFiat` capability enabled. Requires account
-  enablement — contact your Coinbase representative for access. Fields
-  and behavior may change before general availability.
+  must have the `custodyFiat` capability enabled, plus target-specific
+  capabilities: `custodyStablecoin` and `tradeStablecoin` for a stablecoin
+  account target (plus `transferStablecoin` for a stablecoin onchain
+  address target), or the `custodyCrypto`/`tradeCrypto`/`transferCrypto`
+  equivalents for a crypto target. A fiat asset cannot be an onchain
+  target. Requires account enablement — contact your Coinbase
+  representative for access. Fields and behavior may change before general
+  availability.
 
 
 For Customer-owned accounts not authorized for the required capabilities,
@@ -5322,6 +5759,483 @@ To perform this operation, you must be authenticated by means of one of the foll
 endUserAuth, apiKeyAuth
 </aside>
 
+## List lend positions
+
+<a id="opIdlistLendPositionsWithEndUserAccount"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/embedded-wallet-api/end-users/e051beeb-7163-4527-a5b6-35e301529ff2/evm/0x742d35Cc6634C0532925a3b844Bc454e4438f44e/lend/positions \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/positions`
+
+Lists non-zero lend positions held by an end user's EVM address, which can be an externally owned account or a smart account belonging to the end user. Only positions in vaults belonging to the authenticated project are returned.
+When `vaultIds` is omitted, discovery uses vaults previously tracked for the address through a successful deposit-calldata request. Deposits or share transfers performed outside that flow do not automatically register new vaults for discovery. Supply `vaultIds` to read specific project-owned vaults.
+Positions are ordered by vault ID. `pageSize` defaults to 20 and must be between 1 and 100. Keep the address and vault filter unchanged when following `nextPageToken`. Each page fetches fresh balances. Positions and balances may change between page requests as deposits, withdrawals, or yield accrual occur.
+
+<h3 id="list-lend-positions-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|userId|path|string|true|The ID of the end user.|
+|address|path|string|true|The EVM address whose lend positions are requested. Must belong to the end user.|
+|vaultIds|query|[[VaultId](#schemavaultid)]|false|Filter positions to these project-owned vaults. Provide 1 to 100 unique, comma-separated vault IDs. Omit to use tracked discovery for the address.|
+|pageSize|query|integer|false|The number of resources to return per page.|
+|pageToken|query|string|false|The token for the next page of resources, if any.|
+|projectID|query|string|false|The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider).|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "lendPositions": [
+    {
+      "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+      "network": "base",
+      "underlyingAsset": "usdc",
+      "vaultShares": "1",
+      "assetBalance": "1.025"
+    }
+  ],
+  "nextPageToken": "MTpkY2Y0M2U4MzI5OTM2NTNiOTE1ZWUxZDUzYjY3YjI1MTVjODFiNWE3Yzg1OGI5ZWQyZTZjZmIxNDM3NjEzZjBjOjAxOWY1ZjEwLTA5NmEtN2EyMy04NmRmLWY0Nzk2NTBkODEzZg=="
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Page size must be between 1 and 100."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Vault not found."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+> 504 Response
+
+```json
+{
+  "errorType": "timed_out",
+  "errorMessage": "The request timed out because the server did not respond in time."
+}
+```
+
+<h3 id="list-lend-positions-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully listed lend positions.|Inline|
+|400|Bad Request|Invalid address, vault filter, page size, or page token.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|The end user, account, or an explicitly requested vault was not found in the authenticated project.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
+|504|Gateway Timeout|The request timed out.|[Error](#schemaerror)|
+
+<h3 id="list-lend-positions-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|lendPositions|[[LendPosition](#schemalendposition)]|true|none|The lend positions on this page. Empty when no matching positions remain.|
+|nextPageToken|string|false|none|The token for the next page of items, if any.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+endUserAuth
+</aside>
+
+## Deposit into a vault
+
+<a id="opIddepositToVaultWithEndUserAccount"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/embedded-wallet-api/end-users/e051beeb-7163-4527-a5b6-35e301529ff2/evm/0x742d35Cc6634C0532925a3b844Bc454e4438f44e/lend/deposit \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -H 'X-Wallet-Auth: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyMywicm9sZSI6ImFkbWluIiwiZXhwIjoxNzAxOTgwMDAwfQ.HWvMTKmCCTxHaxjvZyLaC6UQ6TV3ErTDWBf7zmdH0Lw' \
+  -d '{
+    "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+    "amount": "25.50",
+    "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+  }'
+```
+
+`POST /v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/deposit`
+
+Deposits the vault's underlying asset (e.g. USDC) from an end user's EVM account into a vault. The end user signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction.
+The transaction hash is returned in the response.
+For deposits from EVM Smart Accounts, use `depositToVaultWithEndUserEvmSmartAccount` instead.
+The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset.
+
+> Body parameter
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+<h3 id="deposit-into-a-vault-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|X-Wallet-Auth|header|string|true|A JWT signed using your Wallet Secret, encoded in base64. Refer to the<br>[Generate Wallet Token](https://docs.cdp.coinbase.com/api-reference/v2/authentication#2-generate-wallet-token)<br>section of our Authentication docs for more details on how to generate your Wallet Token.<br>|
+|userId|path|string|true|The ID of the end user.|
+|address|path|object|true|The 0x-prefixed address of the EVM account to deposit from.|
+|projectID|query|string|false|The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider).|
+|body|body|[EoaVaultDepositRequest](#schemaeoavaultdepositrequest)|true|none|
+|» vaultId|body|[VaultId](#schemavaultid)|false|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|» amount|body|[VaultDepositAmount](#schemavaultdepositamount)|false|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|» receiver|body|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+|» walletSecretId|body|string|false|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+|» maxSlippageBps|body|[VaultDepositMaxSlippageBps](#schemavaultdepositmaxslippagebps)|false|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Invalid amount format. Amount must be a valid decimal string."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 402 Response
+
+```json
+{
+  "errorType": "payment_method_required",
+  "errorMessage": "A valid payment method is required to complete this operation. Please add a payment method to your account at https://portal.cdp.coinbase.com."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Vault not found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "errorType": "operation_in_progress",
+  "errorMessage": "A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+<h3 id="deposit-into-a-vault-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully broadcast the deposit.|[EoaVaultDepositResponse](#schemaeoavaultdepositresponse)|
+|400|Bad Request|Invalid request.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|402|Payment Required|A payment method is required to complete this operation.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|Not found.|[Error](#schemaerror)|
+|409|Conflict|Conflict. A deposit or another lend operation for this account and vault is already in progress.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+endUserAuth
+</aside>
+
+## Withdraw from a vault
+
+<a id="opIdwithdrawFromVaultWithEndUserAccount"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/embedded-wallet-api/end-users/e051beeb-7163-4527-a5b6-35e301529ff2/evm/0x742d35Cc6634C0532925a3b844Bc454e4438f44e/lend/withdraw \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -H 'X-Wallet-Auth: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyMywicm9sZSI6ImFkbWluIiwiZXhwIjoxNzAxOTgwMDAwfQ.HWvMTKmCCTxHaxjvZyLaC6UQ6TV3ErTDWBf7zmdH0Lw' \
+  -d '{
+    "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+    "amount": "25.50",
+    "maxSlippageBps": 100,
+    "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+  }'
+```
+
+`POST /v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/withdraw`
+
+Withdraws the vault's underlying asset (e.g. USDC) from an end user's EVM account's position in a vault. The end user signs an EIP-2612 permit over their vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction.
+The transaction hash is returned in the response.
+For withdrawals from EVM Smart Accounts, use `withdrawFromVaultWithEndUserEvmSmartAccount` instead.
+Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution.
+
+> Body parameter
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "maxSlippageBps": 100,
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+<h3 id="withdraw-from-a-vault-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|X-Wallet-Auth|header|string|true|A JWT signed using your Wallet Secret, encoded in base64. Refer to the<br>[Generate Wallet Token](https://docs.cdp.coinbase.com/api-reference/v2/authentication#2-generate-wallet-token)<br>section of our Authentication docs for more details on how to generate your Wallet Token.<br>|
+|userId|path|string|true|The ID of the end user.|
+|address|path|object|true|The 0x-prefixed address of the EVM account to withdraw from.|
+|projectID|query|string|false|The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider).|
+|body|body|[EoaVaultWithdrawRequest](#schemaeoavaultwithdrawrequest)|true|none|
+|» vaultId|body|[VaultId](#schemavaultid)|true|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|» amount|body|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|» withdrawAll|body|[VaultWithdrawAll](#schemavaultwithdrawall)|false|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|» receiver|body|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|» maxSlippageBps|body|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+|» walletSecretId|body|string|false|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Invalid amount format. Amount must be a valid decimal string."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 402 Response
+
+```json
+{
+  "errorType": "payment_method_required",
+  "errorMessage": "A valid payment method is required to complete this operation. Please add a payment method to your account at https://portal.cdp.coinbase.com."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Vault not found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "errorType": "operation_in_progress",
+  "errorMessage": "A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+<h3 id="withdraw-from-a-vault-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully broadcast the withdrawal.|[EoaVaultWithdrawResponse](#schemaeoavaultwithdrawresponse)|
+|400|Bad Request|Invalid request.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|402|Payment Required|A payment method is required to complete this operation.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|Not found.|[Error](#schemaerror)|
+|409|Conflict|Conflict. A withdrawal or another lend operation for this account and vault is already in progress.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+endUserAuth
+</aside>
+
 ## Sign EIP-191 message via end user EVM account
 
 <a id="opIdsignEvmMessageWithEndUserAccount"></a>
@@ -7908,6 +8822,344 @@ A user operation is broadcast to close the position onchain. Poll `getUserOperat
 |402|Payment Required|A payment method is required to complete this operation.|[Error](#schemaerror)|
 |404|Not Found|Not found.|[Error](#schemaerror)|
 |409|Conflict|Conflict. A borrow position operation for this account and product is already in progress.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+endUserAuth
+</aside>
+
+## Deposit into a vault from a Smart Account
+
+<a id="opIddepositToVaultWithEndUserEvmSmartAccount"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/embedded-wallet-api/end-users/e051beeb-7163-4527-a5b6-35e301529ff2/evm/smart-accounts/0x742d35Cc6634C0532925a3b844Bc454e4438f44e/lend/deposit \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -H 'X-Wallet-Auth: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyMywicm9sZSI6ImFkbWluIiwiZXhwIjoxNzAxOTgwMDAwfQ.HWvMTKmCCTxHaxjvZyLaC6UQ6TV3ErTDWBf7zmdH0Lw' \
+  -d '{
+    "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+    "amount": "25.50",
+    "useCdpPaymaster": true,
+    "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+  }'
+```
+
+`POST /v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/deposit`
+
+Deposits the vault's underlying asset (e.g. USDC) from an end user's EVM Smart Account into a vault. The token approval and deposit are batched into a single user operation, whose hash is returned in `userOpHash`.
+Because the approval and deposit execute atomically in a single user operation, no share-price guard is required.
+Poll `getUserOperationWithEndUserAccount` until the user operation reaches a terminal status.
+For deposits from EOA accounts, use `depositToVaultWithEndUserAccount` instead.
+The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset.
+
+> Body parameter
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "useCdpPaymaster": true,
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+<h3 id="deposit-into-a-vault-from-a-smart-account-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|X-Wallet-Auth|header|string|true|A JWT signed using your Wallet Secret, encoded in base64. Refer to the<br>[Generate Wallet Token](https://docs.cdp.coinbase.com/api-reference/v2/authentication#2-generate-wallet-token)<br>section of our Authentication docs for more details on how to generate your Wallet Token.<br>|
+|userId|path|string|true|The ID of the end user.|
+|address|path|object|true|The 0x-prefixed address of the EVM Smart Account to deposit from.|
+|projectID|query|string|false|The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider).|
+|body|body|[SmartAccountVaultDepositRequest](#schemasmartaccountvaultdepositrequest)|true|none|
+|» vaultId|body|[VaultId](#schemavaultid)|false|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|» amount|body|[VaultDepositAmount](#schemavaultdepositamount)|false|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|» receiver|body|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+|» walletSecretId|body|string|false|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+|» useCdpPaymaster|body|[VaultDepositUseCdpPaymaster](#schemavaultdepositusecdppaymaster)|false|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
+|» paymasterUrl|body|[VaultDepositPaymasterUrl](#schemavaultdepositpaymasterurl)|false|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
+|» paymasterContext|body|[PaymasterContext](#schemapaymastercontext)|false|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Invalid amount format. Amount must be a valid decimal string."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 402 Response
+
+```json
+{
+  "errorType": "payment_method_required",
+  "errorMessage": "A valid payment method is required to complete this operation. Please add a payment method to your account at https://portal.cdp.coinbase.com."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Vault not found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "errorType": "operation_in_progress",
+  "errorMessage": "A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+<h3 id="deposit-into-a-vault-from-a-smart-account-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully broadcast the deposit user operation. Poll `getUserOperationWithEndUserAccount` for its status.|[SmartAccountVaultDepositResponse](#schemasmartaccountvaultdepositresponse)|
+|400|Bad Request|Invalid request.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|402|Payment Required|A payment method is required to complete this operation.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|Not found.|[Error](#schemaerror)|
+|409|Conflict|Conflict. A deposit or another lend operation for this account and vault is already in progress.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+endUserAuth
+</aside>
+
+## Withdraw from a vault from a Smart Account
+
+<a id="opIdwithdrawFromVaultWithEndUserEvmSmartAccount"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/embedded-wallet-api/end-users/e051beeb-7163-4527-a5b6-35e301529ff2/evm/smart-accounts/0x742d35Cc6634C0532925a3b844Bc454e4438f44e/lend/withdraw \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -H 'X-Wallet-Auth: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyMywicm9sZSI6ImFkbWluIiwiZXhwIjoxNzAxOTgwMDAwfQ.HWvMTKmCCTxHaxjvZyLaC6UQ6TV3ErTDWBf7zmdH0Lw' \
+  -d '{
+    "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+    "amount": "25.50",
+    "useCdpPaymaster": true,
+    "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+  }'
+```
+
+`POST /v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/withdraw`
+
+Withdraws the vault's underlying asset (e.g. USDC) from an end user's EVM Smart Account's position in a vault. The share approval and withdrawal are batched into a single user operation, whose hash is returned in `userOpHash`.
+The withdrawal reverts if the vault's share price moves beyond `maxSlippageBps` before the user operation is included onchain.
+Poll `getUserOperationWithEndUserAccount` until the user operation reaches a terminal status.
+For withdrawals from EOA accounts, use `withdrawFromVaultWithEndUserAccount` instead.
+Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution.
+
+> Body parameter
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "useCdpPaymaster": true,
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+<h3 id="withdraw-from-a-vault-from-a-smart-account-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|X-Wallet-Auth|header|string|true|A JWT signed using your Wallet Secret, encoded in base64. Refer to the<br>[Generate Wallet Token](https://docs.cdp.coinbase.com/api-reference/v2/authentication#2-generate-wallet-token)<br>section of our Authentication docs for more details on how to generate your Wallet Token.<br>|
+|userId|path|string|true|The ID of the end user.|
+|address|path|object|true|The 0x-prefixed address of the EVM Smart Account to withdraw from.|
+|projectID|query|string|false|The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider).|
+|body|body|[SmartAccountVaultWithdrawRequest](#schemasmartaccountvaultwithdrawrequest)|true|none|
+|» vaultId|body|[VaultId](#schemavaultid)|true|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|» amount|body|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|» withdrawAll|body|[VaultWithdrawAll](#schemavaultwithdrawall)|false|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|» receiver|body|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|» maxSlippageBps|body|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+|» walletSecretId|body|string|false|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+|» useCdpPaymaster|body|[VaultWithdrawUseCdpPaymaster](#schemavaultwithdrawusecdppaymaster)|false|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
+|» paymasterUrl|body|[VaultWithdrawPaymasterUrl](#schemavaultwithdrawpaymasterurl)|false|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
+|» paymasterContext|body|[PaymasterContext](#schemapaymastercontext)|false|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Invalid amount format. Amount must be a valid decimal string."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 402 Response
+
+```json
+{
+  "errorType": "payment_method_required",
+  "errorMessage": "A valid payment method is required to complete this operation. Please add a payment method to your account at https://portal.cdp.coinbase.com."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Vault not found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "errorType": "operation_in_progress",
+  "errorMessage": "A lend operation for this account and vault is already in progress. In-progress operations typically complete in under 30 seconds. Please wait for it to complete before retrying."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+<h3 id="withdraw-from-a-vault-from-a-smart-account-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully broadcast the withdrawal user operation. Poll `getUserOperationWithEndUserAccount` for its status.|[SmartAccountVaultWithdrawResponse](#schemasmartaccountvaultwithdrawresponse)|
+|400|Bad Request|Invalid request.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|402|Payment Required|A payment method is required to complete this operation.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|Not found.|[Error](#schemaerror)|
+|409|Conflict|Conflict. A withdrawal or another lend operation for this account and vault is already in progress.|[Error](#schemaerror)|
 |500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
 |502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
 |503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
@@ -13834,153 +15086,7 @@ apiKeyAuth
 
 <h1 id="coinbase-developer-platform-apis-lend">Lend</h1>
 
-The Lend APIs enable you to deploy and manage vaults on top of existing catalog vaults, such as Morpho's Steakhouse USDC vault.
-
-## List lend positions
-
-<a id="opIdlistLendPositions"></a>
-
-> Code samples
-
-```bash
-curl 'https://api.cdp.coinbase.com/platform/v2/lend/positions?address=0x742d35Cc6634C0532925a3b844Bc454e4438f44e' \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
-```
-
-`GET /v2/lend/positions`
-
-Lists non-zero lend positions for an EVM account or EVM Smart Account in the project. Each position reports the account's vault share balance and its current value in the vault's underlying asset.
-When `vaultIds` is omitted, only vaults where the address received shares through a Lend deposit are listed. Shares received any other way are not discovered, including transfers, deposits made outside the Lend deposit APIs, and fee shares CDP distributes to a vault's fee recipient, so an empty list does not mean the address holds no shares. Supply `vaultIds` to read specific project-owned vaults.
-Positions are ordered by vault ID. `pageSize` defaults to 20 and must be between 1 and 100. Keep the address and vault filter unchanged when following `nextPageToken`. Each page fetches fresh balances, so positions and balances may change between page requests as deposits, withdrawals, or yield accrual occur.
-
-<h3 id="list-lend-positions-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|address|query|string|true|The 0x-prefixed address of the EVM account or EVM Smart Account to list lend positions for.|
-|vaultIds|query|[[VaultId](#schemavaultid)]|false|Filter positions to these project-owned vaults. Provide 1 to 100 unique, comma-separated vault IDs. Omit to list positions in the vaults discovered for the address.|
-|pageSize|query|integer|false|The number of resources to return per page.|
-|pageToken|query|string|false|The token for the next page of resources, if any.|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "lendPositions": [
-    {
-      "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-      "network": "base",
-      "underlyingAsset": "usdc",
-      "vaultShares": "1",
-      "assetBalance": "1.025"
-    }
-  ],
-  "nextPageToken": "MTpkY2Y0M2U4MzI5OTM2NTNiOTE1ZWUxZDUzYjY3YjI1MTVjODFiNWE3Yzg1OGI5ZWQyZTZjZmIxNDM3NjEzZjBjOjAxOWY1ZjEwLTA5NmEtN2EyMy04NmRmLWY0Nzk2NTBkODEzZg=="
-}
-```
-
-> 400 Response
-
-```json
-{
-  "errorType": "invalid_request",
-  "errorMessage": "Page size must be between 1 and 100."
-}
-```
-
-> 401 Response
-
-```json
-{
-  "errorType": "unauthorized",
-  "errorMessage": "The request is not properly authenticated."
-}
-```
-
-> 403 Response
-
-```json
-{
-  "errorType": "forbidden",
-  "errorMessage": "User forbidden from performing the action."
-}
-```
-
-> 404 Response
-
-```json
-{
-  "errorType": "not_found",
-  "errorMessage": "Vault not found."
-}
-```
-
-> 500 Response
-
-```json
-{
-  "errorType": "internal_server_error",
-  "errorMessage": "An internal server error occurred. Please try again later."
-}
-```
-
-> 502 Response
-
-```json
-{
-  "errorType": "bad_gateway",
-  "errorMessage": "Bad gateway. Please try again later."
-}
-```
-
-> 503 Response
-
-```json
-{
-  "errorType": "service_unavailable",
-  "errorMessage": "Service unavailable. Please try again later."
-}
-```
-
-> 504 Response
-
-```json
-{
-  "errorType": "timed_out",
-  "errorMessage": "The request timed out because the server did not respond in time."
-}
-```
-
-<h3 id="list-lend-positions-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Successfully listed lend positions.|Inline|
-|400|Bad Request|Invalid address, vault filter, page size, or page token.|[Error](#schemaerror)|
-|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
-|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
-|404|Not Found|The address or an explicitly requested vault was not found in the authenticated project.|[Error](#schemaerror)|
-|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
-|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
-|504|Gateway Timeout|The request timed out.|[Error](#schemaerror)|
-
-<h3 id="list-lend-positions-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|lendPositions|[[LendPosition](#schemalendposition)]|true|none|The lend positions on this page. Empty when no matching positions remain.|
-|nextPageToken|string|false|none|The token for the next page of items, if any.|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-apiKeyAuth
-</aside>
+Lend APIs let your end users earn yield through vaults you deploy in the CDP Portal on top of a catalog vault, such as Morpho's Steakhouse USDC vault. End users deposit into and withdraw from your vaults with their embedded wallets, and can list their own lend positions. You earn a performance fee on the yield generated by all deposits in each vault, and can redeem your fees through the API.
 
 ## List vaults
 
@@ -14023,7 +15129,7 @@ Lists the vaults created by the project. Use `pageSize` and `pageToken` to page 
       "status": "active",
       "createdAt": "2026-09-15T15:39:37Z",
       "metrics": {
-        "apyBps": 500,
+        "apyBps": 590,
         "apyUpdatedAt": "2026-09-22T00:00:00Z",
         "tvl": "1000",
         "tvlUpdatedAt": "2026-09-22T00:00:00Z"
@@ -14132,7 +15238,7 @@ Retrieves a vault created by the project, including its current metrics such as 
   "status": "active",
   "createdAt": "2026-09-15T15:39:37Z",
   "metrics": {
-    "apyBps": 500,
+    "apyBps": 590,
     "apyUpdatedAt": "2026-09-22T00:00:00Z",
     "tvl": "1000",
     "tvlUpdatedAt": "2026-09-22T00:00:00Z"
@@ -14185,6 +15291,152 @@ Retrieves a vault created by the project, including its current metrics such as 
 |404|Not Found|Not found. The vault does not exist or belongs to a different project.|[Error](#schemaerror)|
 |500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
 |503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## List lend positions
+
+<a id="opIdlistLendPositions"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.cdp.coinbase.com/platform/v2/lend/positions?address=0x742d35Cc6634C0532925a3b844Bc454e4438f44e' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/lend/positions`
+
+Lists non-zero lend positions for an EVM account or EVM Smart Account in the project. Each position reports the account's vault share balance and its current value in the vault's underlying asset.
+When `vaultIds` is omitted, only vaults where the address received shares through a Lend deposit are listed. Shares received any other way are not discovered, including transfers, deposits made outside the Lend deposit APIs, and fee shares CDP distributes to a vault's fee recipient, so an empty list does not mean the address holds no shares. Supply `vaultIds` to read specific project-owned vaults.
+Positions are ordered by vault ID. `pageSize` defaults to 20 and must be between 1 and 100. Keep the address and vault filter unchanged when following `nextPageToken`. Each page fetches fresh balances, so positions and balances may change between page requests as deposits, withdrawals, or yield accrual occur.
+
+<h3 id="list-lend-positions-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|address|query|string|true|The 0x-prefixed address of the EVM account or EVM Smart Account to list lend positions for.|
+|vaultIds|query|[[VaultId](#schemavaultid)]|false|Filter positions to these project-owned vaults. Provide 1 to 100 unique, comma-separated vault IDs. Omit to list positions in the vaults discovered for the address.|
+|pageSize|query|integer|false|The number of resources to return per page.|
+|pageToken|query|string|false|The token for the next page of resources, if any.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "lendPositions": [
+    {
+      "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+      "network": "base",
+      "underlyingAsset": "usdc",
+      "vaultShares": "1",
+      "assetBalance": "1.025"
+    }
+  ],
+  "nextPageToken": "MTpkY2Y0M2U4MzI5OTM2NTNiOTE1ZWUxZDUzYjY3YjI1MTVjODFiNWE3Yzg1OGI5ZWQyZTZjZmIxNDM3NjEzZjBjOjAxOWY1ZjEwLTA5NmEtN2EyMy04NmRmLWY0Nzk2NTBkODEzZg=="
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "Page size must be between 1 and 100."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errorType": "forbidden",
+  "errorMessage": "User forbidden from performing the action."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Vault not found."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errorType": "bad_gateway",
+  "errorMessage": "Bad gateway. Please try again later."
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorType": "service_unavailable",
+  "errorMessage": "Service unavailable. Please try again later."
+}
+```
+
+> 504 Response
+
+```json
+{
+  "errorType": "timed_out",
+  "errorMessage": "The request timed out because the server did not respond in time."
+}
+```
+
+<h3 id="list-lend-positions-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully listed lend positions.|Inline|
+|400|Bad Request|Invalid address, vault filter, page size, or page token.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|403|Forbidden|User forbidden from performing the action.|[Error](#schemaerror)|
+|404|Not Found|The address or an explicitly requested vault was not found in the authenticated project.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+|502|Bad Gateway|Bad gateway.|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable.|[Error](#schemaerror)|
+|504|Gateway Timeout|The request timed out.|[Error](#schemaerror)|
+
+<h3 id="list-lend-positions-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|lendPositions|[[LendPosition](#schemalendposition)]|true|none|The lend positions on this page. Empty when no matching positions remain.|
+|nextPageToken|string|false|none|The token for the next page of items, if any.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14572,8 +15824,8 @@ The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |address|path|string|true|The 0x-prefixed address of the EVM account to deposit from.|
 |body|body|[DepositToVaultWithEvmAccountRequest](#schemadeposittovaultwithevmaccountrequest)|true|none|
-|» vaultId|body|[VaultId](#schemavaultid)|true|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|» amount|body|[VaultDepositAmount](#schemavaultdepositamount)|true|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|» vaultId|body|[VaultId](#schemavaultid)|false|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|» amount|body|[VaultDepositAmount](#schemavaultdepositamount)|false|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
 |» receiver|body|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
 |» maxSlippageBps|body|[VaultDepositMaxSlippageBps](#schemavaultdepositmaxslippagebps)|false|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.|
 
@@ -14742,8 +15994,8 @@ The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |address|path|string|true|The 0x-prefixed address of the EVM Smart Account to deposit from.|
 |body|body|[DepositToVaultWithEvmSmartAccountRequest](#schemadeposittovaultwithevmsmartaccountrequest)|true|none|
-|» vaultId|body|[VaultId](#schemavaultid)|true|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|» amount|body|[VaultDepositAmount](#schemavaultdepositamount)|true|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|» vaultId|body|[VaultId](#schemavaultid)|false|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|» amount|body|[VaultDepositAmount](#schemavaultdepositamount)|false|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
 |» receiver|body|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
 |» useCdpPaymaster|body|[VaultDepositUseCdpPaymaster](#schemavaultdepositusecdppaymaster)|false|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
 |» paymasterUrl|body|[VaultDepositPaymasterUrl](#schemavaultdepositpaymasterurl)|false|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
@@ -17898,6 +19150,7 @@ Returns a single-use URL for an Onramp session. This API provides flexible  func
 |» paymentMethod|CARD|
 |» paymentMethod|ACH|
 |» paymentMethod|APPLE_PAY|
+|» paymentMethod|GOOGLE_PAY|
 |» paymentMethod|PAYPAL|
 |» paymentMethod|FIAT_WALLET|
 |» paymentMethod|CRYPTO_WALLET|
@@ -18386,6 +19639,7 @@ Pass the challenge to the mobile app. The app signs it using platform attestatio
 |» paymentMethod|CARD|
 |» paymentMethod|ACH|
 |» paymentMethod|APPLE_PAY|
+|» paymentMethod|GOOGLE_PAY|
 |» paymentMethod|PAYPAL|
 |» paymentMethod|FIAT_WALLET|
 |» paymentMethod|CRYPTO_WALLET|
@@ -19787,6 +21041,8 @@ Provide one or more payer wallet addresses as query parameters. Each option spec
 This is a stateless read operation — the session is not modified.
 
 If a requested address has no eligible authorization options (e.g. insufficient funds), it appears in `ineligibleAddresses` with a `code` and `message` instead of being absent from `options`. When an address is ineligible because of `insufficient_funds`, its `fundsRequired` array lists, per enabled (network, asset) combination, the current balance and required balance the payer needs to become eligible.
+
+Only the preferred funding route for each asset is quoted. When an address holds enough funds but that route cannot be quoted, for example because the quote rejected the amount, the address appears with `code: option_unavailable` and no `fundsRequired`. A same-network route on the settlement network does not need a cross-chain quote, so it stays available when the quote provider is unavailable.
 
 <h3 id="get-wallet-authorization-options-parameters">Parameters</h3>
 
@@ -21755,9 +23011,10 @@ If `amount` is omitted, the full remaining refundable amount is refunded. Multip
 |paymentSessionId|path|[PaymentSessionId](#schemapaymentsessionid)|true|The unique identifier of the payment session.|
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |body|body|[CreateRefundRequest](#schemacreaterefundrequest)|false|none|
-|» source|body|object|true|The source from which to fund the refund. Can be a CDP account or an onchain address.|
+|» source|body|object|true|The source from which to fund the refund. Can be a CDP account, an onchain address, or a Coinbase retail account.|
 |» » *oneOf*|body|[transfers_Account](#schematransfers_account)|false|The Account specific details for the transfer.|
 |» » *oneOf*|body|[RefundWallet](#schemarefundwallet)|false|An onchain address from which funds are pulled to fund the refund. Network and asset are inferred from the payment session.|
+|» » *oneOf*|body|[RefundCoinbase](#schemarefundcoinbase)|false|The merchant's Coinbase retail account the refund is paid from, identified by `coinbaseUserId`.|
 |» amount|body|string|false|A decimal representation of the amount to refund, denominated in the session's `asset`. If omitted, the full remaining refundable amount is refunded.|
 |» reason|body|string|false|The reason for the refund.|
 |» metadata|body|[Metadata](#schemametadata)|false|Optional metadata as key-value pairs. Use this to store additional structured information on a resource, such as customer IDs, order references, or any application-specific data. Up to 10 key/value pairs may be provided. Keys and values are both strings. Keys must be ≤ 40 characters; values must be ≤ 500 characters.|
@@ -22358,21 +23615,24 @@ curl https://api.cdp.coinbase.com/platform/v2/policy-engine/policies \
 
 `GET /v2/policy-engine/policies`
 
-Lists the policies belonging to the developer's CDP Project. Use the `scope` parameter to filter the policies by scope.
+Lists the project's policies by default, or the entity's policies when `groupType=entity`. Use the `scope` parameter to filter the policies by scope.
 The response is paginated, and by default, returns 20 policies per page.
 
 <h3 id="list-policies-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |pageSize|query|integer|false|The number of resources to return per page.|
 |pageToken|query|string|false|The token for the next page of resources, if any.|
-|scope|query|string|false|The scope of the policies to return. If `project`, the response will include exactly one policy, which is the project-level policy. If `account`, the response will include all account-level policies for the developer's CDP Project.|
+|scope|query|string|false|The scope of the policies to return for the group selected by `groupType`. If `project`, the response will include exactly one policy, which is that group's project-level policy. If `account`, the response will include all account-level policies of that group.|
 
 #### Enumerated Values
 
 |Parameter|Value|
 |---|---|
+|groupType|project|
+|groupType|entity|
 |scope|project|
 |scope|account|
 
@@ -22585,6 +23845,7 @@ Create a policy that can be used to govern the behavior of accounts.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |body|body|object|true|none|
 |» scope|body|string|true|The scope of the policy.|
@@ -22595,6 +23856,8 @@ Create a policy that can be used to govern the behavior of accounts.
 
 |Parameter|Value|
 |---|---|
+|groupType|project|
+|groupType|entity|
 |» scope|project|
 |» scope|account|
 
@@ -22760,6 +24023,7 @@ A policy rejection returns `200` with `action: reject`; this endpoint never retu
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |body|body|[SimulatePoliciesRequest](#schemasimulatepoliciesrequest)|true|none|
 |» *oneOf*|body|[SignEvmTransactionSimulationInput](#schemasignevmtransactionsimulationinput)|false|none|
 |» *oneOf*|body|[SendEvmTransactionSimulationInput](#schemasendevmtransactionsimulationinput)|false|none|
@@ -22783,6 +24047,13 @@ A policy rejection returns `200` with `action: reject`; this endpoint never retu
 |» *oneOf*|body|[SendEndUserEvmAssetSimulationInput](#schemasendenduserevmassetsimulationinput)|false|none|
 |» *oneOf*|body|[SendEndUserSolAssetSimulationInput](#schemasendendusersolassetsimulationinput)|false|none|
 |» *oneOf*|body|[CreateEndUserEvmSwapSimulationInput](#schemacreateenduserevmswapsimulationinput)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|groupType|project|
+|groupType|entity|
 
 > Example responses
 
@@ -22960,7 +24231,15 @@ Get a policy by its ID.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |policyId|path|string|true|The ID of the policy to get.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|groupType|project|
+|groupType|entity|
 
 > Example responses
 
@@ -23165,11 +24444,19 @@ Updates a policy by its ID. This will have the effect of applying the updated po
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |policyId|path|string|true|The ID of the policy to update.|
 |body|body|object|true|none|
 |» description|body|string|false|An optional human-readable description for the policy.<br>Policy descriptions can consist of alphanumeric characters, spaces, commas, and periods, and be 50 characters or less.|
 |» rules|body|[PolicyRules](#schemapolicyrules)|true|A list of rules that comprise the policy. Each policy is limited to 100 rules and a total serialized size of 8 MiB.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|groupType|project|
+|groupType|entity|
 
 > Example responses
 
@@ -23324,8 +24611,16 @@ Delete a policy by its ID. This will have the effect of removing the policy from
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |policyId|path|string|true|The ID of the policy to delete.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|groupType|project|
+|groupType|entity|
 
 > Example responses
 
@@ -23443,10 +24738,18 @@ Pause a policy so it is skipped during evaluation as if it were not attached. Th
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |policyId|path|string|true|The ID of the policy to pause.|
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |body|body|[PausePolicyRequest](#schemapausepolicyrequest)|false|none|
 |» resumeAt|body|string(date-time)|false|Optional future time at which the policy resumes automatically, at most 30 days from the request. If omitted, the policy stays paused until resumed.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|groupType|project|
+|groupType|entity|
 
 > Example responses
 
@@ -23570,8 +24873,16 @@ Resume a paused policy so its existing ID, scope, and rules are immediately enfo
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|groupType|query|[PolicyGroupType](#schemapolicygrouptype)|false|Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project.|
 |policyId|path|string|true|The ID of the policy to resume.|
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|groupType|project|
+|groupType|entity|
 
 > Example responses
 
@@ -25875,7 +27186,7 @@ Subscribers receive `acceptance.top_up_link.created` when the link is created an
 > Code samples
 
 ```bash
-curl https://api.cdp.coinbase.com/platform/v2/top-up-links \
+curl https://api.cdp.coinbase.com/platform/v2/acceptance/top-up-links \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -25891,7 +27202,7 @@ curl https://api.cdp.coinbase.com/platform/v2/top-up-links \
   }'
 ```
 
-`POST /v2/top-up-links`
+`POST /v2/acceptance/top-up-links`
 
 Creates a Top-Up Link: a shareable hosted URL that lets a payer add funds to their balance. The resource is immutable once created. The link expires 24 hours after creation and funds a single purchase: once a purchase succeeds, the link is spent and cannot be used again. A purchase that fails does not consume the link, so the payer can retry until it expires. A link is not bound to a specific payer.
 
@@ -26182,8 +27493,6 @@ Supported asset symbols include `usdc`, `eurc`, `usd`, and `eur`.
         "network": "base",
         "asset": "usdc"
       },
-      "amount": "100.00",
-      "asset": "usd",
       "sourceAmount": "103.50",
       "sourceAsset": "usd",
       "targetAmount": "100.00",
@@ -26224,8 +27533,6 @@ Supported asset symbols include `usdc`, `eurc`, `usd`, and `eur`.
         "accountId": "account_bf3948c1-ab57-5af8-cde3-ddd33e046225",
         "asset": "eur"
       },
-      "amount": "100.00",
-      "asset": "usdc",
       "sourceAmount": "100.00",
       "sourceAsset": "usdc",
       "targetAmount": "85.02",
@@ -26341,10 +27648,13 @@ curl https://api.cdp.coinbase.com/platform/v2/transfers \
           "postCode": "94105",
           "countryCode": "US"
         },
-        "financialInstitution": "PayPal, Inc.",
-        "virtualAssetServiceProvider": {
-          "identifier": "5493001KJTIIGC8Y1R17",
+        "accountNumber": "123456789",
+        "financialServiceProvider": {
           "name": "Fidelity Digital Asset Services, LLC",
+          "identifier": {
+            "type": "lei",
+            "value": "5493001KJTIIGC8Y1R17"
+          },
           "address": {
             "line1": "123 Market St",
             "line2": "Suite 400",
@@ -26369,7 +27679,14 @@ curl https://api.cdp.coinbase.com/platform/v2/transfers \
           "postCode": "75001",
           "countryCode": "FR"
         },
-        "walletType": "custodial"
+        "walletType": "custodial",
+        "financialServiceProvider": {
+          "name": "Example Beneficiary VASP",
+          "identifier": {
+            "type": "registry_id",
+            "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+          }
+        }
       }
     }
   }'
@@ -26379,7 +27696,7 @@ curl https://api.cdp.coinbase.com/platform/v2/transfers \
 
 Create a new transfer to move funds from a source to a target.
 All transfers first transition to `quoted`. If `execute: false`, the transfer stays quoted until you call `/v2/transfers/{transferId}/execute`.
-If `execute: true`, quoted status emits momentarily before the transfer moves to `processing`, where execution proceeds. Subscribe to the transfers webhook to  follow progress in real time instead of polling.
+If `execute: true`, quoted status emits momentarily before the transfer moves to `processing`, where execution proceeds. Subscribe to the transfers webhook to follow progress in real time instead of polling.
 
 > Body parameter
 
@@ -26416,10 +27733,13 @@ If `execute: true`, quoted status emits momentarily before the transfer moves to
         "postCode": "94105",
         "countryCode": "US"
       },
-      "financialInstitution": "PayPal, Inc.",
-      "virtualAssetServiceProvider": {
-        "identifier": "5493001KJTIIGC8Y1R17",
+      "accountNumber": "123456789",
+      "financialServiceProvider": {
         "name": "Fidelity Digital Asset Services, LLC",
+        "identifier": {
+          "type": "lei",
+          "value": "5493001KJTIIGC8Y1R17"
+        },
         "address": {
           "line1": "123 Market St",
           "line2": "Suite 400",
@@ -26444,7 +27764,14 @@ If `execute: true`, quoted status emits momentarily before the transfer moves to
         "postCode": "75001",
         "countryCode": "FR"
       },
-      "walletType": "custodial"
+      "walletType": "custodial",
+      "financialServiceProvider": {
+        "name": "Example Beneficiary VASP",
+        "identifier": {
+          "type": "registry_id",
+          "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+        }
+      }
     }
   }
 }
@@ -26459,14 +27786,14 @@ If `execute: true`, quoted status emits momentarily before the transfer moves to
 |» source|body|[CreateTransferSource](#schemacreatetransfersource)|true|The source of the transfer.|
 |» target|body|[TransferTarget](#schematransfertarget)|true|The target of the transfer.|
 |» amount|body|object|true|The amount of the transfer, as a decimal string in standard unit denomination of the asset specified by `asset` (e.g., "100.00" for 100 USD, "0.05" for 0.05 ETH).|
-|» asset|body|object|true|The symbol of the asset for the amount. This must be one of the assets of the source or target.|
+|» asset|body|object|true|The symbol of the asset for the amount. It must match the asset of the source when `amountType` is `source` (the default), or the asset of the target when `amountType` is `target`.|
 |» amountType|body|string|false|Specifies whether the given amount is to be received by the target or taken from the source.<br><br>- `target`: The transfer `target` receives the exact value specified in `amount`. Fees are added to the amount taken from the transfer `source`.<br>- `source`: The transfer `target` receives the value specified in `amount`, minus any fees.<br>|
 |» validateOnly|body|boolean|false|If true, validates the transfer without initiating it.  If the request is valid, a 2xx will be returned. If the request is invalid, a 4xx error will be returned. The response will include an errorType, for e.g. invalid_target if the specified target cannot receive funds.|
 |» execute|body|boolean|true|Whether to immediately execute the transfer. If false, the transfer will be created in quoted status and must be executed manually via the /execute endpoint.|
 |» metadata|body|[Metadata](#schemametadata)|false|Optional metadata as key-value pairs. Use this to store additional structured information on a resource, such as customer IDs, order references, or any application-specific data. Up to 10 key/value pairs may be provided. Keys and values are both strings. Keys must be ≤ 40 characters; values must be ≤ 500 characters.|
 |» travelRule|body|object|false|Travel Rule compliance information for this transfer. Required for transfers to external wallets above regulatory thresholds. Fields required differ by region and Coinbase contracting entity.|
 |» » isSelf|body|boolean|false|Indicates whether the user attests that the receiving wallet belongs to them.|
-|» » isIntermediary|body|[IsIntermediary](#schemaisintermediary)|false|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- Your organization's VASP information (`virtualAssetServiceProvider` object with `identifier`, `name`, and `address`)<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
+|» » isIntermediary|body|[IsIntermediary](#schemaisintermediary)|false|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- The originating institution (`financialServiceProvider` object with `name`, `address`, and `identifier`)<br>- The originator's `accountNumber` at that institution when the originator is not directly custodied; omit otherwise<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
 |» » attestVerifiedWalletOwnership|body|boolean|false|When `true`, you attest that the beneficiary's wallet ownership has been verified out-of-band. Instructs Coinbase to skip the wallet verification check for this transfer.<br><br>**Only valid when `isIntermediary` is `true`.** You can only attest to the beneficiary's wallet ownership when your organization is acting as the originating VASP on behalf of your end customer, and Coinbase is acting as the intermediary VASP. Returns a `400` error if set to `true` when `isIntermediary` is `false` or omitted.|
 |» » originator|body|[TravelRuleOriginator](#schematravelruleoriginator)|false|Originator (sender) party.|
 |» » beneficiary|body|[TravelRuleBeneficiary](#schematravelrulebeneficiary)|false|Beneficiary (receiver) party.|
@@ -26495,8 +27822,6 @@ If `execute: true`, quoted status emits momentarily before the transfer moves to
     "network": "base",
     "asset": "usdc"
   },
-  "amount": "100.00",
-  "asset": "usd",
   "sourceAmount": "103.50",
   "sourceAsset": "usd",
   "targetAmount": "100.00",
@@ -26614,8 +27939,6 @@ Get a transfer by its ID.
     "network": "base",
     "asset": "usdc"
   },
-  "amount": "100.00",
-  "asset": "usd",
   "sourceAmount": "103.50",
   "sourceAsset": "usd",
   "targetAmount": "100.00",
@@ -26881,10 +28204,13 @@ curl https://api.cdp.coinbase.com/platform/v2/transfers/transfer_af2937b0-9846-4
         "postCode": "94105",
         "countryCode": "US"
       },
-      "financialInstitution": "PayPal, Inc.",
-      "virtualAssetServiceProvider": {
-        "identifier": "5493001KJTIIGC8Y1R17",
-        "name": "Fidelity Digital Asset Services, LLC"
+      "accountNumber": "123456789",
+      "financialServiceProvider": {
+        "name": "Fidelity Digital Asset Services, LLC",
+        "identifier": {
+          "type": "registry_id",
+          "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+        }
       },
       "personalId": "123-45-6789",
       "dateOfBirth": {
@@ -26904,7 +28230,7 @@ curl https://api.cdp.coinbase.com/platform/v2/transfers/transfer_af2937b0-9846-4
 
 Submit travel rule information for a deposit transfer held pending compliance review.
 
-Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, and VASP information.
+Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, `accountNumber`, and `financialServiceProvider`.
 
 If the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided.
 
@@ -26924,10 +28250,13 @@ If the submitted information satisfies all jurisdictional requirements, `status`
       "postCode": "94105",
       "countryCode": "US"
     },
-    "financialInstitution": "PayPal, Inc.",
-    "virtualAssetServiceProvider": {
-      "identifier": "5493001KJTIIGC8Y1R17",
-      "name": "Fidelity Digital Asset Services, LLC"
+    "accountNumber": "123456789",
+    "financialServiceProvider": {
+      "name": "Fidelity Digital Asset Services, LLC",
+      "identifier": {
+        "type": "registry_id",
+        "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+      }
     },
     "personalId": "123-45-6789",
     "dateOfBirth": {
@@ -26951,13 +28280,18 @@ If the submitted information satisfies all jurisdictional requirements, `status`
 |X-Idempotency-Key|header|string|false|An optional string request header for making requests safely retryable.<br>When included, duplicate requests with the same key will return identical responses.<br>Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys.<br>|
 |body|body|[DepositTravelRuleRequest](#schemadeposittravelrulerequest)|false|none|
 |» isSelf|body|boolean|false|Indicates whether the user attests that the originating wallet belongs to them.|
-|» isIntermediary|body|[IsIntermediary](#schemaisintermediary)|false|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- Your organization's VASP information (`virtualAssetServiceProvider` object with `identifier`, `name`, and `address`)<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
+|» isIntermediary|body|[IsIntermediary](#schemaisintermediary)|false|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- The originating institution (`financialServiceProvider` object with `name`, `address`, and `identifier`)<br>- The originator's `accountNumber` at that institution when the originator is not directly custodied; omit otherwise<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
 |» attestVerifiedWalletOwnership|body|boolean|false|When `true`, you attest that the originating wallet's ownership has been verified out-of-band. Instructs Coinbase to skip the wallet verification check for this travel-rule submission.<br><br>**Only valid when `isIntermediary` is `true`.** You can only attest to the originating wallet's ownership when your organization is acting as the originating VASP on behalf of your end customer, and Coinbase is acting as the intermediary VASP. Returns a `400` error if set to `true` when `isIntermediary` is `false` or omitted.|
 |» originator|body|object|false|Originator information for the travel rule submission.|
+|» » accountNumber|body|string|false|The originator's account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.|
 |» » name|body|string|false|Full name of the originator.|
 |» » address|body|[PhysicalAddress](#schemaphysicaladdress)|false|A physical address with standard address components including street, city, state/province, postal code, and country.|
-|» » financialInstitution|body|string|false|Name of the financial institution.|
-|» » virtualAssetServiceProvider|body|[DepositTravelRuleVasp](#schemadeposittravelrulevasp)|false|Information about the Virtual Asset Service Provider (VASP) for a deposit travel rule submission.|
+|» » financialInstitution|body|string|false|**Deprecated.** Name of the financial institution.<br><br>> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted<br>> for backward compatibility; no removal date has been announced. Replacement:<br>> `financialServiceProvider.name` with `identifier.type: registry_id`. Do not<br>> send both fields for the same party.|
+|» » virtualAssetServiceProvider|body|[DepositTravelRuleVasp](#schemadeposittravelrulevasp)|false|**Deprecated.** Information about the Virtual Asset Service Provider (VASP) for a deposit<br>travel rule submission.<br><br>> **Deprecation Notice:** Superseded by<br>> `DepositTravelRuleOriginator.financialServiceProvider`. Accepted for backward<br>> compatibility; no removal date has been announced. The deposit originator<br>> accepts `identifier.type: registry_id` only, as a UUID; `lei` is rejected. The<br>> legacy `identifier` string is passed through unchanged and is not a substitute<br>> for a registry ID. Do not send this field and `financialServiceProvider` for the<br>> same party.|
+|» » financialServiceProvider|body|object|false|Structured financial service provider for the originator. `identifier.type` must be `registry_id`; `lei` is not accepted on deposit submissions.|
+|» » » name|body|string|false|Display name of the financial service provider.|
+|» » » identifier|body|[FinancialServiceProviderIdentifier](#schemafinancialserviceprovideridentifier)|false|Identifier for a financial service provider. The scheme in `type` determines how `value` is interpreted and validated.|
+|» » » address|body|[PhysicalAddress](#schemaphysicaladdress)|false|A physical address with standard address components including street, city, state/province, postal code, and country.|
 |» » personalId|body|string|false|Personal identifier for travel rule compliance. For individuals: passport number, national ID, or driver's license. For institutions: LEI (Legal Entity Identifier).|
 |» » dateOfBirth|body|object|false|Date of birth of the originator.|
 |» » » day|body|string|false|Day of birth (01-31).|
@@ -27251,6 +28585,9 @@ See the [verification guide](https://docs.cdp.coinbase.com/onramp-&-offramp/webh
 |» eventTypes|payments.transfers.expired|
 |» eventTypes|payments.transfers.travel_rule_incomplete|
 |» eventTypes|payments.transfers.travel_rule_completed|
+|» eventTypes|payments.deposit_destinations.initiated|
+|» eventTypes|payments.deposit_destinations.activated|
+|» eventTypes|payments.deposit_destinations.deactivated|
 |» eventTypes|onramp.transaction.created|
 |» eventTypes|onramp.transaction.updated|
 |» eventTypes|onramp.transaction.success|
@@ -27604,6 +28941,9 @@ All required fields must be provided, even if they are not being changed.
 |» eventTypes|payments.transfers.expired|
 |» eventTypes|payments.transfers.travel_rule_incomplete|
 |» eventTypes|payments.transfers.travel_rule_completed|
+|» eventTypes|payments.deposit_destinations.initiated|
+|» eventTypes|payments.deposit_destinations.activated|
+|» eventTypes|payments.deposit_destinations.deactivated|
 |» eventTypes|onramp.transaction.created|
 |» eventTypes|onramp.transaction.updated|
 |» eventTypes|onramp.transaction.success|
@@ -27836,6 +29176,13 @@ curl https://api.cdp.coinbase.com/platform/v2/data/webhooks/subscriptions/123e45
 
 `GET /v2/data/webhooks/subscriptions/{subscriptionId}/events`
 
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+**Deprecation Notice:** This endpoint is deprecated in favor of `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches`.
+Use `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches` for a richer history of events delivered to a webhook subscription.
+
 Retrieve webhook event delivery attempts for a specific subscription.
 Returns event deliveries in descending order by creation time (newest first),
 including delivery status, retry count, and response details.
@@ -27942,6 +29289,534 @@ Use optional query parameters to narrow results:
 |400|Bad Request|Invalid request parameters.|[Error](#schemaerror)|
 |401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
 |404|Not Found|Webhook subscription not found.|[Error](#schemaerror)|
+|429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## List webhook subscription matched events
+
+<a id="opIdlistWebhookSubscriptionMatches"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/data/webhooks/subscriptions/123e4567-e89b-12d3-a456-426614174000/matches \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches`
+
+Retrieve webhook events that match the `subscriptionId` specified.
+
+Returns matches in descending order by creation time (newest first), including delivery status, retry count, next attempt time, and response details.
+
+Only matched events are returned. Matched events are events that **both**:
+  * Have the same `eventType` as defined in the subscription's list of `eventTypes`.
+  * Match all `labels` defined in the subscription's `labels`.
+
+If an event didn't match the subscription's `labels` or `eventTypes`, it will not be returned by this endpoint.
+
+### Use Cases
+
+- View all events for a subscription to inspect subscription health
+- Confirm that a `target` URL received all matched events successfully
+
+Use `eventId` to find all matches for a specific event, including replays.
+
+Use `status` to return only matches in a given delivery state, such as `retrying` matches that need attention.
+
+Use `pageSize` to control the number of matched events returned and `pageToken` to retrieve subsequent pages.
+
+
+<h3 id="list-webhook-subscription-matched-events-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|subscriptionId|path|string(uuid)|true|Unique identifier for the webhook subscription.|
+|pageSize|query|integer|false|The number of matches to return per page.|
+|pageToken|query|string|false|The token for the next page of resources, if any.|
+|eventId|query|string(uuid)|false|Filter by a specific event ID.|
+|minCreatedAt|query|string(date-time)|false|Filter matched events created at or after this timestamp (RFC 3339 format).|
+|maxCreatedAt|query|string(date-time)|false|Filter matched events created at or before this timestamp (RFC 3339 format).|
+|eventTypes|query|string|false|Filter by event type names (comma-separated).|
+|status|query|[WebhookMatchStatus](#schemawebhookmatchstatus)|false|Filter matched events by status.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|status|retrying|
+|status|abandoned|
+|status|succeeded|
+|status|failed|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "matches": [
+    {
+      "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+      "eventType": "onchain.activity.detected",
+      "createdAt": "2025-01-15T10:30:00Z",
+      "occurredAt": "2025-01-15T10:29:58Z",
+      "succeededAt": "2025-01-15T10:30:02Z",
+      "attemptCount": 1,
+      "status": "succeeded",
+      "payload": {
+        "eventId": "00000000-0000-0000-0000-000000000000",
+        "eventType": "onchain.activity.detected",
+        "data": {
+          "foo": "bar"
+        }
+      },
+      "latestAttempt": {
+        "result": "success",
+        "attemptedAt": "2025-01-15T10:30:00Z",
+        "statusCode": 200,
+        "attemptNumber": 1,
+        "requestHeaders": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "targetUrl": "https://example.com/webhook"
+      }
+    }
+  ],
+  "nextPageToken": "eyJsYXN0X2lkIjogImFiYzEyMyIsICJ0aW1lc3RhbXAiOiAxNzA3ODIzNzAxfQ=="
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "`eventId` must be a valid UUID."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Webhook subscription not found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errorType": "rate_limit_exceeded",
+  "errorMessage": "Rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+<h3 id="list-webhook-subscription-matched-events-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Webhook events retrieved successfully.|[WebhookMatchListResponse](#schemawebhookmatchlistresponse)|
+|400|Bad Request|Invalid request parameters.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|404|Not Found|Webhook subscription not found.|[Error](#schemaerror)|
+|429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## Get webhook subscription matched event
+
+<a id="opIdgetWebhookSubscriptionMatch"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/data/webhooks/subscriptions/123e4567-e89b-12d3-a456-426614174000/matches/a1b2c3d4-e5f6-7890-abcd-ef1234567890 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches/{matchId}`
+
+Retrieve a specific webhook matched event for a subscription, including its payload,
+delivery state, attempt count, and latest delivery attempt details.
+
+
+<h3 id="get-webhook-subscription-matched-event-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|subscriptionId|path|string(uuid)|true|Unique identifier for the webhook subscription.|
+|matchId|path|string(uuid)|true|Unique identifier for the webhook matched event.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+  "eventType": "onchain.activity.detected",
+  "createdAt": "2025-01-15T10:30:00Z",
+  "occurredAt": "2025-01-15T10:29:58Z",
+  "succeededAt": "2025-01-15T10:30:02Z",
+  "attemptCount": 1,
+  "status": "succeeded",
+  "payload": {
+    "eventId": "00000000-0000-0000-0000-000000000000",
+    "eventType": "onchain.activity.detected",
+    "data": {
+      "foo": "bar"
+    }
+  },
+  "latestAttempt": {
+    "result": "success",
+    "attemptedAt": "2025-01-15T10:30:00Z",
+    "statusCode": 200,
+    "attemptNumber": 1,
+    "requestHeaders": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "targetUrl": "https://example.com/webhook"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "`subscriptionId` must be a valid UUID."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Webhook subscription not found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errorType": "rate_limit_exceeded",
+  "errorMessage": "Rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+<h3 id="get-webhook-subscription-matched-event-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Webhook matched event retrieved successfully.|[WebhookMatchResponse](#schemawebhookmatchresponse)|
+|400|Bad Request|Invalid request parameters.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|404|Not Found|Webhook subscription or matched event not found.|[Error](#schemaerror)|
+|429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## List webhook subscription deliveries
+
+<a id="opIdlistWebhookSubscriptionDeliveries"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/data/webhooks/subscriptions/123e4567-e89b-12d3-a456-426614174000/deliveries \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/data/webhooks/subscriptions/{subscriptionId}/deliveries`
+
+Retrieve a paginated list of delivery attempts for a webhook subscription, ordered by `attemptedAt` in descending order (most recent first).
+
+Each delivery represents one attempt to the `target` URL, including its attempt number and outcome.
+
+Use `matchId` to filter attempts for a specific matched event.
+
+
+<h3 id="list-webhook-subscription-deliveries-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|subscriptionId|path|string(uuid)|true|Unique identifier for the webhook subscription.|
+|pageSize|query|integer|false|The number of deliveries to return per page.|
+|pageToken|query|string|false|The token for the next page of resources, if any.|
+|matchId|query|string(uuid)|false|Filter delivery attempts by a specific matched event ID.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "deliveries": [
+    {
+      "deliveryId": "507f1f77bcf86cd799439011",
+      "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+      "attempt": {
+        "result": "success",
+        "attemptedAt": "2025-01-15T10:30:00Z",
+        "statusCode": 200,
+        "attemptNumber": 1,
+        "requestHeaders": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "X-Webhook-Auth",
+            "value": "********"
+          }
+        ],
+        "targetUrl": "https://example.com/webhook"
+      }
+    }
+  ],
+  "nextPageToken": "eyJsYXN0X2lkIjogImFiYzEyMyIsICJ0aW1lc3RhbXAiOiAxNzA3ODIzNzAxfQ=="
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "`subscriptionId` must be a valid UUID."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Webhook subscription not found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errorType": "rate_limit_exceeded",
+  "errorMessage": "Rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+<h3 id="list-webhook-subscription-deliveries-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Webhook deliveries retrieved successfully.|[WebhookDeliveryListResponse](#schemawebhookdeliverylistresponse)|
+|400|Bad Request|Invalid request parameters.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|404|Not Found|Webhook subscription not found.|[Error](#schemaerror)|
+|429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
+|500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKeyAuth
+</aside>
+
+## Get webhook subscription delivery
+
+<a id="opIdgetWebhookSubscriptionDelivery"></a>
+
+> Code samples
+
+```bash
+curl https://api.cdp.coinbase.com/platform/v2/data/webhooks/subscriptions/123e4567-e89b-12d3-a456-426614174000/deliveries/507f1f77bcf86cd799439011 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/data/webhooks/subscriptions/{subscriptionId}/deliveries/{deliveryId}`
+
+Retrieve a single webhook delivery attempt for a subscription, including its
+event ID, attempt number, and attempt details.
+
+
+<h3 id="get-webhook-subscription-delivery-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|subscriptionId|path|string(uuid)|true|Unique identifier for the webhook subscription.|
+|deliveryId|path|string|true|Unique identifier for the webhook delivery attempt.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "deliveryId": "507f1f77bcf86cd799439011",
+  "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+  "attempt": {
+    "result": "success",
+    "attemptedAt": "2025-01-15T10:30:00Z",
+    "statusCode": 200,
+    "attemptNumber": 1,
+    "requestHeaders": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "X-Webhook-Auth",
+        "value": "********"
+      }
+    ],
+    "targetUrl": "https://example.com/webhook"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorType": "invalid_request",
+  "errorMessage": "`subscriptionId` must be a valid UUID."
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errorType": "unauthorized",
+  "errorMessage": "The request is not properly authenticated."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorType": "not_found",
+  "errorMessage": "Webhook subscription not found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errorType": "rate_limit_exceeded",
+  "errorMessage": "Rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorType": "internal_server_error",
+  "errorMessage": "An internal server error occurred. Please try again later."
+}
+```
+
+<h3 id="get-webhook-subscription-delivery-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Webhook delivery retrieved successfully.|[WebhookDeliveryResponse](#schemawebhookdeliveryresponse)|
+|400|Bad Request|Invalid request parameters.|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized.|[Error](#schemaerror)|
+|404|Not Found|Webhook subscription or delivery not found.|[Error](#schemaerror)|
 |429|Too Many Requests|Rate limit exceeded.|[Error](#schemaerror)|
 |500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
 
@@ -28879,9 +30754,17 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
     {
       "x402Version": 2,
       "scheme": "exact",
+      "network": "eip155:143"
+    },
+    {
+      "x402Version": 2,
+      "scheme": "exact",
       "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
       "extra": {
-        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+        "transactionVersions": [
+          0
+        ]
       }
     },
     {
@@ -28889,7 +30772,10 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "exact",
       "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
       "extra": {
-        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+        "transactionVersions": [
+          0
+        ]
       }
     },
     {
@@ -28897,7 +30783,7 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "upto",
       "network": "eip155:8453",
       "extra": {
-        "facilitatorAddress": "0x8f5cb67b49555e614892b7233cfddebfb746e531"
+        "facilitatorAddress": "0x8F5cB67B49555E614892b7233CFdDEBFB746E531"
       }
     },
     {
@@ -28905,7 +30791,7 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "upto",
       "network": "eip155:84532",
       "extra": {
-        "facilitatorAddress": "0x8f5cb67b49555e614892b7233cfddebfb746e531"
+        "facilitatorAddress": "0x8F5cB67B49555E614892b7233CFdDEBFB746E531"
       }
     },
     {
@@ -28913,7 +30799,7 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "upto",
       "network": "eip155:137",
       "extra": {
-        "facilitatorAddress": "0x8f5cb67b49555e614892b7233cfddebfb746e531"
+        "facilitatorAddress": "0x8F5cB67B49555E614892b7233CFdDEBFB746E531"
       }
     },
     {
@@ -28921,7 +30807,7 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "upto",
       "network": "eip155:42161",
       "extra": {
-        "facilitatorAddress": "0x8f5cb67b49555e614892b7233cfddebfb746e531"
+        "facilitatorAddress": "0x8F5cB67B49555E614892b7233CFdDEBFB746E531"
       }
     },
     {
@@ -28929,7 +30815,15 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "upto",
       "network": "eip155:480",
       "extra": {
-        "facilitatorAddress": "0x8f5cb67b49555e614892b7233cfddebfb746e531"
+        "facilitatorAddress": "0x8F5cB67B49555E614892b7233CFdDEBFB746E531"
+      }
+    },
+    {
+      "x402Version": 2,
+      "scheme": "upto",
+      "network": "eip155:143",
+      "extra": {
+        "facilitatorAddress": "0x8F5cB67B49555E614892b7233CFdDEBFB746E531"
       }
     },
     {
@@ -28937,7 +30831,8 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "batch-settlement",
       "network": "eip155:8453",
       "extra": {
-        "receiverAuthorizer": "0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f"
+        "receiverAuthorizer": "0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f",
+        "delegatedRefund": true
       }
     },
     {
@@ -28945,7 +30840,8 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "batch-settlement",
       "network": "eip155:84532",
       "extra": {
-        "receiverAuthorizer": "0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f"
+        "receiverAuthorizer": "0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f",
+        "delegatedRefund": true
       }
     },
     {
@@ -28953,7 +30849,8 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "batch-settlement",
       "network": "eip155:137",
       "extra": {
-        "receiverAuthorizer": "0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f"
+        "receiverAuthorizer": "0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f",
+        "delegatedRefund": true
       }
     },
     {
@@ -28961,7 +30858,8 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "batch-settlement",
       "network": "eip155:42161",
       "extra": {
-        "receiverAuthorizer": "0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f"
+        "receiverAuthorizer": "0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f",
+        "delegatedRefund": true
       }
     },
     {
@@ -28969,7 +30867,17 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "batch-settlement",
       "network": "eip155:480",
       "extra": {
-        "receiverAuthorizer": "0x4A8f3C2e1D9b7F6a0E5c8B3d2A1f9E7c6D4b2A0f"
+        "receiverAuthorizer": "0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f",
+        "delegatedRefund": true
+      }
+    },
+    {
+      "x402Version": 2,
+      "scheme": "batch-settlement",
+      "network": "eip155:143",
+      "extra": {
+        "receiverAuthorizer": "0x4A8F3c2e1D9b7F6a0E5c8b3d2a1f9e7C6D4B2A0f",
+        "delegatedRefund": true
       }
     },
     {
@@ -28987,7 +30895,10 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "exact",
       "network": "solana",
       "extra": {
-        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+        "transactionVersions": [
+          0
+        ]
       }
     },
     {
@@ -28995,21 +30906,25 @@ Get the supported x402 protocol payment schemes and networks that the facilitato
       "scheme": "exact",
       "network": "solana-devnet",
       "extra": {
-        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+        "transactionVersions": [
+          0
+        ]
       }
     }
   ],
   "extensions": [
     "bazaar",
+    "builder-code",
     "eip2612GasSponsoring"
   ],
   "signers": {
     "eip155:*": [
-      "0x8f5cb67b49555e614892b7233cfddebfb746e531",
-      "0x67b9ce703d9ce658d7c4ac3c289cea112fe662af",
-      "0x68a96f41ff1e9f2e7b591a931a4ad224e7c07863",
-      "0x97acce27d5069544480bde0f04d9f47d7422a016",
-      "0xa32ccda98ba7529705a059bd2d213da8de10d101"
+      "0x8F5cB67B49555E614892b7233CFdDEBFB746E531",
+      "0x67B9CE703d9ce658d7C4ac3c289cEa112fE662Af",
+      "0x68A96F41ff1e9F2E7b591A931A4AD224e7C07863",
+      "0x97AcCe27D5069544480BDe0F04D9F47d7422a016",
+      "0xa32cCda98ba7529705a059Bd2d213Da8de10d101"
     ],
     "solana:*": [
       "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
@@ -29969,6 +31884,8 @@ Triggered when onchain activity matching your subscription filters is detected. 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OnchainActivityDetectedEvent](#schemaonchainactivitydetectedevent)|true|The decoded blockchain event data. Payload shape varies by the type of onchain activity detected (token transfer, contract interaction, etc.).|
 |» block_number|body|integer(int64)|true|The block number containing the transaction that emitted the event.|
 |» contract_address|body|string|true|The contract address that emitted the event.|
@@ -30025,6 +31942,8 @@ Triggered when the `wallet.activity.detected` webhook event is emitted. Your API
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletActivityDetectedEvent](#schemawalletactivitydetectedevent)|true|The `wallet.activity.detected` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -30080,6 +31999,8 @@ Triggered when the `wallet.activity.multi` webhook event is emitted. Your API wi
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletActivityMultiEvent](#schemawalletactivitymultievent)|true|The `wallet.activity.multi` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -30126,6 +32047,8 @@ Triggered when the `wallet.transaction.created` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTransactionCreatedEvent](#schemawallettransactioncreatedevent)|true|The `wallet.transaction.created` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» address|body|object|true|The EVM wallet address that created the transaction.|
@@ -30188,6 +32111,8 @@ Triggered when the `wallet.transaction.signed` webhook event is emitted. Your AP
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTransactionSignedEvent](#schemawallettransactionsignedevent)|true|The `wallet.transaction.signed` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» address|body|object|true|The EVM wallet address that performed the signing.|
@@ -30249,6 +32174,8 @@ Triggered when the `wallet.transaction.broadcast` webhook event is emitted. Your
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTransactionBroadcastEvent](#schemawallettransactionbroadcastevent)|true|The `wallet.transaction.broadcast` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» transaction_hash|body|string|true|The onchain transaction hash.|
@@ -30319,6 +32246,8 @@ Triggered when the `wallet.transaction.replaced` webhook event is emitted. Your 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTransactionReplacedEvent](#schemawallettransactionreplacedevent)|true|The `wallet.transaction.replaced` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» transaction_hash|body|string|true|The onchain transaction hash of the replaced transaction.|
@@ -30376,6 +32305,8 @@ Triggered when the `wallet.transaction.pending` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTransactionPendingEvent](#schemawallettransactionpendingevent)|true|The `wallet.transaction.pending` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» transaction_hash|body|string|true|The onchain transaction hash.|
@@ -30437,6 +32368,8 @@ Triggered when the `wallet.transaction.confirmed` webhook event is emitted. Your
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTransactionConfirmedEvent](#schemawallettransactionconfirmedevent)|true|The `wallet.transaction.confirmed` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» transaction_hash|body|string|true|The onchain transaction hash.|
@@ -30507,6 +32440,8 @@ Triggered when the `wallet.transaction.failed` webhook event is emitted. Your AP
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTransactionFailedEvent](#schemawallettransactionfailedevent)|true|The `wallet.transaction.failed` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» transaction_hash|body|string|true|The onchain transaction hash.|
@@ -30577,6 +32512,8 @@ Triggered when the `wallet.delegation.created` webhook event is emitted. Your AP
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletDelegationCreatedEvent](#schemawalletdelegationcreatedevent)|true|The `wallet.delegation.created` webhook event payload.|
 |» delegation_id|body|string|true|The unique identifier for the delegation grant.|
 |» user_id|body|string|true|The user ID that owns the delegation.|
@@ -30617,6 +32554,8 @@ Triggered when the `wallet.delegation.revoked` webhook event is emitted. Your AP
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletDelegationRevokedEvent](#schemawalletdelegationrevokedevent)|true|The `wallet.delegation.revoked` webhook event payload.|
 |» delegation_id|body|string|true|The unique identifier for the delegation grant.|
 |» user_id|body|string|true|The user ID that owns the delegation.|
@@ -30655,6 +32594,8 @@ Triggered when the `wallet.typed_data.signed` webhook event is emitted. Your API
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletTypedDataSignedEvent](#schemawallettypeddatasignedevent)|true|The `wallet.typed_data.signed` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» address|body|object|true|The EVM wallet address that performed the signing.|
@@ -30702,6 +32643,8 @@ Triggered when the `wallet.message.signed` webhook event is emitted. Your API wi
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletMessageSignedEvent](#schemawalletmessagesignedevent)|true|The `wallet.message.signed` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» address|body|object|true|The EVM wallet address that performed the signing.|
@@ -30761,6 +32704,8 @@ Triggered when the `wallet.hash.signed` webhook event is emitted. Your API will 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[WalletHashSignedEvent](#schemawallethashsignedevent)|true|The `wallet.hash.signed` webhook event payload.|
 |» *oneOf*|body|object|false|none|
 |» address|body|object|true|The EVM wallet address that performed the signing.|
@@ -30840,6 +32785,8 @@ Triggered when the `payments.transfers.quoted` webhook event is emitted. Your AP
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[PaymentsTransfersQuotedEvent](#schemapaymentstransfersquotedevent)|true|The `payments.transfers.quoted` webhook event payload.|
 |» eventID|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -30905,6 +32852,8 @@ Triggered when the `payments.transfers.processing` webhook event is emitted. You
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[PaymentsTransfersProcessingEvent](#schemapaymentstransfersprocessingevent)|true|The `payments.transfers.processing` webhook event payload.|
 |» eventID|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -30979,6 +32928,8 @@ Triggered when the `payments.transfers.completed` webhook event is emitted. Your
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[PaymentsTransfersCompletedEvent](#schemapaymentstransferscompletedevent)|true|The `payments.transfers.completed` webhook event payload.|
 |» eventID|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -31045,6 +32996,8 @@ Triggered when the `payments.transfers.failed` webhook event is emitted. Your AP
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[PaymentsTransfersFailedEvent](#schemapaymentstransfersfailedevent)|true|The `payments.transfers.failed` webhook event payload.|
 |» eventID|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -31111,6 +33064,8 @@ Triggered when the `payments.transfers.expired` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[PaymentsTransfersExpiredEvent](#schemapaymentstransfersexpiredevent)|true|The `payments.transfers.expired` webhook event payload.|
 |» eventID|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -31178,6 +33133,8 @@ Triggered when the `payments.transfers.travel_rule_incomplete` webhook event is 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[PaymentsTransfersTravelRuleIncompleteEvent](#schemapaymentstransferstravelruleincompleteevent)|true|The `payments.transfers.travel_rule_incomplete` webhook event payload.|
 |» eventID|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -31245,6 +33202,8 @@ Triggered when the `payments.transfers.travel_rule_completed` webhook event is e
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[PaymentsTransfersTravelRuleCompletedEvent](#schemapaymentstransferstravelrulecompletedevent)|true|The `payments.transfers.travel_rule_completed` webhook event payload.|
 |» eventID|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -31259,6 +33218,162 @@ Triggered when the `payments.transfers.travel_rule_completed` webhook event is e
 |» eventType|payments.transfers.travel_rule_completed|
 
 <h3 id="payments-transfers-travel-rule-completed-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Webhook received and processed successfully.|None|
+|401|Unauthorized|Invalid signature.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+webhookSignature
+</aside>
+
+## Deposit destination initiated
+
+<a id="opIdpaymentsDepositDestinationsInitiatedWebhook"></a>
+
+`POST paymentsDepositDestinationsInitiated`
+
+Emitted when a user requests a deposit destination and CDP initiates its creation with the crypto network or banking partner. The destination is not ready to receive funds until it is activated.
+
+> Body parameter
+
+```json
+{
+  "eventId": "123e4567-e89b-42d3-a456-426614174000",
+  "eventType": "payments.deposit_destinations.initiated",
+  "timestamp": "2026-01-01T00:05:00Z",
+  "data": {
+    "depositDestinationId": "depositDestination_cf4958d2-b068-6bf9-da01-eee44f157336"
+  }
+}
+```
+
+<h3 id="deposit-destination-initiated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|body|body|[PaymentsDepositDestinationsInitiatedEvent](#schemapaymentsdepositdestinationsinitiatedevent)|true|The `payments.deposit_destinations.initiated` webhook event payload.|
+|» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
+|» eventType|body|string|true|The type of webhook event.|
+|» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.|
+|» data|body|[PaymentsDepositDestinationsEventData](#schemapaymentsdepositdestinationseventdata)|true|The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.|
+|» eventType|body|string|true|The type of webhook event.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» eventType|payments.deposit_destinations.initiated|
+
+<h3 id="deposit-destination-initiated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Webhook received and processed successfully.|None|
+|401|Unauthorized|Invalid signature.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+webhookSignature
+</aside>
+
+## Deposit destination activated
+
+<a id="opIdpaymentsDepositDestinationsActivatedWebhook"></a>
+
+`POST paymentsDepositDestinationsActivated`
+
+Emitted when the deposit destination is active and ready to use. Funds can be sent to this destination after this event.
+
+> Body parameter
+
+```json
+{
+  "eventId": "223e4567-e89b-42d3-a456-426614174001",
+  "eventType": "payments.deposit_destinations.activated",
+  "timestamp": "2026-01-01T00:05:00Z",
+  "data": {
+    "depositDestinationId": "depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114"
+  }
+}
+```
+
+<h3 id="deposit-destination-activated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|body|body|[PaymentsDepositDestinationsActivatedEvent](#schemapaymentsdepositdestinationsactivatedevent)|true|The `payments.deposit_destinations.activated` webhook event payload.|
+|» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
+|» eventType|body|string|true|The type of webhook event.|
+|» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.|
+|» data|body|[PaymentsDepositDestinationsEventData](#schemapaymentsdepositdestinationseventdata)|true|The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.|
+|» eventType|body|string|true|The type of webhook event.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» eventType|payments.deposit_destinations.activated|
+
+<h3 id="deposit-destination-activated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Webhook received and processed successfully.|None|
+|401|Unauthorized|Invalid signature.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+webhookSignature
+</aside>
+
+## Deposit destination deactivated
+
+<a id="opIdpaymentsDepositDestinationsDeactivatedWebhook"></a>
+
+`POST paymentsDepositDestinationsDeactivated`
+
+Emitted when a deposit destination is no longer viable for use. Do not send funds to it after this event.
+
+> Body parameter
+
+```json
+{
+  "eventId": "323e4567-e89b-42d3-a456-426614174002",
+  "eventType": "payments.deposit_destinations.deactivated",
+  "timestamp": "2026-01-01T00:05:00Z",
+  "data": {
+    "depositDestinationId": "depositDestination_cf4958d2-b068-6bf9-da01-eee44f157336"
+  }
+}
+```
+
+<h3 id="deposit-destination-deactivated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|body|body|[PaymentsDepositDestinationsDeactivatedEvent](#schemapaymentsdepositdestinationsdeactivatedevent)|true|The `payments.deposit_destinations.deactivated` webhook event payload.|
+|» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
+|» eventType|body|string|true|The type of webhook event.|
+|» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.|
+|» data|body|[PaymentsDepositDestinationsEventData](#schemapaymentsdepositdestinationseventdata)|true|The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.|
+|» eventType|body|string|true|The type of webhook event.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» eventType|payments.deposit_destinations.deactivated|
+
+<h3 id="deposit-destination-deactivated-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -31337,6 +33452,8 @@ Triggered when the `onramp.transaction.created` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OnrampTransactionCreatedEvent](#schemaonramptransactioncreatedevent)|true|The `onramp.transaction.created` webhook event payload.|
 |» *oneOf*|body|[OnrampTransactionPayload](#schemaonramptransactionpayload)|false|Webhook payload for standard onramp transactions (guest checkout and authed flow). Serialized from the OnrampTransaction proto via protojson with eventType appended.|
 |» *oneOf*|body|[OnrampOrderPayload](#schemaonramporderpayload)|false|Webhook payload for Headless Onramp API orders (Apple Pay / Google Pay). Serialized from the OnrampOrder proto via protojson with eventType appended.|
@@ -31420,6 +33537,8 @@ Triggered when the `onramp.transaction.updated` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OnrampTransactionUpdatedEvent](#schemaonramptransactionupdatedevent)|true|The `onramp.transaction.updated` webhook event payload.|
 |» *oneOf*|body|[OnrampTransactionPayload](#schemaonramptransactionpayload)|false|Webhook payload for standard onramp transactions (guest checkout and authed flow). Serialized from the OnrampTransaction proto via protojson with eventType appended.|
 |» *oneOf*|body|[OnrampOrderPayload](#schemaonramporderpayload)|false|Webhook payload for Headless Onramp API orders (Apple Pay / Google Pay). Serialized from the OnrampOrder proto via protojson with eventType appended.|
@@ -31503,6 +33622,8 @@ Triggered when the `onramp.transaction.success` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OnrampTransactionSuccessEvent](#schemaonramptransactionsuccessevent)|true|The `onramp.transaction.success` webhook event payload.|
 |» *oneOf*|body|[OnrampTransactionPayload](#schemaonramptransactionpayload)|false|Webhook payload for standard onramp transactions (guest checkout and authed flow). Serialized from the OnrampTransaction proto via protojson with eventType appended.|
 |» *oneOf*|body|[OnrampOrderPayload](#schemaonramporderpayload)|false|Webhook payload for Headless Onramp API orders (Apple Pay / Google Pay). Serialized from the OnrampOrder proto via protojson with eventType appended.|
@@ -31586,6 +33707,8 @@ Triggered when the `onramp.transaction.failed` webhook event is emitted. Your AP
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OnrampTransactionFailedEvent](#schemaonramptransactionfailedevent)|true|The `onramp.transaction.failed` webhook event payload.|
 |» *oneOf*|body|[OnrampTransactionPayload](#schemaonramptransactionpayload)|false|Webhook payload for standard onramp transactions (guest checkout and authed flow). Serialized from the OnrampTransaction proto via protojson with eventType appended.|
 |» *oneOf*|body|[OnrampOrderPayload](#schemaonramporderpayload)|false|Webhook payload for Headless Onramp API orders (Apple Pay / Google Pay). Serialized from the OnrampOrder proto via protojson with eventType appended.|
@@ -31662,6 +33785,8 @@ Triggered when the `offramp.transaction.created` webhook event is emitted. Your 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OfframpTransactionCreatedEvent](#schemaofframptransactioncreatedevent)|true|The `offramp.transaction.created` webhook event payload.|
 |» eventType|body|string|true|The webhook event type.|
 |» transactionId|body|string|true|Unique transaction identifier.|
@@ -31778,6 +33903,8 @@ Triggered when the `offramp.transaction.updated` webhook event is emitted. Your 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OfframpTransactionUpdatedEvent](#schemaofframptransactionupdatedevent)|true|The `offramp.transaction.updated` webhook event payload.|
 |» eventType|body|string|true|The webhook event type.|
 |» transactionId|body|string|true|Unique transaction identifier.|
@@ -31894,6 +34021,8 @@ Triggered when the `offramp.transaction.success` webhook event is emitted. Your 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OfframpTransactionSuccessEvent](#schemaofframptransactionsuccessevent)|true|The `offramp.transaction.success` webhook event payload.|
 |» eventType|body|string|true|The webhook event type.|
 |» transactionId|body|string|true|Unique transaction identifier.|
@@ -32010,6 +34139,8 @@ Triggered when the `offramp.transaction.failed` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[OfframpTransactionFailedEvent](#schemaofframptransactionfailedevent)|true|The `offramp.transaction.failed` webhook event payload.|
 |» eventType|body|string|true|The webhook event type.|
 |» transactionId|body|string|true|Unique transaction identifier.|
@@ -32120,6 +34251,8 @@ Triggered when the `acceptance.payment_session.created` webhook event is emitted
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionCreatedEvent](#schemaacceptancepaymentsessioncreatedevent)|true|The `acceptance.payment_session.created` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32198,6 +34331,8 @@ Triggered when the `acceptance.payment_session.canceled` webhook event is emitte
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionCanceledEvent](#schemaacceptancepaymentsessioncanceledevent)|true|The `acceptance.payment_session.canceled` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32293,6 +34428,8 @@ Triggered when the `acceptance.payment_session.authorization_pending` webhook ev
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionAuthorizationPendingEvent](#schemaacceptancepaymentsessionauthorizationpendingevent)|true|The `acceptance.payment_session.authorization_pending` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32394,6 +34531,8 @@ Triggered when the `acceptance.payment_session.authorization_succeeded` webhook 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionAuthorizationSucceededEvent](#schemaacceptancepaymentsessionauthorizationsucceededevent)|true|The `acceptance.payment_session.authorization_succeeded` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32494,6 +34633,8 @@ Triggered when the `acceptance.payment_session.authorization_failed` webhook eve
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionAuthorizationFailedEvent](#schemaacceptancepaymentsessionauthorizationfailedevent)|true|The `acceptance.payment_session.authorization_failed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32585,6 +34726,8 @@ Triggered when the `acceptance.payment_session.capture_pending` webhook event is
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionCapturePendingEvent](#schemaacceptancepaymentsessioncapturependingevent)|true|The `acceptance.payment_session.capture_pending` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32682,6 +34825,8 @@ Triggered when the `acceptance.payment_session.capture_succeeded` webhook event 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionCaptureSucceededEvent](#schemaacceptancepaymentsessioncapturesucceededevent)|true|The `acceptance.payment_session.capture_succeeded` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32778,6 +34923,8 @@ Triggered when the `acceptance.payment_session.capture_failed` webhook event is 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionCaptureFailedEvent](#schemaacceptancepaymentsessioncapturefailedevent)|true|The `acceptance.payment_session.capture_failed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32869,6 +35016,8 @@ Triggered when the `acceptance.payment_session.refund_pending` webhook event is 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionRefundPendingEvent](#schemaacceptancepaymentsessionrefundpendingevent)|true|The `acceptance.payment_session.refund_pending` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -32966,6 +35115,8 @@ Triggered when the `acceptance.payment_session.refund_succeeded` webhook event i
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionRefundSucceededEvent](#schemaacceptancepaymentsessionrefundsucceededevent)|true|The `acceptance.payment_session.refund_succeeded` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33062,6 +35213,8 @@ Triggered when the `acceptance.payment_session.refund_failed` webhook event is e
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionRefundFailedEvent](#schemaacceptancepaymentsessionrefundfailedevent)|true|The `acceptance.payment_session.refund_failed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33152,6 +35305,8 @@ Triggered when the `acceptance.payment_session.void_pending` webhook event is em
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionVoidPendingEvent](#schemaacceptancepaymentsessionvoidpendingevent)|true|The `acceptance.payment_session.void_pending` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33248,6 +35403,8 @@ Triggered when the `acceptance.payment_session.void_succeeded` webhook event is 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionVoidSucceededEvent](#schemaacceptancepaymentsessionvoidsucceededevent)|true|The `acceptance.payment_session.void_succeeded` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33343,6 +35500,8 @@ Triggered when the `acceptance.payment_session.void_failed` webhook event is emi
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptancePaymentSessionVoidFailedEvent](#schemaacceptancepaymentsessionvoidfailedevent)|true|The `acceptance.payment_session.void_failed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33407,6 +35566,8 @@ Triggered when a mandate is created and enters `created` status. It is not yet u
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateCreatedEvent](#schemaacceptancemandatecreatedevent)|true|The `acceptance.mandate.created` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33478,6 +35639,8 @@ Triggered when the merchant cancels a mandate. The mandate's `status` becomes `c
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateCanceledEvent](#schemaacceptancemandatecanceledevent)|true|The `acceptance.mandate.canceled` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33553,6 +35716,8 @@ Triggered when a customer submits a mandate approval. The mandate's `status` is 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateApprovalInitiatedEvent](#schemaacceptancemandateapprovalinitiatedevent)|true|The `acceptance.mandate.approval_initiated` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33640,6 +35805,8 @@ Triggered when a mandate approval succeeds. The mandate's `status` becomes `appr
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateApprovalSucceededEvent](#schemaacceptancemandateapprovalsucceededevent)|true|The `acceptance.mandate.approval_succeeded` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33720,6 +35887,8 @@ Triggered when a mandate approval fails. The mandate's `status` becomes `approva
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateApprovalFailedEvent](#schemaacceptancemandateapprovalfailedevent)|true|The `acceptance.mandate.approval_failed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33797,6 +35966,8 @@ Triggered when a wallet revocation is submitted. `mandate.status` becomes `revoc
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateRevocationInitiatedEvent](#schemaacceptancemandaterevocationinitiatedevent)|true|The `acceptance.mandate.revocation_initiated` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33881,6 +36052,8 @@ Triggered when a wallet revocation completes. The spending allowance has been re
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateRevocationSucceededEvent](#schemaacceptancemandaterevocationsucceededevent)|true|The `acceptance.mandate.revocation_succeeded` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -33963,6 +36136,8 @@ Triggered when a wallet revocation fails. `mandate.status` becomes `revocation_f
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceMandateRevocationFailedEvent](#schemaacceptancemandaterevocationfailedevent)|true|The `acceptance.mandate.revocation_failed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -34030,6 +36205,8 @@ Sends an `acceptance.disbursement.pending` event to your configured webhook URL 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceDisbursementPendingEvent](#schemaacceptancedisbursementpendingevent)|true|The `acceptance.disbursement.pending` webhook event payload.|
 |» eventId|body|string(uuid)|true|The unique identifier for this webhook event. Use it to deduplicate deliveries.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp when the event occurred.|
@@ -34103,6 +36280,8 @@ Sends an `acceptance.disbursement.succeeded` event to your configured webhook UR
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceDisbursementSucceededEvent](#schemaacceptancedisbursementsucceededevent)|true|The `acceptance.disbursement.succeeded` webhook event payload.|
 |» eventId|body|string(uuid)|true|The unique identifier for this webhook event. Use it to deduplicate deliveries.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp when the event occurred.|
@@ -34175,6 +36354,8 @@ Sends an `acceptance.disbursement.failed` event to your configured webhook URL w
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceDisbursementFailedEvent](#schemaacceptancedisbursementfailedevent)|true|The `acceptance.disbursement.failed` webhook event payload.|
 |» eventId|body|string(uuid)|true|The unique identifier for this webhook event. Use it to deduplicate deliveries.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp when the event occurred.|
@@ -34236,6 +36417,8 @@ Triggered when the `acceptance.top_up_link.created` webhook event is emitted. Yo
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceTopUpLinkCreatedEvent](#schemaacceptancetopuplinkcreatedevent)|true|The `acceptance.top_up_link.created` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -34287,6 +36470,8 @@ Triggered when the `acceptance.top_up_link.funds_added` webhook event is emitted
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[AcceptanceTopUpLinkFundsAddedEvent](#schemaacceptancetopuplinkfundsaddedevent)|true|The `acceptance.top_up_link.funds_added` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this webhook event. Use this for idempotency.|
 |» timestamp|body|string(date-time)|true|When this event occurred (ISO 8601 format).|
@@ -34340,6 +36525,8 @@ Fires whenever the operational status of a CDP service or operation changes — 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[HealthStatusUpdatedEvent](#schemahealthstatusupdatedevent)|true|The `health.status.updated` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which this event's transition occurred, not the time at which this webhook was delivered.|
@@ -34394,6 +36581,8 @@ Fires when a maintenance window is scheduled for a CDP service or operation, ahe
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[HealthMaintenanceScheduledEvent](#schemahealthmaintenancescheduledevent)|true|The `health.maintenance.scheduled` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which this event's transition occurred, not the time at which this webhook was delivered.|
@@ -34402,7 +36591,7 @@ Fires when a maintenance window is scheduled for a CDP service or operation, ahe
 |» » service|body|object|true|The service this maintenance window applies to.|
 |» » operation|body|object|false|The operation this maintenance window applies to. Omitted when the maintenance window applies to the service as a whole.|
 |» » startsAt|body|string(date-time)|true|The start time of the maintenance window: in the future for a `scheduled` window, in the past for one that has already `started`.|
-|» » expectedDurationSeconds|body|integer|true|The expected duration of the maintenance window, in seconds.|
+|» » expectedDurationSeconds|body|integer|false|The expected duration of the maintenance window, in seconds.|
 |» » status|body|object|true|The current status of the maintenance window.|
 |» » message|body|string|false|A human-readable description of the maintenance window.|
 |» » status|body|string|true|none|
@@ -34456,6 +36645,8 @@ Fires when a previously scheduled maintenance window begins; the affected servic
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[HealthMaintenanceStartedEvent](#schemahealthmaintenancestartedevent)|true|The `health.maintenance.started` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which this event's transition occurred, not the time at which this webhook was delivered.|
@@ -34464,7 +36655,7 @@ Fires when a previously scheduled maintenance window begins; the affected servic
 |» » service|body|object|true|The service this maintenance window applies to.|
 |» » operation|body|object|false|The operation this maintenance window applies to. Omitted when the maintenance window applies to the service as a whole.|
 |» » startsAt|body|string(date-time)|true|The start time of the maintenance window: in the future for a `scheduled` window, in the past for one that has already `started`.|
-|» » expectedDurationSeconds|body|integer|true|The expected duration of the maintenance window, in seconds.|
+|» » expectedDurationSeconds|body|integer|false|The expected duration of the maintenance window, in seconds.|
 |» » status|body|object|true|The current status of the maintenance window.|
 |» » message|body|string|false|A human-readable description of the maintenance window.|
 |» » status|body|string|true|none|
@@ -34517,6 +36708,8 @@ Fires when a maintenance window ends normally; the affected service's or operati
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[HealthMaintenanceCompletedEvent](#schemahealthmaintenancecompletedevent)|true|The `health.maintenance.completed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which this event's transition occurred, not the time at which this webhook was delivered.|
@@ -34578,6 +36771,8 @@ Fires when a previously scheduled maintenance window is canceled before it start
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[HealthMaintenanceCanceledEvent](#schemahealthmaintenancecanceledevent)|true|The `health.maintenance.canceled` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» timestamp|body|string(date-time)|true|The UTC ISO 8601 timestamp at which this event's transition occurred, not the time at which this webhook was delivered.|
@@ -34641,6 +36836,8 @@ Triggered when the `customers.capability.changed` webhook event is emitted. Your
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[CustomersCapabilityChangedEvent](#schemacustomerscapabilitychangedevent)|true|The `customers.capability.changed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -34695,6 +36892,8 @@ Triggered when the `customers.customer.deleted` webhook event is emitted. Your A
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[CustomersCustomerDeletedEvent](#schemacustomerscustomerdeletedevent)|true|The `customers.customer.deleted` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -34759,6 +36958,8 @@ Triggered when the `customers.requirement.changed` webhook event is emitted. You
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|X-Webhook-Signature|header|string|true|HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
+|X-Hook0-Signature|header|string|true|**Deprecated.** HMAC-SHA256 signature supplied on every webhook delivery. The signature is computed from the raw request body using the webhook secret supplied during creation of the webhook subscription.<br><br>Webhook receivers can cryptographically verify this header before processing the event to ensure the authenticity of the webhook delivery.<br><br>Refer to [the verify signatures documentation](https://docs.cdp.coinbase.com/webhooks/verify-signatures) to learn details about the full payload and the exact verification algorithm.<br><br>`X-Hook0-Signature` is deprecated and will eventually be removed. Use `X-Webhook-Signature` going forward. Both headers are sent with identical values and use the same verification algorithm and webhook secret.<br><br>This scheme applies to webhook delivery (outbound POSTs from CDP to your endpoint), not to inbound CDP API requests.|
 |body|body|[CustomersRequirementChangedEvent](#schemacustomersrequirementchangedevent)|true|The `customers.requirement.changed` webhook event payload.|
 |» eventId|body|string(uuid)|true|Unique identifier for this logical webhook event. Webhooks are delivered at least once, so your endpoint may receive duplicate deliveries for the same event. Use this `eventId` as the idempotency/deduplication key.|
 |» eventType|body|string|true|The type of webhook event.|
@@ -35104,6 +37305,7 @@ An error response including the code for the type of error and a human-readable 
 |errorType|mandate_canceled|
 |errorType|mandate_revoked|
 |errorType|mandate_invalid_status|
+|errorType|policy_not_applicable|
 |unauthorizedCapabilities|custodyCrypto|
 |unauthorizedCapabilities|custodyFiat|
 |unauthorizedCapabilities|custodyStablecoin|
@@ -35163,6 +37365,86 @@ Inner fields are write-only.
 |owner|object|false|none|The Owner of the Account to create.<br>* If omitted, the account will be owned by the Entity making the request.<br>* If the account is for a customer, the value will be a Customer ID,<br>  e.g. `customer_af2937b0-9846-4fe7-bfe9-ccc22d935114`.<br><br>* Further, the corresponding Customer must have all of the following capabilities enabled:<br>  - `custodyCrypto`<br>  - `custodyFiat`<br>  - `custodyStablecoin`.|
 |name|[AccountName](#schemaaccountname)|false|none|An optional name for the account. Must be 1-64 characters and can only contain alphanumeric characters, hyphens, and spaces.|
 |compliance|[Compliance](#schemacompliance)|false|none|Required when `owner` is a Customer ID; omit for Entity-owned accounts.|
+
+<h2 id="tocS_AccountPolicyId">AccountPolicyId</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccountpolicyid"></a>
+<a id="schema_AccountPolicyId"></a>
+<a id="tocSaccountpolicyid"></a>
+<a id="tocsaccountpolicyid"></a>
+
+```json
+"123e4567-e89b-12d3-a456-426614174000"
+```
+
+The ID of an account-scoped policy.
+
+<h2 id="tocS_AppliedAccountPolicy">AppliedAccountPolicy</h2>
+<!-- backwards compatibility -->
+<a id="schemaappliedaccountpolicy"></a>
+<a id="schema_AppliedAccountPolicy"></a>
+<a id="tocSappliedaccountpolicy"></a>
+<a id="tocsappliedaccountpolicy"></a>
+
+```json
+{
+  "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
+  "accountPolicyId": "123e4567-e89b-12d3-a456-426614174000"
+}
+```
+
+The policy applied to an account, if any. `accountPolicyId` is omitted when no policy is applied.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|accountId|[AccountId](#schemaaccountid)|true|none|The ID of the Account, which is a UUID prefixed by the string `account_`.|
+|accountPolicyId|[AccountPolicyId](#schemaaccountpolicyid)|false|none|The ID of an account-scoped policy.|
+
+<h2 id="tocS_UpdateAccountPolicyRequest">UpdateAccountPolicyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateaccountpolicyrequest"></a>
+<a id="schema_UpdateAccountPolicyRequest"></a>
+<a id="tocSupdateaccountpolicyrequest"></a>
+<a id="tocsupdateaccountpolicyrequest"></a>
+
+```json
+{
+  "accountPolicyId": "123e4567-e89b-12d3-a456-426614174000"
+}
+```
+
+The request body to apply a policy to an account.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|accountPolicyId|[AccountPolicyId](#schemaaccountpolicyid)|true|none|The ID of an account-scoped policy.|
+
+<h2 id="tocS_AccountPolicy">AccountPolicy</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccountpolicy"></a>
+<a id="schema_AccountPolicy"></a>
+<a id="tocSaccountpolicy"></a>
+<a id="tocsaccountpolicy"></a>
+
+```json
+{
+  "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
+  "accountPolicyId": "123e4567-e89b-12d3-a456-426614174000"
+}
+```
+
+The policy applied to an account.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|accountId|[AccountId](#schemaaccountid)|true|none|The ID of the Account, which is a UUID prefixed by the string `account_`.|
+|accountPolicyId|[AccountPolicyId](#schemaaccountpolicyid)|true|none|The ID of an account-scoped policy.|
 
 <h2 id="tocS_Asset">Asset</h2>
 <!-- backwards compatibility -->
@@ -35594,7 +37876,7 @@ Requirements are only shown for requested capabilities.
 |deadline|string(date-time)|false|none|Optional aggregate deadline by which this requirement must be satisfied.<br><br>For the `tos` requirement, this is the earliest set deadline among the<br>unaccepted required Terms of Service versions listed in `tosVersions`.<br>It is omitted only when none of the unaccepted versions has a deadline.<br>Do not infer `past_due` or whether the requirement blocks from this<br>aggregate field alone; inspect each version's deadline.<br>|
 |impact|[[CapabilityName](#schemacapabilityname)]|false|none|List of capabilities affected by this requirement, sorted alphabetically.<br>Only present for `due`, `past_due`, `pending`, or `rejected` statuses.<br>|
 |tosVersions|[[TermsOfService](#schematermsofservice)]|false|none|Required Terms of Service versions the Customer has not yet<br>accepted, with the metadata needed to render an acceptance UI<br>(each entry carries a stable `versionId`, the BCP 47<br>`languages` the version is published in, an optional per-version<br>`deadline`, and a language-agnostic `url`). A missing deadline means<br>acceptance is required immediately while the requirement status remains<br>`due`; only a set deadline in the past produces `past_due`. This field<br>appears only under the requirement key `tos`; do not infer meaning from<br>`tosVersions` on other requirement keys. Only populated for the `tos`<br>requirement; omitted on every other requirement key. Submit each<br>`versionId` back via `tosAcceptances[].versionId` on `Update Customer`<br>(or `Create Customer`) together with `language` and `acceptedAt` to<br>clear the requirement.<br>|
-|taxForms|[[TaxForm](#schemataxform)]|false|none|Required tax attestation forms the Customer has not yet completed.<br>This field appears only under the requirement key `taxAttestation`.<br>Submit each `form` back via `taxAttestations[].form` on<br>`Update Customer` (or `Create Customer`) together with the other<br>fields required for that form to clear the requirement.<br>|
+|taxForms|[[TaxForm](#schemataxform)]|false|none|Required tax attestation forms the Customer has not yet completed.<br>This field appears only under the requirement key `taxAttestation`.<br>Submit each `form` back via `taxAttestations[].form` on<br>`Update Customer` (or `Create Customer`) together with the other<br>fields required for that form to clear the requirement.<br><br>A recorded form stays valid while the name and taxpayer identification<br>number it certified stay the same. Changing `firstName`, `lastName`,<br>or `fullSsn` afterwards voids it: this requirement returns as `due`<br>with the form listed again and the capabilities in `impact[]` move<br>back to `pending` until a new attestation for that form is recorded.<br>Sending the new attestation in the same update as the change keeps<br>the capabilities active.<br>|
 
 #### Enumerated Values
 
@@ -35923,6 +38205,62 @@ A physical address with standard address components including street, city, stat
 |postCode|string|false|none|Postal or ZIP code.|
 |countryCode|string|false|none|ISO 3166-1 alpha-2 country code (2 characters). See https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes.|
 
+<h2 id="tocS_CustomerAddress">CustomerAddress</h2>
+<!-- backwards compatibility -->
+<a id="schemacustomeraddress"></a>
+<a id="schema_CustomerAddress"></a>
+<a id="tocScustomeraddress"></a>
+<a id="tocscustomeraddress"></a>
+
+```json
+{
+  "line1": null,
+  "line2": null,
+  "city": null,
+  "state": null,
+  "postCode": null,
+  "countryCode": "US"
+}
+```
+
+A US customer address. `line1` and `line2` are each at most 35
+characters, `city` is at most 40 characters, and `postCode` is at
+most 16 characters. `state` is a two-letter US state or territory
+code. Non-US `countryCode` values are rejected with a 400. A value
+over the maximum is rejected, not truncated.
+Shorten a long street the way IRS Publication 4164 shortens
+electronic `AddressLine1Txt` (35 characters). Use a postal suffix
+(`Street` as `St`, `Avenue` as `Ave`, `Boulevard` as `Blvd`, `Road`
+as `Rd`), write a half as `1/2` with no spaces, replace each period
+with a single space, and do not use two spaces in a row. Do not
+prefix a house, apartment, route, or PO Box number with `No.`,
+`Num`, `#`, or `Number` (`859 Adams Avenue No 7` fits as
+`859 Adams Ave 7`). Keep the apartment, suite, or box number, and
+put it on `line2` when it does not fit on `line1`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|line1|string|false|none|Primary street address.|
+|line2|string|false|none|Secondary address information.|
+|city|string|false|none|City or locality.|
+|state|string|false|none|State, province, or region.|
+|postCode|string|false|none|Postal or ZIP code.|
+|countryCode|string|false|none|ISO 3166-1 alpha-2 country code (2 characters). See https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes.|
+|line1|object|false|none|Number and street. At most 35 characters. Abbreviate a long<br>street with a postal suffix (`St`, `Ave`, `Blvd`, `Rd`) and<br>drop periods so the unit number still fits.<br>|
+|line2|object|false|none|Apartment, suite, or other secondary line. At most 35<br>characters. Abbreviate the same way as `line1`. Omit this<br>field when there is no second line.<br>|
+|city|object|false|none|City or locality. At most 40 characters.<br>|
+|postCode|object|false|none|Postal or ZIP code. At most 16 characters.<br>|
+|countryCode|string|false|none|ISO 3166-1 alpha-2 country code. Only US addresses<br>are currently supported.<br>|
+|state|object|false|none|Two-letter US state or territory code (`CA`, `DC`, `PR`),<br>without a country prefix.<br>|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|countryCode|US|
+
 <h2 id="tocS_DateOfBirthLenient">DateOfBirthLenient</h2>
 <!-- backwards compatibility -->
 <a id="schemadateofbirthlenient"></a>
@@ -36014,9 +38352,9 @@ Read responses return the narrower `Individual` object (only `firstName`,
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|firstName|string|false|none|First name (given name).|
-|lastName|string|false|none|Last name (family name/surname).|
-|address|object|false|none|Primary residential address. Only US addresses are currently<br>supported. Non-US `countryCode` values are rejected with a 400.<br>|
+|firstName|string|false|none|First name (given name). At most 60 characters.|
+|lastName|string|false|none|Last name (family name/surname). At most 60 characters.|
+|address|object|false|none|Primary residential address. Only US addresses are currently<br>supported. Non-US `countryCode` values are rejected with a 400.<br>`line1` and `line2` are each at most 35 characters, `city` at<br>most 40, and `postCode` at most 16. Abbreviate a long street<br>as described on `CustomerAddress`.<br>|
 |ssnLast4|string|false|none|Last 4 digits of the Social Security Number (US only).<br>Used for identity verification.<br>|
 |dateOfBirth|object|false|none|Date of birth.|
 |fullSsn|string|false|none|Full Social Security Number (US only).<br>|
@@ -36187,6 +38525,12 @@ required form listed in `Customer.requirements.taxAttestation.taxForms[]`
 (returned on `Get Customer`, `Create Customer`, and `Update Customer`
 whenever a `taxAttestation` requirement is unsatisfied). The `form` field
 selects the variant and determines which additional fields are required.
+
+An attestation certifies the customer's name and taxpayer identification
+number as they are at submission. If `firstName`, `lastName`, or `fullSsn`
+changes later, the attestation is voided and the `taxAttestation`
+requirement returns until a new one for the same `form` is submitted;
+include it in the same update as the change to avoid an interruption.
 
 ### Properties
 
@@ -36456,6 +38800,7 @@ Crypto-specific deposit destination details. In responses, this object is always
 |network|solana|
 |network|arbitrum|
 |network|optimism|
+|network|polygon|
 |network|monad|
 |network|sui|
 |network|avacchain|
@@ -36484,6 +38829,27 @@ The account and asset where incoming deposits should be credited.
 |accountId|object|false|none|The ID of the CDP Account to which deposited funds should be transferred.|
 |asset|object|true|none|The symbol of the asset that should land in the target account.|
 
+<h2 id="tocS_DestinationTag">DestinationTag</h2>
+<!-- backwards compatibility -->
+<a id="schemadestinationtag"></a>
+<a id="schema_DestinationTag"></a>
+<a id="tocSdestinationtag"></a>
+<a id="tocsdestinationtag"></a>
+
+```json
+"1234567890"
+```
+
+The destination tag of the onchain address. Destination tags are used by certain networks
+(primarily XRP/Ripple) to identify specific recipients when multiple users share a single address.
+The tag ensures funds are credited to the correct account within the shared address.
+
+Examples by network:
+- XRP/Ripple: Numeric values like "1234567890" or "123456"
+- Stellar (XLM): Memos which can be text, ID, or hash format
+
+Note: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags.
+
 <h2 id="tocS_OnchainAddress">OnchainAddress</h2>
 <!-- backwards compatibility -->
 <a id="schemaonchainaddress"></a>
@@ -36507,8 +38873,8 @@ The target of the payment is an onchain address.
 |---|---|---|---|---|
 |address|object|true|none|The onchain crypto address of the recipient.<br><br>Examples:<br>- EVM address: 0xabc1234567890abcdef1234567890abcdef123456<br>- Solana address: HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT<br>- XRP address: rhccc5p23aKiCGFcEqqnjEfLRZ6xEvfy3s<br>|
 |network|[PaymentNetwork](#schemapaymentnetwork)|true|none|The blockchain network for crypto payments, transfers, and deposit destinations.|
-|destinationTag|string|false|none|The destination tag of the onchain address. Destination tags are used by certain networks<br>(primarily XRP/Ripple) to identify specific recipients when multiple users share a single address.<br>The tag ensures funds are credited to the correct account within the shared address.<br><br>Examples by network:<br>- XRP/Ripple: Numeric values like "1234567890" or "123456"<br>- Stellar (XLM): Memos which can be text, ID, or hash format<br><br>Note: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags.<br>|
-|asset|object|true|none|Asset symbol of the payment received by the recipient. Supported values are `usdc` and `eurc`.|
+|destinationTag|[DestinationTag](#schemadestinationtag)|false|none|The destination tag of the onchain address. Destination tags are used by certain networks<br>(primarily XRP/Ripple) to identify specific recipients when multiple users share a single address.<br>The tag ensures funds are credited to the correct account within the shared address.<br><br>Examples by network:<br>- XRP/Ripple: Numeric values like "1234567890" or "123456"<br>- Stellar (XLM): Memos which can be text, ID, or hash format<br><br>Note: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags.<br>|
+|asset|object|true|none|Asset symbol of the payment received by the recipient.<br><br>- Supported: `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`.<br>|
 
 #### Enumerated Values
 
@@ -36519,6 +38885,7 @@ The target of the payment is an onchain address.
 |network|solana|
 |network|arbitrum|
 |network|optimism|
+|network|polygon|
 |network|monad|
 |network|sui|
 |network|avacchain|
@@ -36547,8 +38914,8 @@ Routes deposited funds to an external onchain address.
 |---|---|---|---|---|
 |address|object|true|none|The onchain crypto address of the recipient.<br><br>Examples:<br>- EVM address: 0xabc1234567890abcdef1234567890abcdef123456<br>- Solana address: HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT<br>- XRP address: rhccc5p23aKiCGFcEqqnjEfLRZ6xEvfy3s<br>|
 |network|[PaymentNetwork](#schemapaymentnetwork)|true|none|The blockchain network for crypto payments, transfers, and deposit destinations.|
-|destinationTag|string|false|none|The destination tag of the onchain address. Destination tags are used by certain networks<br>(primarily XRP/Ripple) to identify specific recipients when multiple users share a single address.<br>The tag ensures funds are credited to the correct account within the shared address.<br><br>Examples by network:<br>- XRP/Ripple: Numeric values like "1234567890" or "123456"<br>- Stellar (XLM): Memos which can be text, ID, or hash format<br><br>Note: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags.<br>|
-|asset|object|true|none|Asset symbol of the payment received by the recipient. Supported values are `usdc` and `eurc`.|
+|destinationTag|[DestinationTag](#schemadestinationtag)|false|none|The destination tag of the onchain address. Destination tags are used by certain networks<br>(primarily XRP/Ripple) to identify specific recipients when multiple users share a single address.<br>The tag ensures funds are credited to the correct account within the shared address.<br><br>Examples by network:<br>- XRP/Ripple: Numeric values like "1234567890" or "123456"<br>- Stellar (XLM): Memos which can be text, ID, or hash format<br><br>Note: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags.<br>|
+|asset|object|true|none|Asset symbol of the payment received by the recipient.<br><br>- Supported: `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`.<br>|
 
 #### Enumerated Values
 
@@ -36559,6 +38926,7 @@ Routes deposited funds to an external onchain address.
 |network|solana|
 |network|arbitrum|
 |network|optimism|
+|network|polygon|
 |network|monad|
 |network|sui|
 |network|avacchain|
@@ -36932,6 +39300,7 @@ Crypto-specific details for creating a deposit destination.
 |network|solana|
 |network|arbitrum|
 |network|optimism|
+|network|polygon|
 |network|monad|
 |network|sui|
 |network|avacchain|
@@ -37121,7 +39490,7 @@ The Account specific details for the transfer.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |accountId|object|true|none|The ID of the Account.|
-|asset|object|true|none|The asset symbol. Supported values are `usdc`, `eurc`, `usd`, and `eur`.|
+|asset|object|true|none|The asset symbol. Supported values are `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`, `usd`, and `eur`.|
 
 <h2 id="tocS_PaymentMethodId">PaymentMethodId</h2>
 <!-- backwards compatibility -->
@@ -37206,17 +39575,17 @@ The originating ACH deposit details for the transfer source. Present when funds 
 }
 ```
 
-The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination.
+The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination. Sender details (`omad`, `accountNumber`, `originatorName`, and `originatorToBeneficiary`) are not captured for entity-owned Fedwire deposits: the first three are returned empty and `originatorToBeneficiary` may be absent. Match those deposits by deposit destination and reference code rather than by sender.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |currency|object|true|none|The fiat currency of the Fedwire deposit (e.g., `usd`).|
-|omad|string|true|none|The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message.|
-|accountNumber|string|true|none|The originator's bank account number. Masked on webhook payloads.|
-|originatorName|string|true|none|The name of the originator. Masked on webhook payloads.|
-|originatorToBeneficiary|[string]|false|none|The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads.|
+|omad|string|true|none|The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message. Returned empty for entity Fedwire deposits.|
+|accountNumber|string|true|none|The originator's bank account number. Masked on webhook payloads. Returned empty for entity Fedwire deposits.|
+|originatorName|string|true|none|The name of the originator. Masked on webhook payloads. Returned empty for entity Fedwire deposits.|
+|originatorToBeneficiary|[string]|false|none|The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads. May be absent for entity Fedwire deposits.|
 
 <h2 id="tocS_TransferSource">TransferSource</h2>
 <!-- backwards compatibility -->
@@ -37239,7 +39608,7 @@ The source of the transfer.
 |*oneOf*|[PaymentMethod](#schemapaymentmethod)|false|none|The Payment Method specific details for the transfer.|
 |*oneOf*|[OnchainAddress](#schemaonchainaddress)|false|none|The target of the payment is an onchain address.|
 |*oneOf*|[AchDepositSource](#schemaachdepositsource)|false|none|The originating ACH deposit details for the transfer source. Present when funds were deposited via ACH into a deposit destination.|
-|*oneOf*|[FedwireDepositSource](#schemafedwiredepositsource)|false|none|The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination.|
+|*oneOf*|[FedwireDepositSource](#schemafedwiredepositsource)|false|none|The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination. Sender details (`omad`, `accountNumber`, `originatorName`, and `originatorToBeneficiary`) are not captured for entity-owned Fedwire deposits: the first three are returned empty and `originatorToBeneficiary` may be absent. Match those deposits by deposit destination and reference code rather than by sender.|
 
 <h2 id="tocS_EmailAddress">EmailAddress</h2>
 <!-- backwards compatibility -->
@@ -37446,6 +39815,59 @@ The actual executed values are populated in the `transfer` resource post-executi
 |fees|[TransferFees](#schematransferfees)|false|none|The estimated fees at the time this estimate was captured.|
 |estimatedAt|string(date-time)|true|none|The date and time when this estimate was captured.|
 
+<h2 id="tocS_TransferFailureCode">TransferFailureCode</h2>
+<!-- backwards compatibility -->
+<a id="schematransferfailurecode"></a>
+<a id="schema_TransferFailureCode"></a>
+<a id="tocStransferfailurecode"></a>
+<a id="tocstransferfailurecode"></a>
+
+```json
+"insufficient_balance"
+```
+
+A stable, machine-readable code indicating why the transfer reached the terminal `failed` state. New values may be added over time, so clients should tolerate an unrecognized value by falling back to `failureMessage`. See the [failures reference](https://docs.cdp.coinbase.com/api-reference/v2/failures#transfers) for per-code detail, including retry guidance.
+
+<h2 id="tocS_TransferFailureDetails">TransferFailureDetails</h2>
+<!-- backwards compatibility -->
+<a id="schematransferfailuredetails"></a>
+<a id="schema_TransferFailureDetails"></a>
+<a id="tocStransferfailuredetails"></a>
+<a id="tocstransferfailuredetails"></a>
+
+```json
+{
+  "failureCode": "insufficient_balance",
+  "failureMessage": "Insufficient balance to complete this transfer.",
+  "failureLink": "https://docs.cdp.coinbase.com/api-reference/v2/failures#insufficient_balance"
+}
+```
+
+Structured, machine-readable information about why a transfer failed. Always present when `status` is `failed` (a `generic_failure` code is used when no more specific code applies), and omitted otherwise.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|failureCode|[TransferFailureCode](#schematransferfailurecode)|true|none|A stable, machine-readable code indicating why the transfer reached the terminal `failed` state. New values may be added over time, so clients should tolerate an unrecognized value by falling back to `failureMessage`. See the [failures reference](https://docs.cdp.coinbase.com/api-reference/v2/failures#transfers) for per-code detail, including retry guidance.|
+|failureMessage|string|true|none|A human-readable description of why the transfer failed.|
+|failureLink|object|true|none|A link to documentation with detail on this `failureCode`, including cause, resolution steps, and retry guidance.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|failureCode|risk_review_rejected|
+|failureCode|insufficient_balance|
+|failureCode|quote_validation_failed|
+|failureCode|validation_failed|
+|failureCode|timeout|
+|failureCode|reversed|
+|failureCode|provider_error|
+|failureCode|internal_error|
+|failureCode|capability_rejected|
+|failureCode|generic_failure|
+
 <h2 id="tocS_DepositDestinationReference">DepositDestinationReference</h2>
 <!-- backwards compatibility -->
 <a id="schemadepositdestinationreference"></a>
@@ -37560,6 +39982,7 @@ A Transfer represents all the information needed to execute a transfer and track
 |estimate|[TransferEstimate](#schematransferestimate)|false|none|Captures estimated values for transfers where amounts can't be guaranteed (e.g., USDC -> EURC).<br><br>The values in `estimate` are not modified after a transfer is executed. They are preserved as an immutable record of the original pre-execution snapshot.<br><br>The actual executed values are populated in the `transfer` resource post-execution.|
 |completedAt|string(date-time)|false|none|The date and time the transfer was completed.|
 |failureReason|string|false|none|The reason for failure, if the transfer failed. Only present when status is `failed`.|
+|failureDetails|object|false|none|Structured, machine-readable failure information. Always present when status is `failed` (a `generic_failure` code is used when no more specific code applies), and omitted otherwise. Prefer this over the free-text `failureReason` for programmatic error handling.|
 |expiresAt|string(date-time)|false|none|The date and time when this transfer will expire if not executed. Only present for `quoted` status. A new transfer must be created to obtain an updated quote after expiration. Required when validateOnly is false.|
 |executedAt|string(date-time)|false|none|The date and time the transfer was executed and moved to processing. Only present when status has progressed beyond `quoted`.|
 |createdAt|string(date-time)|false|none|The date and time the transfer was created. Required when validateOnly is false.|
@@ -37634,9 +40057,75 @@ The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share cer
 When `isIntermediary` is `true`, you must provide the `originator` object with the following details:
 - The originator's (i.e. your end customer's) name
 - The originator's address
-- Your organization's VASP information (`virtualAssetServiceProvider` object with `identifier`, `name`, and `address`)
+- The originating institution (`financialServiceProvider` object with `name`, `address`, and `identifier`)
+- The originator's `accountNumber` at that institution when the originator is not directly custodied; omit otherwise
 
 In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.
+
+<h2 id="tocS_FinancialServiceProviderIdentifier">FinancialServiceProviderIdentifier</h2>
+<!-- backwards compatibility -->
+<a id="schemafinancialserviceprovideridentifier"></a>
+<a id="schema_FinancialServiceProviderIdentifier"></a>
+<a id="tocSfinancialserviceprovideridentifier"></a>
+<a id="tocsfinancialserviceprovideridentifier"></a>
+
+```json
+{
+  "type": "lei",
+  "value": "5493001KJTIIGC8Y1R17"
+}
+```
+
+Identifier for a financial service provider. The scheme in `type` determines how `value` is interpreted and validated.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|The identifier scheme used by `value`. Accepted schemes depend on the party; see the `financialServiceProvider` property on each party.|
+|value|string|true|none|The identifier value, in the scheme declared by `type`: a UUID for `registry_id`, or a 20-character ISO 17442 LEI for `lei`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|registry_id|
+|type|lei|
+
+<h2 id="tocS_FinancialServiceProvider">FinancialServiceProvider</h2>
+<!-- backwards compatibility -->
+<a id="schemafinancialserviceprovider"></a>
+<a id="schema_FinancialServiceProvider"></a>
+<a id="tocSfinancialserviceprovider"></a>
+<a id="tocsfinancialserviceprovider"></a>
+
+```json
+{
+  "name": "Fidelity Digital Asset Services, LLC",
+  "identifier": {
+    "type": "lei",
+    "value": "5493001KJTIIGC8Y1R17"
+  },
+  "address": {
+    "line1": "123 Market St",
+    "line2": "Suite 400",
+    "city": "San Francisco",
+    "state": "California",
+    "postCode": "94105",
+    "countryCode": "US"
+  }
+}
+```
+
+A financial service provider associated with a travel rule party: the institution that holds the party's account and moves funds on their behalf. Use this instead of the deprecated `financialInstitution` and `virtualAssetServiceProvider` inputs.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|Display name of the financial service provider.|
+|identifier|[FinancialServiceProviderIdentifier](#schemafinancialserviceprovideridentifier)|false|none|Identifier for a financial service provider. The scheme in `type` determines how `value` is interpreted and validated.|
+|address|[PhysicalAddress](#schemaphysicaladdress)|false|none|A physical address with standard address components including street, city, state/province, postal code, and country.|
 
 <h2 id="tocS_TravelRuleParty">TravelRuleParty</h2>
 <!-- backwards compatibility -->
@@ -37667,7 +40156,8 @@ Information about a party (originator or beneficiary) for travel rule compliance
 |---|---|---|---|---|
 |name|string|false|none|Full name of the party.|
 |address|[PhysicalAddress](#schemaphysicaladdress)|false|none|A physical address with standard address components including street, city, state/province, postal code, and country.|
-|financialInstitution|string|false|none|Name of the financial institution.|
+|financialInstitution|string|false|none|**Deprecated.** Name of the financial institution.<br><br>> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted<br>> for backward compatibility; no removal date has been announced. Replacement:<br>> `financialServiceProvider.name` with a typed `identifier` — `registry_id` on<br>> the beneficiary, `registry_id` or `lei` on the intermediary send originator.<br>> Do not send both fields for the same party.|
+|financialServiceProvider|object|false|none|Structured financial service provider for this party. On the beneficiary, `identifier.type` must be `registry_id`. On the originator, either `registry_id` or `lei` is accepted, and only when `isIntermediary` is true.|
 
 <h2 id="tocS_DateOfBirth">DateOfBirth</h2>
 <!-- backwards compatibility -->
@@ -37712,6 +40202,7 @@ Date of birth.
     "postCode": "94105",
     "countryCode": "US"
   },
+  "accountNumber": "123456789",
   "virtualAssetServiceProvider": {
     "identifier": "5493001KJTIIGC8Y1R17",
     "name": "Fidelity Digital Asset Services, LLC",
@@ -37741,8 +40232,10 @@ Originator (sender) party.
 |---|---|---|---|---|
 |name|string|false|none|Full name of the party.|
 |address|[PhysicalAddress](#schemaphysicaladdress)|false|none|A physical address with standard address components including street, city, state/province, postal code, and country.|
-|financialInstitution|string|false|none|Name of the financial institution.|
-|virtualAssetServiceProvider|object|false|none|Information about the originating Virtual Asset Service Provider (VASP) that handles cryptocurrency or other virtual assets on behalf of customers.|
+|financialInstitution|string|false|none|**Deprecated.** Name of the financial institution.<br><br>> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted<br>> for backward compatibility; no removal date has been announced. Replacement:<br>> `financialServiceProvider.name` with a typed `identifier` — `registry_id` on<br>> the beneficiary, `registry_id` or `lei` on the intermediary send originator.<br>> Do not send both fields for the same party.|
+|financialServiceProvider|object|false|none|Structured financial service provider for this party. On the beneficiary, `identifier.type` must be `registry_id`. On the originator, either `registry_id` or `lei` is accepted, and only when `isIntermediary` is true.|
+|accountNumber|string|false|none|The originator's account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.|
+|virtualAssetServiceProvider|object|false|none|**Deprecated.** Information about the originating Virtual Asset Service Provider (VASP) that<br>handles cryptocurrency or other virtual assets on behalf of customers.<br><br>> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted<br>> for backward compatibility; no removal date has been announced. Replacement:<br>> `financialServiceProvider` with the same `name` and `address` and a typed<br>> `identifier`. This party, the intermediary send originator, accepts<br>> `identifier.type` of `registry_id` (a UUID) or `lei`. The legacy `identifier`<br>> string is passed through unchanged and is not converted into a typed<br>> identifier. Do not send this field and `financialServiceProvider` for the<br>> same party.|
 |personalId|string|false|none|Personal identifier for travel rule compliance. For individuals: passport number, national ID, or driver's license. For institutions: LEI (Legal Entity Identifier).|
 |dateOfBirth|object|false|none|Date of birth of the originator. Required by certain jurisdictions (such as Coinbase Luxembourg) to satisfy Travel Rule reporting obligations.|
 
@@ -37776,7 +40269,8 @@ Beneficiary (receiver) party.
 |---|---|---|---|---|
 |name|string|false|none|Full name of the party.|
 |address|[PhysicalAddress](#schemaphysicaladdress)|false|none|A physical address with standard address components including street, city, state/province, postal code, and country.|
-|financialInstitution|string|false|none|Name of the financial institution.|
+|financialInstitution|string|false|none|**Deprecated.** Name of the financial institution.<br><br>> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted<br>> for backward compatibility; no removal date has been announced. Replacement:<br>> `financialServiceProvider.name` with a typed `identifier` — `registry_id` on<br>> the beneficiary, `registry_id` or `lei` on the intermediary send originator.<br>> Do not send both fields for the same party.|
+|financialServiceProvider|object|false|none|Structured financial service provider for this party. On the beneficiary, `identifier.type` must be `registry_id`. On the originator, either `registry_id` or `lei` is accepted, and only when `isIntermediary` is true.|
 |walletType|string|false|none|The type of the beneficiary's wallet.|
 
 #### Enumerated Values
@@ -37808,10 +40302,13 @@ Beneficiary (receiver) party.
       "postCode": "94105",
       "countryCode": "US"
     },
-    "financialInstitution": "PayPal, Inc.",
-    "virtualAssetServiceProvider": {
-      "identifier": "5493001KJTIIGC8Y1R17",
+    "accountNumber": "123456789",
+    "financialServiceProvider": {
       "name": "Fidelity Digital Asset Services, LLC",
+      "identifier": {
+        "type": "lei",
+        "value": "5493001KJTIIGC8Y1R17"
+      },
       "address": {
         "line1": "123 Market St",
         "line2": "Suite 400",
@@ -37836,7 +40333,14 @@ Beneficiary (receiver) party.
       "postCode": "75001",
       "countryCode": "FR"
     },
-    "walletType": "custodial"
+    "walletType": "custodial",
+    "financialServiceProvider": {
+      "name": "Example Beneficiary VASP",
+      "identifier": {
+        "type": "registry_id",
+        "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+      }
+    }
   }
 }
 ```
@@ -37848,7 +40352,7 @@ Required Travel Rule fields differ by region. These requirements are determined 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |isSelf|boolean|false|none|Indicates whether the user attests that the receiving wallet belongs to them.|
-|isIntermediary|[IsIntermediary](#schemaisintermediary)|false|none|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- Your organization's VASP information (`virtualAssetServiceProvider` object with `identifier`, `name`, and `address`)<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
+|isIntermediary|[IsIntermediary](#schemaisintermediary)|false|none|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- The originating institution (`financialServiceProvider` object with `name`, `address`, and `identifier`)<br>- The originator's `accountNumber` at that institution when the originator is not directly custodied; omit otherwise<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
 |attestVerifiedWalletOwnership|boolean|false|none|When `true`, you attest that the beneficiary's wallet ownership has been verified out-of-band. Instructs Coinbase to skip the wallet verification check for this transfer.<br><br>**Only valid when `isIntermediary` is `true`.** You can only attest to the beneficiary's wallet ownership when your organization is acting as the originating VASP on behalf of your end customer, and Coinbase is acting as the intermediary VASP. Returns a `400` error if set to `true` when `isIntermediary` is `false` or omitted.|
 |originator|[TravelRuleOriginator](#schematravelruleoriginator)|false|none|Originator (sender) party.|
 |beneficiary|[TravelRuleBeneficiary](#schematravelrulebeneficiary)|false|none|Beneficiary (receiver) party.|
@@ -37903,7 +40407,7 @@ A request to create a transfer.
 |source|[CreateTransferSource](#schemacreatetransfersource)|true|none|The source of the transfer.|
 |target|[TransferTarget](#schematransfertarget)|true|none|The target of the transfer.|
 |amount|object|true|none|The amount of the transfer, as a decimal string in standard unit denomination of the asset specified by `asset` (e.g., "100.00" for 100 USD, "0.05" for 0.05 ETH).|
-|asset|object|true|none|The symbol of the asset for the amount. This must be one of the assets of the source or target.|
+|asset|object|true|none|The symbol of the asset for the amount. It must match the asset of the source when `amountType` is `source` (the default), or the asset of the target when `amountType` is `target`.|
 |amountType|string|false|none|Specifies whether the given amount is to be received by the target or taken from the source.<br><br>- `target`: The transfer `target` receives the exact value specified in `amount`. Fees are added to the amount taken from the transfer `source`.<br>- `source`: The transfer `target` receives the value specified in `amount`, minus any fees.<br>|
 |validateOnly|boolean|false|none|If true, validates the transfer without initiating it.  If the request is valid, a 2xx will be returned. If the request is invalid, a 4xx error will be returned. The response will include an errorType, for e.g. invalid_target if the specified target cannot receive funds.|
 |execute|boolean|true|none|Whether to immediately execute the transfer. If false, the transfer will be created in quoted status and must be executed manually via the /execute endpoint.|
@@ -37931,13 +40435,22 @@ A request to create a transfer.
 }
 ```
 
-Information about the Virtual Asset Service Provider (VASP) for a deposit travel rule submission.
+Information about the Virtual Asset Service Provider (VASP) for a deposit
+travel rule submission.
+
+> **Deprecation Notice:** Superseded by
+> `DepositTravelRuleOriginator.financialServiceProvider`. Accepted for backward
+> compatibility; no removal date has been announced. The deposit originator
+> accepts `identifier.type: registry_id` only, as a UUID; `lei` is rejected. The
+> legacy `identifier` string is passed through unchanged and is not a substitute
+> for a registry ID. Do not send this field and `financialServiceProvider` for the
+> same party.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|identifier|string|false|none|The Legal Entity Identifier (LEI) of the Virtual Asset Service Provider (VASP).|
+|identifier|string|false|none|Identifier of the Virtual Asset Service Provider (VASP), passed through as provided.|
 |name|string|false|none|The name of the Virtual Asset Service Provider (VASP).|
 
 <h2 id="tocS_DepositTravelRuleOriginator">DepositTravelRuleOriginator</h2>
@@ -37957,10 +40470,13 @@ Information about the Virtual Asset Service Provider (VASP) for a deposit travel
     "postCode": "94105",
     "countryCode": "US"
   },
-  "financialInstitution": "PayPal, Inc.",
-  "virtualAssetServiceProvider": {
-    "identifier": "5493001KJTIIGC8Y1R17",
-    "name": "Fidelity Digital Asset Services, LLC"
+  "accountNumber": "123456789",
+  "financialServiceProvider": {
+    "name": "Fidelity Digital Asset Services, LLC",
+    "identifier": {
+      "type": "registry_id",
+      "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+    }
   },
   "personalId": "123-45-6789",
   "dateOfBirth": {
@@ -37978,10 +40494,12 @@ Originator information for a deposit travel rule submission.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|accountNumber|string|false|none|The originator's account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.|
 |name|string|false|none|Full name of the originator.|
 |address|[PhysicalAddress](#schemaphysicaladdress)|false|none|A physical address with standard address components including street, city, state/province, postal code, and country.|
-|financialInstitution|string|false|none|Name of the financial institution.|
-|virtualAssetServiceProvider|[DepositTravelRuleVasp](#schemadeposittravelrulevasp)|false|none|Information about the Virtual Asset Service Provider (VASP) for a deposit travel rule submission.|
+|financialInstitution|string|false|none|**Deprecated.** Name of the financial institution.<br><br>> **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted<br>> for backward compatibility; no removal date has been announced. Replacement:<br>> `financialServiceProvider.name` with `identifier.type: registry_id`. Do not<br>> send both fields for the same party.|
+|virtualAssetServiceProvider|[DepositTravelRuleVasp](#schemadeposittravelrulevasp)|false|none|**Deprecated.** Information about the Virtual Asset Service Provider (VASP) for a deposit<br>travel rule submission.<br><br>> **Deprecation Notice:** Superseded by<br>> `DepositTravelRuleOriginator.financialServiceProvider`. Accepted for backward<br>> compatibility; no removal date has been announced. The deposit originator<br>> accepts `identifier.type: registry_id` only, as a UUID; `lei` is rejected. The<br>> legacy `identifier` string is passed through unchanged and is not a substitute<br>> for a registry ID. Do not send this field and `financialServiceProvider` for the<br>> same party.|
+|financialServiceProvider|object|false|none|Structured financial service provider for the originator. `identifier.type` must be `registry_id`; `lei` is not accepted on deposit submissions.|
 |personalId|string|false|none|Personal identifier for travel rule compliance. For individuals: passport number, national ID, or driver's license. For institutions: LEI (Legal Entity Identifier).|
 |dateOfBirth|object|false|none|Date of birth of the originator.|
 |walletType|string|false|none|The type of the originator's wallet.|
@@ -38035,10 +40553,13 @@ Beneficiary information for a deposit travel rule submission.
       "postCode": "94105",
       "countryCode": "US"
     },
-    "financialInstitution": "PayPal, Inc.",
-    "virtualAssetServiceProvider": {
-      "identifier": "5493001KJTIIGC8Y1R17",
-      "name": "Fidelity Digital Asset Services, LLC"
+    "accountNumber": "123456789",
+    "financialServiceProvider": {
+      "name": "Fidelity Digital Asset Services, LLC",
+      "identifier": {
+        "type": "registry_id",
+        "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+      }
     },
     "personalId": "123-45-6789",
     "dateOfBirth": {
@@ -38061,7 +40582,7 @@ Request body for submitting travel rule information for a deposit transfer. Requ
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |isSelf|boolean|false|none|Indicates whether the user attests that the originating wallet belongs to them.|
-|isIntermediary|[IsIntermediary](#schemaisintermediary)|false|none|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- Your organization's VASP information (`virtualAssetServiceProvider` object with `identifier`, `name`, and `address`)<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
+|isIntermediary|[IsIntermediary](#schemaisintermediary)|false|none|Indicates whether **Coinbase is acting as the intermediary Virtual Asset Service Provider (VASP)**, and your organization is acting as an originating VASP on behalf of your own end customer.<br><br>**Background:**<br><br>The Travel Rule (FATF Recommendation 16) requires VASPs to collect and share certain information about virtual asset transfers. If your organization is a VASP, and you are acting on behalf of your end customer, you must provide additional Travel Rule data to satisfy compliance requirements.<br><br>**Set to `true` when** your organization is itself a VASP acting on behalf of your own end customer (the true originator).<br><br>**Set to `false` (or omit) when** your organization is not itself a VASP acting on behalf of an end customer — for example, if the virtual assets involved are your organization's own funds.<br><br>**Impact on required fields:**<br><br>When `isIntermediary` is `true`, you must provide the `originator` object with the following details:<br>- The originator's (i.e. your end customer's) name<br>- The originator's address<br>- The originating institution (`financialServiceProvider` object with `name`, `address`, and `identifier`)<br>- The originator's `accountNumber` at that institution when the originator is not directly custodied; omit otherwise<br><br>In certain jurisdictions, `personalId` and `dateOfBirth` must also reflect the **original sender's** identity — not your organization's. These fields will not be auto-populated from any internal KYC data when `isIntermediary` is `true`.<br>|
 |attestVerifiedWalletOwnership|boolean|false|none|When `true`, you attest that the originating wallet's ownership has been verified out-of-band. Instructs Coinbase to skip the wallet verification check for this travel-rule submission.<br><br>**Only valid when `isIntermediary` is `true`.** You can only attest to the originating wallet's ownership when your organization is acting as the originating VASP on behalf of your end customer, and Coinbase is acting as the intermediary VASP. Returns a `400` error if set to `true` when `isIntermediary` is `false` or omitted.|
 |originator|object|false|none|Originator information for the travel rule submission.|
 |beneficiary|object|false|none|Beneficiary information for the travel rule submission.|
@@ -38649,6 +41170,29 @@ An onchain address from which funds are pulled to fund the refund. Network and a
 |---|---|---|---|---|
 |address|object|true|none|The onchain crypto address from which to fund the refund.|
 
+<h2 id="tocS_RefundCoinbase">RefundCoinbase</h2>
+<!-- backwards compatibility -->
+<a id="schemarefundcoinbase"></a>
+<a id="schema_RefundCoinbase"></a>
+<a id="tocSrefundcoinbase"></a>
+<a id="tocsrefundcoinbase"></a>
+
+```json
+{
+  "coinbaseUserId": "coinbase_user_abc123",
+  "asset": "usdc"
+}
+```
+
+The merchant's Coinbase retail account the refund is paid from, identified by `coinbaseUserId`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|coinbaseUserId|string|true|none|The unique identifier of the Coinbase retail account.|
+|asset|object|true|none|The asset to refund. Currently only `usdc` is supported.|
+
 <h2 id="tocS_RefundSource">RefundSource</h2>
 <!-- backwards compatibility -->
 <a id="schemarefundsource"></a>
@@ -38663,7 +41207,7 @@ An onchain address from which funds are pulled to fund the refund. Network and a
 }
 ```
 
-The source from which a refund is funded.
+The source from which a refund is funded: a CDP account (`accountId`), an onchain address (`address`), or a Coinbase retail account (`coinbaseUserId`).
 
 ### Properties
 
@@ -38671,6 +41215,7 @@ The source from which a refund is funded.
 |---|---|---|---|---|
 |*oneOf*|[transfers_Account](#schematransfers_account)|false|none|The Account specific details for the transfer.|
 |*oneOf*|[RefundWallet](#schemarefundwallet)|false|none|An onchain address from which funds are pulled to fund the refund. Network and asset are inferred from the payment session.|
+|*oneOf*|[RefundCoinbase](#schemarefundcoinbase)|false|none|The merchant's Coinbase retail account the refund is paid from, identified by `coinbaseUserId`.|
 
 <h2 id="tocS_Refund">Refund</h2>
 <!-- backwards compatibility -->
@@ -38712,7 +41257,7 @@ A return of previously captured funds to the payer. Multiple partial refunds are
 |---|---|---|---|---|
 |refundId|object|false|none|The unique identifier of the refund.|
 |paymentSessionId|object|false|none|The ID of the payment session this refund belongs to.|
-|source|object|false|none|The source from which the refund is funded. Can be a CDP account or an onchain address.|
+|source|object|false|none|The source from which the refund is funded. Can be a CDP account, an onchain address, or a Coinbase retail account.|
 |status|object|false|none|The current status of the refund.|
 |amount|string|false|none|A decimal representation of the refunded amount, denominated in the session's `asset`.|
 |reason|string|false|none|The reason for the refund.|
@@ -39769,7 +42314,7 @@ A requested payer wallet address that has no eligible authorization option for t
 |address|object|true|none|The requested payer wallet address that has no eligible authorization option.|
 |code|string|true|none|A machine-readable code indicating why this address has no eligible authorization option. The enum is closed — any value the server returns must be listed below. Adding a new code is a deliberate, coordinated API change; clients receiving an undocumented value should treat it as a server violating the spec.|
 |message|string|true|none|A human-readable, English-language description of why this address has no eligible authorization option. Suitable for surfacing in product UIs — does not contain personally identifiable information or internal infrastructure details. Clients that need localized strings should dispatch on `code` and provide their own translations.|
-|fundsRequired|[[WalletAuthorizationFundsRequirement](#schemawalletauthorizationfundsrequirement)]|false|none|The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array.|
+|fundsRequired|[[WalletAuthorizationFundsRequirement](#schemawalletauthorizationfundsrequirement)]|false|none|The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array. Absent for every other `code`. For `option_unavailable` the address already holds enough funds. For `superseded_by_preferred_option` another option was preferred.|
 
 #### Enumerated Values
 
@@ -39777,6 +42322,7 @@ A requested payer wallet address that has no eligible authorization option for t
 |---|---|
 |code|insufficient_funds|
 |code|superseded_by_preferred_option|
+|code|option_unavailable|
 
 <h2 id="tocS_WalletAuthorizationOptionsResponse">WalletAuthorizationOptionsResponse</h2>
 <!-- backwards compatibility -->
@@ -40088,7 +42634,7 @@ A request to create a refund for a payment session.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|source|object|true|none|The source from which to fund the refund. Can be a CDP account or an onchain address.|
+|source|object|true|none|The source from which to fund the refund. Can be a CDP account, an onchain address, or a Coinbase retail account.|
 |amount|string|false|none|A decimal representation of the amount to refund, denominated in the session's `asset`. If omitted, the full remaining refundable amount is refunded.|
 |reason|string|false|none|The reason for the refund.|
 |metadata|[Metadata](#schemametadata)|false|none|Optional metadata as key-value pairs. Use this to store additional structured information on a resource, such as customer IDs, order references, or any application-specific data. Up to 10 key/value pairs may be provided. Keys and values are both strings. Keys must be ≤ 40 characters; values must be ≤ 500 characters.|
@@ -42867,6 +45413,327 @@ A borrow product is a protocol-native representation of a borrowable market,  de
 
 The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.
 
+<h2 id="tocS_VaultId">VaultId</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultid"></a>
+<a id="schema_VaultId"></a>
+<a id="tocSvaultid"></a>
+<a id="tocsvaultid"></a>
+
+```json
+"vault_019f5f10-096a-7a23-86df-f479650d813f"
+```
+
+The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.
+
+<h2 id="tocS_LendNetwork">LendNetwork</h2>
+<!-- backwards compatibility -->
+<a id="schemalendnetwork"></a>
+<a id="schema_LendNetwork"></a>
+<a id="tocSlendnetwork"></a>
+<a id="tocslendnetwork"></a>
+
+```json
+"base"
+```
+
+The network on which the lend resource (catalog vault or vault) is deployed.
+
+<h2 id="tocS_NonNegativeDecimal">NonNegativeDecimal</h2>
+<!-- backwards compatibility -->
+<a id="schemanonnegativedecimal"></a>
+<a id="schema_NonNegativeDecimal"></a>
+<a id="tocSnonnegativedecimal"></a>
+<a id="tocsnonnegativedecimal"></a>
+
+```json
+"100.00"
+```
+
+A non-negative decimal string without scientific notation, whitespace, leading zeros, or a trailing dot. Zero is allowed.
+
+<h2 id="tocS_LendPosition">LendPosition</h2>
+<!-- backwards compatibility -->
+<a id="schemalendposition"></a>
+<a id="schema_LendPosition"></a>
+<a id="tocSlendposition"></a>
+<a id="tocslendposition"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "network": "base",
+  "underlyingAsset": "usdc",
+  "vaultShares": "1",
+  "assetBalance": "1.025"
+}
+```
+
+An account's current share balance and underlying asset value in a lend vault.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|network|[LendNetwork](#schemalendnetwork)|true|none|The network on which the lend resource (catalog vault or vault) is deployed.|
+|underlyingAsset|object|true|none|The symbol of the vault's underlying asset.|
+|vaultShares|object|true|none|The account's vault share balance in standard units of the share token.|
+|assetBalance|object|true|none|The current underlying asset value of the shares, in standard units of underlyingAsset.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|network|base|
+
+<h2 id="tocS_VaultDepositAmount">VaultDepositAmount</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultdepositamount"></a>
+<a id="schema_VaultDepositAmount"></a>
+<a id="tocSvaultdepositamount"></a>
+<a id="tocsvaultdepositamount"></a>
+
+```json
+"25.50"
+```
+
+The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).
+
+<h2 id="tocS_VaultDepositReceiver">VaultDepositReceiver</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultdepositreceiver"></a>
+<a id="schema_VaultDepositReceiver"></a>
+<a id="tocSvaultdepositreceiver"></a>
+<a id="tocsvaultdepositreceiver"></a>
+
+```json
+"0x1234567890123456789012345678901234567890"
+```
+
+The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.
+
+<h2 id="tocS_VaultDepositRequest">VaultDepositRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultdepositrequest"></a>
+<a id="schema_VaultDepositRequest"></a>
+<a id="tocSvaultdepositrequest"></a>
+<a id="tocsvaultdepositrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+Fields shared by vault deposit requests. Composed into `EoaVaultDepositRequest` and `SmartAccountVaultDepositRequest`,  which add their account-specific fields on top.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|false|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultDepositAmount](#schemavaultdepositamount)|false|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+|walletSecretId|string|false|none|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+
+<h2 id="tocS_VaultDepositMaxSlippageBps">VaultDepositMaxSlippageBps</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultdepositmaxslippagebps"></a>
+<a id="schema_VaultDepositMaxSlippageBps"></a>
+<a id="tocSvaultdepositmaxslippagebps"></a>
+<a id="tocsvaultdepositmaxslippagebps"></a>
+
+```json
+100
+```
+
+The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.
+
+<h2 id="tocS_EoaVaultDepositRequest">EoaVaultDepositRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaeoavaultdepositrequest"></a>
+<a id="schema_EoaVaultDepositRequest"></a>
+<a id="tocSeoavaultdepositrequest"></a>
+<a id="tocseoavaultdepositrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|false|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultDepositAmount](#schemavaultdepositamount)|false|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+|walletSecretId|string|false|none|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+|maxSlippageBps|[VaultDepositMaxSlippageBps](#schemavaultdepositmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.|
+
+<h2 id="tocS_EoaVaultDepositResponse">EoaVaultDepositResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaeoavaultdepositresponse"></a>
+<a id="schema_EoaVaultDepositResponse"></a>
+<a id="tocSeoavaultdepositresponse"></a>
+<a id="tocseoavaultdepositresponse"></a>
+
+```json
+{
+  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
+}
+```
+
+The result of a vault deposit from an EOA after broadcast.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|transactionHash|string|true|none|The hash of the broadcast deposit transaction, as a 0x-prefixed hex string.|
+
+<h2 id="tocS_VaultWithdrawAmount">VaultWithdrawAmount</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultwithdrawamount"></a>
+<a id="schema_VaultWithdrawAmount"></a>
+<a id="tocSvaultwithdrawamount"></a>
+<a id="tocsvaultwithdrawamount"></a>
+
+```json
+"25.50"
+```
+
+The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.
+
+<h2 id="tocS_VaultWithdrawAll">VaultWithdrawAll</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultwithdrawall"></a>
+<a id="schema_VaultWithdrawAll"></a>
+<a id="tocSvaultwithdrawall"></a>
+<a id="tocsvaultwithdrawall"></a>
+
+```json
+true
+```
+
+Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.
+
+<h2 id="tocS_VaultWithdrawReceiver">VaultWithdrawReceiver</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultwithdrawreceiver"></a>
+<a id="schema_VaultWithdrawReceiver"></a>
+<a id="tocSvaultwithdrawreceiver"></a>
+<a id="tocsvaultwithdrawreceiver"></a>
+
+```json
+"0x1234567890123456789012345678901234567890"
+```
+
+The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.
+
+<h2 id="tocS_VaultWithdrawMaxSlippageBps">VaultWithdrawMaxSlippageBps</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultwithdrawmaxslippagebps"></a>
+<a id="schema_VaultWithdrawMaxSlippageBps"></a>
+<a id="tocSvaultwithdrawmaxslippagebps"></a>
+<a id="tocsvaultwithdrawmaxslippagebps"></a>
+
+```json
+100
+```
+
+The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.
+
+<h2 id="tocS_VaultWithdrawRequest">VaultWithdrawRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultwithdrawrequest"></a>
+<a id="schema_VaultWithdrawRequest"></a>
+<a id="tocSvaultwithdrawrequest"></a>
+<a id="tocsvaultwithdrawrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "withdrawAll": true,
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "maxSlippageBps": 100,
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+Fields shared by vault withdrawal requests. Composed into `EoaVaultWithdrawRequest` and `SmartAccountVaultWithdrawRequest`, which add their account-specific fields on top.
+Provide either `amount` or `withdrawAll: true`. `withdrawAll: false` is treated as omitted. Requests that set both `amount` and `withdrawAll: true`, or neither, are rejected with `invalid_request`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+|walletSecretId|string|false|none|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+
+<h2 id="tocS_EoaVaultWithdrawRequest">EoaVaultWithdrawRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaeoavaultwithdrawrequest"></a>
+<a id="schema_EoaVaultWithdrawRequest"></a>
+<a id="tocSeoavaultwithdrawrequest"></a>
+<a id="tocseoavaultwithdrawrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "withdrawAll": true,
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "maxSlippageBps": 100,
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+|walletSecretId|string|false|none|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+
+<h2 id="tocS_EoaVaultWithdrawResponse">EoaVaultWithdrawResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaeoavaultwithdrawresponse"></a>
+<a id="schema_EoaVaultWithdrawResponse"></a>
+<a id="tocSeoavaultwithdrawresponse"></a>
+<a id="tocseoavaultwithdrawresponse"></a>
+
+```json
+{
+  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
+}
+```
+
+The result of a vault withdrawal from an EOA after broadcast.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|transactionHash|string|true|none|The hash of the broadcast withdrawal transaction, as a 0x-prefixed hex string.|
+
 <h2 id="tocS_RevokeDelegationRequest">RevokeDelegationRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemarevokedelegationrequest"></a>
@@ -43431,6 +46298,162 @@ Closing fully repays the position's outstanding loan and withdraws all remaining
 |paymasterUrl|object|false|none|Paymaster URL to use for the user operation. Must not be set when `useCdpPaymaster` is `true`.<br>If `useCdpPaymaster` is `false` and no `paymasterUrl` is set, the smart account must have sufficient funds to cover network fees.|
 |paymasterContext|object|false|none|Optional paymaster metadata forwarded to the configured paymaster service. Valid only when a paymaster is configured via `useCdpPaymaster: true` or a `paymasterUrl`.|
 
+<h2 id="tocS_VaultDepositUseCdpPaymaster">VaultDepositUseCdpPaymaster</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultdepositusecdppaymaster"></a>
+<a id="schema_VaultDepositUseCdpPaymaster"></a>
+<a id="tocSvaultdepositusecdppaymaster"></a>
+<a id="tocsvaultdepositusecdppaymaster"></a>
+
+```json
+true
+```
+
+Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.
+
+<h2 id="tocS_VaultDepositPaymasterUrl">VaultDepositPaymasterUrl</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultdepositpaymasterurl"></a>
+<a id="schema_VaultDepositPaymasterUrl"></a>
+<a id="tocSvaultdepositpaymasterurl"></a>
+<a id="tocsvaultdepositpaymasterurl"></a>
+
+```json
+"https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456"
+```
+
+Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.
+
+<h2 id="tocS_SmartAccountVaultDepositRequest">SmartAccountVaultDepositRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemasmartaccountvaultdepositrequest"></a>
+<a id="schema_SmartAccountVaultDepositRequest"></a>
+<a id="tocSsmartaccountvaultdepositrequest"></a>
+<a id="tocssmartaccountvaultdepositrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2",
+  "useCdpPaymaster": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|false|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultDepositAmount](#schemavaultdepositamount)|false|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+|walletSecretId|string|false|none|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+|useCdpPaymaster|[VaultDepositUseCdpPaymaster](#schemavaultdepositusecdppaymaster)|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
+|paymasterUrl|[VaultDepositPaymasterUrl](#schemavaultdepositpaymasterurl)|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
+|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
+
+<h2 id="tocS_SmartAccountVaultDepositResponse">SmartAccountVaultDepositResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemasmartaccountvaultdepositresponse"></a>
+<a id="schema_SmartAccountVaultDepositResponse"></a>
+<a id="tocSsmartaccountvaultdepositresponse"></a>
+<a id="tocssmartaccountvaultdepositresponse"></a>
+
+```json
+{
+  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+}
+```
+
+The result of a vault deposit from an EVM Smart Account after broadcast.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|userOpHash|string|true|none|The hash of the user operation executing the deposit, as a 0x-prefixed hex string.|
+
+<h2 id="tocS_VaultWithdrawUseCdpPaymaster">VaultWithdrawUseCdpPaymaster</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultwithdrawusecdppaymaster"></a>
+<a id="schema_VaultWithdrawUseCdpPaymaster"></a>
+<a id="tocSvaultwithdrawusecdppaymaster"></a>
+<a id="tocsvaultwithdrawusecdppaymaster"></a>
+
+```json
+true
+```
+
+Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.
+
+<h2 id="tocS_VaultWithdrawPaymasterUrl">VaultWithdrawPaymasterUrl</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultwithdrawpaymasterurl"></a>
+<a id="schema_VaultWithdrawPaymasterUrl"></a>
+<a id="tocSvaultwithdrawpaymasterurl"></a>
+<a id="tocsvaultwithdrawpaymasterurl"></a>
+
+```json
+"https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456"
+```
+
+Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.
+
+<h2 id="tocS_SmartAccountVaultWithdrawRequest">SmartAccountVaultWithdrawRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemasmartaccountvaultwithdrawrequest"></a>
+<a id="schema_SmartAccountVaultWithdrawRequest"></a>
+<a id="tocSsmartaccountvaultwithdrawrequest"></a>
+<a id="tocssmartaccountvaultwithdrawrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "withdrawAll": true,
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "maxSlippageBps": 100,
+  "walletSecretId": "e051beeb-7163-4527-a5b6-35e301529ff2",
+  "useCdpPaymaster": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+|walletSecretId|string|false|none|The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header.|
+|useCdpPaymaster|[VaultWithdrawUseCdpPaymaster](#schemavaultwithdrawusecdppaymaster)|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
+|paymasterUrl|[VaultWithdrawPaymasterUrl](#schemavaultwithdrawpaymasterurl)|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
+|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
+
+<h2 id="tocS_SmartAccountVaultWithdrawResponse">SmartAccountVaultWithdrawResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemasmartaccountvaultwithdrawresponse"></a>
+<a id="schema_SmartAccountVaultWithdrawResponse"></a>
+<a id="tocSsmartaccountvaultwithdrawresponse"></a>
+<a id="tocssmartaccountvaultwithdrawresponse"></a>
+
+```json
+{
+  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+}
+```
+
+The result of a vault withdrawal from an EVM Smart Account after broadcast.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|userOpHash|string|true|none|The hash of the user operation executing the withdrawal, as a 0x-prefixed hex string.|
+
 <h2 id="tocS_X402Version">X402Version</h2>
 <!-- backwards compatibility -->
 <a id="schemax402version"></a>
@@ -43485,7 +46508,7 @@ The x402 v2 payment requirements. Uses CAIP-2 network identifiers and supports `
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|scheme|string|true|none|The scheme of the payment protocol to use. Supported schemes are `exact`, `upto`, and `batch-settlement`.|
+|scheme|string|true|none|The scheme of the payment protocol to use.<br><br>- `exact`: pays exactly the amount the payment requirements ask for.<br>- `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used.<br>- `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction.|
 |network|object|true|none|The network of the blockchain to send payment on in CAIP-2 format.|
 |asset|object|true|none|The asset to pay with.<br><br>For EVM networks, the asset will be a 0x-prefixed, checksum EVM address.<br><br>For Solana-based networks, the asset will be a base58-encoded Solana address.|
 |amount|string|true|none|The amount to pay for the resource in atomic units of the payment asset.|
@@ -44669,7 +47692,7 @@ The lifecycle status of the vault. A vault is `pending` from creation until its 
 
 ```json
 {
-  "apyBps": 500,
+  "apyBps": 590,
   "apyUpdatedAt": "2026-09-22T00:00:00Z"
 }
 ```
@@ -44680,7 +47703,7 @@ The trailing 30-day net APY of a lend resource, along with the timestamp of obse
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|apyBps|integer|false|none|The trailing 30-day net APY, in basis points, after all applicable performance fees. For example, `500` equates to 5%. Only present once sufficient history has been observed.|
+|apyBps|integer|false|none|The trailing 30-day net APY, in basis points, after fees. It includes incentive rewards as well as base yield. For example, `590` equates to 5.9%. Only present once sufficient history has been observed.|
 |apyUpdatedAt|string(date-time)|false|none|The time the APY metrics were last updated, in RFC 3339 format. Only present when `apyBps` is present.|
 
 <h2 id="tocS_VaultMetrics">VaultMetrics</h2>
@@ -44692,7 +47715,7 @@ The trailing 30-day net APY of a lend resource, along with the timestamp of obse
 
 ```json
 {
-  "apyBps": 500,
+  "apyBps": 590,
   "apyUpdatedAt": "2026-09-22T00:00:00Z",
   "tvl": "1000",
   "tvlUpdatedAt": "2026-09-22T00:00:00Z"
@@ -44705,7 +47728,7 @@ The current performance metrics of a vault.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|apyBps|integer|false|none|The trailing 30-day net APY, in basis points, after all applicable performance fees. For example, `500` equates to 5%. Only present once sufficient history has been observed.|
+|apyBps|integer|false|none|The trailing 30-day net APY, in basis points, after fees. It includes incentive rewards as well as base yield. For example, `590` equates to 5.9%. Only present once sufficient history has been observed.|
 |apyUpdatedAt|string(date-time)|false|none|The time the APY metrics were last updated, in RFC 3339 format. Only present when `apyBps` is present.|
 |tvl|object|false|none|The total value locked in the vault, equivalent to the amount of funds deposited. It is expressed as a decimal string in standard unit denomination of the underlying asset. For example, `1000` equates to 1000 USDC. Only present once a TVL snapshot has been observed for the vault.|
 |tvlUpdatedAt|string(date-time)|false|none|The time the TVL metrics were last updated, in RFC 3339 format. Only present when `tvl` is present.|
@@ -44729,7 +47752,7 @@ The current performance metrics of a vault.
   "createdAt": "2026-09-15T15:39:37Z",
   "underlyingAsset": "usdc",
   "metrics": {
-    "apyBps": 500,
+    "apyBps": 590,
     "apyUpdatedAt": "2026-09-22T00:00:00Z",
     "tvl": "1000",
     "tvlUpdatedAt": "2026-09-22T00:00:00Z"
@@ -44746,7 +47769,7 @@ A vault created on top of a catalog vault.
 |vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
 |address|string|true|none|The 0x-prefixed onchain address of the vault. The address is deterministic and known at creation; the vault deploys at this address once the deployment user operation is included onchain.|
 |catalogVaultId|[CatalogVaultId](#schemacatalogvaultid)|true|none|The globally unique ID of the catalog vault, which is a UUID prefixed with the string `cv_`.|
-|performanceFeeBps|integer|true|none|Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee.|
+|performanceFeeBps|integer|true|none|Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee. The fee applies to base yield only and does not apply to incentive rewards. `metrics.apyBps` includes those rewards.|
 |feeRecipientAddress|string|true|none|The 0x-prefixed address that receives the vault's performance fees.|
 |network|[LendNetwork](#schemalendnetwork)|true|none|The network on which the lend resource (catalog vault or vault) is deployed.|
 |status|[VaultStatus](#schemavaultstatus)|true|none|The lifecycle status of the vault. A vault is `pending` from creation until its deployment user operation succeeds onchain, then `active`. If the deployment user operation fails onchain, then the status is `failed`.|
@@ -44762,6 +47785,281 @@ A vault created on top of a catalog vault.
 |status|pending|
 |status|active|
 |status|failed|
+
+<h2 id="tocS_VaultRedeemFeesRequest">VaultRedeemFeesRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemavaultredeemfeesrequest"></a>
+<a id="schema_VaultRedeemFeesRequest"></a>
+<a id="tocSvaultredeemfeesrequest"></a>
+<a id="tocsvaultredeemfeesrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "maxSlippageBps": 100
+}
+```
+
+Fields shared by vault fee redemption requests. Composed into `EoaVaultRedeemFeesRequest` and `SmartAccountVaultRedeemFeesRequest`, which add their account-specific fields on top.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|maxSlippageBps|integer|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+
+<h2 id="tocS_EoaVaultRedeemFeesRequest">EoaVaultRedeemFeesRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaeoavaultredeemfeesrequest"></a>
+<a id="schema_EoaVaultRedeemFeesRequest"></a>
+<a id="tocSeoavaultredeemfeesrequest"></a>
+<a id="tocseoavaultredeemfeesrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "maxSlippageBps": 100
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|maxSlippageBps|integer|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+
+<h2 id="tocS_EoaVaultRedeemFeesResponse">EoaVaultRedeemFeesResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaeoavaultredeemfeesresponse"></a>
+<a id="schema_EoaVaultRedeemFeesResponse"></a>
+<a id="tocSeoavaultredeemfeesresponse"></a>
+<a id="tocseoavaultredeemfeesresponse"></a>
+
+```json
+{
+  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
+}
+```
+
+The result of a vault fee redemption from an EVM account after broadcast.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|transactionHash|string|true|none|The hash of the broadcast fee redemption transaction, as a 0x-prefixed hex string.|
+
+<h2 id="tocS_SmartAccountVaultRedeemFeesRequest">SmartAccountVaultRedeemFeesRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemasmartaccountvaultredeemfeesrequest"></a>
+<a id="schema_SmartAccountVaultRedeemFeesRequest"></a>
+<a id="tocSsmartaccountvaultredeemfeesrequest"></a>
+<a id="tocssmartaccountvaultredeemfeesrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "maxSlippageBps": 100,
+  "useCdpPaymaster": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|maxSlippageBps|integer|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+|useCdpPaymaster|boolean|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to redeem fees without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
+|paymasterUrl|object|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
+|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
+
+<h2 id="tocS_SmartAccountVaultRedeemFeesResponse">SmartAccountVaultRedeemFeesResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemasmartaccountvaultredeemfeesresponse"></a>
+<a id="schema_SmartAccountVaultRedeemFeesResponse"></a>
+<a id="tocSsmartaccountvaultredeemfeesresponse"></a>
+<a id="tocssmartaccountvaultredeemfeesresponse"></a>
+
+```json
+{
+  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+}
+```
+
+The result of a vault fee redemption from an EVM Smart Account after broadcast.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|userOpHash|string|true|none|The hash of the user operation executing the fee redemption, as a 0x-prefixed hex string. Poll `getUserOperation` for the operation's status.|
+
+<h2 id="tocS_DepositToVaultBaseRequest">DepositToVaultBaseRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemadeposittovaultbaserequest"></a>
+<a id="schema_DepositToVaultBaseRequest"></a>
+<a id="tocSdeposittovaultbaserequest"></a>
+<a id="tocsdeposittovaultbaserequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "receiver": "0x1234567890123456789012345678901234567890"
+}
+```
+
+Fields shared by the API-key requests that deposit into a vault from an EVM account or an EVM Smart Account. Composed into `DepositToVaultWithEvmAccountRequest` and `DepositToVaultWithEvmSmartAccountRequest`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|false|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultDepositAmount](#schemavaultdepositamount)|false|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+
+<h2 id="tocS_DepositToVaultWithEvmAccountRequest">DepositToVaultWithEvmAccountRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemadeposittovaultwithevmaccountrequest"></a>
+<a id="schema_DepositToVaultWithEvmAccountRequest"></a>
+<a id="tocSdeposittovaultwithevmaccountrequest"></a>
+<a id="tocsdeposittovaultwithevmaccountrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "receiver": "0x1234567890123456789012345678901234567890"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|false|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultDepositAmount](#schemavaultdepositamount)|false|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+|maxSlippageBps|[VaultDepositMaxSlippageBps](#schemavaultdepositmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.|
+
+<h2 id="tocS_DepositToVaultWithEvmSmartAccountRequest">DepositToVaultWithEvmSmartAccountRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemadeposittovaultwithevmsmartaccountrequest"></a>
+<a id="schema_DepositToVaultWithEvmSmartAccountRequest"></a>
+<a id="tocSdeposittovaultwithevmsmartaccountrequest"></a>
+<a id="tocsdeposittovaultwithevmsmartaccountrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "useCdpPaymaster": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|false|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultDepositAmount](#schemavaultdepositamount)|false|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
+|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
+|useCdpPaymaster|[VaultDepositUseCdpPaymaster](#schemavaultdepositusecdppaymaster)|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
+|paymasterUrl|[VaultDepositPaymasterUrl](#schemavaultdepositpaymasterurl)|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
+|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
+
+<h2 id="tocS_WithdrawFromVaultBaseRequest">WithdrawFromVaultBaseRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemawithdrawfromvaultbaserequest"></a>
+<a id="schema_WithdrawFromVaultBaseRequest"></a>
+<a id="tocSwithdrawfromvaultbaserequest"></a>
+<a id="tocswithdrawfromvaultbaserequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "withdrawAll": true,
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "maxSlippageBps": 100
+}
+```
+
+Fields shared by the API-key requests that withdraw from a vault with an EVM account or an EVM Smart Account. Composed into `WithdrawFromVaultWithEvmAccountRequest` and `WithdrawFromVaultWithEvmSmartAccountRequest`.
+Provide either `amount` or `withdrawAll: true`. `withdrawAll: false` is treated as omitted. Requests that set both `amount` and `withdrawAll: true`, or neither, are rejected with `invalid_request`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+
+<h2 id="tocS_WithdrawFromVaultWithEvmAccountRequest">WithdrawFromVaultWithEvmAccountRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemawithdrawfromvaultwithevmaccountrequest"></a>
+<a id="schema_WithdrawFromVaultWithEvmAccountRequest"></a>
+<a id="tocSwithdrawfromvaultwithevmaccountrequest"></a>
+<a id="tocswithdrawfromvaultwithevmaccountrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "withdrawAll": true,
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "maxSlippageBps": 100
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+
+<h2 id="tocS_WithdrawFromVaultWithEvmSmartAccountRequest">WithdrawFromVaultWithEvmSmartAccountRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemawithdrawfromvaultwithevmsmartaccountrequest"></a>
+<a id="schema_WithdrawFromVaultWithEvmSmartAccountRequest"></a>
+<a id="tocSwithdrawfromvaultwithevmsmartaccountrequest"></a>
+<a id="tocswithdrawfromvaultwithevmsmartaccountrequest"></a>
+
+```json
+{
+  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
+  "amount": "25.50",
+  "withdrawAll": true,
+  "receiver": "0x1234567890123456789012345678901234567890",
+  "maxSlippageBps": 100,
+  "useCdpPaymaster": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
+|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
+|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
+|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
+|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
+|useCdpPaymaster|[VaultWithdrawUseCdpPaymaster](#schemavaultwithdrawusecdppaymaster)|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
+|paymasterUrl|[VaultWithdrawPaymasterUrl](#schemavaultwithdrawpaymasterurl)|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
+|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
 
 <h2 id="tocS_EvmSwapsNetwork">EvmSwapsNetwork</h2>
 <!-- backwards compatibility -->
@@ -45549,6 +48847,19 @@ General information about a token. Includes the type, the network, and other ide
 |---|---|---|---|---|
 |amount|[TokenAmount](#schematokenamount)|true|none|Amount of a given token.|
 |token|[Token](#schematoken)|true|none|General information about a token. Includes the type, the network, and other identifying information.|
+
+<h2 id="tocS_PolicyGroupType">PolicyGroupType</h2>
+<!-- backwards compatibility -->
+<a id="schemapolicygrouptype"></a>
+<a id="schema_PolicyGroupType"></a>
+<a id="tocSpolicygrouptype"></a>
+<a id="tocspolicygrouptype"></a>
+
+```json
+"project"
+```
+
+Whether policy operations use the entity ID or the project ID from the caller's credential.
 
 <h2 id="tocS_EthValueCriterion">EthValueCriterion</h2>
 <!-- backwards compatibility -->
@@ -48950,6 +52261,118 @@ A schema for specifying criteria for the createEndUserEvmSwap operation.
 |action|accept|
 |operation|createEndUserEvmSwap|
 
+<h2 id="tocS_TransferAmountCriterion">TransferAmountCriterion</h2>
+<!-- backwards compatibility -->
+<a id="schematransferamountcriterion"></a>
+<a id="schema_TransferAmountCriterion"></a>
+<a id="tocStransferamountcriterion"></a>
+<a id="tocstransferamountcriterion"></a>
+
+```json
+{
+  "type": "transferAmount",
+  "currency": "usd",
+  "amount": "10000.00",
+  "operator": "<="
+}
+```
+
+A schema for specifying a criterion for the amount of a custodial transfer in a given currency. The criterion compares the larger of the transfer's quoted legs whose asset belongs to the specified currency, so fees and spread cannot shrink the compared amount. `usd` covers `usd` and `usdc`. `eur` covers `eur` and `eurc`. A custom stablecoin needs no criterion of its own. Its amount counts toward the currency that backs it, so a criterion with `currency: usd` also applies to a custom stablecoin backed by USD. Each covered asset counts 1:1 toward its currency. Legs in other currencies are never converted at an exchange rate. A transfer with no leg in the specified currency does not match.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|The type of criterion to use. This should be `transferAmount`.|
+|currency|string|true|none|The currency of the comparison. `usd` covers `usd`, `usdc`, and custom stablecoins backed by USD. `eur` covers `eur`, `eurc`, and custom stablecoins backed by EUR.|
+|amount|object|true|none|The amount, as a decimal string in standard units of `currency` (e.g., "10000.00" for 10,000 USD), that the transfer's eligible leg should be compared to.|
+|operator|string|true|none|The operator to use for the comparison. The larger eligible leg of the transfer will be on the left-hand side of the operator, and the `amount` field will be on the right-hand side.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|transferAmount|
+|currency|usd|
+|currency|eur|
+|operator|>|
+|operator|>=|
+|operator|<|
+|operator|<=|
+|operator|==|
+
+<h2 id="tocS_TransferCriteria">TransferCriteria</h2>
+<!-- backwards compatibility -->
+<a id="schematransfercriteria"></a>
+<a id="schema_TransferCriteria"></a>
+<a id="tocStransfercriteria"></a>
+<a id="tocstransfercriteria"></a>
+
+```json
+[
+  {
+    "type": "evmAddress",
+    "addresses": [
+      "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
+    ],
+    "operator": "in"
+  },
+  {
+    "type": "transferAmount",
+    "currency": "usd",
+    "amount": "10000.00",
+    "operator": "<="
+  }
+]
+```
+
+A set of criteria that must all match for the transfer rule to apply. The `evmAddress`, `evmNetwork`, `solAddress`, and `solNetwork` criteria apply only to onchain transfer targets. The `transferAmount` criterion applies to every transfer target.
+
+<h2 id="tocS_TransferRule">TransferRule</h2>
+<!-- backwards compatibility -->
+<a id="schematransferrule"></a>
+<a id="schema_TransferRule"></a>
+<a id="tocStransferrule"></a>
+<a id="tocstransferrule"></a>
+
+```json
+{
+  "action": "accept",
+  "operation": "transfer",
+  "criteria": [
+    {
+      "type": "evmAddress",
+      "addresses": [
+        "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
+      ],
+      "operator": "in"
+    },
+    {
+      "type": "transferAmount",
+      "currency": "usd",
+      "amount": "10000.00",
+      "operator": "<="
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|action|string|true|none|Whether matching the rule rejects or accepts the transfer.|
+|operation|string|true|none|The custodial operation to which the rule applies. Transfer rules are accepted only in policies for custodial wallets.|
+|criteria|[TransferCriteria](#schematransfercriteria)|true|none|A set of criteria that must all match for the transfer rule to apply. The `evmAddress`, `evmNetwork`, `solAddress`, and `solNetwork` criteria apply only to onchain transfer targets. The `transferAmount` criterion applies to every transfer target.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|action|reject|
+|action|accept|
+|operation|transfer|
+
 <h2 id="tocS_Rule">Rule</h2>
 <!-- backwards compatibility -->
 <a id="schemarule"></a>
@@ -49006,6 +52429,7 @@ A rule that limits the behavior of an account.
 |*oneOf*|[SendEndUserSolAssetRule](#schemasendendusersolassetrule)|false|none|none|
 |*oneOf*|[SendEndUserOperationRule](#schemasendenduseroperationrule)|false|none|none|
 |*oneOf*|[CreateEndUserEvmSwapRule](#schemacreateenduserevmswaprule)|false|none|none|
+|*oneOf*|[TransferRule](#schematransferrule)|false|none|none|
 
 <h2 id="tocS_PolicyRules">PolicyRules</h2>
 <!-- backwards compatibility -->
@@ -51639,7 +55063,7 @@ Server-injected labels returned for entity-scoped subscriptions.
 }
 ```
 
-Server-injected labels returned for user-scoped subscriptions.
+Labels returned for user-scoped subscriptions, including the server-injected user UUID.
 
 ### Properties
 
@@ -51839,6 +55263,9 @@ Response containing webhook subscription details.
 |eventTypes|payments.transfers.expired|
 |eventTypes|payments.transfers.travel_rule_incomplete|
 |eventTypes|payments.transfers.travel_rule_completed|
+|eventTypes|payments.deposit_destinations.initiated|
+|eventTypes|payments.deposit_destinations.activated|
+|eventTypes|payments.deposit_destinations.deactivated|
 |eventTypes|onramp.transaction.created|
 |eventTypes|onramp.transaction.updated|
 |eventTypes|onramp.transaction.success|
@@ -52047,6 +55474,36 @@ Labels accepted for `health.*` subscriptions.
 |---|---|---|---|---|
 |service|object|true|none|Service whose health events should be delivered.|
 
+<h2 id="tocS_UserWebhookLabels">UserWebhookLabels</h2>
+<!-- backwards compatibility -->
+<a id="schemauserwebhooklabels"></a>
+<a id="schema_UserWebhookLabels"></a>
+<a id="tocSuserwebhooklabels"></a>
+<a id="tocsuserwebhooklabels"></a>
+
+```json
+{
+  "sandbox": "true"
+}
+```
+
+Labels accepted for `payment_link.*`, `invoicing.*`, and `checkout.*` subscriptions.
+Omit labels or use an empty object to receive production events by default.
+The `sandbox` label must be supplied if you'd like to receive sandbox events.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|sandbox|string|false|none|Whether to receive sandbox events. Defaults to `"false"` when omitted.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|sandbox|true|
+|sandbox|false|
+
 <h2 id="tocS_WebhookMetadata">WebhookMetadata</h2>
 <!-- backwards compatibility -->
 <a id="schemawebhookmetadata"></a>
@@ -52170,6 +55627,9 @@ Request to create a new webhook subscription with support for multi-label filter
 |eventTypes|payments.transfers.expired|
 |eventTypes|payments.transfers.travel_rule_incomplete|
 |eventTypes|payments.transfers.travel_rule_completed|
+|eventTypes|payments.deposit_destinations.initiated|
+|eventTypes|payments.deposit_destinations.activated|
+|eventTypes|payments.deposit_destinations.deactivated|
 |eventTypes|onramp.transaction.created|
 |eventTypes|onramp.transaction.updated|
 |eventTypes|onramp.transaction.success|
@@ -52286,6 +55746,9 @@ Request to update an existing webhook subscription.
 |eventTypes|payments.transfers.expired|
 |eventTypes|payments.transfers.travel_rule_incomplete|
 |eventTypes|payments.transfers.travel_rule_completed|
+|eventTypes|payments.deposit_destinations.initiated|
+|eventTypes|payments.deposit_destinations.activated|
+|eventTypes|payments.deposit_destinations.deactivated|
 |eventTypes|onramp.transaction.created|
 |eventTypes|onramp.transaction.updated|
 |eventTypes|onramp.transaction.success|
@@ -52437,6 +55900,290 @@ Response containing a list of webhook event delivery attempts.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |events|[[WebhookEventResponse](#schemawebhookeventresponse)]|true|none|The list of webhook event delivery attempts.|
+
+<h2 id="tocS_WebhookMatchStatus">WebhookMatchStatus</h2>
+<!-- backwards compatibility -->
+<a id="schemawebhookmatchstatus"></a>
+<a id="schema_WebhookMatchStatus"></a>
+<a id="tocSwebhookmatchstatus"></a>
+<a id="tocswebhookmatchstatus"></a>
+
+```json
+"succeeded"
+```
+
+Current state of the matched event.
+
+- `retrying`: The event is currently being retried. For when the next attempt will occur, see `nextAttemptAt`.
+- `abandoned`: The event was abandoned. This means the subscription was disabled during the retry lifecycle.
+- `succeeded`: The event was successfully delivered to the `target` URL.
+- `failed`: The event delivery failed due to reaching the maximum number of retry attempts or other non-retryable failure such as a subscription misconfiguration.
+
+<h2 id="tocS_WebhookDeliveryAttempt">WebhookDeliveryAttempt</h2>
+<!-- backwards compatibility -->
+<a id="schemawebhookdeliveryattempt"></a>
+<a id="schema_WebhookDeliveryAttempt"></a>
+<a id="tocSwebhookdeliveryattempt"></a>
+<a id="tocswebhookdeliveryattempt"></a>
+
+```json
+{
+  "result": "success",
+  "errorMessage": "Connection timed out.",
+  "attemptedAt": "2025-01-15T10:30:00Z",
+  "statusCode": 200,
+  "attemptNumber": 1,
+  "requestHeaders": [
+    {
+      "name": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "name": "X-Webhook-Auth",
+      "value": "********"
+    }
+  ],
+  "targetUrl": "https://example.com/webhook"
+}
+```
+
+Outcome and timing of a single webhook delivery attempt.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|string|true|none|Outcome of the delivery attempt. The `result` indicates what the webhook system will do next.<br><br>- `success`: The delivery succeeded.<br>- `retryable_failure`: The delivery encountered a failure that is retryable, such as a timeout, 4xx or 5xx status code, or a transient connection error.<br>- `permanent_failure`: The delivery encountered a non-retryable failure, such as a subscription configuration error or a disabled subscription. It will not be retried.<br>|
+|errorMessage|string|false|none|Error message describing the failure, when available.|
+|attemptedAt|string(date-time)|true|none|Timestamp when this delivery was attempted.|
+|statusCode|integer(int32)|false|none|HTTP status code returned by the webhook target. This is helpful for debugging delivery attempt errors.<br><br>This value is only supplied if there was a completed outgoing request to the `target` URL and a valid HTTP response was received.<br><br>If the delivery attempt experienced a network error, subscription configuration error, or other error that prevented a status code from being received, this field is omitted.<br>|
+|attemptNumber|integer(int32)|true|none|Monotonically increasing attempt number for this matched event. The initial attempt is 1.<br><br>A replayed match will have the same `eventId`, a new `matchId`, and a reset `attemptNumber` to 1.<br>|
+|requestHeaders|[object]|false|none|Redacted list of headers sent in the request to the `target` URL.<br><br>This list contains both:<br>  * The list of headers supplied by the user in the subscription's `headers` field (redacted).<br>  * The headers added by the system, such as `Content-Type`, `X-Webhook-Auth`, etc.<br>|
+|targetUrl|string|false|none|URL of the webhook target.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|success|
+|result|retryable_failure|
+|result|permanent_failure|
+
+<h2 id="tocS_WebhookMatchResponse">WebhookMatchResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemawebhookmatchresponse"></a>
+<a id="schema_WebhookMatchResponse"></a>
+<a id="tocSwebhookmatchresponse"></a>
+<a id="tocswebhookmatchresponse"></a>
+
+```json
+{
+  "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+  "eventType": "onchain.activity.detected",
+  "createdAt": "2025-01-15T10:30:00Z",
+  "occurredAt": "2025-01-15T10:29:58Z",
+  "succeededAt": "2025-01-15T10:30:02Z",
+  "attemptCount": 1,
+  "status": "succeeded",
+  "payload": {
+    "eventId": "00000000-0000-0000-0000-000000000000",
+    "eventType": "onchain.activity.detected",
+    "data": {
+      "foo": "bar"
+    }
+  },
+  "latestAttempt": {
+    "result": "success",
+    "attemptedAt": "2025-01-15T10:30:00Z",
+    "statusCode": 200,
+    "attemptNumber": 1,
+    "requestHeaders": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ],
+    "targetUrl": "https://example.com/webhook"
+  }
+}
+```
+
+Details of an event that matched a webhook subscription.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|eventId|string(uuid)|true|none|Unique identifier for the webhook event.|
+|matchId|string(uuid)|true|none|Unique identifier for the webhook match.|
+|subscriptionId|string(uuid)|true|none|Unique identifier for the webhook subscription.|
+|eventType|string|true|none|The type of event that was delivered (e.g., "onchain.activity.detected").|
+|status|[WebhookMatchStatus](#schemawebhookmatchstatus)|true|none|Current state of the matched event.<br><br>- `retrying`: The event is currently being retried. For when the next attempt will occur, see `nextAttemptAt`.<br>- `abandoned`: The event was abandoned. This means the subscription was disabled during the retry lifecycle.<br>- `succeeded`: The event was successfully delivered to the `target` URL.<br>- `failed`: The event delivery failed due to reaching the maximum number of retry attempts or other non-retryable failure such as a subscription misconfiguration.|
+|createdAt|string(date-time)|true|none|Timestamp when the underlying event was processed by the webhook system.<br><br>If an event is replayed, a new `createdAt` will be recorded at the time of replay.|
+|occurredAt|string(date-time)|true|none|Timestamp when the underlying event actually occurred.<br><br>This is different from `createdAt`, which is the timestamp the event reached the webhook system and matched the subscription.<br><br>If an event is replayed, the `occurredAt` timestamp will remain the same.|
+|succeededAt|string(date-time)|false|none|Timestamp when the matched event was successfully delivered to the `target` URL. Only present if `status` is `succeeded`.|
+|attemptCount|integer|true|none|Number of delivery attempts so far.<br><br>Includes the initial attempt and all retry attempts.|
+|payload|object|false|none|The payload of the event.|
+|latestAttempt|[WebhookDeliveryAttempt](#schemawebhookdeliveryattempt)|false|none|Outcome and timing of a single webhook delivery attempt.|
+|nextAttemptAt|string(date-time)|false|none|Timestamp when the matched event will be retried. Only supplied if the matched event's `status` is `retrying`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|retrying|
+|status|abandoned|
+|status|succeeded|
+|status|failed|
+
+<h2 id="tocS_WebhookMatchListResponse">WebhookMatchListResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemawebhookmatchlistresponse"></a>
+<a id="schema_WebhookMatchListResponse"></a>
+<a id="tocSwebhookmatchlistresponse"></a>
+<a id="tocswebhookmatchlistresponse"></a>
+
+```json
+{
+  "matches": [
+    {
+      "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+      "eventType": "onchain.activity.detected",
+      "createdAt": "2025-01-15T10:30:00Z",
+      "occurredAt": "2025-01-15T10:29:58Z",
+      "succeededAt": "2025-01-15T10:30:02Z",
+      "attemptCount": 1,
+      "status": "succeeded",
+      "payload": {
+        "eventId": "00000000-0000-0000-0000-000000000000",
+        "eventType": "onchain.activity.detected",
+        "data": {
+          "foo": "bar"
+        }
+      },
+      "latestAttempt": {
+        "result": "success",
+        "attemptedAt": "2025-01-15T10:30:00Z",
+        "statusCode": 200,
+        "attemptNumber": 1,
+        "requestHeaders": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "targetUrl": "https://example.com/webhook"
+      }
+    }
+  ],
+  "nextPageToken": "eyJsYXN0X2lkIjogImFiYzEyMyIsICJ0aW1lc3RhbXAiOiAxNzA3ODIzNzAxfQ=="
+}
+```
+
+Response containing a list of webhook events that match the `subscriptionId` specified.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|matches|[[WebhookMatchResponse](#schemawebhookmatchresponse)]|true|none|The list of webhook events that match the `subscriptionId` specified.<br><br>Events are sorted by `createdAt` in descending order (most recent first).|
+|nextPageToken|string|false|none|The token for the next page of items, if any.|
+
+<h2 id="tocS_WebhookDeliveryResponse">WebhookDeliveryResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemawebhookdeliveryresponse"></a>
+<a id="schema_WebhookDeliveryResponse"></a>
+<a id="tocSwebhookdeliveryresponse"></a>
+<a id="tocswebhookdeliveryresponse"></a>
+
+```json
+{
+  "deliveryId": "507f1f77bcf86cd799439011",
+  "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+  "attempt": {
+    "result": "success",
+    "attemptedAt": "2025-01-15T10:30:00Z",
+    "statusCode": 200,
+    "attemptNumber": 1,
+    "requestHeaders": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "X-Webhook-Auth",
+        "value": "********"
+      }
+    ],
+    "targetUrl": "https://example.com/webhook"
+  }
+}
+```
+
+Details of a single webhook delivery attempt for an event and subscription.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|deliveryId|string|true|none|Unique identifier for this delivery attempt.|
+|matchId|string(uuid)|true|none|Unique identifier for the webhook match.|
+|eventId|string(uuid)|true|none|Unique identifier for the matched webhook event.|
+|subscriptionId|string(uuid)|true|none|Unique identifier for the webhook subscription.|
+|attempt|[WebhookDeliveryAttempt](#schemawebhookdeliveryattempt)|true|none|Outcome and timing of a single webhook delivery attempt.|
+
+<h2 id="tocS_WebhookDeliveryListResponse">WebhookDeliveryListResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemawebhookdeliverylistresponse"></a>
+<a id="schema_WebhookDeliveryListResponse"></a>
+<a id="tocSwebhookdeliverylistresponse"></a>
+<a id="tocswebhookdeliverylistresponse"></a>
+
+```json
+{
+  "deliveries": [
+    {
+      "deliveryId": "507f1f77bcf86cd799439011",
+      "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "matchId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "subscriptionId": "123e4567-e89b-12d3-a456-426614174000",
+      "attempt": {
+        "result": "success",
+        "attemptedAt": "2025-01-15T10:30:00Z",
+        "statusCode": 200,
+        "attemptNumber": 1,
+        "requestHeaders": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "X-Webhook-Auth",
+            "value": "********"
+          }
+        ],
+        "targetUrl": "https://example.com/webhook"
+      }
+    }
+  ],
+  "nextPageToken": "eyJsYXN0X2lkIjogImFiYzEyMyIsICJ0aW1lc3RhbXAiOiAxNzA3ODIzNzAxfQ=="
+}
+```
+
+Response containing a paginated list of webhook delivery attempts.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|deliveries|[[WebhookDeliveryResponse](#schemawebhookdeliveryresponse)]|true|none|The webhook delivery attempts, ordered by attemptedAt in descending order (most recent first).|
+|nextPageToken|string|false|none|The token for the next page of items, if any.|
 
 <h2 id="tocS_x402VerifyInvalidReason">x402VerifyInvalidReason</h2>
 <!-- backwards compatibility -->
@@ -52965,9 +56712,9 @@ The supported payment kind for the x402 protocol. A kind is comprised of a schem
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |x402Version|[X402Version](#schemax402version)|true|none|The version of the x402 protocol.|
-|scheme|string|true|none|The scheme of the payment protocol.|
+|scheme|string|true|none|The scheme of the payment protocol.<br><br>- `exact`: pays exactly the amount the payment requirements ask for.<br>- `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used.<br>- `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction.|
 |network|string|true|none|The network of the blockchain. The format corresponds to the `x402Version` of the enclosing `x402SupportedPaymentKind`: v1 uses human-readable names (see `X402V1Network`); v2 uses CAIP-2 chain IDs (see `X402V2Network`).|
-|extra|object|false|none|The optional additional scheme-specific payment info.<br>Common scheme-specific fields:<br>  - `exact` on Solana: `feePayer` — the base58-encoded Solana address that pays transaction fees.<br>  - `upto` on EVM: `name`, `version`, and `facilitatorAddress` — the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload.<br>  - `batch-settlement` on EVM: `name`, `version`, `receiverAuthorizer` (the EVM address authorized to sign claim batches), `withdrawDelay` (channel non-cooperative withdraw delay in seconds, 900–2,592,000), and optionally `assetTransferMethod` (e.g., `"eip3009"`).|
+|extra|object|false|none|The optional additional scheme-specific payment info.<br>Common scheme-specific fields:<br>  - `exact` on Solana: `feePayer` (the base58-encoded Solana address that pays transaction fees) and `transactionVersions` (the Solana transaction message versions the facilitator settles, as JSON numbers; currently `[0]`, version 0).<br>  - `upto` on EVM: `facilitatorAddress` — the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload.<br>  - `batch-settlement` on EVM: `receiverAuthorizer` (the EVM address authorized to sign claim batches) and `delegatedRefund` (`true` when cooperative refunds are bound to the authenticated caller).|
 
 #### Enumerated Values
 
@@ -54138,6 +57885,7 @@ Common request parameters shared by [Create Onramp Session](#operation/createOnr
 |paymentMethod|CARD|
 |paymentMethod|ACH|
 |paymentMethod|APPLE_PAY|
+|paymentMethod|GOOGLE_PAY|
 |paymentMethod|PAYPAL|
 |paymentMethod|FIAT_WALLET|
 |paymentMethod|CRYPTO_WALLET|
@@ -54242,7 +57990,7 @@ A server-issued challenge for platform attestation in an App2App onramp handoff.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|challenge|object|true|none|An opaque server-issued token to be used with platform attestation (iOS App Attest or Android Play Integrity Standard). Treat it as an opaque string — do not attempt to parse its contents. Pass this value along with the attestation payload to the [Create Onramp Mobile Session](#operation/createOnrampMobileSession) endpoint to complete the App2App handoff.<br><br>**iOS**: pass this value directly to `DCAppAttestService.generateAssertion(keyId, clientDataHash: SHA256(challenge))`.<br><br>**Android**: compute `requestHash = base64url(SHA256(challenge))` and pass it to `StandardIntegrityManager.requestToken(requestHash)`.|
+|challenge|object|true|none|An opaque server-issued token to be used with platform attestation (iOS App Attest or Android Play Integrity Standard). Treat it as an opaque string — do not attempt to parse its contents. Pass this value along with the attestation payload to the [Create Onramp Mobile Session](#operation/createOnrampMobileSession) endpoint to complete the App2App handoff.<br><br>**iOS**: pass this value directly to `DCAppAttestService.generateAssertion(keyId, clientDataHash: SHA256(challenge))`.<br><br>**Android**: pass this value unchanged as `requestHash` to `StandardIntegrityManager.requestToken(requestHash)`. Do not hash it.|
 |expiresAt|string(date-time)|true|none|The time at which the challenge expires. Challenges are short-lived; submit the attestation to [Create Onramp Mobile Session](#operation/createOnrampMobileSession) before this time or request a new challenge.|
 
 <h2 id="tocS_IosAssertionPayload">IosAssertionPayload</h2>
@@ -54287,7 +58035,7 @@ Android Play Integrity Standard API payload for verifying a signed challenge.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|integrityToken|string|true|none|Play Integrity token (JWT) obtained from `StandardIntegrityManager.requestToken()`, proving this request originates from a genuine, unmodified installation of the partner app. The token must have been requested with `requestHash = base64url(SHA256(challenge))`, where `challenge` is the opaque token issued by the [Create Onramp Mobile Challenge](#operation/createOnrampMobileChallenge) endpoint.|
+|integrityToken|string|true|none|Play Integrity token obtained from `StandardIntegrityManager.requestToken()`, proving this request originates from a genuine, unmodified installation of the partner app. Request the token with `requestHash` set to the challenge string returned by [Create Onramp Mobile Challenge](#operation/createOnrampMobileChallenge). Pass that string through unchanged. Do not hash it.|
 
 <h2 id="tocS_CreateOnrampMobileSessionRequest">CreateOnrampMobileSessionRequest</h2>
 <!-- backwards compatibility -->
@@ -54749,7 +58497,7 @@ Common properties shared by all payment method types.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |paymentMethodId|[PaymentMethodId](#schemapaymentmethodid)|true|none|The ID of the Payment Method, which is a UUID prefixed by the string `paymentMethod_`.|
-|active|boolean|true|none|Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions.|
+|active|boolean|true|none|Whether the payment method is active and can be used in transfers.|
 |createdAt|string(date-time)|true|none|The timestamp when the payment method was created.|
 |updatedAt|string(date-time)|true|none|The timestamp when the payment method was last updated.|
 
@@ -54810,7 +58558,7 @@ A Fedwire (domestic USD wire) payment method linked to your entity.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |paymentMethodId|[PaymentMethodId](#schemapaymentmethodid)|true|none|The ID of the Payment Method, which is a UUID prefixed by the string `paymentMethod_`.|
-|active|boolean|true|none|Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions.|
+|active|boolean|true|none|Whether the payment method is active and can be used in transfers.|
 |createdAt|string(date-time)|true|none|The timestamp when the payment method was created.|
 |updatedAt|string(date-time)|true|none|The timestamp when the payment method was last updated.|
 |paymentRail|string|true|none|The payment rail for this payment method.|
@@ -54882,7 +58630,7 @@ A SWIFT (international wire) payment method linked to your entity.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |paymentMethodId|[PaymentMethodId](#schemapaymentmethodid)|true|none|The ID of the Payment Method, which is a UUID prefixed by the string `paymentMethod_`.|
-|active|boolean|true|none|Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions.|
+|active|boolean|true|none|Whether the payment method is active and can be used in transfers.|
 |createdAt|string(date-time)|true|none|The timestamp when the payment method was created.|
 |updatedAt|string(date-time)|true|none|The timestamp when the payment method was last updated.|
 |paymentRail|string|true|none|The payment rail for this payment method.|
@@ -54951,7 +58699,7 @@ A SEPA (Single Euro Payments Area) payment method linked to your entity.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |paymentMethodId|[PaymentMethodId](#schemapaymentmethodid)|true|none|The ID of the Payment Method, which is a UUID prefixed by the string `paymentMethod_`.|
-|active|boolean|true|none|Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions.|
+|active|boolean|true|none|Whether the payment method is active and can be used in transfers.|
 |createdAt|string(date-time)|true|none|The timestamp when the payment method was created.|
 |updatedAt|string(date-time)|true|none|The timestamp when the payment method was last updated.|
 |paymentRail|string|true|none|The payment rail for this payment method.|
@@ -56504,6 +60252,158 @@ Common envelope fields included in every payments transfers webhook event payloa
 |Property|Value|
 |---|---|
 |eventType|payments.transfers.travel_rule_completed|
+
+<h2 id="tocS_PaymentsDepositDestinationsEventData">PaymentsDepositDestinationsEventData</h2>
+<!-- backwards compatibility -->
+<a id="schemapaymentsdepositdestinationseventdata"></a>
+<a id="schema_PaymentsDepositDestinationsEventData"></a>
+<a id="tocSpaymentsdepositdestinationseventdata"></a>
+<a id="tocspaymentsdepositdestinationseventdata"></a>
+
+```json
+{
+  "depositDestinationId": "depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114"
+}
+```
+
+The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|depositDestinationId|[DepositDestinationId](#schemadepositdestinationid)|true|none|The ID of the Deposit Destination, which is a UUID prefixed by the string `depositDestination_`.|
+
+<h2 id="tocS_PaymentsDepositDestinationsEventBase">PaymentsDepositDestinationsEventBase</h2>
+<!-- backwards compatibility -->
+<a id="schemapaymentsdepositdestinationseventbase"></a>
+<a id="schema_PaymentsDepositDestinationsEventBase"></a>
+<a id="tocSpaymentsdepositdestinationseventbase"></a>
+<a id="tocspaymentsdepositdestinationseventbase"></a>
+
+```json
+{
+  "eventId": "123e4567-e89b-42d3-a456-426614174000",
+  "eventType": "payments.deposit_destinations.initiated",
+  "timestamp": "2026-01-01T00:05:00Z",
+  "data": {
+    "depositDestinationId": "depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114"
+  }
+}
+```
+
+Common envelope fields included in every payments deposit destinations webhook event payload.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|eventId|string(uuid)|true|none|Unique identifier for this webhook event. Use this for idempotency.|
+|eventType|string|true|none|The type of webhook event.|
+|timestamp|string(date-time)|true|none|The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.|
+|data|[PaymentsDepositDestinationsEventData](#schemapaymentsdepositdestinationseventdata)|true|none|The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.|
+
+<h2 id="tocS_PaymentsDepositDestinationsInitiatedEvent">PaymentsDepositDestinationsInitiatedEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemapaymentsdepositdestinationsinitiatedevent"></a>
+<a id="schema_PaymentsDepositDestinationsInitiatedEvent"></a>
+<a id="tocSpaymentsdepositdestinationsinitiatedevent"></a>
+<a id="tocspaymentsdepositdestinationsinitiatedevent"></a>
+
+```json
+{
+  "eventId": "123e4567-e89b-42d3-a456-426614174000",
+  "eventType": "payments.deposit_destinations.initiated",
+  "timestamp": "2026-01-01T00:05:00Z",
+  "data": {
+    "depositDestinationId": "depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|eventId|string(uuid)|true|none|Unique identifier for this webhook event. Use this for idempotency.|
+|eventType|string|true|none|The type of webhook event.|
+|timestamp|string(date-time)|true|none|The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.|
+|data|[PaymentsDepositDestinationsEventData](#schemapaymentsdepositdestinationseventdata)|true|none|The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.|
+|eventType|string|true|none|The type of webhook event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|eventType|payments.deposit_destinations.initiated|
+
+<h2 id="tocS_PaymentsDepositDestinationsActivatedEvent">PaymentsDepositDestinationsActivatedEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemapaymentsdepositdestinationsactivatedevent"></a>
+<a id="schema_PaymentsDepositDestinationsActivatedEvent"></a>
+<a id="tocSpaymentsdepositdestinationsactivatedevent"></a>
+<a id="tocspaymentsdepositdestinationsactivatedevent"></a>
+
+```json
+{
+  "eventId": "123e4567-e89b-42d3-a456-426614174000",
+  "eventType": "payments.deposit_destinations.activated",
+  "timestamp": "2026-01-01T00:05:00Z",
+  "data": {
+    "depositDestinationId": "depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|eventId|string(uuid)|true|none|Unique identifier for this webhook event. Use this for idempotency.|
+|eventType|string|true|none|The type of webhook event.|
+|timestamp|string(date-time)|true|none|The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.|
+|data|[PaymentsDepositDestinationsEventData](#schemapaymentsdepositdestinationseventdata)|true|none|The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.|
+|eventType|string|true|none|The type of webhook event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|eventType|payments.deposit_destinations.activated|
+
+<h2 id="tocS_PaymentsDepositDestinationsDeactivatedEvent">PaymentsDepositDestinationsDeactivatedEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemapaymentsdepositdestinationsdeactivatedevent"></a>
+<a id="schema_PaymentsDepositDestinationsDeactivatedEvent"></a>
+<a id="tocSpaymentsdepositdestinationsdeactivatedevent"></a>
+<a id="tocspaymentsdepositdestinationsdeactivatedevent"></a>
+
+```json
+{
+  "eventId": "123e4567-e89b-42d3-a456-426614174000",
+  "eventType": "payments.deposit_destinations.deactivated",
+  "timestamp": "2026-01-01T00:05:00Z",
+  "data": {
+    "depositDestinationId": "depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|eventId|string(uuid)|true|none|Unique identifier for this webhook event. Use this for idempotency.|
+|eventType|string|true|none|The type of webhook event.|
+|timestamp|string(date-time)|true|none|The UTC ISO 8601 timestamp at which the underlying lifecycle transition occurred, not the time at which this webhook was delivered.|
+|data|[PaymentsDepositDestinationsEventData](#schemapaymentsdepositdestinationseventdata)|true|none|The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.|
+|eventType|string|true|none|The type of webhook event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|eventType|payments.deposit_destinations.deactivated|
 
 <h2 id="tocS_MoneyAmount">MoneyAmount</h2>
 <!-- backwards compatibility -->
@@ -60322,579 +64222,3 @@ Flat camelCase field name of a customer data requirement
 |Property|Value|
 |---|---|
 |eventType|customers.requirement.changed|
-
-<h2 id="tocS_VaultId">VaultId</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultid"></a>
-<a id="schema_VaultId"></a>
-<a id="tocSvaultid"></a>
-<a id="tocsvaultid"></a>
-
-```json
-"vault_019f5f10-096a-7a23-86df-f479650d813f"
-```
-
-The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.
-
-<h2 id="tocS_LendNetwork">LendNetwork</h2>
-<!-- backwards compatibility -->
-<a id="schemalendnetwork"></a>
-<a id="schema_LendNetwork"></a>
-<a id="tocSlendnetwork"></a>
-<a id="tocslendnetwork"></a>
-
-```json
-"base"
-```
-
-The network on which the lend resource (catalog vault or vault) is deployed.
-
-<h2 id="tocS_LendPosition">LendPosition</h2>
-<!-- backwards compatibility -->
-<a id="schemalendposition"></a>
-<a id="schema_LendPosition"></a>
-<a id="tocSlendposition"></a>
-<a id="tocslendposition"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "network": "base",
-  "underlyingAsset": "usdc",
-  "vaultShares": "1",
-  "assetBalance": "1.025"
-}
-```
-
-An account's current share balance and underlying asset value in a lend vault.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|network|[LendNetwork](#schemalendnetwork)|true|none|The network on which the lend resource (catalog vault or vault) is deployed.|
-|underlyingAsset|object|true|none|The symbol of the vault's underlying asset.|
-|vaultShares|object|true|none|The account's vault share balance in standard units of the share token.|
-|assetBalance|object|true|none|The current underlying asset value of the shares, in standard units of underlyingAsset.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|network|base|
-
-<h2 id="tocS_NonNegativeDecimal">NonNegativeDecimal</h2>
-<!-- backwards compatibility -->
-<a id="schemanonnegativedecimal"></a>
-<a id="schema_NonNegativeDecimal"></a>
-<a id="tocSnonnegativedecimal"></a>
-<a id="tocsnonnegativedecimal"></a>
-
-```json
-"100.00"
-```
-
-A non-negative decimal string without scientific notation, whitespace, leading zeros, or a trailing dot. Zero is allowed.
-
-<h2 id="tocS_VaultRedeemFeesRequest">VaultRedeemFeesRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultredeemfeesrequest"></a>
-<a id="schema_VaultRedeemFeesRequest"></a>
-<a id="tocSvaultredeemfeesrequest"></a>
-<a id="tocsvaultredeemfeesrequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "maxSlippageBps": 100
-}
-```
-
-Fields shared by vault fee redemption requests. Composed into `EoaVaultRedeemFeesRequest` and `SmartAccountVaultRedeemFeesRequest`, which add their account-specific fields on top.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|maxSlippageBps|integer|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
-
-<h2 id="tocS_EoaVaultRedeemFeesRequest">EoaVaultRedeemFeesRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemaeoavaultredeemfeesrequest"></a>
-<a id="schema_EoaVaultRedeemFeesRequest"></a>
-<a id="tocSeoavaultredeemfeesrequest"></a>
-<a id="tocseoavaultredeemfeesrequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "maxSlippageBps": 100
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|maxSlippageBps|integer|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
-
-<h2 id="tocS_SmartAccountVaultRedeemFeesRequest">SmartAccountVaultRedeemFeesRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemasmartaccountvaultredeemfeesrequest"></a>
-<a id="schema_SmartAccountVaultRedeemFeesRequest"></a>
-<a id="tocSsmartaccountvaultredeemfeesrequest"></a>
-<a id="tocssmartaccountvaultredeemfeesrequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "maxSlippageBps": 100,
-  "useCdpPaymaster": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|maxSlippageBps|integer|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
-|useCdpPaymaster|boolean|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to redeem fees without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
-|paymasterUrl|object|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
-|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
-
-<h2 id="tocS_EoaVaultRedeemFeesResponse">EoaVaultRedeemFeesResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemaeoavaultredeemfeesresponse"></a>
-<a id="schema_EoaVaultRedeemFeesResponse"></a>
-<a id="tocSeoavaultredeemfeesresponse"></a>
-<a id="tocseoavaultredeemfeesresponse"></a>
-
-```json
-{
-  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
-}
-```
-
-The result of a vault fee redemption from an EVM account after broadcast.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|transactionHash|string|true|none|The hash of the broadcast fee redemption transaction, as a 0x-prefixed hex string.|
-
-<h2 id="tocS_SmartAccountVaultRedeemFeesResponse">SmartAccountVaultRedeemFeesResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemasmartaccountvaultredeemfeesresponse"></a>
-<a id="schema_SmartAccountVaultRedeemFeesResponse"></a>
-<a id="tocSsmartaccountvaultredeemfeesresponse"></a>
-<a id="tocssmartaccountvaultredeemfeesresponse"></a>
-
-```json
-{
-  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
-}
-```
-
-The result of a vault fee redemption from an EVM Smart Account after broadcast.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|userOpHash|string|true|none|The hash of the user operation executing the fee redemption, as a 0x-prefixed hex string. Poll `getUserOperation` for the operation's status.|
-
-<h2 id="tocS_DepositToVaultBaseRequest">DepositToVaultBaseRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemadeposittovaultbaserequest"></a>
-<a id="schema_DepositToVaultBaseRequest"></a>
-<a id="tocSdeposittovaultbaserequest"></a>
-<a id="tocsdeposittovaultbaserequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "amount": "25.50",
-  "receiver": "0x1234567890123456789012345678901234567890"
-}
-```
-
-Fields shared by the API-key requests that deposit into a vault from an EVM account or an EVM Smart Account. Composed into `DepositToVaultWithEvmAccountRequest` and `DepositToVaultWithEvmSmartAccountRequest`.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|false|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|amount|[VaultDepositAmount](#schemavaultdepositamount)|false|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
-|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
-
-<h2 id="tocS_DepositToVaultWithEvmAccountRequest">DepositToVaultWithEvmAccountRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemadeposittovaultwithevmaccountrequest"></a>
-<a id="schema_DepositToVaultWithEvmAccountRequest"></a>
-<a id="tocSdeposittovaultwithevmaccountrequest"></a>
-<a id="tocsdeposittovaultwithevmaccountrequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "amount": "25.50",
-  "receiver": "0x1234567890123456789012345678901234567890"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|amount|[VaultDepositAmount](#schemavaultdepositamount)|true|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
-|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
-|maxSlippageBps|[VaultDepositMaxSlippageBps](#schemavaultdepositmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.|
-
-<h2 id="tocS_DepositToVaultWithEvmSmartAccountRequest">DepositToVaultWithEvmSmartAccountRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemadeposittovaultwithevmsmartaccountrequest"></a>
-<a id="schema_DepositToVaultWithEvmSmartAccountRequest"></a>
-<a id="tocSdeposittovaultwithevmsmartaccountrequest"></a>
-<a id="tocsdeposittovaultwithevmsmartaccountrequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "amount": "25.50",
-  "receiver": "0x1234567890123456789012345678901234567890",
-  "useCdpPaymaster": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|amount|[VaultDepositAmount](#schemavaultdepositamount)|true|none|The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).|
-|receiver|[VaultDepositReceiver](#schemavaultdepositreceiver)|false|none|The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.|
-|useCdpPaymaster|[VaultDepositUseCdpPaymaster](#schemavaultdepositusecdppaymaster)|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
-|paymasterUrl|[VaultDepositPaymasterUrl](#schemavaultdepositpaymasterurl)|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
-|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|
-
-<h2 id="tocS_EoaVaultDepositResponse">EoaVaultDepositResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemaeoavaultdepositresponse"></a>
-<a id="schema_EoaVaultDepositResponse"></a>
-<a id="tocSeoavaultdepositresponse"></a>
-<a id="tocseoavaultdepositresponse"></a>
-
-```json
-{
-  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
-}
-```
-
-The result of a vault deposit from an EOA after broadcast.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|transactionHash|string|true|none|The hash of the broadcast deposit transaction, as a 0x-prefixed hex string.|
-
-<h2 id="tocS_SmartAccountVaultDepositResponse">SmartAccountVaultDepositResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemasmartaccountvaultdepositresponse"></a>
-<a id="schema_SmartAccountVaultDepositResponse"></a>
-<a id="tocSsmartaccountvaultdepositresponse"></a>
-<a id="tocssmartaccountvaultdepositresponse"></a>
-
-```json
-{
-  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
-}
-```
-
-The result of a vault deposit from an EVM Smart Account after broadcast.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|userOpHash|string|true|none|The hash of the user operation executing the deposit, as a 0x-prefixed hex string.|
-
-<h2 id="tocS_VaultDepositAmount">VaultDepositAmount</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultdepositamount"></a>
-<a id="schema_VaultDepositAmount"></a>
-<a id="tocSvaultdepositamount"></a>
-<a id="tocsvaultdepositamount"></a>
-
-```json
-"25.50"
-```
-
-The amount of the vault's underlying asset to deposit, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC).
-
-<h2 id="tocS_VaultDepositMaxSlippageBps">VaultDepositMaxSlippageBps</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultdepositmaxslippagebps"></a>
-<a id="schema_VaultDepositMaxSlippageBps"></a>
-<a id="tocSvaultdepositmaxslippagebps"></a>
-<a id="tocsvaultdepositmaxslippagebps"></a>
-
-```json
-100
-```
-
-The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. The deposit reverts if the vault's share price moves beyond this bound. A guard of 100 bps (i.e. 1%) is applied when omitted.
-
-<h2 id="tocS_VaultDepositPaymasterUrl">VaultDepositPaymasterUrl</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultdepositpaymasterurl"></a>
-<a id="schema_VaultDepositPaymasterUrl"></a>
-<a id="tocSvaultdepositpaymasterurl"></a>
-<a id="tocsvaultdepositpaymasterurl"></a>
-
-```json
-"https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456"
-```
-
-Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.
-
-<h2 id="tocS_VaultDepositReceiver">VaultDepositReceiver</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultdepositreceiver"></a>
-<a id="schema_VaultDepositReceiver"></a>
-<a id="tocSvaultdepositreceiver"></a>
-<a id="tocsvaultdepositreceiver"></a>
-
-```json
-"0x1234567890123456789012345678901234567890"
-```
-
-The 0x-prefixed address that receives the minted vault shares. Defaults to the depositing account given in the path.
-
-<h2 id="tocS_VaultDepositUseCdpPaymaster">VaultDepositUseCdpPaymaster</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultdepositusecdppaymaster"></a>
-<a id="schema_VaultDepositUseCdpPaymaster"></a>
-<a id="tocSvaultdepositusecdppaymaster"></a>
-<a id="tocsvaultdepositusecdppaymaster"></a>
-
-```json
-true
-```
-
-Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to deposit without holding native gas tokens. Cannot be used together with `paymasterUrl`.
-
-<h2 id="tocS_EoaVaultWithdrawResponse">EoaVaultWithdrawResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemaeoavaultwithdrawresponse"></a>
-<a id="schema_EoaVaultWithdrawResponse"></a>
-<a id="tocSeoavaultwithdrawresponse"></a>
-<a id="tocseoavaultwithdrawresponse"></a>
-
-```json
-{
-  "transactionHash": "0xf8f98fb6726fc936f24b2007df5cb20e2b8444ff3dfaa2a929335f432a9be2e7"
-}
-```
-
-The result of a vault withdrawal from an EOA after broadcast.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|transactionHash|string|true|none|The hash of the broadcast withdrawal transaction, as a 0x-prefixed hex string.|
-
-<h2 id="tocS_SmartAccountVaultWithdrawResponse">SmartAccountVaultWithdrawResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemasmartaccountvaultwithdrawresponse"></a>
-<a id="schema_SmartAccountVaultWithdrawResponse"></a>
-<a id="tocSsmartaccountvaultwithdrawresponse"></a>
-<a id="tocssmartaccountvaultwithdrawresponse"></a>
-
-```json
-{
-  "userOpHash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
-}
-```
-
-The result of a vault withdrawal from an EVM Smart Account after broadcast.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|userOpHash|string|true|none|The hash of the user operation executing the withdrawal, as a 0x-prefixed hex string.|
-
-<h2 id="tocS_VaultWithdrawAll">VaultWithdrawAll</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultwithdrawall"></a>
-<a id="schema_VaultWithdrawAll"></a>
-<a id="tocSvaultwithdrawall"></a>
-<a id="tocsvaultwithdrawall"></a>
-
-```json
-true
-```
-
-Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.
-
-<h2 id="tocS_VaultWithdrawAmount">VaultWithdrawAmount</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultwithdrawamount"></a>
-<a id="schema_VaultWithdrawAmount"></a>
-<a id="tocSvaultwithdrawamount"></a>
-<a id="tocsvaultwithdrawamount"></a>
-
-```json
-"25.50"
-```
-
-The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.
-
-<h2 id="tocS_VaultWithdrawMaxSlippageBps">VaultWithdrawMaxSlippageBps</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultwithdrawmaxslippagebps"></a>
-<a id="schema_VaultWithdrawMaxSlippageBps"></a>
-<a id="tocSvaultwithdrawmaxslippagebps"></a>
-<a id="tocsvaultwithdrawmaxslippagebps"></a>
-
-```json
-100
-```
-
-The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.
-
-<h2 id="tocS_VaultWithdrawPaymasterUrl">VaultWithdrawPaymasterUrl</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultwithdrawpaymasterurl"></a>
-<a id="schema_VaultWithdrawPaymasterUrl"></a>
-<a id="tocSvaultwithdrawpaymasterurl"></a>
-<a id="tocsvaultwithdrawpaymasterurl"></a>
-
-```json
-"https://api.developer.coinbase.com/rpc/v1/base/AbCdEf123456"
-```
-
-Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.
-
-<h2 id="tocS_VaultWithdrawReceiver">VaultWithdrawReceiver</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultwithdrawreceiver"></a>
-<a id="schema_VaultWithdrawReceiver"></a>
-<a id="tocSvaultwithdrawreceiver"></a>
-<a id="tocsvaultwithdrawreceiver"></a>
-
-```json
-"0x1234567890123456789012345678901234567890"
-```
-
-The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.
-
-<h2 id="tocS_VaultWithdrawUseCdpPaymaster">VaultWithdrawUseCdpPaymaster</h2>
-<!-- backwards compatibility -->
-<a id="schemavaultwithdrawusecdppaymaster"></a>
-<a id="schema_VaultWithdrawUseCdpPaymaster"></a>
-<a id="tocSvaultwithdrawusecdppaymaster"></a>
-<a id="tocsvaultwithdrawusecdppaymaster"></a>
-
-```json
-true
-```
-
-Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.
-
-<h2 id="tocS_WithdrawFromVaultBaseRequest">WithdrawFromVaultBaseRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemawithdrawfromvaultbaserequest"></a>
-<a id="schema_WithdrawFromVaultBaseRequest"></a>
-<a id="tocSwithdrawfromvaultbaserequest"></a>
-<a id="tocswithdrawfromvaultbaserequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "amount": "25.50",
-  "withdrawAll": true,
-  "receiver": "0x1234567890123456789012345678901234567890",
-  "maxSlippageBps": 100
-}
-```
-
-Fields shared by the API-key requests that withdraw from a vault with an EVM account or an EVM Smart Account. Composed into `WithdrawFromVaultWithEvmAccountRequest` and `WithdrawFromVaultWithEvmSmartAccountRequest`.
-Provide either `amount` or `withdrawAll: true`. `withdrawAll: false` is treated as omitted. Requests that set both `amount` and `withdrawAll: true`, or neither, are rejected with `invalid_request`.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
-|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
-|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
-|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
-
-<h2 id="tocS_WithdrawFromVaultWithEvmAccountRequest">WithdrawFromVaultWithEvmAccountRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemawithdrawfromvaultwithevmaccountrequest"></a>
-<a id="schema_WithdrawFromVaultWithEvmAccountRequest"></a>
-<a id="tocSwithdrawfromvaultwithevmaccountrequest"></a>
-<a id="tocswithdrawfromvaultwithevmaccountrequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "amount": "25.50",
-  "withdrawAll": true,
-  "receiver": "0x1234567890123456789012345678901234567890",
-  "maxSlippageBps": 100
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
-|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
-|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
-|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
-
-<h2 id="tocS_WithdrawFromVaultWithEvmSmartAccountRequest">WithdrawFromVaultWithEvmSmartAccountRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemawithdrawfromvaultwithevmsmartaccountrequest"></a>
-<a id="schema_WithdrawFromVaultWithEvmSmartAccountRequest"></a>
-<a id="tocSwithdrawfromvaultwithevmsmartaccountrequest"></a>
-<a id="tocswithdrawfromvaultwithevmsmartaccountrequest"></a>
-
-```json
-{
-  "vaultId": "vault_019f5f10-096a-7a23-86df-f479650d813f",
-  "amount": "25.50",
-  "withdrawAll": true,
-  "receiver": "0x1234567890123456789012345678901234567890",
-  "maxSlippageBps": 100,
-  "useCdpPaymaster": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|vaultId|[VaultId](#schemavaultid)|true|none|The globally unique ID of the vault, which is a UUID prefixed with the string `vault_`.|
-|amount|[VaultWithdrawAmount](#schemavaultwithdrawamount)|false|none|The amount of the vault's underlying asset to withdraw, as a decimal string in standard unit denomination of the asset (i.e. "25.50" for 25.50 USDC). Cannot be used when `withdrawAll` is `true`.|
-|withdrawAll|[VaultWithdrawAll](#schemavaultwithdrawall)|false|none|Whether to withdraw the account's entire position in the vault. When true, every vault share held by the account is redeemed for the underlying asset (e.g. USDC). Cannot be `true` when `amount` is set.|
-|receiver|[VaultWithdrawReceiver](#schemavaultwithdrawreceiver)|false|none|The 0x-prefixed address that receives the withdrawn underlying asset. Defaults to the withdrawing account given in the path.|
-|maxSlippageBps|[VaultWithdrawMaxSlippageBps](#schemavaultwithdrawmaxslippagebps)|false|none|The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted.|
-|useCdpPaymaster|[VaultWithdrawUseCdpPaymaster](#schemavaultwithdrawusecdppaymaster)|false|none|Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to withdraw without holding native gas tokens. Cannot be used together with `paymasterUrl`.|
-|paymasterUrl|[VaultWithdrawPaymasterUrl](#schemavaultwithdrawpaymasterurl)|false|none|Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`.|
-|paymasterContext|[PaymasterContext](#schemapaymastercontext)|false|none|The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error.|

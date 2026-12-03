@@ -3621,6 +3621,13 @@ const BrandTemplateSchema = z
         description: 'The brand template title, as shown in the Canva UI.',
         example: 'Advertisement Template',
       }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The brand template description, as shown in the Canva UI.',
+        example: 'A template for social media advertisements.',
+      }),
     view_url: z
       .string()
       .openapi({
@@ -3709,6 +3716,13 @@ const BrandTemplateSummarySchema = z
       .openapi({
         description: 'The brand template title, as shown in the Canva UI.',
         example: 'Advertisement Template',
+      }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The brand template description, as shown in the Canva UI.',
+        example: 'A template for social media advertisements.',
       }),
     view_url: z
       .string()
@@ -5199,6 +5213,163 @@ const GetImageToDesignImportJobResponseSchema = z
   .openapi({ required: ['job'] })
   .openapi('GetImageToDesignImportJobResponse')
 
+const ReviewStatusTypeSchema = z
+  .enum(['needs_review', 'approved', 'requested_changes'])
+  .openapi({
+    'x-enum-descriptions': [
+      'The review is awaiting a decision from the reviewer.',
+      'The reviewer has approved the design.',
+      'The reviewer has requested changes to the design.',
+    ],
+  })
+  .openapi('ReviewStatusType')
+
+const DesignReviewSchema = z
+  .object({
+    design: DesignSummarySchema,
+    status: ReviewStatusTypeSchema,
+    team_id: z
+      .string()
+      .regex(/^[a-zA-Z0-9_-]{1,50}$/)
+      .openapi({
+        description: 'The ID of the team that owns the design.',
+        example: 'Oi2RJILTrKk0KRhRUZozX',
+      }),
+    requested_at: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          "When the review was requested, as a Unix timestamp (in seconds since the Unix Epoch).\nAbsent if the review request date isn't available.",
+        example: 1692928800,
+      }),
+    requested_message: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'A message from the author to the reviewer, provided when the review was requested.\nAbsent if no message was included.',
+        example: 'Please review this design for our upcoming campaign',
+      }),
+    due_at: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          'The deadline for completing this review, as a Unix timestamp (in seconds since the Unix Epoch).\nAbsent if no deadline was set for the review.',
+        example: 1693533600,
+      }),
+    updated_at: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          'When the review was last updated, as a Unix timestamp (in seconds since the Unix Epoch).\nAbsent if the review has never been updated.',
+        example: 1692928800,
+      }),
+  })
+  .openapi({
+    description: "A review record representing a reviewer's assessment of a single design.",
+    required: ['design', 'status', 'team_id'],
+  })
+  .openapi('DesignReview')
+
+const ListDesignReviewsResponseSchema = z
+  .object({
+    items: z
+      .array(DesignReviewSchema)
+      .openapi({ description: 'The list of design reviews matching the specified filters.' }),
+    continuation: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'A continuation token. If present, more reviews are available and can be\nretrieved by passing this token in a subsequent request.',
+        example: 'RkFGMgXlsVTDbMd',
+      }),
+  })
+  .openapi({ required: ['items'] })
+  .openapi('ListDesignReviewsResponse')
+
+const ReviewStatusFilterSchema = z
+  .literal('needs_review')
+  .openapi({ 'x-enum-descriptions': ['Filter for reviews awaiting a decision from the reviewer.'] })
+  .openapi('ReviewStatusFilter')
+
+const ReviewSortBySchema = z
+  .enum(['created_ascending', 'created_descending', 'due_at_ascending', 'due_at_descending'])
+  .default('created_ascending')
+  .openapi({
+    'x-enum-descriptions': [
+      'Sort by review creation time, earliest first.',
+      'Sort by review creation time, latest first.',
+      'Sort by due date, earliest deadline first. Reviews with no due date are returned last.',
+      'Sort by due date, latest deadline first. Reviews with no due date are returned last.',
+    ],
+  })
+  .openapi('ReviewSortBy')
+
+const ReviewDecisionSchema = z
+  .enum(['approve', 'request_changes'])
+  .openapi({
+    description: 'The decision submitted by the reviewer.',
+    'x-enum-descriptions': [
+      'The reviewer approves the design.',
+      'The reviewer requests changes to the design.',
+    ],
+  })
+  .openapi('ReviewDecision')
+
+const UpdateDesignReviewRequestSchema = z
+  .object({
+    review_decision: ReviewDecisionSchema,
+    review_note: z
+      .string()
+      .max(1500)
+      .exactOptional()
+      .openapi({
+        description: 'A feedback message from the reviewer explaining their decision.',
+        example: 'Looks great, approved!',
+      }),
+  })
+  .openapi({ required: ['review_decision'] })
+  .openapi('UpdateDesignReviewRequest')
+
+const UpdateDesignReviewResponseSchema = z
+  .object({ review: DesignReviewSchema })
+  .openapi({ required: ['review'] })
+  .openapi('UpdateDesignReviewResponse')
+
 const FeatureQuotaExceededErrorSchema = ErrorSchema.and(
   z
     .object({
@@ -6022,6 +6193,58 @@ const MoveFolderItemRequestSchema = z
   })
   .openapi('MoveFolderItemRequest')
 
+const AssetImageGenerationImageInputSchema = z
+  .object({
+    type: z.literal('asset'),
+    asset_id: z
+      .string()
+      .regex(/^[a-zA-Z0-9_-]{1,50}$/)
+      .openapi({ description: 'The ID of the image asset.', example: 'Msd59349ff' }),
+  })
+  .openapi({
+    description:
+      "An image asset in the user's Canva account. The asset must be an image, not a video or a\nvector graphic, and must have finished uploading. Requires a user access token that has\nthe `asset:read` scope.",
+    required: ['asset_id', 'type'],
+  })
+  .openapi('AssetImageGenerationImageInput')
+
+const UrlImageGenerationImageInputSchema = z
+  .object({
+    type: z.literal('url'),
+    url: z
+      .string()
+      .min(1)
+      .max(2048)
+      .openapi({
+        description:
+          'A publicly accessible HTTPS URL for a JPEG or PNG image of up to 50 MB. The URL must be fetchable without additional request headers.',
+        example: 'https://example.com/images/photo.png',
+      }),
+  })
+  .openapi({
+    description: 'An image available at an HTTPS URL. Canva downloads the image before generation.',
+    required: ['type', 'url'],
+  })
+  .openapi('UrlImageGenerationImageInput')
+
+const ImageGenerationImageInputSchema = z
+  .discriminatedUnion('type', [
+    AssetImageGenerationImageInputSchema,
+    UrlImageGenerationImageInputSchema,
+  ])
+  .openapi({
+    description:
+      "An input image, either an image asset in the user's Canva account or an image at an HTTPS URL.",
+    discriminator: {
+      propertyName: 'type',
+      mapping: {
+        asset: '#/components/schemas/AssetImageGenerationImageInput',
+        url: '#/components/schemas/UrlImageGenerationImageInput',
+      },
+    },
+  })
+  .openapi('ImageGenerationImageInput')
+
 const ImageGenerationAspectRatioSchema = z
   .enum([
     'square',
@@ -6059,9 +6282,9 @@ const ImageGenerationModelSchema = z
   .enum(['craft_v1_2k', 'lucid_origin', 'z_image_turbo'])
   .openapi({
     description:
-      "The model to use for image generation. We recommend omitting this parameter: Canva\nthen selects the best available model for the request and falls back to another\nmodel if one is temporarily unavailable. Set it only if you need a specific model's\noutput. If the requested model can't serve the request, the job fails. Canva never\nuses a different model to serve the request.\n\nThe model strengths below are based on Canva's evaluations. Results vary by\nprompt, so test with your own prompts before pinning a model.",
+      "The model to use for image generation. We recommend omitting this parameter: Canva\nthen selects the best available model for the request and falls back to another\nmodel if one is temporarily unavailable. Set it only if you need a specific model's\noutput, or if you provide `images`. If the requested model can't serve the request,\nthe job fails. Canva never uses a different model to serve the request.\n\nTo edit an image with `images`, you must set this parameter to `craft_v1_2k`, the\nonly model that accepts input images. A request with `images` and no `model` is\nrejected.\n\nThe model strengths below are based on Canva's evaluations. Results vary by\nprompt, so test with your own prompts before pinning a model.",
     'x-enum-descriptions': [
-      "CRAFT-1 2K, Canva's first-party image generation model. Pick this model for the best\nimage quality for infographics, posters, slides, people and portraits, abstract art,\npatterns, landscapes, nature, products, and marketing materials.",
+      "CRAFT-1 2K, Canva's first-party image generation model. Pick this model for the best\nimage quality for infographics, posters, slides, people and portraits, abstract art,\npatterns, landscapes, nature, products, and marketing materials. This is the only\nmodel that can edit images provided in `images`.",
       'Lucid Origin. Pick this for architecture, logos, posters, or sci-fi and fantasy\nscenes.',
       'Z Image Turbo. Pick this if the image includes text, or for food, drink, and\ngeneral-purpose imagery.',
     ],
@@ -6104,7 +6327,7 @@ const ImageGenerationAssetUploadSchema = z
   ])
   .openapi({
     description:
-      "Whether to save the generated image as an image asset in the user's Canva account.\nOmitting `asset_upload` (or using `type: none`) returns only a download URL.\n\nSaving the asset (`type: upload`) requires a user access token.",
+      "Whether to save the generated image as an image asset in the user's Canva account.\nOmitting `asset_upload` (or using `type: none`) returns only a download URL.",
     discriminator: {
       propertyName: 'type',
       mapping: {
@@ -6122,6 +6345,15 @@ const CreateImageGenerationJobRequestSchema = z
       .min(1)
       .max(10000)
       .openapi({ description: 'A plain-text description of the image to generate.' }),
+    images: z
+      .array(ImageGenerationImageInputSchema)
+      .min(1)
+      .max(12)
+      .exactOptional()
+      .openapi({
+        description:
+          'Input images to edit. When present, the generated image is the first image changed\nas described by the prompt. Further images are references that the prompt can refer\nto by position, for example "the logo in the second image". The generated image\nhas the shape `aspect_ratio` names. If you omit `aspect_ratio`, the model chooses\nthe shape from the prompt and the input images, usually the shape of the first\nimage. Omit `images` to generate an image from the prompt alone.\n\nOnly the `craft_v1_2k` model accepts input images, so set `model` to `craft_v1_2k`\nwhen you provide `images`. Each image is either an image asset in the user\'s Canva\naccount or an image at a publicly accessible HTTPS URL. Asset inputs require a user\naccess token with the `asset:read` scope.',
+      }),
     aspect_ratio: ImageGenerationAspectRatioSchema.exactOptional(),
     model: ImageGenerationModelSchema.exactOptional(),
     idempotency_key: z
@@ -7691,6 +7923,22 @@ const CommonTooManyRequestsResponse = {
   },
 }
 
+const ApiSpecificationVersionPathParamsSchema = z
+  .string()
+  .regex(/^[a-zA-Z0-9_-]{1,50}$/)
+  .openapi({
+    param: {
+      description: 'The API version to return the specification for, for example `2024-06-18`.',
+      explode: false,
+      in: 'path',
+      name: 'version',
+      required: true,
+      schema: { example: '2024-06-18', pattern: '^[a-zA-Z0-9_-]{1,50}$', type: 'string' },
+      style: 'simple',
+    },
+    example: '2024-06-18',
+  })
+
 const AppIdParamsSchema = z
   .string()
   .regex(/^[a-zA-Z0-9_-]{1,50}$/)
@@ -8836,6 +9084,107 @@ const UnsupportedAssetErrorExample = {
   },
 }
 
+const ApproveDesignReviewResponseExample = {
+  summary: 'The reviewer approved the design, with a feedback note.',
+  value: {
+    review: {
+      design: {
+        id: 'DAFVztcvd9z',
+        title: 'My summer holiday',
+        url: 'https://www.canva.com/design/DAFVztcvd9z/edit',
+        urls: {
+          edit_url:
+            'https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/edit',
+          view_url:
+            'https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/view',
+        },
+        created_at: 1377396000,
+        updated_at: 1692928800,
+      },
+      status: 'approved',
+      team_id: 'Oi2RJILTrKk0KRhRUZozX',
+      requested_at: 1692928800,
+      requested_message: 'Please review this design for our upcoming campaign',
+      due_at: 1693533600,
+      updated_at: 1693137600,
+    },
+  },
+}
+
+const RequestChangesDesignReviewResponseExample = {
+  summary: 'The reviewer requested changes to the design.',
+  value: {
+    review: {
+      design: {
+        id: 'DAFVztcvd9z',
+        title: 'My summer holiday',
+        url: 'https://www.canva.com/design/DAFVztcvd9z/edit',
+        urls: {
+          edit_url:
+            'https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/edit',
+          view_url:
+            'https://www.canva.com/api/design/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiZXhwaXJ5IjoxNzQyMDk5NDAzMDc5fQ..GKLx2hrJa3wSSDKQ.hk3HA59qJyxehR-ejzt2DThBW0cbRdMBz7Fb5uCpwD-4o485pCf4kcXt_ypUYX0qMHVeZ131YvfwGPIhbk-C245D8c12IIJSDbZUZTS7WiCOJZQ.sNz3mPSQxsETBvl_-upMYA/view',
+        },
+        created_at: 1377396000,
+        updated_at: 1692928800,
+      },
+      status: 'requested_changes',
+      team_id: 'Oi2RJILTrKk0KRhRUZozX',
+      requested_at: 1692928800,
+      requested_message: 'Please review this design for our upcoming campaign',
+      due_at: 1693533600,
+      updated_at: 1693137600,
+    },
+  },
+}
+
+const MissingReviewDecisionErrorExample = {
+  summary: 'The required review_decision field is missing.',
+  value: { code: 'invalid_field', message: "'review_decision' must not be null." },
+}
+
+const ReviewNoteTooLongErrorExample = {
+  summary: 'The review_note exceeds the maximum length.',
+  value: {
+    code: 'invalid_field',
+    message: "'review_note' must have at most 1500 characters, but had 1501.",
+  },
+}
+
+const DesignReviewInvalidContinuationTokenErrorExample = {
+  summary: 'The continuation token is invalid.',
+  value: { code: 'bad_query_params', message: 'Invalid continuation token' },
+}
+
+const DesignReviewPermissionDeniedErrorExample = {
+  summary: 'Design reviews are not available for Canva for Education accounts.',
+  value: {
+    code: 'permission_denied',
+    message: 'Design reviews are not available for Canva for Education accounts.',
+  },
+}
+
+const DesignReviewNotReviewerErrorExample = {
+  summary: 'The authenticated user is not an assigned reviewer for this design.',
+  value: {
+    code: 'permission_denied',
+    message: 'You are not assigned as a reviewer for this review request.',
+  },
+}
+
+const DesignReviewNotFoundErrorExample = {
+  summary: 'The design or review was not found.',
+  value: { code: 'not_found', message: 'The specified review was not found.' },
+}
+
+const ReviewDismissedErrorExample = {
+  summary: 'The review has been dismissed and can no longer be actioned.',
+  value: {
+    code: 'review_dismissed',
+    message: 'This review has been dismissed and can no longer be updated.',
+  },
+}
+
 const InvalidDesignTypeErrorExample = {
   summary: 'The requested preset design type is not available.',
   value: { code: 'bad_request_body', message: "Design type '{name}' is invalid." },
@@ -9580,6 +9929,7 @@ const OauthAuthCodeSecurityScheme = {
       scopes: {
         'design:content:read': "View the contents of the user's designs.",
         'design:meta:read': "View the metadata of the user's designs.",
+        'design:meta:write': "Update the metadata of the user's designs.",
         'design:content:write': "Create designs on the user's behalf.",
         'folder:read':
           "View the metadata and contents of the user's folders, including their **Projects**\nfolder.",
@@ -10299,6 +10649,47 @@ export const getV1DesignsDesignIdAnalyticsLinksRoute = createRoute({
     },
   },
   security: [{ oauthAuthCode: ['design:content:read'] }],
+})
+
+export const getV1ApiSpecificationsVersionRoute = createRoute({
+  method: 'get',
+  path: '/v1/api-specifications/{version}',
+  tags: ['api_specification'],
+  description:
+    'Returns the OpenAPI specification for the requested API version as a YAML document. Use this to download the machine-readable contract for the Canva Connect API.',
+  operationId: 'getApiSpecification',
+  request: {
+    params: z.object({
+      version: z
+        .string()
+        .regex(/^[a-zA-Z0-9_-]{1,50}$/)
+        .openapi({
+          param: {
+            description:
+              'The API version to return the specification for, for example `2024-06-18`.',
+            explode: false,
+            in: 'path',
+            name: 'version',
+            required: true,
+            schema: { example: '2024-06-18', pattern: '^[a-zA-Z0-9_-]{1,50}$', type: 'string' },
+            style: 'simple',
+          },
+          example: '2024-06-18',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/yaml': { schema: z.file().openapi({ type: 'string', format: 'binary' }) },
+      },
+    },
+    default: {
+      description: 'Error Response',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
 })
 
 export const getV1AppsAppIdJwksRoute = createRoute({
@@ -13166,6 +13557,224 @@ export const getV1ImageToDesignImportsJobIdRoute = createRoute({
   ],
 })
 
+export const getV1ReviewsRoute = createRoute({
+  method: 'get',
+  path: '/v1/reviews',
+  tags: ['design_review'],
+  description:
+    "<Warning>\n\nThis API is currently provided as a preview. Be aware of the following:\n\n- There might be unannounced breaking changes.\n- Any breaking changes to preview APIs won't produce a new [API version](https://www.canva.dev/docs/apps/rest-apis/versions/).\n- Public integrations that use preview APIs will not pass the review process, and can't be made available to all Canva users.\n\n</Warning>\n\nAVAILABILITY: To use this API, your integration must act on behalf of a user that's on a Canva plan with design approvals (such as Canva Pro, Canva Teams, or Canva Enterprise). This API isn't available to Canva for Education users.\n\nLists design reviews where the user is an assigned reviewer.\nThis doesn't include reviews that the user has requested from others.\nReviews can be sorted and paginated.",
+  operationId: 'listDesignReviews',
+  request: {
+    query: z.object({
+      status: ReviewStatusFilterSchema.openapi({
+        param: {
+          description:
+            'Filter reviews by their current status. Currently, only `needs_review` is supported, but other values will be added in the future.',
+          explode: true,
+          in: 'query',
+          name: 'status',
+          required: true,
+          schema: { $ref: '#/components/schemas/ReviewStatusFilter' },
+          style: 'form',
+        },
+      }),
+      sort_by: ReviewSortBySchema.openapi({
+        param: {
+          description:
+            'The field and direction used to sort results. Determines both what property\nthe results are ordered by and whether the order is ascending or descending.\nIf omitted, results are sorted by `created_ascending`.',
+          explode: true,
+          in: 'query',
+          name: 'sort_by',
+          required: false,
+          schema: { $ref: '#/components/schemas/ReviewSortBy' },
+          style: 'form',
+        },
+      }).exactOptional(),
+      continuation: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'If the success response contains a continuation token, the list contains more reviews\nyou can list. You can use this token as a query parameter and retrieve more reviews\nfrom the list, for example `?continuation={continuation}`.\n\nTo retrieve all reviews, you might need to make multiple requests.',
+            explode: true,
+            in: 'query',
+            name: 'continuation',
+            required: false,
+            schema: { type: 'string' },
+            style: 'form',
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int32().min(1).max(25),
+        )
+        .default(25)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'The maximum number of reviews to return. The presence of a continuation token\nin the response indicates that more reviews are available, even if the number\nreturned is less than this limit.',
+            explode: true,
+            in: 'query',
+            name: 'limit',
+            required: false,
+            schema: { default: 25, format: 'int32', maximum: 25, minimum: 1, type: 'integer' },
+            style: 'form',
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: { 'application/json': { schema: ListDesignReviewsResponseSchema } },
+    },
+    400: {
+      description: 'Bad Request',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            design_review_invalid_continuation_token:
+              DesignReviewInvalidContinuationTokenErrorExample,
+          },
+        },
+      },
+    },
+    403: {
+      description: 'Forbidden',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: { design_review_permission_denied: DesignReviewPermissionDeniedErrorExample },
+        },
+      },
+    },
+    429: {
+      description: 'Too Many Requests',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: { too_many_requests: TooManyRequestsErrorExample },
+        },
+      },
+    },
+    default: {
+      description: 'Error Response',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+  security: [{ oauthAuthCode: ['design:meta:read'] }],
+})
+
+export const patchV1DesignsDesignIdReviewRoute = createRoute({
+  method: 'patch',
+  path: '/v1/designs/{designId}/review',
+  tags: ['design_review'],
+  description:
+    "<Warning>\n\nThis API is currently provided as a preview. Be aware of the following:\n\n- There might be unannounced breaking changes.\n- Any breaking changes to preview APIs won't produce a new [API version](https://www.canva.dev/docs/apps/rest-apis/versions/).\n- Public integrations that use preview APIs will not pass the review process, and can't be made available to all Canva users.\n\n</Warning>\n\nAVAILABILITY: To use this API, your integration must act on behalf of a user that's on a Canva plan with design approvals (such as Canva Pro, Canva Teams, or Canva Enterprise). This API isn't available to Canva for Education users.\n\nUpdates a design review by approving the design or requesting changes. The request can optionally include a feedback message from the reviewer.\n\nYou can get a list of pending reviews for a user with the [List design reviews API](https://www.canva.dev/docs/apps/rest-apis/reference/design-reviews/list-design-reviews/).",
+  operationId: 'updateDesignReview',
+  request: {
+    params: z.object({
+      designId: z
+        .string()
+        .regex(/^[a-zA-Z0-9_-]{1,50}$/)
+        .openapi({
+          param: {
+            description: 'The design ID.',
+            explode: false,
+            in: 'path',
+            name: 'designId',
+            required: true,
+            schema: { pattern: '^[a-zA-Z0-9_-]{1,50}$', type: 'string' },
+            style: 'simple',
+          },
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: UpdateDesignReviewRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: UpdateDesignReviewResponseSchema,
+          examples: {
+            approve_design: ApproveDesignReviewResponseExample,
+            request_changes: RequestChangesDesignReviewResponseExample,
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            missing_review_decision: MissingReviewDecisionErrorExample,
+            review_note_too_long: ReviewNoteTooLongErrorExample,
+          },
+        },
+      },
+    },
+    403: {
+      description: 'Forbidden',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            design_review_permission_denied: DesignReviewPermissionDeniedErrorExample,
+            design_review_not_reviewer: DesignReviewNotReviewerErrorExample,
+          },
+        },
+      },
+    },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: { design_review_not_found: DesignReviewNotFoundErrorExample },
+        },
+      },
+    },
+    409: {
+      description: 'Conflict',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: { review_dismissed: ReviewDismissedErrorExample },
+        },
+      },
+    },
+    429: {
+      description: 'Too Many Requests',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: { too_many_requests: TooManyRequestsErrorExample },
+        },
+      },
+    },
+    default: {
+      description: 'Error Response',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+  security: [{ oauthAuthCode: ['design:meta:write'] }],
+})
+
 export const postV1ExportsRoute = createRoute({
   method: 'post',
   path: '/v1/exports',
@@ -13911,7 +14520,7 @@ export const postV1ImageGenerationsRoute = createRoute({
   path: '/v1/image-generations',
   tags: ['image_generation'],
   description:
-    "<Warning>\n\nThis API is currently provided as a preview. Be aware of the following:\n\n- There might be unannounced breaking changes.\n- Any breaking changes to preview APIs won't produce a new [API version](https://www.canva.dev/docs/apps/rest-apis/versions/).\n- Public apps that use preview APIs will not pass the review process, and can't be made available to all Canva users.\n\n</Warning>\n\nStarts a new [asynchronous job](https://www.canva.dev/docs/apps/rest-apis/requests-responses/#asynchronous-job-endpoints) to generate an image from a plain-text prompt. When the image is generated, you can download it using the URL provided. The download URL is only valid for 24 hours.\n\nThe request requires a prompt and an idempotency key. Call this API with a user access token that has the `asset:write` scope.\n\nTo also save the generated image to the user's Canva account as an image asset, set `asset_upload` to `type: upload`. The job then returns the asset alongside the download URL. Saving the asset requires a user access token.\n\nStarting a job consumes the user's [AI credit allowance](https://www.canva.com/help/ai-access/). If the user has reached their AI allowance limit, the request returns a `402` error with the `credit_quota_exceeded` code.\n\n<Note>\n\nFor more information on the workflow for using asynchronous jobs, see [API requests and responses](https://www.canva.dev/docs/apps/rest-apis/requests-responses/#asynchronous-job-endpoints). You can check the status and get the results of image generation jobs created with this API using the [Get image generation job API](https://www.canva.dev/docs/apps/rest-apis/reference/generations/get-image-generation-job/).\n\n</Note>",
+    "<Warning>\n\nThis API is currently provided as a preview. Be aware of the following:\n\n- There might be unannounced breaking changes.\n- Any breaking changes to preview APIs won't produce a new [API version](https://www.canva.dev/docs/apps/rest-apis/versions/).\n- Public apps that use preview APIs will not pass the review process, and can't be made available to all Canva users.\n\n</Warning>\n\nStarts a new [asynchronous job](https://www.canva.dev/docs/apps/rest-apis/requests-responses/#asynchronous-job-endpoints) to generate an image from a plain-text prompt. When the image is generated, you can download it using the URL provided. The download URL is only valid for 24 hours.\n\nThe request requires a prompt and an idempotency key. Call this API with a user access token that has the `asset:write` scope.\n\nTo also save the generated image to the user's Canva account as an image asset, set `asset_upload` to `type: upload`. The job then returns the asset alongside the download URL.\n\nTo edit an image instead of generating one from the prompt alone, provide `images` with the `craft_v1_2k` model. The first image is the one to edit and any further images are references the prompt can refer to.\n\nStarting a job consumes the user's [AI credit allowance](https://www.canva.com/help/ai-access/). An edit with more than one input image consumes additional credits for each image after the first. If the user has reached their AI allowance limit, the request returns a `402` error with the `credit_quota_exceeded` code.\n\n<Note>\n\nFor more information on the workflow for using asynchronous jobs, see [API requests and responses](https://www.canva.dev/docs/apps/rest-apis/requests-responses/#asynchronous-job-endpoints). You can check the status and get the results of image generation jobs created with this API using the [Get image generation job API](https://www.canva.dev/docs/apps/rest-apis/reference/generations/get-image-generation-job/).\n\n</Note>",
   operationId: 'createImageGenerationJob',
   request: {
     body: { content: { 'application/json': { schema: CreateImageGenerationJobRequestSchema } } },
@@ -13948,6 +14557,8 @@ export const postV1ImageGenerationsRoute = createRoute({
             InvalidUriError: InvalidUriErrorExample,
             InvalidOriginError: InvalidOriginErrorExample,
             InvalidIdsError: InvalidIdsErrorExample,
+            unsupported_content_type: UnsupportedAssetTypeErrorExample,
+            asset_not_ready: AssetNotReadyErrorExample,
           },
         },
       },
@@ -13996,6 +14607,15 @@ export const postV1ImageGenerationsRoute = createRoute({
         },
       },
     },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: { asset_not_found: AssetNotFoundErrorExample },
+        },
+      },
+    },
     429: {
       description: 'Too Many Requests',
       content: {
@@ -14016,6 +14636,7 @@ export const postV1ImageGenerationsRoute = createRoute({
   security: [
     { oauthClientCredentials: ['service:asset:write'] },
     { oauthAuthCode: ['asset:write'] },
+    { oauthAuthCode: ['asset:read', 'asset:write'] },
   ],
 })
 
@@ -14206,7 +14827,10 @@ export const postV1ImageTransformationsRoute = createRoute({
       content: { 'application/json': { schema: ErrorSchema } },
     },
   },
-  security: [{ oauthAuthCode: ['asset:read', 'asset:write'] }],
+  security: [
+    { oauthClientCredentials: ['service:asset:read', 'service:asset:write'] },
+    { oauthAuthCode: ['asset:read', 'asset:write'] },
+  ],
 })
 
 export const getV1ImageTransformationsJobIdRoute = createRoute({
@@ -14295,7 +14919,7 @@ export const getV1ImageTransformationsJobIdRoute = createRoute({
       content: { 'application/json': { schema: ErrorSchema } },
     },
   },
-  security: [{ oauthAuthCode: ['asset:read'] }],
+  security: [{ oauthClientCredentials: ['service:asset:read'] }, { oauthAuthCode: ['asset:read'] }],
 })
 
 export const postV1MergesRoute = createRoute({

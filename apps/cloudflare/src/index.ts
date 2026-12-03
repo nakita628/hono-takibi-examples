@@ -879,6 +879,7 @@ import {
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRoute,
   patchAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRoute,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdContentRoute,
+  getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRoute,
   postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessRoute,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSkillsRoute,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSkillsSkillIdOutputRoute,
@@ -940,6 +941,9 @@ import {
   postAccountsAccountIdContainersRegistriesRoute,
   deleteAccountsAccountIdContainersRegistriesDomainRoute,
   postAccountsAccountIdContainersRegistriesDomainCredentialsRoute,
+  getAccountsAccountIdContainersSnapshotsRoute,
+  deleteAccountsAccountIdContainersSnapshotsSnapshotIdRoute,
+  getAccountsAccountIdContainersSnapshotsSnapshotIdRoute,
   getAccountsAccountIdContainersUsageRoute,
   getAccountsAccountIdCustomCsrsRoute,
   postAccountsAccountIdCustomCsrsRoute,
@@ -4833,6 +4837,7 @@ import {
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRouteHandler,
   patchAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRouteHandler,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdContentRouteHandler,
+  getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRouteHandler,
   postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessRouteHandler,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSkillsRouteHandler,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSkillsSkillIdOutputRouteHandler,
@@ -4894,6 +4899,9 @@ import {
   postAccountsAccountIdContainersRegistriesRouteHandler,
   deleteAccountsAccountIdContainersRegistriesDomainRouteHandler,
   postAccountsAccountIdContainersRegistriesDomainCredentialsRouteHandler,
+  getAccountsAccountIdContainersSnapshotsRouteHandler,
+  deleteAccountsAccountIdContainersSnapshotsSnapshotIdRouteHandler,
+  getAccountsAccountIdContainersSnapshotsSnapshotIdRouteHandler,
   getAccountsAccountIdContainersUsageRouteHandler,
   getAccountsAccountIdCustomCsrsRouteHandler,
   postAccountsAccountIdCustomCsrsRouteHandler,
@@ -11269,6 +11277,10 @@ export const api = app
     getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdContentRouteHandler,
   )
   .openapi(
+    getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRoute,
+    getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRouteHandler,
+  )
+  .openapi(
     postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessRoute,
     postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessRouteHandler,
   )
@@ -11484,6 +11496,18 @@ export const api = app
   .openapi(
     postAccountsAccountIdContainersRegistriesDomainCredentialsRoute,
     postAccountsAccountIdContainersRegistriesDomainCredentialsRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdContainersSnapshotsRoute,
+    getAccountsAccountIdContainersSnapshotsRouteHandler,
+  )
+  .openapi(
+    deleteAccountsAccountIdContainersSnapshotsSnapshotIdRoute,
+    deleteAccountsAccountIdContainersSnapshotsSnapshotIdRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdContainersSnapshotsSnapshotIdRoute,
+    getAccountsAccountIdContainersSnapshotsSnapshotIdRouteHandler,
   )
   .openapi(
     getAccountsAccountIdContainersUsageRoute,

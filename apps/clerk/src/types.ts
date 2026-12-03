@@ -924,6 +924,7 @@ type OAuthApplicationSettings = {
   aud_claim_refresh_backfill_enabled: boolean
   pkce_required: boolean
   revoke_oauth_grants_on_session_end: boolean
+  revoke_oauth_grants_on_password_change: boolean
   client_id_metadata_documents_advertised: boolean
   client_id_metadata_documents_only_allow_pre_registered_clients: boolean
   client_id_metadata_documents_block_implicitly_allowed_clients: boolean
@@ -5743,6 +5744,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 aud_claim_refresh_backfill_enabled?: boolean | null
                 pkce_required?: boolean | null
                 revoke_oauth_grants_on_session_end?: boolean | null
+                revoke_oauth_grants_on_password_change?: boolean | null
                 client_id_metadata_documents_advertised?: boolean | null
                 client_id_metadata_documents_only_allow_pre_registered_clients?: boolean | null
                 client_id_metadata_documents_block_implicitly_allowed_clients?: boolean | null
@@ -5763,6 +5765,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 aud_claim_refresh_backfill_enabled?: boolean | null
                 pkce_required?: boolean | null
                 revoke_oauth_grants_on_session_end?: boolean | null
+                revoke_oauth_grants_on_password_change?: boolean | null
                 client_id_metadata_documents_advertised?: boolean | null
                 client_id_metadata_documents_only_allow_pre_registered_clients?: boolean | null
                 client_id_metadata_documents_block_implicitly_allowed_clients?: boolean | null

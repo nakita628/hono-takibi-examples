@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  postUploadsAbortMultipartJsonRoute,
-  postUploadsBatchPresignMultipartPartsJsonRoute,
-  postUploadsCompleteExternalUploadJsonRoute,
-  postUploadsCompleteMultipartJsonRoute,
-  postUploadsCreateMultipartJsonRoute,
   postUploadsGeneratePresignedPutJsonRoute,
+  postUploadsCompleteExternalUploadJsonRoute,
+  postUploadsCreateMultipartJsonRoute,
+  postUploadsBatchPresignMultipartPartsJsonRoute,
+  postUploadsAbortMultipartJsonRoute,
+  postUploadsCompleteMultipartJsonRoute,
 } from '../routes'
 
 export const postUploadsGeneratePresignedPutJsonRouteHandler: RouteHandler<

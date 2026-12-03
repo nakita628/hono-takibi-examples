@@ -515,6 +515,7 @@ type TaxIdType =
   | 'MWI_TPIN'
   | 'MYS_MYKAD'
   | 'MYS_ROC'
+  | 'MYS_TIN'
   | 'NAM_TIN'
   | 'NGA_NIN'
   | 'NGA_TIN'
@@ -5971,6 +5972,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistory
@@ -5988,6 +5991,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -6005,6 +6010,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -6022,6 +6029,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -6039,6 +6048,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -6056,6 +6067,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -6073,6 +6086,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -6090,6 +6105,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError

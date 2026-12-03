@@ -1,14 +1,45 @@
+type PlanEnum =
+  | 'bc_2027'
+  | 'cancelled'
+  | 'cancelled_2022'
+  | 'cancelled_2025'
+  | 'developer'
+  | 'developer_2022'
+  | 'enterprise'
+  | 'enterprise_2025'
+  | 'enterprise_plus_2025'
+  | 'free'
+  | 'starter_2025'
+  | 'team'
+  | 'team_2022'
+  | 'team_annual'
+  | 'trial'
+  | 'trial_2022'
+  | 'trial_2025'
+  | 'usage_2026'
+  | 'usage_managed_2026'
+type LockCauseEnum =
+  | 'trial_expired'
+  | 'cancelled'
+  | 'unpaid'
+  | 'provisioned_team_annual'
+  | 'other'
+  | 'migrated'
+  | 'workshop'
+  | 'frozen'
+  | 'fivetran'
+type DefaultLicenseTypeEnum = 'developer' | 'read_only' | 'analyst' | 'it'
 type Group = {
   account_id: bigint
   name: string
   state: number
   assign_by_default: boolean
-  sso_mapping_groups?: string[] | undefined
+  sso_mapping_groups?: string[]
 }
 type AccountResponse = {
   id: bigint
-  name?: string | undefined
-  plan: {}
+  name?: string
+  plan: PlanEnum
   run_slots: number
   developer_seats: number
   it_seats: number
@@ -17,7 +48,7 @@ type AccountResponse = {
   read_only_seats: number
   locked: boolean
   lock_reason: string
-  lock_cause: {}
+  lock_cause: LockCauseEnum
   unlocked_at: string
   pending_cancel: boolean
   billing_email_address: string
@@ -27,7 +58,7 @@ type AccountResponse = {
   queue_limit: number
   enterprise_login_slug: string
   business_critical: boolean
-  default_license_type?: {} | undefined
+  default_license_type?: DefaultLicenseTypeEnum
   starter_repo_url: string
   git_auth_level: string
   identifier: string
@@ -35,34 +66,89 @@ type AccountResponse = {
   static_subdomain: string
   vanity_subdomain: string
   run_locked_until: string
-  state?: number | undefined
-  docs_job_id?: bigint | undefined
-  freshness_job_id?: bigint | undefined
+  state?: number
+  docs_job_id?: bigint
+  freshness_job_id?: bigint
   copilot_locked_until: string
   agent_credit_locked: boolean
-  account_migration_events: { [x: string]: unknown }[]
+  account_migration_events: any[]
   groups: Group[]
   created_at: string
   updated_at: string
 }
 type CustomPagination = { count: number; total_count: number }
-type Extra = {
-  filters: { [x: string]: { [x: string]: unknown } }
-  order_by: string
-  pagination: CustomPagination
-}
+type Extra = { filters: { [key: string]: any }; order_by: string; pagination: CustomPagination }
 type ResponseStatus = {
-  code?: number | undefined
+  code?: number
   is_success: boolean
   user_message: string
   developer_message: string
 }
 type AccountListEnveloped = { data: AccountResponse[]; extra: Extra; status: ResponseStatus }
+type Status = {
+  code?: number
+  is_success?: boolean
+  user_message?: string
+  developer_message?: string
+}
+type AnalyticsCredentialsList = {
+  id: bigint
+  created_at: string
+  updated_at: string
+  account_id: bigint
+  connection_id: bigint
+  adapter_version: string
+}
+type V3RequestParams = { [key: string]: unknown }
+type V3ResponsePagination = { count: number; total_count: number }
+type V3ResponseExtraData = {
+  filters?: V3RequestParams
+  order_by?: string | string[]
+  pagination: V3ResponsePagination
+}
+type AnalyticsCredentialsListResponse = {
+  status?: Status
+  data: AnalyticsCredentialsList[]
+  extra: V3ResponseExtraData
+  error_code?: number
+}
+type CreateAnalyticsCredentialBodyRequest = {
+  connection_id: bigint
+  config?: { [key: string]: unknown }
+  account_id?: bigint
+}
+type AdapterConfigSchema = { [key: string]: unknown }
+type AnalyticsCredentialsDetail = {
+  id: bigint
+  created_at: string
+  updated_at: string
+  account_id: bigint
+  connection_id: bigint
+  adapter_version: string
+  config: AdapterConfigSchema
+}
+type AnalyticsCredentialsDetailResponse = {
+  status?: Status
+  data: AnalyticsCredentialsDetail
+  extra?: { [key: string]: unknown }
+  error_code?: number
+}
+type UpdateAnalyticsCredentialBodyRequest = {
+  config?: { [key: string]: unknown }
+  account_id?: bigint
+}
+type AnalyticsCredentialsDelete = { id: bigint }
+type AnalyticsCredentialsDeleteResponse = {
+  status?: Status
+  data: AnalyticsCredentialsDelete
+  extra?: { [key: string]: unknown }
+  error_code?: number
+}
 type AssignGroupsRequestRequest = {
   user_id: bigint
-  desired_group_ids?: bigint[] | undefined
-  add_group_ids?: bigint[] | undefined
-  remove_group_ids?: bigint[] | undefined
+  desired_group_ids?: bigint[]
+  add_group_ids?: bigint[]
+  remove_group_ids?: bigint[]
 }
 type PermissionSetEnum =
   | 'account_admin'
@@ -99,20 +185,20 @@ type PermissionSetEnum =
 type GroupPermission = {
   account_id: bigint
   group_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   all_projects: boolean
   permission_set: PermissionSetEnum
-  permission_level?: number | undefined
-  state?: number | undefined
+  permission_level?: number
+  state?: number
   writable_environment_categories: string[]
 }
 type GroupResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  name?: string | undefined
-  state?: number | undefined
-  assign_by_default?: boolean | undefined
-  sso_mapping_groups?: string[] | undefined
+  account_id?: bigint
+  name?: string
+  state?: number
+  assign_by_default?: boolean
+  sso_mapping_groups?: string[]
   created_at: string
   updated_at: string
   group_permissions: GroupPermission[]
@@ -121,14 +207,14 @@ type GroupResponse = {
 }
 type GroupListEnveloped = { data: GroupResponse[]; extra: Extra; status: ResponseStatus }
 type PublicAuditLogResponse = {
-  id?: string | undefined
-  account_id?: bigint | undefined
-  source?: string | undefined
-  service?: string | undefined
-  actor?: { [x: string]: unknown } | undefined
-  event_type?: string | undefined
-  event_label?: string | undefined
-  event_context?: { [x: string]: unknown } | undefined
+  id?: string
+  account_id?: bigint
+  source?: string
+  service?: string
+  actor?: any
+  event_type?: string
+  event_label?: string
+  event_context?: any
   created_at: string
 }
 type PublicAuditLogListEnveloped = {
@@ -136,49 +222,49 @@ type PublicAuditLogListEnveloped = {
   extra: Extra
   status: ResponseStatus
 }
-type AuditLogBulkExportStatusResponse = { is_running?: boolean | undefined }
+type AuditLogBulkExportStatusResponse = { is_running?: boolean }
 type AuditLogBulkExportStatusResponseEnveloped = {
   data: AuditLogBulkExportStatusResponse
   status: ResponseStatus
 }
-type AuditLogStartBulkExportResponse = { job_id?: string | undefined }
+type AuditLogStartBulkExportResponse = { job_id?: string }
 type AuditLogStartBulkExportResponseEnveloped = {
   data: AuditLogStartBulkExportResponse
   status: ResponseStatus
 }
-type AuditLogBulkExportDownloadResponse = { download_url?: string | undefined }
+type AuditLogBulkExportDownloadResponse = { download_url?: string }
 type AuditLogBulkExportDownloadResponseEnveloped = {
   data: AuditLogBulkExportDownloadResponse
   status: ResponseStatus
 }
-type Status = {
-  code?: number | undefined
-  is_success?: boolean | undefined
-  user_message?: string | undefined
-  developer_message?: string | undefined
-}
+type DbtAdapterVersion =
+  | 'apache_spark_v0'
+  | 'databricks_spark_v0'
+  | 'databricks_v0'
+  | 'trino_v0'
+  | 'snowflake_v0'
+  | 'bigquery_v0'
+  | 'bigquery_v1'
+  | 'postgres_v0'
+  | 'redshift_v0'
+  | 'salesforce_v0'
+  | 'synapse_v0'
+  | 'fabric_v0'
+  | 'athena_v0'
+  | 'teradata_v0'
+  | 'clickhouse_v0'
 type SnowflakeConnection = {
   account: string
   database: string
   warehouse: string
-  client_session_keep_alive?: boolean | undefined
-  role?: string | undefined
-  allow_sso?: boolean | undefined
-  oauth_client_id?: string | undefined
-  oauth_client_secret?: string | undefined
+  client_session_keep_alive?: boolean
+  role?: string
+  allow_sso?: boolean
+  oauth_client_id?: string
+  oauth_client_secret?: string
 }
-type PostgresConnection = {
-  hostname: string
-  dbname: string
-  port?: number | undefined
-  retries?: number | undefined
-}
-type RedshiftConnection = {
-  hostname: string
-  dbname: string
-  port?: number | undefined
-  retries?: number | undefined
-}
+type PostgresConnection = { hostname: string; dbname: string; port?: number; retries?: number }
+type RedshiftConnection = { hostname: string; dbname: string; port?: number; retries?: number }
 type SchemasAdaptersBigqueryV0ConnectionSchemaPriority = 'interactive' | 'batch'
 type BigqueryConnection = {
   project_id: string
@@ -191,146 +277,140 @@ type BigqueryConnection = {
   token_uri: string
   auth_provider_x509_cert_url: string
   client_x509_cert_url: string
-  priority?: SchemasAdaptersBigqueryV0ConnectionSchemaPriority | undefined
-  scopes?: string[] | undefined
-  location?: string | undefined
-  maximum_bytes_billed?: number | undefined
-  execution_project?: string | undefined
-  impersonate_service_account?: string | undefined
-  retries?: number | undefined
-  job_retry_deadline_seconds?: number | undefined
-  job_creation_timeout_seconds?: number | undefined
-  application_id?: string | undefined
-  application_secret?: string | undefined
-  gcs_bucket?: string | undefined
-  dataproc_region?: string | undefined
-  dataproc_cluster_name?: string | undefined
-  api_endpoint?: string | undefined
+  priority?: SchemasAdaptersBigqueryV0ConnectionSchemaPriority
+  scopes?: string[]
+  location?: string
+  maximum_bytes_billed?: number
+  execution_project?: string
+  impersonate_service_account?: string
+  retries?: number
+  job_retry_deadline_seconds?: number
+  job_creation_timeout_seconds?: number
+  application_id?: string
+  application_secret?: string
+  gcs_bucket?: string
+  dataproc_region?: string
+  dataproc_cluster_name?: string
+  api_endpoint?: string
 }
+type DeploymentEnvironmentAuthType = 'service-account-json' | 'external-oauth-wif'
 type SchemasAdaptersBigqueryV1ConnectionSchemaPriority = 'interactive' | 'batch'
 type BigqueryConnectionV1 = {
-  deployment_env_auth_type?: {} | undefined
+  deployment_env_auth_type?: DeploymentEnvironmentAuthType
   project_id: string
-  private_key_id?: string | undefined
-  private_key?: string | undefined
-  client_email?: string | undefined
-  client_id?: string | undefined
-  auth_uri?: string | undefined
-  token_uri?: string | undefined
-  auth_provider_x509_cert_url?: string | undefined
-  client_x509_cert_url?: string | undefined
-  job_execution_timeout_seconds?: number | undefined
-  priority?: SchemasAdaptersBigqueryV1ConnectionSchemaPriority | undefined
-  scopes?: string[] | undefined
-  location?: string | undefined
-  maximum_bytes_billed?: number | undefined
-  execution_project?: string | undefined
-  impersonate_service_account?: string | undefined
-  retries?: number | undefined
-  job_retry_deadline_seconds?: number | undefined
-  job_creation_timeout_seconds?: number | undefined
-  application_id?: string | undefined
-  application_secret?: string | undefined
-  gcs_bucket?: string | undefined
-  dataproc_region?: string | undefined
-  dataproc_cluster_name?: string | undefined
-  api_endpoint?: string | undefined
-  adapter_id?: bigint | undefined
+  private_key_id?: string
+  private_key?: string
+  client_email?: string
+  client_id?: string
+  auth_uri?: string
+  token_uri?: string
+  auth_provider_x509_cert_url?: string
+  client_x509_cert_url?: string
+  job_execution_timeout_seconds?: number
+  priority?: SchemasAdaptersBigqueryV1ConnectionSchemaPriority
+  scopes?: string[]
+  location?: string
+  maximum_bytes_billed?: number
+  execution_project?: string
+  impersonate_service_account?: string
+  retries?: number
+  job_retry_deadline_seconds?: number
+  job_creation_timeout_seconds?: number
+  application_id?: string
+  application_secret?: string
+  gcs_bucket?: string
+  dataproc_region?: string
+  dataproc_cluster_name?: string
+  api_endpoint?: string
+  adapter_id?: bigint
 }
-type ClickHouseConnection = {
-  host: string
-  port?: number | undefined
-  database?: string | undefined
-  adapter_id?: bigint | undefined
-}
+type ClickHouseConnection = { host: string; port?: number; database?: string; adapter_id?: bigint }
 type DatabricksConnection = {
   host: string
   http_path: string
-  catalog?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scopes?: string[] | undefined
-  adapter_id?: bigint | undefined
+  catalog?: string
+  client_id?: string
+  client_secret?: string
+  scopes?: string[]
+  adapter_id?: bigint
 }
+type Method = 'odbc'
 type DatabricksSparkConnection = {
   host: string
-  method?: {} | undefined
-  port?: number | undefined
-  cluster?: string | undefined
-  endpoint?: string | undefined
-  driver?: string | undefined
-  organization?: string | undefined
-  user?: string | undefined
-  adapter_id?: bigint | undefined
+  method?: Method
+  port?: number
+  cluster?: string
+  endpoint?: string
+  driver?: string
+  organization?: string
+  user?: string
+  adapter_id?: bigint
 }
-type TrinoConnection = {
-  host: string
-  method?: string | undefined
-  port?: number | undefined
-  adapter_id?: bigint | undefined
-}
+type TrinoConnection = { host: string; method?: string; port?: number; adapter_id?: bigint }
 type FabricConnection = {
   server: string
   database: string
-  driver?: string | undefined
-  port?: number | undefined
-  retries?: number | undefined
-  login_timeout?: number | undefined
-  query_timeout?: number | undefined
-  adapter_id?: bigint | undefined
+  driver?: string
+  port?: number
+  retries?: number
+  login_timeout?: number
+  query_timeout?: number
+  adapter_id?: bigint
 }
 type SynapseConnection = {
   host: string
   database: string
-  driver?: string | undefined
-  port?: number | undefined
-  retries?: number | undefined
-  login_timeout?: number | undefined
-  query_timeout?: number | undefined
-  adapter_id?: bigint | undefined
+  driver?: string
+  port?: number
+  retries?: number
+  login_timeout?: number
+  query_timeout?: number
+  adapter_id?: bigint
 }
+type ConnectionMethod = 'http' | 'thrift'
 type ApacheSparkConnection = {
   host: string
   cluster: string
-  method?: {} | undefined
-  connect_timeout?: number | undefined
-  connect_retries?: number | undefined
-  organization?: string | undefined
-  user?: string | undefined
-  auth?: string | undefined
-  kerberos_service_name?: string | undefined
-  port?: number | undefined
-  adapter_id?: bigint | undefined
+  method?: ConnectionMethod
+  connect_timeout?: number
+  connect_retries?: number
+  organization?: string
+  user?: string
+  auth?: string
+  kerberos_service_name?: string
+  port?: number
+  adapter_id?: bigint
 }
 type AthenaConnection = {
   region_name: string
   database: string
-  work_group?: string | undefined
-  spark_work_group?: string | undefined
+  work_group?: string
+  spark_work_group?: string
   s3_staging_dir: string
-  s3_data_dir?: string | undefined
-  s3_data_naming?: string | undefined
-  s3_tmp_table_dir?: string | undefined
-  poll_interval?: number | undefined
-  num_retries?: number | undefined
-  num_boto3_retries?: number | undefined
-  num_iceberg_retries?: number | undefined
-  adapter_id?: bigint | undefined
+  s3_data_dir?: string
+  s3_data_naming?: string
+  s3_tmp_table_dir?: string
+  poll_interval?: number
+  num_retries?: number
+  num_boto3_retries?: number
+  num_iceberg_retries?: number
+  adapter_id?: bigint
 }
+type SchemasAdaptersSalesforceConnectionSchemaAuthType = 'jwt_bearer'
 type SalesforceConnection = {
   login_url: string
-  database?: string | undefined
-  data_transform_run_timeout?: number | undefined
-  auth_type?: {} | undefined
-  adapter_id?: bigint | undefined
+  database?: string
+  data_transform_run_timeout?: number
+  auth_type?: SchemasAdaptersSalesforceConnectionSchemaAuthType
+  adapter_id?: bigint
 }
 type TeradataConnection = {
-  port?: string | undefined
-  tmode?: 'ANSI' | undefined
+  port?: string
+  tmode?: 'ANSI'
   host: string
-  retries?: number | undefined
-  request_timeout?: number | undefined
-  adapter_id?: bigint | undefined
+  retries?: number
+  request_timeout?: number
+  adapter_id?: bigint
 }
 type AccountConnectionList = {
   id: bigint
@@ -338,13 +418,13 @@ type AccountConnectionList = {
   updated_at: string
   account_id: bigint
   name: string
-  adapter_version: {}
-  private_link_endpoint_id?: string | undefined
-  is_ssh_tunnel_enabled?: boolean | undefined
-  oauth_configuration_id?: bigint | undefined
+  adapter_version: DbtAdapterVersion
+  private_link_endpoint_id?: string
+  is_ssh_tunnel_enabled?: boolean
+  oauth_configuration_id?: bigint
   environment__count: number
-  platform_metadata_credentials_id?: bigint | undefined
-  analytics_credentials_id?: bigint | undefined
+  platform_metadata_credentials_id?: bigint
+  analytics_credentials_id?: bigint
   config?:
     | SnowflakeConnection
     | PostgresConnection
@@ -361,21 +441,20 @@ type AccountConnectionList = {
     | AthenaConnection
     | SalesforceConnection
     | TeradataConnection
-    | undefined
 }
 type AccountConnectionListResponse = {
-  status?: Status | undefined
+  status?: Status
   data: AccountConnectionList
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type AccountConnectionCreateBodyRequest = {
   account_id: bigint
   name: string
-  adapter_version: {}
-  private_link_endpoint_id?: string | undefined
-  is_ssh_tunnel_enabled?: boolean | undefined
-  oauth_configuration_id?: bigint | undefined
+  adapter_version: DbtAdapterVersion
+  private_link_endpoint_id?: string
+  is_ssh_tunnel_enabled?: boolean
+  oauth_configuration_id?: bigint
   config:
     | SnowflakeConnection
     | PostgresConnection
@@ -399,14 +478,14 @@ type AccountConnectionDetail = {
   updated_at: string
   account_id: bigint
   name: string
-  adapter_version: {}
-  private_link_endpoint_id?: string | undefined
-  is_ssh_tunnel_enabled?: boolean | undefined
+  adapter_version: DbtAdapterVersion
+  private_link_endpoint_id?: string
+  is_ssh_tunnel_enabled?: boolean
   oauth_redirect_uri: string
-  oauth_configuration_id?: bigint | undefined
-  is_configured_for_native_oauth?: boolean | undefined
-  platform_metadata_credentials_id?: bigint | undefined
-  analytics_credentials_id?: bigint | undefined
+  oauth_configuration_id?: bigint
+  is_configured_for_native_oauth?: boolean
+  platform_metadata_credentials_id?: bigint
+  analytics_credentials_id?: bigint
   config:
     | SnowflakeConnection
     | PostgresConnection
@@ -425,194 +504,190 @@ type AccountConnectionDetail = {
     | TeradataConnection
 }
 type AccountConnectionDetailResponse = {
-  status?: Status | undefined
+  status?: Status
   data: AccountConnectionDetail
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type OptionalSnowflakeConnection = {
-  account?: string | undefined
-  database?: string | undefined
-  warehouse?: string | undefined
-  client_session_keep_alive?: boolean | undefined
-  role?: string | undefined
-  allow_sso?: boolean | undefined
-  oauth_client_id?: string | undefined
-  oauth_client_secret?: string | undefined
+  account?: string
+  database?: string
+  warehouse?: string
+  client_session_keep_alive?: boolean
+  role?: string
+  allow_sso?: boolean
+  oauth_client_id?: string
+  oauth_client_secret?: string
 }
 type OptionalPostgresConnection = {
-  hostname?: string | undefined
-  dbname?: string | undefined
-  port?: number | undefined
-  retries?: number | undefined
+  hostname?: string
+  dbname?: string
+  port?: number
+  retries?: number
 }
 type OptionalRedshiftConnection = {
-  hostname?: string | undefined
-  dbname?: string | undefined
-  port?: number | undefined
-  retries?: number | undefined
+  hostname?: string
+  dbname?: string
+  port?: number
+  retries?: number
 }
 type OptionalBigqueryConnection = {
-  project_id?: string | undefined
-  timeout_seconds?: number | undefined
-  private_key_id?: string | undefined
-  private_key?: string | undefined
-  client_email?: string | undefined
-  client_id?: string | undefined
-  auth_uri?: string | undefined
-  token_uri?: string | undefined
-  auth_provider_x509_cert_url?: string | undefined
-  client_x509_cert_url?: string | undefined
-  priority?: SchemasAdaptersBigqueryV0ConnectionSchemaPriority | undefined
-  scopes?: string[] | undefined
-  location?: string | undefined
-  maximum_bytes_billed?: number | undefined
-  execution_project?: string | undefined
-  impersonate_service_account?: string | undefined
-  retries?: number | undefined
-  job_retry_deadline_seconds?: number | undefined
-  job_creation_timeout_seconds?: number | undefined
-  application_id?: string | undefined
-  application_secret?: string | undefined
-  gcs_bucket?: string | undefined
-  dataproc_region?: string | undefined
-  dataproc_cluster_name?: string | undefined
-  api_endpoint?: string | undefined
+  project_id?: string
+  timeout_seconds?: number
+  private_key_id?: string
+  private_key?: string
+  client_email?: string
+  client_id?: string
+  auth_uri?: string
+  token_uri?: string
+  auth_provider_x509_cert_url?: string
+  client_x509_cert_url?: string
+  priority?: SchemasAdaptersBigqueryV0ConnectionSchemaPriority
+  scopes?: string[]
+  location?: string
+  maximum_bytes_billed?: number
+  execution_project?: string
+  impersonate_service_account?: string
+  retries?: number
+  job_retry_deadline_seconds?: number
+  job_creation_timeout_seconds?: number
+  application_id?: string
+  application_secret?: string
+  gcs_bucket?: string
+  dataproc_region?: string
+  dataproc_cluster_name?: string
+  api_endpoint?: string
 }
-type DeploymentEnvironmentAuthType = 'service-account-json' | 'external-oauth-wif'
 type OptionalBigqueryConnectionV1 = {
-  deployment_env_auth_type?: DeploymentEnvironmentAuthType | undefined
-  project_id?: string | undefined
-  private_key_id?: string | undefined
-  private_key?: string | undefined
-  client_email?: string | undefined
-  client_id?: string | undefined
-  auth_uri?: string | undefined
-  token_uri?: string | undefined
-  auth_provider_x509_cert_url?: string | undefined
-  client_x509_cert_url?: string | undefined
-  job_execution_timeout_seconds?: number | undefined
-  priority?: SchemasAdaptersBigqueryV1ConnectionSchemaPriority | undefined
-  scopes?: string[] | undefined
-  location?: string | undefined
-  maximum_bytes_billed?: number | undefined
-  execution_project?: string | undefined
-  impersonate_service_account?: string | undefined
-  retries?: number | undefined
-  job_retry_deadline_seconds?: number | undefined
-  job_creation_timeout_seconds?: number | undefined
-  application_id?: string | undefined
-  application_secret?: string | undefined
-  gcs_bucket?: string | undefined
-  dataproc_region?: string | undefined
-  dataproc_cluster_name?: string | undefined
-  api_endpoint?: string | undefined
-  adapter_id?: bigint | undefined
+  deployment_env_auth_type?: DeploymentEnvironmentAuthType
+  project_id?: string
+  private_key_id?: string
+  private_key?: string
+  client_email?: string
+  client_id?: string
+  auth_uri?: string
+  token_uri?: string
+  auth_provider_x509_cert_url?: string
+  client_x509_cert_url?: string
+  job_execution_timeout_seconds?: number
+  priority?: SchemasAdaptersBigqueryV1ConnectionSchemaPriority
+  scopes?: string[]
+  location?: string
+  maximum_bytes_billed?: number
+  execution_project?: string
+  impersonate_service_account?: string
+  retries?: number
+  job_retry_deadline_seconds?: number
+  job_creation_timeout_seconds?: number
+  application_id?: string
+  application_secret?: string
+  gcs_bucket?: string
+  dataproc_region?: string
+  dataproc_cluster_name?: string
+  api_endpoint?: string
+  adapter_id?: bigint
 }
 type OptionalClickHouseConnection = {
-  host?: string | undefined
-  port?: number | undefined
-  database?: string | undefined
-  adapter_id?: bigint | undefined
+  host?: string
+  port?: number
+  database?: string
+  adapter_id?: bigint
 }
 type OptionalDatabricksConnection = {
-  host?: string | undefined
-  http_path?: string | undefined
-  catalog?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scopes?: string[] | undefined
-  adapter_id?: bigint | undefined
+  host?: string
+  http_path?: string
+  catalog?: string
+  client_id?: string
+  client_secret?: string
+  scopes?: string[]
+  adapter_id?: bigint
 }
-type Method = 'odbc'
 type OptionalDatabricksSparkConnection = {
-  host?: string | undefined
-  method?: Method | undefined
-  port?: number | undefined
-  cluster?: string | undefined
-  endpoint?: string | undefined
-  driver?: string | undefined
-  organization?: string | undefined
-  user?: string | undefined
-  adapter_id?: bigint | undefined
+  host?: string
+  method?: Method
+  port?: number
+  cluster?: string
+  endpoint?: string
+  driver?: string
+  organization?: string
+  user?: string
+  adapter_id?: bigint
 }
 type OptionalTrinoConnection = {
-  host?: string | undefined
-  method?: string | undefined
-  port?: number | undefined
-  adapter_id?: bigint | undefined
+  host?: string
+  method?: string
+  port?: number
+  adapter_id?: bigint
 }
 type OptionalFabricConnection = {
-  server?: string | undefined
-  database?: string | undefined
-  driver?: string | undefined
-  port?: number | undefined
-  retries?: number | undefined
-  login_timeout?: number | undefined
-  query_timeout?: number | undefined
-  adapter_id?: bigint | undefined
+  server?: string
+  database?: string
+  driver?: string
+  port?: number
+  retries?: number
+  login_timeout?: number
+  query_timeout?: number
+  adapter_id?: bigint
 }
 type OptionalSynapseConnection = {
-  host?: string | undefined
-  database?: string | undefined
-  driver?: string | undefined
-  port?: number | undefined
-  retries?: number | undefined
-  login_timeout?: number | undefined
-  query_timeout?: number | undefined
-  adapter_id?: bigint | undefined
+  host?: string
+  database?: string
+  driver?: string
+  port?: number
+  retries?: number
+  login_timeout?: number
+  query_timeout?: number
+  adapter_id?: bigint
 }
-type ConnectionMethod = 'http' | 'thrift'
 type OptionalApacheSparkConnection = {
-  host?: string | undefined
-  cluster?: string | undefined
-  method?: ConnectionMethod | undefined
-  connect_timeout?: number | undefined
-  connect_retries?: number | undefined
-  organization?: string | undefined
-  user?: string | undefined
-  auth?: string | undefined
-  kerberos_service_name?: string | undefined
-  port?: number | undefined
-  adapter_id?: bigint | undefined
+  host?: string
+  cluster?: string
+  method?: ConnectionMethod
+  connect_timeout?: number
+  connect_retries?: number
+  organization?: string
+  user?: string
+  auth?: string
+  kerberos_service_name?: string
+  port?: number
+  adapter_id?: bigint
 }
 type OptionalAthenaConnection = {
-  region_name?: string | undefined
-  database?: string | undefined
-  work_group?: string | undefined
-  spark_work_group?: string | undefined
-  s3_staging_dir?: string | undefined
-  s3_data_dir?: string | undefined
-  s3_data_naming?: string | undefined
-  s3_tmp_table_dir?: string | undefined
-  poll_interval?: number | undefined
-  num_retries?: number | undefined
-  num_boto3_retries?: number | undefined
-  num_iceberg_retries?: number | undefined
-  adapter_id?: bigint | undefined
+  region_name?: string
+  database?: string
+  work_group?: string
+  spark_work_group?: string
+  s3_staging_dir?: string
+  s3_data_dir?: string
+  s3_data_naming?: string
+  s3_tmp_table_dir?: string
+  poll_interval?: number
+  num_retries?: number
+  num_boto3_retries?: number
+  num_iceberg_retries?: number
+  adapter_id?: bigint
 }
-type SchemasAdaptersSalesforceConnectionSchemaAuthType = 'jwt_bearer'
 type OptionalSalesforceConnection = {
-  login_url?: string | undefined
-  database?: string | undefined
-  data_transform_run_timeout?: number | undefined
-  auth_type?: SchemasAdaptersSalesforceConnectionSchemaAuthType | undefined
-  adapter_id?: bigint | undefined
+  login_url?: string
+  database?: string
+  data_transform_run_timeout?: number
+  auth_type?: SchemasAdaptersSalesforceConnectionSchemaAuthType
+  adapter_id?: bigint
 }
 type OptionalTeradataConnection = {
-  port?: string | undefined
-  tmode?: string | undefined
-  host?: string | undefined
-  retries?: number | undefined
-  request_timeout?: number | undefined
-  adapter_id?: bigint | undefined
+  port?: string
+  tmode?: string
+  host?: string
+  retries?: number
+  request_timeout?: number
+  adapter_id?: bigint
 }
 type AccountConnectionUpdateBodyRequest = {
-  account_id?: bigint | undefined
-  name?: string | undefined
-  private_link_endpoint_id?: string | undefined
-  is_ssh_tunnel_enabled?: boolean | undefined
-  oauth_configuration_id?: bigint | undefined
+  account_id?: bigint
+  name?: string
+  private_link_endpoint_id?: string
+  is_ssh_tunnel_enabled?: boolean
+  oauth_configuration_id?: bigint
   config?:
     | OptionalSnowflakeConnection
     | OptionalPostgresConnection
@@ -629,46 +704,88 @@ type AccountConnectionUpdateBodyRequest = {
     | OptionalAthenaConnection
     | OptionalSalesforceConnection
     | OptionalTeradataConnection
-    | undefined
 }
 type FavoriteAsset = {
   id: bigint
   created_at: string
   updated_at: string
-  project_id?: bigint | undefined
-  environment_id?: bigint | undefined
+  project_id?: bigint
+  environment_id?: bigint
   asset_id: string
   name: string
   platform: string
-  asset_type?: string | undefined
+  asset_type?: string
 }
 type DetailFavoriteAssetResponse = {
-  status?: Status | undefined
+  status?: Status
   data: FavoriteAsset
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
+}
+type GithubApplication = {
+  id: bigint
+  created_at: string
+  updated_at: string
+  account_id: bigint
+  app_id: bigint
+  github_base_url: string
+  github_api_url: string
+  install_url?: string
+  client_id: string
+  oauth_redirect_uri: string
+  private_link_endpoint_id?: string
+}
+type ListGithubApplicationResponse = {
+  status?: Status
+  data: GithubApplication[]
+  extra: V3ResponseExtraData
+  error_code?: number
+}
+type PostGithubApplicationRequestRequest = {
+  github_base_url: string
+  app_id: bigint
+  client_id: string
+  private_key: string
+  client_secret: string
+  install_url?: string
+  private_link_endpoint_id?: string
+}
+type DetailGithubApplicationResponse = {
+  status?: Status
+  data: GithubApplication
+  extra?: { [key: string]: unknown }
+  error_code?: number
+}
+type PatchGithubApplicationRequestRequest = {
+  app_id?: bigint | null
+  github_base_url?: string | null
+  install_url?: string | null
+  client_id?: string | null
+  client_secret?: string | null
+  private_key?: string | null
+  private_link_endpoint_id?: string | null
 }
 type GroupPermissionRequest = {
   account_id: bigint
   group_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   all_projects: boolean
   permission_set: PermissionSetEnum
-  permission_level?: number | undefined
-  state?: number | undefined
+  permission_level?: number
+  state?: number
   writable_environment_categories: string[]
 }
 type GroupPermissionListRequest = { '': GroupPermissionRequest[] }
 type GroupPermissionResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  group_id?: bigint | undefined
-  project_id?: bigint | undefined
-  all_projects?: boolean | undefined
-  permission_set?: PermissionSetEnum | undefined
-  permission_level?: number | undefined
-  state?: number | undefined
-  writable_environment_categories?: string[] | undefined
+  account_id?: bigint
+  group_id?: bigint
+  project_id?: bigint
+  all_projects?: boolean
+  permission_set?: PermissionSetEnum
+  permission_level?: number
+  state?: number
+  writable_environment_categories?: string[]
   created_at: string
   updated_at: string
 }
@@ -677,43 +794,56 @@ type GroupPermissionListEnveloped = {
   extra: Extra
   status: ResponseStatus
 }
+type CreateGroupBodyRequest = {
+  name: string
+  account_id?: bigint
+  state?: number
+  assign_by_default?: boolean
+  sso_mapping_groups?: string[]
+  id?: bigint
+  created_at?: string
+  updated_at?: string
+  group_permissions?: { [key: string]: unknown }[]
+  member_count?: number
+  scim_managed?: boolean
+}
+type GroupEnveloped = { data: GroupResponse; status: ResponseStatus }
 type GroupRequest = {
   account_id: bigint
   name: string
   state: number
   assign_by_default: boolean
-  sso_mapping_groups?: string[] | undefined
+  sso_mapping_groups?: string[]
 }
-type GroupEnveloped = { data: GroupResponse; status: ResponseStatus }
 type LicenseTypeEnum = 'developer' | 'read_only' | 'analyst' | 'it'
 type InviteUsersRequestRequest = {
-  id?: bigint | undefined
+  id?: bigint
   email_addresses: string[]
   license_type: LicenseTypeEnum
-  group_ids?: bigint[] | undefined
+  group_ids?: bigint[]
 }
-type InviteUsersResponse = { sent?: string[] | undefined }
+type InviteUsersResponse = { sent?: string[] }
 type InviteUsersResponseEnveloped = { data: InviteUsersResponse; status: ResponseStatus }
 type IPRestrictionCidr = {
   state: number
   ip_restriction_rule_id: bigint
   enabled: boolean
   cidr: string
-  cidr_ipv6?: string | undefined
+  cidr_ipv6?: string
 }
 type IPRestrictionRuleResponse = {
   id: bigint
-  name?: string | undefined
-  type?: number | undefined
-  state?: number | undefined
-  ip_restriction_rule_set_id?: bigint | undefined
-  rule_set_enabled?: boolean | undefined
-  account_id?: bigint | undefined
-  cidrs?: IPRestrictionCidr[] | undefined
-  created_by_id?: bigint | undefined
-  created_by_service_token_id?: bigint | undefined
+  name?: string
+  type?: number
+  state?: number
+  ip_restriction_rule_set_id?: bigint
+  rule_set_enabled?: boolean
+  account_id?: bigint
+  cidrs?: IPRestrictionCidr[]
+  created_by_id?: bigint
+  created_by_service_token_id?: bigint
   enabled_for_service_tokens: boolean
-  description?: string | undefined
+  description?: string
   created_at: string
   updated_at: string
 }
@@ -722,39 +852,36 @@ type IPRestrictionRuleListEnveloped = {
   extra: Extra
   status: ResponseStatus
 }
+type IPRestrictionType = 1 | 2
 type IPRestrictionCidrBody = {
-  id?: bigint | undefined
+  id?: bigint
   cidr: string
-  enabled?: boolean | undefined
-  state?: number | undefined
-  ip_restriction_rule_id?: bigint | undefined
-  cidr_ipv6?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  enabled?: boolean
+  state?: number
+  ip_restriction_rule_id?: bigint
+  cidr_ipv6?: string
+  created_at?: string
+  updated_at?: string
 }
 type CreateIPRestrictionBodyRequest = {
   name: string
-  type: {}
-  description?: string | undefined
-  rule_set_enabled?: boolean | undefined
-  cidrs?: IPRestrictionCidrBody[] | undefined
-  account_id?: bigint | undefined
-  ip_restriction_rule_set_id?: bigint | undefined
-  state?: number | undefined
-  created_by_id?: bigint | undefined
-  enabled_for_service_tokens?: boolean | undefined
+  type: IPRestrictionType
+  description?: string
+  rule_set_enabled?: boolean
+  cidrs?: IPRestrictionCidrBody[]
+  account_id?: bigint
+  ip_restriction_rule_set_id?: bigint
+  state?: number
+  created_by_id?: bigint
+  enabled_for_service_tokens?: boolean
 }
 type IPRestrictionRuleEnveloped = { data: IPRestrictionRuleResponse; status: ResponseStatus }
-type EnableIPRestrictionsBodyRequest = {
-  enabled: boolean
-  account_id?: bigint | undefined
-  state?: number | undefined
-}
+type EnableIPRestrictionsBodyRequest = { enabled: boolean; account_id?: bigint; state?: number }
 type IPRestrictionRuleSetResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  enabled?: boolean | undefined
-  state?: number | undefined
+  account_id?: bigint
+  enabled?: boolean
+  state?: number
   enabled_for_service_tokens: boolean
   created_at: string
   updated_at: string
@@ -763,16 +890,16 @@ type IPRestrictionRuleSetEnveloped = { data: IPRestrictionRuleSetResponse; statu
 type IPRestrictionSetValidate = { is_valid_for_admin: boolean }
 type UpdateIPRestrictionBodyRequest = {
   name: string
-  type: {}
-  description?: string | undefined
-  rule_set_enabled?: boolean | undefined
-  cidrs?: IPRestrictionCidrBody[] | undefined
-  account_id?: bigint | undefined
-  ip_restriction_rule_set_id?: bigint | undefined
-  state?: number | undefined
-  created_by_id?: bigint | undefined
-  enabled_for_service_tokens?: boolean | undefined
-  id?: bigint | undefined
+  type: IPRestrictionType
+  description?: string
+  rule_set_enabled?: boolean
+  cidrs?: IPRestrictionCidrBody[]
+  account_id?: bigint
+  ip_restriction_rule_set_id?: bigint
+  state?: number
+  created_by_id?: bigint
+  enabled_for_service_tokens?: boolean
+  id?: bigint
 }
 type IPRestrictionRule = {
   name: string
@@ -781,17 +908,24 @@ type IPRestrictionRule = {
   ip_restriction_rule_set_id: bigint
   rule_set_enabled: boolean
   account_id: bigint
-  cidrs?: IPRestrictionCidr[] | undefined
-  created_by_id?: bigint | undefined
-  created_by_service_token_id?: bigint | undefined
-  description?: string | undefined
+  cidrs?: IPRestrictionCidr[]
+  created_by_id?: bigint
+  created_by_service_token_id?: bigint
+  description?: string
+}
+type JobTimezones = { timezones?: string[] }
+type JobTimezonesResponse = {
+  status?: Status
+  data: JobTimezones
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type LicenseMapResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  license_type?: LicenseTypeEnum | undefined
-  state?: number | undefined
-  sso_license_mapping_groups?: string[] | undefined
+  account_id?: bigint
+  license_type?: LicenseTypeEnum
+  state?: number
+  sso_license_mapping_groups?: string[]
   created_at: string
   updated_at: string
 }
@@ -799,37 +933,37 @@ type LicenseMapListEnveloped = { data: LicenseMapResponse[]; extra: Extra; statu
 type LicenseMapRequest = {
   account_id: bigint
   license_type: LicenseTypeEnum
-  state?: number | undefined
-  sso_license_mapping_groups?: string[] | undefined
+  state?: number
+  sso_license_mapping_groups?: string[]
 }
 type LicenseMapEnveloped = { data: LicenseMapResponse; status: ResponseStatus }
+type BlockedReasonEnum = 'not_legacy' | 'no_develop_access' | 'unavailable'
+type MantleStatusResource = {
+  account_id: bigint
+  project_id: bigint
+  is_legacy: boolean
+  oldest_legacy_version: string | null
+  legacy_job_count: number
+  target_dbt_version: string
+}
 type MantleEligibility = {
   project_id: bigint
   eligible: boolean
-  blocked_reason: {}
-  status: {
-    account_id: bigint
-    project_id: bigint
-    is_legacy: boolean
-    oldest_legacy_version: string | null
-    legacy_job_count: number
-    target_dbt_version: string
-  }
+  blocked_reason: BlockedReasonEnum | null
+  status: MantleStatusResource | null
 }
 type MantleEligibilityResponse = {
-  status?: Status | undefined
+  status?: Status
   data: MantleEligibility[]
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type All597Enum = false
-type All61dEnum = true
-type DisableEnvironmentOverridesBodyRequest = { all?: All597Enum | undefined } | { all: All61dEnum }
+type DisableEnvironmentOverridesBodyRequest = any | any
 type EnvironmentOverrideResultResource = {
-  migration_target?: (string | null) | undefined
+  migration_target?: string | null
   migration_enabled: boolean
-  migration_change_id?: (bigint | null) | undefined
-  migration_changed_at?: (string | null) | undefined
+  migration_change_id?: bigint | null
+  migration_changed_at?: string | null
   environment_id: bigint
   changed: boolean
 }
@@ -837,44 +971,68 @@ type EnvironmentOverridesResource = {
   results: EnvironmentOverrideResultResource[]
   changed_environment_count: number
 }
+type SelectionEnum = 'all'
+type StatusEnum = 'complete' | 'partial'
+type StopReasonEnum = 'request_limit'
 type AllEnvironmentOverridesResource = {
-  selection: {}
-  status: {}
+  selection: SelectionEnum
+  status: StatusEnum
   processed_environment_count: number
   changed_environment_count: number
   unchanged_environment_count: number
   skipped_environment_count: number
   remaining_environment_count: number
-  stop_reason: {}
+  stop_reason: StopReasonEnum | null
   next_cursor: string | null
 }
 type EnvironmentOverridesResponse = {
-  status?: Status | undefined
+  status?: Status
   data: EnvironmentOverridesResource | AllEnvironmentOverridesResource
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type EnableEnvironmentOverridesBodyRequest = { all?: All597Enum | undefined } | { all: All61dEnum }
+type EnableEnvironmentOverridesBodyRequest = any | any
 type TargetCapabilityResource = {
   target: string
   display_name: string
   can_enable: boolean
-  blocked_reason?: (string | null) | undefined
+  blocked_reason?: string | null
 }
+type CohortEnum = 'baseline_legacy'
+type AvailabilityEnum = 'available' | 'empty' | 'unavailable'
 type UnavailableReasonEnum = 'runs_read_denied' | 'no_change'
 type NullEnum = null
+type MigrationRunCountsResource = {
+  succeeded: number
+  failed: number
+  queued: number
+  starting: number
+  running: number
+  cancelled: number
+  unknown: number
+  no_qualifying_run: number
+} | null
+type MigrationRunSummaryResource = {
+  cohort: CohortEnum
+  job_count: number
+  change_id?: bigint | null
+  window_started_at?: string | null
+  availability: AvailabilityEnum
+  unavailable_reason?: (UnavailableReasonEnum | NullEnum) | null
+  counts?: MigrationRunCountsResource | null
+} | null
 type InventoryEnvironment = {
-  migration_target?: (string | null) | undefined
+  migration_target?: string | null
   migration_enabled: boolean
-  migration_change_id?: (bigint | null) | undefined
-  migration_changed_at?: (string | null) | undefined
+  migration_change_id?: bigint | null
+  migration_changed_at?: string | null
   environment_id: bigint
   environment_name: string
   project_id: bigint
   project_name: string
   environment_type: string
-  deployment_type?: string | undefined
-  configured_dbt_version?: string | undefined
+  deployment_type?: string
+  configured_dbt_version?: string
   baseline_dbt_version: string
   effective_dbt_version: string
   is_legacy: boolean
@@ -884,40 +1042,21 @@ type InventoryEnvironment = {
   overridden_job_count: number
   can_enable: boolean
   can_disable: boolean
-  enable_blocked_reason?: (string | null) | undefined
-  disable_blocked_reason?: (string | null) | undefined
-  can_read_runs?: boolean | undefined
-  last_run_at?: (string | null) | undefined
-  resolved_execution_version?: (string | null) | undefined
-  execution_blocked_reason?: (string | null) | undefined
+  enable_blocked_reason?: string | null
+  disable_blocked_reason?: string | null
+  can_read_runs?: boolean
+  last_run_at?: string | null
+  resolved_execution_version?: string | null
+  execution_blocked_reason?: string | null
   target_capabilities: TargetCapabilityResource[]
-  migration_run_summary: {
-    cohort: {}
-    job_count: number
-    change_id?: (bigint | null) | undefined
-    window_started_at?: (string | null) | undefined
-    availability: {}
-    unavailable_reason?: UnavailableReasonEnum | NullEnum | undefined
-    counts?:
-      | {
-          succeeded: number
-          failed: number
-          queued: number
-          starting: number
-          running: number
-          cancelled: number
-          unknown: number
-          no_qualifying_run: number
-        }
-      | undefined
-  }
+  migration_run_summary: MigrationRunSummaryResource | null
 }
-type V3RequestParams = { [x: string]: unknown }
-type V3ResponsePagination = { count: number; total_count: number }
+type BasisEnum = 'effective'
+type ScopeEnum = 'account' | 'project'
 type ComplianceCountsResource = { total: number; compliant: number; non_compliant: number }
 type ComplianceSummaryResource = {
-  basis: {}
-  scope: {}
+  basis: BasisEnum
+  scope: ScopeEnum
   projects: ComplianceCountsResource
   environments: ComplianceCountsResource
   jobs: ComplianceCountsResource
@@ -927,28 +1066,44 @@ type OverrideActionCountsResource = {
   legacy_job_count: number
   excluded_environment_count: number
 }
+type OverrideActionPreviewsResource = {
+  enable_latest: OverrideActionCountsResource
+  disable: OverrideActionCountsResource
+} | null
+type InventorySummaryResource = {
+  account_id: bigint
+  compliance: ComplianceSummaryResource
+  environment_count: number
+  supported_targets: string[]
+  actions?: OverrideActionPreviewsResource | null
+}
 type InventoryEnvironmentExtraData = {
-  filters?: V3RequestParams | undefined
-  order_by?: string | string[] | undefined
+  filters?: V3RequestParams
+  order_by?: string | string[]
   pagination: V3ResponsePagination
-  migration_summary?:
-    | {
-        account_id: bigint
-        compliance: ComplianceSummaryResource
-        environment_count: number
-        supported_targets: string[]
-        actions?:
-          | { enable_latest: OverrideActionCountsResource; disable: OverrideActionCountsResource }
-          | undefined
-      }
-    | undefined
+  migration_summary?: InventorySummaryResource | null
 }
 type InventoryEnvironmentResponse = {
-  status?: Status | undefined
+  status?: Status
   data: InventoryEnvironment[]
   extra: InventoryEnvironmentExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
+type VersionGroupEnum = 'compliant' | 'legacy'
+type LatestJobRunResource = {
+  id: bigint
+  status: number
+  status_humanized: string
+  status_message: string | null
+} | null
+type LastJobRunResource = {
+  id: bigint
+  status: number
+  status_humanized: string
+  status_message: string | null
+  created_at: string
+  dbt_version: string | null
+} | null
 type InventoryJobResource = {
   migration_target: string | null
   migration_enabled: boolean
@@ -965,22 +1120,10 @@ type InventoryJobResource = {
   is_effectively_legacy: boolean
   is_overridden: boolean
   is_deactivated: boolean
-  version_group: {}
+  version_group: VersionGroupEnum
   can_read_runs: boolean
-  latest_run: {
-    id: bigint
-    status: number
-    status_humanized: string
-    status_message: string | null
-  }
-  last_run: {
-    id: bigint
-    status: number
-    status_humanized: string
-    status_message: string | null
-    created_at: string
-    dbt_version: string | null
-  }
+  latest_run: LatestJobRunResource | null
+  last_run: LastJobRunResource | null
   resolved_execution_version: string | null
   execution_blocked_reason: string | null
 }
@@ -1000,37 +1143,35 @@ type InventoryJobGroups = {
   legacy: InventoryJobGroupPageResource
 }
 type InventoryJobGroupsResponse = {
-  status?: Status | undefined
+  status?: Status
   data: InventoryJobGroups
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type InventorySummary = {
   account_id: bigint
   compliance: ComplianceSummaryResource
   environment_count: number
   supported_targets: string[]
-  actions?:
-    | { enable_latest: OverrideActionCountsResource; disable: OverrideActionCountsResource }
-    | undefined
+  actions?: OverrideActionPreviewsResource | null
 }
 type InventorySummaryResponse = {
-  status?: Status | undefined
+  status?: Status
   data: InventorySummary
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type EntraExtraData = { application_id_uri: string }
 type OAuthConfigurationResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  type?: string | undefined
-  name?: string | undefined
-  extra_data?: EntraExtraData | undefined
-  client_id?: string | undefined
-  authorize_url?: string | undefined
-  token_url?: string | undefined
-  redirect_uri?: string | undefined
+  account_id?: bigint
+  type?: string
+  name?: string
+  extra_data?: EntraExtraData
+  client_id?: string
+  authorize_url?: string
+  token_url?: string
+  redirect_uri?: string
   created_at: string
   updated_at: string
 }
@@ -1043,67 +1184,63 @@ type EntraExtraDataRequest = { application_id_uri: string }
 type OAuthConfigurationRequest = {
   account_id: bigint
   type: string
-  name?: string | undefined
-  extra_data?: EntraExtraDataRequest | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  authorize_url?: string | undefined
-  token_url?: string | undefined
-  redirect_uri?: string | undefined
+  name?: string
+  extra_data?: EntraExtraDataRequest
+  client_id?: string
+  client_secret?: string
+  authorize_url?: string
+  token_url?: string
+  redirect_uri?: string
 }
 type OAuthConfigurationEnveloped = { data: OAuthConfigurationResponse; status: ResponseStatus }
 type PrivateEndpointList = {
   id: string
   account_id: bigint
   state: number
-  name?: string | undefined
-  type?: string | undefined
-  private_link_endpoint?: string | undefined
-  cidr_range?: string | undefined
-  egress_cidr?: string | undefined
-  endpoint_identifier?: string | undefined
-  endpoint_state?: string | undefined
-  connectivity_status?: string | undefined
-  connection_count?: number | undefined
+  name?: string
+  type?: string
+  private_link_endpoint?: string
+  cidr_range?: string
+  egress_cidr?: string
+  endpoint_identifier?: string
+  endpoint_state?: string
+  connectivity_status?: string
+  connection_count?: number
   created_at: string
   updated_at: string
 }
-type V3ResponseExtraData = {
-  filters?: V3RequestParams | undefined
-  order_by?: string | string[] | undefined
-  pagination: V3ResponsePagination
-}
 type PrivateEndpointListResponse = {
-  status?: Status | undefined
+  status?: Status
   data: PrivateEndpointList[]
   extra: V3ResponseExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
 type PrivateEndpointDetail = {
   id: string
   account_id: bigint
   state: number
-  name?: string | undefined
-  type?: string | undefined
-  private_link_endpoint?: string | undefined
-  cidr_range?: string | undefined
-  egress_cidr?: string | undefined
-  endpoint_identifier?: string | undefined
-  endpoint_state?: string | undefined
-  connectivity_status?: string | undefined
-  connection_count?: number | undefined
+  name?: string
+  type?: string
+  private_link_endpoint?: string
+  cidr_range?: string
+  egress_cidr?: string
+  endpoint_identifier?: string
+  endpoint_state?: string
+  connectivity_status?: string
+  connection_count?: number
   created_at: string
   updated_at: string
-  port?: number | undefined
-  provisioning_status?: string | undefined
-  provisioning_status_message?: string | undefined
+  port?: number
+  provisioning_status?: string
+  provisioning_status_message?: string
 }
 type PrivateEndpointDetailResponse = {
-  status?: Status | undefined
+  status?: Status
   data: PrivateEndpointDetail
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
+type Type24eEnum = 0 | 1
 type ConnectionTypeEnum = 'postgres' | 'redshift' | 'snowflake' | 'bigquery' | 'adapter'
 type AdapterVersionEnum =
   | 'apache_spark_v0'
@@ -1121,33 +1258,66 @@ type AdapterVersionEnum =
   | 'athena_v0'
   | 'teradata_v0'
   | 'clickhouse_v0'
+type BaseConnectionV3 = {
+  account_id: bigint
+  project_id: bigint
+  name: string
+  type: ConnectionTypeEnum
+  adapter_version?: AdapterVersionEnum
+  created_by_id?: bigint
+  created_by_service_token_id?: bigint
+  state: number
+  private_link_endpoint_id?: string
+  oauth_configuration_id?: bigint
+}
 type Type76eEnum = 'development' | 'deployment'
 type DeploymentTypeEnum = 'production' | 'staging'
 type EnvironmentV3 = {
   account_id: bigint
   project_id: bigint
-  credentials_id?: bigint | undefined
-  connection_id?: bigint | undefined
-  extended_attributes_id?: bigint | undefined
+  credentials_id?: bigint
+  connection_id?: bigint
+  extended_attributes_id?: bigint
   name: string
   dbt_version: string
   type: Type76eEnum
   use_custom_branch: boolean
-  custom_branch?: string | undefined
+  custom_branch?: string
   supports_docs: boolean
-  deployment_type?: DeploymentTypeEnum | undefined
-  enable_model_query_history?: boolean | undefined
-  enable_dbt_state?: boolean | undefined
+  deployment_type?: DeploymentTypeEnum
+  enable_model_query_history?: boolean
+  enable_dbt_state?: boolean
   enable_dbt_state_model_lock: boolean
   state: number
-  primary_profile_id?: bigint | undefined
+  primary_profile_id?: bigint
+}
+type RemoteBackendEnum = 'ado' | 'github' | 'managed' | 'gitlab' | 'manual_config'
+type GitCloneStrategyEnum =
+  | 'azure_active_directory_app'
+  | 'deploy_key'
+  | 'deploy_token'
+  | 'github_app'
+  | 'git_token'
+type RepositoryV3 = {
+  account_id: bigint
+  project_id?: bigint
+  full_name?: string
+  remote_backend?: RemoteBackendEnum
+  git_clone_strategy?: GitCloneStrategyEnum
+  deploy_key_id?: bigint
+  repository_credentials_id?: bigint
+  github_installation_id?: bigint
+  github_webhook_id?: bigint
+  state: number
+  private_link_endpoint_id?: string
+  git_provider_id?: bigint
 }
 type JobDefinitionTriggers = {
   github_webhook: boolean
   schedule: boolean
-  git_provider_webhook?: boolean | undefined
-  on_merge?: boolean | undefined
-  custom_branch_only?: boolean | undefined
+  git_provider_webhook?: boolean
+  on_merge?: boolean
+  custom_branch_only?: boolean
 }
 type JobDefinitionSettings = { threads: number; target_name: string }
 type JobDefinitionExecution = { timeout_seconds: number }
@@ -1163,152 +1333,105 @@ type JobDefinitionSchedule = {
   time: HumanReadableTimeStrategTypeEnum
 }
 type JobTypeEnum = 'ci' | 'scheduled' | 'other' | 'merge' | 'exposure_sync' | 'adaptive' | 'hybrid'
+type JobDefinitionV2 = {
+  environment_id: bigint
+  account_id: bigint
+  project_id: bigint
+  name: string
+  description?: string
+  generate_docs: boolean
+  run_generate_sources: boolean
+  state: number
+  dbt_version?: string
+  triggers?: JobDefinitionTriggers
+  settings: JobDefinitionSettings
+  execution: JobDefinitionExecution
+  schedule?: JobDefinitionSchedule
+  execute_steps?: string[]
+  job_type?: JobTypeEnum
+  triggers_on_draft_pr?: boolean
+  run_compare_changes?: boolean
+  compare_changes_flags?: string
+  run_lint?: boolean
+  errors_on_lint_failure?: boolean
+  deferring_environment_id?: bigint
+  deferring_job_definition_id?: bigint
+  cost_optimization_features?: string[]
+}
 type ProjectResponse = {
   id: bigint
-  name?: string | undefined
-  account_id?: bigint | undefined
-  description?: string | undefined
-  connection_id?: bigint | undefined
-  repository_id?: bigint | undefined
-  semantic_layer_config_id?: bigint | undefined
-  state?: number | undefined
-  dbt_project_subdirectory?: string | undefined
-  docs_job_id?: bigint | undefined
-  freshness_job_id?: bigint | undefined
-  type?: {} | undefined
+  name?: string
+  account_id?: bigint
+  description?: string
+  connection_id?: bigint
+  repository_id?: bigint
+  semantic_layer_config_id?: bigint
+  state?: number
+  dbt_project_subdirectory?: string
+  docs_job_id?: bigint
+  freshness_job_id?: bigint
+  type?: Type24eEnum
   created_at: string
   updated_at: string
-  connection: {
-    account_id: bigint
-    project_id: bigint
-    name: string
-    type: ConnectionTypeEnum
-    adapter_version?: AdapterVersionEnum | undefined
-    created_by_id?: bigint | undefined
-    created_by_service_token_id?: bigint | undefined
-    state: number
-    private_link_endpoint_id?: string | undefined
-    oauth_configuration_id?: bigint | undefined
-  }
+  connection: BaseConnectionV3
   environments: EnvironmentV3[]
-  repository: {
-    account_id: bigint
-    project_id?: bigint | undefined
-    full_name?: string | undefined
-    remote_backend?: {} | undefined
-    git_clone_strategy?: {} | undefined
-    deploy_key_id?: bigint | undefined
-    repository_credentials_id?: bigint | undefined
-    github_installation_id?: bigint | undefined
-    github_webhook_id?: bigint | undefined
-    state: number
-    private_link_endpoint_id?: string | undefined
-    git_provider_id?: bigint | undefined
-  }
+  repository: RepositoryV3
   group_permissions: GroupPermission[]
-  docs_job: {
-    environment_id: bigint
-    account_id: bigint
-    project_id: bigint
-    name: string
-    description?: string | undefined
-    generate_docs: boolean
-    run_generate_sources: boolean
-    state: number
-    dbt_version?: string | undefined
-    triggers?: JobDefinitionTriggers | undefined
-    settings: JobDefinitionSettings
-    execution: JobDefinitionExecution
-    schedule?: JobDefinitionSchedule | undefined
-    execute_steps?: string[] | undefined
-    job_type?: JobTypeEnum | undefined
-    triggers_on_draft_pr?: boolean | undefined
-    run_compare_changes?: boolean | undefined
-    compare_changes_flags?: string | undefined
-    run_lint?: boolean | undefined
-    errors_on_lint_failure?: boolean | undefined
-    deferring_environment_id?: bigint | undefined
-    deferring_job_definition_id?: bigint | undefined
-    cost_optimization_features?: string[] | undefined
-  }
-  freshness_job: {
-    environment_id: bigint
-    account_id: bigint
-    project_id: bigint
-    name: string
-    description?: string | undefined
-    generate_docs: boolean
-    run_generate_sources: boolean
-    state: number
-    dbt_version?: string | undefined
-    triggers?: JobDefinitionTriggers | undefined
-    settings: JobDefinitionSettings
-    execution: JobDefinitionExecution
-    schedule?: JobDefinitionSchedule | undefined
-    execute_steps?: string[] | undefined
-    job_type?: JobTypeEnum | undefined
-    triggers_on_draft_pr?: boolean | undefined
-    run_compare_changes?: boolean | undefined
-    compare_changes_flags?: string | undefined
-    run_lint?: boolean | undefined
-    errors_on_lint_failure?: boolean | undefined
-    deferring_environment_id?: bigint | undefined
-    deferring_job_definition_id?: bigint | undefined
-    cost_optimization_features?: string[] | undefined
-  }
-  fusion_readiness: { [x: string]: unknown }
+  docs_job: JobDefinitionV2
+  freshness_job: JobDefinitionV2
+  fusion_readiness: any
   default_version: string
 }
 type ProjectListEnveloped = { data: ProjectResponse[]; extra: Extra; status: ResponseStatus }
 type ProjectRequest = {
   name: string
   account_id: bigint
-  description?: string | undefined
-  connection_id?: bigint | undefined
-  repository_id?: bigint | undefined
-  semantic_layer_config_id?: bigint | undefined
+  description?: string
+  connection_id?: bigint
+  repository_id?: bigint
+  semantic_layer_config_id?: bigint
   state: number
-  dbt_project_subdirectory?: string | undefined
-  docs_job_id?: bigint | undefined
-  freshness_job_id?: bigint | undefined
-  type: {}
+  dbt_project_subdirectory?: string
+  docs_job_id?: bigint
+  freshness_job_id?: bigint
+  type: Type24eEnum
 }
 type ProjectEnveloped = { data: ProjectResponse; status: ResponseStatus }
 type DbtAdapterRequest = {
   account_id: bigint
   project_id: bigint
-  created_by_id?: bigint | undefined
-  created_by_service_token_id?: bigint | undefined
+  created_by_id?: bigint
+  created_by_service_token_id?: bigint
   adapter_version: AdapterVersionEnum
-  metadata_json: { [x: string]: unknown }
+  metadata_json: any
   state: number
 }
 type DbtAdapterResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  project_id?: bigint | undefined
-  created_by_id?: bigint | undefined
-  created_by_service_token_id?: bigint | undefined
-  adapter_version?: AdapterVersionEnum | undefined
-  metadata_json?: { [x: string]: unknown } | undefined
-  state?: number | undefined
+  account_id?: bigint
+  project_id?: bigint
+  created_by_id?: bigint
+  created_by_service_token_id?: bigint
+  adapter_version?: AdapterVersionEnum
+  metadata_json?: any
+  state?: number
   created_at: string
   updated_at: string
 }
 type DbtAdapterEnveloped = { data: DbtAdapterResponse; status: ResponseStatus }
 type BaseConnectionV3Response = {
   id: bigint
-  account_id?: bigint | undefined
-  project_id?: bigint | undefined
-  name?: string | undefined
-  type?: ConnectionTypeEnum | undefined
-  adapter_version?: AdapterVersionEnum | undefined
-  created_by_id?: bigint | undefined
-  created_by_service_token_id?: bigint | undefined
-  state?: number | undefined
-  private_link_endpoint_id?: string | undefined
+  account_id?: bigint
+  project_id?: bigint
+  name?: string
+  type?: ConnectionTypeEnum
+  adapter_version?: AdapterVersionEnum
+  created_by_id?: bigint
+  created_by_service_token_id?: bigint
+  state?: number
+  private_link_endpoint_id?: string
   oauth_redirect_uri: string
-  oauth_configuration_id?: bigint | undefined
+  oauth_configuration_id?: bigint
   created_at: string
   updated_at: string
 }
@@ -1322,75 +1445,75 @@ type BaseConnectionV3Request = {
   project_id: bigint
   name: string
   type: ConnectionTypeEnum
-  adapter_version?: AdapterVersionEnum | undefined
-  created_by_id?: bigint | undefined
-  created_by_service_token_id?: bigint | undefined
+  adapter_version?: AdapterVersionEnum
+  created_by_id?: bigint
+  created_by_service_token_id?: bigint
   state: number
-  private_link_endpoint_id?: string | undefined
-  oauth_configuration_id?: bigint | undefined
+  private_link_endpoint_id?: string
+  oauth_configuration_id?: bigint
 }
 type BaseConnectionV3Enveloped = { data: BaseConnectionV3Response; status: ResponseStatus }
 type PostgresCredentials = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   username: string
   default_schema: string
   target_name: string
-  adapter_version?: {} | undefined
+  adapter_version?: AdapterVersionEnum
 }
 type RedshiftCredentialsAuthTypeEnum = 'password' | 'external_oauth'
 type RedshiftCredentials = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   auth_type: RedshiftCredentialsAuthTypeEnum
-  username?: string | undefined
+  username?: string
   default_schema: string
   target_name: string
-  adapter_version?: {} | undefined
+  adapter_version?: AdapterVersionEnum
 }
 type SnowflakeCredentialsAuthTypeEnum = 'password' | 'keypair' | 'sso' | 'external_oauth'
 type SnowflakeCredentials = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   auth_type: SnowflakeCredentialsAuthTypeEnum
   schema: string
-  user?: string | undefined
+  user?: string
   target_name: string
-  role?: string | undefined
-  database?: string | undefined
-  warehouse?: string | undefined
-  _refresh_token?: string | undefined
-  adapter_version?: {} | undefined
+  role?: string
+  database?: string
+  warehouse?: string
+  _refresh_token?: string
+  adapter_version?: AdapterVersionEnum
 }
 type BigqueryCredentials = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   schema: string
   target_name: string
-  _refresh_token?: string | undefined
-  adapter_version?: {} | undefined
+  _refresh_token?: string
+  adapter_version?: AdapterVersionEnum
 }
 type DbtAdapterCredentials = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
-  adapter_id?: bigint | undefined
+  adapter_id?: bigint
   target_name: string
-  adapter_version?: {} | undefined
+  adapter_version?: AdapterVersionEnum
 }
 type CredentialsResponseList =
   | PostgresCredentials
@@ -1405,69 +1528,70 @@ type CredentialsResponseListEnveloped = {
 }
 type PostgresCredentialsRequest = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   username: string
   default_schema: string
   target_name: string
-  password?: string | undefined
-  adapter_version?: {} | undefined
+  password?: string
+  adapter_version?: AdapterVersionEnum
 }
 type RedshiftCredentialsRequest = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   auth_type: RedshiftCredentialsAuthTypeEnum
-  username?: string | undefined
+  username?: string
   default_schema: string
   target_name: string
-  password?: string | undefined
-  adapter_version?: {} | undefined
+  password?: string
+  adapter_version?: AdapterVersionEnum
 }
 type SnowflakeCredentialsRequest = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   auth_type: SnowflakeCredentialsAuthTypeEnum
   schema: string
-  user?: string | undefined
+  user?: string
   target_name: string
-  role?: string | undefined
-  database?: string | undefined
-  warehouse?: string | undefined
-  _refresh_token?: string | undefined
-  password?: string | undefined
-  private_key?: string | undefined
-  private_key_passphrase?: string | undefined
-  adapter_version?: {} | undefined
+  role?: string
+  database?: string
+  warehouse?: string
+  _refresh_token?: string
+  password?: string
+  private_key?: string
+  private_key_passphrase?: string
+  adapter_version?: AdapterVersionEnum
 }
 type BigqueryCredentialsRequest = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
   schema: string
   target_name: string
-  _refresh_token?: string | undefined
-  adapter_version?: {} | undefined
+  _refresh_token?: string
+  adapter_version?: AdapterVersionEnum
 }
+type EncryptedJSONValueRequest = { _ciphertext?: string }
 type DbtAdapterCredentialsRequest = {
   account_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   type: ConnectionTypeEnum
   state: number
   threads: number
-  adapter_id?: bigint | undefined
-  credential_details?: { _ciphertext?: string | undefined } | undefined
+  adapter_id?: bigint
+  credential_details?: EncryptedJSONValueRequest
   target_name: string
-  adapter_version?: {} | undefined
+  adapter_version?: AdapterVersionEnum
 }
 type CredentialsRequestRequest =
   | PostgresCredentialsRequest
@@ -1488,174 +1612,132 @@ type CustomEnvironmentVariableRequest = {
   project_id: bigint
   name: string
   type: CustomEnvironmentVariableTypeEnum
-  user_id?: bigint | undefined
-  environment_id?: bigint | undefined
-  job_definition_id?: bigint | undefined
-  raw_value?: string | undefined
-  display_value?: string | undefined
-  state?: number | undefined
+  user_id?: bigint
+  environment_id?: bigint
+  job_definition_id?: bigint
+  raw_value?: string
+  display_value?: string
+  state?: number
 }
 type CustomEnvironmentVariableResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  project_id?: bigint | undefined
-  name?: string | undefined
-  type?: CustomEnvironmentVariableTypeEnum | undefined
-  user_id?: bigint | undefined
-  environment_id?: bigint | undefined
-  job_definition_id?: bigint | undefined
-  display_value?: string | undefined
-  state?: number | undefined
+  account_id?: bigint
+  project_id?: bigint
+  name?: string
+  type?: CustomEnvironmentVariableTypeEnum
+  user_id?: bigint
+  environment_id?: bigint
+  job_definition_id?: bigint
+  display_value?: string
+  state?: number
   created_at: string
   updated_at: string
-  environment: {
-    account_id: bigint
-    project_id: bigint
-    credentials_id?: bigint | undefined
-    connection_id?: bigint | undefined
-    extended_attributes_id?: bigint | undefined
-    name: string
-    dbt_version: string
-    type: Type76eEnum
-    use_custom_branch: boolean
-    custom_branch?: string | undefined
-    supports_docs: boolean
-    deployment_type?: DeploymentTypeEnum | undefined
-    enable_model_query_history?: boolean | undefined
-    enable_dbt_state?: boolean | undefined
-    enable_dbt_state_model_lock: boolean
-    state: number
-    primary_profile_id?: bigint | undefined
-  }
+  environment: EnvironmentV3
 }
 type CustomEnvironmentVariableEnveloped = {
   data: CustomEnvironmentVariableResponse
   status: ResponseStatus
 }
-type CustomEnvironmentVariableBulkRequest = {
-  new_name: string
-  project?: string | undefined
-  environmentNameExample1?: string | undefined
-  environmentNameExample2?: string | undefined
+type CreateEnvironmentVariableValuesBody = { new_name: string; project?: string }
+type CreateEnvironmentVariablesBulkBodyRequest = {
+  env_var: CreateEnvironmentVariableValuesBody[] | CreateEnvironmentVariableValuesBody
 }
-type CustomEnvironmentVariableBulkRequestRequest = {
-  env_var: CustomEnvironmentVariableBulkRequest[]
-}
-type ResponseData = {
-  message: string
-  new_var_ids: bigint[]
-  failures?: { [x: string]: unknown } | undefined
-}
+type ResponseData = { message: string; new_var_ids: bigint[]; failures?: any }
 type CustomEnvironmentVariableBulkResponse = {
-  status?: string | undefined
-  status_code?: number | undefined
-  key_name?: string | undefined
-  data?: ResponseData | undefined
+  status?: string
+  status_code?: number
+  key_name?: string
+  data?: ResponseData
 }
 type CustomEnvironmentVariableBulkResponseListEnveloped = {
   data: CustomEnvironmentVariableBulkResponse[]
   status: ResponseStatus
 }
 type CustomEnvironmentVariableBulkResponseFailResponse = {
-  status?: string | undefined
-  status_code?: number | undefined
-  key_name?: string | undefined
-  reason?: string | undefined
+  status?: string
+  status_code?: number
+  key_name?: string
+  reason?: string
 }
 type CustomEnvironmentVariableBulkResponseFailListEnveloped = {
   data: CustomEnvironmentVariableBulkResponseFailResponse[]
   status: ResponseStatus
 }
+type UpdateEnvironmentVariableValuesBody = { name: string; new_name?: string; ids?: any[] }
+type UpdateEnvironmentVariablesBulkBodyRequest = { env_vars: UpdateEnvironmentVariableValuesBody }
 type BulkPutSuccessResponse = {
-  message?: string | undefined
-  new_var_ids?: bigint[] | undefined
-  deleted_var_ids?: bigint[] | undefined
-  failures?: { [x: string]: unknown } | undefined
+  message?: string
+  new_var_ids?: bigint[]
+  deleted_var_ids?: bigint[]
+  failures?: any
 }
 type BulkPutSuccessResponseEnveloped = { data: BulkPutSuccessResponse; status: ResponseStatus }
-type BulkPutErrorResponse = { reason?: string | undefined }
+type BulkPutErrorResponse = { reason?: string }
 type BulkPutErrorResponseEnveloped = { data: BulkPutErrorResponse; status: ResponseStatus }
-type EnvVarValue = { id: bigint; value?: string | undefined }
+type EnvVarValue = { id: bigint; value?: string }
 type EnvVarEnvironmentData = {
   environments: string[]
-  variables: { [x: string]: { [x: string]: EnvVarValue } }
+  variables: { [key: string]: { [key: string]: EnvVarValue } }
 }
 type EnvVarEnvironmentResponse = {
-  status?: Status | undefined
+  status?: Status
   data: EnvVarEnvironmentData
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type EnvVarJobScopeMap = {
-  project?: EnvVarValue | undefined
-  environment?: EnvVarValue | undefined
-  job?: EnvVarValue | undefined
-}
+type EnvVarJobScopeMap = { project?: EnvVarValue; environment?: EnvVarValue; job?: EnvVarValue }
 type EnvVarJobResponse = {
-  status?: Status | undefined
-  data: { [x: string]: EnvVarJobScopeMap }
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  status?: Status
+  data: { [key: string]: EnvVarJobScopeMap }
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type EnvVarUserScopeMap = {
-  project?: EnvVarValue | undefined
-  environment?: EnvVarValue | undefined
-  user?: EnvVarValue | undefined
-}
+type EnvVarUserScopeMap = { project?: EnvVarValue; environment?: EnvVarValue; user?: EnvVarValue }
 type EnvVarUserResponse = {
-  status?: Status | undefined
-  data: { [x: string]: EnvVarUserScopeMap }
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  status?: Status
+  data: { [key: string]: EnvVarUserScopeMap }
+  extra?: { [key: string]: unknown }
+  error_code?: number
+}
+type Project = {
+  name: string
+  account_id: bigint
+  description?: string
+  connection_id?: bigint
+  repository_id?: bigint
+  semantic_layer_config_id?: bigint
+  state: number
+  dbt_project_subdirectory?: string
+  docs_job_id?: bigint
+  freshness_job_id?: bigint
+  type: Type24eEnum
 }
 type EnvironmentV3Response = {
   id: bigint
-  account_id?: bigint | undefined
-  project_id?: bigint | undefined
-  credentials_id?: bigint | undefined
-  connection_id?: bigint | undefined
-  extended_attributes_id?: bigint | undefined
-  name?: string | undefined
-  dbt_version?: string | undefined
+  account_id?: bigint
+  project_id?: bigint
+  credentials_id?: bigint
+  connection_id?: bigint
+  extended_attributes_id?: bigint
+  name?: string
+  dbt_version?: string
   raw_dbt_version: string
-  type?: {} | undefined
-  use_custom_branch?: boolean | undefined
-  custom_branch?: string | undefined
-  supports_docs?: boolean | undefined
-  deployment_type?: DeploymentTypeEnum | undefined
+  type?: Type76eEnum
+  use_custom_branch?: boolean
+  custom_branch?: string
+  supports_docs?: boolean
+  deployment_type?: DeploymentTypeEnum
   is_deferrable: boolean
-  enable_model_query_history?: boolean | undefined
-  enable_dbt_state?: boolean | undefined
-  enable_dbt_state_model_lock?: boolean | undefined
-  state?: number | undefined
+  enable_model_query_history?: boolean
+  enable_dbt_state?: boolean
+  enable_dbt_state_model_lock?: boolean
+  state?: number
   created_at: string
   updated_at: string
-  project: {
-    name: string
-    account_id: bigint
-    description?: string | undefined
-    connection_id?: bigint | undefined
-    repository_id?: bigint | undefined
-    semantic_layer_config_id?: bigint | undefined
-    state: number
-    dbt_project_subdirectory?: string | undefined
-    docs_job_id?: bigint | undefined
-    freshness_job_id?: bigint | undefined
-    type: {}
-  }
-  primary_profile_id?: bigint | undefined
-  credentials: {
-    account_id: bigint
-    project_id?: bigint | undefined
-    type: ConnectionTypeEnum
-    state: number
-    threads: number
-    username: string
-    default_schema: string
-    target_name: string
-    adapter_version?: {} | undefined
-  }
-  fusion_readiness: { [x: string]: unknown }
+  project: Project
+  primary_profile_id?: bigint
+  credentials: PostgresCredentials
+  fusion_readiness: any
 }
 type EnvironmentV3ListEnveloped = {
   data: EnvironmentV3Response[]
@@ -1665,42 +1747,42 @@ type EnvironmentV3ListEnveloped = {
 type EnvironmentV3Request = {
   account_id: bigint
   project_id: bigint
-  credentials_id?: bigint | undefined
-  connection_id?: bigint | undefined
-  extended_attributes_id?: bigint | undefined
+  credentials_id?: bigint
+  connection_id?: bigint
+  extended_attributes_id?: bigint
   name: string
   dbt_version: string
   type: Type76eEnum
   use_custom_branch: boolean
-  custom_branch?: string | undefined
+  custom_branch?: string
   supports_docs: boolean
-  deployment_type?: DeploymentTypeEnum | undefined
-  enable_model_query_history?: boolean | undefined
-  enable_dbt_state?: boolean | undefined
+  deployment_type?: DeploymentTypeEnum
+  enable_model_query_history?: boolean
+  enable_dbt_state?: boolean
   enable_dbt_state_model_lock: boolean
   state: number
-  primary_profile_id?: bigint | undefined
+  primary_profile_id?: bigint
 }
 type EnvironmentV3Enveloped = { data: EnvironmentV3Response; status: ResponseStatus }
-type ExtendedAttributesCreateBodyRequest = { extended_attributes: { [x: string]: unknown } }
+type ExtendedAttributesCreateBodyRequest = { extended_attributes: { [key: string]: unknown } }
 type ExtendedAttributes = {
   id: bigint
   created_at: string
   updated_at: string
   account_id: bigint
   project_id: bigint
-  extended_attributes: { [x: string]: unknown }
-  state?: number | undefined
+  extended_attributes: { [key: string]: unknown }
+  state?: number
 }
 type ExtendedAttributesResponse = {
-  status?: Status | undefined
+  status?: Status
   data: ExtendedAttributes
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type ExtendedAttributesUpdateBodyRequest = {
-  extended_attributes: { [x: string]: unknown }
-  state?: number | undefined
+  extended_attributes: { [key: string]: unknown }
+  state?: number
 }
 type LineageIntegration = {
   id: bigint
@@ -1711,78 +1793,83 @@ type LineageIntegration = {
   name: string
 }
 type ListLineageIntegrationResponse = {
-  status?: Status | undefined
+  status?: Status
   data: LineageIntegration[]
   extra: V3ResponseExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
+type LineageIntegrationType = 'tableau' | 'powerbi'
+type LineageIntegrationConfigSchema = { [key: string]: unknown }
 type PostLineageIntegrationRequest = {
-  name: {}
+  name: LineageIntegrationType
   account_id: bigint
-  project_id?: bigint | undefined
-  config?: {} | undefined
+  project_id?: bigint
+  config?: LineageIntegrationConfigSchema
 }
 type DetailLineageIntegrationResponse = {
-  status?: Status | undefined
+  status?: Status
   data: LineageIntegration
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
+type OptionalLineageIntegrationConfigSchema = { [key: string]: unknown }
 type PatchLineageIntegrationRequest = {
-  name?: {} | undefined
-  account_id?: bigint | undefined
-  project_id?: bigint | undefined
-  config?: {} | undefined
+  name?: LineageIntegrationType
+  account_id?: bigint
+  project_id?: bigint
+  config?: OptionalLineageIntegrationConfigSchema
 }
 type WatchSelectionType = 'folder' | 'dashboard'
 type WatchSelectionItem = {
   identifier: string
   name: string
   type: WatchSelectionType
-  watching?: boolean | undefined
+  watching?: boolean
 }
 type LineageIntegrationCollection = { collections: WatchSelectionItem[] }
 type ListLineageIntegrationCollectionResponse = {
-  status?: Status | undefined
+  status?: Status
   data: LineageIntegrationCollection[]
   extra: V3ResponseExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
 type PostLineageIntegrationWatchSelectionRequest = {
-  to_add?: WatchSelectionItem[] | undefined
-  to_remove?: string[] | undefined
+  to_add?: WatchSelectionItem[]
+  to_remove?: string[]
 }
 type GetLineageIntegrationWatchSelectionResponse = { added: number; removed: number }
 type CreateManagedRepositoryRequestRequest = { name: string }
+type DeployKey = { account_id: bigint; public_key: string; state?: number }
+type RepositoryGitlab = {
+  account_id: bigint
+  repository_id?: bigint
+  gitlab_project_id: number
+  state: number
+  project_access_token_id?: number
+  expires_at?: string
+}
 type RepositoryV3Response = {
   id: bigint
-  account_id?: bigint | undefined
-  project_id?: bigint | undefined
-  full_name?: string | undefined
-  remote_backend?: {} | undefined
-  git_clone_strategy?: {} | undefined
-  deploy_key_id?: bigint | undefined
-  repository_credentials_id?: bigint | undefined
-  github_installation_id?: bigint | undefined
-  github_webhook_id?: bigint | undefined
-  state?: number | undefined
-  private_link_endpoint_id?: string | undefined
-  git_provider_id?: bigint | undefined
+  account_id?: bigint
+  project_id?: bigint
+  full_name?: string
+  remote_backend?: RemoteBackendEnum
+  git_clone_strategy?: GitCloneStrategyEnum
+  deploy_key_id?: bigint
+  repository_credentials_id?: bigint
+  github_installation_id?: bigint
+  github_webhook_id?: bigint
+  state?: number
+  private_link_endpoint_id?: string
+  git_provider_id?: bigint
   github_repo: string
   name: string
   web_url: string
   created_at: string
   updated_at: string
-  deploy_key: { account_id: bigint; public_key: string; state?: number | undefined }
-  git_provider: { [x: string]: unknown }
-  gitlab: {
-    account_id: bigint
-    repository_id?: bigint | undefined
-    gitlab_project_id: number
-    state: number
-    project_access_token_id?: number | undefined
-    expires_at?: string | undefined
-  }
+  deploy_key: DeployKey
+  git_provider: any
+  gitlab: RepositoryGitlab
   is_private_link_enabled: boolean
 }
 type RepositoryV3Enveloped = { data: RepositoryV3Response; status: ResponseStatus }
@@ -1792,51 +1879,52 @@ type ProfileList = {
   account_id: bigint
   project_id: bigint
   key: string
-  connection_id?: bigint | undefined
-  credentials_id?: bigint | undefined
-  extended_attributes_id?: bigint | undefined
+  connection_id?: bigint
+  credentials_id?: bigint
+  extended_attributes_id?: bigint
   primary_bindings: ProfileEnvironmentBinding[]
-  catalog_bindings?: ProfileEnvironmentBinding[] | undefined
+  catalog_bindings?: ProfileEnvironmentBinding[]
 }
 type ProfileListResponse = {
-  status?: Status | undefined
+  status?: Status
   data: ProfileList
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type ProfileCreateBodyRequest = {
-  account_id: bigint
-  project_id: bigint
-  connection_id: bigint
+type CreateProfileBodyRequest = {
   key: string
+  connection_id: bigint
   credentials_id: bigint
-  extended_attributes_id?: bigint | undefined
+  extended_attributes_id?: bigint
+  account_id?: bigint
+  project_id?: bigint
 }
 type ProfileDetail = {
   id: bigint
   account_id: bigint
   project_id: bigint
   key: string
-  connection_id?: bigint | undefined
-  credentials_id?: bigint | undefined
-  extended_attributes_id?: bigint | undefined
+  connection_id?: bigint
+  credentials_id?: bigint
+  extended_attributes_id?: bigint
   primary_bindings: ProfileEnvironmentBinding[]
-  catalog_bindings?: ProfileEnvironmentBinding[] | undefined
+  catalog_bindings?: ProfileEnvironmentBinding[]
 }
 type ProfileDetailResponse = {
-  status?: Status | undefined
+  status?: Status
   data: ProfileDetail
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type ProfileUpdateBodyRequest = {
-  pk: bigint
-  account_id: bigint
-  project_id: bigint
-  key?: string | undefined
-  connection_id?: bigint | undefined
-  credentials_id?: bigint | undefined
-  extended_attributes_id?: bigint | undefined
+type UpdateProfileBodyRequest = {
+  key?: string
+  connection_id?: bigint
+  credentials_id?: bigint
+  extended_attributes_id?: bigint
+  id?: bigint
+  pk?: bigint
+  account_id?: bigint
+  project_id?: bigint
 }
 type RepositoryV3ListEnveloped = {
   data: RepositoryV3Response[]
@@ -1845,17 +1933,17 @@ type RepositoryV3ListEnveloped = {
 }
 type RepositoryV3Request = {
   account_id: bigint
-  project_id?: bigint | undefined
-  full_name?: string | undefined
-  remote_backend?: {} | undefined
-  git_clone_strategy?: {} | undefined
-  deploy_key_id?: bigint | undefined
-  repository_credentials_id?: bigint | undefined
-  github_installation_id?: bigint | undefined
-  github_webhook_id?: bigint | undefined
+  project_id?: bigint
+  full_name?: string
+  remote_backend?: RemoteBackendEnum
+  git_clone_strategy?: GitCloneStrategyEnum
+  deploy_key_id?: bigint
+  repository_credentials_id?: bigint
+  github_installation_id?: bigint
+  github_webhook_id?: bigint
   state: number
-  private_link_endpoint_id?: string | undefined
-  git_provider_id?: bigint | undefined
+  private_link_endpoint_id?: string
+  git_provider_id?: bigint
 }
 type SCIMConfig = {
   enabled: boolean
@@ -1863,203 +1951,179 @@ type SCIMConfig = {
   scim_controlled_license_type: boolean
 }
 type DetailSCIMConfigResponse = {
-  status?: Status | undefined
+  status?: Status
   data: SCIMConfig
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type CreateSCIMConfigurationRequestRequest = {
   enabled: boolean
   manual_updates_allowed: boolean
-  scim_controlled_license_type?: boolean | undefined
+  scim_controlled_license_type?: boolean
 }
-type SCIMToken = { id: bigint; name: string; created_at: string; last_used?: string | undefined }
+type SCIMToken = { id: bigint; name: string; created_at: string; last_used?: string }
 type ListSCIMTokenResponse = {
-  status?: Status | undefined
+  status?: Status
   data: SCIMToken[]
   extra: V3ResponseExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
 type CreateSCIMTokenRequestRequest = { name: string }
 type CreateSCIMToken = {
   id: bigint
   name: string
   created_at: string
-  last_used?: string | undefined
+  last_used?: string
   token_string: string
 }
 type DetailCreateSCIMTokenResponse = {
-  status?: Status | undefined
+  status?: Status
   data: CreateSCIMToken
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type DetailSCIMTokenResponse = {
-  status?: Status | undefined
+  status?: Status
   data: SCIMToken
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type GroupMemberComponent = { value: string; display: string }
+type MetaComponent = {
+  resourceType: string
+  location: string
+  created?: string
+  lastModified?: string
+}
 type GroupSCIM = {
   id: string
-  externalId?: string | undefined
+  externalId?: string
   displayName: string
-  members?: GroupMemberComponent[] | undefined
-  meta: {
-    resourceType: string
-    location: string
-    created?: string | undefined
-    lastModified?: string | undefined
-  }
-  schemas?: { [x: string]: unknown }[] | undefined
+  members?: GroupMemberComponent[]
+  meta: MetaComponent
+  schemas?: any[]
 }
 type ListGroupSCIMResponse = {
-  status?: Status | undefined
+  status?: Status
   data: GroupSCIM[]
   extra: V3ResponseExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
 type CreateOrReplaceGroupSCIMRequestRequest = {
   schemas: string[]
-  externalId?: string | undefined
+  externalId?: string
   displayName: string
-  members?: GroupMemberComponent[] | undefined
+  members?: GroupMemberComponent[]
 }
 type DetailGroupSCIMResponse = {
-  status?: Status | undefined
+  status?: Status
   data: GroupSCIM
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type PatchOperation = {
-  op: {}
-  path?: string | undefined
-  value?: { [x: string]: unknown } | undefined
-}
-type PatchGroupSCIMRequestRequest = {
-  Operations: PatchOperation[]
-  schemas?: { [x: string]: unknown }[] | undefined
-}
+type PatchOp = 'add' | 'remove' | 'replace'
+type PatchOperation = { op: PatchOp; path?: string; value?: any }
+type PatchGroupSCIMRequestRequest = { Operations: PatchOperation[]; schemas?: any[] }
 type SCIMList = {
-  schemas?: string[] | undefined
+  schemas?: string[]
   totalResults: number
   startIndex: number
   itemsPerPage: number
-  Resources: { [x: string]: unknown }[]
+  Resources: any[]
 }
 type DetailSCIMListResponse = {
-  status?: Status | undefined
+  status?: Status
   data: SCIMList
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type SCIMSchemaExtension = { schema: string; required: boolean }
 type SCIMResourceType = {
-  schemas?: string[] | undefined
+  schemas?: string[]
   id: string
   name: string
   endpoint: string
   description: string
   schema: string
-  schemaExtensions?: SCIMSchemaExtension[] | undefined
-  meta: {
-    resourceType: string
-    location: string
-    created?: string | undefined
-    lastModified?: string | undefined
-  }
+  schemaExtensions?: SCIMSchemaExtension[]
+  meta: MetaComponent
 }
 type DetailSCIMResourceTypeResponse = {
-  status?: Status | undefined
+  status?: Status
   data: SCIMResourceType
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
-type UserEmailComponent = {
-  value?: string | undefined
-  primary?: boolean | undefined
-  type?: string | undefined
-}
+type UserNameComponent = { givenName?: string; familyName?: string }
+type UserEmailComponent = { value?: string; primary?: boolean; type?: string }
 type UserGroupComponent = {
   id: string
-  externalId?: string | undefined
+  externalId?: string
   displayName: string
-  members?: GroupMemberComponent[] | undefined
-  meta: {
-    resourceType: string
-    location: string
-    created?: string | undefined
-    lastModified?: string | undefined
-  }
-  schemas?: { [x: string]: unknown }[] | undefined
+  members?: GroupMemberComponent[]
+  meta: MetaComponent
+  schemas?: any[]
   value: string
   display: string
 }
+type LicenseType = 'developer' | 'read_only' | 'analyst' | 'it'
+type CustomAttributesComponent = { licenseType: LicenseType }
 type UserSCIM = {
   id: string
-  externalId?: string | undefined
+  externalId?: string
   userName: string
   active: boolean
-  schemas?: string[] | undefined
-  name: { givenName?: string | undefined; familyName?: string | undefined }
+  schemas?: string[]
+  name: UserNameComponent
   emails: UserEmailComponent[]
-  groups?: UserGroupComponent[] | undefined
-  meta: {
-    resourceType: string
-    location: string
-    created?: string | undefined
-    lastModified?: string | undefined
-  }
-  'urn:ietf:params:scim:schemas:extension:dbtLabs:2.0:User'?: { licenseType: {} } | undefined
+  groups?: UserGroupComponent[]
+  meta: MetaComponent
+  'urn:ietf:params:scim:schemas:extension:dbtLabs:2.0:User'?: CustomAttributesComponent
 }
 type ListUserSCIMResponse = {
-  status?: Status | undefined
+  status?: Status
   data: UserSCIM[]
   extra: V3ResponseExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
 type CreateUserSCIMRequestRequest = {
   schemas: string[]
-  externalId?: string | undefined
+  externalId?: string
   userName: string
   active: boolean
-  name: { givenName?: string | undefined; familyName?: string | undefined }
+  name: UserNameComponent
   emails: UserEmailComponent[]
-  'urn:ietf:params:scim:schemas:extension:dbtLabs:2.0:User'?: { licenseType: {} } | undefined
+  'urn:ietf:params:scim:schemas:extension:dbtLabs:2.0:User'?: CustomAttributesComponent
 }
 type DetailUserSCIMResponse = {
-  status?: Status | undefined
+  status?: Status
   data: UserSCIM
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type ReplaceUserSCIMRequestRequest = {
   schemas: string[]
-  externalId?: string | undefined
+  externalId?: string
   userName: string
   active: boolean
-  name: { givenName?: string | undefined; familyName?: string | undefined }
+  name: UserNameComponent
   emails: UserEmailComponent[]
-  'urn:ietf:params:scim:schemas:extension:dbtLabs:2.0:User'?: { licenseType: {} } | undefined
+  'urn:ietf:params:scim:schemas:extension:dbtLabs:2.0:User'?: CustomAttributesComponent
 }
 type UserValueComponent = { active: boolean }
-type UserOperationComponent = {
-  op: {}
-  value: UserValueComponent | string
-  path?: string | undefined
-}
+type UserOperationComponent = { op: PatchOp; value: UserValueComponent | string; path?: string }
 type UpdateUserSCIMRequestRequest = { schemas: string[]; Operations: UserOperationComponent[] }
-type ServiceTokenLite = { id?: bigint | undefined; account_id: bigint; uid: string; name: string }
+type SchemaTypeEnum = 'semantic_layer_credentials'
+type ServiceTokenLite = { id?: bigint; account_id: bigint; uid: string; name: string }
 type SemanticLayerCredentialsResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  project_id?: bigint | undefined
-  adapter_version?: {} | undefined
-  schema_type?: {} | undefined
-  name?: string | undefined
-  values?: { [x: string]: unknown } | undefined
-  state?: number | undefined
+  account_id?: bigint
+  project_id?: bigint
+  adapter_version?: AdapterVersionEnum
+  schema_type?: SchemaTypeEnum
+  name?: string
+  values?: any
+  state?: number
   created_at: string
   updated_at: string
   service_tokens: ServiceTokenLite[]
@@ -2103,8 +2167,8 @@ type PredefinedPermissionSet =
   | 'webhooks_only'
 type ServiceTokenPermissionGrant = {
   permission_set: PredefinedPermissionSet
-  project_id?: bigint | undefined
-  writable_environment_categories?: string[] | undefined
+  project_id?: bigint
+  writable_environment_categories?: string[]
 }
 type ServiceToken = {
   id: bigint
@@ -2114,25 +2178,28 @@ type ServiceToken = {
   uid: string
   name: string
   state: number
-  permission_grants?: ServiceTokenPermissionGrant[] | undefined
-  last_used?: string | undefined
-  expires_at?: string | undefined
-  semantic_layer_credentials?: { [x: string]: unknown }[] | undefined
-  metadata_only?: boolean | undefined
-  webhooks_only?: boolean | undefined
+  permission_grants?: ServiceTokenPermissionGrant[]
+  last_used?: string
+  expires_at?: string
+  semantic_layer_credentials?: { [key: string]: unknown }[]
+  metadata_only?: boolean
+  webhooks_only?: boolean
+  service_principal_id?: bigint
+  is_expired?: boolean
 }
 type ListServiceTokenResponse = {
-  status?: Status | undefined
+  status?: Status
   data: ServiceToken[]
   extra: V3ResponseExtraData
-  error_code?: number | undefined
+  error_code?: number
 }
 type CreateServiceTokenRequestRequest = {
   name: string
-  permission_grants?: ServiceTokenPermissionGrant[] | undefined
-  expires_at?: string | undefined
-  metadata_only?: boolean | undefined
-  webhooks_only?: boolean | undefined
+  permission_grants?: ServiceTokenPermissionGrant[]
+  expires_at?: string
+  service_principal_id?: bigint
+  metadata_only?: boolean
+  webhooks_only?: boolean
 }
 type ServiceTokenType = 1 | 2 | 3 | 4
 type CreateServiceToken = {
@@ -2143,42 +2210,44 @@ type CreateServiceToken = {
   uid: string
   name: string
   state: number
-  permission_grants?: ServiceTokenPermissionGrant[] | undefined
-  last_used?: string | undefined
-  expires_at?: string | undefined
-  semantic_layer_credentials?: { [x: string]: unknown }[] | undefined
-  metadata_only?: boolean | undefined
-  webhooks_only?: boolean | undefined
-  token?: string | undefined
+  permission_grants?: ServiceTokenPermissionGrant[]
+  last_used?: string
+  expires_at?: string
+  semantic_layer_credentials?: { [key: string]: unknown }[]
+  metadata_only?: boolean
+  webhooks_only?: boolean
+  service_principal_id?: bigint
+  is_expired?: boolean
+  token?: string
   token_string: string
-  last_identify?: string | undefined
-  user_id?: bigint | undefined
-  user?: { [x: string]: unknown } | undefined
-  type?: ServiceTokenType | undefined
-  service_token_permissions?: { [x: string]: unknown }[] | undefined
+  last_identify?: string
+  user_id?: bigint
+  user?: { [key: string]: unknown }
+  type?: ServiceTokenType
+  service_token_permissions?: { [key: string]: unknown }[]
 }
 type DetailCreateServiceTokenResponse = {
-  status?: Status | undefined
+  status?: Status
   data: CreateServiceToken
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type DetailServiceTokenResponse = {
-  status?: Status | undefined
+  status?: Status
   data: ServiceToken
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type UpdateServiceTokenRequestRequest = { name: string }
 type ServiceTokenPermissionResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  service_token_id?: bigint | undefined
-  project_id?: bigint | undefined
-  all_projects?: boolean | undefined
-  permission_set?: PermissionSetEnum | undefined
-  state?: number | undefined
-  writable_environment_categories?: string[] | undefined
+  account_id?: bigint
+  service_token_id?: bigint
+  project_id?: bigint
+  all_projects?: boolean
+  permission_set?: PermissionSetEnum
+  state?: number
+  writable_environment_categories?: string[]
   created_at: string
   updated_at: string
 }
@@ -2190,8 +2259,8 @@ type ServiceTokenPermissionListEnveloped = {
 type UserLicense = { license_type: string; state: number }
 type UserResponse = {
   id: bigint
-  first_name?: string | undefined
-  last_name?: string | undefined
+  first_name?: string
+  last_name?: string
   email: string
   apitoken_last_used: string
   azure_active_directory_connected: boolean
@@ -2214,11 +2283,11 @@ type UserResponse = {
   gitlab_token_retrieval_failure: boolean
   created_at: string
   permissions: UserLicense[]
-  auth_provider_infos: { [x: string]: unknown }
-  licenses: { [x: string]: unknown }
+  auth_provider_infos: any
+  licenses: any
 }
 type UserListEnveloped = { data: UserResponse[]; extra: Extra; status: ResponseStatus }
-type LicenseType = 'developer' | 'read_only' | 'analyst' | 'it'
+type AccountUserLicense = { id: bigint; license_type: LicenseType }
 type AccountUser = {
   id: bigint
   created_at: string
@@ -2228,23 +2297,23 @@ type AccountUser = {
   last_name: string
   fullname: string
   email_verified: boolean
-  license: { id: bigint; license_type: LicenseType }
-  is_active?: boolean | undefined
-  is_staff?: boolean | undefined
-  scim_managed?: boolean | undefined
+  license: AccountUserLicense
+  is_active?: boolean
+  is_staff?: boolean
+  scim_managed?: boolean
 }
 type DetailAccountUserResponse = {
-  status?: Status | undefined
+  status?: Status
   data: AccountUser
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type User = { first_name: string; last_name: string }
 type Type34eEnum = 1 | 2 | 3 | 4
 type ServiceTokenPermission = {
   account_id: bigint
   service_token_id: bigint
-  project_id?: bigint | undefined
+  project_id?: bigint
   all_projects: boolean
   permission_set: PermissionSetEnum
   state: number
@@ -2252,20 +2321,20 @@ type ServiceTokenPermission = {
 }
 type ServiceTokenResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  uid?: string | undefined
-  name?: string | undefined
-  token?: string | undefined
-  state?: number | undefined
+  account_id?: bigint
+  uid?: string
+  name?: string
+  token?: string
+  state?: number
   token_string: string
   last_used: string
   last_identify: string
-  user_id?: bigint | undefined
-  user?: User | undefined
-  type?: Type34eEnum | undefined
-  expires_at?: string | undefined
-  metadata_only?: boolean | undefined
-  webhooks_only?: boolean | undefined
+  user_id?: bigint
+  user?: User
+  type?: Type34eEnum
+  expires_at?: string
+  metadata_only?: boolean
+  webhooks_only?: boolean
   created_at: string
   updated_at: string
   service_token_permissions: ServiceTokenPermission[]
@@ -2275,60 +2344,61 @@ type ServiceTokenListEnveloped = {
   extra: Extra
   status: ResponseStatus
 }
+type CreateAccountScopedPATBodyTypeEnum = 1 | 2
 type CreateAccountScopedPATBodyRequest = {
   name: string
-  type?: {} | undefined
-  expires_at?: string | undefined
+  type?: CreateAccountScopedPATBodyTypeEnum
+  expires_at?: string
 }
 type CreateAccountScopedPAT = {
   id: bigint
   created_at: string
   updated_at: string
   account_id: bigint
-  user_id?: bigint | undefined
-  type?: ServiceTokenType | undefined
+  user_id?: bigint
+  type?: ServiceTokenType
   uid: string
   name: string
   state: number
-  token?: string | undefined
+  token?: string
   token_string: string
-  expires_at?: string | undefined
-  last_used?: string | undefined
-  last_identify?: string | undefined
-  user?: { [x: string]: unknown } | undefined
-  service_token_permissions?: { [x: string]: unknown }[] | undefined
-  semantic_layer_credentials?: { [x: string]: unknown }[] | undefined
-  metadata_only?: boolean | undefined
-  webhooks_only?: boolean | undefined
+  expires_at?: string
+  last_used?: string
+  last_identify?: string
+  user?: { [key: string]: unknown }
+  service_token_permissions?: { [key: string]: unknown }[]
+  semantic_layer_credentials?: { [key: string]: unknown }[]
+  metadata_only?: boolean
+  webhooks_only?: boolean
 }
 type DetailCreateAccountScopedPATResponse = {
-  status?: Status | undefined
+  status?: Status
   data: CreateAccountScopedPAT
-  extra?: { [x: string]: unknown } | undefined
-  error_code?: number | undefined
+  extra?: { [key: string]: unknown }
+  error_code?: number
 }
 type AccountScopedPATResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  uid?: string | undefined
-  name?: string | undefined
-  token?: string | undefined
-  state?: number | undefined
+  account_id?: bigint
+  uid?: string
+  name?: string
+  token?: string
+  state?: number
   token_string: string
   last_used: string
   last_identify: string
-  user_id?: bigint | undefined
-  user?: User | undefined
-  type?: Type34eEnum | undefined
-  expires_at?: string | undefined
-  metadata_only?: boolean | undefined
-  webhooks_only?: boolean | undefined
+  user_id?: bigint
+  user?: User
+  type?: Type34eEnum
+  expires_at?: string
+  metadata_only?: boolean
+  webhooks_only?: boolean
   created_at: string
   updated_at: string
   service_token_permissions: ServiceTokenPermission[]
 }
 type AccountScopedPATResponseEnveloped = { data: AccountScopedPATResponse; status: ResponseStatus }
-type AccountScopedPATRotateRequestRequest = { expires_at?: string | undefined }
+type AccountScopedPATRotateRequestRequest = { expires_at?: string }
 type Event = {
   id: string
   subscription_id: string
@@ -2342,15 +2412,12 @@ type Event = {
 type WebhookResponseStatus = { code: number }
 type EventResponseEnvelope = { data: Event; status: WebhookResponseStatus }
 type NotFoundStatus = {
-  code?: number | undefined
+  code?: number
   is_success: boolean
   user_message: string
   developer_message: string
 }
-type NotFound = {
-  data?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
-  status: NotFoundStatus
-}
+type NotFound = { data?: { [key: string]: any } | null; status: NotFoundStatus }
 type Receipt = {
   id: string
   event_id: string
@@ -2365,33 +2432,33 @@ type Receipt = {
 type ListWebhooksReceiptsResponseEnvelope = { data: Receipt[]; status: WebhookResponseStatus }
 type GetWebhooksReceiptResponseEnvelope = { data: Receipt; status: WebhookResponseStatus }
 type Subscription = {
-  id?: string | undefined
+  id?: string
   name: string
-  description?: string | undefined
-  event_types: { [x: string]: unknown }[]
-  job_ids?: bigint[] | undefined
+  description?: string
+  event_types: any[]
+  job_ids?: bigint[]
   client_url: string
   active: boolean
-  http_status_code?: string | undefined
-  dispatched_at?: string | undefined
-  deactivate_reason?: string | undefined
-  account_id?: bigint | undefined
-  account_identifier?: string | undefined
+  http_status_code?: string
+  dispatched_at?: string
+  deactivate_reason?: string
+  account_id?: bigint
+  account_identifier?: string
 }
 type SubscriptionResponseEnvelope = { data: Subscription; status: WebhookResponseStatus }
 type SubscriptionRequest = {
-  id?: string | undefined
+  id?: string
   name: string
-  description?: string | undefined
-  event_types: { [x: string]: unknown }[]
-  job_ids?: bigint[] | undefined
+  description?: string
+  event_types: any[]
+  job_ids?: bigint[]
   client_url: string
   active: boolean
-  http_status_code?: string | undefined
-  dispatched_at?: string | undefined
-  deactivate_reason?: string | undefined
-  account_id?: bigint | undefined
-  account_identifier?: string | undefined
+  http_status_code?: string
+  dispatched_at?: string
+  deactivate_reason?: string
+  account_id?: bigint
+  account_identifier?: string
 }
 type UpdateSubscriptionResponseEnvelope = { data: Subscription; status: WebhookResponseStatus }
 type DeleteSubscriptionResponseData = { id: string }
@@ -2419,70 +2486,41 @@ type PaginatedWebhooksSubscriptions = {
   extra: PaginationExtra
 }
 type CreateSubscriptionResponseEnvelope = { data: Subscription; status: WebhookResponseStatus }
-type FieldGroup = { name: string; members: string[] }
-type Adapter = {
-  metadata: {
-    title: string
-    docs_link: string
-    image_link: string
-    private_link?:
-      | { endpoint_type: {}; hostname_field?: string | undefined; strip_suffix: string }
-      | undefined
-  }
-  connection?:
-    | { field_order?: string[] | undefined; field_groups?: FieldGroup[] | undefined }
-    | undefined
-  credential?:
-    | { field_order?: string[] | undefined; field_groups?: FieldGroup[] | undefined }
-    | undefined
-  platform_metadata_credentials?:
-    | { field_order?: string[] | undefined; field_groups?: FieldGroup[] | undefined }
-    | undefined
-  analytics_credentials?:
-    | { field_order?: string[] | undefined; field_groups?: FieldGroup[] | undefined }
-    | undefined
-  semantic_layer_credentials?:
-    | { field_order?: string[] | undefined; field_groups?: FieldGroup[] | undefined }
-    | undefined
-  cost_insights_config?:
-    | { field_order?: string[] | undefined; field_groups?: FieldGroup[] | undefined }
-    | undefined
+type AdapterPrivateLinkProperties = {
+  endpoint_type: ConnectionTypeEnum
+  hostname_field?: string
+  strip_suffix: string
 }
-type AdapterSchemaResponse = { adapter?: Adapter | undefined }
+type AdapterMetadata = {
+  title: string
+  docs_link: string
+  image_link: string
+  private_link?: AdapterPrivateLinkProperties
+}
+type FieldGroup = { name: string; members: string[] }
+type Schema = { field_order?: string[]; field_groups?: FieldGroup[] }
+type Adapter = {
+  metadata: AdapterMetadata
+  connection?: Schema
+  credential?: Schema
+  platform_metadata_credentials?: Schema
+  analytics_credentials?: Schema
+  semantic_layer_credentials?: Schema
+  cost_insights_config?: Schema
+}
+type AdapterSchemaResponse = { adapter?: Adapter }
 type AdapterSchemaResponseEnveloped = { data: AdapterSchemaResponse; status: ResponseStatus }
 type UserCredentialsResponse = {
   id: bigint
-  account_id?: bigint | undefined
-  user_id?: bigint | undefined
-  project_id?: bigint | undefined
-  credentials_id?: bigint | undefined
-  state?: number | undefined
+  account_id?: bigint
+  user_id?: bigint
+  project_id?: bigint
+  credentials_id?: bigint
+  state?: number
   created_at: string
   updated_at: string
-  credentials: {
-    account_id: bigint
-    project_id?: bigint | undefined
-    type: ConnectionTypeEnum
-    state: number
-    threads: number
-    username: string
-    default_schema: string
-    target_name: string
-    adapter_version?: {} | undefined
-  }
-  project: {
-    name: string
-    account_id: bigint
-    description?: string | undefined
-    connection_id?: bigint | undefined
-    repository_id?: bigint | undefined
-    semantic_layer_config_id?: bigint | undefined
-    state: number
-    dbt_project_subdirectory?: string | undefined
-    docs_job_id?: bigint | undefined
-    freshness_job_id?: bigint | undefined
-    type: {}
-  }
+  credentials: PostgresCredentials
+  project: Project
 }
 type UserCredentialsListEnveloped = {
   data: UserCredentialsResponse[]
@@ -2502,8 +2540,52 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   {
     '/api/v3/accounts/': {
       $get: {
-        input: { query: { include_related?: string | undefined } }
+        input: { query: { include_related?: string } }
         output: AccountListEnveloped
+        outputFormat: 'json'
+        status: 200
+      }
+    }
+  } & {
+    '/api/v3/accounts/:account_id/analytics-credentials/': {
+      $get: {
+        input: { param: { account_id: unknown } } & {
+          query: { adapter_version?: string; connection_id?: unknown; include_related?: string }
+        }
+        output: AnalyticsCredentialsListResponse
+        outputFormat: 'json'
+        status: 200
+      }
+      $post: {
+        input: { param: { account_id: unknown } } & {
+          json: CreateAnalyticsCredentialBodyRequest
+        } & { form: CreateAnalyticsCredentialBodyRequest }
+        output: AnalyticsCredentialsDetailResponse
+        outputFormat: 'json'
+        status: 200
+      }
+    }
+  } & {
+    '/api/v3/accounts/:account_id/analytics-credentials/:id/': {
+      $get: {
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
+        }
+        output: AnalyticsCredentialsDetailResponse
+        outputFormat: 'json'
+        status: 200
+      }
+      $patch: {
+        input: { param: { account_id: unknown; id: unknown } } & {
+          json: UpdateAnalyticsCredentialBodyRequest
+        } & { form: UpdateAnalyticsCredentialBodyRequest }
+        output: AnalyticsCredentialsDetailResponse
+        outputFormat: 'json'
+        status: 200
+      }
+      $delete: {
+        input: { param: { account_id: unknown; id: unknown } }
+        output: AnalyticsCredentialsDeleteResponse
         outputFormat: 'json'
         status: 200
       }
@@ -2511,7 +2593,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/assign-groups/': {
       $post: {
-        input: { param: { account_id: bigint } } & { json: AssignGroupsRequestRequest } & {
+        input: { param: { account_id: unknown } } & { json: AssignGroupsRequestRequest } & {
           form: AssignGroupsRequestRequest
         }
         output: GroupListEnveloped
@@ -2522,9 +2604,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/audit-logs/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: PublicAuditLogListEnveloped
         outputFormat: 'json'
         status: 200
@@ -2533,9 +2613,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/audit-logs/download/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: {}
         outputFormat: string
         status: 200
@@ -2544,15 +2622,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/audit-logs/export/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: AuditLogBulkExportStatusResponseEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } }
+        input: { param: { account_id: unknown } }
         output: AuditLogStartBulkExportResponseEnveloped
         outputFormat: 'json'
         status: 200
@@ -2561,8 +2637,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/audit-logs/export/:job_identifier/download/': {
       $get: {
-        input: { param: { account_id: bigint; job_identifier: string } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; job_identifier: string } } & {
+          query: { include_related?: string }
         }
         output: AuditLogBulkExportDownloadResponseEnveloped
         outputFormat: 'json'
@@ -2572,7 +2648,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/connections/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
             adapter_version?:
               | 'apache_spark_v0'
@@ -2590,17 +2666,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'synapse_v0'
               | 'teradata_v0'
               | 'trino_v0'
-              | undefined
-            has_analytics_credentials?: boolean | undefined
-            has_catalog_ingestion_enabled?: boolean | undefined
-            has_cost_insights_enabled?: boolean | undefined
-            has_cost_management_enabled?: boolean | undefined
-            has_platform_metadata_credentials?: boolean | undefined
-            include_related?: string | undefined
-            limit?: number | undefined
-            name__icontains?: string | undefined
-            offset?: number | undefined
-            private_endpoint_id?: string | undefined
+            has_analytics_credentials?: string
+            has_catalog_ingestion_enabled?: string
+            has_cost_insights_enabled?: string
+            has_cost_management_enabled?: string
+            has_platform_metadata_credentials?: string
+            include_related?: string
+            limit?: unknown
+            name__icontains?: string
+            offset?: unknown
+            private_endpoint_id?: string
           }
         }
         output: AccountConnectionListResponse
@@ -2608,8 +2683,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & {
-          query: { limit?: number | undefined; offset?: number | undefined }
+        input: { param: { account_id: unknown } } & {
+          query: { limit?: unknown; offset?: unknown }
         } & { json: AccountConnectionCreateBodyRequest } & {
           form: AccountConnectionCreateBodyRequest
         }
@@ -2621,15 +2696,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/connections/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: AccountConnectionDetailResponse
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown } } & {
           json: AccountConnectionUpdateBodyRequest
         } & { form: AccountConnectionUpdateBodyRequest }
         output: AccountConnectionDetailResponse
@@ -2637,7 +2712,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint } }
+        input: { param: { account_id: unknown; id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -2646,7 +2721,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/environments/:environment_id/sao-cache/': {
       $delete: {
-        input: { param: { account_id: bigint; environment_id: bigint } }
+        input: { param: { account_id: unknown; environment_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -2655,14 +2730,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/favorite-assets/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            environment_id?: bigint | undefined
-            include_related?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            project_id?: bigint | undefined
-            user_id?: bigint | undefined
+            environment_id?: unknown
+            include_related?: string
+            limit?: unknown
+            offset?: unknown
+            project_id?: unknown
+            user_id?: unknown
           }
         }
         output: DetailFavoriteAssetResponse
@@ -2671,9 +2746,58 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
     }
   } & {
+    '/api/v3/accounts/:account_id/github-applications/': {
+      $get: {
+        input: { param: { account_id: unknown } } & {
+          query: {
+            app_id?: unknown
+            github_base_url?: string
+            include_related?: string
+            install_url?: string
+          }
+        }
+        output: ListGithubApplicationResponse
+        outputFormat: 'json'
+        status: 200
+      }
+      $post: {
+        input: { param: { account_id: unknown } } & {
+          json: PostGithubApplicationRequestRequest
+        } & { form: PostGithubApplicationRequestRequest }
+        output: DetailGithubApplicationResponse
+        outputFormat: 'json'
+        status: 200
+      }
+    }
+  } & {
+    '/api/v3/accounts/:account_id/github-applications/:id/': {
+      $get: {
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
+        }
+        output: DetailGithubApplicationResponse
+        outputFormat: 'json'
+        status: 200
+      }
+      $patch: {
+        input: { param: { account_id: unknown; id: unknown } } & {
+          json: PatchGithubApplicationRequestRequest
+        } & { form: PatchGithubApplicationRequestRequest }
+        output: DetailGithubApplicationResponse
+        outputFormat: 'json'
+        status: 200
+      }
+      $delete: {
+        input: { param: { account_id: unknown; id: unknown } }
+        output: {}
+        outputFormat: string
+        status: 204
+      }
+    }
+  } & {
     '/api/v3/accounts/:account_id/group-permissions/:group_id/': {
       $post: {
-        input: { param: { account_id: bigint; group_id: bigint } } & {
+        input: { param: { account_id: unknown; group_id: unknown } } & {
           json: GroupPermissionListRequest
         } & { form: GroupPermissionListRequest }
         output: GroupPermissionListEnveloped
@@ -2684,17 +2808,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/groups/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            include_related?: string | undefined
-            limit?: number | undefined
-            name?: string | undefined
-            name__icontains?: string | undefined
-            offset?: number | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            pk__in?: bigint[] | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
+            include_related?: string
+            limit?: unknown
+            name?: string
+            name__icontains?: string
+            offset?: unknown
+            order_by?: string
+            pk?: unknown
+            pk__in?: unknown
+            state?: unknown
           }
         }
         output: GroupListEnveloped
@@ -2702,7 +2826,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: GroupRequest } & { form: GroupRequest }
+        input: { param: { account_id: unknown } } & { json: CreateGroupBodyRequest } & {
+          form: CreateGroupBodyRequest
+        }
         output: GroupEnveloped
         outputFormat: 'json'
         status: 200
@@ -2711,15 +2837,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/groups/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: GroupEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint } } & { json: GroupRequest } & {
+        input: { param: { account_id: unknown; id: unknown } } & { json: GroupRequest } & {
           form: GroupRequest
         }
         output: GroupEnveloped
@@ -2730,7 +2856,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/invites/': {
       $post: {
-        input: { param: { account_id: bigint } } & { json: InviteUsersRequestRequest } & {
+        input: { param: { account_id: unknown } } & { json: InviteUsersRequestRequest } & {
           form: InviteUsersRequestRequest
         }
         output: InviteUsersResponseEnveloped
@@ -2741,15 +2867,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/ip-restrictions/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: IPRestrictionRuleListEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: CreateIPRestrictionBodyRequest } & {
+        input: { param: { account_id: unknown } } & { json: CreateIPRestrictionBodyRequest } & {
           form: CreateIPRestrictionBodyRequest
         }
         output: IPRestrictionRuleEnveloped
@@ -2760,7 +2884,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/ip-restrictions-set/': {
       $post: {
-        input: { param: { account_id: bigint } } & { json: EnableIPRestrictionsBodyRequest } & {
+        input: { param: { account_id: unknown } } & { json: EnableIPRestrictionsBodyRequest } & {
           form: EnableIPRestrictionsBodyRequest
         }
         output: IPRestrictionRuleSetEnveloped
@@ -2771,8 +2895,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/ip-restrictions-set/:id/validate/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: IPRestrictionSetValidate
         outputFormat: 'json'
@@ -2782,8 +2906,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/ip-restrictions-set/:id/validate/:rule_id': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; rule_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; rule_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: IPRestrictionSetValidate
         outputFormat: 'json'
@@ -2793,15 +2917,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/ip-restrictions/:id': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: IPRestrictionRuleEnveloped
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { account_id: bigint; id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown } } & {
           json: UpdateIPRestrictionBodyRequest
         } & { form: UpdateIPRestrictionBodyRequest }
         output: IPRestrictionRule
@@ -2809,23 +2933,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint } }
+        input: { param: { account_id: unknown; id: unknown } }
         output: {}
         outputFormat: string
         status: 204
       }
     }
   } & {
+    '/api/v3/accounts/:account_id/jobs/timezones/': {
+      $get: {
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
+        output: JobTimezonesResponse
+        outputFormat: 'json'
+        status: 200
+      }
+    }
+  } & {
     '/api/v3/accounts/:account_id/license-maps/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            include_related?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
+            include_related?: string
+            limit?: unknown
+            offset?: unknown
+            order_by?: string
+            pk?: unknown
+            state?: unknown
           }
         }
         output: LicenseMapListEnveloped
@@ -2833,7 +2966,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: LicenseMapRequest } & {
+        input: { param: { account_id: unknown } } & { json: LicenseMapRequest } & {
           form: LicenseMapRequest
         }
         output: LicenseMapEnveloped
@@ -2844,15 +2977,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/license-maps/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: LicenseMapEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint } } & { json: LicenseMapRequest } & {
+        input: { param: { account_id: unknown; id: unknown } } & { json: LicenseMapRequest } & {
           form: LicenseMapRequest
         }
         output: LicenseMapEnveloped
@@ -2860,7 +2993,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint } }
+        input: { param: { account_id: unknown; id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -2869,7 +3002,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/mantle-migration/status/': {
       $get: {
-        input: { param: { account_id: bigint } } & { query: { project_ids: bigint[] } }
+        input: { param: { account_id: unknown } } & { query: { project_ids: unknown } }
         output: MantleEligibilityResponse
         outputFormat: 'json'
         status: 200
@@ -2878,7 +3011,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/migration-inventory/environment-overrides/disable/': {
       $post: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           json: DisableEnvironmentOverridesBodyRequest
         } & { form: DisableEnvironmentOverridesBodyRequest }
         output: EnvironmentOverridesResponse
@@ -2889,7 +3022,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/migration-inventory/environment-overrides/enable/': {
       $post: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           json: EnableEnvironmentOverridesBodyRequest
         } & { form: EnableEnvironmentOverridesBodyRequest }
         output: EnvironmentOverridesResponse
@@ -2900,14 +3033,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/migration-inventory/environments/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            include_run_summary?: boolean | undefined
-            include_summary?: boolean | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            project_id?: bigint | undefined
-            view?: 'all' | 'enabled' | undefined
+            include_run_summary?: string
+            include_summary?: string
+            limit?: unknown
+            offset?: unknown
+            project_id?: unknown
+            view?: 'all' | 'enabled'
           }
         }
         output: InventoryEnvironmentResponse
@@ -2918,13 +3051,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/migration-inventory/environments/:environment_id/job-groups/': {
       $get: {
-        input: { param: { account_id: bigint; environment_id: bigint } } & {
+        input: { param: { account_id: unknown; environment_id: unknown } } & {
           query: {
-            compliant_limit?: number | undefined
-            compliant_offset?: number | undefined
-            include_related?: string | undefined
-            legacy_limit?: number | undefined
-            legacy_offset?: number | undefined
+            compliant_limit?: unknown
+            compliant_offset?: unknown
+            include_related?: string
+            legacy_limit?: unknown
+            legacy_offset?: unknown
           }
         }
         output: InventoryJobGroupsResponse
@@ -2935,12 +3068,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/migration-inventory/summary/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            excluded_environment_ids?: bigint[] | undefined
-            include_action_counts?: boolean | undefined
-            project_id?: bigint | undefined
-            view?: 'all' | 'enabled' | undefined
+            excluded_environment_ids?: unknown
+            include_action_counts?: string
+            project_id?: unknown
+            view?: 'all' | 'enabled'
           }
         }
         output: InventorySummaryResponse
@@ -2951,16 +3084,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/oauth-configurations/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            client_id?: string | undefined
-            include_related?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
-            type?: string | undefined
+            client_id?: string
+            include_related?: string
+            limit?: unknown
+            offset?: unknown
+            order_by?: string
+            pk?: unknown
+            state?: unknown
+            type?: string
           }
         }
         output: OAuthConfigurationListEnveloped
@@ -2968,7 +3101,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: OAuthConfigurationRequest } & {
+        input: { param: { account_id: unknown } } & { json: OAuthConfigurationRequest } & {
           form: OAuthConfigurationRequest
         }
         output: OAuthConfigurationEnveloped
@@ -2979,15 +3112,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/oauth-configurations/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: OAuthConfigurationEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown } } & {
           json: OAuthConfigurationRequest
         } & { form: OAuthConfigurationRequest }
         output: OAuthConfigurationEnveloped
@@ -2995,7 +3128,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint } }
+        input: { param: { account_id: unknown; id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3004,13 +3137,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/private-endpoints/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            include_related?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            search?: string | undefined
-            type?: string | undefined
+            include_related?: string
+            limit?: unknown
+            offset?: unknown
+            search?: string
+            type?: string
           }
         }
         output: PrivateEndpointListResponse
@@ -3018,9 +3151,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & {
-          query: { limit?: number | undefined; offset?: number | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { limit?: unknown; offset?: unknown } }
         output: {}
         outputFormat: string
         status: 200
@@ -3029,21 +3160,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/private-endpoints/:pl_endpoint_ksuid/': {
       $get: {
-        input: { param: { account_id: bigint; pl_endpoint_ksuid: string } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; pl_endpoint_ksuid: string } } & {
+          query: { include_related?: string }
         }
         output: PrivateEndpointDetailResponse
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; pl_endpoint_ksuid: string } }
+        input: { param: { account_id: unknown; pl_endpoint_ksuid: string } }
         output: {}
         outputFormat: string
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; pl_endpoint_ksuid: string } }
+        input: { param: { account_id: unknown; pl_endpoint_ksuid: string } }
         output: {}
         outputFormat: string
         status: 204
@@ -3052,17 +3183,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            include_related?: string | undefined
-            limit?: number | undefined
-            name__icontains?: string | undefined
-            offset?: number | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            pk__gt?: bigint | undefined
-            pk__in?: bigint[] | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
+            include_related?: string
+            limit?: unknown
+            name__icontains?: string
+            offset?: unknown
+            order_by?: string
+            pk?: unknown
+            pk__gt?: unknown
+            pk__in?: unknown
+            state?: unknown
           }
         }
         output: ProjectListEnveloped
@@ -3070,7 +3201,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: ProjectRequest } & {
+        input: { param: { account_id: unknown } } & { json: ProjectRequest } & {
           form: ProjectRequest
         }
         output: ProjectEnveloped
@@ -3081,15 +3212,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: ProjectEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint } } & { json: ProjectRequest } & {
+        input: { param: { account_id: unknown; id: unknown } } & { json: ProjectRequest } & {
           form: ProjectRequest
         }
         output: ProjectEnveloped
@@ -3097,7 +3228,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint } }
+        input: { param: { account_id: unknown; id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3106,7 +3237,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/adapters/': {
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: DbtAdapterRequest
         } & { form: DbtAdapterRequest }
         output: DbtAdapterEnveloped
@@ -3117,15 +3248,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/adapters/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: DbtAdapterEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: DbtAdapterRequest
         } & { form: DbtAdapterRequest }
         output: DbtAdapterEnveloped
@@ -3133,7 +3264,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3142,7 +3273,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/connections/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           query: {
             adapter_version?:
               | 'apache_spark_v0'
@@ -3160,17 +3291,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'athena_v0'
               | 'teradata_v0'
               | 'clickhouse_v0'
-              | undefined
-            has_catalog_ingestion_enabled?: boolean | undefined
-            has_cost_insights_enabled?: boolean | undefined
-            has_cost_management_enabled?: boolean | undefined
-            has_platform_metadata_credentials?: boolean | undefined
-            include_related?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
+            has_catalog_ingestion_enabled?: string
+            has_cost_insights_enabled?: string
+            has_cost_management_enabled?: string
+            has_platform_metadata_credentials?: string
+            include_related?: string
+            limit?: unknown
+            offset?: unknown
+            order_by?: string
+            pk?: unknown
+            state?: unknown
           }
         }
         output: BaseConnectionV3ListEnveloped
@@ -3178,7 +3308,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: BaseConnectionV3Request
         } & { form: BaseConnectionV3Request }
         output: BaseConnectionV3Enveloped
@@ -3189,15 +3319,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/connections/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: BaseConnectionV3Enveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: BaseConnectionV3Request
         } & { form: BaseConnectionV3Request }
         output: BaseConnectionV3Enveloped
@@ -3205,7 +3335,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3214,15 +3344,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/credentials/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: CredentialsResponseListEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: CredentialsRequestRequest
         } & { form: CredentialsRequestRequest }
         output: CredentialsResponseEnveloped
@@ -3233,15 +3363,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/credentials/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: CredentialsResponseEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: CredentialsRequestRequest
         } & { form: CredentialsRequestRequest }
         output: CredentialsResponseEnveloped
@@ -3249,7 +3379,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: CredentialsRequestRequest
         } & { form: CredentialsRequestRequest }
         output: CredentialsResponseEnveloped
@@ -3257,7 +3387,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3266,7 +3396,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/environment-variables/': {
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: CustomEnvironmentVariableRequest
         } & { form: CustomEnvironmentVariableRequest }
         output: CustomEnvironmentVariableEnveloped
@@ -3277,7 +3407,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/environment-variables/:id/': {
       $post: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: CustomEnvironmentVariableRequest
         } & { form: CustomEnvironmentVariableRequest }
         output: CustomEnvironmentVariableEnveloped
@@ -3285,7 +3415,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3295,40 +3425,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/projects/:project_id/environment-variables/bulk/': {
       $post:
         | {
-            input: { param: { account_id: bigint; project_id: bigint } } & {
-              json: CustomEnvironmentVariableBulkRequestRequest
-            } & { form: CustomEnvironmentVariableBulkRequestRequest }
+            input: { param: { account_id: unknown; project_id: unknown } } & {
+              json: CreateEnvironmentVariablesBulkBodyRequest
+            } & { form: CreateEnvironmentVariablesBulkBodyRequest }
             output: CustomEnvironmentVariableBulkResponseListEnveloped
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; project_id: bigint } } & {
-              json: CustomEnvironmentVariableBulkRequestRequest
-            } & { form: CustomEnvironmentVariableBulkRequestRequest }
+            input: { param: { account_id: unknown; project_id: unknown } } & {
+              json: CreateEnvironmentVariablesBulkBodyRequest
+            } & { form: CreateEnvironmentVariablesBulkBodyRequest }
             output: CustomEnvironmentVariableBulkResponseFailListEnveloped
             outputFormat: 'json'
             status: 400
           }
       $put:
         | {
-            input: { param: { account_id: bigint; project_id: bigint } } & {
-              json: { env_vars: { name: string; new_name?: string | undefined } }
-            }
+            input: { param: { account_id: unknown; project_id: unknown } } & {
+              json: UpdateEnvironmentVariablesBulkBodyRequest
+            } & { form: UpdateEnvironmentVariablesBulkBodyRequest }
             output: BulkPutSuccessResponseEnveloped
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; project_id: bigint } } & {
-              json: { env_vars: { name: string; new_name?: string | undefined } }
-            }
+            input: { param: { account_id: unknown; project_id: unknown } } & {
+              json: UpdateEnvironmentVariablesBulkBodyRequest
+            } & { form: UpdateEnvironmentVariablesBulkBodyRequest }
             output: BulkPutErrorResponseEnveloped
             outputFormat: 'json'
             status: 400
           }
       $delete: {
-        input: { param: { account_id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3337,8 +3467,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/environment-variables/environment/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: EnvVarEnvironmentResponse
         outputFormat: 'json'
@@ -3348,8 +3478,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/environment-variables/job/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined; job_definition_id: bigint }
+        input: { param: { account_id: unknown; project_id: unknown } } & {
+          query: { include_related?: string; job_definition_id: unknown }
         }
         output: EnvVarJobResponse
         outputFormat: 'json'
@@ -3359,8 +3489,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/environment-variables/user/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined; user_id: bigint }
+        input: { param: { account_id: unknown; project_id: unknown } } & {
+          query: { include_related?: string; user_id: unknown }
         }
         output: EnvVarUserResponse
         outputFormat: 'json'
@@ -3370,25 +3500,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/environments/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           query: {
-            credentials_id?: bigint | undefined
-            dbt_version?: string | undefined
-            dbt_version__in?: string[] | undefined
-            deployment_type?: 'production' | 'staging' | undefined
-            deployment_type__in?: ('production' | 'staging')[] | undefined
-            id__gt?: bigint | undefined
-            include_related?: string | undefined
-            limit?: number | undefined
-            name?: string | undefined
-            name__icontains?: string | undefined
-            offset?: number | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            pk__in?: bigint[] | undefined
-            project_id__in?: bigint[] | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
-            type?: string | undefined
+            credentials_id?: unknown
+            dbt_version?: string
+            dbt_version__in?: unknown
+            deployment_type?: 'production' | 'staging'
+            deployment_type__in?: unknown
+            id__gt?: unknown
+            include_related?: string
+            limit?: unknown
+            name?: string
+            name__icontains?: string
+            offset?: unknown
+            order_by?: string
+            pk?: unknown
+            pk__in?: unknown
+            project_id__in?: unknown
+            state?: unknown
+            type?: string
           }
         }
         output: EnvironmentV3ListEnveloped
@@ -3396,7 +3526,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: EnvironmentV3Request
         } & { form: EnvironmentV3Request }
         output: EnvironmentV3Enveloped
@@ -3407,15 +3537,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/environments/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: EnvironmentV3Enveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: EnvironmentV3Request
         } & { form: EnvironmentV3Request }
         output: EnvironmentV3Enveloped
@@ -3423,7 +3553,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3432,7 +3562,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/extended-attributes/': {
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: ExtendedAttributesCreateBodyRequest
         } & { form: ExtendedAttributesCreateBodyRequest }
         output: ExtendedAttributesResponse
@@ -3443,15 +3573,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/extended-attributes/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: ExtendedAttributesResponse
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: ExtendedAttributesUpdateBodyRequest
         } & { form: ExtendedAttributesUpdateBodyRequest }
         output: ExtendedAttributesResponse
@@ -3459,7 +3589,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3468,15 +3598,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/integrations/lineage/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: ListLineageIntegrationResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: PostLineageIntegrationRequest
         } & { form: PostLineageIntegrationRequest }
         output: DetailLineageIntegrationResponse
@@ -3487,15 +3617,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/integrations/lineage/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: DetailLineageIntegrationResponse
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: PatchLineageIntegrationRequest
         } & { form: PatchLineageIntegrationRequest }
         output: DetailLineageIntegrationResponse
@@ -3503,7 +3633,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3512,8 +3642,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/integrations/lineage/:id/collections/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { collection_id?: string | undefined; include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { collection_id?: string; include_related?: string }
         }
         output: ListLineageIntegrationCollectionResponse
         outputFormat: 'json'
@@ -3524,8 +3654,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/projects/:project_id/integrations/lineage/:id/collections/:collection_id/': {
       $get: {
         input: {
-          param: { account_id: bigint; collection_id: string; id: bigint; project_id: bigint }
-        } & { query: { include_related?: string | undefined } }
+          param: { account_id: unknown; collection_id: string; id: unknown; project_id: unknown }
+        } & { query: { include_related?: string } }
         output: ListLineageIntegrationCollectionResponse
         outputFormat: 'json'
         status: 200
@@ -3534,7 +3664,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/integrations/lineage/:id/selections': {
       $post: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: PostLineageIntegrationWatchSelectionRequest
         } & { form: PostLineageIntegrationWatchSelectionRequest }
         output: GetLineageIntegrationWatchSelectionResponse
@@ -3545,7 +3675,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/managed-repositories/': {
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: CreateManagedRepositoryRequestRequest
         } & { form: CreateManagedRepositoryRequestRequest }
         output: RepositoryV3Enveloped
@@ -3556,8 +3686,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/managed-repositories/:repository_id/download/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint; repository_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; project_id: unknown; repository_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: {}
         outputFormat: string
@@ -3567,14 +3697,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/profiles/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           query: {
-            connection_id?: bigint | undefined
-            include_related?: string | undefined
-            key?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            profile_ids?: { [x: string]: unknown } | undefined
+            connection_id?: unknown
+            include_related?: string
+            key?: string
+            limit?: unknown
+            offset?: unknown
+            profile_ids?: any
           }
         }
         output: ProfileListResponse
@@ -3582,9 +3712,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
-          query: { limit?: number | undefined; offset?: number | undefined }
-        } & { json: ProfileCreateBodyRequest } & { form: ProfileCreateBodyRequest }
+        input: { param: { account_id: unknown; project_id: unknown } } & {
+          query: { limit?: unknown; offset?: unknown }
+        } & { json: CreateProfileBodyRequest } & { form: CreateProfileBodyRequest }
         output: ProfileDetailResponse
         outputFormat: 'json'
         status: 200
@@ -3593,23 +3723,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/profiles/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: ProfileDetailResponse
         outputFormat: 'json'
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          json: ProfileUpdateBodyRequest
-        } & { form: ProfileUpdateBodyRequest }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          json: UpdateProfileBodyRequest
+        } & { form: UpdateProfileBodyRequest }
         output: ProfileDetailResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3618,16 +3748,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/repositories/': {
       $get: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           query: {
-            include_related?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            project_id__in?: bigint[] | undefined
-            remote_url?: string | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
+            include_related?: string
+            limit?: unknown
+            offset?: unknown
+            order_by?: string
+            pk?: unknown
+            project_id__in?: unknown
+            remote_url?: string
+            state?: unknown
           }
         }
         output: RepositoryV3ListEnveloped
@@ -3635,7 +3765,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; project_id: unknown } } & {
           json: RepositoryV3Request
         } & { form: RepositoryV3Request }
         output: RepositoryV3Enveloped
@@ -3646,15 +3776,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/projects/:project_id/repositories/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: RepositoryV3Enveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } } & {
           json: RepositoryV3Request
         } & { form: RepositoryV3Request }
         output: RepositoryV3Enveloped
@@ -3662,7 +3792,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; project_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; project_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3671,15 +3801,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim-config/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: DetailSCIMConfigResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           json: CreateSCIMConfigurationRequestRequest
         } & { form: CreateSCIMConfigurationRequestRequest }
         output: DetailSCIMConfigResponse
@@ -3690,15 +3818,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim-config/tokens/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: ListSCIMTokenResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: CreateSCIMTokenRequestRequest } & {
+        input: { param: { account_id: unknown } } & { json: CreateSCIMTokenRequestRequest } & {
           form: CreateSCIMTokenRequestRequest
         }
         output: DetailCreateSCIMTokenResponse
@@ -3709,15 +3835,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim-config/tokens/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: DetailSCIMTokenResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint } }
+        input: { param: { account_id: unknown; id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3726,15 +3852,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/Groups': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: ListGroupSCIMResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: CreateOrReplaceGroupSCIMRequestRequest }
+        input: { param: { account_id: unknown } } & { json: CreateOrReplaceGroupSCIMRequestRequest }
         output: DetailGroupSCIMResponse
         outputFormat: 'json'
         status: 200
@@ -3743,15 +3867,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/Groups/:group_id': {
       $get: {
-        input: { param: { account_id: bigint; group_id: string } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; group_id: string } } & {
+          query: { include_related?: string }
         }
         output: DetailGroupSCIMResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { account_id: bigint; group_id: string } } & {
+        input: { param: { account_id: unknown; group_id: string } } & {
           json: CreateOrReplaceGroupSCIMRequestRequest
         }
         output: DetailGroupSCIMResponse
@@ -3759,7 +3883,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; group_id: string } } & {
+        input: { param: { account_id: unknown; group_id: string } } & {
           json: PatchGroupSCIMRequestRequest
         }
         output: DetailGroupSCIMResponse
@@ -3767,7 +3891,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; group_id: string } }
+        input: { param: { account_id: unknown; group_id: string } }
         output: {}
         outputFormat: string
         status: 204
@@ -3776,9 +3900,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/ResourceTypes': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: DetailSCIMListResponse
         outputFormat: 'json'
         status: 200
@@ -3787,8 +3909,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/ResourceTypes/:resource_type': {
       $get: {
-        input: { param: { account_id: bigint; resource_type: string } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; resource_type: string } } & {
+          query: { include_related?: string }
         }
         output: DetailSCIMResourceTypeResponse
         outputFormat: 'json'
@@ -3798,9 +3920,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/Schemas': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: DetailSCIMListResponse
         outputFormat: 'json'
         status: 200
@@ -3809,8 +3929,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/Schemas/:schema_uri': {
       $get: {
-        input: { param: { account_id: bigint; schema_uri: string } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; schema_uri: string } } & {
+          query: { include_related?: string }
         }
         output: DetailSCIMResourceTypeResponse
         outputFormat: 'json'
@@ -3820,9 +3940,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/ServiceProviderConfig': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: {}
         outputFormat: string
         status: 200
@@ -3831,15 +3949,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/Users': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
-        }
+        input: { param: { account_id: unknown } } & { query: { include_related?: string } }
         output: ListUserSCIMResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: CreateUserSCIMRequestRequest }
+        input: { param: { account_id: unknown } } & { json: CreateUserSCIMRequestRequest }
         output: DetailUserSCIMResponse
         outputFormat: 'json'
         status: 200
@@ -3848,15 +3964,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/scim/v2/Users/:user_id': {
       $get: {
-        input: { param: { account_id: bigint; user_id: string } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; user_id: string } } & {
+          query: { include_related?: string }
         }
         output: DetailUserSCIMResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { account_id: bigint; user_id: string } } & {
+        input: { param: { account_id: unknown; user_id: string } } & {
           json: ReplaceUserSCIMRequestRequest
         }
         output: DetailUserSCIMResponse
@@ -3864,7 +3980,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $patch: {
-        input: { param: { account_id: bigint; user_id: string } } & {
+        input: { param: { account_id: unknown; user_id: string } } & {
           json: UpdateUserSCIMRequestRequest
         }
         output: DetailUserSCIMResponse
@@ -3872,7 +3988,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; user_id: string } }
+        input: { param: { account_id: unknown; user_id: string } }
         output: {}
         outputFormat: string
         status: 204
@@ -3881,13 +3997,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/semantic-layer-credentials/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            include_related?: string | undefined
-            order_by?: string | undefined
-            pk?: bigint | undefined
-            project_id?: bigint | undefined
-            state?: number | 'active' | 'deleted' | 'all' | undefined
+            include_related?: string
+            order_by?: string
+            pk?: unknown
+            project_id?: unknown
+            state?: unknown
           }
         }
         output: SemanticLayerCredentialsListEnveloped
@@ -3898,17 +4014,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/service-tokens/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown } } & {
+          query: { include_related?: string; limit?: unknown; offset?: unknown }
         }
         output: ListServiceTokenResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint } } & { json: CreateServiceTokenRequestRequest } & {
-          form: CreateServiceTokenRequestRequest
-        }
+        input: { param: { account_id: unknown } } & {
+          query: { limit?: unknown; offset?: unknown }
+        } & { json: CreateServiceTokenRequestRequest } & { form: CreateServiceTokenRequestRequest }
         output: DetailCreateServiceTokenResponse
         outputFormat: 'json'
         status: 200
@@ -3917,15 +4033,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/service-tokens/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: DetailServiceTokenResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { account_id: bigint; id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown } } & {
           json: UpdateServiceTokenRequestRequest
         } & { form: UpdateServiceTokenRequestRequest }
         output: DetailServiceTokenResponse
@@ -3933,7 +4049,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint } }
+        input: { param: { account_id: unknown; id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -3942,8 +4058,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/service-tokens/:service_token_id/permissions/': {
       $get: {
-        input: { param: { account_id: bigint; service_token_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; service_token_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: ServiceTokenPermissionListEnveloped
         outputFormat: 'json'
@@ -3953,14 +4069,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/users/': {
       $get: {
-        input: { param: { account_id: bigint } } & {
+        input: { param: { account_id: unknown } } & {
           query: {
-            group_id?: bigint | undefined
-            include_related?: string | undefined
-            license_type?: 'analyst' | 'developer' | 'it' | 'read_only' | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-            omit_permissions?: '0' | '1' | undefined
+            group_id?: unknown
+            include_related?: string
+            license_type?: 'analyst' | 'developer' | 'it' | 'read_only'
+            limit?: unknown
+            offset?: unknown
+            omit_permissions?: '0' | '1'
             order_by?:
               | '-created_at'
               | '-date_joined'
@@ -3988,10 +4104,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'scim_managed'
               | 'updated_at'
               | 'username'
-              | undefined
-            pk?: bigint | undefined
-            pk__in?: string | undefined
-            search?: string | undefined
+            pk?: unknown
+            pk__in?: string
+            search?: string
           }
         }
         output: UserListEnveloped
@@ -4002,8 +4117,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/users/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown } } & {
+          query: { include_related?: string }
         }
         output: DetailAccountUserResponse
         outputFormat: 'json'
@@ -4013,15 +4128,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/users/:user_id/account-apikeys/': {
       $get: {
-        input: { param: { account_id: bigint; user_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; user_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: ServiceTokenListEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; user_id: bigint } } & {
+        input: { param: { account_id: unknown; user_id: unknown } } & {
           json: CreateAccountScopedPATBodyRequest
         } & { form: CreateAccountScopedPATBodyRequest }
         output: DetailCreateAccountScopedPATResponse
@@ -4032,15 +4147,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/users/:user_id/account-apikeys/:id/': {
       $get: {
-        input: { param: { account_id: bigint; id: bigint; user_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { account_id: unknown; id: unknown; user_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: AccountScopedPATResponseEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { account_id: bigint; id: bigint; user_id: bigint } } & {
+        input: { param: { account_id: unknown; id: unknown; user_id: unknown } } & {
           json: AccountScopedPATRotateRequestRequest
         } & { form: AccountScopedPATRotateRequestRequest }
         output: DetailCreateAccountScopedPATResponse
@@ -4048,7 +4163,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { account_id: bigint; id: bigint; user_id: bigint } }
+        input: { param: { account_id: unknown; id: unknown; user_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -4058,16 +4173,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/webhooks/event/:event_id': {
       $get:
         | {
-            input: { param: { account_id: bigint; event_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; event_id: string } } & {
+              query: { include_related?: string }
             }
             output: EventResponseEnvelope
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; event_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; event_id: string } } & {
+              query: { include_related?: string }
             }
             output: NotFound
             outputFormat: 'json'
@@ -4078,16 +4193,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/webhooks/event/:event_id/receipts': {
       $get:
         | {
-            input: { param: { account_id: bigint; event_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; event_id: string } } & {
+              query: { include_related?: string }
             }
             output: ListWebhooksReceiptsResponseEnvelope
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; event_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; event_id: string } } & {
+              query: { include_related?: string }
             }
             output: NotFound
             outputFormat: 'json'
@@ -4098,16 +4213,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/webhooks/receipt/:receipt_id': {
       $get:
         | {
-            input: { param: { account_id: bigint; receipt_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; receipt_id: string } } & {
+              query: { include_related?: string }
             }
             output: GetWebhooksReceiptResponseEnvelope
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; receipt_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; receipt_id: string } } & {
+              query: { include_related?: string }
             }
             output: NotFound
             outputFormat: 'json'
@@ -4118,16 +4233,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/webhooks/subscription/:subscription_id': {
       $get:
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: SubscriptionResponseEnvelope
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: NotFound
             outputFormat: 'json'
@@ -4135,7 +4250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
+            input: { param: { account_id: unknown; subscription_id: string } } & {
               json: SubscriptionRequest
             } & { form: SubscriptionRequest }
             output: UpdateSubscriptionResponseEnvelope
@@ -4143,7 +4258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
+            input: { param: { account_id: unknown; subscription_id: string } } & {
               json: SubscriptionRequest
             } & { form: SubscriptionRequest }
             output: NotFound
@@ -4152,13 +4267,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { account_id: bigint; subscription_id: string } }
+            input: { param: { account_id: unknown; subscription_id: string } }
             output: DeleteSubscriptionResponseEnvelope
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; subscription_id: string } }
+            input: { param: { account_id: unknown; subscription_id: string } }
             output: NotFound
             outputFormat: 'json'
             status: 404
@@ -4168,16 +4283,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/webhooks/subscription/:subscription_id/event/:event_id/receipt': {
       $get:
         | {
-            input: { param: { account_id: bigint; event_id: string; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; event_id: string; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: ListWebhooksReceiptsResponseEnvelope
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; event_id: string; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; event_id: string; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: NotFound
             outputFormat: 'json'
@@ -4188,16 +4303,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/webhooks/subscription/:subscription_id/events': {
       $get:
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: PaginatedWebhooksEvents
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: NotFound
             outputFormat: 'json'
@@ -4208,16 +4323,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/accounts/:account_id/webhooks/subscription/:subscription_id/test': {
       $get:
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: TestSubscriptionResponseEnvelope
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: bigint; subscription_id: string } } & {
-              query: { include_related?: string | undefined }
+            input: { param: { account_id: unknown; subscription_id: string } } & {
+              query: { include_related?: string }
             }
             output: NotFound
             outputFormat: 'json'
@@ -4227,12 +4342,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/accounts/:account_id/webhooks/subscriptions': {
       $get: {
-        input: { param: { account_id: bigint } } & {
-          query: {
-            include_related?: string | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-          }
+        input: { param: { account_id: unknown } } & {
+          query: { include_related?: string; limit?: unknown; offset?: unknown }
         }
         output: PaginatedWebhooksSubscriptions
         outputFormat: 'json'
@@ -4240,16 +4351,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $post:
         | {
-            input: { param: { account_id: bigint } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+            input: { param: { account_id: unknown } } & {
+              query: { limit?: unknown; offset?: unknown }
             } & { json: SubscriptionRequest } & { form: SubscriptionRequest }
             output: CreateSubscriptionResponseEnvelope
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { account_id: bigint } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+            input: { param: { account_id: unknown } } & {
+              query: { limit?: unknown; offset?: unknown }
             } & { json: SubscriptionRequest } & { form: SubscriptionRequest }
             output: NotFound
             outputFormat: 'json'
@@ -4277,7 +4388,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'synapse_v0'
               | 'teradata_v0'
               | 'trino_v0'
-            include_related?: string | undefined
+            include_related?: string
           }
         }
         output: AdapterSchemaResponseEnveloped
@@ -4288,13 +4399,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/users/:user_id/credentials/': {
       $get: {
-        input: { param: { user_id: bigint } } & { query: { include_related?: string | undefined } }
+        input: { param: { user_id: unknown } } & { query: { include_related?: string } }
         output: UserCredentialsListEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { user_id: bigint } } & { json: UserCredentialsRequest } & {
+        input: { param: { user_id: unknown } } & { json: UserCredentialsRequest } & {
           form: UserCredentialsRequest
         }
         output: UserCredentialsEnveloped
@@ -4305,15 +4416,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/users/:user_id/credentials/:id/': {
       $get: {
-        input: { param: { id: bigint; user_id: bigint } } & {
-          query: { include_related?: string | undefined }
+        input: { param: { id: unknown; user_id: unknown } } & {
+          query: { include_related?: string }
         }
         output: UserCredentialsListEnveloped
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { id: bigint; user_id: bigint } } & { json: UserCredentialsRequest } & {
+        input: { param: { id: unknown; user_id: unknown } } & { json: UserCredentialsRequest } & {
           form: UserCredentialsRequest
         }
         output: UserCredentialsEnveloped
@@ -4321,7 +4432,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { id: bigint; user_id: bigint } }
+        input: { param: { id: unknown; user_id: unknown } }
         output: {}
         outputFormat: string
         status: 204

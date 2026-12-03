@@ -1,0 +1,18 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-03",
+    "generated": true,
+    "config": "2880415695ed65bec646fb652d6993776c5b61b51e3b5683c06faeb97b776d60",
+    "sources": {
+      "https://raw.githubusercontent.com/Readarr/Readarr/develop/src/Readarr.Api.V1/openapi.json": {
+        "etag": "W/\"70dd0eec14957e7155741e16309b0457e62cfe2f4add0c9b5b991997404ecbba\"",
+        "sha256": "67816240e90b225d897fa713bd3f842f90d26d4c73cb522d8a8b59d32391cad8",
+        "canonical": "59bcff46cc5e00404c454422d44c716ee1bed1f0288566bd7f2edce532dcce06"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

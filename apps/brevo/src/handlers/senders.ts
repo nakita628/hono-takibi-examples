@@ -1,16 +1,16 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSendersDomainsDomainNameRoute,
-  deleteSendersSenderIdRoute,
-  getSendersDomainsDomainNameRoute,
-  getSendersDomainsRoute,
-  getSendersIpsRoute,
   getSendersRoute,
-  getSendersSenderIdIpsRoute,
-  postSendersDomainsRoute,
   postSendersRoute,
+  getSendersDomainsRoute,
+  postSendersDomainsRoute,
+  deleteSendersDomainsDomainNameRoute,
+  getSendersDomainsDomainNameRoute,
   putSendersDomainsDomainNameAuthenticateRoute,
+  getSendersIpsRoute,
+  deleteSendersSenderIdRoute,
   putSendersSenderIdRoute,
+  getSendersSenderIdIpsRoute,
   putSendersSenderIdValidateRoute,
 } from '../routes'
 

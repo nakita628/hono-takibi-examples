@@ -10446,6 +10446,19 @@ export async function getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesAr
   )
 }
 
+export async function getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessing(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['cloudforce-one'].v2['threat-signals'].articles[
+      ':article_id'
+    ].processing.$get(args, options),
+  )
+}
+
 export async function postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocess(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['reprocess']['$post']
@@ -11157,6 +11170,39 @@ export async function postAccountsAccountIdContainersRegistriesDomainCredentials
       args,
       options,
     ),
+  )
+}
+
+export async function getAccountsAccountIdContainersSnapshots(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].containers.snapshots.$get(args, options),
+  )
+}
+
+export async function getAccountsAccountIdContainersSnapshotsSnapshotId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$get(args, options),
+  )
+}
+
+export async function deleteAccountsAccountIdContainersSnapshotsSnapshotId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$delete(args, options),
   )
 }
 

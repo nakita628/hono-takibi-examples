@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getCIdShowJsonRoute, getCSlugIdJsonRoute } from '../routes'
+import type { getCSlugIdJsonRoute, getCIdShowJsonRoute } from '../routes'
 
 export const getCSlugIdJsonRouteHandler: RouteHandler<typeof getCSlugIdJsonRoute> = async (c) => {
   throw new Error('Not implemented')

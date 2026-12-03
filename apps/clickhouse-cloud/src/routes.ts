@@ -21,7 +21,7 @@ const ClickPipeScalingSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory.',
+          'DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory.',
         deprecated: true,
       }),
     replicaCpuMillicores: z
@@ -332,18 +332,13 @@ const ClickPipeObjectStorageSourceSchema = z
         example: 'events/2026-06-01/',
       }),
     authentication: z
-      .enum([
-        'IAM_ROLE',
-        'IAM_USER',
-        'CONNECTION_STRING',
-        'SERVICE_ACCOUNT',
-        'SERVICE_ACCOUNT_WORKLOAD_IDENTITY',
-      ])
+      .string()
       .nullable()
       .exactOptional()
       .openapi({
         description:
-          'Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication.',
+          "Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'.",
+        example: 'IAM_ROLE',
       }),
     iamRole: z
       .string()
@@ -779,7 +774,7 @@ const ClickPipePostgresSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS.',
+          'Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type.',
         example: 'IAM_ROLE',
       }),
     iamRole: z
@@ -1024,7 +1019,7 @@ const ClickPipeMySQLSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS.',
+          'Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user.',
         example: 'basic',
       }),
     iamRole: z
@@ -1552,7 +1547,10 @@ const ClickPipeDestinationTableEngineSchema = z
       .string()
       .nullable()
       .exactOptional()
-      .openapi({ description: 'Column name to use as version for ReplacingMergeTree engine.' }),
+      .openapi({
+        description:
+          'Column name to use as version for ReplacingMergeTree engine. Optional; without it, ClickHouse keeps the last inserted row for each sorting key. Required when the Kafka source uses tombstoneMode soft_delete.',
+      }),
     columnIds: z
       .array(z.string())
       .exactOptional()
@@ -1811,21 +1809,6 @@ type ClickPipeType = {
   settings?: z.infer<typeof ClickPipeSettingsSchema>
   createdAt?: string
   updatedAt?: string
-}
-
-type ScimSchemaAttributeType = {
-  name: string
-  type: string
-  subAttributes?: ScimSchemaAttributeType[]
-  multiValued: boolean
-  description: string
-  required: boolean
-  caseExact?: boolean
-  mutability: string
-  returned: string
-  uniqueness?: string
-  referenceTypes?: string[]
-  canonicalValues?: string[]
 }
 
 const ClickPipeKafkaSchemaRegistryCredentialsSchema = z
@@ -2161,18 +2144,13 @@ const ClickPipePostObjectStorageSourceSchema = z
         example: 'events/2026-06-01/',
       }),
     authentication: z
-      .enum([
-        'IAM_ROLE',
-        'IAM_USER',
-        'CONNECTION_STRING',
-        'SERVICE_ACCOUNT',
-        'SERVICE_ACCOUNT_WORKLOAD_IDENTITY',
-      ])
+      .string()
       .nullable()
       .exactOptional()
       .openapi({
         description:
-          'Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication.',
+          "Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'.",
+        example: 'IAM_ROLE',
       }),
     iamRole: z
       .string()
@@ -2509,7 +2487,7 @@ const ClickPipeMutatePostgresSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS.',
+          'Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type.',
         example: 'IAM_ROLE',
       }),
     iamRole: z
@@ -2584,7 +2562,7 @@ const ClickPipeMutateMySQLSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS.',
+          'Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user.',
         example: 'basic',
       }),
     iamRole: z
@@ -3044,18 +3022,13 @@ const ClickPipePatchObjectStorageSourceSchema = z
         example: 'events/2026-06-01/',
       }),
     authentication: z
-      .enum([
-        'IAM_ROLE',
-        'IAM_USER',
-        'CONNECTION_STRING',
-        'SERVICE_ACCOUNT',
-        'SERVICE_ACCOUNT_WORKLOAD_IDENTITY',
-      ])
+      .string()
       .nullable()
       .exactOptional()
       .openapi({
         description:
-          'Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication.',
+          "Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'.",
+        example: 'IAM_ROLE',
       }),
     iamRole: z
       .string()
@@ -3255,6 +3228,24 @@ const ClickPipePatchPostgresSourceSchema = z
         description: 'PostgreSQL database name to replicate from.',
         example: 'production_db',
       }),
+    authentication: z
+      .enum(['basic', 'IAM_ROLE', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'])
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Omit to leave it unchanged.',
+        example: 'IAM_ROLE',
+      }),
+    iamRole: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch.',
+        example: 'arn:aws:iam::123456789012:role/MyApplicationRole',
+      }),
     tlsHost: z
       .string()
       .nullable()
@@ -3305,6 +3296,14 @@ const ClickPipePatchPostgresSourceSchema = z
       .openapi({
         description:
           'Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal.',
+      }),
+    tableMappingsToResync: z
+      .array(ClickPipePostgresPipeTableMappingSchema)
+      .min(0)
+      .exactOptional()
+      .openapi({
+        description:
+          'New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request.',
       }),
   })
   .openapi({ required: [] })
@@ -3411,7 +3410,7 @@ const ClickPipePatchMySQLSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS.',
+          'Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlmysql pipe and no password or iamRole (the username defaults to the service account IAM user); switching to basic needs credentials with a password. Omit to leave it unchanged.',
         example: 'basic',
       }),
     iamRole: z
@@ -3420,7 +3419,7 @@ const ClickPipePatchMySQLSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          'IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only).',
+          'IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch.',
         example: 'arn:aws:iam::123456789012:role/MyApplicationRole',
       }),
     tlsHost: z
@@ -3485,6 +3484,14 @@ const ClickPipePatchMySQLSourceSchema = z
         description:
           'Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal.',
       }),
+    tableMappingsToResync: z
+      .array(ClickPipeMySQLPipeTableMappingSchema)
+      .min(0)
+      .exactOptional()
+      .openapi({
+        description:
+          'New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request.',
+      }),
   })
   .openapi({ required: ['host', 'port'] })
   .openapi('ClickPipePatchMySQLSource')
@@ -3543,6 +3550,112 @@ const ClickPipePatchMongoDBPipeRemoveTableMappingSchema = z
   })
   .openapi({ required: ['sourceDatabaseName', 'sourceCollection', 'targetTable'] })
   .openapi('ClickPipePatchMongoDBPipeRemoveTableMapping')
+
+const ClickPipeMongoDBResyncStructuredIngestionSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .openapi({
+        description:
+          'Replicate the collection into typed ClickHouse columns instead of a single JSON document column.',
+        example: true,
+      }),
+    dropUnexpectedValues: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          "When true, values that don't fit their column are reported with only the field name and reason, without the value.",
+        example: false,
+      }),
+    columns: z
+      .array(ClickPipeMongoDBPipeColumnSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Typed columns of the collection, taken as provided. Provide them or set reinferColumns. The _id document is always replicated and uses String type.',
+      }),
+    excludedColumns: z
+      .array(z.string())
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Names of columns, provided or inferred, to leave out of replication. Names that match no column are ignored. Column names must be unique within this list.',
+        example: ['internal_notes'],
+      }),
+    sortingKeys: z
+      .array(z.string())
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. When omitted, the sorting key is the _id document key.',
+        example: ['_id', 'created_at'],
+      }),
+    partitionByExpr: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.',
+        example: 'toYYYYMM(created_at)',
+      }),
+    reinferColumns: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Infer the columns of the collection again from a sample of the collection documents, instead of providing them. Cannot be set together with columns.',
+        example: false,
+      }),
+  })
+  .openapi({ required: ['enabled'] })
+  .openapi('ClickPipeMongoDBResyncStructuredIngestion')
+
+const ClickPipeMongoDBPipeResyncTableMappingSchema = z
+  .object({
+    sourceDatabaseName: z
+      .string()
+      .openapi({ description: 'MongoDB source database name.', example: 'mydb' }),
+    sourceCollection: z
+      .string()
+      .openapi({ description: 'MongoDB source collection name.', example: 'users' }),
+    targetTable: z
+      .string()
+      .openapi({
+        description:
+          'ClickHouse target table name. The table will be created automatically if it does not exist.',
+        example: 'mydb_users',
+      }),
+    tableEngine: z
+      .enum(['MergeTree', 'ReplacingMergeTree', 'Null'])
+      .exactOptional()
+      .openapi({
+        description:
+          'ClickHouse table engine: "ReplacingMergeTree" (handles updates/deletes), "MergeTree" (append-only), or "Null" (forward data to materialized views without storing it).',
+        example: 'ReplacingMergeTree',
+      }),
+    structuredIngestion: ClickPipeMongoDBResyncStructuredIngestionSchema.exactOptional(),
+    mongoConfig: ClickPipeMongoDBTableConfigSchema.exactOptional(),
+  })
+  .openapi({ required: ['sourceDatabaseName', 'sourceCollection', 'targetTable'] })
+  .openapi('ClickPipeMongoDBPipeResyncTableMapping')
 
 const ClickPipePatchMongoDBSourceSchema = z
   .object({
@@ -3611,6 +3724,14 @@ const ClickPipePatchMongoDBSourceSchema = z
       .openapi({
         description:
           'Collection mappings to remove from the pipe. Only sourceDatabaseName, sourceCollection, and targetTable are required for removal.',
+      }),
+    tableMappingsToResync: z
+      .array(ClickPipeMongoDBPipeResyncTableMappingSchema)
+      .min(0)
+      .exactOptional()
+      .openapi({
+        description:
+          'New mappings for collections already in the pipe. Each collection is copied again from the source with its new mapping, then replaces its current destination table. targetTable must stay the same. With structured ingestion enabled, provide its columns or set reinferColumns to infer them again. A collection cannot be resynced and added or removed in the same request.',
       }),
   })
   .openapi({ required: ['uri', 'readPreference'] })
@@ -4128,7 +4249,7 @@ const ServiceSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier",
+          "DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier",
         deprecated: true,
       }),
     minTotalMemoryGb: z
@@ -4139,7 +4260,7 @@ const ServiceSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 48,
         deprecated: true,
       }),
@@ -4151,7 +4272,7 @@ const ServiceSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 360,
         deprecated: true,
       }),
@@ -4243,7 +4364,10 @@ const ServiceSchema = z
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Service creation timestamp. ISO-8601.' }),
+      .openapi({
+        description: 'Service creation timestamp. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     encryptionKey: z
       .string()
       .exactOptional()
@@ -4649,7 +4773,7 @@ const ByocRestrictedFactsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'At least three distinct availability zones of the region. Omitted: the region default',
+          "At least three distinct availability zones of the region. Omitted: the zones of the cluster's private subnets, which the connector reads when installed",
       }),
     namespacePrefix: z
       .string()
@@ -4717,6 +4841,77 @@ const ByocRestrictedFactsSchema = z
   })
   .openapi('ByocRestrictedFacts')
 
+const ByocReportedRestrictedFactsSchema = z
+  .object({
+    clusterName: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Name of the EKS cluster the connector runs in' }),
+    platformNodeGroup: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Node group the platform components run on' }),
+    availabilityZones: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ description: 'Availability zones the cluster spans' }),
+    namespacePrefix: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Prefix of the namespace each service runs in. Absent when the data plane reports none, in which case services use `ns-`',
+      }),
+    executorRoleArn: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Direct image mode only: IAM role of the connector executor' }),
+    nodeRoleArns: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ description: 'Direct image mode only: IAM roles of the cluster nodes' }),
+    imageMode: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'How the connector pulls platform images: `direct` or `bundle`' }),
+    imageRegistry: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Bundle image mode only: OCI repository root holding the platform images',
+      }),
+    dataBucket: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'S3 bucket services store data in' }),
+    backupBucket: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'S3 bucket services store backups in' }),
+    storageRoleArn: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'IAM role services assume to reach the buckets' }),
+    scraperEndpoint: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Remote-write URL of the connector scraper' }),
+    enableMonitoring: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether the monitoring components are installed' }),
+    enableSnapshotController: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether the volume snapshot controller is installed' }),
+    enableAutoscaler: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether the ClickHouse autoscaler is installed' }),
+  })
+  .openapi({ required: [] })
+  .openapi('ByocReportedRestrictedFacts')
+
 const ByocConnectorComponentSchema = z
   .object({
     name: z
@@ -4734,7 +4929,10 @@ const ByocConnectorComponentSchema = z
     lastHeartbeatAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Last heartbeat of the component. ISO-8601' }),
+      .openapi({
+        description: 'Last heartbeat of the component. ISO-8601',
+        example: '2026-03-26T21:04:52Z',
+      }),
   })
   .openapi({ required: [] })
   .openapi('ByocConnectorComponent')
@@ -4747,6 +4945,7 @@ const ByocConnectorSchema = z
       .openapi({
         description:
           'Last heartbeat of the connector. ISO-8601. Absent until the connector first reports',
+        example: '2026-03-26T21:04:52Z',
       }),
     components: z
       .array(ByocConnectorComponentSchema)
@@ -4774,7 +4973,10 @@ const ByocInfrastructureEnrollmentTokenSchema = z
       }),
     expiresAt: z.iso
       .datetime({ offset: true })
-      .openapi({ description: 'When the token expires. ISO-8601' }),
+      .openapi({
+        description: 'When the token expires. ISO-8601',
+        example: '2026-03-27T20:51:16Z',
+      }),
   })
   .openapi({ required: ['token', 'expiresAt'] })
   .openapi('ByocInfrastructureEnrollmentToken')
@@ -4798,7 +5000,10 @@ const OrganizationSchema = z
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'The timestamp the organization was created. ISO-8601.' }),
+      .openapi({
+        description: 'The timestamp the organization was created. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     name: z.string().exactOptional().openapi({ description: 'Name of the organization.' }),
     privateEndpoints: z
       .array(OrganizationPrivateEndpointSchema)
@@ -4814,6 +5019,22 @@ const OrganizationSchema = z
       .openapi({
         description:
           'Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports.',
+      }),
+    isPciEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether PCI compliance is turned on for the organization. Creating a service with `complianceType` `pci` requires it, along with the Enterprise tier and a region that supports PCI.',
+      }),
+    hipaaContractStatus: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "Status of the organization's HIPAA business associate agreement. Current values: 'not_requested', 'in_progress', 'signed'. New values may be added over time. Creating a service with `complianceType` `hipaa` requires `signed`. Read-only.",
+        example: 'signed',
+        readOnly: true,
       }),
     capabilities: OrganizationCapabilitiesSchema.exactOptional(),
     knowledgeBasedAiSupportEnabled: z
@@ -4864,6 +5085,7 @@ const PrometheusDiscoveryLabelsSchema = z
       .exactOptional()
       .openapi({
         description: 'Value passed as the filtered_metrics query parameter on each scrape.',
+        example: 'true',
       }),
     clickhouse_org_id: z
       .uuid()
@@ -4975,18 +5197,22 @@ const ByocInfrastructureValidationCheckSchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Cloud permission or action the check simulated',
+        description:
+          'Cloud permission or action the check simulated. For restricted access, a stable check identifier such as restricted:image-mode',
         example: 'eks:CreateCluster',
       }),
     allowed: z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Whether the account allowed the simulated action' }),
+      .openapi({
+        description: 'Whether the account allowed the simulated action, or the check passed',
+      }),
     reason: z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Cloud-provider detail for a denied check, e.g. an IAM decision reason',
+        description:
+          'Detail for a denied or failed check, e.g. an IAM decision reason or what to fix in the restricted-access facts',
         example: 'implicitDeny',
       }),
     group: z
@@ -4994,7 +5220,7 @@ const ByocInfrastructureValidationCheckSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Free-form grouping of related checks, e.g. base or vpc-write. Groupings may change as validations evolve',
+          'Free-form grouping of related checks, e.g. base, vpc-write or restricted. Groupings may change as validations evolve',
       }),
   })
   .openapi({ required: [] })
@@ -5021,7 +5247,10 @@ const ByocInfrastructureValidationSchema = z
     checks: z
       .array(ByocInfrastructureValidationCheckSchema)
       .exactOptional()
-      .openapi({ description: 'Individual permission checks with their outcomes' }),
+      .openapi({
+        description:
+          'Individual checks with their outcomes: simulated permissions, or for restricted access the checks on the registration facts',
+      }),
   })
   .openapi({ required: [] })
   .openapi('ByocInfrastructureValidation')
@@ -5190,7 +5419,7 @@ const ByocInfrastructureDetailsSchema = z
           'Access model of the infrastructure: `standard` or `restricted`. With `restricted`, private link, load balancer and VPC fields are false or absent',
         example: 'standard',
       }),
-    restrictedFacts: ByocRestrictedFactsSchema.exactOptional(),
+    restrictedFacts: ByocReportedRestrictedFactsSchema.exactOptional(),
     connector: ByocConnectorSchema.exactOptional(),
   })
   .openapi({ required: [] })
@@ -5211,7 +5440,10 @@ const ByocInfrastructureProgressStageSchema: z.ZodType<ByocInfrastructureProgres
         updatedAt: z.iso
           .datetime({ offset: true })
           .exactOptional()
-          .openapi({ description: 'Timestamp the stage status last changed. ISO-8601' }),
+          .openapi({
+            description: 'Timestamp the stage status last changed. ISO-8601',
+            example: '2026-03-26T21:04:52Z',
+          }),
         message: z
           .string()
           .exactOptional()
@@ -5243,7 +5475,10 @@ const ByocInfrastructureProgressSchema = z
     updatedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Timestamp the overall status last changed. ISO-8601' }),
+      .openapi({
+        description: 'Timestamp the overall status last changed. ISO-8601',
+        example: '2026-03-26T21:04:52Z',
+      }),
     stages: z
       .array(ByocInfrastructureProgressStageSchema)
       .exactOptional()
@@ -5327,11 +5562,17 @@ const RBACRoleSchema = z
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Timestamp when the role was created. ISO-8601.' }),
+      .openapi({
+        description: 'Timestamp when the role was created. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     updatedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Timestamp when the role was last updated. ISO-8601.' }),
+      .openapi({
+        description: 'Timestamp when the role was last updated. ISO-8601.',
+        example: '2026-03-26T21:04:52Z',
+      }),
   })
   .openapi({ required: [] })
   .openapi('RBACRole')
@@ -5403,7 +5644,7 @@ const UsageCostMetricsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Cost of backup in ClickHouse Credits (CHCs). Applies to dataWarehouse entities.',
+          'Cost of backup in ClickHouse Credits (CHCs). Applies to dataWarehouse entities and Postgres service entities.',
       }),
     computeCHC: z
       .number()
@@ -5482,7 +5723,10 @@ const UsageCostRecordSchema = z
     date: z.iso
       .date()
       .exactOptional()
-      .openapi({ description: 'Date of the usage. ISO-8601 date, based on the UTC timezone.' }),
+      .openapi({
+        description: 'Date of the usage. ISO-8601 date, based on the UTC timezone.',
+        example: '2024-12-19',
+      }),
     entityType: z
       .enum(['datawarehouse', 'service', 'clickpipe'])
       .exactOptional()
@@ -5918,11 +6162,17 @@ const ClickPipeSchema: z.ZodType<ClickPipeType> = z
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Creation timestamp of the ClickPipe in ISO 8601 format.' }),
+      .openapi({
+        description: 'Creation timestamp of the ClickPipe in ISO 8601 format.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     updatedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Last update timestamp of the ClickPipe in ISO 8601 format.' }),
+      .openapi({
+        description: 'Last update timestamp of the ClickPipe in ISO 8601 format.',
+        example: '2026-03-26T21:04:52Z',
+      }),
   })
   .openapi({ required: [] })
   .openapi('ClickPipe')
@@ -6017,13 +6267,16 @@ const ActivitySchema = z
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Timestamp of the activity. ISO-8601.' }),
+      .openapi({
+        description: 'Timestamp of the activity. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     type: z
       .string()
       .exactOptional()
       .openapi({
         description:
-          "Type of the activity. One of 'create_organization', 'delete_organization', 'organization_update_name', 'transfer_service_in', 'transfer_service_out', 'save_payment_method', 'marketplace_subscription', 'migrate_marketplace_billing_details_in', 'migrate_marketplace_billing_details_out', 'organization_update_tier', 'organization_invite_create', 'organization_invite_delete', 'organization_member_join', 'organization_member_add', 'organization_member_leave', 'organization_member_delete', 'organization_member_update_role', 'organization_member_update_roles', 'organization_member_update_mfa_method', 'organization_saml_connection_create', 'organization_saml_connection_update', 'user_login', 'user_login_failed', 'user_logout', 'key_create', 'key_delete', 'openapi_key_update', 'service_create', 'service_start', 'service_stop', 'service_awaken', 'service_idle', 'service_running', 'service_partially_running', 'service_delete', 'service_update_name', 'service_update_ip_access_list', 'service_update_autoscaling_memory', 'service_update_autoscaling_idling', 'service_update_password', 'service_update_autoscaling_replicas', 'service_update_max_allowable_replicas', 'service_update_backup_configuration', 'service_restore_backup', 'service_update_release_channel', 'service_update_gpt_usage_consent', 'service_update_private_endpoints', 'service_import_to_organization', 'service_export_from_organization', 'service_maintenance_start', 'service_maintenance_end', 'service_update_core_dump', 'service_update_deletion_protection', 'service_update_autoscaling_schedule', 'service_update_query_endpoints', 'service_update_direct_connection', 'service_update_sql_console_jwt_auth', 'service_update_snapshot_configuration', 'service_update_collector_ip_access_list', 'service_update_mysql_interface', 'service_update_upgrade_window', 'service_delete_upgrade_window', 'service_trigger_failover', 'service_trigger_recovery', 'service_mcp_enabled', 'service_mcp_disabled', 'service_upgrade', 'service_scaled_down_for_tier_change', 'service_encryption_key_check_failed', 'service_encryption_key_rotation_failed', 'service_encryption_key_rotated', 'service_stop_encryption_key_inaccessible', 'service_restart_encryption_key_rotation', 'backup_delete', 'backup_bucket_create', 'backup_bucket_update', 'backup_bucket_delete', 'backup_bucket_archive', 'warehouse_update_name', 'warehouse_update_release_channel', 'role_create', 'role_update', 'role_delete', 'role_resources_delete', 'organization_member_remove_roles', 'scim_user_profile_update', 'scim_group_create', 'scim_group_update', 'scim_group_delete', 'organization_saml_connection_delete', 'organization_update_saml_query_ownership_migration', 'organization_approved_domain_verify', 'organization_approved_domain_update', 'organization_approved_domain_delete', 'organization_approved_domain_auto_join', 'organization_approved_domain_auto_invite', 'datadog_integration_create', 'datadog_integration_delete', 'organization_update_spend_alert', 'organization_update_core_dumps', 'organization_update_ai_support', 'organization_update_ai_data_sharing', 'organization_update_private_endpoints', 'organization_update_pci_compliance', 'organization_update_hipaa_status', 'organization_security_contact_add', 'organization_security_contact_remove', 'organization_security_contact_replace', 'organization_update_public_preview', 'byoc_infrastructure_update_customer_authorized_access', 'transfer_credits_in', 'transfer_credits_out', 'promo_code_claim', 'schema_advisor_seed', 'schema_advisor_generate_plan', 'schema_advisor_approve_plan', 'schema_advisor_start_deployment', 'schema_advisor_start_benchmark', 'schema_advisor_run_benchmark', 'schema_advisor_start_promotion', 'schema_advisor_exchange_tables', 'schema_advisor_drop_sandbox', 'udf_create', 'udf_update', 'udf_delete', 'udf_version_create', 'udf_version_delete', 'udf_attach', 'udf_detach', 'udf_update_services', 'udf_redeploy', 'udf_rebuild', 'postgres_action'. New values may be added; treat unknown values as valid.",
+          "Type of the activity. One of 'create_organization', 'delete_organization', 'organization_update_name', 'transfer_service_in', 'transfer_service_out', 'save_payment_method', 'marketplace_subscription', 'migrate_marketplace_billing_details_in', 'migrate_marketplace_billing_details_out', 'organization_update_tier', 'organization_invite_create', 'organization_invite_delete', 'organization_member_join', 'organization_member_add', 'organization_member_leave', 'organization_member_delete', 'organization_member_update_role', 'organization_member_update_roles', 'organization_member_update_mfa_method', 'organization_saml_connection_create', 'organization_saml_connection_update', 'user_login', 'user_login_failed', 'user_logout', 'key_create', 'key_delete', 'openapi_key_update', 'service_create', 'service_start', 'service_stop', 'service_awaken', 'service_idle', 'service_running', 'service_partially_running', 'service_delete', 'service_update_name', 'service_update_ip_access_list', 'service_update_autoscaling_memory', 'service_update_autoscaling_idling', 'service_update_password', 'service_update_autoscaling_replicas', 'service_update_max_allowable_replicas', 'service_update_backup_configuration', 'service_restore_backup', 'service_update_release_channel', 'service_update_gpt_usage_consent', 'service_update_private_endpoints', 'service_import_to_organization', 'service_export_from_organization', 'service_maintenance_start', 'service_maintenance_end', 'service_update_core_dump', 'service_update_deletion_protection', 'service_update_autoscaling_schedule', 'service_update_query_endpoints', 'service_update_direct_connection', 'service_update_sql_console_jwt_auth', 'service_update_snapshot_configuration', 'service_update_collector_ip_access_list', 'service_update_mysql_interface', 'service_update_upgrade_window', 'service_delete_upgrade_window', 'service_trigger_failover', 'service_trigger_recovery', 'service_mcp_enabled', 'service_mcp_disabled', 'service_upgrade', 'service_scaled_down_for_tier_change', 'service_encryption_key_check_failed', 'service_encryption_key_rotation_failed', 'service_encryption_key_rotated', 'service_stop_encryption_key_inaccessible', 'service_restart_encryption_key_rotation', 'backup_delete', 'backup_bucket_create', 'backup_bucket_update', 'backup_bucket_delete', 'backup_bucket_archive', 'warehouse_update_name', 'warehouse_update_release_channel', 'role_create', 'role_update', 'role_delete', 'role_resources_delete', 'organization_member_remove_roles', 'scim_user_profile_update', 'scim_group_create', 'scim_group_update', 'scim_group_delete', 'organization_saml_connection_delete', 'organization_update_saml_query_ownership_migration', 'organization_approved_domain_verify', 'organization_approved_domain_update', 'organization_approved_domain_delete', 'organization_approved_domain_auto_join', 'organization_approved_domain_auto_invite', 'datadog_integration_create', 'datadog_integration_delete', 'organization_update_spend_alert', 'organization_update_core_dumps', 'organization_update_ai_support', 'organization_update_ai_data_sharing', 'organization_update_private_endpoints', 'organization_update_pci_compliance', 'organization_update_hipaa_status', 'organization_security_contact_add', 'organization_security_contact_remove', 'organization_security_contact_replace', 'organization_update_public_preview', 'byoc_infrastructure_update_customer_authorized_access', 'transfer_credits_in', 'transfer_credits_out', 'promo_code_claim', 'schema_advisor_seed', 'schema_advisor_generate_plan', 'schema_advisor_approve_plan', 'schema_advisor_start_deployment', 'schema_advisor_start_benchmark', 'schema_advisor_run_benchmark', 'schema_advisor_start_promotion', 'schema_advisor_exchange_tables', 'schema_advisor_drop_sandbox', 'udf_create', 'udf_update', 'udf_delete', 'udf_version_create', 'udf_version_delete', 'udf_attach', 'udf_detach', 'udf_update_services', 'udf_redeploy', 'udf_rebuild', 'claude_billing_link', 'claude_billing_unlink', 'postgres_action'. New values may be added; treat unknown values as valid.",
         example: 'service_create',
       }),
     actorType: z
@@ -6190,14 +6443,6 @@ const AzureBackupBucketPropertiesSchema = z
   .openapi({ required: [] })
   .openapi('AzureBackupBucketProperties')
 
-const BackupBucketPropertiesSchema = z
-  .xor([
-    AwsBackupBucketPropertiesSchema,
-    GcpBackupBucketPropertiesSchema,
-    AzureBackupBucketPropertiesSchema,
-  ])
-  .openapi('BackupBucketProperties')
-
 const AwsBackupBucketPostRequestV1Schema = z
   .object({
     bucketProvider: z.literal('AWS').exactOptional().openapi({ description: 'Bucket provider' }),
@@ -6335,12 +6580,16 @@ const BackupSchema = z
     startedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Backup start timestamp. ISO-8601.' }),
+      .openapi({
+        description: 'Backup start timestamp. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     finishedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
       .openapi({
         description: 'Backup finish timestamp. ISO-8601. Available only for finished backups',
+        example: '2026-03-26T21:04:52Z',
       }),
     sizeInBytes: z
       .number()
@@ -6390,12 +6639,16 @@ const SnapshotSchema = z
     startedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Snapshot start timestamp. ISO-8601.' }),
+      .openapi({
+        description: 'Snapshot start timestamp. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     finishedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
       .openapi({
         description: 'Snapshot finish timestamp. ISO-8601. Available only for finished snapshots',
+        example: '2026-03-26T21:04:52Z',
       }),
     sizeInBytes: z
       .number()
@@ -8481,6 +8734,251 @@ const ClickStackUpdateAlertRequestSchema = z
   })
   .openapi({ required: ['threshold', 'interval', 'thresholdType'] })
   .openapi('ClickStackUpdateAlertRequest')
+
+const ClickStackAppManifestQuerySchema = z
+  .object({
+    title: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: "The call's `title` option, when it is a string literal",
+        example: 'Error rate over time',
+      }),
+    line: z
+      .int()
+      .exactOptional()
+      .openapi({ description: 'Line of the call in the code', example: 12 }),
+    query: z
+      .string()
+      .openapi({
+        description: 'The SQL as written; `${...}` marks parts built at run time',
+        example: "SELECT count() FROM otel_logs WHERE SeverityText = 'error'",
+      }),
+    unresolved: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "Set when the SQL argument isn't a literal or a constant in the file, so `query` is only the expression's source text. Allowed values: true.",
+      }),
+    sourceId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Id of the source it runs against, or `${expression}` when not a literal',
+        example: '507f1f77bcf86cd799439012',
+      }),
+    connectionId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Id of the connection it runs against, when not using a source',
+        example: '507f1f77bcf86cd799439013',
+      }),
+  })
+  .openapi({ required: ['query'] })
+  .openapi('ClickStackAppManifestQuery')
+
+const ClickStackAppManifestSchema = z
+  .object({
+    purpose: z
+      .string()
+      .openapi({
+        description: "Same as the app's `purpose`",
+        example: 'Shows checkout errors for on-call engineers.',
+      }),
+    requests: z
+      .array(z.string())
+      .openapi({
+        description:
+          'What users asked for in the app builder, oldest first. Empty for versions saved through this API.',
+      }),
+    queries: z
+      .array(ClickStackAppManifestQuerySchema)
+      .openapi({ description: 'The queries the code runs' }),
+    runtimeVersion: z
+      .int()
+      .openapi({ description: 'App runtime version the version was built for' }),
+    builtAt: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'When the version was built', example: '2026-06-15T10:30:00.000Z' }),
+  })
+  .openapi({ required: ['purpose', 'requests', 'queries', 'runtimeVersion', 'builtAt'] })
+  .openapi('ClickStackAppManifest')
+
+const ClickStackAppInputSchema = z
+  .object({
+    name: z
+      .string()
+      .openapi({
+        description: 'App name. Must not be blank or start or end with whitespace.',
+        example: 'Checkout health',
+      }),
+    isShared: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it.",
+      }),
+    code: z
+      .string()
+      .openapi({
+        description:
+          "The app's TSX source. It must default-export a React component and import only modules the app runtime provides.",
+        example: 'export default function App() { return <div>Hello</div>; }',
+      }),
+    purpose: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder.",
+        example: 'Shows checkout errors for on-call engineers.',
+      }),
+  })
+  .openapi({ required: ['name', 'code'] })
+  .openapi('ClickStackAppInput')
+
+const ClickStackAppUpdateInputSchema = z
+  .object({
+    name: z
+      .string()
+      .openapi({
+        description: 'App name. Must not be blank or start or end with whitespace.',
+        example: 'Checkout health',
+      }),
+    isShared: z
+      .boolean()
+      .openapi({
+        description:
+          "Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it.",
+      }),
+    code: z
+      .string()
+      .openapi({
+        description:
+          "The app's TSX source. It must default-export a React component and import only modules the app runtime provides.",
+        example: 'export default function App() { return <div>Hello</div>; }',
+      }),
+    purpose: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder.",
+        example: 'Shows checkout errors for on-call engineers.',
+      }),
+  })
+  .openapi({ required: ['name', 'isShared', 'code'] })
+  .openapi('ClickStackAppUpdateInput')
+
+const ClickStackAppListItemSchema = z
+  .object({
+    id: z.string().openapi({ description: 'App ID', example: '507f1f77bcf86cd799439011' }),
+    name: z.string().openapi({ description: 'App name', example: 'Checkout health' }),
+    isShared: z
+      .boolean()
+      .openapi({ description: 'Whether the whole team can see and edit the app' }),
+    versionId: z
+      .string()
+      .nullable()
+      .openapi({
+        description: 'Id of the current version. Changes whenever code or purpose changes.',
+        example: '507f1f77bcf86cd799439014',
+      }),
+    createdAt: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Creation timestamp', example: '2026-01-01T00:00:00.000Z' }),
+    updatedAt: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Last update timestamp', example: '2026-06-15T10:30:00.000Z' }),
+  })
+  .openapi({ required: ['id', 'name', 'isShared', 'versionId', 'createdAt', 'updatedAt'] })
+  .openapi('ClickStackAppListItem')
+
+const ClickStackAppSchema = z
+  .object({
+    id: z.string().openapi({ description: 'App ID', example: '507f1f77bcf86cd799439011' }),
+    name: z.string().openapi({ description: 'App name', example: 'Checkout health' }),
+    isShared: z
+      .boolean()
+      .openapi({ description: 'Whether the whole team can see and edit the app' }),
+    versionId: z
+      .string()
+      .nullable()
+      .openapi({
+        description: 'Id of the current version. Changes whenever code or purpose changes.',
+        example: '507f1f77bcf86cd799439014',
+      }),
+    createdAt: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Creation timestamp', example: '2026-01-01T00:00:00.000Z' }),
+    updatedAt: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Last update timestamp', example: '2026-06-15T10:30:00.000Z' }),
+    code: z
+      .string()
+      .nullable()
+      .openapi({
+        description: "The current version's TSX source. Null if the app has no version yet.",
+      }),
+    purpose: z
+      .string()
+      .nullable()
+      .openapi({
+        description: "The current version's purpose. Null if the app has no version yet.",
+      }),
+    manifest: z.xor([ClickStackAppManifestSchema, z.null().nullable()]),
+    canChangeIsShared: z
+      .boolean()
+      .openapi({
+        description:
+          "Whether the caller may change `isShared`: true only for the app's creator. An Update App that changes `isShared` when this is false is rejected with 403.",
+      }),
+  })
+  .openapi({
+    required: [
+      'id',
+      'name',
+      'isShared',
+      'versionId',
+      'createdAt',
+      'updatedAt',
+      'code',
+      'purpose',
+      'manifest',
+      'canChangeIsShared',
+    ],
+  })
+  .openapi('ClickStackApp')
+
+const ClickStackAppValidateResponseErrorsItemSchema = z
+  .object({
+    path: z
+      .string()
+      .openapi({ description: 'Dot-separated field path, or empty string for top-level errors.' }),
+    message: z
+      .string()
+      .openapi({ description: 'Human-readable description of the validation error.' }),
+  })
+  .openapi({ required: ['path', 'message'] })
+  .openapi('ClickStackAppValidateResponseErrorsItem')
+
+const ClickStackAppValidateResponseSchema = z
+  .object({
+    valid: z
+      .boolean()
+      .openapi({
+        description: 'True when the body passes all validation rules and the code compiles.',
+      }),
+    errors: z
+      .array(ClickStackAppValidateResponseErrorsItemSchema)
+      .openapi({ description: 'Validation errors. Empty when valid is true.' }),
+    normalized: z.xor([ClickStackAppInputSchema, z.null().nullable()]),
+  })
+  .openapi({ required: ['valid', 'errors', 'normalized'] })
+  .openapi('ClickStackAppValidateResponse')
 
 const ClickStackSqlSavedFilterValueSchema = z
   .object({
@@ -12491,7 +12989,10 @@ const MemberSchema = z
     email: z
       .email()
       .exactOptional()
-      .openapi({ description: 'Email of the member as set in personal user profile.' }),
+      .openapi({
+        description: 'Email of the member as set in personal user profile.',
+        example: 'jane.doe@example.com',
+      }),
     role: z
       .enum(['admin', 'developer'])
       .exactOptional()
@@ -12503,7 +13004,10 @@ const MemberSchema = z
     joinedAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Timestamp the member joined the organization. ISO-8601.' }),
+      .openapi({
+        description: 'Timestamp the member joined the organization. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     assignedRoles: z
       .array(AssignedRoleSchema)
       .exactOptional()
@@ -12529,15 +13033,22 @@ const InvitationSchema = z
       .openapi({
         description:
           'Email of the invited user. Only a user with this email can join using the invitation. The email is stored in a lowercase form.',
+        example: 'jane.doe@example.com',
       }),
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Invitation creation timestamp. ISO-8601.' }),
+      .openapi({
+        description: 'Invitation creation timestamp. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     expireAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Timestamp the invitation expires. ISO-8601.' }),
+      .openapi({
+        description: 'Timestamp the invitation expires. ISO-8601.',
+        example: '2026-04-02T20:51:16Z',
+      }),
     assignedRoles: z
       .array(AssignedRoleSchema)
       .exactOptional()
@@ -12548,1130 +13059,6 @@ const InvitationSchema = z
   })
   .openapi({ required: [] })
   .openapi('Invitation')
-
-const LicenseSchema = z
-  .object({
-    id: z.uuid().exactOptional().openapi({ description: 'Unique license ID.' }),
-    name: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'User-provided name for the license.' }),
-    expiration: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({
-        description:
-          "Expiration timestamp, inherited from the organization's licensing terms. Absent when the organization has no licensing terms configured. ISO-8601.",
-      }),
-    memory: z.string().exactOptional().openapi({ description: 'Memory reserved for license.' }),
-    environmentFingerprint: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Environment fingerprint generated by private infrastructure.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('License')
-
-const ScimEnterpriseManagerSchema = z
-  .object({
-    value: z
-      .string()
-      .exactOptional()
-      .openapi({ description: "The id of the SCIM resource representing the user's manager." }),
-    displayName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: "The displayName of the user's manager." }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimEnterpriseManager')
-
-const ScimEnterpriseUserSchema = z
-  .object({
-    employeeNumber: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Numeric or alphanumeric identifier assigned to a person, typically based on order of hire or association with an organization.',
-      }),
-    costCenter: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Identifies the name of a cost center.' }),
-    organization: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Identifies the name of an organization.' }),
-    division: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Identifies the name of a division.' }),
-    department: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Identifies the name of a department.' }),
-    manager: ScimEnterpriseManagerSchema.exactOptional(),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimEnterpriseUser')
-
-const ScimUserNameSchema = z
-  .object({
-    formatted: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The full name, including all middle names, titles, and suffixes.' }),
-    familyName: z.string().exactOptional().openapi({ description: 'The family name of the User.' }),
-    givenName: z.string().exactOptional().openapi({ description: 'The given name of the User.' }),
-    middleName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The middle name(s) of the User.' }),
-    honorificPrefix: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The honorific prefix(es) of the User, or title in some cultures.' }),
-    honorificSuffix: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The honorific suffix(es) of the User.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserName')
-
-const ScimUserEmailSchema = z
-  .object({
-    value: z.email().openapi({ description: 'Email address value.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Type of email (e.g., "work", "home").' }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the primary email address.' }),
-  })
-  .openapi({ required: ['value'] })
-  .openapi('ScimUserEmail')
-
-const ScimUserMetaSchema = z
-  .object({
-    resourceType: z
-      .string()
-      .openapi({ description: 'The name of the resource type of the resource.' }),
-    created: z.iso
-      .datetime({ offset: true })
-      .openapi({ description: 'The DateTime the Resource was added to the Service Provider.' }),
-    lastModified: z.iso
-      .datetime({ offset: true })
-      .openapi({
-        description: 'The most recent DateTime the details of this Resource were updated.',
-      }),
-    location: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The URI of the resource being returned.' }),
-  })
-  .openapi({ required: ['resourceType', 'created', 'lastModified'] })
-  .openapi('ScimUserMeta')
-
-const ScimUserGroupSchema = z
-  .object({
-    value: z.string().exactOptional().openapi({ description: 'The identifier of the group.' }),
-    display: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'A human-readable name for the group.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'A label indicating the attribute\'s function (e.g., "direct" or "indirect").',
-      }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserGroup')
-
-const ScimUserRoleSchema = z
-  .object({
-    value: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The value of a role; a string or label representing a collection of entitlements. No canonical types.',
-      }),
-    display: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'A human-readable name, primarily used for display purposes.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({ description: "A label indicating the attribute's function." }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the primary or preferred role.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserRole')
-
-const ScimUserEntitlementSchema = z
-  .object({
-    value: z.string().exactOptional().openapi({ description: 'The value of an entitlement.' }),
-    display: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'A human-readable name for the entitlement.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({ description: "A label indicating the attribute's function." }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the primary entitlement.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserEntitlement')
-
-const ScimUserPhoneNumberSchema = z
-  .object({
-    value: z.string().exactOptional().openapi({ description: 'Phone number value.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Type of phone number (e.g., "work", "home", "mobile").' }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the preferred phone number.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserPhoneNumber')
-
-const ScimUserImSchema = z
-  .object({
-    value: z.string().exactOptional().openapi({ description: 'Instant messaging address.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Type of IM address (e.g., "aim", "gtalk", "icq", "xmpp", "msn", "skype", "qq").',
-      }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the preferred IM address.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserIm')
-
-const ScimUserPhotoSchema = z
-  .object({
-    value: z.string().exactOptional().openapi({ description: 'URL of a photo of the User.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Type of photo (e.g., "photo", "thumbnail").' }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the preferred photo.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserPhoto')
-
-const ScimUserAddressSchema = z
-  .object({
-    formatted: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'The full mailing address, formatted for display or use with a mailing label.',
-      }),
-    streetAddress: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The full street address component.' }),
-    locality: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The city or locality component.' }),
-    region: z.string().exactOptional().openapi({ description: 'The state or region component.' }),
-    postalCode: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The zip code or postal code component.' }),
-    country: z.string().exactOptional().openapi({ description: 'The country name component.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Type of address (e.g., "work", "home", "other").' }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the preferred mailing address.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimUserAddress')
-
-const ScimX509CertificateSchema = z
-  .object({
-    value: z.string().exactOptional().openapi({ description: 'The value of a X.509 certificate.' }),
-  })
-  .openapi({ required: [] })
-  .openapi('ScimX509Certificate')
-
-const ScimUserSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({
-        description:
-          'SCIM schemas URIs. Should include "urn:ietf:params:scim:schemas:core:2.0:User".',
-        example: ['urn:ietf:params:scim:schemas:core:2.0:User'],
-      }),
-    id: z
-      .string()
-      .openapi({
-        description: 'Unique identifier for the SCIM resource. Returned by the server.',
-        example: 'samlp|b7a3c2d1-4e5f-6a7b-8c9d-0e1f2a3b4c5d|user@example.com',
-      }),
-    externalId: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'A String that is an identifier for the resource as defined by the provisioning client.',
-        example: 'ext-user-001',
-      }),
-    userName: z
-      .string()
-      .openapi({
-        description:
-          'Unique identifier for the User, typically used by the user to directly authenticate to the service provider.',
-        example: 'user@example.com',
-      }),
-    name: ScimUserNameSchema,
-    displayName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The name of the User, suitable for display to end-users.' }),
-    nickName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The casual way to address the user in real life.' }),
-    profileUrl: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "A fully qualified URL pointing to a page representing the User's online profile.",
-      }),
-    title: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The User\'s title, such as "Vice President".' }),
-    userType: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Identifies the relationship between the organization and the user.',
-      }),
-    preferredLanguage: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Indicates the User\'s preferred written or spoken language (e.g., "en-US").',
-      }),
-    locale: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Used to indicate the User\'s default location for localizing items such as currency, date time format, or numerical representations (e.g., "en-US").',
-      }),
-    timezone: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The User\'s time zone in the "Olson" time zone database format (e.g., "America/Los_Angeles").',
-      }),
-    active: z
-      .boolean()
-      .openapi({ description: "A Boolean value indicating the User's administrative status." }),
-    emails: z.array(ScimUserEmailSchema).openapi({ description: 'Email addresses for the user.' }),
-    phoneNumbers: z
-      .array(ScimUserPhoneNumberSchema)
-      .exactOptional()
-      .openapi({ description: 'Phone numbers for the User.' }),
-    ims: z
-      .array(ScimUserImSchema)
-      .exactOptional()
-      .openapi({ description: 'Instant messaging addresses for the User.' }),
-    photos: z
-      .array(ScimUserPhotoSchema)
-      .exactOptional()
-      .openapi({ description: 'URLs of photos of the User.' }),
-    addresses: z
-      .array(ScimUserAddressSchema)
-      .exactOptional()
-      .openapi({ description: 'Physical mailing addresses for the User.' }),
-    groups: z
-      .array(ScimUserGroupSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'A list of groups to which the user belongs, either through direct membership, through nested groups, or dynamically calculated.',
-      }),
-    entitlements: z
-      .array(ScimUserEntitlementSchema)
-      .exactOptional()
-      .openapi({
-        description: 'A list of entitlements for the user that represent a thing the user has.',
-      }),
-    roles: z
-      .array(ScimUserRoleSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'A list of roles for the user that collectively represent who the user is, e.g. "Student", "Faculty". No vocabulary or syntax is specified; role value is a string or label representing a collection of entitlements. RFC 7643.',
-      }),
-    x509Certificates: z
-      .array(ScimX509CertificateSchema)
-      .exactOptional()
-      .openapi({ description: 'A list of certificates issued to the User.' }),
-    'urn:ietf:params:scim:schemas:extension:enterprise:2.0:User':
-      ScimEnterpriseUserSchema.exactOptional(),
-    meta: ScimUserMetaSchema,
-  })
-  .openapi({ required: ['schemas', 'id', 'userName', 'name', 'active', 'emails', 'meta'] })
-  .openapi('ScimUser')
-
-const ScimUserPostRequestSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({
-        description:
-          'SCIM schemas URIs. Should include "urn:ietf:params:scim:schemas:core:2.0:User".',
-        example: ['urn:ietf:params:scim:schemas:core:2.0:User'],
-      }),
-    id: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Server-assigned resource ID echoed back by the IdP. Ignored on write.',
-      }),
-    meta: ScimUserMetaSchema.exactOptional(),
-    userName: z
-      .string()
-      .openapi({
-        description:
-          'Unique identifier for the User, typically used by the user to directly authenticate to the service provider.',
-        example: 'user@example.com',
-      }),
-    externalId: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'A String that is an identifier for the resource as defined by the provisioning client.',
-        example: 'ext-user-001',
-      }),
-    name: ScimUserNameSchema.exactOptional(),
-    displayName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The name of the User, suitable for display to end-users.' }),
-    nickName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The casual way to address the user in real life.' }),
-    profileUrl: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "A fully qualified URL pointing to a page representing the User's online profile.",
-      }),
-    title: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The User\'s title, such as "Vice President".' }),
-    userType: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Identifies the relationship between the organization and the user.',
-      }),
-    preferredLanguage: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Indicates the User\'s preferred written or spoken language (e.g., "en-US").',
-      }),
-    locale: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Used to indicate the User\'s default location for localizing items such as currency, date time format, or numerical representations (e.g., "en-US").',
-      }),
-    timezone: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The User\'s time zone in the "Olson" time zone database format (e.g., "America/Los_Angeles").',
-      }),
-    active: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          "A Boolean value indicating the User's administrative status. Defaults to true if not specified.",
-      }),
-    password: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: "The User's cleartext password. Write-only; never returned in responses.",
-      }),
-    emails: z.array(ScimUserEmailSchema).openapi({ description: 'Email addresses for the user.' }),
-    phoneNumbers: z
-      .array(ScimUserPhoneNumberSchema)
-      .exactOptional()
-      .openapi({ description: 'Phone numbers for the User.' }),
-    ims: z
-      .array(ScimUserImSchema)
-      .exactOptional()
-      .openapi({ description: 'Instant messaging addresses for the User.' }),
-    photos: z
-      .array(ScimUserPhotoSchema)
-      .exactOptional()
-      .openapi({ description: 'URLs of photos of the User.' }),
-    addresses: z
-      .array(ScimUserAddressSchema)
-      .exactOptional()
-      .openapi({ description: 'Physical mailing addresses for the User.' }),
-    groups: z
-      .array(ScimUserGroupSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'A list of groups to which the user belongs. Read-only; ignored on write. Membership is managed via the Groups endpoints.',
-      }),
-    entitlements: z
-      .array(ScimUserEntitlementSchema)
-      .exactOptional()
-      .openapi({
-        description: 'A list of entitlements for the user that represent a thing the user has.',
-      }),
-    roles: z
-      .array(ScimUserRoleSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'A list of roles for the user. Read-only; ignored on write. Membership is managed via the Groups endpoints.',
-      }),
-    x509Certificates: z
-      .array(ScimX509CertificateSchema)
-      .exactOptional()
-      .openapi({ description: 'A list of certificates issued to the User.' }),
-    'urn:ietf:params:scim:schemas:extension:enterprise:2.0:User':
-      ScimEnterpriseUserSchema.exactOptional(),
-  })
-  .openapi({ required: ['schemas', 'userName', 'emails'] })
-  .openapi('ScimUserPostRequest')
-
-const ScimListResponseSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({ description: 'Must be ["urn:ietf:params:scim:api:messages:2.0:ListResponse"].' }),
-    totalResults: z.int().openapi({ description: 'Total number of results matching the query.' }),
-    startIndex: z
-      .int()
-      .openapi({ description: '1-based index of the first result in the current set.' }),
-    itemsPerPage: z
-      .int()
-      .openapi({ description: 'Number of resources returned in this response.' }),
-    Resources: z.array(ScimUserSchema).openapi({ description: 'Array of SCIM User resources.' }),
-  })
-  .openapi({ required: ['schemas', 'totalResults', 'startIndex', 'itemsPerPage', 'Resources'] })
-  .openapi('ScimListResponse')
-
-const ScimPatchOperationSchema = z
-  .object({
-    op: z
-      .enum(['add', 'replace', 'remove'])
-      .openapi({ description: 'The operation to perform.', example: 'replace' }),
-    path: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Target attribute path (e.g. "active", "userName").' }),
-    value: z.string().exactOptional().openapi({ description: 'New value for the attribute.' }),
-  })
-  .openapi({ required: ['op'] })
-  .openapi('ScimPatchOperation')
-
-const ScimGroupMetaSchema = z
-  .object({
-    resourceType: z.string().openapi({ description: 'Always "Group".' }),
-    created: z.iso
-      .datetime({ offset: true })
-      .openapi({ description: 'DateTime the Group was created.' }),
-    lastModified: z.iso
-      .datetime({ offset: true })
-      .openapi({ description: 'DateTime the Group was last modified.' }),
-    location: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The URI of this Group resource.' }),
-  })
-  .openapi({ required: ['resourceType', 'created', 'lastModified'] })
-  .openapi('ScimGroupMeta')
-
-const ScimPatchOpSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({ description: 'Must include "urn:ietf:params:scim:api:messages:2.0:PatchOp".' }),
-    Operations: z
-      .array(ScimPatchOperationSchema)
-      .openapi({ description: 'List of PATCH operations to apply.' }),
-    id: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Server-assigned resource ID echoed back by the IdP. Ignored on write.',
-      }),
-    meta: z
-      .xor([ScimUserMetaSchema, ScimGroupMetaSchema])
-      .exactOptional()
-      .openapi({
-        description: 'Server-assigned metadata echoed back by the IdP. Ignored on write.',
-      }),
-  })
-  .openapi({ required: ['schemas', 'Operations'] })
-  .openapi('ScimPatchOp')
-
-const ScimUserPutRequestSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({
-        description:
-          'SCIM schemas URIs. Should include "urn:ietf:params:scim:schemas:core:2.0:User".',
-        example: ['urn:ietf:params:scim:schemas:core:2.0:User'],
-      }),
-    id: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Server-assigned resource ID echoed back by the IdP. Ignored on write.',
-      }),
-    meta: ScimUserMetaSchema.exactOptional(),
-    userName: z
-      .string()
-      .openapi({
-        description:
-          'Unique identifier for the User, typically used by the user to directly authenticate to the service provider.',
-        example: 'user@example.com',
-      }),
-    externalId: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'A String that is an identifier for the resource as defined by the provisioning client.',
-        example: 'ext-user-001',
-      }),
-    name: ScimUserNameSchema.exactOptional(),
-    displayName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The name of the User, suitable for display to end-users.' }),
-    nickName: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The casual way to address the user in real life.' }),
-    profileUrl: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "A fully qualified URL pointing to a page representing the User's online profile.",
-      }),
-    title: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The User\'s title, such as "Vice President".' }),
-    userType: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Identifies the relationship between the organization and the user.',
-      }),
-    preferredLanguage: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Indicates the User\'s preferred written or spoken language (e.g., "en-US").',
-      }),
-    locale: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Used to indicate the User\'s default location for localizing items such as currency, date time format, or numerical representations (e.g., "en-US").',
-      }),
-    timezone: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The User\'s time zone in the "Olson" time zone database format (e.g., "America/Los_Angeles").',
-      }),
-    active: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          "A Boolean value indicating the User's administrative status. Defaults to true if not specified.",
-      }),
-    password: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: "The User's cleartext password. Write-only; never returned in responses.",
-      }),
-    emails: z.array(ScimUserEmailSchema).openapi({ description: 'Email addresses for the user.' }),
-    phoneNumbers: z
-      .array(ScimUserPhoneNumberSchema)
-      .exactOptional()
-      .openapi({ description: 'Phone numbers for the User.' }),
-    ims: z
-      .array(ScimUserImSchema)
-      .exactOptional()
-      .openapi({ description: 'Instant messaging addresses for the User.' }),
-    photos: z
-      .array(ScimUserPhotoSchema)
-      .exactOptional()
-      .openapi({ description: 'URLs of photos of the User.' }),
-    addresses: z
-      .array(ScimUserAddressSchema)
-      .exactOptional()
-      .openapi({ description: 'Physical mailing addresses for the User.' }),
-    groups: z
-      .array(ScimUserGroupSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'A list of groups to which the user belongs. Read-only; ignored on write. Membership is managed via the Groups endpoints.',
-      }),
-    entitlements: z
-      .array(ScimUserEntitlementSchema)
-      .exactOptional()
-      .openapi({
-        description: 'A list of entitlements for the user that represent a thing the user has.',
-      }),
-    roles: z
-      .array(ScimUserRoleSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'A list of roles for the user. Read-only; ignored on write. Membership is managed via the Groups endpoints.',
-      }),
-    x509Certificates: z
-      .array(ScimX509CertificateSchema)
-      .exactOptional()
-      .openapi({ description: 'A list of certificates issued to the User.' }),
-    'urn:ietf:params:scim:schemas:extension:enterprise:2.0:User':
-      ScimEnterpriseUserSchema.exactOptional(),
-  })
-  .openapi({ required: ['schemas', 'userName', 'emails'] })
-  .openapi('ScimUserPutRequest')
-
-const ScimGroupMemberSchema = z
-  .object({
-    value: z.string().openapi({ description: 'The identifier of the member (user ID).' }),
-    display: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'A human-readable name for the member.' }),
-    type: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Indicates the type of resource, typically "User".' }),
-  })
-  .openapi({ required: ['value'] })
-  .openapi('ScimGroupMember')
-
-const ScimGroupSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({
-        description:
-          'SCIM schema URIs. Must include "urn:ietf:params:scim:schemas:core:2.0:Group".',
-        example: ['urn:ietf:params:scim:schemas:core:2.0:Group'],
-      }),
-    id: z
-      .uuid()
-      .openapi({ description: 'Unique identifier for this Group (corresponds to Role ID).' }),
-    externalId: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Identifier for the resource as defined by the provisioning client.',
-      }),
-    displayName: z
-      .string()
-      .openapi({ description: 'Human-readable name for the Group. Maps to Role name.' }),
-    members: z
-      .array(ScimGroupMemberSchema)
-      .exactOptional()
-      .openapi({ description: 'Members of the Group.' }),
-    meta: ScimGroupMetaSchema,
-  })
-  .openapi({ required: ['schemas', 'id', 'displayName', 'meta'] })
-  .openapi('ScimGroup')
-
-const ScimGroupPostRequestSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({
-        description:
-          'SCIM schema URIs. Must include "urn:ietf:params:scim:schemas:core:2.0:Group".',
-        example: ['urn:ietf:params:scim:schemas:core:2.0:Group'],
-      }),
-    externalId: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Identifier for the resource as defined by the provisioning client.',
-      }),
-    displayName: z
-      .string()
-      .openapi({ description: 'Human-readable name for the Group. Maps to Role name.' }),
-    members: z
-      .array(ScimGroupMemberSchema)
-      .exactOptional()
-      .openapi({ description: 'Members of the Group.' }),
-    id: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Server-assigned resource ID echoed back by the IdP. Ignored on write.',
-      }),
-    meta: ScimGroupMetaSchema.exactOptional(),
-  })
-  .openapi({ required: ['schemas', 'displayName'] })
-  .openapi('ScimGroupPostRequest')
-
-const ScimGroupPutRequestSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({
-        description:
-          'SCIM schema URIs. Must include "urn:ietf:params:scim:schemas:core:2.0:Group".',
-        example: ['urn:ietf:params:scim:schemas:core:2.0:Group'],
-      }),
-    externalId: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Identifier for the resource as defined by the provisioning client.',
-      }),
-    displayName: z
-      .string()
-      .openapi({ description: 'Human-readable name for the Group. Maps to Role name.' }),
-    members: z
-      .array(ScimGroupMemberSchema)
-      .exactOptional()
-      .openapi({ description: 'Members of the Group.' }),
-    id: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Server-assigned resource ID echoed back by the IdP. Ignored on write.',
-      }),
-    meta: ScimGroupMetaSchema.exactOptional(),
-  })
-  .openapi({ required: ['schemas', 'displayName'] })
-  .openapi('ScimGroupPutRequest')
-
-const ScimGroupListResponseSchema = z
-  .object({
-    schemas: z
-      .array(z.string())
-      .openapi({ description: 'Must be ["urn:ietf:params:scim:api:messages:2.0:ListResponse"].' }),
-    totalResults: z.int().openapi({ description: 'Total number of Groups matching the query.' }),
-    startIndex: z
-      .int()
-      .openapi({ description: '1-based index of the first result in the current set.' }),
-    itemsPerPage: z
-      .int()
-      .openapi({ description: 'Number of resources returned in this response.' }),
-    Resources: z.array(ScimGroupSchema).openapi({ description: 'Array of SCIM Group resources.' }),
-  })
-  .openapi({ required: ['schemas', 'totalResults', 'startIndex', 'itemsPerPage', 'Resources'] })
-  .openapi('ScimGroupListResponse')
-
-const ScimBooleanFeatureSchema = z
-  .object({ supported: z.boolean().openapi({ description: 'Whether the feature is supported.' }) })
-  .openapi({ required: ['supported'] })
-  .openapi('ScimBooleanFeature')
-
-const ScimServiceProviderConfigPatchSchema = z
-  .object({ supported: z.boolean().openapi({ description: 'Whether PATCH is supported.' }) })
-  .openapi({ required: ['supported'] })
-  .openapi('ScimServiceProviderConfigPatch')
-
-const ScimServiceProviderConfigBulkSchema = z
-  .object({
-    supported: z.boolean().openapi({ description: 'Whether bulk operations are supported.' }),
-    maxOperations: z
-      .int()
-      .openapi({ description: 'Maximum number of bulk operations per request.' }),
-    maxPayloadSize: z
-      .int()
-      .openapi({ description: 'Maximum payload size for bulk requests in bytes.' }),
-  })
-  .openapi({ required: ['supported', 'maxOperations', 'maxPayloadSize'] })
-  .openapi('ScimServiceProviderConfigBulk')
-
-const ScimServiceProviderConfigFilterSchema = z
-  .object({
-    supported: z.boolean().openapi({ description: 'Whether filter is supported.' }),
-    maxResults: z.int().openapi({ description: 'Maximum number of results per filter query.' }),
-  })
-  .openapi({ required: ['supported', 'maxResults'] })
-  .openapi('ScimServiceProviderConfigFilter')
-
-const ScimAuthenticationSchemeSchema = z
-  .object({
-    type: z
-      .string()
-      .openapi({
-        description: 'The authentication scheme type (e.g., "httpbasic", "oauthbearertoken").',
-      }),
-    name: z.string().openapi({ description: 'The common authentication scheme name.' }),
-    description: z.string().openapi({ description: 'A description of the authentication scheme.' }),
-    specUri: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'An HTTP-addressable URL pointing to the scheme specification.' }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({ description: 'A Boolean value indicating the primary authentication scheme.' }),
-  })
-  .openapi({ required: ['type', 'name', 'description'] })
-  .openapi('ScimAuthenticationScheme')
-
-const ScimServiceProviderConfigMetaSchema = z
-  .object({
-    resourceType: z.string().openapi({ description: 'The resource type of this resource.' }),
-    location: z.string().openapi({ description: 'The URI of this resource.' }),
-  })
-  .openapi({ required: ['resourceType', 'location'] })
-  .openapi('ScimServiceProviderConfigMeta')
-
-const ScimServiceProviderConfigSchema = z
-  .object({
-    schemas: z.array(z.string()).openapi({ description: 'SCIM schema URIs.' }),
-    documentationUri: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'URI of the service documentation.' }),
-    patch: ScimServiceProviderConfigPatchSchema,
-    bulk: ScimServiceProviderConfigBulkSchema,
-    filter: ScimServiceProviderConfigFilterSchema,
-    changePassword: ScimBooleanFeatureSchema,
-    sort: ScimBooleanFeatureSchema,
-    etag: ScimBooleanFeatureSchema,
-    authenticationSchemes: z
-      .array(ScimAuthenticationSchemeSchema)
-      .openapi({ description: 'Supported authentication schemes.' }),
-    meta: ScimServiceProviderConfigMetaSchema,
-  })
-  .openapi({
-    required: [
-      'schemas',
-      'patch',
-      'bulk',
-      'filter',
-      'changePassword',
-      'sort',
-      'etag',
-      'authenticationSchemes',
-      'meta',
-    ],
-  })
-  .openapi('ScimServiceProviderConfig')
-
-const ScimSchemaExtensionSchema = z
-  .object({
-    schema: z.string().openapi({ description: 'The URI of a schema extension.' }),
-    required: z.boolean().openapi({ description: 'Whether the schema extension is required.' }),
-  })
-  .openapi({ required: ['schema', 'required'] })
-  .openapi('ScimSchemaExtension')
-
-const ScimResourceTypeMetaSchema = z
-  .object({
-    resourceType: z.string().openapi({ description: 'The resource type.' }),
-    location: z.string().openapi({ description: 'The URI of this resource.' }),
-  })
-  .openapi({ required: ['resourceType', 'location'] })
-  .openapi('ScimResourceTypeMeta')
-
-const ScimResourceTypeSchema = z
-  .object({
-    schemas: z.array(z.string()).openapi({ description: 'SCIM schema URIs.' }),
-    id: z.string().openapi({ description: 'The resource type ID.' }),
-    name: z.string().openapi({ description: 'The resource type name.' }),
-    endpoint: z.string().openapi({ description: 'The endpoint path for this resource type.' }),
-    description: z.string().openapi({ description: 'A description of the resource type.' }),
-    schema: z.string().openapi({ description: 'The primary schema URI for this resource type.' }),
-    schemaExtensions: z
-      .array(ScimSchemaExtensionSchema)
-      .openapi({ description: 'Optional schema extensions for this resource type.' }),
-    meta: ScimResourceTypeMetaSchema,
-  })
-  .openapi({
-    required: [
-      'schemas',
-      'id',
-      'name',
-      'endpoint',
-      'description',
-      'schema',
-      'schemaExtensions',
-      'meta',
-    ],
-  })
-  .openapi('ScimResourceType')
-
-const ScimResourceTypeListResponseSchema = z
-  .object({
-    schemas: z.array(z.string()).openapi({ description: 'SCIM schema URIs.' }),
-    totalResults: z.int().openapi({ description: 'Total number of resource types.' }),
-    itemsPerPage: z.int().openapi({ description: 'Number of resources per page.' }),
-    startIndex: z.int().openapi({ description: '1-based start index.' }),
-    Resources: z
-      .array(ScimResourceTypeSchema)
-      .openapi({ description: 'Array of resource type definitions.' }),
-  })
-  .openapi({ required: ['schemas', 'totalResults', 'itemsPerPage', 'startIndex', 'Resources'] })
-  .openapi('ScimResourceTypeListResponse')
-
-const ScimSchemaMetaSchema = z
-  .object({
-    resourceType: z.string().openapi({ description: 'The resource type.' }),
-    location: z.string().openapi({ description: 'The URI of this schema.' }),
-  })
-  .openapi({ required: ['resourceType', 'location'] })
-  .openapi('ScimSchemaMeta')
-
-const ScimSchemaAttributeSchema: z.ZodType<ScimSchemaAttributeType> = z
-  .lazy(() =>
-    z
-      .object({
-        name: z.string().openapi({ description: 'The attribute name.' }),
-        type: z
-          .string()
-          .openapi({ description: 'The attribute type (e.g., "string", "boolean", "complex").' }),
-        subAttributes: z
-          .array(ScimSchemaAttributeSchema)
-          .exactOptional()
-          .openapi({ description: 'Sub-attributes for complex attributes.' }),
-        multiValued: z
-          .boolean()
-          .openapi({ description: 'Whether the attribute can have multiple values.' }),
-        description: z
-          .string()
-          .openapi({ description: 'A human-readable description of the attribute.' }),
-        required: z.boolean().openapi({ description: 'Whether the attribute is required.' }),
-        caseExact: z
-          .boolean()
-          .exactOptional()
-          .openapi({ description: 'Whether the string attribute is case sensitive.' }),
-        mutability: z
-          .string()
-          .openapi({
-            description:
-              'The circumstances under which the value of the attribute can be (re)defined.',
-          }),
-        returned: z
-          .string()
-          .openapi({
-            description:
-              'The circumstances under which an attribute and associated values are returned.',
-          }),
-        uniqueness: z
-          .string()
-          .exactOptional()
-          .openapi({
-            description: 'How the service provider enforces uniqueness of attribute values.',
-          }),
-        referenceTypes: z
-          .array(z.string())
-          .exactOptional()
-          .openapi({ description: 'A multi-valued array of JSON strings.' }),
-        canonicalValues: z
-          .array(z.string())
-          .exactOptional()
-          .openapi({ description: 'A collection of suggested canonical values that MAY be used.' }),
-      })
-      .openapi({
-        required: [
-          'name',
-          'type',
-          'multiValued',
-          'description',
-          'required',
-          'mutability',
-          'returned',
-        ],
-      }),
-  )
-  .openapi('ScimSchemaAttribute')
-
-const ScimSchemaSchema = z
-  .object({
-    schemas: z.array(z.string()).openapi({ description: 'SCIM schema URIs.' }),
-    id: z.string().openapi({ description: 'The unique URI of the schema.' }),
-    name: z.string().openapi({ description: 'The schema name.' }),
-    description: z.string().openapi({ description: 'A description of the schema.' }),
-    attributes: z
-      .array(ScimSchemaAttributeSchema)
-      .openapi({ description: 'Service provider attributes comprising the schema.' }),
-    meta: ScimSchemaMetaSchema,
-  })
-  .openapi({ required: ['schemas', 'id', 'name', 'description', 'attributes', 'meta'] })
-  .openapi('ScimSchema')
-
-const ScimSchemaListResponseSchema = z
-  .object({
-    schemas: z.array(z.string()).openapi({ description: 'SCIM schema URIs.' }),
-    totalResults: z.int().openapi({ description: 'Total number of schemas.' }),
-    itemsPerPage: z.int().openapi({ description: 'Number of schemas per page.' }),
-    startIndex: z.int().openapi({ description: '1-based start index.' }),
-    Resources: z.array(ScimSchemaSchema).openapi({ description: 'Array of schema definitions.' }),
-  })
-  .openapi({ required: ['schemas', 'totalResults', 'itemsPerPage', 'startIndex', 'Resources'] })
-  .openapi('ScimSchemaListResponse')
 
 const ApiKeySchema = z
   .object({
@@ -13697,7 +13084,10 @@ const ApiKeySchema = z
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Timestamp the key was created. ISO-8601.' }),
+      .openapi({
+        description: 'Timestamp the key was created. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     expireAt: z.iso
       .datetime({ offset: true })
       .nullable()
@@ -13705,6 +13095,7 @@ const ApiKeySchema = z
       .openapi({
         description:
           'Timestamp the key expires. If not present, `null` or is empty the key never expires. ISO-8601.',
+        example: '2027-03-26T00:00:00Z',
       }),
     usedAt: z.iso
       .datetime({ offset: true })
@@ -13712,6 +13103,7 @@ const ApiKeySchema = z
       .openapi({
         description:
           'Timestamp the key was used last time, with one-minute precision. If not present the key was never used. ISO-8601.',
+        example: '2026-03-26T21:04:52Z',
       }),
     ipAccessList: z
       .array(IpAccessListEntrySchema)
@@ -13756,6 +13148,7 @@ const ByocCustomerAuthorizedAccessSchema = z
       .exactOptional()
       .openapi({
         description: 'Start of the access window. ISO-8601. Present only when `mode` is `window`',
+        example: '2026-03-26T20:00:00Z',
       }),
     durationSeconds: z
       .int()
@@ -13777,6 +13170,7 @@ const ByocCustomerAuthorizedAccessSchema = z
       .openapi({
         description:
           'End of the current access window. ISO-8601. Present only while access is allowed until a deadline',
+        example: '2026-03-26T22:00:00Z',
       }),
   })
   .openapi({ required: ['mode', 'allowed'] })
@@ -13797,6 +13191,7 @@ const ByocCustomerAuthorizedAccessPatchRequestSchema = z
       .openapi({
         description:
           'Start of the access window. ISO-8601. Required when `mode` is `window`, not allowed otherwise',
+        example: '2026-03-26T20:00:00Z',
       }),
     durationSeconds: z
       .int()
@@ -13828,7 +13223,9 @@ const WhoamiUserSchema = z
         description: 'Discriminator identifying the caller as a user (JWT or clickhousectl token).',
       }),
     userId: z.uuid().openapi({ description: 'Unique ID of the user.' }),
-    email: z.email().openapi({ description: 'Email address of the user.' }),
+    email: z
+      .email()
+      .openapi({ description: 'Email address of the user.', example: 'jane.doe@example.com' }),
     name: z.string().openapi({ description: 'Full name of the user.' }),
     organizations: z
       .array(WhoamiOrganizationSchema)
@@ -14139,11 +13536,15 @@ const ActiveBalanceSchema = z
       .exactOptional()
       .openapi({
         description: 'Date the balance became active. ISO-8601, based on the UTC timezone.',
+        example: '2026-03-01T00:00:00Z',
       }),
     expirationDate: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Date the balance expires. ISO-8601, based on the UTC timezone.' }),
+      .openapi({
+        description: 'Date the balance expires. ISO-8601, based on the UTC timezone.',
+        example: '2027-03-01T00:00:00Z',
+      }),
   })
   .openapi({ required: [] })
   .openapi('ActiveBalance')
@@ -14193,11 +13594,15 @@ const CreditBalanceSchema = z
       .exactOptional()
       .openapi({
         description: 'Date the balance became active. ISO-8601, based on the UTC timezone.',
+        example: '2026-03-01T00:00:00Z',
       }),
     expirationDate: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Date the balance expires. ISO-8601, based on the UTC timezone.' }),
+      .openapi({
+        description: 'Date the balance expires. ISO-8601, based on the UTC timezone.',
+        example: '2027-03-01T00:00:00Z',
+      }),
   })
   .openapi({ required: [] })
   .openapi('CreditBalance')
@@ -14325,6 +13730,111 @@ const InferenceUsageCostSchema = z
   .openapi({ required: [] })
   .openapi('InferenceUsageCost')
 
+const ObservabilityUsageCostMetricSchema = z
+  .object({
+    metric: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Signal the usage is for: `logs`, `traces`, `metrics` or `sessionReplays`. New values can appear.',
+        example: 'logs',
+      }),
+    unit: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Unit the `usage` is measured in: `GB` for logs, traces and session replays; `datapointMillions` for metrics. New values can appear.',
+        example: 'GB',
+      }),
+    usage: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          'Amount of usage, measured in `unit`. For example, 1.5 with unit `GB` means 1.5 GB ingested.',
+      }),
+    unitPriceCHC: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          'Average price per unit in ClickHouse Credits (CHCs): `totalCHC` divided by `usage`. It is an average because the price can change within a day. Zero when there was no usage.',
+      }),
+    totalCHC: z
+      .number()
+      .exactOptional()
+      .openapi({ description: 'Cost of this signal in ClickHouse Credits (CHCs).' }),
+  })
+  .openapi({ required: [] })
+  .openapi('ObservabilityUsageCostMetric')
+
+const ObservabilityUsageCostRecordSchema = z
+  .object({
+    date: z.iso
+      .date()
+      .exactOptional()
+      .openapi({
+        description: 'Date of the usage. ISO-8601 date, based on the UTC timezone.',
+        example: '2024-12-19',
+      }),
+    entityId: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Unique ID of the ClickStack service.' }),
+    entityName: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Name of the ClickStack service.' }),
+    cloudProvider: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "Cloud provider in which the ClickStack service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values.",
+        example: 'aws',
+      }),
+    metrics: z
+      .array(ObservabilityUsageCostMetricSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Usage and cost for each signal that has usage. The costs add up to `totalCHC`.',
+      }),
+    totalCHC: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description: 'Total cost of usage in ClickHouse Credits (CHCs) for this service.',
+      }),
+    locked: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'When true, the record is immutable. Unlocked records are subject to change until locked.',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('ObservabilityUsageCostRecord')
+
+const ObservabilityUsageCostSchema = z
+  .object({
+    grandTotalCHC: z
+      .number()
+      .exactOptional()
+      .openapi({ description: 'Grand total cost of usage in ClickHouse Credits (CHCs).' }),
+    costs: z
+      .array(ObservabilityUsageCostRecordSchema)
+      .exactOptional()
+      .openapi({
+        description: 'List of daily, per-service observability (ClickStack) usage cost records.',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('ObservabilityUsageCost')
+
 const ServiceClickhouseSettingValueSchema = z
   .xor([z.string(), z.int()])
   .openapi({
@@ -14339,7 +13849,7 @@ const ServiceClickhouseSettingsMapSchema = z
   .refine((val) => Object.keys(val).length >= 1)
   .openapi({
     description:
-      'Nonempty object mapping configurable setting names to their values. Use DELETE to reset a setting.',
+      'Nonempty object mapping configurable setting names to their values. To reset a setting, list it in `resetSettings` or use DELETE.',
     example: { compatibility: '26.2', max_query_size: 262144 },
   })
   .openapi('ServiceClickhouseSettingsMap')
@@ -14392,7 +13902,10 @@ const ServiceClickhouseSettingsPatchResponseSchema = z
     warnings: z
       .array(ServiceClickhouseSettingWarningSchema)
       .exactOptional()
-      .openapi({ description: 'Warnings for settings that may have disruptive effects.' }),
+      .openapi({
+        description:
+          'Warnings about how each set setting, and each reset setting that was configured, takes effect.',
+      }),
   })
   .openapi({ required: [] })
   .openapi('ServiceClickhouseSettingsPatchResponse')
@@ -15427,22 +14940,8 @@ const PgIsPrimaryPropertySchema = z
 
 const PgCreatedAtPropertySchema = z.iso
   .datetime({ offset: true })
-  .openapi({ title: 'Postgres Service creation timestamp', example: '2026-03-26T20:51:16.384Z' })
+  .openapi({ example: '2026-03-26T20:51:16.384Z', title: 'Postgres Service creation timestamp' })
   .openapi('PgCreatedAtProperty')
-
-const BasePostgresServiceSchema = z
-  .object({
-    name: PgNamePropertySchema.exactOptional(),
-    provider: PgProviderSchema.exactOptional(),
-    region: PgRegionSchema.exactOptional(),
-    postgresVersion: PgVersionSchema.exactOptional(),
-    size: PgSizeSchema.exactOptional(),
-    haType: PgHaTypeSchema.exactOptional(),
-    standbyCount: PgStandbyCountSchema.exactOptional(),
-    tags: PgTagsSchema.exactOptional(),
-  })
-  .openapi({ required: [] })
-  .openapi('BasePostgresService')
 
 const PostgresServiceSchema = z
   .object({
@@ -15495,6 +14994,7 @@ const PostgresServiceSchema = z
       .openapi({
         description:
           'Earliest point in time the service can be restored to with the restore endpoint. ISO-8601. Only present for a primary service once its first backup has completed.',
+        example: '2026-03-19T20:51:16Z',
       }),
   })
   .openapi({ required: [] })
@@ -15539,8 +15039,8 @@ const PostgresServicePatchRequestSchema = z
 const PgPitrRestoreTargetPropertySchema = z.iso
   .datetime({ offset: true })
   .openapi({
-    title: 'PITR Restore Target as an RFC 3339-formatted timestamp in UTC time.',
     example: '2026-03-31T18:17:37Z',
+    title: 'PITR Restore Target as an RFC 3339-formatted timestamp in UTC time.',
     description:
       'The point in time at which to recover, as either date/time, named restore point, or a specific transaction ID.',
   })
@@ -15986,7 +15486,7 @@ const PostgresQueryExecutionSchema = z
   .object({
     timestamp: z.iso
       .datetime({ offset: true })
-      .openapi({ description: 'Execution timestamp (RFC 3339).' }),
+      .openapi({ description: 'Execution timestamp (RFC 3339).', example: '2026-03-26T20:51:16Z' }),
     queryId: z.string().openapi({ description: 'Stable identifier for the query pattern.' }),
     dbName: z.string().openapi({ description: 'Database the query ran in.' }),
     dbUser: z.string().openapi({ description: 'Database user that executed the query.' }),
@@ -16134,7 +15634,10 @@ const PostgresLogEntrySchema = z
   .object({
     timestamp: z.iso
       .datetime({ offset: true })
-      .openapi({ description: 'Time the entry was logged (RFC 3339).' }),
+      .openapi({
+        description: 'Time the entry was logged (RFC 3339).',
+        example: '2026-03-26T20:51:16Z',
+      }),
     severity: z
       .string()
       .openapi({
@@ -16500,6 +16003,13 @@ const OrganizationPatchRequestSchema = z
         description:
           'Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports.',
       }),
+    isPciEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Turns PCI compliance on or off for the organization. Sending the current value changes nothing. Turning it on requires the Enterprise tier. Turning it off is always allowed, and existing PCI services keep running.',
+      }),
   })
   .openapi({ required: [] })
   .openapi('OrganizationPatchRequest')
@@ -16582,7 +16092,7 @@ const ServicePostRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier",
+          "DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier",
         deprecated: true,
       }),
     ipAccessList: z
@@ -16596,7 +16106,7 @@ const ServicePostRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 48,
         deprecated: true,
       }),
@@ -16608,7 +16118,7 @@ const ServicePostRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 360,
         deprecated: true,
       }),
@@ -16840,7 +16350,7 @@ const ServiceScalingPatchRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 48,
         deprecated: true,
       }),
@@ -16852,7 +16362,7 @@ const ServiceScalingPatchRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 360,
         deprecated: true,
       }),
@@ -16970,7 +16480,7 @@ const ServiceScalingPatchResponseSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier",
+          "DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier",
         deprecated: true,
       }),
     minTotalMemoryGb: z
@@ -16981,7 +16491,7 @@ const ServiceScalingPatchResponseSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 48,
         deprecated: true,
       }),
@@ -16993,7 +16503,7 @@ const ServiceScalingPatchResponseSchema = z
       .exactOptional()
       .openapi({
         description:
-          "DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
+          "DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable).",
         example: 360,
         deprecated: true,
       }),
@@ -17085,7 +16595,10 @@ const ServiceScalingPatchResponseSchema = z
     createdAt: z.iso
       .datetime({ offset: true })
       .exactOptional()
-      .openapi({ description: 'Service creation timestamp. ISO-8601.' }),
+      .openapi({
+        description: 'Service creation timestamp. ISO-8601.',
+        example: '2026-03-26T20:51:16Z',
+      }),
     encryptionKey: z
       .string()
       .exactOptional()
@@ -17325,8 +16838,19 @@ const ServicPrivateEndpointePostRequestSchema = z
   .openapi('ServicPrivateEndpointePostRequest')
 
 const ServiceClickhouseSettingsPatchRequestSchema = z
-  .object({ settings: ServiceClickhouseSettingsMapSchema })
-  .openapi({ required: ['settings'] })
+  .object({
+    settings: ServiceClickhouseSettingsMapSchema.exactOptional(),
+    resetSettings: z
+      .array(z.string())
+      .min(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Nonempty list of setting names to reset to their platform default. A setting that is not configured returns no warning; the reset is still applied so it can finish an earlier failed update.',
+        example: ['compatibility', 'keep_alive_timeout'],
+      }),
+  })
+  .openapi({ required: [] })
   .openapi('ServiceClickhouseSettingsPatchRequest')
 
 const BackupConfigurationPatchRequestSchema = z
@@ -17410,6 +16934,7 @@ const ApiKeyPostRequestSchema = z
       .openapi({
         description:
           'Timestamp the key expires. If not present, `null` or is empty the key never expires. ISO-8601.',
+        example: '2027-03-26T00:00:00Z',
       }),
     state: z
       .enum(['enabled', 'disabled'])
@@ -17461,6 +16986,7 @@ const ApiKeyPatchRequestSchema = z
       .openapi({
         description:
           'Timestamp the key expires. If `null` or is empty the key never expires. ISO-8601.',
+        example: '2027-03-26T00:00:00Z',
       }),
     state: z
       .enum(['enabled', 'disabled'])
@@ -17499,6 +17025,7 @@ const InvitationPostRequestSchema = z
       .openapi({
         description:
           'Email of the invited user. Only a user with this email can join using the invitation. The email is stored in a lowercase form.',
+        example: 'jane.doe@example.com',
       }),
     role: z
       .enum(['admin', 'developer'])
@@ -17591,7 +17118,8 @@ const ClickPipeScalingPatchRequestSchema = z
       .max(34)
       .exactOptional()
       .openapi({
-        description: 'Number of concurrency to scale to. Use to scale S3 pipes.',
+        description:
+          'DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Number of concurrency to scale to. Only for S3 pipes.',
         deprecated: true,
       }),
     replicaCpuMillicores: z
@@ -18010,22 +17538,47 @@ const UdfCreateRequestSchema = z
             /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/,
           )
           .openapi({ description: 'Identifier of the uploaded source archive.' }),
-        runtime: z.enum(['python3.11', 'native']),
-        arguments: z.array(UdfArgumentSchema),
-        returnType: z.string(),
+        runtime: z
+          .enum(['python3.11', 'native'])
+          .openapi({ description: 'Runtime used to execute the UDF command.' }),
+        arguments: z
+          .array(UdfArgumentSchema)
+          .openapi({ description: 'Arguments passed to the UDF command.' }),
+        returnType: z
+          .string()
+          .openapi({ description: 'ClickHouse data type of the returned value.' }),
         returnName: z
           .union([z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        commandReadTimeout: z.int().gt(0).default(10000).exactOptional(),
-        commandWriteTimeout: z.int().gt(0).default(10000).exactOptional(),
+          .exactOptional()
+          .openapi({ description: 'Name of the returned value, or null when unnamed.' }),
+        commandReadTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdout read timeout in milliseconds.' }),
+        commandWriteTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdin write timeout in milliseconds.' }),
         memoryLimitMib: z
           .union([z.int().min(1).max(1048576), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        sendChunkHeader: z.boolean().default(false).exactOptional(),
+          .exactOptional()
+          .openapi({
+            description:
+              'Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.',
+          }),
+        sendChunkHeader: z
+          .boolean()
+          .default(false)
+          .exactOptional()
+          .openapi({ description: 'Whether ClickHouse sends a row-count chunk header.' }),
         deterministic: z
           .boolean()
           .default(false)
@@ -18034,9 +17587,17 @@ const UdfCreateRequestSchema = z
             description:
               'Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.',
           }),
-        format: z.string().default('TabSeparated').exactOptional(),
-        sandboxType: z.enum(['basic', 'netenable']).default('basic').exactOptional(),
-        type: z.literal('executable'),
+        format: z
+          .string()
+          .default('TabSeparated')
+          .exactOptional()
+          .openapi({ description: 'Input and output format used by the UDF command.' }),
+        sandboxType: z
+          .enum(['basic', 'netenable'])
+          .default('basic')
+          .exactOptional()
+          .openapi({ description: 'Sandbox isolation level.' }),
+        type: z.literal('executable').openapi({ description: 'Executable UDF type.' }),
         poolSize: z
           .union([z.null().nullable()])
           .nullable()
@@ -18046,11 +17607,13 @@ const UdfCreateRequestSchema = z
         maxCommandExecutionTime: z
           .union([z.int().gt(0), z.null().nullable()])
           .default(10)
-          .exactOptional(),
+          .exactOptional()
+          .openapi({ description: 'Maximum command execution time in seconds.' }),
         functionName: z
           .string()
           .regex(/^[A-Za-z][A-Za-z0-9_]*$/)
-          .max(64),
+          .max(64)
+          .openapi({ description: 'Name of the UDF. Unique within the organization.' }),
       })
       .openapi({
         required: ['uploadId', 'runtime', 'arguments', 'returnType', 'type', 'functionName'],
@@ -18063,22 +17626,47 @@ const UdfCreateRequestSchema = z
             /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/,
           )
           .openapi({ description: 'Identifier of the uploaded source archive.' }),
-        runtime: z.enum(['python3.11', 'native']),
-        arguments: z.array(UdfArgumentSchema),
-        returnType: z.string(),
+        runtime: z
+          .enum(['python3.11', 'native'])
+          .openapi({ description: 'Runtime used to execute the UDF command.' }),
+        arguments: z
+          .array(UdfArgumentSchema)
+          .openapi({ description: 'Arguments passed to the UDF command.' }),
+        returnType: z
+          .string()
+          .openapi({ description: 'ClickHouse data type of the returned value.' }),
         returnName: z
           .union([z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        commandReadTimeout: z.int().gt(0).default(10000).exactOptional(),
-        commandWriteTimeout: z.int().gt(0).default(10000).exactOptional(),
+          .exactOptional()
+          .openapi({ description: 'Name of the returned value, or null when unnamed.' }),
+        commandReadTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdout read timeout in milliseconds.' }),
+        commandWriteTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdin write timeout in milliseconds.' }),
         memoryLimitMib: z
           .union([z.int().min(1).max(1048576), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        sendChunkHeader: z.boolean().default(false).exactOptional(),
+          .exactOptional()
+          .openapi({
+            description:
+              'Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.',
+          }),
+        sendChunkHeader: z
+          .boolean()
+          .default(false)
+          .exactOptional()
+          .openapi({ description: 'Whether ClickHouse sends a row-count chunk header.' }),
         deterministic: z
           .boolean()
           .default(false)
@@ -18087,15 +17675,34 @@ const UdfCreateRequestSchema = z
             description:
               'Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.',
           }),
-        format: z.string().default('TabSeparated').exactOptional(),
-        sandboxType: z.enum(['basic', 'netenable']).default('basic').exactOptional(),
-        type: z.literal('executable_pool'),
-        poolSize: z.int().gt(0).default(3).exactOptional(),
-        maxCommandExecutionTime: z.int().gt(0).default(10).exactOptional(),
+        format: z
+          .string()
+          .default('TabSeparated')
+          .exactOptional()
+          .openapi({ description: 'Input and output format used by the UDF command.' }),
+        sandboxType: z
+          .enum(['basic', 'netenable'])
+          .default('basic')
+          .exactOptional()
+          .openapi({ description: 'Sandbox isolation level.' }),
+        type: z.literal('executable_pool').openapi({ description: 'Executable UDF type.' }),
+        poolSize: z
+          .int()
+          .gt(0)
+          .default(3)
+          .exactOptional()
+          .openapi({ description: 'Command pool size.' }),
+        maxCommandExecutionTime: z
+          .int()
+          .gt(0)
+          .default(10)
+          .exactOptional()
+          .openapi({ description: 'Maximum command execution time in seconds.' }),
         functionName: z
           .string()
           .regex(/^[A-Za-z][A-Za-z0-9_]*$/)
-          .max(64),
+          .max(64)
+          .openapi({ description: 'Name of the UDF. Unique within the organization.' }),
       })
       .openapi({
         required: ['uploadId', 'runtime', 'arguments', 'returnType', 'type', 'functionName'],
@@ -18113,22 +17720,47 @@ const UdfVersionCreateRequestSchema = z
             /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/,
           )
           .openapi({ description: 'Identifier of the uploaded source archive.' }),
-        runtime: z.enum(['python3.11', 'native']),
-        arguments: z.array(UdfArgumentSchema),
-        returnType: z.string(),
+        runtime: z
+          .enum(['python3.11', 'native'])
+          .openapi({ description: 'Runtime used to execute the UDF command.' }),
+        arguments: z
+          .array(UdfArgumentSchema)
+          .openapi({ description: 'Arguments passed to the UDF command.' }),
+        returnType: z
+          .string()
+          .openapi({ description: 'ClickHouse data type of the returned value.' }),
         returnName: z
           .union([z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        commandReadTimeout: z.int().gt(0).default(10000).exactOptional(),
-        commandWriteTimeout: z.int().gt(0).default(10000).exactOptional(),
+          .exactOptional()
+          .openapi({ description: 'Name of the returned value, or null when unnamed.' }),
+        commandReadTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdout read timeout in milliseconds.' }),
+        commandWriteTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdin write timeout in milliseconds.' }),
         memoryLimitMib: z
           .union([z.int().min(1).max(1048576), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        sendChunkHeader: z.boolean().default(false).exactOptional(),
+          .exactOptional()
+          .openapi({
+            description:
+              'Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.',
+          }),
+        sendChunkHeader: z
+          .boolean()
+          .default(false)
+          .exactOptional()
+          .openapi({ description: 'Whether ClickHouse sends a row-count chunk header.' }),
         deterministic: z
           .boolean()
           .default(false)
@@ -18137,9 +17769,17 @@ const UdfVersionCreateRequestSchema = z
             description:
               'Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.',
           }),
-        format: z.string().default('TabSeparated').exactOptional(),
-        sandboxType: z.enum(['basic', 'netenable']).default('basic').exactOptional(),
-        type: z.literal('executable'),
+        format: z
+          .string()
+          .default('TabSeparated')
+          .exactOptional()
+          .openapi({ description: 'Input and output format used by the UDF command.' }),
+        sandboxType: z
+          .enum(['basic', 'netenable'])
+          .default('basic')
+          .exactOptional()
+          .openapi({ description: 'Sandbox isolation level.' }),
+        type: z.literal('executable').openapi({ description: 'Executable UDF type.' }),
         poolSize: z
           .union([z.null().nullable()])
           .nullable()
@@ -18149,7 +17789,8 @@ const UdfVersionCreateRequestSchema = z
         maxCommandExecutionTime: z
           .union([z.int().gt(0), z.null().nullable()])
           .default(10)
-          .exactOptional(),
+          .exactOptional()
+          .openapi({ description: 'Maximum command execution time in seconds.' }),
       })
       .openapi({ required: ['uploadId', 'runtime', 'arguments', 'returnType', 'type'] }),
     z
@@ -18160,22 +17801,47 @@ const UdfVersionCreateRequestSchema = z
             /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/,
           )
           .openapi({ description: 'Identifier of the uploaded source archive.' }),
-        runtime: z.enum(['python3.11', 'native']),
-        arguments: z.array(UdfArgumentSchema),
-        returnType: z.string(),
+        runtime: z
+          .enum(['python3.11', 'native'])
+          .openapi({ description: 'Runtime used to execute the UDF command.' }),
+        arguments: z
+          .array(UdfArgumentSchema)
+          .openapi({ description: 'Arguments passed to the UDF command.' }),
+        returnType: z
+          .string()
+          .openapi({ description: 'ClickHouse data type of the returned value.' }),
         returnName: z
           .union([z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        commandReadTimeout: z.int().gt(0).default(10000).exactOptional(),
-        commandWriteTimeout: z.int().gt(0).default(10000).exactOptional(),
+          .exactOptional()
+          .openapi({ description: 'Name of the returned value, or null when unnamed.' }),
+        commandReadTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdout read timeout in milliseconds.' }),
+        commandWriteTimeout: z
+          .int()
+          .gt(0)
+          .default(10000)
+          .exactOptional()
+          .openapi({ description: 'Command stdin write timeout in milliseconds.' }),
         memoryLimitMib: z
           .union([z.int().min(1).max(1048576), z.null().nullable()])
           .nullable()
           .default(null)
-          .exactOptional(),
-        sendChunkHeader: z.boolean().default(false).exactOptional(),
+          .exactOptional()
+          .openapi({
+            description:
+              'Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default.',
+          }),
+        sendChunkHeader: z
+          .boolean()
+          .default(false)
+          .exactOptional()
+          .openapi({ description: 'Whether ClickHouse sends a row-count chunk header.' }),
         deterministic: z
           .boolean()
           .default(false)
@@ -18184,11 +17850,29 @@ const UdfVersionCreateRequestSchema = z
             description:
               'Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments.',
           }),
-        format: z.string().default('TabSeparated').exactOptional(),
-        sandboxType: z.enum(['basic', 'netenable']).default('basic').exactOptional(),
-        type: z.literal('executable_pool'),
-        poolSize: z.int().gt(0).default(3).exactOptional(),
-        maxCommandExecutionTime: z.int().gt(0).default(10).exactOptional(),
+        format: z
+          .string()
+          .default('TabSeparated')
+          .exactOptional()
+          .openapi({ description: 'Input and output format used by the UDF command.' }),
+        sandboxType: z
+          .enum(['basic', 'netenable'])
+          .default('basic')
+          .exactOptional()
+          .openapi({ description: 'Sandbox isolation level.' }),
+        type: z.literal('executable_pool').openapi({ description: 'Executable UDF type.' }),
+        poolSize: z
+          .int()
+          .gt(0)
+          .default(3)
+          .exactOptional()
+          .openapi({ description: 'Command pool size.' }),
+        maxCommandExecutionTime: z
+          .int()
+          .gt(0)
+          .default(10)
+          .exactOptional()
+          .openapi({ description: 'Maximum command execution time in seconds.' }),
       })
       .openapi({ required: ['uploadId', 'runtime', 'arguments', 'returnType', 'type'] }),
   ])
@@ -18622,7 +18306,10 @@ export const getV1OrganizationsRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(OrganizationSchema).exactOptional(),
+              result: z
+                .array(OrganizationSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -18889,7 +18576,7 @@ export const getV1OrganizationsOrganizationIdPrometheusRoute = createRoute({
   tags: ['Prometheus'],
   summary: 'Get organization metrics',
   description:
-    '**Deprecated.** This endpoint is disabled on 1 January 2027. It is already disabled for new organizations.\n\nMigrate before then to the service discovery endpoint, `GET /v1/organizations/{organizationId}/prometheus/discovery`. It returns one scrape target per service in the [`http_sd`](https://prometheus.io/docs/prometheus/latest/http_sd/) format, and Prometheus picks up new and deleted services automatically. The [Prometheus integration guide](https://clickhouse.com/docs/integrations/prometheus) has a `prometheus.yml` example.\n\nIf you need this endpoint after 1 January 2027, contact ClickHouse support to have it enabled for your organization.\n\nReturns Prometheus metrics for the services in the organization. Only services the API key is authorized to view are included.',
+    'DEPRECATED. This endpoint is disabled on 1 January 2027. It is already disabled for new organizations.\n\nMigrate before then to the service discovery endpoint, `GET /v1/organizations/{organizationId}/prometheus/discovery`. It returns one scrape target per service in the [`http_sd`](https://prometheus.io/docs/prometheus/latest/http_sd/) format, and Prometheus picks up new and deleted services automatically. The [Prometheus integration guide](https://clickhouse.com/docs/integrations/prometheus) has a `prometheus.yml` example.\n\nIf you need this endpoint after 1 January 2027, contact ClickHouse support to have it enabled for your organization.\n\nReturns Prometheus metrics for the services in the organization. Only services the API key is authorized to view are included.',
   operationId: 'organizationPrometheusGet',
   request: {
     params: z.object({
@@ -18914,9 +18601,10 @@ export const getV1OrganizationsOrganizationIdPrometheusRoute = createRoute({
             in: 'query',
             name: 'filtered_metrics',
             description: 'Return a filtered list of Prometheus metrics.',
-            schema: { type: 'string', format: 'boolean' },
+            schema: { type: 'string', format: 'boolean', example: 'true' },
             required: false,
           },
+          example: 'true',
         }),
     }),
   },
@@ -19006,10 +18694,11 @@ export const getV1OrganizationsOrganizationIdPrometheusDiscoveryRoute = createRo
             name: 'filtered_metrics',
             description:
               'Whether discovered targets scrape a filtered list of metrics. Sets the filtered_metrics parameter on each discovered target. Defaults to true.',
-            schema: { type: 'string', format: 'boolean' },
+            schema: { type: 'string', format: 'boolean', example: 'true' },
             example: 'true',
             required: false,
           },
+          example: 'true',
         }),
     }),
   },
@@ -19143,7 +18832,10 @@ export const getV1OrganizationsOrganizationIdRolesRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(RBACRoleSchema).exactOptional(),
+              result: z
+                .array(RBACRoleSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -19667,7 +19359,10 @@ export const getV1OrganizationsOrganizationIdQuotasRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(OrganizationQuotaSchema).exactOptional(),
+              result: z
+                .array(OrganizationQuotaSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -19754,8 +19449,9 @@ export const getV1OrganizationsOrganizationIdQuotasQuotaCodeRoute = createRoute(
             name: 'quotaCode',
             description: 'Code of the requested quota.',
             required: true,
-            schema: { type: 'string' },
+            schema: { type: 'string', example: 'services-per-organization' },
           },
+          example: 'services-per-organization',
         }),
     }),
   },
@@ -19898,7 +19594,10 @@ export const getV1OrganizationsOrganizationIdServiceProfilesRoute = createRoute(
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ServiceProfileSchema).exactOptional(),
+              result: z
+                .array(ServiceProfileSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -19994,7 +19693,10 @@ export const getV1OrganizationsOrganizationIdPreviewsRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(PublicPreviewSchema).exactOptional(),
+              result: z
+                .array(PublicPreviewSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -20081,8 +19783,9 @@ export const patchV1OrganizationsOrganizationIdPreviewsPreviewIdRoute = createRo
             name: 'previewId',
             description: 'ID of the requested preview feature.',
             required: true,
-            schema: { type: 'string' },
+            schema: { type: 'string', example: 'preview-id' },
           },
+          example: 'preview-id',
         }),
     }),
     body: { content: { 'application/json': { schema: PublicPreviewPatchRequestSchema } } },
@@ -20194,10 +19897,15 @@ export const getV1OrganizationsOrganizationIdServicesRoute = createRoute({
             name: 'filter',
             description:
               'Filter criteria to apply when retrieving the resource. Currently, only filtering by resource tags is supported.',
-            schema: { type: 'array', items: { type: 'string' } },
+            schema: {
+              type: 'array',
+              items: { type: 'string' },
+              example: ['tag1=value1', 'tag2=value2'],
+            },
             example: ['tag:Environment=Production', 'tag:Department=Engineering', 'tag:isActive'],
             required: false,
           },
+          example: ['tag1=value1', 'tag2=value2'],
         }),
     }),
   },
@@ -20216,7 +19924,10 @@ export const getV1OrganizationsOrganizationIdServicesRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ServiceSchema).exactOptional(),
+              result: z
+                .array(ServiceSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -21237,7 +20948,7 @@ export const patchV1OrganizationsOrganizationIdServicesServiceIdScalingRoute = c
   tags: ['Service'],
   summary: 'Update service auto scaling settings',
   description:
-    'Updates minimum and maximum total memory limits and idle mode scaling behavior for the service. The memory settings are available only for "production" services and must be a multiple of 12 starting from 24GB. Gen 2 (v2-default) services use a fixed size and cannot idle: minTotalMemoryGb must equal maxTotalMemoryGb and idleScaling cannot be true.',
+    'DEPRECATED. Use `PATCH /v1/organizations/{organizationId}/services/{serviceId}/replicaScaling` instead. Updates minimum and maximum total memory limits and idle mode scaling behavior for the service. The memory settings are available only for "production" services and must be a multiple of 12 starting from 24GB. Gen 2 (v2-default) services use a fixed size and cannot idle: minTotalMemoryGb must equal maxTotalMemoryGb and idleScaling cannot be true.',
   operationId: 'instanceScalingUpdate',
   request: {
     params: z.object({
@@ -21704,9 +21415,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdPrometheusRoute = 
             in: 'query',
             name: 'filtered_metrics',
             description: 'Return a filtered list of Prometheus metrics.',
-            schema: { type: 'string', format: 'boolean' },
+            schema: { type: 'string', format: 'boolean', example: 'true' },
             required: false,
           },
+          example: 'true',
         }),
     }),
   },
@@ -21770,7 +21482,7 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdScalingScheduleRou
   tags: ['Service'],
   summary: 'Get service autoscaling schedule',
   description:
-    'Returns the autoscaling schedule for a service. Returns 404 if no schedule has been configured or if the schedule was cleared. Requires the scheduled autoscaling feature to be enabled for the organization. On a Gen 2 (v2-default) service, no entry has a memory range, a replica range or idling on; fields an entry leaves to the base config are omitted.',
+    'Returns the autoscaling schedule for a service. Returns 404 if no schedule has been configured or if the schedule was cleared. On a Gen 2 (v2-default) service, no entry has a memory range, a replica range or idling on; fields an entry leaves to the base config are omitted. Available on the Scale and Enterprise plans; Basic organizations get a 403.',
   operationId: 'scalingScheduleGet',
   request: {
     params: z.object({
@@ -21877,7 +21589,7 @@ export const postV1OrganizationsOrganizationIdServicesServiceIdScalingScheduleRo
   tags: ['Service'],
   summary: 'Create or replace service autoscaling schedule',
   description:
-    'Creates or fully replaces the autoscaling schedule for a service. Pass an empty `entries` array to clear the schedule — a subsequent GET will return 404, and the response will contain an empty `baseConfig` (all fields absent). The base scaling config (applied when no entry is active) is managed separately via the `replicaScaling` endpoint. Requires the scheduled autoscaling feature to be enabled for the organization. Gen 2 (v2-default) services use a fixed size and cannot idle. An entry may leave out fields it takes from the base config, but each entry combined with those fields must have equal minReplicaMemoryGb and maxReplicaMemoryGb, a fixed replica count (numReplicas, or equal minReplicas and maxReplicas), and idling off; otherwise the request is rejected.',
+    'Creates or fully replaces the autoscaling schedule for a service. Pass an empty `entries` array to clear the schedule — a subsequent GET will return 404, and the response will contain an empty `baseConfig` (all fields absent). The base scaling config (applied when no entry is active) is managed separately via the `replicaScaling` endpoint. Gen 2 (v2-default) services use a fixed size and cannot idle. An entry may leave out fields it takes from the base config, but each entry combined with those fields must have equal minReplicaMemoryGb and maxReplicaMemoryGb, a fixed replica count (numReplicas, or equal minReplicas and maxReplicas), and idling off; otherwise the request is rejected. Available on the Scale and Enterprise plans; Basic organizations get a 403.',
   operationId: 'scalingScheduleUpsert',
   request: {
     params: z.object({
@@ -21986,7 +21698,7 @@ export const deleteV1OrganizationsOrganizationIdServicesServiceIdScalingSchedule
     tags: ['Service'],
     summary: 'Delete service scheduled scaling',
     description:
-      'Deletes the autoscaling schedule for a service. If a schedule entry is currently active, the base scaling config is restored to the instance before the schedule is removed. Returns 404 if no schedule exists. Requires the scheduled autoscaling feature to be enabled for the organization.',
+      'Deletes the autoscaling schedule for a service. If a schedule entry is currently active, the base scaling config is restored to the instance before the schedule is removed. Returns 404 if no schedule exists. Available on the Scale and Enterprise plans; Basic organizations get a 403.',
     operationId: 'scalingScheduleDelete',
     request: {
       params: z.object({
@@ -22457,7 +22169,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdJwtProvidersRoute 
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(JwtProviderSchema).exactOptional(),
+              result: z
+                .array(JwtProviderSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -22664,8 +22379,9 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdJwtProvidersJwtPro
               name: 'jwtProviderName',
               description: 'Name of the JWT authentication provider.',
               required: true,
-              schema: { type: 'string' },
+              schema: { type: 'string', example: 'my-oidc-provider' },
             },
+            example: 'my-oidc-provider',
           }),
       }),
     },
@@ -22783,8 +22499,9 @@ export const putV1OrganizationsOrganizationIdServicesServiceIdJwtProvidersJwtPro
               name: 'jwtProviderName',
               description: 'Name of the JWT authentication provider.',
               required: true,
-              schema: { type: 'string' },
+              schema: { type: 'string', example: 'my-oidc-provider' },
             },
+            example: 'my-oidc-provider',
           }),
       }),
       body: { content: { 'application/json': { schema: JwtProviderPutRequestSchema } } },
@@ -22903,8 +22620,9 @@ export const deleteV1OrganizationsOrganizationIdServicesServiceIdJwtProvidersJwt
               name: 'jwtProviderName',
               description: 'Name of the JWT authentication provider.',
               required: true,
-              schema: { type: 'string' },
+              schema: { type: 'string', example: 'my-oidc-provider' },
             },
+            example: 'my-oidc-provider',
           }),
       }),
     },
@@ -23096,7 +22814,7 @@ export const patchV1OrganizationsOrganizationIdServicesServiceIdClickhouseSettin
     tags: ['Service'],
     summary: 'Update ClickHouse settings',
     description:
-      '**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Updates one or more ClickHouse settings for the service. To reset a setting to its platform default, use the [DELETE single setting](#tag/Service/operation/serviceClickhouseSettingDelete) endpoint. Use the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.',
+      '**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Sets and resets ClickHouse settings for the service. `settings` sets values; `resetSettings` reverts the named settings to their platform default. A request must include at least one of them, and a setting cannot appear in both. All changes in one request are applied to the service in a single write, so settings that trigger a ClickHouse server rollout restart cause at most one restart for that write. A name in `resetSettings` that is not configurable returns 400 Bad Request. The response echoes `settings` (omitted when the request only resets) and returns one warning per set setting and per reset setting that was configured. Use the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable.',
     operationId: 'serviceClickhouseSettingsUpdate',
     request: {
       params: z.object({
@@ -23349,8 +23067,9 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickhouseSettings
               name: 'settingName',
               description: 'Name of the setting to retrieve.',
               required: true,
-              schema: { type: 'string' },
+              schema: { type: 'string', example: 'compatibility' },
             },
+            example: 'compatibility',
           }),
       }),
     },
@@ -23434,7 +23153,7 @@ export const deleteV1OrganizationsOrganizationIdServicesServiceIdClickhouseSetti
     tags: ['Service'],
     summary: 'Reset ClickHouse setting to default',
     description:
-      "**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured is a no-op (200 OK) and returns no warnings.",
+      "**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured returns 200 OK with no warnings; the settings are still written, so it can finish an earlier failed update. To reset several settings with at most one ClickHouse server rollout restart, list them in `resetSettings` of the [update endpoint](#tag/Service/operation/serviceClickhouseSettingsUpdate).",
     operationId: 'serviceClickhouseSettingDelete',
     request: {
       params: z.object({
@@ -23468,8 +23187,9 @@ export const deleteV1OrganizationsOrganizationIdServicesServiceIdClickhouseSetti
               name: 'settingName',
               description: 'Name of the setting to reset.',
               required: true,
-              schema: { type: 'string' },
+              schema: { type: 'string', example: 'compatibility' },
             },
+            example: 'compatibility',
           }),
       }),
     },
@@ -23595,7 +23315,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdBackupsRoute = cre
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(BackupSchema).exactOptional(),
+              result: z
+                .array(BackupSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -23855,7 +23578,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdSnapshotsRoute = c
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(SnapshotSchema).exactOptional(),
+              result: z
+                .array(SnapshotSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -24494,7 +24220,7 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdReplicaAwareRoutin
     tags: ['Service'],
     summary: 'Get replica aware routing',
     description:
-      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns whether replica aware routing (sticky routing) is enabled for HTTP and native connections on the service.',
+      'Returns whether replica aware routing (sticky routing) is enabled for HTTP and native connections on the service.',
     operationId: 'replicaAwareRoutingGet',
     request: {
       params: z.object({
@@ -24602,7 +24328,7 @@ export const patchV1OrganizationsOrganizationIdServicesServiceIdReplicaAwareRout
     tags: ['Service'],
     summary: 'Update replica aware routing',
     description:
-      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.',
+      'Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.',
     operationId: 'replicaAwareRoutingUpdate',
     request: {
       params: z.object({
@@ -25207,7 +24933,10 @@ export const getV1OrganizationsOrganizationIdKeysRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ApiKeySchema).exactOptional(),
+              result: z
+                .array(ApiKeySchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -25737,7 +25466,10 @@ export const getV1OrganizationsOrganizationIdMembersRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(MemberSchema).exactOptional(),
+              result: z
+                .array(MemberSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -26150,7 +25882,10 @@ export const getV1OrganizationsOrganizationIdInvitationsRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(InvitationSchema).exactOptional(),
+              result: z
+                .array(InvitationSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -26545,9 +26280,10 @@ export const getV1OrganizationsOrganizationIdActivitiesRoute = createRoute({
             in: 'query',
             name: 'from_date',
             description: 'A starting date for a search',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-26T00:00:00Z' },
             required: false,
           },
+          example: '2026-03-26T00:00:00Z',
         }),
       to_date: z.iso
         .datetime({ offset: true })
@@ -26557,9 +26293,10 @@ export const getV1OrganizationsOrganizationIdActivitiesRoute = createRoute({
             in: 'query',
             name: 'to_date',
             description: 'An ending date for a search',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-27T00:00:00Z' },
             required: false,
           },
+          example: '2026-03-27T00:00:00Z',
         }),
     }),
   },
@@ -26578,7 +26315,10 @@ export const getV1OrganizationsOrganizationIdActivitiesRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ActivitySchema).exactOptional(),
+              result: z
+                .array(ActivitySchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -26897,7 +26637,10 @@ export const getV1OrganizationsOrganizationIdNotificationsRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(NotificationSchema).exactOptional(),
+              result: z
+                .array(NotificationSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -27004,7 +26747,10 @@ export const getV1OrganizationsOrganizationIdNotificationTypesRoute = createRout
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(NotificationTypeSchema).exactOptional(),
+              result: z
+                .array(NotificationTypeSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -27186,7 +26932,10 @@ export const getV1OrganizationsOrganizationIdMembersUserIdNotificationSettingsRo
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(NotificationSettingSchema).exactOptional(),
+              result: z
+                .array(NotificationSettingSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -27398,9 +27147,10 @@ export const getV1OrganizationsOrganizationIdUsageCostRoute = createRoute({
             in: 'query',
             name: 'from_date',
             description: 'Start date for the report, e.g. 2024-12-19.',
-            schema: { type: 'string', format: 'date' },
+            schema: { type: 'string', format: 'date', example: '2024-12-19' },
             required: true,
           },
+          example: '2024-12-19',
         }),
       to_date: z.iso
         .date()
@@ -27410,9 +27160,10 @@ export const getV1OrganizationsOrganizationIdUsageCostRoute = createRoute({
             name: 'to_date',
             description:
               'End date (inclusive) for the report, e.g. 2024-12-20. This date cannot be more than 30 days after from_date (for a maximum queried period of 31 days).',
-            schema: { type: 'string', format: 'date' },
+            schema: { type: 'string', format: 'date', example: '2024-12-20' },
             required: true,
           },
+          example: '2024-12-20',
         }),
       filter: z
         .preprocess(
@@ -27426,10 +27177,15 @@ export const getV1OrganizationsOrganizationIdUsageCostRoute = createRoute({
             name: 'filter',
             description:
               'Filter criteria to apply when retrieving the usage cost report. Currently, only filtering by resource tags is supported.',
-            schema: { type: 'array', items: { type: 'string' } },
+            schema: {
+              type: 'array',
+              items: { type: 'string' },
+              example: ['tag1=value1', 'tag2=value2'],
+            },
             example: ['tag:Environment=Production', 'tag:Department=Engineering', 'tag:isActive'],
             required: false,
           },
+          example: ['tag1=value1', 'tag2=value2'],
         }),
     }),
   },
@@ -27506,6 +27262,129 @@ export const getV1OrganizationsOrganizationIdUsageCostRoute = createRoute({
   security: [{ basicAuth: ['control-plane:organization:view'] }],
 })
 
+export const getV1OrganizationsOrganizationIdObservabilityUsageCostRoute = createRoute({
+  method: 'get',
+  path: '/v1/organizations/{organizationId}/observabilityUsageCost',
+  tags: ['Billing'],
+  summary: 'Get organization observability (ClickStack) usage costs',
+  description:
+    '**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service observability (ClickStack) usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone.',
+  operationId: 'observabilityUsageCostGet',
+  request: {
+    params: z.object({
+      organizationId: z
+        .uuid()
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'organizationId',
+            description: 'ID of the requested organization.',
+            required: true,
+            schema: { type: 'string', format: 'uuid' },
+          },
+        }),
+    }),
+    query: z.object({
+      from_date: z.iso
+        .date()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'from_date',
+            description: 'Start date for the report, e.g. 2024-12-19.',
+            schema: { type: 'string', format: 'date', example: '2024-12-19' },
+            required: true,
+          },
+          example: '2024-12-19',
+        }),
+      to_date: z.iso
+        .date()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'to_date',
+            description:
+              'End date (inclusive) for the report, e.g. 2024-12-20. This date cannot be more than 30 days after from_date (for a maximum queried period of 31 days).',
+            schema: { type: 'string', format: 'date', example: '2024-12-20' },
+            required: true,
+          },
+          example: '2024-12-20',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful response',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .number()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 200 }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              result: ObservabilityUsageCostSchema.exactOptional(),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: {
+      description:
+        'The request cannot be processed due to a client error. Please verify your request parameters and try again.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .number()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 400 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    500: {
+      description:
+        'An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 500 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+  },
+  security: [{ basicAuth: ['control-plane:organization:view-billing'] }],
+})
+
 export const getV1OrganizationsOrganizationIdInferenceUsageCostRoute = createRoute({
   method: 'get',
   path: '/v1/organizations/{organizationId}/inferenceUsageCost',
@@ -27536,9 +27415,10 @@ export const getV1OrganizationsOrganizationIdInferenceUsageCostRoute = createRou
             in: 'query',
             name: 'from_date',
             description: 'Start date for the report, e.g. 2024-12-19.',
-            schema: { type: 'string', format: 'date' },
+            schema: { type: 'string', format: 'date', example: '2024-12-19' },
             required: true,
           },
+          example: '2024-12-19',
         }),
       to_date: z.iso
         .date()
@@ -27548,9 +27428,10 @@ export const getV1OrganizationsOrganizationIdInferenceUsageCostRoute = createRou
             name: 'to_date',
             description:
               'End date (inclusive) for the report, e.g. 2024-12-20. This date cannot be more than 30 days after from_date (for a maximum queried period of 31 days).',
-            schema: { type: 'string', format: 'date' },
+            schema: { type: 'string', format: 'date', example: '2024-12-20' },
             required: true,
           },
+          example: '2024-12-20',
         }),
     }),
   },
@@ -27948,7 +27829,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickpipesRoute = 
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ClickPipeSchema).exactOptional(),
+              result: z
+                .array(ClickPipeSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -29449,7 +29333,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackDashboar
                   .uuid()
                   .exactOptional()
                   .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-                result: z.array(ClickStackDashboardResponseSchema).exactOptional(),
+                result: z
+                  .array(ClickStackDashboardResponseSchema)
+                  .exactOptional()
+                  .openapi({ description: 'List of results.' }),
               })
               .openapi({ required: [] }),
           },
@@ -30246,7 +30133,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackAlertsRo
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ClickStackAlertResponseSchema).exactOptional(),
+              result: z
+                .array(ClickStackAlertResponseSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -30461,7 +30351,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackSourcesR
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ClickStackSourceSchema).exactOptional(),
+              result: z
+                .array(ClickStackSourceSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -31675,7 +31568,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackWebhooks
                   .uuid()
                   .exactOptional()
                   .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-                result: z.array(ClickStackWebhookSchema).exactOptional(),
+                result: z
+                  .array(ClickStackWebhookSchema)
+                  .exactOptional()
+                  .openapi({ description: 'List of results.' }),
               })
               .openapi({ required: [] }),
           },
@@ -32239,7 +32135,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackRolesRou
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(ClickStackRoleSchema).exactOptional(),
+              result: z
+                .array(ClickStackRoleSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -32856,7 +32755,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSea
                   .uuid()
                   .exactOptional()
                   .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-                result: z.array(ClickStackSavedSearchSchema).exactOptional(),
+                result: z
+                  .array(ClickStackSavedSearchSchema)
+                  .exactOptional()
+                  .openapi({ description: 'List of results.' }),
               })
               .openapi({ required: [] }),
           },
@@ -33380,6 +33282,734 @@ export const deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSaved
     security: [{ basicAuth: ['control-plane:service:manage-clickstack-api'] }],
   })
 
+export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute = createRoute({
+  method: 'get',
+  path: '/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps',
+  tags: ['ClickStack'],
+  summary: 'ClickStack: List Apps',
+  description:
+    '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all.',
+  operationId: 'clickStackListApps',
+  request: {
+    params: z.object({
+      organizationId: z
+        .uuid()
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'organizationId',
+            description: 'ID of the organization that owns the service.',
+            required: true,
+            schema: { type: 'string', format: 'uuid' },
+          },
+        }),
+      serviceId: z
+        .uuid()
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'serviceId',
+            description: 'ID of the ClickStack service.',
+            required: true,
+            schema: { type: 'string', format: 'uuid' },
+          },
+        }),
+    }),
+    query: z.object({
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(1000),
+        )
+        .default(1000)
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'limit',
+            description: 'Maximum number of results to return.',
+            schema: { type: 'integer', minimum: 1, maximum: 1000, default: 1000 },
+            required: false,
+          },
+        }),
+      offset: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(0),
+        )
+        .default(0)
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'offset',
+            description: 'Number of results to skip before returning.',
+            schema: { type: 'integer', minimum: 0, default: 0 },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful response',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .number()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 200 }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              result: z
+                .array(ClickStackAppListItemSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: {
+      description:
+        'The request cannot be processed due to a client error. Please verify your request parameters and try again.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .number()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 400 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    500: {
+      description:
+        'An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 500 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+  },
+  security: [{ basicAuth: ['control-plane:service:manage-clickstack-api'] }],
+})
+
+export const postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute = createRoute({
+  method: 'post',
+  path: '/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps',
+  tags: ['ClickStack'],
+  summary: 'ClickStack: Create App',
+  description:
+    "**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false.",
+  operationId: 'clickStackCreateApp',
+  request: {
+    params: z.object({
+      organizationId: z
+        .uuid()
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'organizationId',
+            description: 'ID of the organization that owns the service.',
+            required: true,
+            schema: { type: 'string', format: 'uuid' },
+          },
+        }),
+      serviceId: z
+        .uuid()
+        .openapi({
+          param: {
+            in: 'path',
+            name: 'serviceId',
+            description: 'ID of the ClickStack service.',
+            required: true,
+            schema: { type: 'string', format: 'uuid' },
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: ClickStackAppInputSchema } } },
+  },
+  responses: {
+    200: {
+      description: 'Successful response',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .number()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 200 }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              result: ClickStackAppSchema.exactOptional(),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: {
+      description:
+        'The request cannot be processed due to a client error. Please verify your request parameters and try again.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .number()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 400 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    500: {
+      description:
+        'An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 500 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+  },
+  security: [{ basicAuth: ['control-plane:service:manage-clickstack-api'] }],
+})
+
+export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute =
+  createRoute({
+    method: 'get',
+    path: '/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}',
+    tags: ['ClickStack'],
+    summary: 'ClickStack: Get App',
+    description:
+      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App.',
+    operationId: 'clickStackGetApp',
+    request: {
+      params: z.object({
+        organizationId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'organizationId',
+              description: 'ID of the organization that owns the service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+        serviceId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'serviceId',
+              description: 'ID of the ClickStack service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+        clickStackAppId: z
+          .string()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'clickStackAppId',
+              description: 'id parameter',
+              required: true,
+              schema: { type: 'string' },
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful response',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 200 }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+                result: ClickStackAppSchema.exactOptional(),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      400: {
+        description:
+          'The request cannot be processed due to a client error. Please verify your request parameters and try again.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 400 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      500: {
+        description:
+          'An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 500 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+    },
+    security: [{ basicAuth: ['control-plane:service:manage-clickstack-api'] }],
+  })
+
+export const putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute =
+  createRoute({
+    method: 'put',
+    path: '/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}',
+    tags: ['ClickStack'],
+    summary: 'ClickStack: Update App',
+    description:
+      "**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Replaces an app's name, sharing, code, and purpose. `isShared` is required; an omitted purpose resets to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards.",
+    operationId: 'clickStackUpdateApp',
+    request: {
+      params: z.object({
+        organizationId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'organizationId',
+              description: 'ID of the organization that owns the service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+        serviceId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'serviceId',
+              description: 'ID of the ClickStack service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+        clickStackAppId: z
+          .string()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'clickStackAppId',
+              description: 'id parameter',
+              required: true,
+              schema: { type: 'string' },
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: ClickStackAppUpdateInputSchema } } },
+    },
+    responses: {
+      200: {
+        description: 'Successful response',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 200 }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+                result: ClickStackAppSchema.exactOptional(),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      400: {
+        description:
+          'The request cannot be processed due to a client error. Please verify your request parameters and try again.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 400 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      500: {
+        description:
+          'An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 500 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+    },
+    security: [{ basicAuth: ['control-plane:service:manage-clickstack-api'] }],
+  })
+
+export const deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute =
+  createRoute({
+    method: 'delete',
+    path: '/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}',
+    tags: ['ClickStack'],
+    summary: 'ClickStack: Delete App',
+    description:
+      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Deletes an app with its version history and builder chat. A running build is cancelled first.',
+    operationId: 'clickStackDeleteApp',
+    request: {
+      params: z.object({
+        organizationId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'organizationId',
+              description: 'ID of the organization that owns the service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+        serviceId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'serviceId',
+              description: 'ID of the ClickStack service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+        clickStackAppId: z
+          .string()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'clickStackAppId',
+              description: 'id parameter',
+              required: true,
+              schema: { type: 'string' },
+            },
+          }),
+      }),
+    },
+    responses: {
+      200: {
+        description: 'Successful response',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 200 }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      400: {
+        description:
+          'The request cannot be processed due to a client error. Please verify your request parameters and try again.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 400 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      500: {
+        description:
+          'An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 500 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+    },
+    security: [{ basicAuth: ['control-plane:service:manage-clickstack-api'] }],
+  })
+
+export const postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRoute =
+  createRoute({
+    method: 'post',
+    path: '/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/validate',
+    tags: ['ClickStack'],
+    summary: 'ClickStack: Validate App',
+    description:
+      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform.',
+    operationId: 'clickStackValidateApp',
+    request: {
+      params: z.object({
+        organizationId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'organizationId',
+              description: 'ID of the organization that owns the service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+        serviceId: z
+          .uuid()
+          .openapi({
+            param: {
+              in: 'path',
+              name: 'serviceId',
+              description: 'ID of the ClickStack service.',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          }),
+      }),
+      body: { content: { 'application/json': { schema: ClickStackAppInputSchema } } },
+    },
+    responses: {
+      200: {
+        description: 'Successful response',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 200 }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+                result: ClickStackAppValidateResponseSchema.exactOptional(),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      400: {
+        description:
+          'The request cannot be processed due to a client error. Please verify your request parameters and try again.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 400 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      500: {
+        description:
+          'An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 500 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+    },
+    security: [{ basicAuth: ['control-plane:service:manage-clickstack-api'] }],
+  })
+
 export const getV1OrganizationsOrganizationIdPostgresRoute = createRoute({
   method: 'get',
   path: '/v1/organizations/{organizationId}/postgres',
@@ -33417,7 +34047,10 @@ export const getV1OrganizationsOrganizationIdPostgresRoute = createRoute({
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(PostgresServiceListItemSchema).exactOptional(),
+              result: z
+                .array(PostgresServiceListItemSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -33680,8 +34313,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdRoute = createRou
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
   },
@@ -33787,8 +34425,13 @@ export const deleteV1OrganizationsOrganizationIdPostgresPostgresIdRoute = create
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
   },
@@ -33893,8 +34536,13 @@ export const patchV1OrganizationsOrganizationIdPostgresPostgresIdRoute = createR
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresServicePatchRequestSchema } } },
@@ -34000,8 +34648,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdCaCertificatesRou
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
   },
@@ -34100,8 +34753,13 @@ export const postV1OrganizationsOrganizationIdPostgresPostgresIdRestoredServiceR
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresServiceRestoreRequestSchema } } },
@@ -34214,8 +34872,13 @@ export const patchV1OrganizationsOrganizationIdPostgresPostgresIdPasswordRoute =
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresServiceSetPasswordSchema } } },
@@ -34322,8 +34985,13 @@ export const patchV1OrganizationsOrganizationIdPostgresPostgresIdStateRoute = cr
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresServiceSetStateSchema } } },
@@ -34429,8 +35097,13 @@ export const postV1OrganizationsOrganizationIdPostgresPostgresIdReadReplicaRoute
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresServiceReadReplicaRequestSchema } } },
@@ -34543,8 +35216,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdConfigRoute = cre
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
   },
@@ -34649,8 +35327,13 @@ export const postV1OrganizationsOrganizationIdPostgresPostgresIdConfigRoute = cr
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresInstanceConfigSchema } } },
@@ -34756,8 +35439,13 @@ export const patchV1OrganizationsOrganizationIdPostgresPostgresIdConfigRoute = c
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresInstanceConfigSchema } } },
@@ -34863,8 +35551,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdPrometheusRoute =
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
   },
@@ -34954,8 +35647,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdMetricsRoute = cr
             name: 'postgresId',
             description: 'ID of the Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     query: z.object({
@@ -34966,9 +35664,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdMetricsRoute = cr
             in: 'query',
             name: 'from_date',
             description: 'Inclusive start of the time window (RFC 3339 date-time).',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-26T00:00:00Z' },
             required: true,
           },
+          example: '2026-03-26T00:00:00Z',
         }),
       to_date: z.iso
         .datetime({ offset: true })
@@ -34977,9 +35676,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdMetricsRoute = cr
             in: 'query',
             name: 'to_date',
             description: 'Exclusive end of the time window (RFC 3339 date-time).',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-27T00:00:00Z' },
             required: true,
           },
+          example: '2026-03-27T00:00:00Z',
         }),
       bucket_size_seconds: z
         .preprocess(
@@ -35106,8 +35806,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpointRo
             name: 'postgresId',
             description: 'ID of the Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
   },
@@ -35143,6 +35848,53 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpointRo
                 .number()
                 .exactOptional()
                 .openapi({ description: 'HTTP status code.', example: 400 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    403: {
+      description:
+        'The caller lacks permission on the Postgres service, or private endpoints are not enabled for the organization.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 403 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    404: {
+      description: 'The Postgres service does not exist, or it has no private endpoint.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 404 }),
               error: z
                 .string()
                 .exactOptional()
@@ -35213,8 +35965,13 @@ export const postV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpointR
             name: 'postgresId',
             description: 'ID of the Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     body: { content: { 'application/json': { schema: PostgresPrivateEndpointPostRequestSchema } } },
@@ -35251,6 +36008,76 @@ export const postV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpointR
                 .number()
                 .exactOptional()
                 .openapi({ description: 'HTTP status code.', example: 400 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    403: {
+      description:
+        'The caller lacks permission on the Postgres service, private endpoints are not enabled for the organization, the organization is on the Basic plan, a requested region is not enabled for it, or the request comes from a restricted country.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 403 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    404: {
+      description: 'The Postgres service does not exist.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 404 }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Detailed error description.' }),
+              requestId: z
+                .uuid()
+                .exactOptional()
+                .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    409: {
+      description: 'The Postgres service already has a private endpoint.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .int()
+                .exactOptional()
+                .openapi({ description: 'HTTP status code.', example: 409 }),
               error: z
                 .string()
                 .exactOptional()
@@ -35322,8 +36149,13 @@ export const deleteV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpoin
               name: 'postgresId',
               description: 'ID of the Postgres service.',
               required: true,
-              schema: { type: 'string', format: 'uuid' },
+              schema: {
+                type: 'string',
+                format: 'uuid',
+                example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+              },
             },
+            example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
           }),
       }),
     },
@@ -35358,6 +36190,53 @@ export const deleteV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpoin
                   .number()
                   .exactOptional()
                   .openapi({ description: 'HTTP status code.', example: 400 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      403: {
+        description:
+          'The caller lacks permission on the Postgres service, or private endpoints are not enabled for the organization.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 403 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      404: {
+        description: 'The Postgres service does not exist, or it has no private endpoint.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 404 }),
                 error: z
                   .string()
                   .exactOptional()
@@ -35429,8 +36308,13 @@ export const patchV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpoint
               name: 'postgresId',
               description: 'ID of the Postgres service.',
               required: true,
-              schema: { type: 'string', format: 'uuid' },
+              schema: {
+                type: 'string',
+                format: 'uuid',
+                example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+              },
             },
+            example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
           }),
       }),
       body: {
@@ -35469,6 +36353,53 @@ export const patchV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpoint
                   .number()
                   .exactOptional()
                   .openapi({ description: 'HTTP status code.', example: 400 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      403: {
+        description:
+          'The caller lacks permission on the Postgres service, private endpoints are not enabled for the organization, the organization is on the Basic plan, a requested region is not enabled for it, or the request comes from a restricted country.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 403 }),
+                error: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Detailed error description.' }),
+                requestId: z
+                  .uuid()
+                  .exactOptional()
+                  .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
+              })
+              .openapi({ required: [] }),
+          },
+        },
+      },
+      404: {
+        description: 'The Postgres service does not exist, or it has no private endpoint.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                status: z
+                  .int()
+                  .exactOptional()
+                  .openapi({ description: 'HTTP status code.', example: 404 }),
                 error: z
                   .string()
                   .exactOptional()
@@ -35540,8 +36471,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdBackupsRoute = cr
             name: 'postgresId',
             description: 'ID of the Postgres service the backups were created from.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     query: z.object({
@@ -35596,7 +36532,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdBackupsRoute = cr
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(PostgresBackupSchema).exactOptional(),
+              result: z
+                .array(PostgresBackupSchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
               limit: z
                 .int()
                 .exactOptional()
@@ -35704,8 +36643,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdSlowQueryPatterns
               name: 'postgresId',
               description: 'ID of the requested Postgres service.',
               required: true,
-              schema: { type: 'string', format: 'uuid' },
+              schema: {
+                type: 'string',
+                format: 'uuid',
+                example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+              },
             },
+            example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
           }),
       }),
       query: z.object({
@@ -35716,9 +36660,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdSlowQueryPatterns
               in: 'query',
               name: 'from_date',
               description: 'Inclusive start of the time window (RFC 3339 date-time).',
-              schema: { type: 'string', format: 'date-time' },
+              schema: { type: 'string', format: 'date-time', example: '2026-03-26T00:00:00Z' },
               required: true,
             },
+            example: '2026-03-26T00:00:00Z',
           }),
         to_date: z.iso
           .datetime({ offset: true })
@@ -35727,9 +36672,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdSlowQueryPatterns
               in: 'query',
               name: 'to_date',
               description: 'Exclusive end of the time window (RFC 3339 date-time).',
-              schema: { type: 'string', format: 'date-time' },
+              schema: { type: 'string', format: 'date-time', example: '2026-03-27T00:00:00Z' },
               required: true,
             },
+            example: '2026-03-27T00:00:00Z',
           }),
         db_name: z
           .string()
@@ -35897,7 +36843,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdSlowQueryPatterns
                   .uuid()
                   .exactOptional()
                   .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-                result: z.array(PostgresSlowQueryPatternSchema).exactOptional(),
+                result: z
+                  .array(PostgresSlowQueryPatternSchema)
+                  .exactOptional()
+                  .openapi({ description: 'List of results.' }),
               })
               .openapi({ required: [] }),
           },
@@ -35986,8 +36935,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdSlowQueryPatterns
               name: 'postgresId',
               description: 'ID of the requested Postgres service.',
               required: true,
-              schema: { type: 'string', format: 'uuid' },
+              schema: {
+                type: 'string',
+                format: 'uuid',
+                example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+              },
             },
+            example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
           }),
         queryId: z
           .string()
@@ -36056,9 +37010,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdSlowQueryPatterns
               in: 'query',
               name: 'timestamp',
               description: 'Timestamp of a specific execution (RFC 3339).',
-              schema: { type: 'string', format: 'date-time' },
+              schema: { type: 'string', format: 'date-time', example: '2026-03-26T20:51:16Z' },
               required: false,
             },
+            example: '2026-03-26T20:51:16Z',
           }),
       }),
     },
@@ -36164,8 +37119,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdBlockingQueriesRo
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     query: z.object({
@@ -36176,9 +37136,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdBlockingQueriesRo
             in: 'query',
             name: 'from_date',
             description: 'Inclusive start of the time window (RFC 3339 date-time).',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-26T00:00:00Z' },
             required: true,
           },
+          example: '2026-03-26T00:00:00Z',
         }),
       to_date: z.iso
         .datetime({ offset: true })
@@ -36187,9 +37148,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdBlockingQueriesRo
             in: 'query',
             name: 'to_date',
             description: 'Inclusive end of the time window (RFC 3339 date-time).',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-27T00:00:00Z' },
             required: true,
           },
+          example: '2026-03-27T00:00:00Z',
         }),
       db_name: z
         .string()
@@ -36287,7 +37249,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdBlockingQueriesRo
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(PostgresBlockingQuerySchema).exactOptional(),
+              result: z
+                .array(PostgresBlockingQuerySchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -36374,8 +37339,13 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdLogsRoute = creat
             name: 'postgresId',
             description: 'ID of the requested Postgres service.',
             required: true,
-            schema: { type: 'string', format: 'uuid' },
+            schema: {
+              type: 'string',
+              format: 'uuid',
+              example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
+            },
           },
+          example: 'f71df78e-ddad-82d0-8dfa-abbec741b82e',
         }),
     }),
     query: z.object({
@@ -36386,9 +37356,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdLogsRoute = creat
             in: 'query',
             name: 'from_date',
             description: 'Inclusive start of the time window (RFC 3339 date-time).',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-26T00:00:00Z' },
             required: true,
           },
+          example: '2026-03-26T00:00:00Z',
         }),
       to_date: z.iso
         .datetime({ offset: true })
@@ -36397,9 +37368,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdLogsRoute = creat
             in: 'query',
             name: 'to_date',
             description: 'Inclusive end of the time window (RFC 3339 date-time).',
-            schema: { type: 'string', format: 'date-time' },
+            schema: { type: 'string', format: 'date-time', example: '2026-03-27T00:00:00Z' },
             required: true,
           },
+          example: '2026-03-27T00:00:00Z',
         }),
       body_contains: z
         .string()
@@ -36501,7 +37473,10 @@ export const getV1OrganizationsOrganizationIdPostgresPostgresIdLogsRoute = creat
                 .uuid()
                 .exactOptional()
                 .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-              result: z.array(PostgresLogEntrySchema).exactOptional(),
+              result: z
+                .array(PostgresLogEntrySchema)
+                .exactOptional()
+                .openapi({ description: 'List of results.' }),
             })
             .openapi({ required: [] }),
         },
@@ -36566,7 +37541,7 @@ export const getV1OrganizationsOrganizationIdPrivateEndpointConfigRoute = create
   summary:
     'Get private endpoint configuration for region within cloud provider for an organization',
   description:
-    'Deprecated. Please follow [documentation](https://clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.',
+    'DEPRECATED. Please follow [documentation](https://clickhouse.com/docs/manage/security/aws-privatelink#add-endpoint-id-to-services-allow-list) for the updated process.',
   operationId: 'organizationPrivateEndpointConfigGetList',
   request: {
     params: z.object({
@@ -36784,7 +37759,7 @@ export const postV1OrganizationsOrganizationIdByocInfrastructureValidateRoute = 
   tags: ['Organization'],
   summary: 'Validate BYOC infrastructure prerequisites',
   description:
-    '**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.',
+    '**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Preflight-validates that a cloud account is ready for BYOC infrastructure creation: simulates the cloud permissions ClickHouse needs (and, for BYO-VPC, checks the provided network resources) without creating anything. For restricted access, where ClickHouse holds no role in the account, it instead checks that the registration facts fit the account and region; malformed facts are still rejected with a 400. Takes the same parameters as infrastructure creation, so a payload that passes validation will not be rejected by create for the same inputs.',
   operationId: 'organizationByocInfrastructureValidate',
   request: {
     params: z.object({
@@ -37905,7 +38880,10 @@ export const getV1OrganizationsOrganizationIdServicesServiceIdClickpipesReverseP
                   .uuid()
                   .exactOptional()
                   .openapi({ description: 'Unique id assigned to every request. UUIDv4' }),
-                result: z.array(ReversePrivateEndpointSchema).exactOptional(),
+                result: z
+                  .array(ReversePrivateEndpointSchema)
+                  .exactOptional()
+                  .openapi({ description: 'List of results.' }),
               })
               .openapi({ required: [] }),
           },

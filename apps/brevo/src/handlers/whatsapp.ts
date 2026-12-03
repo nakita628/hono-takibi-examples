@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getWhatsappStatisticsEventsRoute, postWhatsappSendMessageRoute } from '../routes'
+import type { postWhatsappSendMessageRoute, getWhatsappStatisticsEventsRoute } from '../routes'
 
 export const postWhatsappSendMessageRouteHandler: RouteHandler<
   typeof postWhatsappSendMessageRoute

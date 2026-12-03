@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getTeamsTeamIDMetricsMaxRoute, getTeamsTeamIDMetricsRoute } from '../routes'
+import type { getTeamsTeamIDMetricsRoute, getTeamsTeamIDMetricsMaxRoute } from '../routes'
 
 export const getTeamsTeamIDMetricsRouteHandler: RouteHandler<
   typeof getTeamsTeamIDMetricsRoute

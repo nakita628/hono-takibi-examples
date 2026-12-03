@@ -5983,6 +5983,67 @@ export async function patchApiV2IntegrationInterfacesElasticCloudAccountsAccount
   )
 }
 
+export async function getApiV2IntegrationInterfacesGithubCostsAccounts(
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2['integration-interfaces']['github-costs'].accounts.$get(undefined, options),
+  )
+}
+
+export async function postApiV2IntegrationInterfacesGithubCostsAccounts(
+  args: InferRequestType<
+    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2['integration-interfaces']['github-costs'].accounts.$post(args, options),
+  )
+}
+
+export async function getApiV2IntegrationInterfacesGithubCostsAccountsAccountId(
+  args: InferRequestType<
+    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteApiV2IntegrationInterfacesGithubCostsAccountsAccountId(
+  args: InferRequestType<
+    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function patchApiV2IntegrationInterfacesGithubCostsAccountsAccountId(
+  args: InferRequestType<
+    (typeof client.api.v2)['integration-interfaces']['github-costs']['accounts'][':account_id']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2['integration-interfaces']['github-costs'].accounts[':account_id'].$patch(
+      args,
+      options,
+    ),
+  )
+}
+
 export async function getApiV2IntegrationInterfacesNebiusCloudAccounts(
   options?: ClientRequestOptions,
 ) {
@@ -10619,6 +10680,49 @@ export async function patchApiV2ProvidersId(
   return await parseResponse(client.api.v2.providers[':id'].$patch(args, options))
 }
 
+export async function deleteApiV2ProvidersProviderIdModel(
+  args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.providers[':provider_id'].model.$delete(args, options))
+}
+
+export async function patchApiV2ProvidersProviderIdModel(
+  args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model']['$patch']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.providers[':provider_id'].model.$patch(args, options))
+}
+
+export async function getApiV2ProvidersProviderIdModelPricing(
+  args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.providers[':provider_id']['model-pricing'].$get(args, options),
+  )
+}
+
+export async function putApiV2ProvidersProviderIdModelPricing(
+  args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['model-pricing']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.providers[':provider_id']['model-pricing'].$put(args, options),
+  )
+}
+
+export async function deleteApiV2ProvidersProviderIdModelPricing(
+  args: InferRequestType<
+    (typeof client.api.v2.providers)[':provider_id']['model-pricing']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.providers[':provider_id']['model-pricing'].$delete(args, options),
+  )
+}
+
 export async function getApiV2ProvidersProviderIdModels(
   args: InferRequestType<(typeof client.api.v2.providers)[':provider_id']['models']['$get']>,
   options?: ClientRequestOptions,
@@ -13256,6 +13360,17 @@ export async function postApiV2SecurityMonitoringConfigurationIntegrationConfig(
   )
 }
 
+export async function getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccounts(
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.security_monitoring.configuration.integration_config.aws_identity_center.aws_accounts.$get(
+      undefined,
+      options,
+    ),
+  )
+}
+
 export async function getApiV2SecurityMonitoringConfigurationIntegrationConfigEntraIdAzureAppRegistrations(
   options?: ClientRequestOptions,
 ) {
@@ -13942,6 +14057,63 @@ export async function getApiV2SecurityMonitoringSecurityAgentInvestigationsInves
   )
 }
 
+export async function getApiV2SecurityMonitoringSecurityAgentOutreachPolicy(
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.security_monitoring.security_agent.outreach_policy.$get(undefined, options),
+  )
+}
+
+export async function putApiV2SecurityMonitoringSecurityAgentOutreachPolicy(
+  args: InferRequestType<
+    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.$put
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.security_monitoring.security_agent.outreach_policy.$put(args, options),
+  )
+}
+
+export async function postApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomains(
+  args: InferRequestType<
+    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomain(
+  args: InferRequestType<
+    (typeof client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains)[':domain']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.security_monitoring.security_agent.outreach_policy.allowed_domains[
+      ':domain'
+    ].$delete(args, options),
+  )
+}
+
+export async function postApiV2SecurityMonitoringSecurityAgentOutreachPolicyRules(
+  args: InferRequestType<
+    typeof client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.security_monitoring.security_agent.outreach_policy.rules.$post(args, options),
+  )
+}
+
 export async function getApiV2SecurityMonitoringSignals(
   args: InferRequestType<typeof client.api.v2.security_monitoring.signals.$get>,
   options?: ClientRequestOptions,
@@ -14192,6 +14364,24 @@ export async function getApiV2SensitiveDataScannerConfigStandardPatterns(
 ) {
   return await parseResponse(
     client.api.v2['sensitive-data-scanner'].config['standard-patterns'].$get(undefined, options),
+  )
+}
+
+export async function getApiV2SensitiveDataScannerGroups(
+  args: InferRequestType<(typeof client.api.v2)['sensitive-data-scanner']['groups']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2['sensitive-data-scanner'].groups.$get(args, options))
+}
+
+export async function getApiV2SensitiveDataScannerGroupsGroupId(
+  args: InferRequestType<
+    (typeof client.api.v2)['sensitive-data-scanner']['groups'][':group_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2['sensitive-data-scanner'].groups[':group_id'].$get(args, options),
   )
 }
 
@@ -16680,6 +16870,39 @@ export async function deleteApiV2WifGithubPersonaMappingPersonaMappingId(
 ) {
   return await parseResponse(
     client.api.v2.wif.github.persona_mapping[':persona_mapping_id'].$delete(args, options),
+  )
+}
+
+export async function getApiV2WifOidcIntakeMapping(options?: ClientRequestOptions) {
+  return await parseResponse(client.api.v2.wif.oidc.intake_mapping.$get(undefined, options))
+}
+
+export async function postApiV2WifOidcIntakeMapping(
+  args: InferRequestType<typeof client.api.v2.wif.oidc.intake_mapping.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.wif.oidc.intake_mapping.$post(args, options))
+}
+
+export async function getApiV2WifOidcIntakeMappingIntakeMappingId(
+  args: InferRequestType<
+    (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$get(args, options),
+  )
+}
+
+export async function deleteApiV2WifOidcIntakeMappingIntakeMappingId(
+  args: InferRequestType<
+    (typeof client.api.v2.wif.oidc.intake_mapping)[':intake_mapping_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.wif.oidc.intake_mapping[':intake_mapping_id'].$delete(args, options),
   )
 }
 

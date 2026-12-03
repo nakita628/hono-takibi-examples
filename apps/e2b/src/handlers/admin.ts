@@ -1,12 +1,12 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAdminTeamsTeamIDApiKeysApiKeyIDRoute,
+  postAdminTeamsTeamIDSandboxesKillRoute,
   getAdminSandboxesRunningCountsRoute,
   getAdminSandboxesSandboxIDRoute,
+  postAdminTeamsTeamIDBuildsCancelRoute,
   getAdminTeamsTeamIDApiKeysRoute,
   postAdminTeamsTeamIDApiKeysRoute,
-  postAdminTeamsTeamIDBuildsCancelRoute,
-  postAdminTeamsTeamIDSandboxesKillRoute,
+  deleteAdminTeamsTeamIDApiKeysApiKeyIDRoute,
 } from '../routes'
 
 export const postAdminTeamsTeamIDSandboxesKillRouteHandler: RouteHandler<

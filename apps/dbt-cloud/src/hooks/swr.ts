@@ -95,6 +95,421 @@ export function useImmutableGetApiV3AccountsIndex<TError = unknown>(
   }
 }
 
+export function getGetApiV3AccountsAccountIdAnalyticsCredentialsIndexKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/', args] as const
+}
+
+export function useGetApiV3AccountsAccountIdAnalyticsCredentialsIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdAnalyticsCredentialsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['analytics-credentials'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV3AccountsAccountIdAnalyticsCredentialsIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdAnalyticsCredentialsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['analytics-credentials'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV3AccountsAccountIdAnalyticsCredentialsIndexKey() {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/', 'POST'] as const
+}
+
+export function usePostApiV3AccountsAccountIdAnalyticsCredentialsIndex<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV3AccountsAccountIdAnalyticsCredentialsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials']['index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['analytics-credentials'].index.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV3AccountsAccountIdAnalyticsCredentialsIdIndexKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/:id/', args] as const
+}
+
+export function useGetApiV3AccountsAccountIdAnalyticsCredentialsIdIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdAnalyticsCredentialsIdIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV3AccountsAccountIdAnalyticsCredentialsIdIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdAnalyticsCredentialsIdIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndexKey() {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/:id/', 'DELETE'] as const
+}
+
+export function useDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV3AccountsAccountIdAnalyticsCredentialsIdIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndexKey() {
+  return ['api', '/api/v3/accounts/:account_id/analytics-credentials/:id/', 'PATCH'] as const
+}
+
+export function usePatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchApiV3AccountsAccountIdAnalyticsCredentialsIdIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['analytics-credentials'][':id']['index']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['analytics-credentials'][':id'].index.$patch(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostApiV3AccountsAccountIdAssignGroupsIndexKey() {
   return ['api', '/api/v3/accounts/:account_id/assign-groups/', 'POST'] as const
 }
@@ -1276,6 +1691,422 @@ export function useImmutableGetApiV3AccountsAccountIdFavoriteAssetsIndex<TError 
   }
 }
 
+export function getGetApiV3AccountsAccountIdGithubApplicationsIndexKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/', args] as const
+}
+
+export function useGetApiV3AccountsAccountIdGithubApplicationsIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdGithubApplicationsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['github-applications'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV3AccountsAccountIdGithubApplicationsIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdGithubApplicationsIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['github-applications'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV3AccountsAccountIdGithubApplicationsIndexKey() {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/', 'POST'] as const
+}
+
+export function usePostApiV3AccountsAccountIdGithubApplicationsIndex<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV3AccountsAccountIdGithubApplicationsIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications']['index']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['github-applications'].index.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV3AccountsAccountIdGithubApplicationsIdIndexKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/:id/', args] as const
+}
+
+export function useGetApiV3AccountsAccountIdGithubApplicationsIdIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdGithubApplicationsIdIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV3AccountsAccountIdGithubApplicationsIdIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdGithubApplicationsIdIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV3AccountsAccountIdGithubApplicationsIdIndexKey() {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/:id/', 'DELETE'] as const
+}
+
+export function useDeleteApiV3AccountsAccountIdGithubApplicationsIdIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteApiV3AccountsAccountIdGithubApplicationsIdIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchApiV3AccountsAccountIdGithubApplicationsIdIndexKey() {
+  return ['api', '/api/v3/accounts/:account_id/github-applications/:id/', 'PATCH'] as const
+}
+
+export function usePatchApiV3AccountsAccountIdGithubApplicationsIdIndex<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchApiV3AccountsAccountIdGithubApplicationsIdIndexKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v3.accounts)[':account_id']['github-applications'][':id']['index']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v3.accounts[':account_id']['github-applications'][':id'].index.$patch(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostApiV3AccountsAccountIdGroupPermissionsGroupIdIndexKey() {
   return ['api', '/api/v3/accounts/:account_id/group-permissions/:group_id/', 'POST'] as const
 }
@@ -2394,6 +3225,126 @@ export function useDeleteApiV3AccountsAccountIdIpRestrictionsId<TError = unknown
           ),
         ),
       restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV3AccountsAccountIdJobsTimezonesIndexKey(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+  >,
+) {
+  return ['api', '/api/v3/accounts/:account_id/jobs/timezones/', args] as const
+}
+
+export function useGetApiV3AccountsAccountIdJobsTimezonesIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdJobsTimezonesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id'].jobs.timezones.index.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV3AccountsAccountIdJobsTimezonesIndex<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV3AccountsAccountIdJobsTimezonesIndexKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v3.accounts)[':account_id']['jobs']['timezones']['index']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v3.accounts[':account_id'].jobs.timezones.index.$get(args, clientOptions),
+        ),
+      restSwrOptions,
     ),
   }
 }

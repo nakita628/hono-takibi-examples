@@ -265,6 +265,265 @@ export function useSuspenseV2AccountsAccountId<
   )
 }
 
+export function getV2AccountsAccountIdPolicyQueryKey(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+) {
+  return ['v2', '/v2/accounts/:accountId/policy', args] as const
+}
+
+export function getV2AccountsAccountIdPolicyQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2AccountsAccountIdPolicyQueryKey>
+  >({
+    queryKey: getV2AccountsAccountIdPolicyQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v2.accounts[':accountId'].policy.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useV2AccountsAccountIdPolicy<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2AccountsAccountIdPolicyQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV2AccountsAccountIdPolicyQueryOptions<TData, TError>(args, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV2AccountsAccountIdPolicy<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2AccountsAccountIdPolicyQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV2AccountsAccountIdPolicyQueryOptions<TData, TError>(args, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getPutV2AccountsAccountIdPolicyMutationKey() {
+  return ['v2', '/v2/accounts/:accountId/policy', 'PUT'] as const
+}
+
+export function getPutV2AccountsAccountIdPolicyMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutV2AccountsAccountIdPolicyMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>,
+    ) {
+      return parseResponse(client.v2.accounts[':accountId'].policy.$put(args, options))
+    },
+  })
+}
+
+export function usePutV2AccountsAccountIdPolicy<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutV2AccountsAccountIdPolicyMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV2AccountsAccountIdPolicyMutationKey() {
+  return ['v2', '/v2/accounts/:accountId/policy', 'DELETE'] as const
+}
+
+export function getDeleteV2AccountsAccountIdPolicyMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2AccountsAccountIdPolicyMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>,
+    ) {
+      return parseResponse(client.v2.accounts[':accountId'].policy.$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteV2AccountsAccountIdPolicy<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>>
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2AccountsAccountIdPolicyMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV2AccountsAccountIdBalancesQueryKey(
   args: InferRequestType<(typeof client.v2.accounts)[':accountId']['balances']['$get']>,
 ) {
@@ -5537,42 +5796,48 @@ export function useSuspenseV2MandatesMandateIdApprovalsWalletOptions<
   )
 }
 
-export function getPostV2TopUpLinksMutationKey() {
-  return ['v2', '/v2/top-up-links', 'POST'] as const
+export function getPostV2AcceptanceTopUpLinksMutationKey() {
+  return ['v2', '/v2/acceptance/top-up-links', 'POST'] as const
 }
 
-export function getPostV2TopUpLinksMutationOptions<
+export function getPostV2AcceptanceTopUpLinksMutationOptions<
   TError = DefaultError,
   TOnMutateResult = unknown,
 >(options?: ClientRequestOptions) {
   return mutationOptions<
     Awaited<
       ReturnType<
-        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['top-up-links']['$post']>>>
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.acceptance)['top-up-links']['$post']>>
+        >
       >
     >,
     TError,
-    InferRequestType<(typeof client.v2)['top-up-links']['$post']>,
+    InferRequestType<(typeof client.v2.acceptance)['top-up-links']['$post']>,
     TOnMutateResult
   >({
-    mutationKey: getPostV2TopUpLinksMutationKey(),
-    async mutationFn(args: InferRequestType<(typeof client.v2)['top-up-links']['$post']>) {
-      return parseResponse(client.v2['top-up-links'].$post(args, options))
+    mutationKey: getPostV2AcceptanceTopUpLinksMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.acceptance)['top-up-links']['$post']>,
+    ) {
+      return parseResponse(client.v2.acceptance['top-up-links'].$post(args, options))
     },
   })
 }
 
-export function usePostV2TopUpLinks<TError = DefaultError, TOnMutateResult = unknown>(
+export function usePostV2AcceptanceTopUpLinks<TError = DefaultError, TOnMutateResult = unknown>(
   options?: {
     mutation?: Omit<
       UseMutationOptions<
         Awaited<
           ReturnType<
-            typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['top-up-links']['$post']>>>
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.v2.acceptance)['top-up-links']['$post']>>
+            >
           >
         >,
         TError,
-        InferRequestType<(typeof client.v2)['top-up-links']['$post']>,
+        InferRequestType<(typeof client.v2.acceptance)['top-up-links']['$post']>,
         TOnMutateResult
       >,
       'mutationFn'
@@ -5582,7 +5847,7 @@ export function usePostV2TopUpLinks<TError = DefaultError, TOnMutateResult = unk
   queryClient?: QueryClient,
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPostV2TopUpLinksMutationOptions<TError, TOnMutateResult>(
+  const mutationDefaults = getPostV2AcceptanceTopUpLinksMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
   return useMutation(
@@ -7139,6 +7404,355 @@ export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAsset<
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults =
     getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAssetMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryKey(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+) {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/positions',
+    args,
+  ] as const
+}
+
+export function getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryKey>
+  >({
+    queryKey: getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v2['embedded-wallet-api']['end-users'][':userId'].evm[
+          ':address'
+        ].lend.positions.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function useV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositMutationKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/deposit',
+    'POST',
+  ] as const
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2['embedded-wallet-api']['end-users'][':userId'].evm[':address'].lend.deposit.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDeposit<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawMutationKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/:address/lend/withdraw',
+    'POST',
+  ] as const
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2['embedded-wallet-api']['end-users'][':userId'].evm[
+          ':address'
+        ].lend.withdraw.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdraw<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawMutationOptions<
       TError,
       TOnMutateResult
     >(clientOptions)
@@ -8898,6 +9512,190 @@ export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressB
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults =
     getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsCloseMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositMutationKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/smart-accounts/:address/lend/deposit',
+    'POST',
+  ] as const
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][
+          ':address'
+        ].lend.deposit.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDeposit<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawMutationKey() {
+  return [
+    'v2',
+    '/v2/embedded-wallet-api/end-users/:userId/evm/smart-accounts/:address/lend/withdraw',
+    'POST',
+  ] as const
+}
+
+export function getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][
+          ':address'
+        ].lend.withdraw.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdraw<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawMutationOptions<
       TError,
       TOnMutateResult
     >(clientOptions)
@@ -11866,99 +12664,6 @@ export function usePostV2EvmSmartAccountsAddressSpendPermissionsRevoke<
   )
 }
 
-export function getV2LendPositionsQueryKey(
-  args: InferRequestType<typeof client.v2.lend.positions.$get>,
-) {
-  return ['v2', '/v2/lend/positions', args] as const
-}
-
-export function getV2LendPositionsQueryOptions<
-  TData = Awaited<
-    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-  >,
-  TError = DefaultError,
->(args: InferRequestType<typeof client.v2.lend.positions.$get>, options?: ClientRequestOptions) {
-  return queryOptions<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getV2LendPositionsQueryKey>
-  >({
-    queryKey: getV2LendPositionsQueryKey(args),
-    queryFn({ signal }) {
-      return parseResponse(
-        client.v2.lend.positions.$get(args, { ...options, init: { ...options?.init, signal } }),
-      )
-    },
-  })
-}
-
-export function useV2LendPositions<
-  TData = Awaited<
-    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<typeof client.v2.lend.positions.$get>,
-  options?: {
-    query?: Omit<
-      UseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getV2LendPositionsQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useQuery(
-    { ...getV2LendPositionsQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
-    queryClient,
-  )
-}
-
-export function useSuspenseV2LendPositions<
-  TData = Awaited<
-    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<typeof client.v2.lend.positions.$get>,
-  options?: {
-    query?: Omit<
-      UseSuspenseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getV2LendPositionsQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useSuspenseQuery(
-    { ...getV2LendPositionsQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
-    queryClient,
-  )
-}
-
 export function getV2LendVaultsQueryKey(args: InferRequestType<typeof client.v2.lend.vaults.$get>) {
   return ['v2', '/v2/lend/vaults', args] as const
 }
@@ -12155,6 +12860,99 @@ export function useSuspenseV2LendVaultsVaultId<
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useSuspenseQuery(
     { ...getV2LendVaultsVaultIdQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function getV2LendPositionsQueryKey(
+  args: InferRequestType<typeof client.v2.lend.positions.$get>,
+) {
+  return ['v2', '/v2/lend/positions', args] as const
+}
+
+export function getV2LendPositionsQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.v2.lend.positions.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2LendPositionsQueryKey>
+  >({
+    queryKey: getV2LendPositionsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v2.lend.positions.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function useV2LendPositions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<typeof client.v2.lend.positions.$get>,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2LendPositionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getV2LendPositionsQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseV2LendPositions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<typeof client.v2.lend.positions.$get>,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.v2.lend.positions.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2LendPositionsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getV2LendPositionsQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
     queryClient,
   )
 }
@@ -15963,6 +16761,662 @@ export function useSuspenseV2DataWebhooksSubscriptionsSubscriptionIdEvents<
         args,
         clientOptions,
       ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+) {
+  return ['v2', '/v2/data/webhooks/subscriptions/:subscriptionId/matches', args] as const
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryKey>
+  >({
+    queryKey: getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v2.data.webhooks.subscriptions[':subscriptionId'].matches.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useV2DataWebhooksSubscriptionsSubscriptionIdMatches<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV2DataWebhooksSubscriptionsSubscriptionIdMatches<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdMatchesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+) {
+  return ['v2', '/v2/data/webhooks/subscriptions/:subscriptionId/matches/:matchId', args] as const
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryKey>
+  >({
+    queryKey: getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v2.data.webhooks.subscriptions[':subscriptionId'].matches[':matchId'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+) {
+  return ['v2', '/v2/data/webhooks/subscriptions/:subscriptionId/deliveries', args] as const
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryKey>
+  >({
+    queryKey: getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useV2DataWebhooksSubscriptionsSubscriptionIdDeliveries<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV2DataWebhooksSubscriptionsSubscriptionIdDeliveries<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryKey(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+) {
+  return [
+    'v2',
+    '/v2/data/webhooks/subscriptions/:subscriptionId/deliveries/:deliveryId',
+    args,
+  ] as const
+}
+
+export function getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryKey>
+  >({
+    queryKey: getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries[':deliveryId'].$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function useV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryOptions<
+        TData,
+        TError
+      >(args, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdQueryOptions<
+        TData,
+        TError
+      >(args, clientOptions),
       ...queryOptions,
     },
     queryClient,

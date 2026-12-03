@@ -879,6 +879,7 @@ import type {
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRoute,
   patchAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdRoute,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdContentRoute,
+  getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRoute,
   postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessRoute,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSkillsRoute,
   getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSkillsSkillIdOutputRoute,
@@ -940,6 +941,9 @@ import type {
   postAccountsAccountIdContainersRegistriesRoute,
   deleteAccountsAccountIdContainersRegistriesDomainRoute,
   postAccountsAccountIdContainersRegistriesDomainCredentialsRoute,
+  getAccountsAccountIdContainersSnapshotsRoute,
+  deleteAccountsAccountIdContainersSnapshotsSnapshotIdRoute,
+  getAccountsAccountIdContainersSnapshotsSnapshotIdRoute,
   getAccountsAccountIdContainersUsageRoute,
   getAccountsAccountIdCustomCsrsRoute,
   postAccountsAccountIdCustomCsrsRoute,
@@ -7987,6 +7991,12 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdCo
   throw new Error('Not implemented')
 }
 
+export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessRouteHandler: RouteHandler<
   typeof postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessRoute
 > = async (c) => {
@@ -8349,6 +8359,24 @@ export const deleteAccountsAccountIdContainersRegistriesDomainRouteHandler: Rout
 
 export const postAccountsAccountIdContainersRegistriesDomainCredentialsRouteHandler: RouteHandler<
   typeof postAccountsAccountIdContainersRegistriesDomainCredentialsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdContainersSnapshotsRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdContainersSnapshotsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteAccountsAccountIdContainersSnapshotsSnapshotIdRouteHandler: RouteHandler<
+  typeof deleteAccountsAccountIdContainersSnapshotsSnapshotIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdContainersSnapshotsSnapshotIdRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdContainersSnapshotsSnapshotIdRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

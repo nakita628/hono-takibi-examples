@@ -1,7 +1,7 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "generated": true,
     "config": "91861e723019c962cc449298708172ebdeed15ea3cc5ab783d92eef1e5cbbb23",
     "sources": {
@@ -1246,8 +1246,8 @@
         "sha256": "ab9fdbc2e4957d8e9dd243851a3e9fb32dce3d178c6f69f4193d06e92960f205"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/version.yaml": {
-        "etag": "W/\"d9bb377707c95c5ae5dbb701ca2995e07a9e39d8255dbf97137c09d4e8dcceae\"",
-        "sha256": "bd22af5fe7dc6c3d2739b7b76c905c4e71f6d22079d7a7166acbcffb85d20060"
+        "etag": "W/\"370a11444b721e54690db1e34eb109f9a67aeb5d8de96c90b5a3295d64177a0a\"",
+        "sha256": "3b5e8fbd7668a4963cc111bb876eb27c362a3469ffbb629ff52aab617307e044"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/x-tag-groups.yaml": {
         "etag": "W/\"6a8ea8954dd13c72457bec419acb17a34592b194dc2ebbf456da1066f996f847\"",

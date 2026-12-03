@@ -3604,6 +3604,649 @@ To perform this operation, you must be authenticated by means of one of the foll
 api-key, partner-key
 </aside>
 
+## Get custom roles
+
+<a id="opIdgetCustomRoles"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/organization/roles \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /organization/roles`
+
+Returns the custom roles of the organization. Available for enterprise sub-accounts only.
+
+<h3 id="get-custom-roles-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page|query|integer|false|Page number.|
+|limit|query|integer|false|Number of roles per page.|
+|search|query|string|false|Filter roles by name.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 1,
+  "current_page": 1,
+  "total_pages": 1,
+  "roles": [
+    {
+      "id": "6650f2a1c2b3d4e5f6a7b8c9",
+      "name": "Campaign manager",
+      "users_count": 3,
+      "vertical_access": {
+        "property1": "string",
+        "property2": "string"
+      }
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+<h3 id="get-custom-roles-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Custom roles|Inline|
+|400|Bad Request|Error|Inline|
+|403|Forbidden|Error|Inline|
+
+<h3 id="get-custom-roles-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|none|Total number of roles.|
+|current_page|integer|true|none|none|
+|total_pages|integer|true|none|none|
+|roles|[object]|true|none|none|
+|» id|string|true|none|none|
+|» name|string|true|none|none|
+|» users_count|integer|true|none|Number of users assigned to the role.|
+|» vertical_access|object|false|none|Access level per product area (for example `marketing`, `crm`, `conversation`).|
+|» » **additionalProperties**|string|false|none|none|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Create a custom role
+
+<a id="opIdcreateCustomRole"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/organization/roles \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "name": "Campaign manager",
+    "all_features_access": false,
+    "privileges": [
+      {
+        "feature": "email_campaigns",
+        "permissions": [
+          "create_edit_delete"
+        ]
+      }
+    ]
+  }'
+```
+
+`POST /organization/roles`
+
+Creates a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.
+
+> Body parameter
+
+```json
+{
+  "name": "Campaign manager",
+  "all_features_access": false,
+  "privileges": [
+    {
+      "feature": "email_campaigns",
+      "permissions": [
+        "create_edit_delete"
+      ]
+    }
+  ]
+}
+```
+
+<h3 id="create-a-custom-role-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[customRoleRequest](#schemacustomrolerequest)|true|none|
+|» name|body|string|true|Name of the role. Must be unique in the organization.|
+|» all_features_access|body|boolean|false|Grant every feature available to the organization. When `true`, `privileges` is ignored.|
+|» privileges|body|[object]|false|Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.|
+|» » feature|body|string|true|none|
+|» » permissions|body|[string]|true|none|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+<h3 id="create-a-custom-role-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Role created|Inline|
+|400|Bad Request|Error|Inline|
+|403|Forbidden|Error|Inline|
+|409|Conflict|Error|Inline|
+
+<h3 id="create-a-custom-role-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|ID of the created role.|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **409**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Get a custom role
+
+<a id="opIdgetCustomRole"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/organization/roles/string \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /organization/roles/{roleId}`
+
+Returns a custom role and its permissions. Available for enterprise sub-accounts only.
+
+<h3 id="get-a-custom-role-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|roleId|path|string|true|ID of the role.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "6650f2a1c2b3d4e5f6a7b8c9",
+  "name": "Campaign manager",
+  "users_count": 3,
+  "privileges": [
+    {
+      "feature": "Email campaign",
+      "permissions": [
+        "Create / edit / delete"
+      ]
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+<h3 id="get-a-custom-role-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Custom role|Inline|
+|400|Bad Request|Error|Inline|
+|403|Forbidden|Error|Inline|
+|404|Not Found|Error|Inline|
+
+<h3 id="get-a-custom-role-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|name|string|true|none|none|
+|users_count|integer|true|none|none|
+|privileges|[object]|true|none|none|
+|» feature|string|true|none|none|
+|» permissions|[string]|true|none|none|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Update a custom role
+
+<a id="opIdupdateCustomRole"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/organization/roles/string \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "name": "Campaign manager",
+    "all_features_access": false,
+    "privileges": [
+      {
+        "feature": "email_campaigns",
+        "permissions": [
+          "create_edit_delete"
+        ]
+      }
+    ]
+  }'
+```
+
+`PUT /organization/roles/{roleId}`
+
+Replaces the name and permissions of a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.
+
+> Body parameter
+
+```json
+{
+  "name": "Campaign manager",
+  "all_features_access": false,
+  "privileges": [
+    {
+      "feature": "email_campaigns",
+      "permissions": [
+        "create_edit_delete"
+      ]
+    }
+  ]
+}
+```
+
+<h3 id="update-a-custom-role-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|roleId|path|string|true|ID of the role.|
+|body|body|[customRoleRequest](#schemacustomrolerequest)|true|none|
+|» name|body|string|true|Name of the role. Must be unique in the organization.|
+|» all_features_access|body|boolean|false|Grant every feature available to the organization. When `true`, `privileges` is ignored.|
+|» privileges|body|[object]|false|Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.|
+|» » feature|body|string|true|none|
+|» » permissions|body|[string]|true|none|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+<h3 id="update-a-custom-role-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Role updated|None|
+|400|Bad Request|Error|Inline|
+|403|Forbidden|Error|Inline|
+|404|Not Found|Error|Inline|
+|409|Conflict|Error|Inline|
+
+<h3 id="update-a-custom-role-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **409**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Delete a custom role
+
+<a id="opIddeleteCustomRole"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/organization/roles/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`DELETE /organization/roles/{roleId}`
+
+Deletes a custom role. A role assigned to users or pending invitations cannot be deleted. Available for enterprise sub-accounts only.
+
+<h3 id="delete-a-custom-role-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|roleId|path|string|true|ID of the role.|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": "forbidden",
+  "message": "custom roles are only available for enterprise sub-accounts",
+  "role_id": "6650f2a1c2b3d4e5f6a7b8c9"
+}
+```
+
+<h3 id="delete-a-custom-role-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Role deleted|None|
+|400|Bad Request|Error|Inline|
+|403|Forbidden|Error|Inline|
+|404|Not Found|Error|Inline|
+|409|Conflict|Error|Inline|
+
+<h3 id="delete-a-custom-role-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+Status Code **409**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|Error code.|
+|message|string|true|none|Readable message associated to the failure.|
+|role_id|string|false|none|Existing role with the same permissions (`role_duplicate_privileges` only).|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
 ## Revoke user permission
 
 <a id="opIdputRevokeUserPermission"></a>
@@ -29096,6 +29739,2120 @@ To perform this operation, you must be authenticated by means of one of the foll
 api-key, partner-key
 </aside>
 
+<h1 id="brevo-api-automation">Automation</h1>
+
+## List automation trigger and step types
+
+<a id="opIdgetAutomationCatalog"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/catalog \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /automation/catalog`
+
+Returns the trigger types and step types your account can use in an automation workflow, each with a short description.
+
+Only the types listed are accepted by `POST /automation/workflows`: a type that is missing is not available for your account (plan or setup). The API supports these triggers: `added_to_lists`, `removed_from_lists`, `order_created`, `cart_updated`, `custom_event`, `contact_match_one_segment`, `anniversary`, `page_visited` and `manual_trigger`; and these steps: `send_email`, `time_delay`, `add_to_list`, `remove_from_list`, `update_contact_attribute`, `call_webhook`, `send_sms`, `delete_contact`, `blocklist_contact`, `start_another_workflow`, `go_to_step` and `percentage_split`. Steps run one after the other; a `percentage_split` divides contacts between paths and a `go_to_step` jumps back to an earlier step. Conditions and other splits (if/else, wait until an event) can only be set in the Brevo automation editor.
+
+A step can list `unavailable_fields`: fields not enabled for your account, refused when sent (for example `auth` and `headers` of `call_webhook` when webhook authentication is not enabled). `order_created` and `cart_updated` need eCommerce enabled for the account: until it is, they are returned in `unavailable_triggers` with a `message` saying what to set up in Brevo.
+
+Use `category` to list one category only, for example `contacts`, `ecommerce` or `messaging`. Each returned type also has its `category`.
+
+
+<h3 id="list-automation-trigger-and-step-types-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|category|query|string|false|Optional. Return only the trigger and step types of one category, the editor's sidebar categories in lower case. `crm` is accepted for `deals`. The value is case-sensitive; any other value is refused with 400.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|category|contacts|
+|category|messaging|
+|category|forms|
+|category|ecommerce|
+|category|email|
+|category|whatsapp|
+|category|webhooks|
+|category|automations|
+|category|conversations|
+|category|wallet|
+|category|deals|
+|category|meetings|
+|category|quote|
+|category|loyalty|
+|category|phone|
+|category|website|
+|category|payment|
+|category|push|
+|category|product|
+|category|custom|
+|category|conditions|
+|category|crm|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "triggers": [
+    {
+      "type": "string",
+      "category": "contacts",
+      "description": "string",
+      "event_names": [
+        "string"
+      ],
+      "readiness": "string"
+    }
+  ],
+  "unavailable_triggers": [
+    {
+      "type": "string",
+      "category": "contacts",
+      "requires": "string",
+      "message": "string"
+    }
+  ],
+  "steps": [
+    {
+      "type": "string",
+      "category": "contacts",
+      "description": "string",
+      "unavailable_fields": [
+        "string"
+      ]
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="list-automation-trigger-and-step-types-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Types available to this account|Inline|
+|400|Bad Request|`category` is not one of the listed values (code `bad_request`, message `unknown category "..."` listing the valid values).|[errorModel](#schemaerrormodel)|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|503|Service Unavailable|A lookup the catalog needs is unavailable. Try again later.|[errorModel](#schemaerrormodel)|
+
+<h3 id="list-automation-trigger-and-step-types-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|triggers|[object]|false|none|Trigger types this account can use|
+|» type|string|false|none|The trigger type, as used in `triggers[].type`|
+|» category|string|false|none|Category of the type, as accepted by the `category` parameter|
+|» description|string|false|none|none|
+|» event_names|[string]|false|none|custom_event only. The custom events the account already receives; `event_name` must be one of them.|
+|» readiness|string|false|none|no_event_yet for order_created or cart_updated when eCommerce is active but the account has not received such an event yet; the automation starts with the first one. Absent otherwise.|
+|unavailable_triggers|[object]|false|none|Triggers this account cannot use yet, with what they need. Always present (empty when none).|
+|» type|string|false|none|The trigger type|
+|» category|string|false|none|Category of the type, as accepted by the `category` parameter|
+|» requires|string|false|none|What is missing, for example ecommerce_activation|
+|» message|string|false|none|What must be set up in Brevo before the trigger can be used.|
+|steps|[object]|false|none|Step types this account can use|
+|» type|string|false|none|The step type, as used in `steps[].type`|
+|» category|string|false|none|Category of the type, as accepted by the `category` parameter|
+|» description|string|false|none|none|
+|» unavailable_fields|[string]|false|none|Fields of this step that are not enabled for this account and are refused with `not_available`, for example ["auth", "headers"] on call_webhook when webhook authentication is not enabled. Absent when every field is available.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Get the fields of a trigger or step type
+
+<a id="opIdgetAutomationStepSchema"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/catalog/string/schema \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /automation/catalog/{type}/schema`
+
+Returns the JSON Schema of one trigger type or step type listed by `GET /automation/catalog`: its fields, which ones are required and their allowed values.
+
+For a trigger, the fields go next to `type` in the trigger object. For a step, they go in an object named after the step type, for example `{"id": "mail", "type": "send_email", "send_email": {"template_id": 12}, "next": null}`.
+
+A field with `x-lookup` takes an ID from another resource. The value names that lookup: `lists_get_lists` is `GET /contacts/lists`, `segments_get_segments` is `GET /contacts/segments`, `attributes_get_attributes` is `GET /contacts/attributes`, `templates_get_smtp_templates` is `GET /smtp/templates`, `transac_templates_get_sms_templates` is `GET /transactionalSMS/templates`, `senders_get_senders` is `GET /senders` and `automation_list_workflows` is `GET /automation/workflows`.
+
+
+<h3 id="get-the-fields-of-a-trigger-or-step-type-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|type|path|string|true|A trigger type or step type, exactly as listed by `GET /automation/catalog` (for example `send_email`, `start_another_workflow`, `go_to_step`, `percentage_split`). A type the catalog does not list is answered with 404.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "title": "send_email",
+  "description": "Sends an email. The template is copied for this automation, so later edits to the source template do not change it.",
+  "x-kind": "step",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "send_email"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,32}$"
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "send_email": {
+      "type": "object",
+      "properties": {
+        "template_id": {
+          "type": "integer",
+          "minimum": 1,
+          "x-lookup": "`GET /smtp/templates`"
+        }
+      },
+      "required": [
+        "template_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "send_email",
+    "next"
+  ],
+  "additionalProperties": false
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="get-the-fields-of-a-trigger-or-step-type-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Schema of the type|Inline|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|404|Not Found|Unknown trigger or step type|[errorModel](#schemaerrormodel)|
+
+<h3 id="get-the-fields-of-a-trigger-or-step-type-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|title|string|false|none|The type name|
+|description|string|false|none|What the trigger or step does|
+|x-kind|string|false|none|trigger or step|
+|type|string|false|none|Always object|
+|properties|object|false|none|The fields of the trigger or step object, as JSON Schema|
+|required|[string]|false|none|Fields that must be sent|
+|additionalProperties|boolean|false|none|Always false. Unknown fields are refused.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|x-kind|trigger|
+|x-kind|step|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## List automation workflows
+
+<a id="opIdlistWorkflows"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/workflows \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /automation/workflows`
+
+Returns the account's automation workflows with their ID, name and status, newest first. Filter by part of the name with `name` and by status with `status`. At most `limit` workflows are returned (50 by default); when `total_workflows_count` is larger, page with `offset`.
+
+
+<h3 id="list-automation-workflows-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|query|string|false|Optional. Part of the automation's name, case-insensitive (for example "welcome" finds "Welcome series"). A value made only of digits also matches the automation with that ID. 1 to 255 characters.|
+|status|query|string|false|Optional. Only automations with this status. active, pause, or inactive (a draft or a stopped automation).|
+|limit|query|integer(int64)|false|Optional. Number of automations to return, 1 to 100 (default 50). If `total_workflows_count` is larger than the number returned, page with `offset` or narrow with `name`.|
+|offset|query|integer(int64)|false|Optional. Number of matching automations to skip, for paging with `limit`.|
+|triggerTypes|query|string|false|Optional. Comma-separated object types that start the automation, as the Brevo automation list filters them (`contacts` for automations on contacts). Usually leave it out.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|status|active|
+|status|pause|
+|status|inactive|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "total_workflows_count": 2,
+  "workflows": [
+    {
+      "id": 1302,
+      "name": "Welcome series v2",
+      "status": "inactive"
+    },
+    {
+      "id": 1271,
+      "name": "Welcome series",
+      "status": "active"
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="list-automation-workflows-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The matching automations|Inline|
+|400|Bad Request|A query parameter is unknown, given twice, or out of range|[errorModel](#schemaerrormodel)|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+
+<h3 id="list-automation-workflows-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|total_workflows_count|integer(int64)|false|none|Number of automations that match the filters, whatever `limit` and `offset`|
+|workflows|[object]|false|none|The matching automations, newest first|
+|» id|integer(int64)|false|none|ID of the automation, for `GET /automation/workflows/{workflowId}` and `PUT /automation/workflows/{workflowId}`|
+|» name|string|false|none|Name of the automation, as shown in Brevo|
+|» status|string|false|none|active, pause, or inactive (a draft or a stopped automation)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Create an automation workflow
+
+<a id="opIdcreateWorkflow"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/workflows \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "name": "Welcome series",
+    "description": "Welcomes new newsletter subscribers",
+    "reentry": {
+      "allowed": true,
+      "delay": "string"
+    },
+    "triggers": [
+      {
+        "type": "added_to_lists",
+        "lists": [
+          {
+            "id": 1,
+            "name": "string"
+          }
+        ],
+        "event_name": "string",
+        "segment": {
+          "id": 1,
+          "name": "string"
+        },
+        "schedule": {},
+        "attribute": "string",
+        "when": "same_day",
+        "offset": {
+          "duration": 1,
+          "unit": "day"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "mail",
+        "type": "send_email",
+        "next": "string",
+        "send_email": {},
+        "time_delay": {},
+        "add_to_list": {},
+        "remove_from_list": {},
+        "update_contact_attribute": {},
+        "call_webhook": {},
+        "send_sms": {},
+        "delete_contact": {},
+        "blocklist_contact": {},
+        "start_another_workflow": {},
+        "go_to_step": {},
+        "percentage_split": {}
+      }
+    ]
+  }'
+```
+
+`POST /automation/workflows`
+
+Creates a whole automation workflow (triggers and steps) as a draft, in one call. The workflow is never activated by this call: activate it with `PUT /automation/workflows/{workflowId}/status`.
+
+Get the available types from `GET /automation/catalog` and the fields of each type from `GET /automation/catalog/{type}/schema`. IDs of lists, segments, attributes, templates and senders come from `GET /contacts/lists`, `GET /contacts/segments`, `GET /contacts/attributes`, `GET /smtp/templates` and `GET /senders`. To check a body without creating anything, send it to `POST /automation/workflows/validate`.
+
+When the body is not valid, nothing is created and the 400 lists every problem with its JSON path. Each `send_email` template is copied for the workflow. The response has the new workflow's ID, the same `warnings` as validation (for example `list_name_replaced`, `reentry_recommended` or `event_data_unavailable`), and its `definition` as `GET /automation/workflows/{workflowId}` returns it.
+
+
+> Body parameter
+
+```json
+{
+  "name": "Welcome series",
+  "description": "Welcomes new newsletter subscribers",
+  "reentry": {
+    "allowed": true,
+    "delay": "string"
+  },
+  "triggers": [
+    {
+      "type": "added_to_lists",
+      "lists": [
+        {
+          "id": 1,
+          "name": "string"
+        }
+      ],
+      "event_name": "string",
+      "segment": {
+        "id": 1,
+        "name": "string"
+      },
+      "schedule": {},
+      "attribute": "string",
+      "when": "same_day",
+      "offset": {
+        "duration": 1,
+        "unit": "day"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "mail",
+      "type": "send_email",
+      "next": "string",
+      "send_email": {},
+      "time_delay": {},
+      "add_to_list": {},
+      "remove_from_list": {},
+      "update_contact_attribute": {},
+      "call_webhook": {},
+      "send_sms": {},
+      "delete_contact": {},
+      "blocklist_contact": {},
+      "start_another_workflow": {},
+      "go_to_step": {},
+      "percentage_split": {}
+    }
+  ]
+}
+```
+
+<h3 id="create-an-automation-workflow-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|The whole automation. Unknown fields and values of the wrong JSON type are refused with a 400 that lists them.|
+|» name|body|string|true|Name of the automation, as shown in Brevo. 1 to 255 characters.|
+|» description|body|string|false|Optional internal description of the automation|
+|» reentry|body|object|false|Optional. Whether a contact can enter the automation again: `{"allowed": true, "delay": "P1D"}`. Omitted = each contact runs this workflow at most once, ever. Set allowed:true (optionally delay) for recurring intents like every order/visit/week/year. `delay` is one ISO 8601 unit (P1M, P2W, P3D, PT5H, PT30M, at most 12 months), the minimum time before the same contact can enter again. Send `delay` only with `allowed: true`; it is refused otherwise. Without `allowed: true`, validate and create return a `reentry_recommended` warning for each order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger.<br>|
+|» » allowed|body|boolean|false|Contacts can enter the automation again. Omitted or false = each contact runs this workflow at most once, ever.|
+|» » delay|body|string|false|Minimum time before a contact can enter again, one ISO 8601 unit such as P1D|
+|» triggers|body|[object]|true|What starts the automation: 1 to 3 trigger objects, each type at most once. Each object has `type` plus the fields of that type, at the top level of the object; a field the type does not use is refused. Get the fields with `GET /automation/catalog/{type}/schema`. Types and their fields: `added_to_lists` and `removed_from_lists` (`lists`: [`{"id", "name"}`] from `GET /contacts/lists`; removed_from_lists starts when a contact is removed from one of the lists, not when it is moved from one list to another); `order_created`, `cart_updated`, `page_visited` (no field); `manual_trigger` (no field: it starts only for the contacts someone adds by hand in the Brevo app once the automation is active; this API cannot add them); `custom_event` (`event_name`, one of the `event_names` that `GET /automation/catalog` lists for custom_event); `contact_match_one_segment` (`segment`: `{"id", "name"}` from `GET /contacts/segments`, `schedule`: `{"time": "9:00" (24-hour H:MM or HH:MM), "timezone": "Europe/Paris", "interval": "daily\|weekly\|monthly\|yearly", "day_of_week": 1=Monday ... 7=Sunday (ISO), ...}`; it runs on every scheduled date, but without `reentry` allowed a contact goes through it only once); `anniversary` (`attribute`: a date attribute from `GET /contacts/attributes`, `when`: same_day\|before_the_date\|after_the_date, `offset`: `{"duration", "unit": day\|week\|month}` for before or after, `schedule`: `{"time", "timezone"}`; it compares day and month only, so it matches every year, and a yearly send, such as a birthday email, needs `reentry` allowed).<br>|
+|» » type|body|string|true|Trigger type, as listed by `GET /automation/catalog`|
+|» » lists|body|[object]|false|added_to_lists and removed_from_lists only. Lists that start the automation when a contact is added to one of them (added_to_lists) or removed from one of them (removed_from_lists), each `{"id", "name"}` from `GET /contacts/lists`.|
+|» » » id|body|integer|true|List ID|
+|» » » name|body|string|true|List name. When it differs from the account's name, the account's name is stored and a list_name_replaced warning is returned.|
+|» » event_name|body|string|false|custom_event only. Name of the custom event, at most 100 characters; one of `event_names` from `GET /automation/catalog`.|
+|» » segment|body|object|false|contact_match_one_segment only. The segment, `{"id", "name"}` from `GET /contacts/segments`.|
+|» » » id|body|integer|true|Segment ID|
+|» » » name|body|string|true|Segment name|
+|» » schedule|body|object|false|contact_match_one_segment and anniversary. When the trigger runs. `time` (24-hour H:MM or HH:MM, for example 9:00, 09:00 or 14:30) and `timezone` (IANA, for example Europe/Paris) are required. contact_match_one_segment also takes `interval` (daily, weekly, monthly, yearly; daily when omitted) and only the fields that interval uses: daily `weekdays_only`; weekly `day_of_week` (required, ISO 1=Monday ... 7=Sunday); monthly `repeat_on` (required: first_day_of_month, last_day_of_month, specific_date_of_month or specific_day_of_week); yearly `month` (required, 1 to 12) and `repeat_on`. With repeat_on specific_date_of_month, `date_of_month` (1 to 31) is required; with specific_day_of_week, `week_of_month` (first, second, third, fourth, last) and `day_of_week` are; first_day_of_month and last_day_of_month take neither. A field the interval does not use is refused with invalid_value, an explicit 0 included, and in a yearly schedule date_of_month must exist in month (at most 29 in February, 30 in April, June, September and November). Errors point at the field, for example triggers[0].schedule.day_of_week. anniversary takes only time and timezone.|
+|» » attribute|body|string|false|anniversary only. Name of a date attribute, from `GET /contacts/attributes`; send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them.|
+|» » when|body|string|false|anniversary only. On the date, or before or after it by `offset`. Only the day and month are compared, so the trigger matches every year; a yearly send needs `reentry` allowed.|
+|» » offset|body|object|false|anniversary only. Required with before_the_date and after_the_date, not used with same_day.|
+|» » » duration|body|integer|true|How many units before or after the date|
+|» » » unit|body|string|true|Unit of duration|
+|» steps|body|[object]|true|What the automation does, 1 to 50 step objects, one after the other, divided into paths by a percentage_split: `{"id": "<your label>", "type": "<step type>", "<step type>": {<fields>}, "next": "<label of the next step>" or null}`. `id` is your own label (letters, digits, _ or -, unique), `next` is required: another step's id, or null for the last step of a path. A step follows at most one other step, so paths never join again; every path ends with a step whose next is null; the only paths are the variants of a percentage_split and the only loop is a go_to_step. At least one step must not be a time_delay, and the last step cannot be a time_delay. A delete_contact step must be the last step (next null). The fields of each type go in the object named after the type; get them with `GET /automation/catalog/{type}/schema`. Types and their object: `send_email` `{"template_id", optional "tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` (an email template from `GET /smtp/templates`, or one made with `POST /smtp/templates` with the `senderId` of an active sender from `GET /senders`, which the automation sends from; it is copied for the automation; "tags": a non-empty array of unique, non-empty strings; "frequency_cap": true applies the account's email frequency cap to this email; "cc" and "bcc": `{"contact_attribute"}`, the exact name of a text attribute from `GET /contacts/attributes` that holds an email address, matched as for update_contact_attribute, fixed addresses are not supported; "send_window": see below); `time_delay` `{"duration": ISO 8601 such as P2D, PT2H30M, P1M, P2W}`; `add_to_list` and `remove_from_list` `{"lists": [{"id", "name"}]}` from `GET /contacts/lists`; `update_contact_attribute` `{"attribute", "action": set\|clear, "type": text\|boolean\|category\|date\|number\|multiple_choice, "value", "index", "date_mode": custom\|dynamic, "operation": replace\|add\|subtract}` from `GET /contacts/attributes` (send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them; an attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available, while Brevo default attributes such as OPT_IN, DOUBLE_OPT-IN or JOB_TITLE, and user attributes whose name starts with "_", are accepted, as in the editor; a category needs both "index", the option's `value` in the attribute's enumeration, which is what is written to the contact, and "value", that option's label, shown in the editor; they must name the same option, otherwise the step is refused with invalid_value; a custom date is YYYY-MM-DD, other formats are refused; a number attribute (the float type of `GET /contacts/attributes`) needs "operation" with set, and "operation" is refused on any other type: replace writes "value", a JSON number, and add or subtract change the contact's current value by it (not negative); a multiple_choice "value" is a non-empty array of option labels from the attribute's `multiCategoryOptions`; clear works for both and takes no value); `call_webhook` `{"url", "include_contact_attributes", "include_event_data", "auth", "headers"}` (include_event_data when not every trigger is an event is accepted with an event_data_unavailable warning; send `auth` or `headers` only when call_webhook in `GET /automation/catalog` has no `unavailable_fields` listing them: they are refused with `not_available` when webhook authentication is not enabled for the account); `send_sms` `{"sender", "content" or "template_id", "sms_type": transactional\|marketing, optional "unicode", "send_window", "event_data", "link_tracking" (true shortens and tracks the links of the SMS, as the editor's link shortener does), and for a text SMS "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions"}` ("template_id": an SMS template from `GET /transactionalSMS/templates`, copied for the automation, instead of "content"; it is not allowed with content or the US compliance fields, and it is refused with `not_available` when send_sms in `GET /automation/catalog` lists it in `unavailable_fields`; warnings: unicode_needed, us_compliance_off and event_data_unavailable, see the send_sms object); `delete_contact` `{}` (deletes the contact and its data, which cannot be undone; it must be the last step); `blocklist_contact` `{"scope": transactional\|marketing\|both, "senders": [sender email addresses]}` ("senders" is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account). `start_another_workflow` `{"workflow_id", optional "step_id"}` (moves the contact into another automation of the account, from `GET /automation/workflows`, at its first step or at "step_id", a step id of that automation as `GET /automation/workflows/{workflowId}` returns it; never this automation itself, use go_to_step for that; the target must be active when contacts reach the step, otherwise they skip it: an inactive target gives the warning destination_inactive, and an unknown one is refused with workflow_not_found or workflow_step_not_found); `go_to_step` `{"step"}` (jumps back to another step of this automation, by its id or label, not to itself or to another go_to_step; it ends its path, so its own next is null; the engine sends a contact through the same go_to_step at most 5 times; a loop with no time_delay in it gives the warning loop_without_delay); `percentage_split` `{"variants": [{"percentage", "next"}]}` (divides contacts at random between 2 or more paths: each variant has a percentage, above 0 with at most one decimal, all of them summing to 100, and "next", the id of the first step of its path or null to end that path at the split; the split's own next is null; 2 variants on any plan and up to 10 on Enterprise and Pro plans, more is refused with restricted_by_plan). "send_window" (send_email and send_sms) is `{"timezone": IANA such as Europe/Paris, required, and exactly one of "days": [{"day": monday ... sunday, "from": "HH:MM", "to": "HH:MM"}] (each day at most once, two-digit 24-hour times from 00:00 to 23:59, from before to; outside them the message waits for the next allowed time) or "exact_date_time": RFC 3339 such as 2026-12-24T09:00:00+01:00, in the future and at most 2 years ahead}`; without it the message is sent as soon as the contact reaches the step. "event_data" (send_email and send_sms, optional) is `{"mode": "event_triggered_automation"}` (the event that started the run) or `{"mode": "latest_event_instance", "source", "event_name"}` (the contact's latest event of that kind, whatever started the run; source and event_name are required and must be an event the account has, as in `GET /automation/catalog`); it is what the `{{ params.* }}` variables of the message read. Without it, a step of a workflow whose triggers are all events uses the triggering event (reading the workflow back shows it as event_triggered_automation), and other workflows get no event data. event_triggered_automation with no event trigger is accepted with the warning event_data_unavailable (the variables stay empty).<br>|
+|» » id|body|string|true|Your label for this step, unique in the request. 1 to 32 letters, digits, _ or -. Not stored; Brevo assigns the real step IDs.|
+|» » type|body|string|true|Step type, as listed by `GET /automation/catalog`|
+|» » next|body|string \| null|true|The id of the step that runs after this one, or null for the last step. Always send it.|
+|» » send_email|body|object|false|send_email steps only: `{"template_id": <ID of an email template>}`, plus optional "tags" (a non-empty array of unique, non-empty strings), "frequency_cap" (true applies the account's email frequency cap), "send_window" (`{"timezone", "days": [{"day", "from", "to"}]}` or `{"timezone", "exact_date_time"}`) and "cc" and "bcc" (`{"contact_attribute": <exact name of a text attribute that holds an email address>}`; a unique case-insensitive match is rewritten to the account's name, names that differ only in case are refused with invalid_value). The template is copied for this automation.|
+|» » time_delay|body|object|false|time_delay steps only: `{"duration": "P2D"}`. ISO 8601 duration in months, weeks, days, hours and minutes; at least 1 minute, at most 999 minutes, hours or days and 60 months.|
+|» » add_to_list|body|object|false|add_to_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.|
+|» » remove_from_list|body|object|false|remove_from_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.|
+|» » update_contact_attribute|body|object|false|update_contact_attribute steps only: `{"attribute", "action": "set" or "clear", "type": "text", "boolean", "category", "date", "number" or "multiple_choice"}`. "attribute" is the exact name from `GET /contacts/attributes`: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them. An attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available; Brevo default attributes such as OPT_IN or DOUBLE_OPT-IN, and user attributes starting with "_", are accepted. With set: "value" (a string for text, true or false for boolean; for category both "index", the integer option value from the attribute's enumeration in `GET /contacts/attributes`, which is what is written to the contact, and "value", that option's label, shown in the editor (if they name different options, the contact gets the index's option); for date with "date_mode": "custom" a date YYYY-MM-DD such as 2026-12-25, any other format is refused); "date_mode": "dynamic" writes the date the step runs and takes no value. For number, set needs "operation": "replace", "add" or "subtract" and a JSON number "value" (not negative with add or subtract); "operation" is refused on other types. For multiple_choice, set takes a non-empty array of option labels from the attribute's multiCategoryOptions. clear takes no value.|
+|» » call_webhook|body|object|false|call_webhook steps only: `{"url" (public http or https URL, at most 2048 characters, no credentials in it; localhost, private IP and cluster-internal hosts are refused), "include_contact_attributes": bool, "include_event_data": bool (sends the triggering event; when not every trigger is an event (order_created, cart_updated, custom_event, page_visited) it is accepted with an event_data_unavailable warning, and contacts that did not start from an event send no event data), "auth": {"type": "none", "basic" (username, password) or "token" (token)}, "headers": [{"key", "value"}] (at most 20; keys unique, compared ignoring case; no Authorization header with auth basic or token, which sets it)}`. Errors point at the field: auth.type, auth.username, auth.password, auth.token or headers[i].key. auth and headers are refused (not_available) when `GET /automation/catalog` lists them in call_webhook's `unavailable_fields`: webhook authentication is not enabled for this account. They are never returned by `GET /automation/workflows/{workflowId}`.|
+|» » send_sms|body|object|false|send_sms steps only: `{"sender", "content", "sms_type": "transactional" or "marketing", "unicode": bool}`, or "template_id" (an SMS template from `GET /transactionalSMS/templates`, copied for the automation) instead of "content". Optional "send_window", as for send_email. Optional US compliance, text SMS only: "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions" (the last two are used only with manage_us_compliance true). Warnings: unicode_needed when content has characters outside the GSM 7-bit alphabet and unicode is not true; us_compliance_off when organisation_prefix or unsubscribe_instructions are sent without manage_us_compliance true (they are not stored); event_data_unavailable when content uses event variables (`{{ params.* }}`) while not every trigger is an event and no event_data is set (they stay empty).|
+|» » delete_contact|body|object|false|delete_contact steps only: `{}` (no fields). Deletes the contact and its data from the account, which cannot be undone. It must be the last step (next null).|
+|» » blocklist_contact|body|object|false|blocklist_contact steps only: `{"scope": "transactional", "marketing" or "both", "senders": [sender email addresses]}`. transactional blocks transactional emails from the senders listed, marketing every marketing email, both both of them. senders is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account.|
+|» » start_another_workflow|body|object|false|start_another_workflow steps only: `{"workflow_id": <ID of another automation of the account>, "step_id": <optional step ID of that automation>}`. The contact moves into that automation, at its first step or at `step_id`. The target must be active when contacts reach the step, otherwise they skip it.|
+|» » go_to_step|body|object|false|go_to_step steps only: `{"step": <id or label of another step of this automation>}`. Jumps back to that step; it ends its path, so its own `next` is null. A contact goes through the same go_to_step at most 5 times.|
+|» » percentage_split|body|object|false|percentage_split steps only: `{"variants": [{"percentage": <above 0, at most one decimal>, "next": <first step of the path, or null>}]}`. Divides contacts at random between 2 or more paths whose percentages sum to 100; its own `next` is null. 2 variants on any plan, up to 10 on Enterprise and Pro plans.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » type|added_to_lists|
+|» » type|order_created|
+|» » type|cart_updated|
+|» » type|custom_event|
+|» » type|contact_match_one_segment|
+|» » type|anniversary|
+|» » type|page_visited|
+|» » type|removed_from_lists|
+|» » type|manual_trigger|
+|» » when|same_day|
+|» » when|before_the_date|
+|» » when|after_the_date|
+|» » » unit|day|
+|» » » unit|week|
+|» » » unit|month|
+|» » type|send_email|
+|» » type|time_delay|
+|» » type|add_to_list|
+|» » type|remove_from_list|
+|» » type|update_contact_attribute|
+|» » type|call_webhook|
+|» » type|send_sms|
+|» » type|delete_contact|
+|» » type|blocklist_contact|
+|» » type|start_another_workflow|
+|» » type|go_to_step|
+|» » type|percentage_split|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": 0,
+  "status": "string",
+  "warnings": [
+    {
+      "path": "string",
+      "code": "string",
+      "message": "string",
+      "template_id": 0
+    }
+  ],
+  "definition": {
+    "id": 0,
+    "name": "string",
+    "description": "string",
+    "version": "string",
+    "status": "active",
+    "editor": "string",
+    "editor_url": "string",
+    "triggers": [
+      {
+        "id": 0,
+        "type": "string",
+        "source": "string",
+        "reentry": {
+          "allowed": true,
+          "delay": "string"
+        },
+        "event_name": "string",
+        "lists": [
+          {}
+        ],
+        "segment": {},
+        "schedule": {},
+        "attribute": "string",
+        "when": "string",
+        "offset": {},
+        "incomplete": true
+      }
+    ],
+    "steps": [
+      {
+        "id": 0,
+        "type": "string",
+        "next": 0
+      }
+    ]
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path",
+  "errors": [
+    {
+      "path": "string",
+      "code": "string",
+      "message": "string"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 424 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="create-an-automation-workflow-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Draft created|Inline|
+|400|Bad Request|The workflow is not valid. Nothing was created. Fix every item of `errors` and send the request again.|Inline|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to create automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|424|Failed Dependency|An email template could not be copied for the automation (code `failed_dependency`). Nothing was created.|[errorModel](#schemaerrormodel)|
+|503|Service Unavailable|A lookup or a write was unavailable. Nothing was created. Try again later.|[errorModel](#schemaerrormodel)|
+
+<h3 id="create-an-automation-workflow-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|none|ID of the new automation. The draft is listed in Brevo under Automations.|
+|status|string|false|none|Status of the new automation. Always a draft (inactive) until it is activated.|
+|warnings|[object]|false|none|Problems that do not block the draft but should be resolved before activating it, the same as validate returns, for example an email template that is inactive or has no sender, a recurring trigger without re-entry, or a list name replaced by the account's.|
+|» path|string|false|none|Where the problem is, for example steps[1].send_email.template_id or triggers[0]|
+|» code|string|false|none|template_inactive, template_no_sender, reentry_recommended, event_data_unavailable, list_name_replaced, segment_name_replaced, unicode_needed or us_compliance_off|
+|» message|string|false|none|What the warning means and how to resolve it|
+|» template_id|integer|false|none|The template concerned (template warnings only)|
+|definition|object|false|none|The new workflow, as `GET /automation/workflows/{workflowId}` returns it, with `editor_url`|
+|» id|integer(int64)|true|none|ID of the automation|
+|» name|string|true|none|Name of the automation|
+|» description|string|false|none|Internal description of the automation, when it has one|
+|» version|string|true|none|Identifies the current content of the automation; `PUT /automation/workflows/{workflowId}` needs it|
+|» status|string|true|none|active, pause, or inactive (a draft or a stopped automation)|
+|» editor|string|false|none|Editor the automation was built with|
+|» editor_url|string|false|none|Link that opens the automation in the Brevo automation editor; left out when not available|
+|» triggers|[object]|true|none|Entry triggers, each with `id`, `type`, `source` and `reentry` `{"allowed", "delay"}`, plus the trigger's settings with the same names as in `POST /automation/workflows`, when they are stored: `lists` [`{"id", "name"}`], `segment` `{"id", "name"}`, `schedule` `{"time", "timezone", "interval", "day_of_week", ...}`, `attribute`, `when` and `offset` `{"duration", "unit"}` for anniversary, `event_name` for a custom event. A custom event trigger has type `custom_event`, whatever editor made it. A setting that is not stored is left out.<br>|
+|» » id|integer|false|none|Trigger id. Send it back as the trigger's `id` in `PUT /automation/workflows/{workflowId}` to keep the trigger.|
+|» » type|string|false|none|Trigger type; `custom_event` for a custom event, whatever editor made it|
+|» » source|string|false|none|Where the event comes from, for example custom|
+|» » reentry|object|false|none|Whether a contact can enter the automation again. The same for every trigger of the workflow.|
+|» » » allowed|boolean|false|none|False: each contact runs the workflow at most once, ever|
+|» » » delay|string|false|none|Minimum time before a contact can enter again, ISO 8601; left out when none|
+|» » event_name|string|false|none|custom_event only. The custom event's name.|
+|» » lists|[object]|false|none|Lists that start the automation, each `{"id", "name"}`|
+|» » segment|object|false|none|The segment `{"id", "name"}`|
+|» » schedule|object|false|none|When the trigger runs, as written to `POST /automation/workflows` (day_of_week is ISO, 1=Monday ... 7=Sunday)|
+|» » attribute|string|false|none|anniversary only. The date attribute.|
+|» » when|string|false|none|anniversary only. same_day, before_the_date or after_the_date.|
+|» » offset|object|false|none|anniversary only. `{"duration", "unit"}`.|
+|» » incomplete|boolean|false|none|True when the trigger was saved in the editor without its required choice (a custom event with no event, a list trigger with no list). It starts nothing, and the workflow cannot be edited through the API until it is completed in the editor.|
+|» steps|[object]|true|none|Steps in path order, each with `id`, `type` and `next` (the following step id, or null). A delay reads back as `wait` `{"mode", "duration"}`; an email, SMS, WhatsApp or push message as `message` `{"channel", "template_id"}`, and an email `message` also has `template_name` and `subject`, the name and subject of the template the step sends (its copy; left out when the template is missing), and `source_template_id` when known. Conditions and splits carry their branches, and their own `next` is null. A `percentage_split` reads back both as `split.variants` and as a `percentage_split` object, in the shape create and update take. The settings of a step are in the object named after its type, with the same names as in `POST /automation/workflows`, when they are stored: `add_to_list` and `remove_from_list` `{"lists"}`, `update_contact_attribute` `{"attribute", "action", "type", "value", "index", "date_mode", "operation"}`, `call_webhook` `{"url", "include_contact_attributes", "include_event_data"}`, `send_sms` `{"sender", "content" or "template_id", "sms_type", "send_window", "event_data", ...}`, `send_email` `{"tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` next to its `message`, `blocklist_contact` `{"scope", "senders"}`, `delete_contact` `{}`, `start_another_workflow` `{"workflow_id", "step_id", "workflow_name", "step_name"}` and `go_to_step` `{"step"}`. Webhook auth and headers are never returned, and a webhook `url` reads back as its origin only (`https://host`): its path and query can hold a secret. A setting that is not stored is left out.<br>|
+|» » id|integer|true|none|Step id assigned by Brevo|
+|» » type|string|true|none|Step type. Besides the types `POST /automation/workflows` accepts, the read view returns the types set in the Brevo editor: wait_until_event, conditional_split, smart_split, send_whatsapp, send_push, notify_by_email, send_one_to_one_email, assign_user, update_company_attribute, create_task, create_deal, duplicate_deal, update_deal_attribute, and `other` for any other type. More types may be added.|
+|» » next|integer \| null|true|none|Id of the step that runs after this one; null at the end of a path, and for a step that branches|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» status|active|
+|» status|pause|
+|» status|inactive|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|false|none|Error code displayed in case of a failure|
+|message|string|true|none|Readable message associated to the failure|
+|errors|[object]|false|none|Every problem found, each with the JSON `path` in the request (for example steps[2].time_delay.duration), a `code` and a `message`. Nothing was created.|
+|» path|string|false|none|none|
+|» code|string|false|none|none|
+|» message|string|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Validate an automation workflow
+
+<a id="opIdvalidateWorkflow"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/workflows/validate \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "name": "Welcome series",
+    "description": "Welcomes new newsletter subscribers",
+    "reentry": {
+      "allowed": true,
+      "delay": "string"
+    },
+    "triggers": [
+      {
+        "id": 1,
+        "type": "added_to_lists",
+        "lists": [
+          {
+            "id": 1,
+            "name": "string"
+          }
+        ],
+        "event_name": "string",
+        "segment": {
+          "id": 1,
+          "name": "string"
+        },
+        "schedule": {},
+        "attribute": "string",
+        "when": "same_day",
+        "offset": {
+          "duration": 1,
+          "unit": "day"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "mail",
+        "type": "send_email",
+        "next": 0,
+        "send_email": {},
+        "time_delay": {},
+        "add_to_list": {},
+        "remove_from_list": {},
+        "update_contact_attribute": {},
+        "call_webhook": {},
+        "send_sms": {},
+        "delete_contact": {},
+        "blocklist_contact": {},
+        "start_another_workflow": {},
+        "go_to_step": {},
+        "percentage_split": {}
+      }
+    ],
+    "version": "string",
+    "confirm_contact_exit": true
+  }'
+```
+
+`POST /automation/workflows/validate`
+
+Checks a whole automation workflow, the same body as `POST /automation/workflows`, against your account, without creating or changing anything. A 200 does not mean the workflow is valid: read `valid`. Unknown fields and values of the wrong JSON type are reported there too, as `unknown_field` and `invalid_value` errors.
+
+The response lists every problem with its JSON path and a `code`: a wrong or missing field, an unknown template, list, segment, attribute or custom event (`template_not_found`, `list_not_found`, `segment_not_found`, `attribute_not_found`, `event_not_found`), a type your plan does not include (`restricted_by_plan`), a field not enabled for your account (`not_available`), steps that do not form valid paths (`invalid_graph`), or a `start_another_workflow` target that does not exist (`workflow_not_found`, `workflow_step_not_found`). It also lists warnings that do not block, each with a `message`, for example `reentry_recommended` (a recurring trigger without `reentry` allowed runs each contact through the workflow at most once), `destination_inactive` (a `start_another_workflow` target that is not active), `loop_without_delay` (a `go_to_step` loop with no `time_delay`), `list_name_replaced`, `segment_name_replaced`, `unicode_needed`, `us_compliance_off` and `event_data_unavailable`.
+
+With `workflow_id`, the body is checked as an edit of that workflow, exactly as `PUT /automation/workflows/{workflowId}` would apply it: send `version` and the integer IDs of the triggers and steps the edit keeps. A label written as a whole number, such as "3", is not a label: it is the id 3, so it names the existing trigger or step 3 (refused with `unknown_trigger_id` or `unknown_step_id` when there is none). Give new triggers and steps labels that contain a letter. The response then adds `changes`, `impact` (contacts waiting on steps the edit removes) and `current_version`, and a refusal of the edit (`version_conflict`, `unsupported_workflow`, `contacts_would_exit`) is returned as an error of a `valid: false` response. Without `workflow_id`, `version` and `confirm_contact_exit` are refused.
+
+
+> Body parameter
+
+```json
+{
+  "name": "Welcome series",
+  "description": "Welcomes new newsletter subscribers",
+  "reentry": {
+    "allowed": true,
+    "delay": "string"
+  },
+  "triggers": [
+    {
+      "id": 1,
+      "type": "added_to_lists",
+      "lists": [
+        {
+          "id": 1,
+          "name": "string"
+        }
+      ],
+      "event_name": "string",
+      "segment": {
+        "id": 1,
+        "name": "string"
+      },
+      "schedule": {},
+      "attribute": "string",
+      "when": "same_day",
+      "offset": {
+        "duration": 1,
+        "unit": "day"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "mail",
+      "type": "send_email",
+      "next": 0,
+      "send_email": {},
+      "time_delay": {},
+      "add_to_list": {},
+      "remove_from_list": {},
+      "update_contact_attribute": {},
+      "call_webhook": {},
+      "send_sms": {},
+      "delete_contact": {},
+      "blocklist_contact": {},
+      "start_another_workflow": {},
+      "go_to_step": {},
+      "percentage_split": {}
+    }
+  ],
+  "version": "string",
+  "confirm_contact_exit": true
+}
+```
+
+<h3 id="validate-an-automation-workflow-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workflow_id|query|integer(int64)|false|Optional. The ID of an existing automation. The body is then checked as an edit of it, exactly as `PUT /automation/workflows/{workflowId}` would apply it (send `version` and the integer ids of the nodes it keeps), and the answer adds `changes` and `impact`. Nothing is written.|
+|body|body|object|true|The whole automation, the same body as `POST /automation/workflows`. Unknown fields and values of the wrong JSON type are not refused with a 400: they are reported as `unknown_field` and `invalid_value` errors of a 200 with `valid: false`.|
+|» name|body|string|true|Name of the automation, as shown in Brevo. 1 to 255 characters.|
+|» description|body|string|false|Optional internal description of the automation|
+|» reentry|body|object|false|Optional. Whether a contact can enter the automation again: `{"allowed": true, "delay": "P1D"}`. Omitted = each contact runs this workflow at most once, ever. Set allowed:true (optionally delay) for recurring intents like every order/visit/week/year. `delay` is one ISO 8601 unit (P1M, P2W, P3D, PT5H, PT30M, at most 12 months), the minimum time before the same contact can enter again. Send `delay` only with `allowed: true`; it is refused otherwise. Without `allowed: true`, validate and create return a `reentry_recommended` warning for each order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger.<br>|
+|» » allowed|body|boolean|false|Contacts can enter the automation again. Omitted or false = each contact runs this workflow at most once, ever.|
+|» » delay|body|string|false|Minimum time before a contact can enter again, one ISO 8601 unit such as P1D|
+|» triggers|body|[object]|true|What starts the automation: 1 to 3 trigger objects, each type at most once. Each object has `type` plus the fields of that type, at the top level of the object; a field the type does not use is refused. Get the fields with `GET /automation/catalog/{type}/schema`. Types and their fields: `added_to_lists` and `removed_from_lists` (`lists`: [`{"id", "name"}`] from `GET /contacts/lists`; removed_from_lists starts when a contact is removed from one of the lists, not when it is moved from one list to another); `order_created`, `cart_updated`, `page_visited` (no field); `manual_trigger` (no field: it starts only for the contacts someone adds by hand in the Brevo app once the automation is active; this API cannot add them); `custom_event` (`event_name`, one of the `event_names` that `GET /automation/catalog` lists for custom_event); `contact_match_one_segment` (`segment`: `{"id", "name"}` from `GET /contacts/segments`, `schedule`: `{"time": "9:00" (24-hour H:MM or HH:MM), "timezone": "Europe/Paris", "interval": "daily\|weekly\|monthly\|yearly", "day_of_week": 1=Monday ... 7=Sunday (ISO), ...}`; it runs on every scheduled date, but without `reentry` allowed a contact goes through it only once); `anniversary` (`attribute`: a date attribute from `GET /contacts/attributes`, `when`: same_day\|before_the_date\|after_the_date, `offset`: `{"duration", "unit": day\|week\|month}` for before or after, `schedule`: `{"time", "timezone"}`; it compares day and month only, so it matches every year, and a yearly send, such as a birthday email, needs `reentry` allowed).<br>|
+|» » id|body|integer \| string|false|Only with `workflow_id` (a dry run of an edit). The integer id of an existing trigger, as `GET /automation/workflows/{workflowId}` returns it, keeps that trigger. Without an id, or with a text label, the trigger is new. With `workflow_id`, a label written as a whole number, such as "3", is the id 3: it names the existing trigger 3, or is refused with `unknown_trigger_id`.|
+|» » » *anyOf*|body|integer|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » type|body|string|true|Trigger type, as listed by `GET /automation/catalog`|
+|» » lists|body|[object]|false|added_to_lists and removed_from_lists only. Lists that start the automation when a contact is added to one of them (added_to_lists) or removed from one of them (removed_from_lists), each `{"id", "name"}` from `GET /contacts/lists`.|
+|» » » id|body|integer|true|List ID|
+|» » » name|body|string|true|List name. When it differs from the account's name, the account's name is stored and a list_name_replaced warning is returned.|
+|» » event_name|body|string|false|custom_event only. Name of the custom event, at most 100 characters; one of `event_names` from `GET /automation/catalog`.|
+|» » segment|body|object|false|contact_match_one_segment only. The segment, `{"id", "name"}` from `GET /contacts/segments`.|
+|» » » id|body|integer|true|Segment ID|
+|» » » name|body|string|true|Segment name|
+|» » schedule|body|object|false|contact_match_one_segment and anniversary. When the trigger runs. `time` (24-hour H:MM or HH:MM, for example 9:00, 09:00 or 14:30) and `timezone` (IANA, for example Europe/Paris) are required. contact_match_one_segment also takes `interval` (daily, weekly, monthly, yearly; daily when omitted) and only the fields that interval uses: daily `weekdays_only`; weekly `day_of_week` (required, ISO 1=Monday ... 7=Sunday); monthly `repeat_on` (required: first_day_of_month, last_day_of_month, specific_date_of_month or specific_day_of_week); yearly `month` (required, 1 to 12) and `repeat_on`. With repeat_on specific_date_of_month, `date_of_month` (1 to 31) is required; with specific_day_of_week, `week_of_month` (first, second, third, fourth, last) and `day_of_week` are; first_day_of_month and last_day_of_month take neither. A field the interval does not use is refused with invalid_value, an explicit 0 included, and in a yearly schedule date_of_month must exist in month (at most 29 in February, 30 in April, June, September and November). Errors point at the field, for example triggers[0].schedule.day_of_week. anniversary takes only time and timezone.|
+|» » attribute|body|string|false|anniversary only. Name of a date attribute, from `GET /contacts/attributes`; send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them.|
+|» » when|body|string|false|anniversary only. On the date, or before or after it by `offset`. Only the day and month are compared, so the trigger matches every year; a yearly send needs `reentry` allowed.|
+|» » offset|body|object|false|anniversary only. Required with before_the_date and after_the_date, not used with same_day.|
+|» » » duration|body|integer|true|How many units before or after the date|
+|» » » unit|body|string|true|Unit of duration|
+|» steps|body|[object]|true|What the automation does, 1 to 50 step objects, one after the other, divided into paths by a percentage_split: `{"id": "<your label>", "type": "<step type>", "<step type>": {<fields>}, "next": "<label of the next step>" or null}`. `id` is your own label (letters, digits, _ or -, unique), `next` is required: another step's id, or null for the last step of a path. A step follows at most one other step, so paths never join again; every path ends with a step whose next is null; the only paths are the variants of a percentage_split and the only loop is a go_to_step. At least one step must not be a time_delay, and the last step cannot be a time_delay. A delete_contact step must be the last step (next null). The fields of each type go in the object named after the type; get them with `GET /automation/catalog/{type}/schema`. Types and their object: `send_email` `{"template_id", optional "tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` (an email template from `GET /smtp/templates`, or one made with `POST /smtp/templates` with the `senderId` of an active sender from `GET /senders`, which the automation sends from; it is copied for the automation; "tags": a non-empty array of unique, non-empty strings; "frequency_cap": true applies the account's email frequency cap to this email; "cc" and "bcc": `{"contact_attribute"}`, the exact name of a text attribute from `GET /contacts/attributes` that holds an email address, matched as for update_contact_attribute, fixed addresses are not supported; "send_window": see below); `time_delay` `{"duration": ISO 8601 such as P2D, PT2H30M, P1M, P2W}`; `add_to_list` and `remove_from_list` `{"lists": [{"id", "name"}]}` from `GET /contacts/lists`; `update_contact_attribute` `{"attribute", "action": set\|clear, "type": text\|boolean\|category\|date\|number\|multiple_choice, "value", "index", "date_mode": custom\|dynamic, "operation": replace\|add\|subtract}` from `GET /contacts/attributes` (send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them; an attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available, while Brevo default attributes such as OPT_IN, DOUBLE_OPT-IN or JOB_TITLE, and user attributes whose name starts with "_", are accepted, as in the editor; a category needs both "index", the option's `value` in the attribute's enumeration, which is what is written to the contact, and "value", that option's label, shown in the editor; they must name the same option, otherwise the step is refused with invalid_value; a custom date is YYYY-MM-DD, other formats are refused; a number attribute (the float type of `GET /contacts/attributes`) needs "operation" with set, and "operation" is refused on any other type: replace writes "value", a JSON number, and add or subtract change the contact's current value by it (not negative); a multiple_choice "value" is a non-empty array of option labels from the attribute's `multiCategoryOptions`; clear works for both and takes no value); `call_webhook` `{"url", "include_contact_attributes", "include_event_data", "auth", "headers"}` (include_event_data when not every trigger is an event is accepted with an event_data_unavailable warning; send `auth` or `headers` only when call_webhook in `GET /automation/catalog` has no `unavailable_fields` listing them: they are refused with `not_available` when webhook authentication is not enabled for the account); `send_sms` `{"sender", "content" or "template_id", "sms_type": transactional\|marketing, optional "unicode", "send_window", "event_data", "link_tracking" (true shortens and tracks the links of the SMS, as the editor's link shortener does), and for a text SMS "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions"}` ("template_id": an SMS template from `GET /transactionalSMS/templates`, copied for the automation, instead of "content"; it is not allowed with content or the US compliance fields, and it is refused with `not_available` when send_sms in `GET /automation/catalog` lists it in `unavailable_fields`; warnings: unicode_needed, us_compliance_off and event_data_unavailable, see the send_sms object); `delete_contact` `{}` (deletes the contact and its data, which cannot be undone; it must be the last step); `blocklist_contact` `{"scope": transactional\|marketing\|both, "senders": [sender email addresses]}` ("senders" is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account). `start_another_workflow` `{"workflow_id", optional "step_id"}` (moves the contact into another automation of the account, from `GET /automation/workflows`, at its first step or at "step_id", a step id of that automation as `GET /automation/workflows/{workflowId}` returns it; never this automation itself, use go_to_step for that; the target must be active when contacts reach the step, otherwise they skip it: an inactive target gives the warning destination_inactive, and an unknown one is refused with workflow_not_found or workflow_step_not_found); `go_to_step` `{"step"}` (jumps back to another step of this automation, by its id or label, not to itself or to another go_to_step; it ends its path, so its own next is null; the engine sends a contact through the same go_to_step at most 5 times; a loop with no time_delay in it gives the warning loop_without_delay); `percentage_split` `{"variants": [{"percentage", "next"}]}` (divides contacts at random between 2 or more paths: each variant has a percentage, above 0 with at most one decimal, all of them summing to 100, and "next", the id of the first step of its path or null to end that path at the split; the split's own next is null; 2 variants on any plan and up to 10 on Enterprise and Pro plans, more is refused with restricted_by_plan). "send_window" (send_email and send_sms) is `{"timezone": IANA such as Europe/Paris, required, and exactly one of "days": [{"day": monday ... sunday, "from": "HH:MM", "to": "HH:MM"}] (each day at most once, two-digit 24-hour times from 00:00 to 23:59, from before to; outside them the message waits for the next allowed time) or "exact_date_time": RFC 3339 such as 2026-12-24T09:00:00+01:00, in the future and at most 2 years ahead}`; without it the message is sent as soon as the contact reaches the step. "event_data" (send_email and send_sms, optional) is `{"mode": "event_triggered_automation"}` (the event that started the run) or `{"mode": "latest_event_instance", "source", "event_name"}` (the contact's latest event of that kind, whatever started the run; source and event_name are required and must be an event the account has, as in `GET /automation/catalog`); it is what the `{{ params.* }}` variables of the message read. Without it, a step of a workflow whose triggers are all events uses the triggering event (reading the workflow back shows it as event_triggered_automation), and other workflows get no event data. event_triggered_automation with no event trigger is accepted with the warning event_data_unavailable (the variables stay empty).<br>|
+|» » id|body|integer \| string|true|Your label for this step, unique in the request. 1 to 32 letters, digits, _ or -. Not stored; Brevo assigns the real step IDs. With `workflow_id` (a dry run of an edit), the integer id of an existing step, as `GET /automation/workflows/{workflowId}` returns it, keeps that step; a text label adds a new step. With `workflow_id`, a label written as a whole number, such as "3", is not a label: it is the id 3, which names the existing step 3 of `workflow_id`, or is refused with `unknown_step_id` when the workflow has no step 3.|
+|» » » *anyOf*|body|integer|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » type|body|string|true|Step type, as listed by `GET /automation/catalog`|
+|» » next|body|integer \| null \| string \| null|true|The id or label of the step that runs after this one, or null for the last step. Always send it. With `workflow_id`, an integer refers to an existing step.|
+|» » » *anyOf*|body|integer \| null|false|none|
+|» » » *anyOf*|body|string \| null|false|none|
+|» » send_email|body|object|false|send_email steps only: `{"template_id": <ID of an email template>}`, plus optional "tags" (a non-empty array of unique, non-empty strings), "frequency_cap" (true applies the account's email frequency cap), "send_window" (`{"timezone", "days": [{"day", "from", "to"}]}` or `{"timezone", "exact_date_time"}`) and "cc" and "bcc" (`{"contact_attribute": <exact name of a text attribute that holds an email address>}`; a unique case-insensitive match is rewritten to the account's name, names that differ only in case are refused with invalid_value). The template is copied for this automation.|
+|» » time_delay|body|object|false|time_delay steps only: `{"duration": "P2D"}`. ISO 8601 duration in months, weeks, days, hours and minutes; at least 1 minute, at most 999 minutes, hours or days and 60 months.|
+|» » add_to_list|body|object|false|add_to_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.|
+|» » remove_from_list|body|object|false|remove_from_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.|
+|» » update_contact_attribute|body|object|false|update_contact_attribute steps only: `{"attribute", "action": "set" or "clear", "type": "text", "boolean", "category", "date", "number" or "multiple_choice"}`. "attribute" is the exact name from `GET /contacts/attributes`: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them. An attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available; Brevo default attributes such as OPT_IN or DOUBLE_OPT-IN, and user attributes starting with "_", are accepted. With set: "value" (a string for text, true or false for boolean; for category both "index", the integer option value from the attribute's enumeration in `GET /contacts/attributes`, which is what is written to the contact, and "value", that option's label, shown in the editor (if they name different options, the contact gets the index's option); for date with "date_mode": "custom" a date YYYY-MM-DD such as 2026-12-25, any other format is refused); "date_mode": "dynamic" writes the date the step runs and takes no value. For number, set needs "operation": "replace", "add" or "subtract" and a JSON number "value" (not negative with add or subtract); "operation" is refused on other types. For multiple_choice, set takes a non-empty array of option labels from the attribute's multiCategoryOptions. clear takes no value.|
+|» » call_webhook|body|object|false|call_webhook steps only: `{"url" (public http or https URL, at most 2048 characters, no credentials in it; localhost, private IP and cluster-internal hosts are refused), "include_contact_attributes": bool, "include_event_data": bool (sends the triggering event; when not every trigger is an event (order_created, cart_updated, custom_event, page_visited) it is accepted with an event_data_unavailable warning, and contacts that did not start from an event send no event data), "auth": {"type": "none", "basic" (username, password) or "token" (token)}, "headers": [{"key", "value"}] (at most 20; keys unique, compared ignoring case; no Authorization header with auth basic or token, which sets it)}`. Errors point at the field: auth.type, auth.username, auth.password, auth.token or headers[i].key. auth and headers are refused (not_available) when `GET /automation/catalog` lists them in call_webhook's `unavailable_fields`: webhook authentication is not enabled for this account. They are never returned by `GET /automation/workflows/{workflowId}`.|
+|» » send_sms|body|object|false|send_sms steps only: `{"sender", "content", "sms_type": "transactional" or "marketing", "unicode": bool}`, or "template_id" (an SMS template from `GET /transactionalSMS/templates`, copied for the automation) instead of "content". Optional "send_window", as for send_email. Optional US compliance, text SMS only: "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions" (the last two are used only with manage_us_compliance true). Warnings: unicode_needed when content has characters outside the GSM 7-bit alphabet and unicode is not true; us_compliance_off when organisation_prefix or unsubscribe_instructions are sent without manage_us_compliance true (they are not stored); event_data_unavailable when content uses event variables (`{{ params.* }}`) while not every trigger is an event and no event_data is set (they stay empty).|
+|» » delete_contact|body|object|false|delete_contact steps only: `{}` (no fields). Deletes the contact and its data from the account, which cannot be undone. It must be the last step (next null).|
+|» » blocklist_contact|body|object|false|blocklist_contact steps only: `{"scope": "transactional", "marketing" or "both", "senders": [sender email addresses]}`. transactional blocks transactional emails from the senders listed, marketing every marketing email, both both of them. senders is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account.|
+|» » start_another_workflow|body|object|false|start_another_workflow steps only: `{"workflow_id": <ID of another automation of the account>, "step_id": <optional step ID of that automation>}`. The contact moves into that automation, at its first step or at `step_id`. The target must be active when contacts reach the step, otherwise they skip it.|
+|» » go_to_step|body|object|false|go_to_step steps only: `{"step": <id or label of another step of this automation>}`. Jumps back to that step; it ends its path, so its own `next` is null. A contact goes through the same go_to_step at most 5 times.|
+|» » percentage_split|body|object|false|percentage_split steps only: `{"variants": [{"percentage": <above 0, at most one decimal>, "next": <first step of the path, or null>}]}`. Divides contacts at random between 2 or more paths whose percentages sum to 100; its own `next` is null. 2 variants on any plan, up to 10 on Enterprise and Pro plans.|
+|» version|body|string|false|Only with `workflow_id`, and then required. The `version` that `GET /automation/workflows/{workflowId}` returned. Refused without `workflow_id`.|
+|» confirm_contact_exit|body|boolean|false|Only with `workflow_id`. True to accept that the contacts waiting on the removed steps leave the automation. Refused without `workflow_id`.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » type|added_to_lists|
+|» » type|order_created|
+|» » type|cart_updated|
+|» » type|custom_event|
+|» » type|contact_match_one_segment|
+|» » type|anniversary|
+|» » type|page_visited|
+|» » type|removed_from_lists|
+|» » type|manual_trigger|
+|» » when|same_day|
+|» » when|before_the_date|
+|» » when|after_the_date|
+|» » » unit|day|
+|» » » unit|week|
+|» » » unit|month|
+|» » type|send_email|
+|» » type|time_delay|
+|» » type|add_to_list|
+|» » type|remove_from_list|
+|» » type|update_contact_attribute|
+|» » type|call_webhook|
+|» » type|send_sms|
+|» » type|delete_contact|
+|» » type|blocklist_contact|
+|» » type|start_another_workflow|
+|» » type|go_to_step|
+|» » type|percentage_split|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "valid": false,
+  "errors": [
+    {
+      "path": "steps[1].time_delay.duration",
+      "code": "invalid_value",
+      "message": "duration \"2 days\" is not an ISO 8601 duration such as P2D, PT2H30M, P1M or P2W"
+    }
+  ],
+  "warnings": []
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="validate-an-automation-workflow-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Validation result. A 200 does not mean valid; read `valid`.|Inline|
+|400|Bad Request|The body is not JSON (malformed, empty or truncated) or has data after the JSON value; a `next` is not a whole number, a text label or null, or an id or `next` is above 2147483647; or `workflow_id` is not a positive integer. Unknown fields and values of the wrong JSON type are not a 400: they come back as `unknown_field` and `invalid_value` errors of a 200 with `valid: false`.|[errorModel](#schemaerrormodel)|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to create automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|404|Not Found|No automation with this `workflow_id` in the account|[errorModel](#schemaerrormodel)|
+|503|Service Unavailable|A lookup the validation needs is unavailable. Try again later.|[errorModel](#schemaerrormodel)|
+
+<h3 id="validate-an-automation-workflow-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|valid|boolean|false|none|True when `POST /automation/workflows` would accept this body|
+|errors|[object]|false|none|Every problem found, each with the JSON `path` in the request (for example steps[2].time_delay.duration), a `code` (required, invalid_value, invalid_graph, unknown_field (a key the request does not have; `version` or `confirm_contact_exit` without `workflow_id` means an update body: validate it with `workflow_id`), unknown_step, unsupported_type, restricted_by_plan, not_available, event_not_found, template_not_found; with `workflow_id` also version_required, version_conflict, unsupported_workflow, unknown_step_id, unknown_trigger_id, unsupported_setting and contacts_would_exit) and a `message`. Empty when valid.<br>|
+|» path|string|false|none|none|
+|» code|string|false|none|none|
+|» message|string|false|none|none|
+|warnings|[object]|false|none|Problems that do not block the draft but should be resolved before activating it, each with `path`, `code` and `message`: template_inactive and template_no_sender (with `template_id`; a template made with `POST /smtp/templates` sends from the sender of its `senderId`, so pass an active sender from `GET /senders` when you make one), reentry_recommended (path triggers[i]) for an order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger when `reentry` is not allowed, because each contact will then run the workflow at most once, ever; list_name_replaced and segment_name_replaced (a list or segment name differs from the account's; the account's name is stored); unicode_needed (SMS content with characters outside the GSM 7-bit alphabet and unicode false); us_compliance_off (organisation_prefix or unsubscribe_instructions sent with manage_us_compliance false; they are not stored); event_data_unavailable (a call_webhook include_event_data, or SMS content with `{{ params.* }}` and no event_data, when not every trigger is an event: the event variables stay empty).<br>|
+|» path|string|false|none|none|
+|» code|string|false|none|none|
+|» message|string|false|none|none|
+|» template_id|integer|false|none|none|
+|definition|object|false|none|When valid, the automation as it would be created or, with `workflow_id`, as it would be after the edit. Its `version` is only a preview of the version after the edit; never send it as `version` (send `current_version`).|
+|» id|integer(int64)|true|none|ID of the automation|
+|» name|string|true|none|Name of the automation|
+|» description|string|false|none|Internal description of the automation, when it has one|
+|» version|string|true|none|Identifies the current content of the automation; `PUT /automation/workflows/{workflowId}` needs it|
+|» status|string|true|none|active, pause, or inactive (a draft or a stopped automation)|
+|» editor|string|false|none|Editor the automation was built with|
+|» editor_url|string|false|none|Link that opens the automation in the Brevo automation editor; left out when not available|
+|» triggers|[object]|true|none|Entry triggers, each with `id`, `type`, `source` and `reentry` `{"allowed", "delay"}`, plus the trigger's settings with the same names as in `POST /automation/workflows`, when they are stored: `lists` [`{"id", "name"}`], `segment` `{"id", "name"}`, `schedule` `{"time", "timezone", "interval", "day_of_week", ...}`, `attribute`, `when` and `offset` `{"duration", "unit"}` for anniversary, `event_name` for a custom event. A custom event trigger has type `custom_event`, whatever editor made it. A setting that is not stored is left out.<br>|
+|» » id|integer|false|none|Trigger id. Send it back as the trigger's `id` in `PUT /automation/workflows/{workflowId}` to keep the trigger.|
+|» » type|string|false|none|Trigger type; `custom_event` for a custom event, whatever editor made it|
+|» » source|string|false|none|Where the event comes from, for example custom|
+|» » reentry|object|false|none|Whether a contact can enter the automation again. The same for every trigger of the workflow.|
+|» » » allowed|boolean|false|none|False: each contact runs the workflow at most once, ever|
+|» » » delay|string|false|none|Minimum time before a contact can enter again, ISO 8601; left out when none|
+|» » event_name|string|false|none|custom_event only. The custom event's name.|
+|» » lists|[object]|false|none|Lists that start the automation, each `{"id", "name"}`|
+|» » segment|object|false|none|The segment `{"id", "name"}`|
+|» » schedule|object|false|none|When the trigger runs, as written to `POST /automation/workflows` (day_of_week is ISO, 1=Monday ... 7=Sunday)|
+|» » attribute|string|false|none|anniversary only. The date attribute.|
+|» » when|string|false|none|anniversary only. same_day, before_the_date or after_the_date.|
+|» » offset|object|false|none|anniversary only. `{"duration", "unit"}`.|
+|» » incomplete|boolean|false|none|True when the trigger was saved in the editor without its required choice (a custom event with no event, a list trigger with no list). It starts nothing, and the workflow cannot be edited through the API until it is completed in the editor.|
+|» steps|[object]|true|none|Steps in path order, each with `id`, `type` and `next` (the following step id, or null). A delay reads back as `wait` `{"mode", "duration"}`; an email, SMS, WhatsApp or push message as `message` `{"channel", "template_id"}`, and an email `message` also has `template_name` and `subject`, the name and subject of the template the step sends (its copy; left out when the template is missing), and `source_template_id` when known. Conditions and splits carry their branches, and their own `next` is null. A `percentage_split` reads back both as `split.variants` and as a `percentage_split` object, in the shape create and update take. The settings of a step are in the object named after its type, with the same names as in `POST /automation/workflows`, when they are stored: `add_to_list` and `remove_from_list` `{"lists"}`, `update_contact_attribute` `{"attribute", "action", "type", "value", "index", "date_mode", "operation"}`, `call_webhook` `{"url", "include_contact_attributes", "include_event_data"}`, `send_sms` `{"sender", "content" or "template_id", "sms_type", "send_window", "event_data", ...}`, `send_email` `{"tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` next to its `message`, `blocklist_contact` `{"scope", "senders"}`, `delete_contact` `{}`, `start_another_workflow` `{"workflow_id", "step_id", "workflow_name", "step_name"}` and `go_to_step` `{"step"}`. Webhook auth and headers are never returned, and a webhook `url` reads back as its origin only (`https://host`): its path and query can hold a secret. A setting that is not stored is left out.<br>|
+|» » id|integer|true|none|Step id assigned by Brevo|
+|» » type|string|true|none|Step type. Besides the types `POST /automation/workflows` accepts, the read view returns the types set in the Brevo editor: wait_until_event, conditional_split, smart_split, send_whatsapp, send_push, notify_by_email, send_one_to_one_email, assign_user, update_company_attribute, create_task, create_deal, duplicate_deal, update_deal_attribute, and `other` for any other type. More types may be added.|
+|» » next|integer \| null|true|none|Id of the step that runs after this one; null at the end of a path, and for a step that branches|
+|changes|object|false|none|With `workflow_id` only. What the edit would do, as `PUT /automation/workflows/{workflowId}` returns it (workflow name_changed, description_changed and reentry_changed; triggers and steps kept, changed, added, replaced, removed, moved, where moved is a subset of kept; templates copied and kept)|
+|impact|object|false|none|With `workflow_id` only. `{"waiting_contacts", "steps": [{id, type, waiting_contacts}]}`: the contacts waiting on steps the edit removes from an active or paused automation; they would leave it|
+|current_version|string|false|none|With `workflow_id`, always (valid or not). The automation's stored version, the one to send as `version` to `PUT /automation/workflows/{workflowId}`; when it differs from the `version` you sent, the answer has a version_conflict error.|
+|unsupported|[object]|false|none|With `workflow_id`, on an unsupported_workflow error only. The parts the public API cannot express, each `{kind (trigger, step, condition or workflow, as for more than 3 entry triggers), id, type, reason}`; the automation can only be edited in the Brevo editor.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» status|active|
+|» status|pause|
+|» status|inactive|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Get an automation workflow
+
+<a id="opIdgetWorkflow"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/workflows/1 \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /automation/workflows/{workflowId}`
+
+Returns how an automation workflow is built: its name, status, `editor_url` (the link that opens it in the Brevo automation editor), re-entry, and its triggers and steps in order, with their settings under the same names as `POST /automation/workflows` takes. It also returns `version`, which `PUT /automation/workflows/{workflowId}` needs.
+
+Step IDs are the ones Brevo assigned, not the labels sent at creation. Secrets are never returned: webhook `auth` and `headers` are left out, and a webhook `url` reads back as its origin only (`https://host`), because its path and query can hold a secret. Settings that are not stored are left out, and a trigger with `incomplete: true` (a custom event with no event picked, or a list trigger with no list) starts nothing. A `go_to_step` reads back with `next: null` and `go_to_step.step`; a `start_another_workflow` with the target's `workflow_name` and `step_name`; a `percentage_split` as `split.variants` and as `percentage_split`. Each email step's `message` has the `template_name` and `subject` of the email it sends.
+
+To edit a workflow, call this with `format=request`: `request` is the body to edit and send to `PUT /automation/workflows/{workflowId}`, with the integer IDs of the existing triggers and steps.
+
+The read view also returns steps set in the Brevo editor that the API cannot create, such as conditions and WhatsApp messages; their `type` is listed in the schema.
+
+
+<h3 id="get-an-automation-workflow-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workflowId|path|integer(int64)|true|ID of the automation workflow|
+|format|query|string|false|`request` returns the workflow as an editable body for `PUT /automation/workflows/{workflowId}` (`version`, `request`, `templates`, `unsupported`, `preserved`) instead of the read view.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|format|request|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": 0,
+  "name": "string",
+  "description": "string",
+  "version": "string",
+  "status": "active",
+  "editor": "string",
+  "editor_url": "string",
+  "triggers": [
+    {
+      "id": 0,
+      "type": "string",
+      "source": "string",
+      "reentry": {
+        "allowed": true,
+        "delay": "string"
+      },
+      "event_name": "string",
+      "lists": [
+        {}
+      ],
+      "segment": {},
+      "schedule": {},
+      "attribute": "string",
+      "when": "string",
+      "offset": {},
+      "incomplete": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "type": "string",
+      "next": 0
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="get-an-automation-workflow-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The workflow; with `format=request`, as an editable body|Inline|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|404|Not Found|No automation with this ID in the account|[errorModel](#schemaerrormodel)|
+
+<h3 id="get-an-automation-workflow-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|[automationWorkflowDefinition](#schemaautomationworkflowdefinition)|false|none|An automation workflow as `GET /automation/workflows/{workflowId}` returns it|
+|*oneOf*|[automationWorkflowEditable](#schemaautomationworkfloweditable)|false|none|An automation workflow as an editable body, returned with `format=request`|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Update an automation workflow
+
+<a id="opIdupdateWorkflow"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/workflows/1 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "name": "Welcome series",
+    "description": "Welcomes new newsletter subscribers",
+    "reentry": {
+      "allowed": true,
+      "delay": "string"
+    },
+    "triggers": [
+      {
+        "id": 1,
+        "type": "added_to_lists",
+        "lists": [
+          {
+            "id": 1,
+            "name": "string"
+          }
+        ],
+        "event_name": "string",
+        "segment": {
+          "id": 1,
+          "name": "string"
+        },
+        "schedule": {},
+        "attribute": "string",
+        "when": "same_day",
+        "offset": {
+          "duration": 1,
+          "unit": "day"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": 3,
+        "type": "send_email",
+        "next": 0,
+        "send_email": {},
+        "time_delay": {},
+        "add_to_list": {},
+        "remove_from_list": {},
+        "update_contact_attribute": {},
+        "call_webhook": {},
+        "send_sms": {},
+        "delete_contact": {},
+        "blocklist_contact": {},
+        "start_another_workflow": {},
+        "go_to_step": {},
+        "percentage_split": {}
+      }
+    ],
+    "version": "v1.b8ae68c34cca6767f93e7a371b35a9ec",
+    "confirm_contact_exit": true
+  }'
+```
+
+`PUT /automation/workflows/{workflowId}`
+
+Replaces the definition of an existing automation workflow (a draft, an active or a paused one): its name, description, re-entry, triggers and steps. A `description` or `reentry` left out is removed. The status does not change: use `PUT /automation/workflows/{workflowId}/status` for that.
+
+Start from `GET /automation/workflows/{workflowId}?format=request`: its `request` is this body, with the `version` to send. The integer `id` of an existing trigger or step keeps it, and contacts waiting on a kept step stay on it; a text label, such as `reminder`, adds a new one; a stored trigger or step the body leaves out is removed. A label written as a whole number, such as "3", is not a label: it is the id 3, so it names the existing trigger or step 3 (refused with `unknown_trigger_id` or `unknown_step_id` when there is none). Give new triggers and steps labels that contain a letter. IDs are never reused, and a step whose type changes is replaced by a new step. A `send_email` step sent with the `template_id` it already uses keeps its copy of the template. A `call_webhook` step keeps its stored URL, auth and headers only when its `url` is sent back exactly as read (the origin); changing the URL of a webhook that has stored auth or headers without sending them again is refused with `unsupported_setting`.
+
+To see what an edit would do without writing it, send the same body to `POST /automation/workflows/validate?workflow_id={workflowId}`.
+
+Refusals, with nothing changed: 409 `version_conflict` (the workflow changed since it was read: read it again and redo the edit), 409 `unsupported_workflow` (it has conditions or other parts the API cannot express, listed in `unsupported`: edit it in the Brevo automation editor), 409 `contacts_would_exit` (contacts wait on steps the edit removes from an active or paused workflow: send `confirm_contact_exit: true` to accept), and 400 with every problem and its path (`unknown_step_id`: an integer ID that is not a step of this workflow).
+
+
+> Body parameter
+
+```json
+{
+  "name": "Welcome series",
+  "description": "Welcomes new newsletter subscribers",
+  "reentry": {
+    "allowed": true,
+    "delay": "string"
+  },
+  "triggers": [
+    {
+      "id": 1,
+      "type": "added_to_lists",
+      "lists": [
+        {
+          "id": 1,
+          "name": "string"
+        }
+      ],
+      "event_name": "string",
+      "segment": {
+        "id": 1,
+        "name": "string"
+      },
+      "schedule": {},
+      "attribute": "string",
+      "when": "same_day",
+      "offset": {
+        "duration": 1,
+        "unit": "day"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": 3,
+      "type": "send_email",
+      "next": 0,
+      "send_email": {},
+      "time_delay": {},
+      "add_to_list": {},
+      "remove_from_list": {},
+      "update_contact_attribute": {},
+      "call_webhook": {},
+      "send_sms": {},
+      "delete_contact": {},
+      "blocklist_contact": {},
+      "start_another_workflow": {},
+      "go_to_step": {},
+      "percentage_split": {}
+    }
+  ],
+  "version": "v1.b8ae68c34cca6767f93e7a371b35a9ec",
+  "confirm_contact_exit": true
+}
+```
+
+<h3 id="update-an-automation-workflow-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workflowId|path|integer(int64)|true|ID of the automation workflow to edit|
+|body|body|object|true|The whole new automation, the body `GET /automation/workflows/{workflowId}` returns with `format` request, edited, with its `version`. Unknown fields are refused.|
+|» name|body|string|true|Name of the automation, as shown in Brevo. 1 to 255 characters.|
+|» description|body|string|false|Optional internal description of the automation. The edit is a full replace, so leaving it out removes the stored description; `GET /automation/workflows/{workflowId}` with `format` request includes it in `request` when the automation has one, so keep it to keep it.|
+|» reentry|body|object|false|Optional. Whether a contact can enter the automation again: `{"allowed": true, "delay": "P1D"}`. Omitted = each contact runs this workflow at most once, ever. Set allowed:true (optionally delay) for recurring intents like every order/visit/week/year. `delay` is one ISO 8601 unit (P1M, P2W, P3D, PT5H, PT30M, at most 12 months), the minimum time before the same contact can enter again. Send `delay` only with `allowed: true`; it is refused otherwise. Without `allowed: true`, validate and create return a `reentry_recommended` warning for each order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger.<br>|
+|» » allowed|body|boolean|false|Contacts can enter the automation again. Omitted or false = each contact runs this workflow at most once, ever.|
+|» » delay|body|string|false|Minimum time before a contact can enter again, one ISO 8601 unit such as P1D|
+|» triggers|body|[object]|true|The whole new list of triggers, 1 to 3 trigger objects, each type at most once. A trigger with the integer `id` that `GET /automation/workflows/{workflowId}` returned keeps that trigger; a trigger without `id` (or with a text label) is new; a stored trigger the body leaves out is removed. Ids are never reused. Each object has `type` plus the fields of that type, at the top level of the object; a field the type does not use is refused. Get the fields with `GET /automation/catalog/{type}/schema`. Types and their fields: `added_to_lists` and `removed_from_lists` (`lists`: [`{"id", "name"}`] from `GET /contacts/lists`; removed_from_lists starts when a contact is removed from one of the lists, not when it is moved from one list to another); `order_created`, `cart_updated`, `page_visited` (no field); `manual_trigger` (no field: it starts only for the contacts someone adds by hand in the Brevo app once the automation is active; this API cannot add them); `custom_event` (`event_name`, one of the `event_names` that `GET /automation/catalog` lists for custom_event); `contact_match_one_segment` (`segment`: `{"id", "name"}` from `GET /contacts/segments`, `schedule`: `{"time": "9:00" (24-hour H:MM or HH:MM), "timezone": "Europe/Paris", "interval": "daily\|weekly\|monthly\|yearly", "day_of_week": 1=Monday ... 7=Sunday (ISO), ...}`; it runs on every scheduled date, but without `reentry` allowed a contact goes through it only once); `anniversary` (`attribute`: a date attribute from `GET /contacts/attributes`, `when`: same_day\|before_the_date\|after_the_date, `offset`: `{"duration", "unit": day\|week\|month}` for before or after, `schedule`: `{"time", "timezone"}`; it compares day and month only, so it matches every year, and a yearly send, such as a birthday email, needs `reentry` allowed).<br>|
+|» » id|body|integer \| string|false|Optional. The integer id of an existing trigger, as `GET /automation/workflows/{workflowId}` returns it, keeps that trigger. Without an id, or with a text label, the trigger is new. A label written as a whole number, such as "3", is the id 3: it names the existing trigger 3, or is refused with `unknown_trigger_id`.|
+|» » » *anyOf*|body|integer|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » type|body|string|true|Trigger type, as listed by `GET /automation/catalog`|
+|» » lists|body|[object]|false|added_to_lists and removed_from_lists only. Lists that start the automation when a contact is added to one of them (added_to_lists) or removed from one of them (removed_from_lists), each `{"id", "name"}` from `GET /contacts/lists`.|
+|» » » id|body|integer|true|List ID|
+|» » » name|body|string|true|List name. When it differs from the account's name, the account's name is stored and a list_name_replaced warning is returned.|
+|» » event_name|body|string|false|custom_event only. Name of the custom event, at most 100 characters; one of `event_names` from `GET /automation/catalog`.|
+|» » segment|body|object|false|contact_match_one_segment only. The segment, `{"id", "name"}` from `GET /contacts/segments`.|
+|» » » id|body|integer|true|Segment ID|
+|» » » name|body|string|true|Segment name|
+|» » schedule|body|object|false|contact_match_one_segment and anniversary. When the trigger runs. `time` (24-hour H:MM or HH:MM, for example 9:00, 09:00 or 14:30) and `timezone` (IANA, for example Europe/Paris) are required. contact_match_one_segment also takes `interval` (daily, weekly, monthly, yearly; daily when omitted) and only the fields that interval uses: daily `weekdays_only`; weekly `day_of_week` (required, ISO 1=Monday ... 7=Sunday); monthly `repeat_on` (required: first_day_of_month, last_day_of_month, specific_date_of_month or specific_day_of_week); yearly `month` (required, 1 to 12) and `repeat_on`. With repeat_on specific_date_of_month, `date_of_month` (1 to 31) is required; with specific_day_of_week, `week_of_month` (first, second, third, fourth, last) and `day_of_week` are; first_day_of_month and last_day_of_month take neither. A field the interval does not use is refused with invalid_value, an explicit 0 included, and in a yearly schedule date_of_month must exist in month (at most 29 in February, 30 in April, June, September and November). Errors point at the field, for example triggers[0].schedule.day_of_week. anniversary takes only time and timezone.|
+|» » attribute|body|string|false|anniversary only. Name of a date attribute, from `GET /contacts/attributes`; send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them.|
+|» » when|body|string|false|anniversary only. On the date, or before or after it by `offset`. Only the day and month are compared, so the trigger matches every year; a yearly send needs `reentry` allowed.|
+|» » offset|body|object|false|anniversary only. Required with before_the_date and after_the_date, not used with same_day.|
+|» » » duration|body|integer|true|How many units before or after the date|
+|» » » unit|body|string|true|Unit of duration|
+|» steps|body|[object]|true|The whole new chain of steps, 1 to 50 step objects: `{"id": <id or label>, "type": "<step type>", "<step type>": {<fields>}, "next": <id or label of the next step> or null}`. `id`: the integer id of an existing step, as `GET /automation/workflows/{workflowId}` returned it, keeps that step and the contacts waiting on it; a text label (letters, digits, _ or -, such as "reminder") adds a new step; a stored step the body leaves out is removed, and contacts waiting on it leave the automation. Ids are never reused: a new step always gets a new id, and a step sent with another type than the stored one is replaced by a new step. A send_email step sent with the template_id it already uses (as `GET /automation/workflows/{workflowId}` returns it) keeps its copy of the template; another template_id is copied again. Changing only the tags, frequency_cap, send_window, cc or bcc of a send_email step keeps its copy and updates those settings; this is refused (`unsupported_setting`) when the step's template is a saved template rather than the automation's own copy, or when it would overwrite a stored setting that `GET /automation/workflows/{workflowId}` does not return. A send_sms step sent with the template_id it already uses (as `GET /automation/workflows/{workflowId}` returns it) also keeps its copy. Unique ids; a step follows at most one other step, so paths never join again; every path ends with a step whose next is null; the only paths are the variants of a percentage_split and the only loop is a go_to_step. At least one step must not be a time_delay, and the last step cannot be a time_delay. A delete_contact step must be the last step (next null). The fields of each type go in the object named after the type; get them with `GET /automation/catalog/{type}/schema`. Types and their object: `send_email` `{"template_id", optional "tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` (an email template from `GET /smtp/templates`, or one made with `POST /smtp/templates` with the `senderId` of an active sender from `GET /senders`, which the automation sends from; it is copied for the automation; "tags": a non-empty array of unique, non-empty strings; "frequency_cap": true applies the account's email frequency cap to this email; "cc" and "bcc": `{"contact_attribute"}`, the exact name of a text attribute from `GET /contacts/attributes` that holds an email address, matched as for update_contact_attribute, fixed addresses are not supported; "send_window": see below); `time_delay` `{"duration": ISO 8601 such as P2D, PT2H30M, P1M, P2W}`; `add_to_list` and `remove_from_list` `{"lists": [{"id", "name"}]}` from `GET /contacts/lists`; `update_contact_attribute` `{"attribute", "action": set\|clear, "type": text\|boolean\|category\|date\|number\|multiple_choice, "value", "index", "date_mode": custom\|dynamic, "operation": replace\|add\|subtract}` from `GET /contacts/attributes` (send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them; an attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available, while Brevo default attributes such as OPT_IN, DOUBLE_OPT-IN or JOB_TITLE, and user attributes whose name starts with "_", are accepted, as in the editor; a category needs both "index", the option's `value` in the attribute's enumeration, which is what is written to the contact, and "value", that option's label, shown in the editor; they must name the same option, otherwise the step is refused with invalid_value; a custom date is YYYY-MM-DD, other formats are refused; a number attribute (the float type of `GET /contacts/attributes`) needs "operation" with set, and "operation" is refused on any other type: replace writes "value", a JSON number, and add or subtract change the contact's current value by it (not negative); a multiple_choice "value" is a non-empty array of option labels from the attribute's `multiCategoryOptions`; clear works for both and takes no value); `call_webhook` `{"url", "include_contact_attributes", "include_event_data", "auth", "headers"}` (include_event_data when not every trigger is an event is accepted with an event_data_unavailable warning; send `auth` or `headers` only when call_webhook in `GET /automation/catalog` has no `unavailable_fields` listing them: they are refused with `not_available` when webhook authentication is not enabled for the account); `send_sms` `{"sender", "content" or "template_id", "sms_type": transactional\|marketing, optional "unicode", "send_window", "event_data", "link_tracking" (true shortens and tracks the links of the SMS, as the editor's link shortener does), and for a text SMS "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions"}` ("template_id": an SMS template from `GET /transactionalSMS/templates`, copied for the automation, instead of "content"; it is not allowed with content or the US compliance fields, and it is refused with `not_available` when send_sms in `GET /automation/catalog` lists it in `unavailable_fields`; warnings: unicode_needed, us_compliance_off and event_data_unavailable, see the send_sms object); `delete_contact` `{}` (deletes the contact and its data, which cannot be undone; it must be the last step); `blocklist_contact` `{"scope": transactional\|marketing\|both, "senders": [sender email addresses]}` ("senders" is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account). `start_another_workflow` `{"workflow_id", optional "step_id"}` (moves the contact into another automation of the account, from `GET /automation/workflows`, at its first step or at "step_id", a step id of that automation as `GET /automation/workflows/{workflowId}` returns it; never this automation itself, use go_to_step for that; the target must be active when contacts reach the step, otherwise they skip it: an inactive target gives the warning destination_inactive, and an unknown one is refused with workflow_not_found or workflow_step_not_found); `go_to_step` `{"step"}` (jumps back to another step of this automation, by its id or label, not to itself or to another go_to_step; it ends its path, so its own next is null; the engine sends a contact through the same go_to_step at most 5 times; a loop with no time_delay in it gives the warning loop_without_delay); `percentage_split` `{"variants": [{"percentage", "next"}]}` (divides contacts at random between 2 or more paths: each variant has a percentage, above 0 with at most one decimal, all of them summing to 100, and "next", the id of the first step of its path or null to end that path at the split; the split's own next is null; 2 variants on any plan and up to 10 on Enterprise and Pro plans, more is refused with restricted_by_plan). "send_window" (send_email and send_sms) is `{"timezone": IANA such as Europe/Paris, required, and exactly one of "days": [{"day": monday ... sunday, "from": "HH:MM", "to": "HH:MM"}] (each day at most once, two-digit 24-hour times from 00:00 to 23:59, from before to; outside them the message waits for the next allowed time) or "exact_date_time": RFC 3339 such as 2026-12-24T09:00:00+01:00, in the future and at most 2 years ahead}`; without it the message is sent as soon as the contact reaches the step. "event_data" (send_email and send_sms, optional) is `{"mode": "event_triggered_automation"}` (the event that started the run) or `{"mode": "latest_event_instance", "source", "event_name"}` (the contact's latest event of that kind, whatever started the run; source and event_name are required and must be an event the account has, as in `GET /automation/catalog`); it is what the `{{ params.* }}` variables of the message read. Without it, a step of a workflow whose triggers are all events uses the triggering event (reading the workflow back shows it as event_triggered_automation), and other workflows get no event data. event_triggered_automation with no event trigger is accepted with the warning event_data_unavailable (the variables stay empty).<br>|
+|» » id|body|integer \| string|true|The integer id of an existing step, as `GET /automation/workflows/{workflowId}` returns it, keeps that step; a text label (1 to 32 letters, digits, _ or -) adds a new step. Unique in the request. A label written as a whole number, such as "3", is not a label: it is the id 3, which names the existing step 3, or is refused with `unknown_step_id` when the workflow has no step 3.|
+|» » » *anyOf*|body|integer|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » type|body|string|true|Step type, as listed by `GET /automation/catalog`|
+|» » next|body|integer \| null \| string \| null|true|The id (integer) or label (text) of the step that runs after this one, or null for the last step. Always send it.|
+|» » » *anyOf*|body|integer \| null|false|none|
+|» » » *anyOf*|body|string \| null|false|none|
+|» » send_email|body|object|false|send_email steps only: `{"template_id": <ID of an email template>}`, plus optional "tags" (a non-empty array of unique, non-empty strings), "frequency_cap" (true applies the account's email frequency cap), "send_window" (`{"timezone", "days": [{"day", "from", "to"}]}` or `{"timezone", "exact_date_time"}`) and "cc" and "bcc" (`{"contact_attribute": <exact name of a text attribute that holds an email address>}`; a unique case-insensitive match is rewritten to the account's name, names that differ only in case are refused with invalid_value). The template is copied for this automation.|
+|» » time_delay|body|object|false|time_delay steps only: `{"duration": "P2D"}`. ISO 8601 duration in months, weeks, days, hours and minutes; at least 1 minute, at most 999 minutes, hours or days and 60 months.|
+|» » add_to_list|body|object|false|add_to_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.|
+|» » remove_from_list|body|object|false|remove_from_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.|
+|» » update_contact_attribute|body|object|false|update_contact_attribute steps only: `{"attribute", "action": "set" or "clear", "type": "text", "boolean", "category", "date", "number" or "multiple_choice"}`. "attribute" is the exact name from `GET /contacts/attributes`: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them. An attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available; Brevo default attributes such as OPT_IN or DOUBLE_OPT-IN, and user attributes starting with "_", are accepted. With set: "value" (a string for text, true or false for boolean; for category both "index", the integer option value from the attribute's enumeration in `GET /contacts/attributes`, which is what is written to the contact, and "value", that option's label, shown in the editor (if they name different options, the contact gets the index's option); for date with "date_mode": "custom" a date YYYY-MM-DD such as 2026-12-25, any other format is refused); "date_mode": "dynamic" writes the date the step runs and takes no value. For number, set needs "operation": "replace", "add" or "subtract" and a JSON number "value" (not negative with add or subtract); "operation" is refused on other types. For multiple_choice, set takes a non-empty array of option labels from the attribute's multiCategoryOptions. clear takes no value.|
+|» » call_webhook|body|object|false|call_webhook steps only: `{"url" (public http or https URL, at most 2048 characters, no credentials in it; localhost, private IP and cluster-internal hosts are refused), "include_contact_attributes": bool, "include_event_data": bool (sends the triggering event; when not every trigger is an event (order_created, cart_updated, custom_event, page_visited) it is accepted with an event_data_unavailable warning, and contacts that did not start from an event send no event data), "auth": {"type": "none", "basic" (username, password) or "token" (token)}, "headers": [{"key", "value"}] (at most 20; keys unique, compared ignoring case; no Authorization header with auth basic or token, which sets it)}`. Errors point at the field: auth.type, auth.username, auth.password, auth.token or headers[i].key. auth and headers are refused (not_available) when `GET /automation/catalog` lists them in call_webhook's `unavailable_fields`: webhook authentication is not enabled for this account. They are never returned by `GET /automation/workflows/{workflowId}`.|
+|» » send_sms|body|object|false|send_sms steps only: `{"sender", "content", "sms_type": "transactional" or "marketing", "unicode": bool}`, or "template_id" (an SMS template from `GET /transactionalSMS/templates`, copied for the automation) instead of "content". Optional "send_window", as for send_email. Optional US compliance, text SMS only: "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions" (the last two are used only with manage_us_compliance true). Warnings: unicode_needed when content has characters outside the GSM 7-bit alphabet and unicode is not true; us_compliance_off when organisation_prefix or unsubscribe_instructions are sent without manage_us_compliance true (they are not stored); event_data_unavailable when content uses event variables (`{{ params.* }}`) while not every trigger is an event and no event_data is set (they stay empty).|
+|» » delete_contact|body|object|false|delete_contact steps only: `{}` (no fields). Deletes the contact and its data from the account, which cannot be undone. It must be the last step (next null).|
+|» » blocklist_contact|body|object|false|blocklist_contact steps only: `{"scope": "transactional", "marketing" or "both", "senders": [sender email addresses]}`. transactional blocks transactional emails from the senders listed, marketing every marketing email, both both of them. senders is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account.|
+|» » start_another_workflow|body|object|false|start_another_workflow steps only: `{"workflow_id": <ID of another automation of the account>, "step_id": <optional step ID of that automation>}`. The contact moves into that automation, at its first step or at `step_id`. The target must be active when contacts reach the step, otherwise they skip it.|
+|» » go_to_step|body|object|false|go_to_step steps only: `{"step": <id or label of another step of this automation>}`. Jumps back to that step; it ends its path, so its own `next` is null. A contact goes through the same go_to_step at most 5 times.|
+|» » percentage_split|body|object|false|percentage_split steps only: `{"variants": [{"percentage": <above 0, at most one decimal>, "next": <first step of the path, or null>}]}`. Divides contacts at random between 2 or more paths whose percentages sum to 100; its own `next` is null. 2 variants on any plan, up to 10 on Enterprise and Pro plans.|
+|» version|body|string|true|Required. The `version` that `GET /automation/workflows/{workflowId}` returned for this automation (with `format` request it is also inside `request`). An automation changed since that read is refused with 409 `version_conflict`.|
+|» confirm_contact_exit|body|boolean|false|Optional. True to accept that the contacts waiting on the steps this edit removes leave the automation (the count is in `impact` of a dry run). Without it, such an edit of an active or paused automation is refused with 409 `contacts_would_exit`.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » type|added_to_lists|
+|» » type|order_created|
+|» » type|cart_updated|
+|» » type|custom_event|
+|» » type|contact_match_one_segment|
+|» » type|anniversary|
+|» » type|page_visited|
+|» » type|removed_from_lists|
+|» » type|manual_trigger|
+|» » when|same_day|
+|» » when|before_the_date|
+|» » when|after_the_date|
+|» » » unit|day|
+|» » » unit|week|
+|» » » unit|month|
+|» » type|send_email|
+|» » type|time_delay|
+|» » type|add_to_list|
+|» » type|remove_from_list|
+|» » type|update_contact_attribute|
+|» » type|call_webhook|
+|» » type|send_sms|
+|» » type|delete_contact|
+|» » type|blocklist_contact|
+|» » type|start_another_workflow|
+|» » type|go_to_step|
+|» » type|percentage_split|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": 0,
+  "status": "string",
+  "version": "string",
+  "warnings": [
+    {
+      "path": "string",
+      "code": "string",
+      "message": "string",
+      "template_id": 0
+    }
+  ],
+  "changes": {},
+  "impact": {},
+  "definition": {
+    "id": 0,
+    "name": "string",
+    "description": "string",
+    "version": "string",
+    "status": "active",
+    "editor": "string",
+    "editor_url": "string",
+    "triggers": [
+      {
+        "id": 0,
+        "type": "string",
+        "source": "string",
+        "reentry": {
+          "allowed": true,
+          "delay": "string"
+        },
+        "event_name": "string",
+        "lists": [
+          {}
+        ],
+        "segment": {},
+        "schedule": {},
+        "attribute": "string",
+        "when": "string",
+        "offset": {},
+        "incomplete": true
+      }
+    ],
+    "steps": [
+      {
+        "id": 0,
+        "type": "string",
+        "next": 0
+      }
+    ]
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path",
+  "errors": [
+    {
+      "path": "string",
+      "code": "string",
+      "message": "string"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path",
+  "current_version": "string",
+  "unsupported": [
+    {}
+  ],
+  "impact": {}
+}
+```
+
+> 424 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="update-an-automation-workflow-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Automation updated|Inline|
+|400|Bad Request|The edit is not valid. Nothing was changed. Fix every item of `errors` and send the request again.|Inline|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to edit automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|404|Not Found|No automation with this ID in the account|[errorModel](#schemaerrormodel)|
+|409|Conflict|Nothing was changed. `version_conflict`: the automation changed since it was read; read it again with `GET /automation/workflows/{workflowId}` format request and redo the edit on it. `unsupported_workflow`: it has parts the API cannot express; it can only be edited in the Brevo automation editor. `contacts_would_exit`: contacts wait on steps the edit removes; resend with `confirm_contact_exit: true` to accept that they leave the automation.|Inline|
+|424|Failed Dependency|An email template could not be copied for the automation (code `failed_dependency`). Nothing was changed.|[errorModel](#schemaerrormodel)|
+|503|Service Unavailable|A lookup or a write was unavailable. Try again later.|[errorModel](#schemaerrormodel)|
+
+<h3 id="update-an-automation-workflow-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|none|ID of the automation|
+|status|string|false|none|Status of the automation, unchanged by the edit|
+|version|string|false|none|The new version, the one `GET /automation/workflows/{workflowId}` now returns; send it with the next edit|
+|warnings|[object]|false|none|Problems that do not block, each with `path`, `code`, `message` and, for template warnings, `template_id`. The codes of validation with `workflow_id`, plus: `template_already_copied` (a step kept its copy of a template, so later edits of the source are not used); `contacts_may_exit` (steps of an active or paused workflow were removed, returned even when no contact was waiting on them); `restricted_by_plan`, `not_available`, `event_not_found`, `list_not_found`, `segment_not_found`, `attribute_not_found`, `workflow_not_found` and `workflow_step_not_found` on a trigger or step the edit kept unchanged (create would refuse them); and `propagation_incomplete` (the change is saved but may take up to an hour to reach running contacts; sending the same edit again repairs it).|
+|» path|string|false|none|none|
+|» code|string|false|none|none|
+|» message|string|false|none|none|
+|» template_id|integer|false|none|none|
+|changes|object|false|none|What the edit did: `workflow` `{"name_changed", "description_changed", "reentry_changed"}`; `triggers` and `steps` each `{"kept", "changed", "added" [{ref, id, type}], "replaced" [{old_id, old_type, id, type}], "removed", "moved"}` (`moved` is a subset of `kept`: kept nodes now at another place in the chain); and `templates` `{"copied" [{step_id, source_template_id, template_id}], "kept" [{step_id, template_id}]}`|
+|impact|object|false|none|`{"waiting_contacts", "steps": [{id, type, waiting_contacts}]}`: the contacts that were waiting on removed steps of an active or paused automation|
+|definition|object|false|none|The workflow after the edit, as `GET /automation/workflows/{workflowId}` returns it|
+|» id|integer(int64)|true|none|ID of the automation|
+|» name|string|true|none|Name of the automation|
+|» description|string|false|none|Internal description of the automation, when it has one|
+|» version|string|true|none|Identifies the current content of the automation; `PUT /automation/workflows/{workflowId}` needs it|
+|» status|string|true|none|active, pause, or inactive (a draft or a stopped automation)|
+|» editor|string|false|none|Editor the automation was built with|
+|» editor_url|string|false|none|Link that opens the automation in the Brevo automation editor; left out when not available|
+|» triggers|[object]|true|none|Entry triggers, each with `id`, `type`, `source` and `reentry` `{"allowed", "delay"}`, plus the trigger's settings with the same names as in `POST /automation/workflows`, when they are stored: `lists` [`{"id", "name"}`], `segment` `{"id", "name"}`, `schedule` `{"time", "timezone", "interval", "day_of_week", ...}`, `attribute`, `when` and `offset` `{"duration", "unit"}` for anniversary, `event_name` for a custom event. A custom event trigger has type `custom_event`, whatever editor made it. A setting that is not stored is left out.<br>|
+|» » id|integer|false|none|Trigger id. Send it back as the trigger's `id` in `PUT /automation/workflows/{workflowId}` to keep the trigger.|
+|» » type|string|false|none|Trigger type; `custom_event` for a custom event, whatever editor made it|
+|» » source|string|false|none|Where the event comes from, for example custom|
+|» » reentry|object|false|none|Whether a contact can enter the automation again. The same for every trigger of the workflow.|
+|» » » allowed|boolean|false|none|False: each contact runs the workflow at most once, ever|
+|» » » delay|string|false|none|Minimum time before a contact can enter again, ISO 8601; left out when none|
+|» » event_name|string|false|none|custom_event only. The custom event's name.|
+|» » lists|[object]|false|none|Lists that start the automation, each `{"id", "name"}`|
+|» » segment|object|false|none|The segment `{"id", "name"}`|
+|» » schedule|object|false|none|When the trigger runs, as written to `POST /automation/workflows` (day_of_week is ISO, 1=Monday ... 7=Sunday)|
+|» » attribute|string|false|none|anniversary only. The date attribute.|
+|» » when|string|false|none|anniversary only. same_day, before_the_date or after_the_date.|
+|» » offset|object|false|none|anniversary only. `{"duration", "unit"}`.|
+|» » incomplete|boolean|false|none|True when the trigger was saved in the editor without its required choice (a custom event with no event, a list trigger with no list). It starts nothing, and the workflow cannot be edited through the API until it is completed in the editor.|
+|» steps|[object]|true|none|Steps in path order, each with `id`, `type` and `next` (the following step id, or null). A delay reads back as `wait` `{"mode", "duration"}`; an email, SMS, WhatsApp or push message as `message` `{"channel", "template_id"}`, and an email `message` also has `template_name` and `subject`, the name and subject of the template the step sends (its copy; left out when the template is missing), and `source_template_id` when known. Conditions and splits carry their branches, and their own `next` is null. A `percentage_split` reads back both as `split.variants` and as a `percentage_split` object, in the shape create and update take. The settings of a step are in the object named after its type, with the same names as in `POST /automation/workflows`, when they are stored: `add_to_list` and `remove_from_list` `{"lists"}`, `update_contact_attribute` `{"attribute", "action", "type", "value", "index", "date_mode", "operation"}`, `call_webhook` `{"url", "include_contact_attributes", "include_event_data"}`, `send_sms` `{"sender", "content" or "template_id", "sms_type", "send_window", "event_data", ...}`, `send_email` `{"tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` next to its `message`, `blocklist_contact` `{"scope", "senders"}`, `delete_contact` `{}`, `start_another_workflow` `{"workflow_id", "step_id", "workflow_name", "step_name"}` and `go_to_step` `{"step"}`. Webhook auth and headers are never returned, and a webhook `url` reads back as its origin only (`https://host`): its path and query can hold a secret. A setting that is not stored is left out.<br>|
+|» » id|integer|true|none|Step id assigned by Brevo|
+|» » type|string|true|none|Step type. Besides the types `POST /automation/workflows` accepts, the read view returns the types set in the Brevo editor: wait_until_event, conditional_split, smart_split, send_whatsapp, send_push, notify_by_email, send_one_to_one_email, assign_user, update_company_attribute, create_task, create_deal, duplicate_deal, update_deal_attribute, and `other` for any other type. More types may be added.|
+|» » next|integer \| null|true|none|Id of the step that runs after this one; null at the end of a path, and for a step that branches|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» status|active|
+|» status|pause|
+|» status|inactive|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|false|none|Error code displayed in case of a failure|
+|message|string|true|none|Readable message associated to the failure|
+|errors|[object]|false|none|Every problem found, each with the JSON `path` in the request, a `code` (the validate codes including unknown_field, plus version_required, unknown_step_id, unknown_trigger_id and unsupported_setting) and a `message`. Nothing was changed.|
+|» path|string|false|none|none|
+|» code|string|false|none|none|
+|» message|string|false|none|none|
+
+Status Code **409**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|false|none|Error code displayed in case of a failure|
+|message|string|true|none|Readable message associated to the failure|
+|current_version|string|false|none|version_conflict only. The automation's current version.|
+|unsupported|[object]|false|none|unsupported_workflow only. The parts the public API cannot express, each `{kind (trigger, step or workflow), id, type, reason}`.|
+|impact|object|false|none|contacts_would_exit only. `{"waiting_contacts", "steps": [{id, type, waiting_contacts}]}`|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Get the metrics of an automation workflow
+
+<a id="opIdgetWorkflowMetrics"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/workflows/1/metrics \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /automation/workflows/{workflowId}/metrics`
+
+Returns the performance of one automation workflow over a date range: how many contacts started, finished or were suspended, how many are in it now, its conversions, and its message metrics per channel (email, SMS, WhatsApp, push). With `include=steps`, it also returns the contact count of every step and the message metrics of each message step.
+
+Give either `date_range`, or `from_date` and `to_date` together, or neither for all the data since the workflow was created. A metric that a channel does not report is `null`, never 0. Rates are fractions between 0 and 1, rounded to 4 decimals, and `null` when their denominator is 0.
+
+
+<h3 id="get-the-metrics-of-an-automation-workflow-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workflowId|path|integer(int64)|true|ID of the automation workflow|
+|date_range|query|string|false|A preset date range ending now. Cannot be combined with `from_date` or `to_date`.|
+|from_date|query|string|false|Start of a custom date range, `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`. Required with `to_date`, and before it.|
+|to_date|query|string|false|End of a custom date range, `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`. Required with `from_date`.|
+|include|query|string|false|`steps` adds the `steps` array to the response.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|date_range|last_7_days|
+|date_range|last_30_days|
+|date_range|last_90_days|
+|include|steps|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": 1271,
+  "name": "Welcome series",
+  "status": "active",
+  "date_range": {
+    "period": "last_30_days",
+    "from": "1970-01-01T00:00:00Z",
+    "to": "1970-01-01T00:00:00Z"
+  },
+  "throughput": {
+    "started": 1520,
+    "finished": 1302,
+    "suspended": 12,
+    "active_now": {
+      "count": 206,
+      "as_of": "string"
+    },
+    "entry_breakdown": {
+      "through_displayed_triggers": 0,
+      "through_deleted_triggers": 0
+    }
+  },
+  "conversions": {
+    "currency": "EUR",
+    "events": [
+      {
+        "id": 0,
+        "name": "Order completed",
+        "count": 0,
+        "revenue": 0
+      }
+    ]
+  },
+  "channels": {
+    "property1": {
+      "sent": 1480,
+      "delivered": 1461,
+      "deliverability_rate": 0.9872,
+      "opens": 0,
+      "unique_opens": 0,
+      "open_rate": 0.4127,
+      "clicks": 0,
+      "unique_clicks": 0,
+      "click_through_rate": 0,
+      "click_to_open_rate": 0,
+      "soft_bounces": 0,
+      "hard_bounces": 0,
+      "unsubscribes": 0,
+      "unsubscribe_rate": 0,
+      "spam_complaints": 0,
+      "spam_complaint_rate": 0,
+      "untrackable_contacts": 0
+    },
+    "property2": {
+      "sent": 1480,
+      "delivered": 1461,
+      "deliverability_rate": 0.9872,
+      "opens": 0,
+      "unique_opens": 0,
+      "open_rate": 0.4127,
+      "clicks": 0,
+      "unique_clicks": 0,
+      "click_through_rate": 0,
+      "click_to_open_rate": 0,
+      "soft_bounces": 0,
+      "hard_bounces": 0,
+      "unsubscribes": 0,
+      "unsubscribe_rate": 0,
+      "spam_complaints": 0,
+      "spam_complaint_rate": 0,
+      "untrackable_contacts": 0
+    }
+  },
+  "steps": [
+    {
+      "id": 0,
+      "type": "send_email",
+      "channel": "string",
+      "contacts": 0,
+      "metrics": {
+        "sent": 1480,
+        "delivered": 1461,
+        "deliverability_rate": 0.9872,
+        "opens": 0,
+        "unique_opens": 0,
+        "open_rate": 0.4127,
+        "clicks": 0,
+        "unique_clicks": 0,
+        "click_through_rate": 0,
+        "click_to_open_rate": 0,
+        "soft_bounces": 0,
+        "hard_bounces": 0,
+        "unsubscribes": 0,
+        "unsubscribe_rate": 0,
+        "spam_complaints": 0,
+        "spam_complaint_rate": 0,
+        "untrackable_contacts": 0
+      }
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="get-the-metrics-of-an-automation-workflow-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The workflow's metrics over the date range|[automationWorkflowMetrics](#schemaautomationworkflowmetrics)|
+|400|Bad Request|A query parameter is unknown, given twice or invalid: `date_range` combined with `from_date` or `to_date`, only one of `from_date` and `to_date`, a date in another format, or `from_date` after `to_date`.|[errorModel](#schemaerrormodel)|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|404|Not Found|No automation workflow with this ID in the account|[errorModel](#schemaerrormodel)|
+|503|Service Unavailable|A metrics source is unavailable. Try again later.|[errorModel](#schemaerrormodel)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Update the status of an automation workflow
+
+<a id="opIdupdateWorkflowStatus"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/automation/workflows/1/status \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "status": "active"
+  }'
+```
+
+`PUT /automation/workflows/{workflowId}/status`
+
+Activates (`active`), pauses (`pause`) or stops (`inactive`) an automation workflow.
+
+- `active` starts it for real contacts. Before activating, resolve the warnings returned when the workflow was created (for example an email template with no sender).
+- `pause` stops new contacts from entering. The contacts already in the workflow continue through it.
+- `inactive` stops the workflow, and every contact still in it leaves it. This cannot be undone for those contacts.
+
+A status change is applied asynchronously: while the previous one is still running, the request is refused with 409 `status_change_in_progress`; wait the `Retry-After` seconds and read the workflow to see its status.
+
+Some refusals currently come back as `{"error": "<text>"}`, without `code` and `message`: see the 400 and 500 responses.
+
+
+> Body parameter
+
+```json
+{
+  "status": "active"
+}
+```
+
+<h3 id="update-the-status-of-an-automation-workflow-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workflowId|path|integer(int64)|true|ID of the automation workflow|
+|body|body|object|true|The new status. No other field is accepted.|
+|» status|body|string|true|active starts the automation for real contacts; pause stops new contacts from entering while the contacts already in it continue; inactive stops it, and every contact still in it leaves the automation|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» status|active|
+|» status|pause|
+|» status|inactive|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": true,
+  "reason": "string"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="update-the-status-of-an-automation-workflow-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Status updated|Inline|
+|400|Bad Request|The body is not `{"status": "active"}`, `{"status": "pause"}` or `{"status": "inactive"}`, or the change is not possible from the current status (code `invalid_state`, for example pausing a stopped or never-activated workflow). Other refusals currently come back as `{"error": "<text>"}` without `code` or `message`: activating a workflow with no complete trigger or no complete step, pausing a workflow that is already paused, or a failed lookup.|Inline|
+|401|Unauthorized|Authentication failed|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The API key or OAuth token is not allowed to activate automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.|[errorModel](#schemaerrormodel)|
+|404|Not Found|No automation workflow with this ID in the account (code `not_found`).|[errorModel](#schemaerrormodel)|
+|409|Conflict|A previous status change of this workflow is still being applied (code `status_change_in_progress`). Retry after the `Retry-After` seconds.|[errorModel](#schemaerrormodel)|
+|500|Internal Server Error|The status change failed. Currently returned as `{"error": "<text>"}`. Try again later.|Inline|
+|503|Service Unavailable|A lookup the request needs is unavailable. Try again later.|[errorModel](#schemaerrormodel)|
+
+<h3 id="update-the-status-of-an-automation-workflow-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|boolean|false|none|True when the status changed|
+|reason|string|false|none|Why the status was not changed, when it was not|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|[errorModel](#schemaerrormodel)|false|none|none|
+|*oneOf*|object|false|none|none|
+|error|string|true|none|none|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|409|Retry-After|integer||Seconds to wait before retrying|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
 <h1 id="brevo-api-email-campaigns">Email Campaigns</h1>
 
 ## Return all your created email campaigns
@@ -44663,6 +47420,36 @@ api-key, partner-key
 |---|---|---|---|---|
 |token|string|true|none|Session token, it will remain valid for 15 days.|
 
+<h2 id="tocS_customRoleRequest">customRoleRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacustomrolerequest"></a>
+<a id="schema_customRoleRequest"></a>
+<a id="tocScustomrolerequest"></a>
+<a id="tocscustomrolerequest"></a>
+
+```json
+{
+  "name": "Campaign manager",
+  "all_features_access": false,
+  "privileges": [
+    {
+      "feature": "email_campaigns",
+      "permissions": [
+        "create_edit_delete"
+      ]
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|Name of the role. Must be unique in the organization.|
+|all_features_access|boolean|false|none|Grant every feature available to the organization. When `true`, `privileges` is ignored.|
+|privileges|[object]|false|none|Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.|
+
 <h2 id="tocS_inviteuser">inviteuser</h2>
 <!-- backwards compatibility -->
 <a id="schemainviteuser"></a>
@@ -46461,6 +49248,328 @@ Represents a transaction involving a balance, including status and timestamps.
 |---|---|---|---|---|
 |message|string|true|none|Human-readable confirmation message.|
 |success|boolean|true|none|Indicates whether the scan/redemption was recorded.|
+
+<h2 id="tocS_automationWorkflowDefinition">automationWorkflowDefinition</h2>
+<!-- backwards compatibility -->
+<a id="schemaautomationworkflowdefinition"></a>
+<a id="schema_automationWorkflowDefinition"></a>
+<a id="tocSautomationworkflowdefinition"></a>
+<a id="tocsautomationworkflowdefinition"></a>
+
+```json
+{
+  "id": 0,
+  "name": "string",
+  "description": "string",
+  "version": "string",
+  "status": "active",
+  "editor": "string",
+  "editor_url": "string",
+  "triggers": [
+    {
+      "id": 0,
+      "type": "string",
+      "source": "string",
+      "reentry": {
+        "allowed": true,
+        "delay": "string"
+      },
+      "event_name": "string",
+      "lists": [
+        {}
+      ],
+      "segment": {},
+      "schedule": {},
+      "attribute": "string",
+      "when": "string",
+      "offset": {},
+      "incomplete": true
+    }
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "type": "string",
+      "next": 0
+    }
+  ]
+}
+```
+
+An automation workflow as `GET /automation/workflows/{workflowId}` returns it
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|true|none|ID of the automation|
+|name|string|true|none|Name of the automation|
+|description|string|false|none|Internal description of the automation, when it has one|
+|version|string|true|none|Identifies the current content of the automation; `PUT /automation/workflows/{workflowId}` needs it|
+|status|string|true|none|active, pause, or inactive (a draft or a stopped automation)|
+|editor|string|false|none|Editor the automation was built with|
+|editor_url|string|false|none|Link that opens the automation in the Brevo automation editor; left out when not available|
+|triggers|[object]|true|none|Entry triggers, each with `id`, `type`, `source` and `reentry` `{"allowed", "delay"}`, plus the trigger's settings with the same names as in `POST /automation/workflows`, when they are stored: `lists` [`{"id", "name"}`], `segment` `{"id", "name"}`, `schedule` `{"time", "timezone", "interval", "day_of_week", ...}`, `attribute`, `when` and `offset` `{"duration", "unit"}` for anniversary, `event_name` for a custom event. A custom event trigger has type `custom_event`, whatever editor made it. A setting that is not stored is left out.<br>|
+|steps|[object]|true|none|Steps in path order, each with `id`, `type` and `next` (the following step id, or null). A delay reads back as `wait` `{"mode", "duration"}`; an email, SMS, WhatsApp or push message as `message` `{"channel", "template_id"}`, and an email `message` also has `template_name` and `subject`, the name and subject of the template the step sends (its copy; left out when the template is missing), and `source_template_id` when known. Conditions and splits carry their branches, and their own `next` is null. A `percentage_split` reads back both as `split.variants` and as a `percentage_split` object, in the shape create and update take. The settings of a step are in the object named after its type, with the same names as in `POST /automation/workflows`, when they are stored: `add_to_list` and `remove_from_list` `{"lists"}`, `update_contact_attribute` `{"attribute", "action", "type", "value", "index", "date_mode", "operation"}`, `call_webhook` `{"url", "include_contact_attributes", "include_event_data"}`, `send_sms` `{"sender", "content" or "template_id", "sms_type", "send_window", "event_data", ...}`, `send_email` `{"tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` next to its `message`, `blocklist_contact` `{"scope", "senders"}`, `delete_contact` `{}`, `start_another_workflow` `{"workflow_id", "step_id", "workflow_name", "step_name"}` and `go_to_step` `{"step"}`. Webhook auth and headers are never returned, and a webhook `url` reads back as its origin only (`https://host`): its path and query can hold a secret. A setting that is not stored is left out.<br>|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|active|
+|status|pause|
+|status|inactive|
+
+<h2 id="tocS_automationWorkflowEditable">automationWorkflowEditable</h2>
+<!-- backwards compatibility -->
+<a id="schemaautomationworkfloweditable"></a>
+<a id="schema_automationWorkflowEditable"></a>
+<a id="tocSautomationworkfloweditable"></a>
+<a id="tocsautomationworkfloweditable"></a>
+
+```json
+{
+  "version": "string",
+  "request": {},
+  "templates": {
+    "property1": {
+      "template_id": 0,
+      "name": "string",
+      "subject": "string",
+      "source_template_id": 0
+    },
+    "property2": {
+      "template_id": 0,
+      "name": "string",
+      "subject": "string",
+      "source_template_id": 0
+    }
+  },
+  "unsupported": [
+    {
+      "kind": "string",
+      "id": 0,
+      "type": "string",
+      "reason": "string"
+    }
+  ],
+  "preserved": {
+    "conditions": [
+      {
+        "kind": "exit",
+        "id": 0,
+        "type": "string"
+      }
+    ],
+    "settings": [
+      {
+        "path": "string",
+        "id": 0,
+        "fields": [
+          "string"
+        ]
+      }
+    ]
+  }
+}
+```
+
+An automation workflow as an editable body, returned with `format=request`
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|version|string|true|none|The workflow's current version, also inside `request`|
+|request|object|true|none|The body of `PUT /automation/workflows/{workflowId}`, with `version`, ready to edit. It keeps each send_email step's source `template_id`, so sending it back unchanged keeps the step's copy of the template.|
+|templates|object|true|none|For each send_email step, keyed by its id in `request`: the email it sends|
+|unsupported|[object]|true|none|Parts of the workflow the API cannot express. When not empty, the workflow can only be edited in the Brevo automation editor.|
+|preserved|object|true|none|Stored settings that `request` does not show and that an update keeps|
+
+<h2 id="tocS_automationChannelMetrics">automationChannelMetrics</h2>
+<!-- backwards compatibility -->
+<a id="schemaautomationchannelmetrics"></a>
+<a id="schema_automationChannelMetrics"></a>
+<a id="tocSautomationchannelmetrics"></a>
+<a id="tocsautomationchannelmetrics"></a>
+
+```json
+{
+  "sent": 1480,
+  "delivered": 1461,
+  "deliverability_rate": 0.9872,
+  "opens": 0,
+  "unique_opens": 0,
+  "open_rate": 0.4127,
+  "clicks": 0,
+  "unique_clicks": 0,
+  "click_through_rate": 0,
+  "click_to_open_rate": 0,
+  "soft_bounces": 0,
+  "hard_bounces": 0,
+  "unsubscribes": 0,
+  "unsubscribe_rate": 0,
+  "spam_complaints": 0,
+  "spam_complaint_rate": 0,
+  "untrackable_contacts": 0
+}
+```
+
+Message metrics of a channel or step. A metric the channel does not report is `null`: SMS reports clicks and unsubscribes, WhatsApp unsubscribes, push clicks and unique clicks, and email all of them. Rates are fractions between 0 and 1, `null` when their denominator is 0; open, click-through, unsubscribe and spam complaint rates are over delivered messages, click-to-open over unique opens.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|sent|integer|false|none|none|
+|delivered|integer|false|none|none|
+|deliverability_rate|number \| null|false|none|none|
+|opens|integer \| null|false|none|none|
+|unique_opens|integer \| null|false|none|none|
+|open_rate|number \| null|false|none|none|
+|clicks|integer \| null|false|none|none|
+|unique_clicks|integer \| null|false|none|none|
+|click_through_rate|number \| null|false|none|none|
+|click_to_open_rate|number \| null|false|none|none|
+|soft_bounces|integer \| null|false|none|none|
+|hard_bounces|integer \| null|false|none|none|
+|unsubscribes|integer \| null|false|none|none|
+|unsubscribe_rate|number \| null|false|none|none|
+|spam_complaints|integer \| null|false|none|none|
+|spam_complaint_rate|number \| null|false|none|none|
+|untrackable_contacts|integer \| null|false|none|Contacts whose opens cannot be tracked (email only)|
+
+<h2 id="tocS_automationWorkflowMetrics">automationWorkflowMetrics</h2>
+<!-- backwards compatibility -->
+<a id="schemaautomationworkflowmetrics"></a>
+<a id="schema_automationWorkflowMetrics"></a>
+<a id="tocSautomationworkflowmetrics"></a>
+<a id="tocsautomationworkflowmetrics"></a>
+
+```json
+{
+  "id": 1271,
+  "name": "Welcome series",
+  "status": "active",
+  "date_range": {
+    "period": "last_30_days",
+    "from": "1970-01-01T00:00:00Z",
+    "to": "1970-01-01T00:00:00Z"
+  },
+  "throughput": {
+    "started": 1520,
+    "finished": 1302,
+    "suspended": 12,
+    "active_now": {
+      "count": 206,
+      "as_of": "string"
+    },
+    "entry_breakdown": {
+      "through_displayed_triggers": 0,
+      "through_deleted_triggers": 0
+    }
+  },
+  "conversions": {
+    "currency": "EUR",
+    "events": [
+      {
+        "id": 0,
+        "name": "Order completed",
+        "count": 0,
+        "revenue": 0
+      }
+    ]
+  },
+  "channels": {
+    "property1": {
+      "sent": 1480,
+      "delivered": 1461,
+      "deliverability_rate": 0.9872,
+      "opens": 0,
+      "unique_opens": 0,
+      "open_rate": 0.4127,
+      "clicks": 0,
+      "unique_clicks": 0,
+      "click_through_rate": 0,
+      "click_to_open_rate": 0,
+      "soft_bounces": 0,
+      "hard_bounces": 0,
+      "unsubscribes": 0,
+      "unsubscribe_rate": 0,
+      "spam_complaints": 0,
+      "spam_complaint_rate": 0,
+      "untrackable_contacts": 0
+    },
+    "property2": {
+      "sent": 1480,
+      "delivered": 1461,
+      "deliverability_rate": 0.9872,
+      "opens": 0,
+      "unique_opens": 0,
+      "open_rate": 0.4127,
+      "clicks": 0,
+      "unique_clicks": 0,
+      "click_through_rate": 0,
+      "click_to_open_rate": 0,
+      "soft_bounces": 0,
+      "hard_bounces": 0,
+      "unsubscribes": 0,
+      "unsubscribe_rate": 0,
+      "spam_complaints": 0,
+      "spam_complaint_rate": 0,
+      "untrackable_contacts": 0
+    }
+  },
+  "steps": [
+    {
+      "id": 0,
+      "type": "send_email",
+      "channel": "string",
+      "contacts": 0,
+      "metrics": {
+        "sent": 1480,
+        "delivered": 1461,
+        "deliverability_rate": 0.9872,
+        "opens": 0,
+        "unique_opens": 0,
+        "open_rate": 0.4127,
+        "clicks": 0,
+        "unique_clicks": 0,
+        "click_through_rate": 0,
+        "click_to_open_rate": 0,
+        "soft_bounces": 0,
+        "hard_bounces": 0,
+        "unsubscribes": 0,
+        "unsubscribe_rate": 0,
+        "spam_complaints": 0,
+        "spam_complaint_rate": 0,
+        "untrackable_contacts": 0
+      }
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|none|ID of the automation workflow|
+|name|string|false|none|Name of the automation workflow|
+|status|string|false|none|Current status of the workflow|
+|date_range|object|false|none|The date range the metrics cover|
+|throughput|object|false|none|Contacts over the date range, except `active_now`, which is a snapshot|
+|conversions|object \| null|false|none|Conversion events attributed to the workflow's message steps, each summed over the steps. `null` when the workflow has no conversion data, or conversion tracking is not enabled for the account.|
+|channels|object|false|none|Message metrics summed per channel, keyed by channel (`email`, `sms`, `whatsapp`, `push`). Only the channels the workflow sends through are present.|
+|steps|[object]|false|none|Only with `include=steps`. Every step of the workflow, in order.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|active|
+|status|pause|
+|status|inactive|
 
 <h2 id="tocS_getExtendedCampaignOverview">getExtendedCampaignOverview</h2>
 <!-- backwards compatibility -->

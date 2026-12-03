@@ -5619,6 +5619,8 @@ Can be used to fetch all categories and subcategories
 
 ```json
 {
+  "tos_url": "string",
+  "privacy_policy_url": "string",
   "default_archetype": "string",
   "notification_types": {
     "mentioned": 0,
@@ -5928,6 +5930,8 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|tos_url|string|false|none|none|
+|privacy_policy_url|string|false|none|none|
 |default_archetype|string|true|none|none|
 |notification_types|object|true|none|none|
 |» mentioned|integer|true|none|none|
@@ -9395,6 +9399,14 @@ curl https://discourse.example.com/u/string.json \
     "created_at": "string",
     "ignored": true,
     "muted": true,
+    "available_profile_flag_ids": [
+      0
+    ],
+    "pending_profile_flag_id": 0,
+    "pending_profile_report_id": 0,
+    "pending_profile_report_flag_count": 0,
+    "can_report_profile_by_email": true,
+    "can_submit_profile_dsa_notice": true,
     "can_ignore_user": true,
     "can_ignore_users": true,
     "can_mute_user": true,
@@ -9449,6 +9461,9 @@ curl https://discourse.example.com/u/string.json \
     "topic_count": 0,
     "can_be_deleted": true,
     "can_delete_all_posts": true,
+    "staff_only_settings": [
+      "string"
+    ],
     "locale": "string",
     "muted_category_ids": [
       null
@@ -9672,6 +9687,12 @@ Status Code **200**
 |» created_at|string|true|none|none|
 |» ignored|boolean|true|none|none|
 |» muted|boolean|true|none|none|
+|» available_profile_flag_ids|[integer]|false|none|none|
+|» pending_profile_flag_id|integer|false|none|none|
+|» pending_profile_report_id|integer|false|none|none|
+|» pending_profile_report_flag_count|integer|false|none|none|
+|» can_report_profile_by_email|boolean|false|none|none|
+|» can_submit_profile_dsa_notice|boolean|false|none|none|
 |» can_ignore_user|boolean|true|none|none|
 |» can_ignore_users|boolean|false|none|none|
 |» can_mute_user|boolean|true|none|none|
@@ -9723,6 +9744,7 @@ Status Code **200**
 |» topic_count|integer|true|none|none|
 |» can_be_deleted|boolean|true|none|none|
 |» can_delete_all_posts|boolean|true|none|none|
+|» staff_only_settings|[string]|false|none|none|
 |» locale|string \| null|true|none|none|
 |» muted_category_ids|[object]|true|none|none|
 |» regular_category_ids|[object]|true|none|none|
@@ -9991,6 +10013,14 @@ curl https://discourse.example.com/u/by-external/string.json \
     "created_at": "string",
     "ignored": true,
     "muted": true,
+    "available_profile_flag_ids": [
+      0
+    ],
+    "pending_profile_flag_id": 0,
+    "pending_profile_report_id": 0,
+    "pending_profile_report_flag_count": 0,
+    "can_report_profile_by_email": true,
+    "can_submit_profile_dsa_notice": true,
     "can_ignore_user": true,
     "can_ignore_users": true,
     "can_mute_user": true,
@@ -10045,6 +10075,9 @@ curl https://discourse.example.com/u/by-external/string.json \
     "topic_count": 0,
     "can_be_deleted": true,
     "can_delete_all_posts": true,
+    "staff_only_settings": [
+      "string"
+    ],
     "locale": "string",
     "muted_category_ids": [
       null
@@ -10268,6 +10301,12 @@ Status Code **200**
 |» created_at|string|true|none|none|
 |» ignored|boolean|true|none|none|
 |» muted|boolean|true|none|none|
+|» available_profile_flag_ids|[integer]|false|none|none|
+|» pending_profile_flag_id|integer|false|none|none|
+|» pending_profile_report_id|integer|false|none|none|
+|» pending_profile_report_flag_count|integer|false|none|none|
+|» can_report_profile_by_email|boolean|false|none|none|
+|» can_submit_profile_dsa_notice|boolean|false|none|none|
 |» can_ignore_user|boolean|true|none|none|
 |» can_ignore_users|boolean|false|none|none|
 |» can_mute_user|boolean|true|none|none|
@@ -10319,6 +10358,7 @@ Status Code **200**
 |» topic_count|integer|true|none|none|
 |» can_be_deleted|boolean|true|none|none|
 |» can_delete_all_posts|boolean|true|none|none|
+|» staff_only_settings|[string]|false|none|none|
 |» locale|string \| null|true|none|none|
 |» muted_category_ids|[object]|true|none|none|
 |» regular_category_ids|[object]|true|none|none|
@@ -10517,6 +10557,14 @@ curl https://discourse.example.com/u/by-external/string/string.json \
     "created_at": "string",
     "ignored": true,
     "muted": true,
+    "available_profile_flag_ids": [
+      0
+    ],
+    "pending_profile_flag_id": 0,
+    "pending_profile_report_id": 0,
+    "pending_profile_report_flag_count": 0,
+    "can_report_profile_by_email": true,
+    "can_submit_profile_dsa_notice": true,
     "can_ignore_user": true,
     "can_ignore_users": true,
     "can_mute_user": true,
@@ -10571,6 +10619,9 @@ curl https://discourse.example.com/u/by-external/string/string.json \
     "topic_count": 0,
     "can_be_deleted": true,
     "can_delete_all_posts": true,
+    "staff_only_settings": [
+      "string"
+    ],
     "locale": "string",
     "muted_category_ids": [
       null
@@ -10794,6 +10845,12 @@ Status Code **200**
 |» created_at|string|true|none|none|
 |» ignored|boolean|true|none|none|
 |» muted|boolean|true|none|none|
+|» available_profile_flag_ids|[integer]|false|none|none|
+|» pending_profile_flag_id|integer|false|none|none|
+|» pending_profile_report_id|integer|false|none|none|
+|» pending_profile_report_flag_count|integer|false|none|none|
+|» can_report_profile_by_email|boolean|false|none|none|
+|» can_submit_profile_dsa_notice|boolean|false|none|none|
 |» can_ignore_user|boolean|true|none|none|
 |» can_ignore_users|boolean|false|none|none|
 |» can_mute_user|boolean|true|none|none|
@@ -10845,6 +10902,7 @@ Status Code **200**
 |» topic_count|integer|true|none|none|
 |» can_be_deleted|boolean|true|none|none|
 |» can_delete_all_posts|boolean|true|none|none|
+|» staff_only_settings|[string]|false|none|none|
 |» locale|string \| null|true|none|none|
 |» muted_category_ids|[object]|true|none|none|
 |» regular_category_ids|[object]|true|none|none|
@@ -11312,6 +11370,7 @@ curl https://discourse.example.com/admin/users/0.json \
   "avatar_template": "string",
   "active": true,
   "admin": true,
+  "interactive_bot": true,
   "moderator": true,
   "last_seen_at": "string",
   "last_emailed_at": "string",
@@ -11486,6 +11545,7 @@ Status Code **200**
 |avatar_template|string|true|none|none|
 |active|boolean|true|none|none|
 |admin|boolean|true|none|none|
+|interactive_bot|boolean|false|none|Whether the bot is interactive. Only present for<br>bot users.|
 |moderator|boolean|true|none|none|
 |last_seen_at|string \| null|true|none|none|
 |last_emailed_at|string \| null|true|none|none|

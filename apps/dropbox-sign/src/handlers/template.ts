@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postTemplateAddUserTemplateIdRoute,
+  postTemplateCreateRoute,
+  postTemplateCreateEmbeddedDraftRoute,
+  postTemplateDeleteTemplateIdRoute,
+  getTemplateFilesTemplateIdRoute,
   getTemplateFilesAsDataUriTemplateIdRoute,
   getTemplateFilesAsFileUrlTemplateIdRoute,
-  getTemplateFilesTemplateIdRoute,
-  getTemplateListRoute,
   getTemplateTemplateIdRoute,
-  postTemplateAddUserTemplateIdRoute,
-  postTemplateCreateEmbeddedDraftRoute,
-  postTemplateCreateRoute,
-  postTemplateDeleteTemplateIdRoute,
+  getTemplateListRoute,
   postTemplateRemoveUserTemplateIdRoute,
   postTemplateUpdateFilesTemplateIdRoute,
 } from '../routes'

@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getCouponCollectionsIdRoute,
   getCouponCollectionsRoute,
-  patchCouponCollectionsIdRoute,
   postCouponCollectionsRoute,
+  getCouponCollectionsIdRoute,
+  patchCouponCollectionsIdRoute,
 } from '../routes'
 
 export const getCouponCollectionsRouteHandler: RouteHandler<

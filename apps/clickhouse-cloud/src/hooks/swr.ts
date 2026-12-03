@@ -7193,6 +7193,134 @@ export function useImmutableGetV1OrganizationsOrganizationIdUsageCost<TError = u
   }
 }
 
+export function getGetV1OrganizationsOrganizationIdObservabilityUsageCostKey(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+) {
+  return ['v1', '/v1/organizations/:organizationId/observabilityUsageCost', args] as const
+}
+
+export function useGetV1OrganizationsOrganizationIdObservabilityUsageCost<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1OrganizationsOrganizationIdObservabilityUsageCostKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].observabilityUsageCost.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1OrganizationsOrganizationIdObservabilityUsageCost<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1OrganizationsOrganizationIdObservabilityUsageCostKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['observabilityUsageCost']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].observabilityUsageCost.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetV1OrganizationsOrganizationIdInferenceUsageCostKey(
   args: InferRequestType<
     (typeof client.v1.organizations)[':organizationId']['inferenceUsageCost']['$get']
@@ -11470,6 +11598,511 @@ export function useDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstac
           client.v1.organizations[':organizationId'].services[':serviceId'].clickstack[
             'saved-searches'
           ][':clickStackSavedSearchId'].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsKey(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+) {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps',
+    args,
+  ] as const
+}
+
+export function useGetV1OrganizationsOrganizationIdServicesServiceIdClickstackApps<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1OrganizationsOrganizationIdServicesServiceIdClickstackApps<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps',
+    'POST',
+  ] as const
+}
+
+export function usePostV1OrganizationsOrganizationIdServicesServiceIdClickstackApps<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdKey(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+) {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/:clickStackAppId',
+    args,
+  ] as const
+}
+
+export function useGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+            ':clickStackAppId'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+            ':clickStackAppId'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/:clickStackAppId',
+    'PUT',
+  ] as const
+}
+
+export function usePutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ??
+    getPutV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+            ':clickStackAppId'
+          ].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/:clickStackAppId',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ??
+    getDeleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps'][':clickStackAppId']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[':serviceId'].clickstack.apps[
+            ':clickStackAppId'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateKey() {
+  return [
+    'v1',
+    '/v1/organizations/:organizationId/services/:serviceId/clickstack/apps/validate',
+    'POST',
+  ] as const
+}
+
+export function usePostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidate<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.organizations)[':organizationId']['services'][':serviceId']['clickstack']['apps']['validate']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.organizations[':organizationId'].services[
+            ':serviceId'
+          ].clickstack.apps.validate.$post(arg, clientOptions),
         ),
       restMutationOptions,
     ),

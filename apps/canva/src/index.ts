@@ -5,6 +5,7 @@ import {
   getV1DesignsDesignIdAnalyticsViewsOverTimeRoute,
   postV1DesignsDesignIdAnalyticsPageViewsRoute,
   getV1DesignsDesignIdAnalyticsLinksRoute,
+  getV1ApiSpecificationsVersionRoute,
   getV1AppsAppIdJwksRoute,
   deleteV1AssetsAssetIdRoute,
   getV1AssetsAssetIdRoute,
@@ -42,6 +43,8 @@ import {
   getV1UrlImportsJobIdRoute,
   postV1ImageToDesignImportsRoute,
   getV1ImageToDesignImportsJobIdRoute,
+  getV1ReviewsRoute,
+  patchV1DesignsDesignIdReviewRoute,
   postV1ExportsRoute,
   postV1PrintPartnerExportsRoute,
   getV1ExportsExportIdRoute,
@@ -74,6 +77,7 @@ import {
   getV1DesignsDesignIdAnalyticsViewsOverTimeRouteHandler,
   postV1DesignsDesignIdAnalyticsPageViewsRouteHandler,
   getV1DesignsDesignIdAnalyticsLinksRouteHandler,
+  getV1ApiSpecificationsVersionRouteHandler,
   getV1AppsAppIdJwksRouteHandler,
   deleteV1AssetsAssetIdRouteHandler,
   getV1AssetsAssetIdRouteHandler,
@@ -111,6 +115,8 @@ import {
   getV1UrlImportsJobIdRouteHandler,
   postV1ImageToDesignImportsRouteHandler,
   getV1ImageToDesignImportsJobIdRouteHandler,
+  getV1ReviewsRouteHandler,
+  patchV1DesignsDesignIdReviewRouteHandler,
   postV1ExportsRouteHandler,
   postV1PrintPartnerExportsRouteHandler,
   getV1ExportsExportIdRouteHandler,
@@ -155,6 +161,7 @@ export const api = app
     postV1DesignsDesignIdAnalyticsPageViewsRouteHandler,
   )
   .openapi(getV1DesignsDesignIdAnalyticsLinksRoute, getV1DesignsDesignIdAnalyticsLinksRouteHandler)
+  .openapi(getV1ApiSpecificationsVersionRoute, getV1ApiSpecificationsVersionRouteHandler)
   .openapi(getV1AppsAppIdJwksRoute, getV1AppsAppIdJwksRouteHandler)
   .openapi(deleteV1AssetsAssetIdRoute, deleteV1AssetsAssetIdRouteHandler)
   .openapi(getV1AssetsAssetIdRoute, getV1AssetsAssetIdRouteHandler)
@@ -207,6 +214,8 @@ export const api = app
   .openapi(getV1UrlImportsJobIdRoute, getV1UrlImportsJobIdRouteHandler)
   .openapi(postV1ImageToDesignImportsRoute, postV1ImageToDesignImportsRouteHandler)
   .openapi(getV1ImageToDesignImportsJobIdRoute, getV1ImageToDesignImportsJobIdRouteHandler)
+  .openapi(getV1ReviewsRoute, getV1ReviewsRouteHandler)
+  .openapi(patchV1DesignsDesignIdReviewRoute, patchV1DesignsDesignIdReviewRouteHandler)
   .openapi(postV1ExportsRoute, postV1ExportsRouteHandler)
   .openapi(postV1PrintPartnerExportsRoute, postV1PrintPartnerExportsRouteHandler)
   .openapi(getV1ExportsExportIdRoute, getV1ExportsExportIdRouteHandler)

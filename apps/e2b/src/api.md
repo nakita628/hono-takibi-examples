@@ -46,6 +46,7 @@ curl https://api.e2b.dev/v3/templates \
     "cpuCount": 1,
     "maxCpuCount": {},
     "memoryMB": 128,
+    "maxMemoryMB": {},
     "minFreeDiskMb": 0
   }'
 ```
@@ -67,6 +68,7 @@ Create a new template.
   "cpuCount": 1,
   "maxCpuCount": {},
   "memoryMB": 128,
+  "maxMemoryMB": {},
   "minFreeDiskMb": 0
 }
 ```
@@ -84,6 +86,7 @@ Create a new template.
 |» cpuCount|body|[CPUCount](#schemacpucount)|false|CPU cores for the sandbox|
 |» maxCpuCount|body|object|false|Maximum CPU count the template's sandboxes can be resized to; makes the template resizable. Must be at least cpuCount.|
 |» memoryMB|body|[MemoryMB](#schemamemorymb)|false|Memory for the sandbox in MiB|
+|» maxMemoryMB|body|object|false|Memory the template's sandboxes can grow to, in MiB. memoryMB is what they boot with; the rest is added when a sandbox asks for it. Must be at least memoryMB, and the difference a multiple of 128 MiB.|
 |» minFreeDiskMb|body|[MinFreeDiskMb](#schemaminfreediskmb)|false|Requested minimum free space after the template's build steps, in MiB. Omit to use the team's default. Set to 0 to request no minimum free-disk growth. The filesystem is never shrunk, including inherited or already-larger filesystems. Growth is best effort, so filesystem metadata can leave the available space slightly below the requested minimum.|
 
 > Example responses
@@ -253,7 +256,8 @@ List all templates
     "buildID": "string",
     "cpuCount": 1,
     "maxCpuCount": {},
-    "memoryMB": 128,
+    "memoryMB": {},
+    "maxMemoryMB": {},
     "diskSizeMB": 0,
     "public": true,
     "aliases": [
@@ -503,7 +507,8 @@ List all templates. Returns 400 when the team has more than 5000 templates; use 
     "buildID": "string",
     "cpuCount": 1,
     "maxCpuCount": {},
-    "memoryMB": 128,
+    "memoryMB": {},
+    "maxMemoryMB": {},
     "diskSizeMB": 0,
     "public": true,
     "aliases": [
@@ -624,7 +629,8 @@ Lists the platform's default templates, ordered by template ID. Deleted template
     "buildID": "string",
     "cpuCount": 1,
     "maxCpuCount": {},
-    "memoryMB": 128,
+    "memoryMB": {},
+    "maxMemoryMB": {},
     "diskSizeMB": 0,
     "public": true,
     "aliases": [
@@ -740,7 +746,8 @@ List all builds for a template
   "buildID": "string",
   "cpuCount": 1,
   "maxCpuCount": {},
-  "memoryMB": 128,
+  "memoryMB": {},
+  "maxMemoryMB": {},
   "diskSizeMB": 0,
   "public": true,
   "aliases": [
@@ -771,7 +778,8 @@ List all builds for a template
       "finishedAt": "1970-01-01T00:00:00Z",
       "cpuCount": 1,
       "maxCpuCount": {},
-      "memoryMB": 128,
+      "memoryMB": {},
+      "maxMemoryMB": {},
       "diskSizeMB": 0,
       "envdVersion": "string"
     }
@@ -1052,7 +1060,8 @@ List the builds of a template, newest first. The template is given by its ID or 
     "finishedAt": "1970-01-01T00:00:00Z",
     "cpuCount": 1,
     "maxCpuCount": {},
-    "memoryMB": 128,
+    "memoryMB": {},
+    "maxMemoryMB": {},
     "diskSizeMB": 0,
     "envdVersion": "string",
     "tags": [
@@ -1396,7 +1405,8 @@ Get a template by its ID or name, with its default build and without its other b
     "finishedAt": "1970-01-01T00:00:00Z",
     "cpuCount": 1,
     "maxCpuCount": {},
-    "memoryMB": 128,
+    "memoryMB": {},
+    "maxMemoryMB": {},
     "diskSizeMB": 0,
     "envdVersion": "string"
   }
@@ -1969,6 +1979,8 @@ List all running sandboxes. Returns 400 when more than 5000 running sandboxes ma
     "state": "running",
     "envdVersion": "string",
     "envdUnresponsiveAtPause": true,
+    "pausedRetentionSeconds": 0,
+    "expiresAt": "1970-01-01T00:00:00Z",
     "volumeMounts": [
       {
         "name": "string",
@@ -2062,6 +2074,7 @@ curl https://api.e2b.dev/sandboxes \
     "templateID": "string",
     "timeout": 15,
     "cpuCount": {},
+    "memoryMB": {},
     "autoPause": false,
     "autoPauseMemory": true,
     "autoResume": {
@@ -2071,6 +2084,7 @@ curl https://api.e2b.dev/sandboxes \
     "allow_internet_access": true,
     "network": {
       "allowPublicTraffic": true,
+      "exposeLocalhostPorts": true,
       "allowOut": [
         "string"
       ],
@@ -2165,6 +2179,7 @@ Create a sandbox from the template. All system communication with the sandbox is
   "templateID": "string",
   "timeout": 15,
   "cpuCount": {},
+  "memoryMB": {},
   "autoPause": false,
   "autoPauseMemory": true,
   "autoResume": {
@@ -2174,6 +2189,7 @@ Create a sandbox from the template. All system communication with the sandbox is
   "allow_internet_access": true,
   "network": {
     "allowPublicTraffic": true,
+    "exposeLocalhostPorts": true,
     "allowOut": [
       "string"
     ],
@@ -2261,6 +2277,7 @@ Create a sandbox from the template. All system communication with the sandbox is
 |» templateID|body|string|true|Identifier of the required template|
 |» timeout|body|integer(int32)|false|Time to live for the sandbox in seconds.|
 |» cpuCount|body|object|false|Online vCPU target for the sandbox. Defaults to the template's cpuCount; at most its maxCpuCount (fixed-size templates accept only their cpuCount).|
+|» memoryMB|body|object|false|Memory for the sandbox in MiB. Defaults to the template's memoryMB; at most its maxMemoryMB, in steps of 128 MiB above memoryMB (templates without a maxMemoryMB accept only their memoryMB).|
 |» autoPause|body|boolean|false|Automatically pauses the sandbox after the timeout|
 |» autoPauseMemory|body|boolean|false|Controls the snapshot kind taken when the sandbox auto-pauses on timeout (only relevant when autoPause is true). When false, the auto-pause drops the in-memory state and persists only the filesystem (a filesystem-only snapshot); resuming it cold-boots (reboots) the sandbox from disk. Such a snapshot cannot be auto-resumed by traffic and must be resumed explicitly, so it cannot be combined with autoResume. Defaults to true (full memory snapshot).|
 |» autoResume|body|[SandboxAutoResumeConfig](#schemasandboxautoresumeconfig)|false|Auto-resume configuration for paused sandboxes.|
@@ -2286,7 +2303,9 @@ Create a sandbox from the template. All system communication with the sandbox is
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -2431,6 +2450,8 @@ List all sandboxes
     "state": "running",
     "envdVersion": "string",
     "envdUnresponsiveAtPause": true,
+    "pausedRetentionSeconds": 0,
+    "expiresAt": "1970-01-01T00:00:00Z",
     "volumeMounts": [
       {
         "name": "string",
@@ -2526,14 +2547,17 @@ curl https://api.e2b.dev/v2/sandboxes \
     "templateID": "string",
     "timeout": 300,
     "cpuCount": {},
+    "memoryMB": {},
     "autoPause": false,
     "autoPauseMemory": true,
     "autoResume": {
       "enabled": false
     },
+    "pausedRetentionSeconds": 3600,
     "allow_internet_access": true,
     "network": {
       "allowPublicTraffic": true,
+      "exposeLocalhostPorts": true,
       "allowOut": [
         "string"
       ],
@@ -2624,14 +2648,17 @@ Create a sandbox from the template. All system communication with the sandbox is
   "templateID": "string",
   "timeout": 300,
   "cpuCount": {},
+  "memoryMB": {},
   "autoPause": false,
   "autoPauseMemory": true,
   "autoResume": {
     "enabled": false
   },
+  "pausedRetentionSeconds": 3600,
   "allow_internet_access": true,
   "network": {
     "allowPublicTraffic": true,
+    "exposeLocalhostPorts": true,
     "allowOut": [
       "string"
     ],
@@ -2720,9 +2747,11 @@ Create a sandbox from the template. All system communication with the sandbox is
 |» templateID|body|string|true|Identifier of the required template|
 |» timeout|body|integer(int32)|false|Time to live for the sandbox in seconds.|
 |» cpuCount|body|object|false|Online vCPU target for the sandbox. Defaults to the template's cpuCount; at most its maxCpuCount (fixed-size templates accept only their cpuCount).|
+|» memoryMB|body|object|false|Memory for the sandbox in MiB. Defaults to the template's memoryMB; at most its maxMemoryMB, in steps of 128 MiB above memoryMB (templates without a maxMemoryMB accept only their memoryMB).|
 |» autoPause|body|boolean|false|Automatically pauses the sandbox after the timeout|
 |» autoPauseMemory|body|boolean|false|Controls the snapshot kind taken when the sandbox auto-pauses on timeout (only relevant when autoPause is true). When false, the auto-pause drops the in-memory state and persists only the filesystem (a filesystem-only snapshot); resuming it cold-boots (reboots) the sandbox from disk. Such a snapshot cannot be auto-resumed by traffic and must be resumed explicitly, so it cannot be combined with autoResume. Defaults to true (full memory snapshot).|
 |» autoResume|body|[SandboxAutoResumeConfig](#schemasandboxautoresumeconfig)|false|Auto-resume configuration for paused sandboxes.|
+|» pausedRetentionSeconds|body|[SandboxPausedRetentionSeconds](#schemasandboxpausedretentionseconds)|false|Seconds a paused sandbox may stay unused before it is deleted, from 1 hour to 100 years. The clock restarts every time a run of the sandbox ends, by pause or by kill. Null means the sandbox is never deleted automatically.|
 |» allow_internet_access|body|boolean|false|Allow sandbox to access the internet. When set to false, it behaves the same as specifying denyOut to 0.0.0.0/0 in the network config.|
 |» network|body|[SandboxNetworkConfig](#schemasandboxnetworkconfig)|false|none|
 |» metadata|body|[SandboxMetadata](#schemasandboxmetadata)|false|none|
@@ -2744,7 +2773,9 @@ Create a sandbox from the template. All system communication with the sandbox is
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -3265,6 +3296,7 @@ Get a sandbox by id
   "state": "running",
   "network": {
     "allowPublicTraffic": true,
+    "exposeLocalhostPorts": true,
     "allowOut": [
       "string"
     ],
@@ -3316,6 +3348,8 @@ Get a sandbox by id
     "onTimeout": "kill"
   },
   "pauseMode": "full",
+  "pausedRetentionSeconds": 0,
+  "expiresAt": "1970-01-01T00:00:00Z",
   "volumeMounts": [
     {
       "name": "string",
@@ -3874,6 +3908,7 @@ curl https://api.e2b.dev/sandboxes/string/resume \
   -d '{
     "timeout": 15,
     "cpuCount": {},
+    "memoryMB": {},
     "autoPause": true,
     "memory": true
   }'
@@ -3893,6 +3928,7 @@ Resume the sandbox. Answers 409 when the sandbox is already running, or when its
 {
   "timeout": 15,
   "cpuCount": {},
+  "memoryMB": {},
   "autoPause": true,
   "memory": true
 }
@@ -3906,6 +3942,7 @@ Resume the sandbox. Answers 409 when the sandbox is already running, or when its
 |body|body|[ResumedSandbox](#schemaresumedsandbox)|false|none|
 |» timeout|body|integer(int32)|false|Time to live for the sandbox in seconds.|
 |» cpuCount|body|object|false|Online vCPU target for the resumed sandbox. Defaults to the snapshot's cpuCount; at most the template's maxCpuCount (fixed-size templates accept only their cpuCount).|
+|» memoryMB|body|object|false|Memory for the resumed sandbox in MiB. Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB.|
 |» autoPause|body|boolean|false|**Deprecated.** Automatically pauses the sandbox after the timeout|
 |» memory|body|boolean|false|Defaults to true. When false, resume from disk state only: the sandbox cold-boots fresh and any memory in the snapshot is ignored, never modified or deleted. Disk state has crash-recovery semantics — writes not flushed before the pause may be lost. A no-op for snapshots that contain no memory. Rejected with an error in environments where this capability is not enabled, never silently downgraded to a memory restore. A snapshot taken while the sandbox guest agent was not responding (envdUnresponsiveAtPause) can only be resumed this way, and needs no enablement.|
 
@@ -3922,7 +3959,9 @@ Resume the sandbox. Answers 409 when the sandbox is already running, or when its
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -4084,7 +4123,9 @@ Fork the sandbox: checkpoint the running sandbox in place (it is briefly paused,
       "envdVersion": "string",
       "envdAccessToken": "string",
       "trafficAccessToken": "string",
-      "domain": "string"
+      "domain": "string",
+      "cpuCount": {},
+      "memoryMB": {}
     },
     "error": {
       "code": 0,
@@ -4241,7 +4282,9 @@ Returns sandbox details. If the sandbox is paused, it will be resumed. TTL is on
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -4256,7 +4299,9 @@ Returns sandbox details. If the sandbox is paused, it will be resumed. TTL is on
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -4378,7 +4423,9 @@ curl https://api.e2b.dev/v2/sandboxes/string/connect \
   -H "X-API-Key: ${API_KEY}" \
   -d '{
     "timeout": 300,
-    "memory": true
+    "memory": true,
+    "memoryMB": {},
+    "cpuCount": {}
   }'
 ```
 
@@ -4391,7 +4438,9 @@ Returns sandbox details. If the sandbox is paused, it will be resumed. TTL is on
 ```json
 {
   "timeout": 300,
-  "memory": true
+  "memory": true,
+  "memoryMB": {},
+  "cpuCount": {}
 }
 ```
 
@@ -4403,6 +4452,8 @@ Returns sandbox details. If the sandbox is paused, it will be resumed. TTL is on
 |body|body|[ConnectSandboxV2](#schemaconnectsandboxv2)|false|none|
 |» timeout|body|integer(int32)|false|Timeout in seconds from the current time after which the sandbox should expire|
 |» memory|body|boolean|false|Defaults to true. When false and the sandbox is paused, resume from disk state only: the sandbox cold-boots fresh and any memory in the snapshot is ignored, never modified or deleted. Disk state has crash-recovery semantics — writes not flushed before the pause may be lost. A no-op for snapshots that contain no memory. Rejected with an error in environments where this capability is not enabled, never silently downgraded to a memory restore. A snapshot taken while the sandbox guest agent was not responding (envdUnresponsiveAtPause) can only be resumed this way, and needs no enablement.|
+|» memoryMB|body|object|false|Memory for the sandbox in MiB when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB. A sandbox that is already running keeps its size and the field is ignored. For a paused sandbox, a size the snapshot or the team cannot take is refused with 400; a size it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's memoryMB reports the size the sandbox runs with.|
+|» cpuCount|body|object|false|Online vCPU target for the sandbox when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the snapshot's cpuCount; for a resizable template (one with maxCpuCount) that count is lowered to the team's vCPU limit when above it. A requested count is at most the template's maxCpuCount (fixed-size templates accept only their cpuCount) and the team's vCPU limit, and is refused when resizable templates are not enabled for the team. Like memoryMB: a sandbox that is already running keeps its count and the field is ignored. For a paused sandbox, a count the snapshot or the team cannot take is refused with 400; a count it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's cpuCount reports the count the sandbox runs with.|
 
 > Example responses
 
@@ -4417,7 +4468,9 @@ Returns sandbox details. If the sandbox is paused, it will be resumed. TTL is on
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -4432,7 +4485,9 @@ Returns sandbox details. If the sandbox is paused, it will be resumed. TTL is on
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -4626,6 +4681,126 @@ Set the timeout for the sandbox. The sandbox will expire x seconds from the time
 |204|No Content|Successfully set the sandbox timeout|None|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |404|Not Found|Not found|[Error](#schemaerror)|
+|429|Too Many Requests|Too many requests|[Error](#schemaerror)|
+|500|Internal Server Error|Server error|[Error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|429|Retry-After|integer||When present, the number of seconds to wait before retrying the request.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+ApiKeyAuth, AuthProviderBearerAuth & AuthProviderTeamAuth, AdminApiKeyAuth & AdminTeamAuth, AdminJWTAuth & AdminTeamAuth
+</aside>
+
+## Set the paused sandbox retention
+
+> Code samples
+
+```bash
+curl https://api.e2b.dev/sandboxes/string/paused-retention \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-API-Key: ${API_KEY}" \
+  -d '{
+    "pausedRetentionSeconds": 3600
+  }'
+```
+
+`PUT /sandboxes/{sandboxID}/paused-retention`
+
+Replace the sandbox's paused retention (pausedRetentionSeconds); null removes it. For a paused sandbox the clock restarts: expiresAt becomes the time of the request plus the new retention, or null when the retention is removed. A running sandbox keeps the new retention for when its current run ends.
+
+> Body parameter
+
+```json
+{
+  "pausedRetentionSeconds": 3600
+}
+```
+
+<h3 id="set-the-paused-sandbox-retention-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandboxID|path|string|true|none|
+|body|body|[SandboxPausedRetentionRequest](#schemasandboxpausedretentionrequest)|true|none|
+|» pausedRetentionSeconds|body|[SandboxPausedRetentionSeconds](#schemasandboxpausedretentionseconds)|true|Seconds a paused sandbox may stay unused before it is deleted, from 1 hour to 100 years. The clock restarts every time a run of the sandbox ends, by pause or by kill. Null means the sandbox is never deleted automatically.|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+<h3 id="set-the-paused-sandbox-retention-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Successfully set the paused sandbox retention|None|
+|400|Bad Request|Bad request|[Error](#schemaerror)|
+|401|Unauthorized|Authentication error|[Error](#schemaerror)|
+|404|Not Found|Not found|[Error](#schemaerror)|
+|409|Conflict|Conflict|[Error](#schemaerror)|
 |429|Too Many Requests|Too many requests|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
 
@@ -7432,7 +7607,7 @@ curl https://api.e2b.dev/secrets \
 
 `POST /secrets`
 
-Create a secret by storing a runtime marker as its first version. The response carries metadata only.
+Create a secret by storing a runtime marker as its first version. The response carries metadata only. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result.
 
 > Body parameter
 
@@ -7451,6 +7626,7 @@ Create a secret by storing a runtime marker as its first version. The response c
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|Idempotency-Key|header|string|false|Optional team-scoped key for retrying the request. Use 1 to 255 lowercase ASCII letters,<br>digits, or hyphens (a-z, 0-9, -), such as a lowercase UUID. The HTTP method, path, query,<br>and request content identify the request. When idempotency is enabled, a matching retry of<br>a completed request replays its status and body, including the IDs of any resources it<br>created, without repeating the operation. A failure explicitly classified as safe to retry<br>(Should-Retry: true) permits a fresh attempt with the same key and request. Only one<br>attempt can run at a time. A different request returns 409 with error_code<br>idempotency_request_mismatch. A matching request whose original has no recorded response<br>yet and is within its expected response window returns 409 with error_code<br>idempotency_in_progress. A matching request whose original has no recorded response and<br>whose expected response deadline has passed or is unknown returns 422 with error_code<br>idempotency_outcome_unknown. These conflicts and unknown outcomes do not execute the<br>request again. If the key's record is unavailable or idempotency is misconfigured, the<br>request returns 503; Should-Retry tells whether to retry with the same key. After the<br>retention period expires, the key can start a new operation.<br>|
 |body|body|[NewSecret](#schemanewsecret)|true|none|
 |» name|body|string|true|Name of the secret, unique within the project. Names are lower-cased before storage and returned in that canonical form; the sec_ prefix is reserved for secret identifiers.<br>|
 |» value|body|string(password)|true|Runtime marker stored as the secret's first version. The runtime resolves it to a value at sandbox egress.|
@@ -7524,6 +7700,26 @@ Create a secret by storing a runtime marker as its first version. The response c
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
 > 429 Response
 
 ```json
@@ -7554,6 +7750,16 @@ Create a secret by storing a runtime marker as its first version. The response c
 }
 ```
 
+> 503 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
 > 504 Response
 
 ```json
@@ -7569,21 +7775,32 @@ Create a secret by storing a runtime marker as its first version. The response c
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Successfully created the secret|[Secret](#schemasecret)|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
+|400|Bad Request|Invalid request or value too large|[Error](#schemaerror)|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|403|Forbidden|Forbidden|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
-|409|Conflict|Secret name conflict or project live-secret limit reached. A quota response has error_code secret_limit_reached and, when reported by the backend, the effective cap in message.|[Error](#schemaerror)|
+|403|Forbidden|Forbidden, blocked team, or secrets unavailable|[Error](#schemaerror)|
+|404|Not Found|Backend secret not found; creation may have partially committed|[Error](#schemaerror)|
+|409|Conflict|Secret name conflict or project live-secret limit reached. A quota response has error_code secret_limit_reached and, when reported by the backend, the effective cap in message. With an Idempotency-Key, also returned when the key conflicts with a different request (error_code idempotency_request_mismatch), or the matching original request has no recorded response yet and is within its expected response window (error_code idempotency_in_progress); this request was not executed again.|[Error](#schemaerror)|
+|413|Payload Too Large|Request body exceeds the size limit|[Error](#schemaerror)|
+|422|Unprocessable Entity|The matching original request has no recorded response and its expected response deadline has passed or is unknown (error_code idempotency_outcome_unknown); this request was not executed again|[Error](#schemaerror)|
 |429|Too Many Requests|Too many requests|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
 |502|Bad Gateway|Backend error|[Error](#schemaerror)|
-|504|Gateway Timeout|Backend timeout|[Error](#schemaerror)|
+|503|Service Unavailable|With an Idempotency-Key, the request result is unavailable because the idempotency record could not be reserved or read, or idempotency is misconfigured; this request was not executed. Should-Retry true means a retry with the same Idempotency-Key may succeed; false means configuration must be corrected.|[Error](#schemaerror)|
+|504|Gateway Timeout|Deadline exceeded|[Error](#schemaerror)|
 
 ### Response Headers
 
 |Status|Header|Type|Format|Description|
 |---|---|---|---|---|
+|400|Should-Retry|boolean||none|
+|403|Should-Retry|boolean||none|
+|409|Should-Retry|boolean||none|
+|422|Should-Retry|boolean||none|
 |429|Retry-After|integer||When present, the number of seconds to wait before retrying the request.|
+|500|Should-Retry|boolean||none|
+|502|Should-Retry|boolean||none|
+|503|Should-Retry|boolean||none|
+|504|Should-Retry|boolean||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8264,7 +8481,8 @@ Lists the team's templates together with the platform's public default templates
       "buildID": "string",
       "cpuCount": 1,
       "maxCpuCount": {},
-      "memoryMB": 128,
+      "memoryMB": {},
+      "maxMemoryMB": {},
       "diskSizeMB": 0,
       "public": true,
       "aliases": [
@@ -10400,129 +10618,6 @@ Requires a direct mutual TLS connection from the configured telemetry reader ser
 This operation does not require authentication
 </aside>
 
-## Register a cluster.
-
-<a id="opIdmanagementRegisterCluster"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/management/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
-  -X PUT \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  -d '{
-    "name": "string",
-    "endpoint": "string",
-    "endpoint_tls": true,
-    "token": "string",
-    "sandbox_proxy_domain": "string",
-    "auth_org_id": "string",
-    "telemetry_client_id": "string"
-  }'
-```
-
-`PUT /unstable/management/clusters/{clusterID}`
-
-A cluster registered here for the first time starts with deletion protection turned off. Registering an existing cluster again with the same auth organization updates its endpoint, TLS setting, sandbox proxy domain and token, while preserving its regional display name and deletion protection, then sets a telemetry client ID the cluster does not have yet. An omitted telemetry client ID preserves the stored one. A different auth organization returns a conflict with error_code cluster_registration_conflict, and so does a telemetry client ID different from the stored one, after the endpoint, TLS setting, sandbox proxy domain and token are updated. An invalid registration returns 400 with error_code cluster_registration_invalid.
-
-> Body parameter
-
-```json
-{
-  "name": "string",
-  "endpoint": "string",
-  "endpoint_tls": true,
-  "token": "string",
-  "sandbox_proxy_domain": "string",
-  "auth_org_id": "string",
-  "telemetry_client_id": "string"
-}
-```
-
-<h3 id="register-a-cluster-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-|body|body|[ManagementClusterRegistrationRequest](#schemamanagementclusterregistrationrequest)|true|none|
-|» name|body|string|true|none|
-|» endpoint|body|string|true|none|
-|» endpoint_tls|body|boolean|true|none|
-|» token|body|string|true|none|
-|» sandbox_proxy_domain|body|string \| null|false|none|
-|» auth_org_id|body|string \| null|false|none|
-|» telemetry_client_id|body|string|false|none|
-
-> Example responses
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 409 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="register-a-cluster-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|204|No Content|Cluster registration is present.|None|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|409|Conflict|Conflict|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminJWTAuth
-</aside>
-
 ## Delete a cluster and its environments.
 
 <a id="opIdmanagementDeleteCluster"></a>
@@ -10538,7 +10633,7 @@ curl https://api.e2b.dev/unstable/management/clusters/497f6eca-6276-4993-bfeb-53
 
 `DELETE /unstable/management/clusters/{clusterID}`
 
-Deletes a cluster after all team assignments are detached. Deletion protection on the cluster rejects the deletion, and so does a live team assignment, before anything changes. In one transaction it then soft-deletes every live template, snapshot template and paused sandbox snapshot on the cluster, releases their aliases, and releases all environment references while preserving environment and build history, and afterwards the cluster service deletes the cluster. A team assigned between those two steps returns a conflict with the templates already deleted; repeating the deletion once that team is detached completes it. The local cluster's nil ID is rejected. Repeating a completed deletion succeeds.
+Deletes a cluster after all team assignments are detached. Deletion protection on the cluster rejects the deletion, and so does a live team assignment, before anything changes. In one transaction, which no team assignment can interleave with, it then soft-deletes every live template, snapshot template and paused sandbox snapshot on the cluster, releases their aliases, and releases all environment references while preserving environment and build history; the cluster service records the deletion and then deletes the cluster. An assignment requested meanwhile waits and is then refused. If the cluster service does not delete the cluster, nothing is soft-deleted and the cluster stays recorded as being deleted. Deleting an absent cluster still releases its templates, and is refused while a live team is assigned to it. The local cluster's nil ID is rejected. Repeating a completed deletion succeeds.
 
 <h3 id="delete-a-cluster-and-its-environments-parameters">Parameters</h3>
 
@@ -10614,74 +10709,28 @@ To perform this operation, you must be authenticated by means of one of the foll
 AdminJWTAuth
 </aside>
 
-## Update the telemetry identity of an existing cluster.
+## Remove a cluster and leave surviving projects without a runtime.
 
-<a id="opIdmanagementUpdateClusterTelemetry"></a>
+<a id="opIdmanagementRemoveClusterRegistration"></a>
 
 > Code samples
 
 ```bash
-curl https://api.e2b.dev/unstable/management/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08/telemetry \
-  -X PUT \
-  -H 'Content-Type: application/json' \
+curl https://api.e2b.dev/unstable/management/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08/registration \
+  -X DELETE \
   -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  -d '{
-    "telemetry_client_id": "string"
-  }'
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
-`PUT /unstable/management/clusters/{clusterID}/telemetry`
+`DELETE /unstable/management/clusters/{clusterID}/registration`
 
-Changes only the telemetry client mapping. Missing or deleting clusters are refused; connection settings, credentials and names are preserved.
-
-> Body parameter
-
-```json
-{
-  "telemetry_client_id": "string"
-}
-```
-
-<h3 id="update-the-telemetry-identity-of-an-existing-cluster-parameters">Parameters</h3>
+<h3 id="remove-a-cluster-and-leave-surviving-projects-without-a-runtime-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |clusterID|path|string(uuid)|true|Identifier of the cluster|
-|body|body|object|true|none|
-|» telemetry_client_id|body|string|true|none|
 
 > Example responses
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
 
 > 409 Response
 
@@ -10703,27 +10752,13 @@ Changes only the telemetry client mapping. Missing or deleting clusters are refu
 }
 ```
 
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="update-the-telemetry-identity-of-an-existing-cluster-responses">Responses</h3>
+<h3 id="remove-a-cluster-and-leave-surviving-projects-without-a-runtime-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|204|No Content|Telemetry identity updated.|None|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
+|204|No Content|Surviving projects keep their original cluster and lose runtime access. To run on another cluster, create a project with a new ID. Deleting the old project releases its slug but does not transfer its templates or API keys.|None|
 |409|Conflict|Conflict|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10823,7 +10858,7 @@ curl https://api.e2b.dev/unstable/management/clusters/497f6eca-6276-4993-bfeb-53
 
 `PUT /unstable/management/clusters/{clusterID}/deletion`
 
-Records that the caller is deleting the cluster, for a caller that deletes the cluster's teams before the cluster itself. Refused while the cluster has deletion protection turned on; a protection change in flight commits before or after the check, never between. Once recorded, deletion protection cannot be turned on, so the cluster delete that follows is not refused for protection, and no team can be newly assigned to the cluster. An assignment either commits before the deletion is recorded, where the caller's next project listing finds it, or is refused with cluster_assignment_cluster_deleting. Succeeds when the cluster is absent. Repeating the request succeeds. The local cluster's nil ID is rejected.
+Records that the caller is deleting the cluster, for a caller that deletes the cluster's teams before the cluster itself. Refused while the cluster has deletion protection turned on; a protection change in flight commits before or after the check, never between. Once recorded, deletion protection cannot be turned on, so the cluster delete that follows is not refused for protection, and no team can be newly assigned to the cluster. An assignment either commits before this request returns, where the caller's next project listing finds it, or is refused with a conflict. Succeeds when the cluster is absent. Repeating the request succeeds. The local cluster's nil ID is rejected.
 
 <h3 id="record-that-a-cluster-is-being-deleted-parameters">Parameters</h3>
 
@@ -10980,193 +11015,9 @@ Checks whether the cluster has deletion protection turned on, or more than one t
 |204|No Content|At most one team uses the cluster.|None|
 |400|Bad Request|Bad request|[Error](#schemaerror)|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|409|Conflict|The cluster has deletion protection turned on, or more than one team uses it and the other teams and their templates must move off it before destroying the cluster.|[Error](#schemaerror)|
+|409|Conflict|The cluster has deletion protection turned on, or more than one team still uses it.|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
 |503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminJWTAuth
-</aside>
-
-## Assign a cluster to a project.
-
-<a id="opIdmanagementAssignProjectCluster"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/management/projects/497f6eca-6276-4993-bfeb-53cbbbba6f08/cluster/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
-  -X PUT \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
-```
-
-`PUT /unstable/management/projects/{projectID}/cluster/{clusterID}`
-
-Assigns the cluster when the project has no cluster assigned. Replaying the identical assignment succeeds; replacing a different assigned cluster returns a conflict. Answers 404 when the project is missing or deleted.
-
-<h3 id="assign-a-cluster-to-a-project-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|projectID|path|string(uuid)|true|none|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-
-> Example responses
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 409 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="assign-a-cluster-to-a-project-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|204|No Content|Cluster is assigned to the project.|None|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
-|409|Conflict|Conflict|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminJWTAuth
-</aside>
-
-## Detach a cluster assignment from a project.
-
-<a id="opIdmanagementDetachProjectCluster"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/management/projects/497f6eca-6276-4993-bfeb-53cbbbba6f08/cluster/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
-  -X DELETE \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
-```
-
-`DELETE /unstable/management/projects/{projectID}/cluster/{clusterID}`
-
-Answers 404 when the project is missing or deleted.
-
-<h3 id="detach-a-cluster-assignment-from-a-project-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|projectID|path|string(uuid)|true|none|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-
-> Example responses
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 409 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="detach-a-cluster-assignment-from-a-project-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|204|No Content|The matching assignment is absent.|None|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
-|409|Conflict|Conflict|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11212,7 +11063,7 @@ curl https://api.e2b.dev/unstable/management/projects/497f6eca-6276-4993-bfeb-53
 |---|---|---|---|---|
 |projectID|path|string(uuid)|true|none|
 |body|body|[ManagementProjectUpsertRequest](#schemamanagementprojectupsertrequest)|true|none|
-|» cluster_id|body|string(uuid)|false|Cluster assignment to synchronize. Omission preserves the existing assignment.|
+|» cluster_id|body|string(uuid)|false|Remote cluster fixed at creation. Omit to create a local project or to preserve an existing project's cluster. A different cluster returns 409. The response reports the stored cluster; local projects omit it.|
 |» name|body|string|true|none|
 |» slug|body|string|true|Changing it renames the project, and its template names follow: each name held under an earlier slug is also given under the new one, and the old names keep working. A name the new slug already holds is left as it is. A slug already held on this control plane is a 409, on a rename as much as on a create.|
 |» email|body|string|true|Contact address recorded on the project.|
@@ -11314,7 +11165,13 @@ curl https://api.e2b.dev/unstable/management/projects/497f6eca-6276-4993-bfeb-53
 |404|Not Found|Not found|[Error](#schemaerror)|
 |409|Conflict|Conflict|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
+|503|Service Unavailable|Cluster admission is unavailable. The project upsert can be retried.|[Error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|503|Should-Retry|boolean||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11336,7 +11193,7 @@ curl https://api.e2b.dev/unstable/management/projects/497f6eca-6276-4993-bfeb-53
 
 `DELETE /unstable/management/projects/{projectID}`
 
-Marks the project deleted and blocked, releases its cluster assignment, scrubs its name and email to DELETED and its slug to deleted-<project ID>, which releases the old slug for reuse, deletes its memberships and API keys, soft-deletes its templates and snapshots, and enqueues the teardown of its running sandboxes, all in one transaction. The project row remains. Afterwards the project answers 404 to other management writes. Repeating the call answers 204 and repeats every step except the deletion time: it re-blocks and re-scrubs the project, clears a cluster assignment written since, deletes any memberships, keys, templates or snapshots created since, and enqueues the teardown again.
+Marks the project deleted and blocked, releases its cluster assignment, scrubs its name and email to DELETED and its slug to deleted-<project ID>, which releases the old slug for reuse, deletes its memberships and API keys, soft-deletes its templates and snapshots, and enqueues the teardown of its running sandboxes, all in one transaction. The project row remains. Afterwards the project answers 404 to other management writes. Repeating the call answers 204 and repeats every step except the deletion time: it re-blocks and re-scrubs the project, clears a cluster assignment written since, deletes any memberships, keys, templates or snapshots created since, and enqueues the teardown again. When webhooks are configured, the deletion transaction also queues retirement of the project's subscriptions.
 
 <h3 id="soft-delete-a-project-parameters">Parameters</h3>
 
@@ -11390,7 +11247,7 @@ Marks the project deleted and blocked, releases its cluster assignment, scrubs i
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|204|No Content|Project is deleted and its teardown is enqueued.|None|
+|204|No Content|Project is deleted and cleanup is durably queued. Webhook retirement may still be pending.|None|
 |400|Bad Request|Bad request|[Error](#schemaerror)|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |404|Not Found|Not found|[Error](#schemaerror)|
@@ -11689,7 +11546,8 @@ curl https://api.e2b.dev/unstable/management/projects/497f6eca-6276-4993-bfeb-53
     "revision": 1,
     "settings": {
       "sandboxSettings": {
-        "defaultAllowPublicTraffic": true
+        "defaultAllowPublicTraffic": true,
+        "defaultExposeLocalhostPorts": true
       }
     }
   }'
@@ -11706,7 +11564,8 @@ Replaces the complete project settings document when the revision is newer than 
   "revision": 1,
   "settings": {
     "sandboxSettings": {
-      "defaultAllowPublicTraffic": true
+      "defaultAllowPublicTraffic": true,
+      "defaultExposeLocalhostPorts": true
     }
   }
 }
@@ -12733,41 +12592,21 @@ To perform this operation, you must be authenticated by means of one of the foll
 AdminApiKeyAuth, AdminJWTAuth
 </aside>
 
-## List clusters as admin
+## Count each cluster's teams as admin
 
-<a id="opIdadminListClusters"></a>
+<a id="opIdadminListClusterTeamCounts"></a>
 
 > Code samples
 
 ```bash
-curl https://api.e2b.dev/unstable/admin/clusters \
+curl https://api.e2b.dev/unstable/admin/clusters/team-counts \
   -H 'Accept: application/json' \
   -H "X-Admin-Token: ${API_KEY}"
 ```
 
-`GET /unstable/admin/clusters`
+`GET /unstable/admin/clusters/team-counts`
 
-Lists the registered clusters with the number of teams assigned to each. Never returns a cluster's token. The local cluster is not a registered cluster and is not listed.
-
-<h3 id="list-clusters-as-admin-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|limit|query|integer(int32)|false|Maximum number of clusters to return|
-|offset|query|integer(int32)|false|Number of matching clusters to skip|
-|search|query|string|false|Case-insensitive substring match on the cluster name or endpoint|
-|sortBy|query|string|false|Column to order by|
-|sortOrder|query|string|false|none|
-
-#### Enumerated Values
-
-|Parameter|Value|
-|---|---|
-|sortBy|endpoint|
-|sortBy|name|
-|sortBy|teamCount|
-|sortOrder|asc|
-|sortOrder|desc|
+Returns the number of live teams assigned to each remote cluster. A cluster no live team is assigned to is absent. It reads only the teams, so it answers without a cluster service.
 
 > Example responses
 
@@ -12777,24 +12616,10 @@ Lists the registered clusters with the number of teams assigned to each. Never r
 {
   "items": [
     {
-      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-      "name": "string",
-      "endpoint": "string",
-      "sandboxProxyDomain": "string",
+      "clusterId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "teamCount": 0
     }
-  ],
-  "total": 0
-}
-```
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
+  ]
 }
 ```
 
@@ -12818,627 +12643,13 @@ Lists the registered clusters with the number of teams assigned to each. Never r
 }
 ```
 
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="list-clusters-as-admin-responses">Responses</h3>
+<h3 id="count-each-clusters-teams-as-admin-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|The page of matching clusters and the number of all matching clusters|[ClusterListResponse](#schemaclusterlistresponse)|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
+|200|OK|The team count of every cluster a live team is assigned to|[ClusterTeamCountList](#schemaclusterteamcountlist)|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminApiKeyAuth, AdminJWTAuth
-</aside>
-
-## Create a cluster as admin
-
-<a id="opIdadminCreateCluster"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/admin/clusters \
-  -X POST \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "X-Admin-Token: ${API_KEY}" \
-  -d '{
-    "cluster_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "name": "string",
-    "endpoint": "string",
-    "endpoint_tls": true,
-    "token": "string",
-    "sandbox_proxy_domain": "string",
-    "auth_org_id": "string",
-    "telemetry_client_id": "string"
-  }'
-```
-
-`POST /unstable/admin/clusters`
-
-Creates a cluster whose configuration cannot be modified through this route. A new cluster starts with deletion protection turned on. Creating a cluster again with the same `cluster_id` and an identical configuration answers 201 with the stored cluster, whose deletionProtection is whatever is stored; a different configuration, or an auth organization another cluster uses, returns 409 with error_code cluster_registration_conflict. An invalid request returns 400 with error_code cluster_registration_invalid.
-
-> Body parameter
-
-```json
-{
-  "cluster_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "endpoint": "string",
-  "endpoint_tls": true,
-  "token": "string",
-  "sandbox_proxy_domain": "string",
-  "auth_org_id": "string",
-  "telemetry_client_id": "string"
-}
-```
-
-<h3 id="create-a-cluster-as-admin-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|body|body|[AdminClusterCreateRequest](#schemaadminclustercreaterequest)|true|none|
-|» cluster_id|body|string(uuid)|false|Optional stable identifier for idempotent creation. Reuse succeeds only when the immutable configuration is identical.|
-|» name|body|string|true|none|
-|» endpoint|body|string|true|none|
-|» endpoint_tls|body|boolean|true|none|
-|» token|body|string|true|none|
-|» sandbox_proxy_domain|body|string \| null|false|none|
-|» auth_org_id|body|string \| null|false|none|
-|» telemetry_client_id|body|string|false|none|
-
-> Example responses
-
-> 201 Response
-
-```json
-{
-  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "endpoint": "string",
-  "endpointTls": true,
-  "sandboxProxyDomain": "string",
-  "authOrgId": "string",
-  "deletionProtection": true
-}
-```
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 409 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="create-a-cluster-as-admin-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|201|Created|Cluster created.|[ClusterDetail](#schemaclusterdetail)|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|409|Conflict|Conflict|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminApiKeyAuth, AdminJWTAuth
-</aside>
-
-## Cluster as admin
-
-<a id="opIdadminGetCluster"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/admin/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
-  -H 'Accept: application/json' \
-  -H "X-Admin-Token: ${API_KEY}"
-```
-
-`GET /unstable/admin/clusters/{clusterID}`
-
-Returns a cluster with the first page of its assigned teams, the number of teams assigned to it and the number of live templates on it. Never returns the cluster's token.
-
-<h3 id="cluster-as-admin-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|teamsLimit|query|integer(int32)|false|Page size for the embedded teams page|
-|teamsOffset|query|integer(int32)|false|Offset for the embedded teams page|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "cluster": {
-    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "name": "string",
-    "endpoint": "string",
-    "endpointTls": true,
-    "sandboxProxyDomain": "string",
-    "authOrgId": "string",
-    "deletionProtection": true
-  },
-  "teams": {
-    "items": [
-      {
-        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-        "email": "string",
-        "name": "string",
-        "slug": "string",
-        "isBanned": true,
-        "createdAt": "1970-01-01T00:00:00Z"
-      }
-    ],
-    "total": 0
-  },
-  "teamCount": 0,
-  "templateCount": 0
-}
-```
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="cluster-as-admin-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|The cluster|[ClusterDetailWithTeams](#schemaclusterdetailwithteams)|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminApiKeyAuth, AdminJWTAuth
-</aside>
-
-## Delete a cluster and its environments as admin
-
-<a id="opIdadminDeleteCluster"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/admin/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
-  -X DELETE \
-  -H 'Accept: application/json' \
-  -H "X-Admin-Token: ${API_KEY}"
-```
-
-`DELETE /unstable/admin/clusters/{clusterID}`
-
-Deletes a cluster after all team assignments are detached. Deletion protection on the cluster rejects the deletion, and so does a live team assignment, before anything changes. In one transaction it then soft-deletes every live template, snapshot template and paused sandbox snapshot on the cluster, releases their aliases, and releases all environment references while preserving environment and build history, and afterwards the cluster service deletes the cluster. A team assigned between those two steps returns a conflict with the templates already deleted; repeating the deletion once that team is detached completes it. The local cluster's nil ID is rejected. Repeating a completed deletion succeeds.
-
-<h3 id="delete-a-cluster-and-its-environments-as-admin-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-
-> Example responses
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 409 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="delete-a-cluster-and-its-environments-as-admin-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|204|No Content|Cluster deleted or already absent.|None|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|409|Conflict|Conflict|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminApiKeyAuth, AdminJWTAuth
-</aside>
-
-## Update a cluster as admin
-
-<a id="opIdadminUpdateCluster"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/admin/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
-  -X PATCH \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "X-Admin-Token: ${API_KEY}" \
-  -d '{
-    "name": "string",
-    "endpoint": "string",
-    "endpointTls": true,
-    "sandboxProxyDomain": "string",
-    "authOrgId": "string",
-    "deletionProtection": true
-  }'
-```
-
-`PATCH /unstable/admin/clusters/{clusterID}`
-
-Writes only the properties present in the body. `endpoint` and `endpointTls` change where orchestration traffic for every team on the cluster goes, `sandboxProxyDomain` changes the public URL of every sandbox on it, and `authOrgId` changes how the cluster authenticates. A body with no property returns 400. Another cluster using the auth organization returns 409, and so does turning deletion protection on after the cluster's deletion is recorded. The token is rotated through `PUT /unstable/admin/clusters/{clusterID}/token`.
-
-> Body parameter
-
-```json
-{
-  "name": "string",
-  "endpoint": "string",
-  "endpointTls": true,
-  "sandboxProxyDomain": "string",
-  "authOrgId": "string",
-  "deletionProtection": true
-}
-```
-
-<h3 id="update-a-cluster-as-admin-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-|body|body|[ClusterUpdateRequest](#schemaclusterupdaterequest)|true|none|
-|» name|body|string|false|none|
-|» endpoint|body|string|false|none|
-|» endpointTls|body|boolean|false|none|
-|» sandboxProxyDomain|body|string \| null|false|none|
-|» authOrgId|body|string \| null|false|none|
-|» deletionProtection|body|boolean|false|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "endpoint": "string",
-  "endpointTls": true,
-  "sandboxProxyDomain": "string",
-  "authOrgId": "string",
-  "deletionProtection": true
-}
-```
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 409 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="update-a-cluster-as-admin-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|The cluster as updated|[ClusterDetail](#schemaclusterdetail)|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
-|409|Conflict|Conflict|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminApiKeyAuth, AdminJWTAuth
-</aside>
-
-## Cluster metadata as admin
-
-<a id="opIdadminGetClusterMetadata"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/admin/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08/metadata \
-  -H 'Accept: application/json' \
-  -H "X-Admin-Token: ${API_KEY}"
-```
-
-`GET /unstable/admin/clusters/{clusterID}/metadata`
-
-Returns cluster metadata without reading assigned teams or counting teams and templates. Never returns the cluster's token.
-
-<h3 id="cluster-metadata-as-admin-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "endpoint": "string",
-  "endpointTls": true,
-  "sandboxProxyDomain": "string",
-  "authOrgId": "string",
-  "deletionProtection": true
-}
-```
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="cluster-metadata-as-admin-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Cluster metadata|[ClusterDetail](#schemaclusterdetail)|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -13555,111 +12766,6 @@ Lists the teams assigned to the cluster.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The page of teams assigned to the cluster|[ClusterTeamListResponse](#schemaclusterteamlistresponse)|
-|400|Bad Request|Bad request|[Error](#schemaerror)|
-|401|Unauthorized|Authentication error|[Error](#schemaerror)|
-|404|Not Found|Not found|[Error](#schemaerror)|
-|500|Internal Server Error|Server error|[Error](#schemaerror)|
-|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-AdminApiKeyAuth, AdminJWTAuth
-</aside>
-
-## Rotate a cluster's token as admin
-
-<a id="opIdadminRotateClusterToken"></a>
-
-> Code samples
-
-```bash
-curl https://api.e2b.dev/unstable/admin/clusters/497f6eca-6276-4993-bfeb-53cbbbba6f08/token \
-  -X PUT \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "X-Admin-Token: ${API_KEY}" \
-  -d '{
-    "token": "password"
-  }'
-```
-
-`PUT /unstable/admin/clusters/{clusterID}/token`
-
-Replaces the token used to reach the cluster. The previous token stops working at once. No route returns a cluster's token.
-
-> Body parameter
-
-```json
-{
-  "token": "password"
-}
-```
-
-<h3 id="rotate-a-clusters-token-as-admin-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|clusterID|path|string(uuid)|true|Identifier of the cluster|
-|body|body|[ClusterTokenRotateRequest](#schemaclustertokenrotaterequest)|true|none|
-|» token|body|string(password)|true|New cluster access token. Write-only.|
-
-> Example responses
-
-> 400 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-> 503 Response
-
-```json
-{
-  "code": 0,
-  "error_code": "string",
-  "message": "string"
-}
-```
-
-<h3 id="rotate-a-clusters-token-as-admin-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|204|No Content|Token rotated.|None|
 |400|Bad Request|Bad request|[Error](#schemaerror)|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |404|Not Found|Not found|[Error](#schemaerror)|
@@ -13890,6 +12996,126 @@ Adds an alias without a namespace to a template, so the template resolves by tha
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |404|Not Found|Not found|[Error](#schemaerror)|
 |409|Conflict|Conflict|[Error](#schemaerror)|
+|500|Internal Server Error|Server error|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+AdminApiKeyAuth, AdminJWTAuth
+</aside>
+
+## Resolve template names as admin
+
+> Code samples
+
+```bash
+curl https://api.e2b.dev/unstable/admin/templates/aliases/resolve \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-Admin-Token: ${API_KEY}" \
+  -d '{
+    "namespace": "string",
+    "names": [
+      "string"
+    ]
+  }'
+```
+
+`POST /unstable/admin/templates/aliases/resolve`
+
+For each name, reports the template that holds it as an alias without a namespace and the template that holds it in `namespace`, each with whether the template is public. A name no template holds in that place answers null there. Each template found also lists every alias it has, in any namespace. Deleted templates are left out. Names are matched exactly and answered in the order given.
+
+
+> Body parameter
+
+```json
+{
+  "namespace": "string",
+  "names": [
+    "string"
+  ]
+}
+```
+
+<h3 id="resolve-template-names-as-admin-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[AdminTemplateAliasResolveRequest](#schemaadmintemplatealiasresolverequest)|true|none|
+|» namespace|body|string|true|Namespace to resolve each name in, next to the alias without a namespace|
+|» names|body|[string]|true|Aliases to resolve, matched exactly|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "results": [
+    {
+      "name": "string",
+      "naked": {
+        "templateID": "string",
+        "public": true,
+        "aliases": [
+          {
+            "alias": "string",
+            "namespace": "string"
+          }
+        ]
+      },
+      "namespaced": {
+        "templateID": "string",
+        "public": true,
+        "aliases": [
+          {
+            "alias": "string",
+            "namespace": "string"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+<h3 id="resolve-template-names-as-admin-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully resolved the names|[AdminTemplateAliasResolveResponse](#schemaadmintemplatealiasresolveresponse)|
+|400|Bad Request|Bad request|[Error](#schemaerror)|
+|401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
 
 <aside class="warning">
@@ -14282,7 +13508,7 @@ curl 'https://api.e2b.dev/unstable/admin/templates/lookup?query=string' \
 
 `GET /unstable/admin/templates/lookup`
 
-Resolves `query` as, in order: a build ID (a UUID, matched to the template of the build's newest assignment, with no fallback), a template ID, or a template name (`namespace/alias`, or an alias without a namespace). Returns the template with its owning team and its newest builds. Deleted templates are not found.
+Resolves `query` as, in order: a build ID (a UUID, matched to the template of the build's newest assignment, with no fallback), a template ID, or a template name (`namespace/alias`, or an alias without a namespace). Returns the template with its owning team, its aliases and its newest builds. Deleted templates are not found.
 
 
 <h3 id="look-up-a-template-as-admin-parameters">Parameters</h3>
@@ -14306,6 +13532,15 @@ Resolves `query` as, in order: a build ID (a UUID, matched to the template of th
   "names": [
     "string"
   ],
+  "aliases": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "templateID": "string",
+      "alias": "string",
+      "namespace": "string",
+      "isRenamable": true
+    }
+  ],
   "public": true,
   "createdAt": "1970-01-01T00:00:00Z",
   "lastSpawnedAt": "1970-01-01T00:00:00Z",
@@ -14322,7 +13557,8 @@ Resolves `query` as, in order: a build ID (a UUID, matched to the template of th
       "finishedAt": "1970-01-01T00:00:00Z",
       "cpuCount": 1,
       "maxCpuCount": {},
-      "memoryMB": 128,
+      "memoryMB": {},
+      "maxMemoryMB": {},
       "diskSizeMB": 0,
       "envdVersion": "string"
     }
@@ -15422,7 +14658,27 @@ Register events webhook.
 }
 ```
 
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
 > 500 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 503 Response
 
 ```json
 {
@@ -15440,7 +14696,9 @@ Register events webhook.
 |400|Bad Request|Bad request|[Error](#schemaerror)|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |404|Not Found|Not found|[Error](#schemaerror)|
+|409|Conflict|Conflict|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15572,7 +14830,27 @@ Delete a registered webhook.
 }
 ```
 
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
 > 500 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 503 Response
 
 ```json
 {
@@ -15589,7 +14867,9 @@ Delete a registered webhook.
 |200|OK|Successfully deleted webhook.|None|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |404|Not Found|Not found|[Error](#schemaerror)|
+|409|Conflict|Conflict|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15695,7 +14975,27 @@ Update a registered webhook configuration.
 }
 ```
 
+> 409 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
 > 500 Response
+
+```json
+{
+  "code": 0,
+  "error_code": "string",
+  "message": "string"
+}
+```
+
+> 503 Response
 
 ```json
 {
@@ -15713,7 +15013,9 @@ Update a registered webhook configuration.
 |400|Bad Request|Bad request|[Error](#schemaerror)|
 |401|Unauthorized|Authentication error|[Error](#schemaerror)|
 |404|Not Found|Not found|[Error](#schemaerror)|
+|409|Conflict|Conflict|[Error](#schemaerror)|
 |500|Internal Server Error|Server error|[Error](#schemaerror)|
+|503|Service Unavailable|Service unavailable|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16380,6 +15682,7 @@ MCP configuration for the sandbox
 ```json
 {
   "allowPublicTraffic": true,
+  "exposeLocalhostPorts": true,
   "allowOut": [
     "string"
   ],
@@ -16433,6 +15736,7 @@ MCP configuration for the sandbox
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |allowPublicTraffic|boolean \| null|false|none|Whether sandbox URLs accept traffic without the sandbox's traffic access token. When omitted or null on create, the project's default applies, which is true unless the project changed it.|
+|exposeLocalhostPorts|boolean \| null|false|none|Whether services listening only on loopback (127.0.0.1, localhost, ::1) inside the sandbox are reachable through sandbox URLs. Services listening on all interfaces are reachable either way. When omitted or null on create, the project's default applies, which is true unless the project changed it. A sandbox keeps the value it was created with through pause and resume. Setting it to false needs a template built with a recent envd: for an older template the create is refused until the template is rebuilt, and a project default of false does not apply, so its sandboxes keep exposing them.|
 |allowOut|[string]|false|none|List of allowed destinations for egress traffic. Each entry can be a CIDR block (e.g. "8.8.8.8/32"), a bare IP address (e.g. "8.8.8.8"), or a domain name (e.g. "example.com", "*.example.com"). Allowed entries always take precedence over denied entries. When allowOut contains a domain, the servers in dnsServers (8.8.8.8 by default) are also allowed.|
 |denyOut|[string]|false|none|List of denied CIDR blocks or IP addresses for egress traffic. Domain names are not supported for deny rules.|
 |dnsServers|[string]|false|none|DNS servers the sandbox can reach when allowOut contains a domain. Each entry must be an IPv4 address, and all traffic to it is allowed. Omit it to allow the default nameserver 8.8.8.8, or pass an empty list to allow none. This does not change the sandbox's /etc/resolv.conf.|
@@ -16647,6 +15951,19 @@ Auto-resume configuration for paused sandboxes.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |enabled|[SandboxAutoResumeEnabled](#schemasandboxautoresumeenabled)|true|none|Auto-resume enabled flag for paused sandboxes. Default false.|
+
+<h2 id="tocS_SandboxPausedRetentionSeconds">SandboxPausedRetentionSeconds</h2>
+<!-- backwards compatibility -->
+<a id="schemasandboxpausedretentionseconds"></a>
+<a id="schema_SandboxPausedRetentionSeconds"></a>
+<a id="tocSsandboxpausedretentionseconds"></a>
+<a id="tocssandboxpausedretentionseconds"></a>
+
+```json
+3600
+```
+
+Seconds a paused sandbox may stay unused before it is deleted, from 1 hour to 100 years. The clock restarts every time a run of the sandbox ends, by pause or by kill. Null means the sandbox is never deleted automatically.
 
 <h2 id="tocS_SandboxOnTimeout">SandboxOnTimeout</h2>
 <!-- backwards compatibility -->
@@ -16906,7 +16223,9 @@ Metric entry with timestamp and line
   "envdVersion": "string",
   "envdAccessToken": "string",
   "trafficAccessToken": "string",
-  "domain": "string"
+  "domain": "string",
+  "cpuCount": {},
+  "memoryMB": {}
 }
 ```
 
@@ -16922,6 +16241,8 @@ Metric entry with timestamp and line
 |envdAccessToken|string|false|none|Access token used for envd communication|
 |trafficAccessToken|string \| null|false|none|Token required for accessing sandbox via proxy.|
 |domain|string \| null|false|none|Base domain where the sandbox traffic is accessible|
+|cpuCount|object|false|none|Online vCPUs the sandbox runs with. A connect reports the count of the sandbox it returns, which differs from a requested cpuCount when the request was ignored. Absent from older API versions.|
+|memoryMB|object|false|none|Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions.|
 
 <h2 id="tocS_SandboxDetail">SandboxDetail</h2>
 <!-- backwards compatibility -->
@@ -16953,6 +16274,7 @@ Metric entry with timestamp and line
   "state": "running",
   "network": {
     "allowPublicTraffic": true,
+    "exposeLocalhostPorts": true,
     "allowOut": [
       "string"
     ],
@@ -17004,6 +16326,8 @@ Metric entry with timestamp and line
     "onTimeout": "kill"
   },
   "pauseMode": "full",
+  "pausedRetentionSeconds": 0,
+  "expiresAt": "1970-01-01T00:00:00Z",
   "volumeMounts": [
     {
       "name": "string",
@@ -17036,6 +16360,8 @@ Metric entry with timestamp and line
 |network|[SandboxNetworkConfig](#schemasandboxnetworkconfig)|false|none|none|
 |lifecycle|[SandboxLifecycle](#schemasandboxlifecycle)|false|none|Sandbox lifecycle policy returned by sandbox info.|
 |pauseMode|[SandboxPauseMode](#schemasandboxpausemode)|false|none|What the sandbox's latest pause saved. `full` saved the filesystem and the memory, and resuming restores the sandbox where it left off. `filesystem` saved only the filesystem, and resuming reboots the sandbox from disk. Returned for a paused sandbox once its pause has finished, and omitted while it is still pausing.|
+|pausedRetentionSeconds|integer(int64) \| null|true|none|Seconds the sandbox may stay paused and unused before it is deleted. Null when no retention is set.|
+|expiresAt|string(date-time) \| null|true|none|When the paused sandbox will be deleted. Null while the sandbox is running or pausing, and when no retention is set.|
 |volumeMounts|[[SandboxVolumeMount](#schemasandboxvolumemount)]|false|none|none|
 
 #### Enumerated Values
@@ -17111,6 +16437,8 @@ Metric entry with timestamp and line
   "state": "running",
   "envdVersion": "string",
   "envdUnresponsiveAtPause": true,
+  "pausedRetentionSeconds": 0,
+  "expiresAt": "1970-01-01T00:00:00Z",
   "volumeMounts": [
     {
       "name": "string",
@@ -17137,6 +16465,8 @@ Metric entry with timestamp and line
 |state|[SandboxState](#schemasandboxstate)|true|none|State of the sandbox|
 |envdVersion|[EnvdVersion](#schemaenvdversion)|true|none|Version of the envd running in the sandbox|
 |envdUnresponsiveAtPause|[EnvdUnresponsiveAtPause](#schemaenvdunresponsiveatpause)|false|none|True when the snapshot a paused sandbox would resume from was taken while the sandbox guest agent was not responding. A plain resume of it is refused with 409 and error_code sandbox_snapshot_guest_agent_unresponsive, because restoring that memory would bring the unresponsive agent back; resume it without memory (`memory: false`), which cold-boots the sandbox from its disk. Omitted for a running sandbox and for a snapshot whose agent answered.|
+|pausedRetentionSeconds|integer(int64) \| null|true|none|Seconds the sandbox may stay paused and unused before it is deleted. Null when no retention is set.|
+|expiresAt|string(date-time) \| null|true|none|When the paused sandbox will be deleted. Null while the sandbox is running or pausing, and when no retention is set.|
 |volumeMounts|[[SandboxVolumeMount](#schemasandboxvolumemount)]|false|none|none|
 
 #### Enumerated Values
@@ -17200,6 +16530,7 @@ Metric entry with timestamp and line
   "templateID": "string",
   "timeout": 15,
   "cpuCount": {},
+  "memoryMB": {},
   "autoPause": false,
   "autoPauseMemory": true,
   "autoResume": {
@@ -17209,6 +16540,7 @@ Metric entry with timestamp and line
   "allow_internet_access": true,
   "network": {
     "allowPublicTraffic": true,
+    "exposeLocalhostPorts": true,
     "allowOut": [
       "string"
     ],
@@ -17295,6 +16627,7 @@ Metric entry with timestamp and line
 |templateID|string|true|none|Identifier of the required template|
 |timeout|integer(int32)|false|none|Time to live for the sandbox in seconds.|
 |cpuCount|object|false|none|Online vCPU target for the sandbox. Defaults to the template's cpuCount; at most its maxCpuCount (fixed-size templates accept only their cpuCount).|
+|memoryMB|object|false|none|Memory for the sandbox in MiB. Defaults to the template's memoryMB; at most its maxMemoryMB, in steps of 128 MiB above memoryMB (templates without a maxMemoryMB accept only their memoryMB).|
 |autoPause|boolean|false|none|Automatically pauses the sandbox after the timeout|
 |autoPauseMemory|boolean|false|none|Controls the snapshot kind taken when the sandbox auto-pauses on timeout (only relevant when autoPause is true). When false, the auto-pause drops the in-memory state and persists only the filesystem (a filesystem-only snapshot); resuming it cold-boots (reboots) the sandbox from disk. Such a snapshot cannot be auto-resumed by traffic and must be resumed explicitly, so it cannot be combined with autoResume. Defaults to true (full memory snapshot).|
 |autoResume|[SandboxAutoResumeConfig](#schemasandboxautoresumeconfig)|false|none|Auto-resume configuration for paused sandboxes.|
@@ -17319,14 +16652,17 @@ Metric entry with timestamp and line
   "templateID": "string",
   "timeout": 300,
   "cpuCount": {},
+  "memoryMB": {},
   "autoPause": false,
   "autoPauseMemory": true,
   "autoResume": {
     "enabled": false
   },
+  "pausedRetentionSeconds": 3600,
   "allow_internet_access": true,
   "network": {
     "allowPublicTraffic": true,
+    "exposeLocalhostPorts": true,
     "allowOut": [
       "string"
     ],
@@ -17415,9 +16751,11 @@ Sandbox creation request. All system communication with the sandbox is always se
 |templateID|string|true|none|Identifier of the required template|
 |timeout|integer(int32)|false|none|Time to live for the sandbox in seconds.|
 |cpuCount|object|false|none|Online vCPU target for the sandbox. Defaults to the template's cpuCount; at most its maxCpuCount (fixed-size templates accept only their cpuCount).|
+|memoryMB|object|false|none|Memory for the sandbox in MiB. Defaults to the template's memoryMB; at most its maxMemoryMB, in steps of 128 MiB above memoryMB (templates without a maxMemoryMB accept only their memoryMB).|
 |autoPause|boolean|false|none|Automatically pauses the sandbox after the timeout|
 |autoPauseMemory|boolean|false|none|Controls the snapshot kind taken when the sandbox auto-pauses on timeout (only relevant when autoPause is true). When false, the auto-pause drops the in-memory state and persists only the filesystem (a filesystem-only snapshot); resuming it cold-boots (reboots) the sandbox from disk. Such a snapshot cannot be auto-resumed by traffic and must be resumed explicitly, so it cannot be combined with autoResume. Defaults to true (full memory snapshot).|
 |autoResume|[SandboxAutoResumeConfig](#schemasandboxautoresumeconfig)|false|none|Auto-resume configuration for paused sandboxes.|
+|pausedRetentionSeconds|[SandboxPausedRetentionSeconds](#schemasandboxpausedretentionseconds)|false|none|Seconds a paused sandbox may stay unused before it is deleted, from 1 hour to 100 years. The clock restarts every time a run of the sandbox ends, by pause or by kill. Null means the sandbox is never deleted automatically.|
 |allow_internet_access|boolean|false|none|Allow sandbox to access the internet. When set to false, it behaves the same as specifying denyOut to 0.0.0.0/0 in the network config.|
 |network|[SandboxNetworkConfig](#schemasandboxnetworkconfig)|false|none|none|
 |metadata|[SandboxMetadata](#schemasandboxmetadata)|false|none|none|
@@ -17516,6 +16854,7 @@ Named workload-token definitions, keyed by a caller-chosen token name.
 {
   "timeout": 15,
   "cpuCount": {},
+  "memoryMB": {},
   "autoPause": true,
   "memory": true
 }
@@ -17527,6 +16866,7 @@ Named workload-token definitions, keyed by a caller-chosen token name.
 |---|---|---|---|---|
 |timeout|integer(int32)|false|none|Time to live for the sandbox in seconds.|
 |cpuCount|object|false|none|Online vCPU target for the resumed sandbox. Defaults to the snapshot's cpuCount; at most the template's maxCpuCount (fixed-size templates accept only their cpuCount).|
+|memoryMB|object|false|none|Memory for the resumed sandbox in MiB. Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB.|
 |autoPause|boolean|false|none|**Deprecated.** Automatically pauses the sandbox after the timeout|
 |memory|boolean|false|none|Defaults to true. When false, resume from disk state only: the sandbox cold-boots fresh and any memory in the snapshot is ignored, never modified or deleted. Disk state has crash-recovery semantics — writes not flushed before the pause may be lost. A no-op for snapshots that contain no memory. Rejected with an error in environments where this capability is not enabled, never silently downgraded to a memory restore. A snapshot taken while the sandbox guest agent was not responding (envdUnresponsiveAtPause) can only be resumed this way, and needs no enablement.|
 
@@ -17561,7 +16901,9 @@ Named workload-token definitions, keyed by a caller-chosen token name.
 ```json
 {
   "timeout": 300,
-  "memory": true
+  "memory": true,
+  "memoryMB": {},
+  "cpuCount": {}
 }
 ```
 
@@ -17571,6 +16913,27 @@ Named workload-token definitions, keyed by a caller-chosen token name.
 |---|---|---|---|---|
 |timeout|integer(int32)|false|none|Timeout in seconds from the current time after which the sandbox should expire|
 |memory|boolean|false|none|Defaults to true. When false and the sandbox is paused, resume from disk state only: the sandbox cold-boots fresh and any memory in the snapshot is ignored, never modified or deleted. Disk state has crash-recovery semantics — writes not flushed before the pause may be lost. A no-op for snapshots that contain no memory. Rejected with an error in environments where this capability is not enabled, never silently downgraded to a memory restore. A snapshot taken while the sandbox guest agent was not responding (envdUnresponsiveAtPause) can only be resumed this way, and needs no enablement.|
+|memoryMB|object|false|none|Memory for the sandbox in MiB when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB. A sandbox that is already running keeps its size and the field is ignored. For a paused sandbox, a size the snapshot or the team cannot take is refused with 400; a size it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's memoryMB reports the size the sandbox runs with.|
+|cpuCount|object|false|none|Online vCPU target for the sandbox when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the snapshot's cpuCount; for a resizable template (one with maxCpuCount) that count is lowered to the team's vCPU limit when above it. A requested count is at most the template's maxCpuCount (fixed-size templates accept only their cpuCount) and the team's vCPU limit, and is refused when resizable templates are not enabled for the team. Like memoryMB: a sandbox that is already running keeps its count and the field is ignored. For a paused sandbox, a count the snapshot or the team cannot take is refused with 400; a count it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's cpuCount reports the count the sandbox runs with.|
+
+<h2 id="tocS_SandboxPausedRetentionRequest">SandboxPausedRetentionRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemasandboxpausedretentionrequest"></a>
+<a id="schema_SandboxPausedRetentionRequest"></a>
+<a id="tocSsandboxpausedretentionrequest"></a>
+<a id="tocssandboxpausedretentionrequest"></a>
+
+```json
+{
+  "pausedRetentionSeconds": 3600
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|pausedRetentionSeconds|[SandboxPausedRetentionSeconds](#schemasandboxpausedretentionseconds)|true|none|Seconds a paused sandbox may stay unused before it is deleted, from 1 hour to 100 years. The clock restarts every time a run of the sandbox ends, by pause or by kill. Null means the sandbox is never deleted automatically.|
 
 <h2 id="tocS_SandboxTimeoutRequest">SandboxTimeoutRequest</h2>
 <!-- backwards compatibility -->
@@ -17690,7 +17053,9 @@ Named workload-token definitions, keyed by a caller-chosen token name.
     "envdVersion": "string",
     "envdAccessToken": "string",
     "trafficAccessToken": "string",
-    "domain": "string"
+    "domain": "string",
+    "cpuCount": {},
+    "memoryMB": {}
   },
   "error": {
     "code": 0,
@@ -17859,140 +17224,6 @@ The team's effective resource limits
 |---|---|---|---|---|
 |limits|[TeamLimits](#schemateamlimits)|true|none|The team's effective resource limits|
 
-<h2 id="tocS_ClusterDetail">ClusterDetail</h2>
-<!-- backwards compatibility -->
-<a id="schemaclusterdetail"></a>
-<a id="schema_ClusterDetail"></a>
-<a id="tocSclusterdetail"></a>
-<a id="tocsclusterdetail"></a>
-
-```json
-{
-  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "endpoint": "string",
-  "endpointTls": true,
-  "sandboxProxyDomain": "string",
-  "authOrgId": "string",
-  "deletionProtection": true
-}
-```
-
-A cluster's configuration. The cluster's token is never returned.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|string(uuid)|true|none|none|
-|name|string|true|none|none|
-|endpoint|string|true|none|none|
-|endpointTls|boolean|true|none|none|
-|sandboxProxyDomain|string \| null|false|none|none|
-|authOrgId|string \| null|false|none|none|
-|deletionProtection|boolean|true|none|While true, deleting the cluster is refused.|
-
-<h2 id="tocS_ClusterDetailWithTeams">ClusterDetailWithTeams</h2>
-<!-- backwards compatibility -->
-<a id="schemaclusterdetailwithteams"></a>
-<a id="schema_ClusterDetailWithTeams"></a>
-<a id="tocSclusterdetailwithteams"></a>
-<a id="tocsclusterdetailwithteams"></a>
-
-```json
-{
-  "cluster": {
-    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-    "name": "string",
-    "endpoint": "string",
-    "endpointTls": true,
-    "sandboxProxyDomain": "string",
-    "authOrgId": "string",
-    "deletionProtection": true
-  },
-  "teams": {
-    "items": [
-      {
-        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-        "email": "string",
-        "name": "string",
-        "slug": "string",
-        "isBanned": true,
-        "createdAt": "1970-01-01T00:00:00Z"
-      }
-    ],
-    "total": 0
-  },
-  "teamCount": 0,
-  "templateCount": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|cluster|[ClusterDetail](#schemaclusterdetail)|true|none|A cluster's configuration. The cluster's token is never returned.|
-|teams|[ClusterTeamListResponse](#schemaclusterteamlistresponse)|true|none|none|
-|teamCount|integer(int64)|true|none|Teams assigned to the cluster. Must be 0 before the cluster can be deleted.|
-|templateCount|integer(int64)|true|none|Live templates on the cluster. Deleting the cluster deletes them.|
-
-<h2 id="tocS_ClusterListItem">ClusterListItem</h2>
-<!-- backwards compatibility -->
-<a id="schemaclusterlistitem"></a>
-<a id="schema_ClusterListItem"></a>
-<a id="tocSclusterlistitem"></a>
-<a id="tocsclusterlistitem"></a>
-
-```json
-{
-  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "endpoint": "string",
-  "sandboxProxyDomain": "string",
-  "teamCount": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|string(uuid)|true|none|none|
-|name|string|true|none|none|
-|endpoint|string|true|none|none|
-|sandboxProxyDomain|string \| null|false|none|none|
-|teamCount|integer(int64)|true|none|Number of teams assigned to the cluster.|
-
-<h2 id="tocS_ClusterListResponse">ClusterListResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemaclusterlistresponse"></a>
-<a id="schema_ClusterListResponse"></a>
-<a id="tocSclusterlistresponse"></a>
-<a id="tocsclusterlistresponse"></a>
-
-```json
-{
-  "items": [
-    {
-      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-      "name": "string",
-      "endpoint": "string",
-      "sandboxProxyDomain": "string",
-      "teamCount": 0
-    }
-  ],
-  "total": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|items|[[ClusterListItem](#schemaclusterlistitem)]|true|none|none|
-|total|integer(int64)|true|none|Number of clusters matching the search, ignoring limit and offset|
-
 <h2 id="tocS_ClusterTeamListItem">ClusterTeamListItem</h2>
 <!-- backwards compatibility -->
 <a id="schemaclusterteamlistitem"></a>
@@ -18021,6 +17252,51 @@ A cluster's configuration. The cluster's token is never returned.
 |slug|string \| null|false|none|none|
 |isBanned|boolean|true|none|none|
 |createdAt|string(date-time)|true|none|none|
+
+<h2 id="tocS_ClusterTeamCount">ClusterTeamCount</h2>
+<!-- backwards compatibility -->
+<a id="schemaclusterteamcount"></a>
+<a id="schema_ClusterTeamCount"></a>
+<a id="tocSclusterteamcount"></a>
+<a id="tocsclusterteamcount"></a>
+
+```json
+{
+  "clusterId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "teamCount": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|clusterId|string(uuid)|true|none|none|
+|teamCount|integer(int64)|true|none|Number of live teams assigned to the cluster|
+
+<h2 id="tocS_ClusterTeamCountList">ClusterTeamCountList</h2>
+<!-- backwards compatibility -->
+<a id="schemaclusterteamcountlist"></a>
+<a id="schema_ClusterTeamCountList"></a>
+<a id="tocSclusterteamcountlist"></a>
+<a id="tocsclusterteamcountlist"></a>
+
+```json
+{
+  "items": [
+    {
+      "clusterId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "teamCount": 0
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|items|[[ClusterTeamCount](#schemaclusterteamcount)]|true|none|none|
 
 <h2 id="tocS_ClusterTeamListResponse">ClusterTeamListResponse</h2>
 <!-- backwards compatibility -->
@@ -18051,89 +17327,6 @@ A cluster's configuration. The cluster's token is never returned.
 |---|---|---|---|---|
 |items|[[ClusterTeamListItem](#schemaclusterteamlistitem)]|true|none|none|
 |total|integer(int64)|true|none|Number of teams assigned to the cluster, ignoring limit and offset|
-
-<h2 id="tocS_AdminClusterCreateRequest">AdminClusterCreateRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemaadminclustercreaterequest"></a>
-<a id="schema_AdminClusterCreateRequest"></a>
-<a id="tocSadminclustercreaterequest"></a>
-<a id="tocsadminclustercreaterequest"></a>
-
-```json
-{
-  "cluster_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
-  "name": "string",
-  "endpoint": "string",
-  "endpoint_tls": true,
-  "token": "string",
-  "sandbox_proxy_domain": "string",
-  "auth_org_id": "string",
-  "telemetry_client_id": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|cluster_id|string(uuid)|false|none|Optional stable identifier for idempotent creation. Reuse succeeds only when the immutable configuration is identical.|
-|name|string|true|none|none|
-|endpoint|string|true|none|none|
-|endpoint_tls|boolean|true|none|none|
-|token|string|true|none|none|
-|sandbox_proxy_domain|string \| null|false|none|none|
-|auth_org_id|string \| null|false|none|none|
-|telemetry_client_id|string|false|none|none|
-
-<h2 id="tocS_ClusterUpdateRequest">ClusterUpdateRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemaclusterupdaterequest"></a>
-<a id="schema_ClusterUpdateRequest"></a>
-<a id="tocSclusterupdaterequest"></a>
-<a id="tocsclusterupdaterequest"></a>
-
-```json
-{
-  "name": "string",
-  "endpoint": "string",
-  "endpointTls": true,
-  "sandboxProxyDomain": "string",
-  "authOrgId": "string",
-  "deletionProtection": true
-}
-```
-
-Partial update; only the properties present are written. An explicit null or an empty string clears `sandboxProxyDomain` or `authOrgId`.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|false|none|none|
-|endpoint|string|false|none|none|
-|endpointTls|boolean|false|none|none|
-|sandboxProxyDomain|string \| null|false|none|none|
-|authOrgId|string \| null|false|none|none|
-|deletionProtection|boolean|false|none|none|
-
-<h2 id="tocS_ClusterTokenRotateRequest">ClusterTokenRotateRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemaclustertokenrotaterequest"></a>
-<a id="schema_ClusterTokenRotateRequest"></a>
-<a id="tocSclustertokenrotaterequest"></a>
-<a id="tocsclustertokenrotaterequest"></a>
-
-```json
-{
-  "token": "password"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|token|string(password)|true|none|New cluster access token. Write-only.|
 
 <h2 id="tocS_AdminSandboxKillResult">AdminSandboxKillResult</h2>
 <!-- backwards compatibility -->
@@ -18935,6 +18128,162 @@ either step fails.
 |team|[AdminTemplateTeam](#schemaadmintemplateteam)|true|none|none|
 |aliases|[[AdminTemplateAlias](#schemaadmintemplatealias)]|true|none|All aliases of the template, those without a namespace first|
 
+<h2 id="tocS_AdminTemplateAliasResolveRequest">AdminTemplateAliasResolveRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaadmintemplatealiasresolverequest"></a>
+<a id="schema_AdminTemplateAliasResolveRequest"></a>
+<a id="tocSadmintemplatealiasresolverequest"></a>
+<a id="tocsadmintemplatealiasresolverequest"></a>
+
+```json
+{
+  "namespace": "string",
+  "names": [
+    "string"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|namespace|string|true|none|Namespace to resolve each name in, next to the alias without a namespace|
+|names|[string]|true|none|Aliases to resolve, matched exactly|
+
+<h2 id="tocS_AdminResolvedTemplate">AdminResolvedTemplate</h2>
+<!-- backwards compatibility -->
+<a id="schemaadminresolvedtemplate"></a>
+<a id="schema_AdminResolvedTemplate"></a>
+<a id="tocSadminresolvedtemplate"></a>
+<a id="tocsadminresolvedtemplate"></a>
+
+```json
+{
+  "templateID": "string",
+  "public": true,
+  "aliases": [
+    {
+      "alias": "string",
+      "namespace": "string"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|templateID|string|true|none|Identifier of the template that holds the alias|
+|public|boolean|true|none|Whether the template is public|
+|aliases|[[AdminResolvedTemplateAlias](#schemaadminresolvedtemplatealias)]|false|none|Every alias of the template, in any namespace|
+
+<h2 id="tocS_AdminResolvedTemplateAlias">AdminResolvedTemplateAlias</h2>
+<!-- backwards compatibility -->
+<a id="schemaadminresolvedtemplatealias"></a>
+<a id="schema_AdminResolvedTemplateAlias"></a>
+<a id="tocSadminresolvedtemplatealias"></a>
+<a id="tocsadminresolvedtemplatealias"></a>
+
+```json
+{
+  "alias": "string",
+  "namespace": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|alias|string|true|none|The alias|
+|namespace|string \| null|true|none|Namespace of the alias, or null for an alias that resolves for every team|
+
+<h2 id="tocS_AdminTemplateAliasResolution">AdminTemplateAliasResolution</h2>
+<!-- backwards compatibility -->
+<a id="schemaadmintemplatealiasresolution"></a>
+<a id="schema_AdminTemplateAliasResolution"></a>
+<a id="tocSadmintemplatealiasresolution"></a>
+<a id="tocsadmintemplatealiasresolution"></a>
+
+```json
+{
+  "name": "string",
+  "naked": {
+    "templateID": "string",
+    "public": true,
+    "aliases": [
+      {
+        "alias": "string",
+        "namespace": "string"
+      }
+    ]
+  },
+  "namespaced": {
+    "templateID": "string",
+    "public": true,
+    "aliases": [
+      {
+        "alias": "string",
+        "namespace": "string"
+      }
+    ]
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|The name as given|
+|naked|object \| null|true|none|The template holding the name as an alias without a namespace, null when none does|
+|namespaced|object \| null|true|none|The template holding the name in the requested namespace, null when none does|
+
+<h2 id="tocS_AdminTemplateAliasResolveResponse">AdminTemplateAliasResolveResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaadmintemplatealiasresolveresponse"></a>
+<a id="schema_AdminTemplateAliasResolveResponse"></a>
+<a id="tocSadmintemplatealiasresolveresponse"></a>
+<a id="tocsadmintemplatealiasresolveresponse"></a>
+
+```json
+{
+  "results": [
+    {
+      "name": "string",
+      "naked": {
+        "templateID": "string",
+        "public": true,
+        "aliases": [
+          {
+            "alias": "string",
+            "namespace": "string"
+          }
+        ]
+      },
+      "namespaced": {
+        "templateID": "string",
+        "public": true,
+        "aliases": [
+          {
+            "alias": "string",
+            "namespace": "string"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|results|[[AdminTemplateAliasResolution](#schemaadmintemplatealiasresolution)]|true|none|One entry per requested name, in request order|
+
 <h2 id="tocS_AdminTemplateAliasCreateRequest">AdminTemplateAliasCreateRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemaadmintemplatealiascreaterequest"></a>
@@ -19058,6 +18407,15 @@ either step fails.
   "names": [
     "string"
   ],
+  "aliases": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "templateID": "string",
+      "alias": "string",
+      "namespace": "string",
+      "isRenamable": true
+    }
+  ],
   "public": true,
   "createdAt": "1970-01-01T00:00:00Z",
   "lastSpawnedAt": "1970-01-01T00:00:00Z",
@@ -19074,7 +18432,8 @@ either step fails.
       "finishedAt": "1970-01-01T00:00:00Z",
       "cpuCount": 1,
       "maxCpuCount": {},
-      "memoryMB": 128,
+      "memoryMB": {},
+      "maxMemoryMB": {},
       "diskSizeMB": 0,
       "envdVersion": "string"
     }
@@ -19089,6 +18448,7 @@ either step fails.
 |templateID|string|true|none|Identifier of the template|
 |team|[AdminTemplateTeam](#schemaadmintemplateteam)|true|none|none|
 |names|[string]|true|none|Names of the template (namespace/alias format when namespaced)|
+|aliases|[[AdminTemplateAlias](#schemaadmintemplatealias)]|true|none|The template's aliases, those without a namespace first, then by namespace and alias<br>|
 |public|boolean|true|none|Whether the template is public|
 |createdAt|string(date-time)|true|none|Time when the template was created|
 |lastSpawnedAt|string(date-time) \| null|true|none|Time when the template was last used|
@@ -19130,7 +18490,8 @@ either step fails.
   "buildID": "string",
   "cpuCount": 1,
   "maxCpuCount": {},
-  "memoryMB": 128,
+  "memoryMB": {},
+  "maxMemoryMB": {},
   "diskSizeMB": 0,
   "public": true,
   "aliases": [
@@ -19163,7 +18524,8 @@ either step fails.
 |buildID|string|true|none|Identifier of the last successful build for given template|
 |cpuCount|[CPUCount](#schemacpucount)|true|none|CPU cores for the sandbox|
 |maxCpuCount|object|false|none|Maximum CPU count for resizable templates; absent for fixed-size templates.|
-|memoryMB|[MemoryMB](#schemamemorymb)|true|none|Memory for the sandbox in MiB|
+|memoryMB|object|true|none|Memory in MiB a sandbox created from this template starts with: the build's memory, or for a snapshot template of a grown sandbox the size it was taken at. A create that names no memoryMB starts at this size.|
+|maxMemoryMB|object|false|none|Memory the template's sandboxes can grow to, in MiB; absent for templates whose memory cannot grow.|
 |diskSizeMB|[DiskSizeMB](#schemadisksizemb)|true|none|Disk size for the sandbox in MiB|
 |public|boolean|true|none|Whether the template is public or only accessible by the team|
 |aliases|[string]|true|none|**Deprecated.** Aliases of the template|
@@ -19203,7 +18565,8 @@ either step fails.
       "buildID": "string",
       "cpuCount": 1,
       "maxCpuCount": {},
-      "memoryMB": 128,
+      "memoryMB": {},
+      "maxMemoryMB": {},
       "diskSizeMB": 0,
       "public": true,
       "aliases": [
@@ -19480,7 +18843,8 @@ Build status as the builds list reports it.
   "finishedAt": "1970-01-01T00:00:00Z",
   "cpuCount": 1,
   "maxCpuCount": {},
-  "memoryMB": 128,
+  "memoryMB": {},
+  "maxMemoryMB": {},
   "diskSizeMB": 0,
   "envdVersion": "string"
 }
@@ -19497,7 +18861,8 @@ Build status as the builds list reports it.
 |finishedAt|string(date-time)|false|none|Time when the build was finished|
 |cpuCount|[CPUCount](#schemacpucount)|true|none|CPU cores for the sandbox|
 |maxCpuCount|object|false|none|Maximum CPU count for resizable templates; absent for fixed-size templates.|
-|memoryMB|[MemoryMB](#schemamemorymb)|true|none|Memory for the sandbox in MiB|
+|memoryMB|object|true|none|Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at. A create that names no memoryMB starts at this size.|
+|maxMemoryMB|object|false|none|Memory the template's sandboxes can grow to, in MiB; absent for templates whose memory cannot grow.|
 |diskSizeMB|[DiskSizeMB](#schemadisksizemb)|false|none|Disk size for the sandbox in MiB|
 |envdVersion|[EnvdVersion](#schemaenvdversion)|false|none|Version of the envd running in the sandbox|
 
@@ -19526,7 +18891,8 @@ Build status as the builds list reports it.
   "finishedAt": "1970-01-01T00:00:00Z",
   "cpuCount": 1,
   "maxCpuCount": {},
-  "memoryMB": 128,
+  "memoryMB": {},
+  "maxMemoryMB": {},
   "diskSizeMB": 0,
   "envdVersion": "string",
   "tags": [
@@ -19546,7 +18912,8 @@ Build status as the builds list reports it.
 |finishedAt|string(date-time)|false|none|Time when the build was finished|
 |cpuCount|[CPUCount](#schemacpucount)|true|none|CPU cores for the sandbox|
 |maxCpuCount|object|false|none|Maximum CPU count for resizable templates; absent for fixed-size templates.|
-|memoryMB|[MemoryMB](#schemamemorymb)|true|none|Memory for the sandbox in MiB|
+|memoryMB|object|true|none|Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at. A create that names no memoryMB starts at this size.|
+|maxMemoryMB|object|false|none|Memory the template's sandboxes can grow to, in MiB; absent for templates whose memory cannot grow.|
 |diskSizeMB|[DiskSizeMB](#schemadisksizemb)|false|none|Disk size for the sandbox in MiB|
 |envdVersion|[EnvdVersion](#schemaenvdversion)|false|none|Version of the envd running in the sandbox|
 |tags|[string]|true|none|Tags of the template that point at this build. A tag points at the latest ready build it was assigned to, the build a sandbox created with that tag starts from.|
@@ -19594,7 +18961,8 @@ Build status as the builds list reports it.
     "finishedAt": "1970-01-01T00:00:00Z",
     "cpuCount": 1,
     "maxCpuCount": {},
-    "memoryMB": 128,
+    "memoryMB": {},
+    "maxMemoryMB": {},
     "diskSizeMB": 0,
     "envdVersion": "string"
   }
@@ -19643,7 +19011,8 @@ A template with its default build. `defaultBuild` is the build a sandbox created
   "buildID": "string",
   "cpuCount": 1,
   "maxCpuCount": {},
-  "memoryMB": 128,
+  "memoryMB": {},
+  "maxMemoryMB": {},
   "diskSizeMB": 0,
   "public": true,
   "aliases": [
@@ -19674,7 +19043,8 @@ A template with its default build. `defaultBuild` is the build a sandbox created
       "finishedAt": "1970-01-01T00:00:00Z",
       "cpuCount": 1,
       "maxCpuCount": {},
-      "memoryMB": 128,
+      "memoryMB": {},
+      "maxMemoryMB": {},
       "diskSizeMB": 0,
       "envdVersion": "string"
     }
@@ -19690,7 +19060,8 @@ A template with its default build. `defaultBuild` is the build a sandbox created
 |buildID|string|true|none|Identifier of the last successful build for given template|
 |cpuCount|[CPUCount](#schemacpucount)|true|none|CPU cores for the sandbox|
 |maxCpuCount|object|false|none|Maximum CPU count for resizable templates; absent for fixed-size templates.|
-|memoryMB|[MemoryMB](#schemamemorymb)|true|none|Memory for the sandbox in MiB|
+|memoryMB|object|true|none|Memory in MiB a sandbox created from this template starts with: the build's memory, or for a snapshot template of a grown sandbox the size it was taken at. A create that names no memoryMB starts at this size.|
+|maxMemoryMB|object|false|none|Memory the template's sandboxes can grow to, in MiB; absent for templates whose memory cannot grow.|
 |diskSizeMB|[DiskSizeMB](#schemadisksizemb)|true|none|Disk size for the sandbox in MiB|
 |public|boolean|true|none|Whether the template is public or only accessible by the team|
 |aliases|[string]|true|none|**Deprecated.** Aliases of the template|
@@ -19782,6 +19153,7 @@ Step in the template build process
   "cpuCount": 1,
   "maxCpuCount": {},
   "memoryMB": 128,
+  "maxMemoryMB": {},
   "minFreeDiskMb": 0
 }
 ```
@@ -19797,6 +19169,7 @@ Step in the template build process
 |cpuCount|[CPUCount](#schemacpucount)|false|none|CPU cores for the sandbox|
 |maxCpuCount|object|false|none|Maximum CPU count the template's sandboxes can be resized to; makes the template resizable. Must be at least cpuCount.|
 |memoryMB|[MemoryMB](#schemamemorymb)|false|none|Memory for the sandbox in MiB|
+|maxMemoryMB|object|false|none|Memory the template's sandboxes can grow to, in MiB. memoryMB is what they boot with; the rest is added when a sandbox asks for it. Must be at least memoryMB, and the difference a multiple of 128 MiB.|
 |minFreeDiskMb|[MinFreeDiskMb](#schemaminfreediskmb)|false|none|Requested minimum free space after the template's build steps, in MiB. Omit to use the team's default. Set to 0 to request no minimum free-disk growth. The filesystem is never shrunk, including inherited or already-larger filesystems. Growth is best effort, so filesystem metadata can leave the available space slightly below the requested minimum.|
 
 <h2 id="tocS_FromImageRegistry">FromImageRegistry</h2>
@@ -20926,7 +20299,7 @@ The sandboxes the API confirms are running on a node, as the node and the API's 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |code|integer(int32)|true|none|Error code|
-|error_code|string|false|none|Machine-readable semantic error code. Not a closed set; initial values: sandbox_capacity_unavailable, sandbox_placement_timeout, sandbox_no_compatible_node, sandbox_create_failed (a node could not create the sandbox this time; retry), sandbox_create_refused (a node refused the sandbox for a reason no retry changes, such as a vcpu count out of bounds in the stored build; a server error, since no request field reaches that check), internal_server_error, secret_limit_reached, idempotency_request_mismatch, idempotency_in_progress, idempotency_outcome_unknown, cluster_registration_invalid, cluster_registration_conflict, cluster_assignment_invalid, cluster_assignment_project_not_found, cluster_assignment_cluster_not_found, cluster_assignment_already_assigned, cluster_assignment_cluster_deleting, sandbox_snapshot_guest_agent_unresponsive (a plain resume of a snapshot taken while the sandbox guest agent was not responding; resume it with memory: false).|
+|error_code|string|false|none|Machine-readable semantic error code. Not a closed set; initial values: sandbox_capacity_unavailable, sandbox_placement_timeout, sandbox_no_compatible_node, sandbox_create_failed (a node could not create the sandbox this time; retry), sandbox_create_refused (a node refused the sandbox for a reason no retry changes, such as a vcpu count out of bounds in the stored build; a server error, since no request field reaches that check), internal_server_error, secret_limit_reached, idempotency_request_mismatch, idempotency_in_progress, idempotency_outcome_unknown, sandbox_snapshot_guest_agent_unresponsive (a plain resume of a snapshot taken while the sandbox guest agent was not responding; resume it with memory: false).|
 |message|string|true|none|Error|
 
 <h2 id="tocS_IdentifierMaskingDetails">IdentifierMaskingDetails</h2>
@@ -21562,37 +20935,6 @@ Paginated webhook delivery attempts grouped by event
 |data|[[WebhookDeliveryGroup](#schemawebhookdeliverygroup)]|true|none|none|
 |nextCursor|string \| null|true|none|Cursor to pass to the next list request, or null when there is no next page.|
 
-<h2 id="tocS_ManagementClusterRegistrationRequest">ManagementClusterRegistrationRequest</h2>
-<!-- backwards compatibility -->
-<a id="schemamanagementclusterregistrationrequest"></a>
-<a id="schema_ManagementClusterRegistrationRequest"></a>
-<a id="tocSmanagementclusterregistrationrequest"></a>
-<a id="tocsmanagementclusterregistrationrequest"></a>
-
-```json
-{
-  "name": "string",
-  "endpoint": "string",
-  "endpoint_tls": true,
-  "token": "string",
-  "sandbox_proxy_domain": "string",
-  "auth_org_id": "string",
-  "telemetry_client_id": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|none|
-|endpoint|string|true|none|none|
-|endpoint_tls|boolean|true|none|none|
-|token|string|true|none|none|
-|sandbox_proxy_domain|string \| null|false|none|none|
-|auth_org_id|string \| null|false|none|none|
-|telemetry_client_id|string|false|none|none|
-
 <h2 id="tocS_ManagementClusterProjects">ManagementClusterProjects</h2>
 <!-- backwards compatibility -->
 <a id="schemamanagementclusterprojects"></a>
@@ -21626,7 +20968,8 @@ Paginated webhook delivery attempts grouped by event
   "revision": 1,
   "settings": {
     "sandboxSettings": {
-      "defaultAllowPublicTraffic": true
+      "defaultAllowPublicTraffic": true,
+      "defaultExposeLocalhostPorts": true
     }
   }
 }
@@ -21649,7 +20992,8 @@ Paginated webhook delivery attempts grouped by event
 ```json
 {
   "sandboxSettings": {
-    "defaultAllowPublicTraffic": true
+    "defaultAllowPublicTraffic": true,
+    "defaultExposeLocalhostPorts": true
   }
 }
 ```
@@ -21671,7 +21015,8 @@ The project's stored settings. PUT replaces the complete document.
 
 ```json
 {
-  "defaultAllowPublicTraffic": true
+  "defaultAllowPublicTraffic": true,
+  "defaultExposeLocalhostPorts": true
 }
 ```
 
@@ -21680,6 +21025,7 @@ The project's stored settings. PUT replaces the complete document.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |defaultAllowPublicTraffic|boolean|false|none|Whether new sandboxes without an explicit network.allowPublicTraffic accept traffic without a traffic access token. Omission uses the public default. Existing sandboxes, resumes and forks keep their settings.|
+|defaultExposeLocalhostPorts|boolean|false|none|Whether new sandboxes without an explicit network.exposeLocalhostPorts make services listening only on loopback reachable through sandbox URLs. Omission exposes them. Existing sandboxes, resumes and forks keep their settings.|
 
 <h2 id="tocS_ManagementProjectUpsertRequest">ManagementProjectUpsertRequest</h2>
 <!-- backwards compatibility -->
@@ -21697,7 +21043,7 @@ The project's stored settings. PUT replaces the complete document.
 }
 ```
 
-The properties of a project this side stores. Name, slug and email are synchronized on every push. The optional cluster assignment is preserved when omitted.
+The properties of a project this side stores. Name, slug and email are synchronized on every accepted push. The cluster is fixed at creation.
 
 A project's tier is not among them, and this side assigns none. Limits arrive separately and in full through managementUpsertProjectLimits.
 
@@ -21705,7 +21051,7 @@ A project's tier is not among them, and this side assigns none. Limits arrive se
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|cluster_id|string(uuid)|false|none|Cluster assignment to synchronize. Omission preserves the existing assignment.|
+|cluster_id|string(uuid)|false|none|Remote cluster fixed at creation. Omit to create a local project or to preserve an existing project's cluster. A different cluster returns 409. The response reports the stored cluster; local projects omit it.|
 |name|string|true|none|none|
 |slug|string|true|none|Changing it renames the project, and its template names follow: each name held under an earlier slug is also given under the new one, and the old names keep working. A name the new slug already holds is left as it is. A slug already held on this control plane is a 409, on a rename as much as on a create.|
 |email|string|true|none|Contact address recorded on the project.|
@@ -21731,7 +21077,7 @@ A project's tier is not among them, and this side assigns none. Limits arrive se
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|cluster_id|string(uuid)|false|none|Cluster assignment to synchronize. Omission preserves the existing assignment.|
+|cluster_id|string(uuid)|false|none|Remote cluster fixed at creation. Omit to create a local project or to preserve an existing project's cluster. A different cluster returns 409. The response reports the stored cluster; local projects omit it.|
 |name|string|true|none|none|
 |slug|string|true|none|Changing it renames the project, and its template names follow: each name held under an earlier slug is also given under the new one, and the old names keep working. A name the new slug already holds is left as it is. A slug already held on this control plane is a 409, on a rename as much as on a create.|
 |email|string|true|none|Contact address recorded on the project.|

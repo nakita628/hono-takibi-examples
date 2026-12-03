@@ -144,6 +144,41 @@ const GetSsoTokenSchema = z
   .openapi({ required: ['token'] })
   .openapi('GetSsoToken')
 
+const CustomRoleRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .max(256)
+      .openapi({
+        description: 'Name of the role. Must be unique in the organization.',
+        example: 'Campaign manager',
+      }),
+    all_features_access: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Grant every feature available to the organization. When `true`, `privileges` is ignored.',
+        example: false,
+      }),
+    privileges: z
+      .array(
+        z
+          .object({
+            feature: z.string().openapi({ example: 'email_campaigns' }),
+            permissions: z.array(z.string().openapi({ example: 'create_edit_delete' })),
+          })
+          .openapi({ required: ['feature', 'permissions'] }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          'Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.',
+      }),
+  })
+  .openapi({ required: ['name'] })
+  .openapi('CustomRoleRequest')
+
 const InviteuserSchema = z
   .object({
     all_features_access: z
@@ -2881,6 +2916,485 @@ const WalletPassRedeemResponseSchema = z
   .openapi({ required: ['success', 'message'] })
   .openapi('WalletPassRedeemResponse')
 
+const AutomationWorkflowDefinitionSchema = z
+  .object({
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', description: 'ID of the automation' }),
+    name: z.string().openapi({ description: 'Name of the automation' }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Internal description of the automation, when it has one' }),
+    version: z
+      .string()
+      .openapi({
+        description:
+          'Identifies the current content of the automation; `PUT /automation/workflows/{workflowId}` needs it',
+      }),
+    status: z
+      .enum(['active', 'pause', 'inactive'])
+      .openapi({ description: 'active, pause, or inactive (a draft or a stopped automation)' }),
+    editor: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Editor the automation was built with' }),
+    editor_url: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Link that opens the automation in the Brevo automation editor; left out when not available',
+      }),
+    triggers: z
+      .array(
+        z
+          .looseObject({
+            id: z
+              .int()
+              .exactOptional()
+              .openapi({
+                description:
+                  "Trigger id. Send it back as the trigger's `id` in `PUT /automation/workflows/{workflowId}` to keep the trigger.",
+              }),
+            type: z
+              .string()
+              .exactOptional()
+              .openapi({
+                description:
+                  'Trigger type; `custom_event` for a custom event, whatever editor made it',
+              }),
+            source: z
+              .string()
+              .exactOptional()
+              .openapi({ description: 'Where the event comes from, for example custom' }),
+            reentry: z
+              .object({
+                allowed: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description: 'False: each contact runs the workflow at most once, ever',
+                  }),
+                delay: z
+                  .string()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Minimum time before a contact can enter again, ISO 8601; left out when none',
+                  }),
+              })
+              .exactOptional()
+              .openapi({
+                description:
+                  'Whether a contact can enter the automation again. The same for every trigger of the workflow.',
+                required: [],
+              }),
+            event_name: z
+              .string()
+              .exactOptional()
+              .openapi({ description: "custom_event only. The custom event's name." }),
+            lists: z
+              .array(z.looseObject({}))
+              .exactOptional()
+              .openapi({ description: 'Lists that start the automation, each `{"id", "name"}`' }),
+            segment: z
+              .looseObject({})
+              .exactOptional()
+              .openapi({ description: 'The segment `{"id", "name"}`' }),
+            schedule: z
+              .looseObject({})
+              .exactOptional()
+              .openapi({
+                description:
+                  'When the trigger runs, as written to `POST /automation/workflows` (day_of_week is ISO, 1=Monday ... 7=Sunday)',
+              }),
+            attribute: z
+              .string()
+              .exactOptional()
+              .openapi({ description: 'anniversary only. The date attribute.' }),
+            when: z
+              .string()
+              .exactOptional()
+              .openapi({
+                description: 'anniversary only. same_day, before_the_date or after_the_date.',
+              }),
+            offset: z
+              .looseObject({})
+              .exactOptional()
+              .openapi({ description: 'anniversary only. `{"duration", "unit"}`.' }),
+            incomplete: z
+              .boolean()
+              .exactOptional()
+              .openapi({
+                description:
+                  'True when the trigger was saved in the editor without its required choice (a custom event with no event, a list trigger with no list). It starts nothing, and the workflow cannot be edited through the API until it is completed in the editor.',
+              }),
+          })
+          .openapi({ required: [] }),
+      )
+      .openapi({
+        description:
+          'Entry triggers, each with `id`, `type`, `source` and `reentry` `{"allowed", "delay"}`, plus the trigger\'s settings with the same names as in `POST /automation/workflows`, when they are stored: `lists` [`{"id", "name"}`], `segment` `{"id", "name"}`, `schedule` `{"time", "timezone", "interval", "day_of_week", ...}`, `attribute`, `when` and `offset` `{"duration", "unit"}` for anniversary, `event_name` for a custom event. A custom event trigger has type `custom_event`, whatever editor made it. A setting that is not stored is left out.\n',
+      }),
+    steps: z
+      .array(
+        z
+          .looseObject({
+            id: z.int().openapi({ description: 'Step id assigned by Brevo' }),
+            type: z
+              .string()
+              .openapi({
+                description:
+                  'Step type. Besides the types `POST /automation/workflows` accepts, the read view returns the types set in the Brevo editor: wait_until_event, conditional_split, smart_split, send_whatsapp, send_push, notify_by_email, send_one_to_one_email, assign_user, update_company_attribute, create_task, create_deal, duplicate_deal, update_deal_attribute, and `other` for any other type. More types may be added.',
+              }),
+            next: z
+              .int()
+              .nullable()
+              .openapi({
+                description:
+                  'Id of the step that runs after this one; null at the end of a path, and for a step that branches',
+              }),
+          })
+          .openapi({ required: ['id', 'type', 'next'] }),
+      )
+      .openapi({
+        description:
+          'Steps in path order, each with `id`, `type` and `next` (the following step id, or null). A delay reads back as `wait` `{"mode", "duration"}`; an email, SMS, WhatsApp or push message as `message` `{"channel", "template_id"}`, and an email `message` also has `template_name` and `subject`, the name and subject of the template the step sends (its copy; left out when the template is missing), and `source_template_id` when known. Conditions and splits carry their branches, and their own `next` is null. A `percentage_split` reads back both as `split.variants` and as a `percentage_split` object, in the shape create and update take. The settings of a step are in the object named after its type, with the same names as in `POST /automation/workflows`, when they are stored: `add_to_list` and `remove_from_list` `{"lists"}`, `update_contact_attribute` `{"attribute", "action", "type", "value", "index", "date_mode", "operation"}`, `call_webhook` `{"url", "include_contact_attributes", "include_event_data"}`, `send_sms` `{"sender", "content" or "template_id", "sms_type", "send_window", "event_data", ...}`, `send_email` `{"tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` next to its `message`, `blocklist_contact` `{"scope", "senders"}`, `delete_contact` `{}`, `start_another_workflow` `{"workflow_id", "step_id", "workflow_name", "step_name"}` and `go_to_step` `{"step"}`. Webhook auth and headers are never returned, and a webhook `url` reads back as its origin only (`https://host`): its path and query can hold a secret. A setting that is not stored is left out.\n',
+      }),
+  })
+  .openapi({
+    description: 'An automation workflow as `GET /automation/workflows/{workflowId}` returns it',
+    required: ['id', 'name', 'status', 'version', 'triggers', 'steps'],
+  })
+  .openapi('AutomationWorkflowDefinition')
+
+const AutomationWorkflowEditableSchema = z
+  .object({
+    version: z
+      .string()
+      .openapi({ description: "The workflow's current version, also inside `request`" }),
+    request: z
+      .looseObject({})
+      .openapi({
+        description:
+          "The body of `PUT /automation/workflows/{workflowId}`, with `version`, ready to edit. It keeps each send_email step's source `template_id`, so sending it back unchanged keeps the step's copy of the template.",
+      }),
+    templates: z
+      .record(
+        z.string(),
+        z
+          .object({
+            template_id: z
+              .preprocess(
+                (val) =>
+                  typeof val === 'number' && Number.isSafeInteger(val)
+                    ? BigInt(val)
+                    : typeof val === 'string' && /^-?\d+$/.test(val)
+                      ? BigInt(val)
+                      : val,
+                z.int64(),
+              )
+              .exactOptional()
+              .openapi({
+                type: 'integer',
+                format: 'int64',
+                description: 'The template the step sends (its copy)',
+              }),
+            name: z
+              .string()
+              .exactOptional()
+              .openapi({ description: 'Left out when the template is missing' }),
+            subject: z
+              .string()
+              .exactOptional()
+              .openapi({ description: 'Left out when the template is missing' }),
+            source_template_id: z
+              .int()
+              .exactOptional()
+              .openapi({ description: 'The template it was copied from, when known' }),
+          })
+          .openapi({ required: [] }),
+      )
+      .openapi({
+        description: 'For each send_email step, keyed by its id in `request`: the email it sends',
+      }),
+    unsupported: z
+      .array(
+        z
+          .object({
+            kind: z
+              .string()
+              .exactOptional()
+              .openapi({ description: 'trigger, step, condition or workflow' }),
+            id: z.int().exactOptional(),
+            type: z.string().exactOptional(),
+            reason: z.string().exactOptional(),
+          })
+          .openapi({ required: [] }),
+      )
+      .openapi({
+        description:
+          'Parts of the workflow the API cannot express. When not empty, the workflow can only be edited in the Brevo automation editor.',
+      }),
+    preserved: z
+      .object({
+        conditions: z
+          .array(
+            z
+              .object({
+                kind: z.enum(['exit', 'reset']).exactOptional(),
+                id: z.int().exactOptional(),
+                type: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: "The condition's stored event name" }),
+              })
+              .openapi({ required: [] }),
+          )
+          .exactOptional()
+          .openapi({ description: 'Exit and reset conditions of the workflow' }),
+        settings: z
+          .array(
+            z
+              .object({
+                path: z
+                  .string()
+                  .exactOptional()
+                  .openapi({
+                    description: 'Path of the trigger or step in `request`, for example steps[2]',
+                  }),
+                id: z.int().exactOptional(),
+                fields: z.array(z.string()).exactOptional(),
+              })
+              .openapi({ required: [] }),
+          )
+          .exactOptional()
+          .openapi({
+            description:
+              'For each trigger or step of `request`, the stored settings it does not show',
+          }),
+      })
+      .openapi({
+        description: 'Stored settings that `request` does not show and that an update keeps',
+        required: [],
+      }),
+  })
+  .openapi({
+    description: 'An automation workflow as an editable body, returned with `format=request`',
+    required: ['version', 'request', 'templates', 'unsupported', 'preserved'],
+  })
+  .openapi('AutomationWorkflowEditable')
+
+const AutomationChannelMetricsSchema = z
+  .object({
+    sent: z.int().exactOptional().openapi({ example: 1480 }),
+    delivered: z.int().exactOptional().openapi({ example: 1461 }),
+    deliverability_rate: z.number().nullable().exactOptional().openapi({ example: 0.9872 }),
+    opens: z.int().nullable().exactOptional(),
+    unique_opens: z.int().nullable().exactOptional(),
+    open_rate: z.number().nullable().exactOptional().openapi({ example: 0.4127 }),
+    clicks: z.int().nullable().exactOptional(),
+    unique_clicks: z.int().nullable().exactOptional(),
+    click_through_rate: z.number().nullable().exactOptional(),
+    click_to_open_rate: z.number().nullable().exactOptional(),
+    soft_bounces: z.int().nullable().exactOptional(),
+    hard_bounces: z.int().nullable().exactOptional(),
+    unsubscribes: z.int().nullable().exactOptional(),
+    unsubscribe_rate: z.number().nullable().exactOptional(),
+    spam_complaints: z.int().nullable().exactOptional(),
+    spam_complaint_rate: z.number().nullable().exactOptional(),
+    untrackable_contacts: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Contacts whose opens cannot be tracked (email only)' }),
+  })
+  .openapi({
+    description:
+      'Message metrics of a channel or step. A metric the channel does not report is `null`: SMS reports clicks and unsubscribes, WhatsApp unsubscribes, push clicks and unique clicks, and email all of them. Rates are fractions between 0 and 1, `null` when their denominator is 0; open, click-through, unsubscribe and spam complaint rates are over delivered messages, click-to-open over unique opens.',
+    required: [],
+  })
+  .openapi('AutomationChannelMetrics')
+
+const AutomationWorkflowMetricsSchema = z
+  .object({
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'ID of the automation workflow',
+        example: 1271,
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Name of the automation workflow', example: 'Welcome series' }),
+    status: z
+      .enum(['active', 'pause', 'inactive'])
+      .exactOptional()
+      .openapi({ description: 'Current status of the workflow', example: 'active' }),
+    date_range: z
+      .object({
+        period: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'The `date_range` preset used, `custom` for `from_date` and `to_date`, or `all_time` when neither was given',
+            example: 'last_30_days',
+          }),
+        from: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'Start of the range, UTC (`YYYY-MM-DDThh:mm:ssZ`). For `all_time`, 15 minutes before the workflow was created.',
+          }),
+        to: z.iso
+          .datetime({ offset: true })
+          .exactOptional()
+          .openapi({
+            description:
+              'End of the range, UTC. For a preset or `all_time`, when the request was served; for a `to_date` given as a date, 23:59:59 that day.',
+          }),
+      })
+      .exactOptional()
+      .openapi({ description: 'The date range the metrics cover', required: [] }),
+    throughput: z
+      .object({
+        started: z
+          .int()
+          .exactOptional()
+          .openapi({ description: 'Contacts that started the workflow', example: 1520 }),
+        finished: z
+          .int()
+          .exactOptional()
+          .openapi({ description: 'Contacts that reached the end of the workflow', example: 1302 }),
+        suspended: z
+          .int()
+          .exactOptional()
+          .openapi({ description: 'Contacts that left the workflow before its end', example: 12 }),
+        active_now: z
+          .object({
+            count: z.int().exactOptional().openapi({ example: 206 }),
+            as_of: z.string().exactOptional().openapi({ description: 'When the count was taken' }),
+          })
+          .exactOptional()
+          .openapi({
+            description: 'Contacts in the workflow when the request was served',
+            required: [],
+          }),
+        entry_breakdown: z
+          .object({
+            through_displayed_triggers: z.int().exactOptional(),
+            through_deleted_triggers: z.int().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({
+            description:
+              'Contacts that started the workflow through the triggers it has now, and through triggers that were deleted since',
+            required: [],
+          }),
+      })
+      .exactOptional()
+      .openapi({
+        description: 'Contacts over the date range, except `active_now`, which is a snapshot',
+        required: [],
+      }),
+    conversions: z
+      .object({
+        currency: z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Currency of `revenue`', example: 'EUR' }),
+        events: z
+          .array(
+            z
+              .object({
+                id: z.int().exactOptional().openapi({ description: 'ID of the conversion event' }),
+                name: z
+                  .string()
+                  .exactOptional()
+                  .openapi({
+                    description: 'Name of the conversion event',
+                    example: 'Order completed',
+                  }),
+                count: z.int().exactOptional().openapi({ description: 'Number of conversions' }),
+                revenue: z
+                  .number()
+                  .exactOptional()
+                  .openapi({ description: 'Revenue of the conversions' }),
+              })
+              .openapi({ required: [] }),
+          )
+          .exactOptional(),
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "Conversion events attributed to the workflow's message steps, each summed over the steps. `null` when the workflow has no conversion data, or conversion tracking is not enabled for the account.",
+        required: [],
+      }),
+    channels: z
+      .record(z.string(), AutomationChannelMetricsSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Message metrics summed per channel, keyed by channel (`email`, `sms`, `whatsapp`, `push`). Only the channels the workflow sends through are present.',
+      }),
+    steps: z
+      .array(
+        z
+          .object({
+            id: z.int().exactOptional().openapi({ description: 'ID of the step' }),
+            type: z
+              .string()
+              .exactOptional()
+              .openapi({ description: 'Type of the step', example: 'send_email' }),
+            channel: z
+              .string()
+              .nullable()
+              .exactOptional()
+              .openapi({
+                description:
+                  'Channel of a message step (`email`, `sms`, `whatsapp` or `push`), `null` otherwise',
+              }),
+            contacts: z
+              .int()
+              .exactOptional()
+              .openapi({ description: 'Contacts that went through the step over the date range' }),
+            metrics: AutomationChannelMetricsSchema.nullable()
+              .exactOptional()
+              .openapi({ description: 'Message metrics of a message step, `null` otherwise' }),
+          })
+          .openapi({ required: [] }),
+      )
+      .exactOptional()
+      .openapi({ description: 'Only with `include=steps`. Every step of the workflow, in order.' }),
+  })
+  .openapi({ required: [] })
+  .openapi('AutomationWorkflowMetrics')
+
 const GetExtendedCampaignOverviewSchema = z
   .object({
     attachmentFile: z
@@ -4563,6 +5077,33 @@ const ErrorModelResponse = {
             .openapi({
               description: 'Readable message associated to the failure',
               example: 'POST Method is not allowed on this path',
+            }),
+        })
+        .openapi({ required: ['code', 'message'] }),
+    },
+  },
+}
+
+const CustomRoleErrorResponse = {
+  description: 'Error',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          code: z.string().openapi({ description: 'Error code.', example: 'forbidden' }),
+          message: z
+            .string()
+            .openapi({
+              description: 'Readable message associated to the failure.',
+              example: 'custom roles are only available for enterprise sub-accounts',
+            }),
+          role_id: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description:
+                'Existing role with the same permissions (`role_duplicate_privileges` only).',
+              example: '6650f2a1c2b3d4e5f6a7b8c9',
             }),
         })
         .openapi({ required: ['code', 'message'] }),
@@ -8388,6 +8929,265 @@ export const getOrganizationInvitedUsersRoute = createRoute({
       },
     },
     400: ErrorModelResponse,
+  },
+})
+
+export const getOrganizationRolesRoute = createRoute({
+  method: 'get',
+  path: '/organization/roles',
+  tags: ['User'],
+  summary: 'Get custom roles',
+  description:
+    'Returns the custom roles of the organization. Available for enterprise sub-accounts only.',
+  operationId: 'getCustomRoles',
+  request: {
+    query: z.object({
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(500),
+        )
+        .default(1)
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Page number.',
+            in: 'query',
+            name: 'page',
+            schema: { default: 1, maximum: 500, minimum: 1, type: 'integer' },
+            required: false,
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(500),
+        )
+        .default(10)
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Number of roles per page.',
+            in: 'query',
+            name: 'limit',
+            schema: { default: 10, maximum: 500, minimum: 1, type: 'integer' },
+            required: false,
+          },
+        }),
+      search: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Filter roles by name.',
+            in: 'query',
+            name: 'search',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Custom roles',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              count: z.int().openapi({ description: 'Total number of roles.', example: 1 }),
+              current_page: z.int().openapi({ example: 1 }),
+              total_pages: z.int().openapi({ example: 1 }),
+              roles: z.array(
+                z
+                  .object({
+                    id: z.string().openapi({ example: '6650f2a1c2b3d4e5f6a7b8c9' }),
+                    name: z.string().openapi({ example: 'Campaign manager' }),
+                    users_count: z
+                      .int()
+                      .openapi({
+                        description: 'Number of users assigned to the role.',
+                        example: 3,
+                      }),
+                    vertical_access: z
+                      .record(z.string(), z.string())
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Access level per product area (for example `marketing`, `crm`, `conversation`).',
+                      }),
+                  })
+                  .openapi({ required: ['id', 'name', 'users_count'] }),
+              ),
+            })
+            .openapi({ required: ['roles', 'count', 'current_page', 'total_pages'] }),
+        },
+      },
+    },
+    400: CustomRoleErrorResponse,
+    403: CustomRoleErrorResponse,
+  },
+})
+
+export const postOrganizationRolesRoute = createRoute({
+  method: 'post',
+  path: '/organization/roles',
+  tags: ['User'],
+  summary: 'Create a custom role',
+  description:
+    'Creates a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.',
+  operationId: 'createCustomRole',
+  request: {
+    body: { content: { 'application/json': { schema: CustomRoleRequestSchema } }, required: true },
+  },
+  responses: {
+    201: {
+      description: 'Role created',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z
+                .string()
+                .openapi({
+                  description: 'ID of the created role.',
+                  example: '6650f2a1c2b3d4e5f6a7b8c9',
+                }),
+            })
+            .openapi({ required: ['id'] }),
+        },
+      },
+    },
+    400: CustomRoleErrorResponse,
+    403: CustomRoleErrorResponse,
+    409: CustomRoleErrorResponse,
+  },
+})
+
+export const getOrganizationRolesRoleIdRoute = createRoute({
+  method: 'get',
+  path: '/organization/roles/{roleId}',
+  tags: ['User'],
+  summary: 'Get a custom role',
+  description:
+    'Returns a custom role and its permissions. Available for enterprise sub-accounts only.',
+  operationId: 'getCustomRole',
+  request: {
+    params: z.object({
+      roleId: z
+        .string()
+        .openapi({
+          param: {
+            description: 'ID of the role.',
+            in: 'path',
+            name: 'roleId',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Custom role',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z.string().openapi({ example: '6650f2a1c2b3d4e5f6a7b8c9' }),
+              name: z.string().openapi({ example: 'Campaign manager' }),
+              users_count: z.int().openapi({ example: 3 }),
+              privileges: z.array(
+                z
+                  .object({
+                    feature: z.string().openapi({ example: 'Email campaign' }),
+                    permissions: z.array(z.string().openapi({ example: 'Create / edit / delete' })),
+                  })
+                  .openapi({ required: ['feature', 'permissions'] }),
+              ),
+            })
+            .openapi({ required: ['id', 'name', 'users_count', 'privileges'] }),
+        },
+      },
+    },
+    400: CustomRoleErrorResponse,
+    403: CustomRoleErrorResponse,
+    404: CustomRoleErrorResponse,
+  },
+})
+
+export const putOrganizationRolesRoleIdRoute = createRoute({
+  method: 'put',
+  path: '/organization/roles/{roleId}',
+  tags: ['User'],
+  summary: 'Update a custom role',
+  description:
+    'Replaces the name and permissions of a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.',
+  operationId: 'updateCustomRole',
+  request: {
+    params: z.object({
+      roleId: z
+        .string()
+        .openapi({
+          param: {
+            description: 'ID of the role.',
+            in: 'path',
+            name: 'roleId',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: CustomRoleRequestSchema } }, required: true },
+  },
+  responses: {
+    204: { description: 'Role updated' },
+    400: CustomRoleErrorResponse,
+    403: CustomRoleErrorResponse,
+    404: CustomRoleErrorResponse,
+    409: CustomRoleErrorResponse,
+  },
+})
+
+export const deleteOrganizationRolesRoleIdRoute = createRoute({
+  method: 'delete',
+  path: '/organization/roles/{roleId}',
+  tags: ['User'],
+  summary: 'Delete a custom role',
+  description:
+    'Deletes a custom role. A role assigned to users or pending invitations cannot be deleted. Available for enterprise sub-accounts only.',
+  operationId: 'deleteCustomRole',
+  request: {
+    params: z.object({
+      roleId: z
+        .string()
+        .openapi({
+          param: {
+            description: 'ID of the role.',
+            in: 'path',
+            name: 'roleId',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'Role deleted' },
+    400: CustomRoleErrorResponse,
+    403: CustomRoleErrorResponse,
+    404: CustomRoleErrorResponse,
+    409: CustomRoleErrorResponse,
   },
 })
 
@@ -28283,6 +29083,2178 @@ export const postWalletPassesInstallationIdRedeemRoute = createRoute({
     },
     500: {
       description: 'Internal error occurred.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const getAutomationCatalogRoute = createRoute({
+  method: 'get',
+  path: '/automation/catalog',
+  tags: ['Automation'],
+  summary: 'List automation trigger and step types',
+  description:
+    'Returns the trigger types and step types your account can use in an automation workflow, each with a short description.\n\nOnly the types listed are accepted by `POST /automation/workflows`: a type that is missing is not available for your account (plan or setup). The API supports these triggers: `added_to_lists`, `removed_from_lists`, `order_created`, `cart_updated`, `custom_event`, `contact_match_one_segment`, `anniversary`, `page_visited` and `manual_trigger`; and these steps: `send_email`, `time_delay`, `add_to_list`, `remove_from_list`, `update_contact_attribute`, `call_webhook`, `send_sms`, `delete_contact`, `blocklist_contact`, `start_another_workflow`, `go_to_step` and `percentage_split`. Steps run one after the other; a `percentage_split` divides contacts between paths and a `go_to_step` jumps back to an earlier step. Conditions and other splits (if/else, wait until an event) can only be set in the Brevo automation editor.\n\nA step can list `unavailable_fields`: fields not enabled for your account, refused when sent (for example `auth` and `headers` of `call_webhook` when webhook authentication is not enabled). `order_created` and `cart_updated` need eCommerce enabled for the account: until it is, they are returned in `unavailable_triggers` with a `message` saying what to set up in Brevo.\n\nUse `category` to list one category only, for example `contacts`, `ecommerce` or `messaging`. Each returned type also has its `category`.\n',
+  operationId: 'getAutomationCatalog',
+  request: {
+    query: z.object({
+      category: z
+        .enum([
+          'contacts',
+          'messaging',
+          'forms',
+          'ecommerce',
+          'email',
+          'whatsapp',
+          'webhooks',
+          'automations',
+          'conversations',
+          'wallet',
+          'deals',
+          'meetings',
+          'quote',
+          'loyalty',
+          'phone',
+          'website',
+          'payment',
+          'push',
+          'product',
+          'custom',
+          'conditions',
+          'crm',
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              "Optional. Return only the trigger and step types of one category, the editor's sidebar categories in lower case. `crm` is accepted for `deals`. The value is case-sensitive; any other value is refused with 400.",
+            in: 'query',
+            name: 'category',
+            required: false,
+            schema: {
+              enum: [
+                'contacts',
+                'messaging',
+                'forms',
+                'ecommerce',
+                'email',
+                'whatsapp',
+                'webhooks',
+                'automations',
+                'conversations',
+                'wallet',
+                'deals',
+                'meetings',
+                'quote',
+                'loyalty',
+                'phone',
+                'website',
+                'payment',
+                'push',
+                'product',
+                'custom',
+                'conditions',
+                'crm',
+              ],
+              type: 'string',
+            },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Types available to this account',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              triggers: z
+                .array(
+                  z
+                    .object({
+                      type: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ description: 'The trigger type, as used in `triggers[].type`' }),
+                      category: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Category of the type, as accepted by the `category` parameter',
+                          example: 'contacts',
+                        }),
+                      description: z.string().exactOptional(),
+                      event_names: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'custom_event only. The custom events the account already receives; `event_name` must be one of them.',
+                        }),
+                      readiness: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'no_event_yet for order_created or cart_updated when eCommerce is active but the account has not received such an event yet; the automation starts with the first one. Absent otherwise.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ description: 'Trigger types this account can use' }),
+              unavailable_triggers: z
+                .array(
+                  z
+                    .object({
+                      type: z.string().exactOptional().openapi({ description: 'The trigger type' }),
+                      category: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Category of the type, as accepted by the `category` parameter',
+                          example: 'contacts',
+                        }),
+                      requires: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description: 'What is missing, for example ecommerce_activation',
+                        }),
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'What must be set up in Brevo before the trigger can be used.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Triggers this account cannot use yet, with what they need. Always present (empty when none).',
+                }),
+              steps: z
+                .array(
+                  z
+                    .object({
+                      type: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ description: 'The step type, as used in `steps[].type`' }),
+                      category: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Category of the type, as accepted by the `category` parameter',
+                          example: 'contacts',
+                        }),
+                      description: z.string().exactOptional(),
+                      unavailable_fields: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Fields of this step that are not enabled for this account and are refused with `not_available`, for example ["auth", "headers"] on call_webhook when webhook authentication is not enabled. Absent when every field is available.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ description: 'Step types this account can use' }),
+            })
+            .openapi({
+              description:
+                'The trigger types and step types this account can use, each with its name and a short description.',
+              required: [],
+            }),
+        },
+      },
+    },
+    400: {
+      description:
+        '`category` is not one of the listed values (code `bad_request`, message `unknown category "..."` listing the valid values).',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    503: {
+      description: 'A lookup the catalog needs is unavailable. Try again later.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const getAutomationCatalogTypeSchemaRoute = createRoute({
+  method: 'get',
+  path: '/automation/catalog/{type}/schema',
+  tags: ['Automation'],
+  summary: 'Get the fields of a trigger or step type',
+  description:
+    'Returns the JSON Schema of one trigger type or step type listed by `GET /automation/catalog`: its fields, which ones are required and their allowed values.\n\nFor a trigger, the fields go next to `type` in the trigger object. For a step, they go in an object named after the step type, for example `{"id": "mail", "type": "send_email", "send_email": {"template_id": 12}, "next": null}`.\n\nA field with `x-lookup` takes an ID from another resource. The value names that lookup: `lists_get_lists` is `GET /contacts/lists`, `segments_get_segments` is `GET /contacts/segments`, `attributes_get_attributes` is `GET /contacts/attributes`, `templates_get_smtp_templates` is `GET /smtp/templates`, `transac_templates_get_sms_templates` is `GET /transactionalSMS/templates`, `senders_get_senders` is `GET /senders` and `automation_list_workflows` is `GET /automation/workflows`.\n',
+  operationId: 'getAutomationStepSchema',
+  request: {
+    params: z.object({
+      type: z
+        .string()
+        .regex(/^[a-z][a-z0-9_]{0,63}$/)
+        .openapi({
+          param: {
+            description:
+              'A trigger type or step type, exactly as listed by `GET /automation/catalog` (for example `send_email`, `start_another_workflow`, `go_to_step`, `percentage_split`). A type the catalog does not list is answered with 404.',
+            in: 'path',
+            name: 'type',
+            required: true,
+            schema: { pattern: '^[a-z][a-z0-9_]{0,63}$', type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Schema of the type',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              title: z.string().exactOptional().openapi({ description: 'The type name' }),
+              description: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'What the trigger or step does' }),
+              'x-kind': z
+                .enum(['trigger', 'step'])
+                .exactOptional()
+                .openapi({ description: 'trigger or step' }),
+              type: z.string().exactOptional().openapi({ description: 'Always object' }),
+              properties: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description: 'The fields of the trigger or step object, as JSON Schema',
+                }),
+              required: z
+                .array(z.string())
+                .exactOptional()
+                .openapi({ description: 'Fields that must be sent' }),
+              additionalProperties: z
+                .boolean()
+                .exactOptional()
+                .openapi({ description: 'Always false. Unknown fields are refused.' }),
+            })
+            .openapi({
+              description:
+                'JSON Schema of one trigger object (for `triggers[]`) or one step object (for `steps[]`), with `title` (the type), `description`, `x-kind` (`trigger` or `step`), `properties`, `required` and `additionalProperties: false`. A field with `x-lookup` takes an ID from another resource; the value names that lookup (see the operation description).\n',
+              required: [],
+            }),
+          examples: {
+            response: {
+              value: {
+                title: 'send_email',
+                description:
+                  'Sends an email. The template is copied for this automation, so later edits to the source template do not change it.',
+                'x-kind': 'step',
+                type: 'object',
+                properties: {
+                  type: { type: 'string', const: 'send_email' },
+                  id: { type: 'string', pattern: '^[A-Za-z0-9_-]{1,32}$' },
+                  next: { type: ['string', 'null'] },
+                  send_email: {
+                    type: 'object',
+                    properties: {
+                      template_id: {
+                        type: 'integer',
+                        minimum: 1,
+                        'x-lookup': '`GET /smtp/templates`',
+                      },
+                    },
+                    required: ['template_id'],
+                    additionalProperties: false,
+                  },
+                },
+                required: ['type', 'id', 'send_email', 'next'],
+                additionalProperties: false,
+              },
+            },
+          },
+        },
+      },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    404: {
+      description: 'Unknown trigger or step type',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const getAutomationWorkflowsRoute = createRoute({
+  method: 'get',
+  path: '/automation/workflows',
+  tags: ['Automation'],
+  summary: 'List automation workflows',
+  description:
+    "Returns the account's automation workflows with their ID, name and status, newest first. Filter by part of the name with `name` and by status with `status`. At most `limit` workflows are returned (50 by default); when `total_workflows_count` is larger, page with `offset`.\n",
+  operationId: 'listWorkflows',
+  request: {
+    query: z.object({
+      name: z
+        .string()
+        .min(1)
+        .max(255)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Optional. Part of the automation\'s name, case-insensitive (for example "welcome" finds "Welcome series"). A value made only of digits also matches the automation with that ID. 1 to 255 characters.',
+            in: 'query',
+            name: 'name',
+            required: false,
+            schema: { maxLength: 255, minLength: 1, type: 'string' },
+          },
+        }),
+      status: z
+        .enum(['active', 'pause', 'inactive'])
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Optional. Only automations with this status. active, pause, or inactive (a draft or a stopped automation).',
+            in: 'query',
+            name: 'status',
+            required: false,
+            schema: { enum: ['active', 'pause', 'inactive'], type: 'string' },
+          },
+        }),
+      limit: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(1n).max(100n))
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Optional. Number of automations to return, 1 to 100 (default 50). If `total_workflows_count` is larger than the number returned, page with `offset` or narrow with `name`.',
+            in: 'query',
+            name: 'limit',
+            required: false,
+            schema: { format: 'int64', maximum: 100, minimum: 1, type: 'integer' },
+          },
+        }),
+      offset: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(0n))
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Optional. Number of matching automations to skip, for paging with `limit`.',
+            in: 'query',
+            name: 'offset',
+            required: false,
+            schema: { format: 'int64', minimum: 0, type: 'integer' },
+          },
+        }),
+      triggerTypes: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Optional. Comma-separated object types that start the automation, as the Brevo automation list filters them (`contacts` for automations on contacts). Usually leave it out.',
+            in: 'query',
+            name: 'triggerTypes',
+            required: false,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'The matching automations',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              total_workflows_count: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description:
+                    'Number of automations that match the filters, whatever `limit` and `offset`',
+                }),
+              workflows: z
+                .array(
+                  z
+                    .object({
+                      id: z
+                        .preprocess(
+                          (val) =>
+                            typeof val === 'number' && Number.isSafeInteger(val)
+                              ? BigInt(val)
+                              : typeof val === 'string' && /^-?\d+$/.test(val)
+                                ? BigInt(val)
+                                : val,
+                          z.int64(),
+                        )
+                        .exactOptional()
+                        .openapi({
+                          type: 'integer',
+                          format: 'int64',
+                          description:
+                            'ID of the automation, for `GET /automation/workflows/{workflowId}` and `PUT /automation/workflows/{workflowId}`',
+                        }),
+                      name: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ description: 'Name of the automation, as shown in Brevo' }),
+                      status: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'active, pause, or inactive (a draft or a stopped automation)',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ description: 'The matching automations, newest first' }),
+            })
+            .openapi({ required: [] }),
+          examples: {
+            response: {
+              value: {
+                total_workflows_count: 2,
+                workflows: [
+                  { id: 1302, name: 'Welcome series v2', status: 'inactive' },
+                  { id: 1271, name: 'Welcome series', status: 'active' },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'A query parameter is unknown, given twice, or out of range',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const postAutomationWorkflowsRoute = createRoute({
+  method: 'post',
+  path: '/automation/workflows',
+  tags: ['Automation'],
+  summary: 'Create an automation workflow',
+  description:
+    "Creates a whole automation workflow (triggers and steps) as a draft, in one call. The workflow is never activated by this call: activate it with `PUT /automation/workflows/{workflowId}/status`.\n\nGet the available types from `GET /automation/catalog` and the fields of each type from `GET /automation/catalog/{type}/schema`. IDs of lists, segments, attributes, templates and senders come from `GET /contacts/lists`, `GET /contacts/segments`, `GET /contacts/attributes`, `GET /smtp/templates` and `GET /senders`. To check a body without creating anything, send it to `POST /automation/workflows/validate`.\n\nWhen the body is not valid, nothing is created and the 400 lists every problem with its JSON path. Each `send_email` template is copied for the workflow. The response has the new workflow's ID, the same `warnings` as validation (for example `list_name_replaced`, `reentry_recommended` or `event_data_unavailable`), and its `definition` as `GET /automation/workflows/{workflowId}` returns it.\n",
+  operationId: 'createWorkflow',
+  request: {
+    body: {
+      description:
+        'The whole automation. Unknown fields and values of the wrong JSON type are refused with a 400 that lists them.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              name: z
+                .string()
+                .max(255)
+                .openapi({
+                  description: 'Name of the automation, as shown in Brevo. 1 to 255 characters.',
+                  example: 'Welcome series',
+                }),
+              description: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Optional internal description of the automation',
+                  example: 'Welcomes new newsletter subscribers',
+                }),
+              reentry: z
+                .object({
+                  allowed: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Contacts can enter the automation again. Omitted or false = each contact runs this workflow at most once, ever.',
+                    }),
+                  delay: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Minimum time before a contact can enter again, one ISO 8601 unit such as P1D',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional. Whether a contact can enter the automation again: `{"allowed": true, "delay": "P1D"}`. Omitted = each contact runs this workflow at most once, ever. Set allowed:true (optionally delay) for recurring intents like every order/visit/week/year. `delay` is one ISO 8601 unit (P1M, P2W, P3D, PT5H, PT30M, at most 12 months), the minimum time before the same contact can enter again. Send `delay` only with `allowed: true`; it is refused otherwise. Without `allowed: true`, validate and create return a `reentry_recommended` warning for each order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger.\n',
+                  required: [],
+                }),
+              triggers: z
+                .array(
+                  z
+                    .strictObject({
+                      type: z
+                        .enum([
+                          'added_to_lists',
+                          'order_created',
+                          'cart_updated',
+                          'custom_event',
+                          'contact_match_one_segment',
+                          'anniversary',
+                          'page_visited',
+                          'removed_from_lists',
+                          'manual_trigger',
+                        ])
+                        .openapi({
+                          description: 'Trigger type, as listed by `GET /automation/catalog`',
+                        }),
+                      lists: z
+                        .array(
+                          z
+                            .object({
+                              id: z.int().min(1).openapi({ description: 'List ID' }),
+                              name: z
+                                .string()
+                                .openapi({
+                                  description:
+                                    "List name. When it differs from the account's name, the account's name is stored and a list_name_replaced warning is returned.",
+                                }),
+                            })
+                            .openapi({ required: ['id', 'name'] }),
+                        )
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'added_to_lists and removed_from_lists only. Lists that start the automation when a contact is added to one of them (added_to_lists) or removed from one of them (removed_from_lists), each `{"id", "name"}` from `GET /contacts/lists`.',
+                        }),
+                      event_name: z
+                        .string()
+                        .max(100)
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'custom_event only. Name of the custom event, at most 100 characters; one of `event_names` from `GET /automation/catalog`.',
+                        }),
+                      segment: z
+                        .object({
+                          id: z.int().min(1).openapi({ description: 'Segment ID' }),
+                          name: z.string().openapi({ description: 'Segment name' }),
+                        })
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'contact_match_one_segment only. The segment, `{"id", "name"}` from `GET /contacts/segments`.',
+                          required: ['id', 'name'],
+                        }),
+                      schedule: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'contact_match_one_segment and anniversary. When the trigger runs. `time` (24-hour H:MM or HH:MM, for example 9:00, 09:00 or 14:30) and `timezone` (IANA, for example Europe/Paris) are required. contact_match_one_segment also takes `interval` (daily, weekly, monthly, yearly; daily when omitted) and only the fields that interval uses: daily `weekdays_only`; weekly `day_of_week` (required, ISO 1=Monday ... 7=Sunday); monthly `repeat_on` (required: first_day_of_month, last_day_of_month, specific_date_of_month or specific_day_of_week); yearly `month` (required, 1 to 12) and `repeat_on`. With repeat_on specific_date_of_month, `date_of_month` (1 to 31) is required; with specific_day_of_week, `week_of_month` (first, second, third, fourth, last) and `day_of_week` are; first_day_of_month and last_day_of_month take neither. A field the interval does not use is refused with invalid_value, an explicit 0 included, and in a yearly schedule date_of_month must exist in month (at most 29 in February, 30 in April, June, September and November). Errors point at the field, for example triggers[0].schedule.day_of_week. anniversary takes only time and timezone.',
+                        }),
+                      attribute: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            "anniversary only. Name of a date attribute, from `GET /contacts/attributes`; send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them.",
+                        }),
+                      when: z
+                        .enum(['same_day', 'before_the_date', 'after_the_date'])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'anniversary only. On the date, or before or after it by `offset`. Only the day and month are compared, so the trigger matches every year; a yearly send needs `reentry` allowed.',
+                        }),
+                      offset: z
+                        .object({
+                          duration: z
+                            .int()
+                            .min(1)
+                            .openapi({ description: 'How many units before or after the date' }),
+                          unit: z
+                            .enum(['day', 'week', 'month'])
+                            .openapi({ description: 'Unit of duration' }),
+                        })
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'anniversary only. Required with before_the_date and after_the_date, not used with same_day.',
+                          required: ['duration', 'unit'],
+                        }),
+                    })
+                    .openapi({ required: ['type'] }),
+                )
+                .min(1)
+                .max(3)
+                .openapi({
+                  description:
+                    'What starts the automation: 1 to 3 trigger objects, each type at most once. Each object has `type` plus the fields of that type, at the top level of the object; a field the type does not use is refused. Get the fields with `GET /automation/catalog/{type}/schema`. Types and their fields: `added_to_lists` and `removed_from_lists` (`lists`: [`{"id", "name"}`] from `GET /contacts/lists`; removed_from_lists starts when a contact is removed from one of the lists, not when it is moved from one list to another); `order_created`, `cart_updated`, `page_visited` (no field); `manual_trigger` (no field: it starts only for the contacts someone adds by hand in the Brevo app once the automation is active; this API cannot add them); `custom_event` (`event_name`, one of the `event_names` that `GET /automation/catalog` lists for custom_event); `contact_match_one_segment` (`segment`: `{"id", "name"}` from `GET /contacts/segments`, `schedule`: `{"time": "9:00" (24-hour H:MM or HH:MM), "timezone": "Europe/Paris", "interval": "daily|weekly|monthly|yearly", "day_of_week": 1=Monday ... 7=Sunday (ISO), ...}`; it runs on every scheduled date, but without `reentry` allowed a contact goes through it only once); `anniversary` (`attribute`: a date attribute from `GET /contacts/attributes`, `when`: same_day|before_the_date|after_the_date, `offset`: `{"duration", "unit": day|week|month}` for before or after, `schedule`: `{"time", "timezone"}`; it compares day and month only, so it matches every year, and a yearly send, such as a birthday email, needs `reentry` allowed).\n',
+                }),
+              steps: z
+                .array(
+                  z
+                    .strictObject({
+                      id: z
+                        .string()
+                        .regex(/^[A-Za-z0-9_-]{1,32}$/)
+                        .openapi({
+                          description:
+                            'Your label for this step, unique in the request. 1 to 32 letters, digits, _ or -. Not stored; Brevo assigns the real step IDs.',
+                          example: 'mail',
+                        }),
+                      type: z
+                        .enum([
+                          'send_email',
+                          'time_delay',
+                          'add_to_list',
+                          'remove_from_list',
+                          'update_contact_attribute',
+                          'call_webhook',
+                          'send_sms',
+                          'delete_contact',
+                          'blocklist_contact',
+                          'start_another_workflow',
+                          'go_to_step',
+                          'percentage_split',
+                        ])
+                        .openapi({
+                          description: 'Step type, as listed by `GET /automation/catalog`',
+                        }),
+                      next: z
+                        .string()
+                        .nullable()
+                        .openapi({
+                          description:
+                            'The id of the step that runs after this one, or null for the last step. Always send it.',
+                        }),
+                      send_email: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'send_email steps only: `{"template_id": <ID of an email template>}`, plus optional "tags" (a non-empty array of unique, non-empty strings), "frequency_cap" (true applies the account\'s email frequency cap), "send_window" (`{"timezone", "days": [{"day", "from", "to"}]}` or `{"timezone", "exact_date_time"}`) and "cc" and "bcc" (`{"contact_attribute": <exact name of a text attribute that holds an email address>}`; a unique case-insensitive match is rewritten to the account\'s name, names that differ only in case are refused with invalid_value). The template is copied for this automation.',
+                        }),
+                      time_delay: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'time_delay steps only: `{"duration": "P2D"}`. ISO 8601 duration in months, weeks, days, hours and minutes; at least 1 minute, at most 999 minutes, hours or days and 60 months.',
+                        }),
+                      add_to_list: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'add_to_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.',
+                        }),
+                      remove_from_list: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'remove_from_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.',
+                        }),
+                      update_contact_attribute: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'update_contact_attribute steps only: `{"attribute", "action": "set" or "clear", "type": "text", "boolean", "category", "date", "number" or "multiple_choice"}`. "attribute" is the exact name from `GET /contacts/attributes`: an exact match wins, a unique case-insensitive match is rewritten to the account\'s name, and names that differ only in case are refused with invalid_value listing them. An attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available; Brevo default attributes such as OPT_IN or DOUBLE_OPT-IN, and user attributes starting with "_", are accepted. With set: "value" (a string for text, true or false for boolean; for category both "index", the integer option value from the attribute\'s enumeration in `GET /contacts/attributes`, which is what is written to the contact, and "value", that option\'s label, shown in the editor (if they name different options, the contact gets the index\'s option); for date with "date_mode": "custom" a date YYYY-MM-DD such as 2026-12-25, any other format is refused); "date_mode": "dynamic" writes the date the step runs and takes no value. For number, set needs "operation": "replace", "add" or "subtract" and a JSON number "value" (not negative with add or subtract); "operation" is refused on other types. For multiple_choice, set takes a non-empty array of option labels from the attribute\'s multiCategoryOptions. clear takes no value.',
+                        }),
+                      call_webhook: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'call_webhook steps only: `{"url" (public http or https URL, at most 2048 characters, no credentials in it; localhost, private IP and cluster-internal hosts are refused), "include_contact_attributes": bool, "include_event_data": bool (sends the triggering event; when not every trigger is an event (order_created, cart_updated, custom_event, page_visited) it is accepted with an event_data_unavailable warning, and contacts that did not start from an event send no event data), "auth": {"type": "none", "basic" (username, password) or "token" (token)}, "headers": [{"key", "value"}] (at most 20; keys unique, compared ignoring case; no Authorization header with auth basic or token, which sets it)}`. Errors point at the field: auth.type, auth.username, auth.password, auth.token or headers[i].key. auth and headers are refused (not_available) when `GET /automation/catalog` lists them in call_webhook\'s `unavailable_fields`: webhook authentication is not enabled for this account. They are never returned by `GET /automation/workflows/{workflowId}`.',
+                        }),
+                      send_sms: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'send_sms steps only: `{"sender", "content", "sms_type": "transactional" or "marketing", "unicode": bool}`, or "template_id" (an SMS template from `GET /transactionalSMS/templates`, copied for the automation) instead of "content". Optional "send_window", as for send_email. Optional US compliance, text SMS only: "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions" (the last two are used only with manage_us_compliance true). Warnings: unicode_needed when content has characters outside the GSM 7-bit alphabet and unicode is not true; us_compliance_off when organisation_prefix or unsubscribe_instructions are sent without manage_us_compliance true (they are not stored); event_data_unavailable when content uses event variables (`{{ params.* }}`) while not every trigger is an event and no event_data is set (they stay empty).',
+                        }),
+                      delete_contact: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'delete_contact steps only: `{}` (no fields). Deletes the contact and its data from the account, which cannot be undone. It must be the last step (next null).',
+                        }),
+                      blocklist_contact: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'blocklist_contact steps only: `{"scope": "transactional", "marketing" or "both", "senders": [sender email addresses]}`. transactional blocks transactional emails from the senders listed, marketing every marketing email, both both of them. senders is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account.',
+                        }),
+                      start_another_workflow: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'start_another_workflow steps only: `{"workflow_id": <ID of another automation of the account>, "step_id": <optional step ID of that automation>}`. The contact moves into that automation, at its first step or at `step_id`. The target must be active when contacts reach the step, otherwise they skip it.',
+                        }),
+                      go_to_step: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'go_to_step steps only: `{"step": <id or label of another step of this automation>}`. Jumps back to that step; it ends its path, so its own `next` is null. A contact goes through the same go_to_step at most 5 times.',
+                        }),
+                      percentage_split: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'percentage_split steps only: `{"variants": [{"percentage": <above 0, at most one decimal>, "next": <first step of the path, or null>}]}`. Divides contacts at random between 2 or more paths whose percentages sum to 100; its own `next` is null. 2 variants on any plan, up to 10 on Enterprise and Pro plans.',
+                        }),
+                    })
+                    .openapi({ required: ['id', 'type', 'next'] }),
+                )
+                .min(1)
+                .max(50)
+                .openapi({
+                  description:
+                    'What the automation does, 1 to 50 step objects, one after the other, divided into paths by a percentage_split: `{"id": "<your label>", "type": "<step type>", "<step type>": {<fields>}, "next": "<label of the next step>" or null}`. `id` is your own label (letters, digits, _ or -, unique), `next` is required: another step\'s id, or null for the last step of a path. A step follows at most one other step, so paths never join again; every path ends with a step whose next is null; the only paths are the variants of a percentage_split and the only loop is a go_to_step. At least one step must not be a time_delay, and the last step cannot be a time_delay. A delete_contact step must be the last step (next null). The fields of each type go in the object named after the type; get them with `GET /automation/catalog/{type}/schema`. Types and their object: `send_email` `{"template_id", optional "tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` (an email template from `GET /smtp/templates`, or one made with `POST /smtp/templates` with the `senderId` of an active sender from `GET /senders`, which the automation sends from; it is copied for the automation; "tags": a non-empty array of unique, non-empty strings; "frequency_cap": true applies the account\'s email frequency cap to this email; "cc" and "bcc": `{"contact_attribute"}`, the exact name of a text attribute from `GET /contacts/attributes` that holds an email address, matched as for update_contact_attribute, fixed addresses are not supported; "send_window": see below); `time_delay` `{"duration": ISO 8601 such as P2D, PT2H30M, P1M, P2W}`; `add_to_list` and `remove_from_list` `{"lists": [{"id", "name"}]}` from `GET /contacts/lists`; `update_contact_attribute` `{"attribute", "action": set|clear, "type": text|boolean|category|date|number|multiple_choice, "value", "index", "date_mode": custom|dynamic, "operation": replace|add|subtract}` from `GET /contacts/attributes` (send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account\'s name, and names that differ only in case are refused with invalid_value listing them; an attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available, while Brevo default attributes such as OPT_IN, DOUBLE_OPT-IN or JOB_TITLE, and user attributes whose name starts with "_", are accepted, as in the editor; a category needs both "index", the option\'s `value` in the attribute\'s enumeration, which is what is written to the contact, and "value", that option\'s label, shown in the editor; they must name the same option, otherwise the step is refused with invalid_value; a custom date is YYYY-MM-DD, other formats are refused; a number attribute (the float type of `GET /contacts/attributes`) needs "operation" with set, and "operation" is refused on any other type: replace writes "value", a JSON number, and add or subtract change the contact\'s current value by it (not negative); a multiple_choice "value" is a non-empty array of option labels from the attribute\'s `multiCategoryOptions`; clear works for both and takes no value); `call_webhook` `{"url", "include_contact_attributes", "include_event_data", "auth", "headers"}` (include_event_data when not every trigger is an event is accepted with an event_data_unavailable warning; send `auth` or `headers` only when call_webhook in `GET /automation/catalog` has no `unavailable_fields` listing them: they are refused with `not_available` when webhook authentication is not enabled for the account); `send_sms` `{"sender", "content" or "template_id", "sms_type": transactional|marketing, optional "unicode", "send_window", "event_data", "link_tracking" (true shortens and tracks the links of the SMS, as the editor\'s link shortener does), and for a text SMS "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions"}` ("template_id": an SMS template from `GET /transactionalSMS/templates`, copied for the automation, instead of "content"; it is not allowed with content or the US compliance fields, and it is refused with `not_available` when send_sms in `GET /automation/catalog` lists it in `unavailable_fields`; warnings: unicode_needed, us_compliance_off and event_data_unavailable, see the send_sms object); `delete_contact` `{}` (deletes the contact and its data, which cannot be undone; it must be the last step); `blocklist_contact` `{"scope": transactional|marketing|both, "senders": [sender email addresses]}` ("senders" is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account). `start_another_workflow` `{"workflow_id", optional "step_id"}` (moves the contact into another automation of the account, from `GET /automation/workflows`, at its first step or at "step_id", a step id of that automation as `GET /automation/workflows/{workflowId}` returns it; never this automation itself, use go_to_step for that; the target must be active when contacts reach the step, otherwise they skip it: an inactive target gives the warning destination_inactive, and an unknown one is refused with workflow_not_found or workflow_step_not_found); `go_to_step` `{"step"}` (jumps back to another step of this automation, by its id or label, not to itself or to another go_to_step; it ends its path, so its own next is null; the engine sends a contact through the same go_to_step at most 5 times; a loop with no time_delay in it gives the warning loop_without_delay); `percentage_split` `{"variants": [{"percentage", "next"}]}` (divides contacts at random between 2 or more paths: each variant has a percentage, above 0 with at most one decimal, all of them summing to 100, and "next", the id of the first step of its path or null to end that path at the split; the split\'s own next is null; 2 variants on any plan and up to 10 on Enterprise and Pro plans, more is refused with restricted_by_plan). "send_window" (send_email and send_sms) is `{"timezone": IANA such as Europe/Paris, required, and exactly one of "days": [{"day": monday ... sunday, "from": "HH:MM", "to": "HH:MM"}] (each day at most once, two-digit 24-hour times from 00:00 to 23:59, from before to; outside them the message waits for the next allowed time) or "exact_date_time": RFC 3339 such as 2026-12-24T09:00:00+01:00, in the future and at most 2 years ahead}`; without it the message is sent as soon as the contact reaches the step. "event_data" (send_email and send_sms, optional) is `{"mode": "event_triggered_automation"}` (the event that started the run) or `{"mode": "latest_event_instance", "source", "event_name"}` (the contact\'s latest event of that kind, whatever started the run; source and event_name are required and must be an event the account has, as in `GET /automation/catalog`); it is what the `{{ params.* }}` variables of the message read. Without it, a step of a workflow whose triggers are all events uses the triggering event (reading the workflow back shows it as event_triggered_automation), and other workflows get no event data. event_triggered_automation with no event trigger is accepted with the warning event_data_unavailable (the variables stay empty).\n',
+                }),
+            })
+            .openapi({ required: ['name', 'triggers', 'steps'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Draft created',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description:
+                    'ID of the new automation. The draft is listed in Brevo under Automations.',
+                }),
+              status: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Status of the new automation. Always a draft (inactive) until it is activated.',
+                }),
+              warnings: z
+                .array(
+                  z
+                    .object({
+                      path: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Where the problem is, for example steps[1].send_email.template_id or triggers[0]',
+                        }),
+                      code: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'template_inactive, template_no_sender, reentry_recommended, event_data_unavailable, list_name_replaced, segment_name_replaced, unicode_needed or us_compliance_off',
+                        }),
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ description: 'What the warning means and how to resolve it' }),
+                      template_id: z
+                        .int()
+                        .exactOptional()
+                        .openapi({
+                          description: 'The template concerned (template warnings only)',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Problems that do not block the draft but should be resolved before activating it, the same as validate returns, for example an email template that is inactive or has no sender, a recurring trigger without re-entry, or a list name replaced by the account's.",
+                }),
+              definition: AutomationWorkflowDefinitionSchema.exactOptional().openapi({
+                description:
+                  'The new workflow, as `GET /automation/workflows/{workflowId}` returns it, with `editor_url`',
+              }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: {
+      description:
+        'The workflow is not valid. Nothing was created. Fix every item of `errors` and send the request again.',
+      content: {
+        'application/json': {
+          schema: ErrorModelSchema.and(
+            z
+              .object({
+                errors: z
+                  .array(
+                    z
+                      .object({
+                        path: z.string().exactOptional(),
+                        code: z.string().exactOptional(),
+                        message: z.string().exactOptional(),
+                      })
+                      .openapi({ required: [] }),
+                  )
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Every problem found, each with the JSON `path` in the request (for example steps[2].time_delay.duration), a `code` and a `message`. Nothing was created.',
+                  }),
+              })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to create automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    424: {
+      description:
+        'An email template could not be copied for the automation (code `failed_dependency`). Nothing was created.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    503: {
+      description: 'A lookup or a write was unavailable. Nothing was created. Try again later.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const postAutomationWorkflowsValidateRoute = createRoute({
+  method: 'post',
+  path: '/automation/workflows/validate',
+  tags: ['Automation'],
+  summary: 'Validate an automation workflow',
+  description:
+    'Checks a whole automation workflow, the same body as `POST /automation/workflows`, against your account, without creating or changing anything. A 200 does not mean the workflow is valid: read `valid`. Unknown fields and values of the wrong JSON type are reported there too, as `unknown_field` and `invalid_value` errors.\n\nThe response lists every problem with its JSON path and a `code`: a wrong or missing field, an unknown template, list, segment, attribute or custom event (`template_not_found`, `list_not_found`, `segment_not_found`, `attribute_not_found`, `event_not_found`), a type your plan does not include (`restricted_by_plan`), a field not enabled for your account (`not_available`), steps that do not form valid paths (`invalid_graph`), or a `start_another_workflow` target that does not exist (`workflow_not_found`, `workflow_step_not_found`). It also lists warnings that do not block, each with a `message`, for example `reentry_recommended` (a recurring trigger without `reentry` allowed runs each contact through the workflow at most once), `destination_inactive` (a `start_another_workflow` target that is not active), `loop_without_delay` (a `go_to_step` loop with no `time_delay`), `list_name_replaced`, `segment_name_replaced`, `unicode_needed`, `us_compliance_off` and `event_data_unavailable`.\n\nWith `workflow_id`, the body is checked as an edit of that workflow, exactly as `PUT /automation/workflows/{workflowId}` would apply it: send `version` and the integer IDs of the triggers and steps the edit keeps. A label written as a whole number, such as "3", is not a label: it is the id 3, so it names the existing trigger or step 3 (refused with `unknown_trigger_id` or `unknown_step_id` when there is none). Give new triggers and steps labels that contain a letter. The response then adds `changes`, `impact` (contacts waiting on steps the edit removes) and `current_version`, and a refusal of the edit (`version_conflict`, `unsupported_workflow`, `contacts_would_exit`) is returned as an error of a `valid: false` response. Without `workflow_id`, `version` and `confirm_contact_exit` are refused.\n',
+  operationId: 'validateWorkflow',
+  request: {
+    query: z.object({
+      workflow_id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(1n))
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Optional. The ID of an existing automation. The body is then checked as an edit of it, exactly as `PUT /automation/workflows/{workflowId}` would apply it (send `version` and the integer ids of the nodes it keeps), and the answer adds `changes` and `impact`. Nothing is written.',
+            in: 'query',
+            name: 'workflow_id',
+            required: false,
+            schema: { format: 'int64', minimum: 1, type: 'integer' },
+          },
+        }),
+    }),
+    body: {
+      description:
+        'The whole automation, the same body as `POST /automation/workflows`. Unknown fields and values of the wrong JSON type are not refused with a 400: they are reported as `unknown_field` and `invalid_value` errors of a 200 with `valid: false`.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              name: z
+                .string()
+                .max(255)
+                .openapi({
+                  description: 'Name of the automation, as shown in Brevo. 1 to 255 characters.',
+                  example: 'Welcome series',
+                }),
+              description: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Optional internal description of the automation',
+                  example: 'Welcomes new newsletter subscribers',
+                }),
+              reentry: z
+                .object({
+                  allowed: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Contacts can enter the automation again. Omitted or false = each contact runs this workflow at most once, ever.',
+                    }),
+                  delay: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Minimum time before a contact can enter again, one ISO 8601 unit such as P1D',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional. Whether a contact can enter the automation again: `{"allowed": true, "delay": "P1D"}`. Omitted = each contact runs this workflow at most once, ever. Set allowed:true (optionally delay) for recurring intents like every order/visit/week/year. `delay` is one ISO 8601 unit (P1M, P2W, P3D, PT5H, PT30M, at most 12 months), the minimum time before the same contact can enter again. Send `delay` only with `allowed: true`; it is refused otherwise. Without `allowed: true`, validate and create return a `reentry_recommended` warning for each order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger.\n',
+                  required: [],
+                }),
+              triggers: z
+                .array(
+                  z
+                    .strictObject({
+                      id: z
+                        .union([z.int(), z.string()])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Only with `workflow_id` (a dry run of an edit). The integer id of an existing trigger, as `GET /automation/workflows/{workflowId}` returns it, keeps that trigger. Without an id, or with a text label, the trigger is new. With `workflow_id`, a label written as a whole number, such as "3", is the id 3: it names the existing trigger 3, or is refused with `unknown_trigger_id`.',
+                          example: 1,
+                        }),
+                      type: z
+                        .enum([
+                          'added_to_lists',
+                          'order_created',
+                          'cart_updated',
+                          'custom_event',
+                          'contact_match_one_segment',
+                          'anniversary',
+                          'page_visited',
+                          'removed_from_lists',
+                          'manual_trigger',
+                        ])
+                        .openapi({
+                          description: 'Trigger type, as listed by `GET /automation/catalog`',
+                        }),
+                      lists: z
+                        .array(
+                          z
+                            .object({
+                              id: z.int().min(1).openapi({ description: 'List ID' }),
+                              name: z
+                                .string()
+                                .openapi({
+                                  description:
+                                    "List name. When it differs from the account's name, the account's name is stored and a list_name_replaced warning is returned.",
+                                }),
+                            })
+                            .openapi({ required: ['id', 'name'] }),
+                        )
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'added_to_lists and removed_from_lists only. Lists that start the automation when a contact is added to one of them (added_to_lists) or removed from one of them (removed_from_lists), each `{"id", "name"}` from `GET /contacts/lists`.',
+                        }),
+                      event_name: z
+                        .string()
+                        .max(100)
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'custom_event only. Name of the custom event, at most 100 characters; one of `event_names` from `GET /automation/catalog`.',
+                        }),
+                      segment: z
+                        .object({
+                          id: z.int().min(1).openapi({ description: 'Segment ID' }),
+                          name: z.string().openapi({ description: 'Segment name' }),
+                        })
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'contact_match_one_segment only. The segment, `{"id", "name"}` from `GET /contacts/segments`.',
+                          required: ['id', 'name'],
+                        }),
+                      schedule: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'contact_match_one_segment and anniversary. When the trigger runs. `time` (24-hour H:MM or HH:MM, for example 9:00, 09:00 or 14:30) and `timezone` (IANA, for example Europe/Paris) are required. contact_match_one_segment also takes `interval` (daily, weekly, monthly, yearly; daily when omitted) and only the fields that interval uses: daily `weekdays_only`; weekly `day_of_week` (required, ISO 1=Monday ... 7=Sunday); monthly `repeat_on` (required: first_day_of_month, last_day_of_month, specific_date_of_month or specific_day_of_week); yearly `month` (required, 1 to 12) and `repeat_on`. With repeat_on specific_date_of_month, `date_of_month` (1 to 31) is required; with specific_day_of_week, `week_of_month` (first, second, third, fourth, last) and `day_of_week` are; first_day_of_month and last_day_of_month take neither. A field the interval does not use is refused with invalid_value, an explicit 0 included, and in a yearly schedule date_of_month must exist in month (at most 29 in February, 30 in April, June, September and November). Errors point at the field, for example triggers[0].schedule.day_of_week. anniversary takes only time and timezone.',
+                        }),
+                      attribute: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            "anniversary only. Name of a date attribute, from `GET /contacts/attributes`; send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them.",
+                        }),
+                      when: z
+                        .enum(['same_day', 'before_the_date', 'after_the_date'])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'anniversary only. On the date, or before or after it by `offset`. Only the day and month are compared, so the trigger matches every year; a yearly send needs `reentry` allowed.',
+                        }),
+                      offset: z
+                        .object({
+                          duration: z
+                            .int()
+                            .min(1)
+                            .openapi({ description: 'How many units before or after the date' }),
+                          unit: z
+                            .enum(['day', 'week', 'month'])
+                            .openapi({ description: 'Unit of duration' }),
+                        })
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'anniversary only. Required with before_the_date and after_the_date, not used with same_day.',
+                          required: ['duration', 'unit'],
+                        }),
+                    })
+                    .openapi({ required: ['type'] }),
+                )
+                .min(1)
+                .max(3)
+                .openapi({
+                  description:
+                    'What starts the automation: 1 to 3 trigger objects, each type at most once. Each object has `type` plus the fields of that type, at the top level of the object; a field the type does not use is refused. Get the fields with `GET /automation/catalog/{type}/schema`. Types and their fields: `added_to_lists` and `removed_from_lists` (`lists`: [`{"id", "name"}`] from `GET /contacts/lists`; removed_from_lists starts when a contact is removed from one of the lists, not when it is moved from one list to another); `order_created`, `cart_updated`, `page_visited` (no field); `manual_trigger` (no field: it starts only for the contacts someone adds by hand in the Brevo app once the automation is active; this API cannot add them); `custom_event` (`event_name`, one of the `event_names` that `GET /automation/catalog` lists for custom_event); `contact_match_one_segment` (`segment`: `{"id", "name"}` from `GET /contacts/segments`, `schedule`: `{"time": "9:00" (24-hour H:MM or HH:MM), "timezone": "Europe/Paris", "interval": "daily|weekly|monthly|yearly", "day_of_week": 1=Monday ... 7=Sunday (ISO), ...}`; it runs on every scheduled date, but without `reentry` allowed a contact goes through it only once); `anniversary` (`attribute`: a date attribute from `GET /contacts/attributes`, `when`: same_day|before_the_date|after_the_date, `offset`: `{"duration", "unit": day|week|month}` for before or after, `schedule`: `{"time", "timezone"}`; it compares day and month only, so it matches every year, and a yearly send, such as a birthday email, needs `reentry` allowed).\n',
+                }),
+              steps: z
+                .array(
+                  z
+                    .strictObject({
+                      id: z
+                        .union([z.int(), z.string()])
+                        .openapi({
+                          description:
+                            'Your label for this step, unique in the request. 1 to 32 letters, digits, _ or -. Not stored; Brevo assigns the real step IDs. With `workflow_id` (a dry run of an edit), the integer id of an existing step, as `GET /automation/workflows/{workflowId}` returns it, keeps that step; a text label adds a new step. With `workflow_id`, a label written as a whole number, such as "3", is not a label: it is the id 3, which names the existing step 3 of `workflow_id`, or is refused with `unknown_step_id` when the workflow has no step 3.',
+                          example: 'mail',
+                        }),
+                      type: z
+                        .enum([
+                          'send_email',
+                          'time_delay',
+                          'add_to_list',
+                          'remove_from_list',
+                          'update_contact_attribute',
+                          'call_webhook',
+                          'send_sms',
+                          'delete_contact',
+                          'blocklist_contact',
+                          'start_another_workflow',
+                          'go_to_step',
+                          'percentage_split',
+                        ])
+                        .openapi({
+                          description: 'Step type, as listed by `GET /automation/catalog`',
+                        }),
+                      next: z
+                        .union([z.int().nullable(), z.string().nullable()])
+                        .openapi({
+                          description:
+                            'The id or label of the step that runs after this one, or null for the last step. Always send it. With `workflow_id`, an integer refers to an existing step.',
+                        }),
+                      send_email: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'send_email steps only: `{"template_id": <ID of an email template>}`, plus optional "tags" (a non-empty array of unique, non-empty strings), "frequency_cap" (true applies the account\'s email frequency cap), "send_window" (`{"timezone", "days": [{"day", "from", "to"}]}` or `{"timezone", "exact_date_time"}`) and "cc" and "bcc" (`{"contact_attribute": <exact name of a text attribute that holds an email address>}`; a unique case-insensitive match is rewritten to the account\'s name, names that differ only in case are refused with invalid_value). The template is copied for this automation.',
+                        }),
+                      time_delay: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'time_delay steps only: `{"duration": "P2D"}`. ISO 8601 duration in months, weeks, days, hours and minutes; at least 1 minute, at most 999 minutes, hours or days and 60 months.',
+                        }),
+                      add_to_list: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'add_to_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.',
+                        }),
+                      remove_from_list: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'remove_from_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.',
+                        }),
+                      update_contact_attribute: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'update_contact_attribute steps only: `{"attribute", "action": "set" or "clear", "type": "text", "boolean", "category", "date", "number" or "multiple_choice"}`. "attribute" is the exact name from `GET /contacts/attributes`: an exact match wins, a unique case-insensitive match is rewritten to the account\'s name, and names that differ only in case are refused with invalid_value listing them. An attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available; Brevo default attributes such as OPT_IN or DOUBLE_OPT-IN, and user attributes starting with "_", are accepted. With set: "value" (a string for text, true or false for boolean; for category both "index", the integer option value from the attribute\'s enumeration in `GET /contacts/attributes`, which is what is written to the contact, and "value", that option\'s label, shown in the editor (if they name different options, the contact gets the index\'s option); for date with "date_mode": "custom" a date YYYY-MM-DD such as 2026-12-25, any other format is refused); "date_mode": "dynamic" writes the date the step runs and takes no value. For number, set needs "operation": "replace", "add" or "subtract" and a JSON number "value" (not negative with add or subtract); "operation" is refused on other types. For multiple_choice, set takes a non-empty array of option labels from the attribute\'s multiCategoryOptions. clear takes no value.',
+                        }),
+                      call_webhook: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'call_webhook steps only: `{"url" (public http or https URL, at most 2048 characters, no credentials in it; localhost, private IP and cluster-internal hosts are refused), "include_contact_attributes": bool, "include_event_data": bool (sends the triggering event; when not every trigger is an event (order_created, cart_updated, custom_event, page_visited) it is accepted with an event_data_unavailable warning, and contacts that did not start from an event send no event data), "auth": {"type": "none", "basic" (username, password) or "token" (token)}, "headers": [{"key", "value"}] (at most 20; keys unique, compared ignoring case; no Authorization header with auth basic or token, which sets it)}`. Errors point at the field: auth.type, auth.username, auth.password, auth.token or headers[i].key. auth and headers are refused (not_available) when `GET /automation/catalog` lists them in call_webhook\'s `unavailable_fields`: webhook authentication is not enabled for this account. They are never returned by `GET /automation/workflows/{workflowId}`.',
+                        }),
+                      send_sms: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'send_sms steps only: `{"sender", "content", "sms_type": "transactional" or "marketing", "unicode": bool}`, or "template_id" (an SMS template from `GET /transactionalSMS/templates`, copied for the automation) instead of "content". Optional "send_window", as for send_email. Optional US compliance, text SMS only: "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions" (the last two are used only with manage_us_compliance true). Warnings: unicode_needed when content has characters outside the GSM 7-bit alphabet and unicode is not true; us_compliance_off when organisation_prefix or unsubscribe_instructions are sent without manage_us_compliance true (they are not stored); event_data_unavailable when content uses event variables (`{{ params.* }}`) while not every trigger is an event and no event_data is set (they stay empty).',
+                        }),
+                      delete_contact: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'delete_contact steps only: `{}` (no fields). Deletes the contact and its data from the account, which cannot be undone. It must be the last step (next null).',
+                        }),
+                      blocklist_contact: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'blocklist_contact steps only: `{"scope": "transactional", "marketing" or "both", "senders": [sender email addresses]}`. transactional blocks transactional emails from the senders listed, marketing every marketing email, both both of them. senders is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account.',
+                        }),
+                      start_another_workflow: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'start_another_workflow steps only: `{"workflow_id": <ID of another automation of the account>, "step_id": <optional step ID of that automation>}`. The contact moves into that automation, at its first step or at `step_id`. The target must be active when contacts reach the step, otherwise they skip it.',
+                        }),
+                      go_to_step: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'go_to_step steps only: `{"step": <id or label of another step of this automation>}`. Jumps back to that step; it ends its path, so its own `next` is null. A contact goes through the same go_to_step at most 5 times.',
+                        }),
+                      percentage_split: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'percentage_split steps only: `{"variants": [{"percentage": <above 0, at most one decimal>, "next": <first step of the path, or null>}]}`. Divides contacts at random between 2 or more paths whose percentages sum to 100; its own `next` is null. 2 variants on any plan, up to 10 on Enterprise and Pro plans.',
+                        }),
+                    })
+                    .openapi({ required: ['id', 'type', 'next'] }),
+                )
+                .min(1)
+                .max(50)
+                .openapi({
+                  description:
+                    'What the automation does, 1 to 50 step objects, one after the other, divided into paths by a percentage_split: `{"id": "<your label>", "type": "<step type>", "<step type>": {<fields>}, "next": "<label of the next step>" or null}`. `id` is your own label (letters, digits, _ or -, unique), `next` is required: another step\'s id, or null for the last step of a path. A step follows at most one other step, so paths never join again; every path ends with a step whose next is null; the only paths are the variants of a percentage_split and the only loop is a go_to_step. At least one step must not be a time_delay, and the last step cannot be a time_delay. A delete_contact step must be the last step (next null). The fields of each type go in the object named after the type; get them with `GET /automation/catalog/{type}/schema`. Types and their object: `send_email` `{"template_id", optional "tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` (an email template from `GET /smtp/templates`, or one made with `POST /smtp/templates` with the `senderId` of an active sender from `GET /senders`, which the automation sends from; it is copied for the automation; "tags": a non-empty array of unique, non-empty strings; "frequency_cap": true applies the account\'s email frequency cap to this email; "cc" and "bcc": `{"contact_attribute"}`, the exact name of a text attribute from `GET /contacts/attributes` that holds an email address, matched as for update_contact_attribute, fixed addresses are not supported; "send_window": see below); `time_delay` `{"duration": ISO 8601 such as P2D, PT2H30M, P1M, P2W}`; `add_to_list` and `remove_from_list` `{"lists": [{"id", "name"}]}` from `GET /contacts/lists`; `update_contact_attribute` `{"attribute", "action": set|clear, "type": text|boolean|category|date|number|multiple_choice, "value", "index", "date_mode": custom|dynamic, "operation": replace|add|subtract}` from `GET /contacts/attributes` (send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account\'s name, and names that differ only in case are refused with invalid_value listing them; an attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available, while Brevo default attributes such as OPT_IN, DOUBLE_OPT-IN or JOB_TITLE, and user attributes whose name starts with "_", are accepted, as in the editor; a category needs both "index", the option\'s `value` in the attribute\'s enumeration, which is what is written to the contact, and "value", that option\'s label, shown in the editor; they must name the same option, otherwise the step is refused with invalid_value; a custom date is YYYY-MM-DD, other formats are refused; a number attribute (the float type of `GET /contacts/attributes`) needs "operation" with set, and "operation" is refused on any other type: replace writes "value", a JSON number, and add or subtract change the contact\'s current value by it (not negative); a multiple_choice "value" is a non-empty array of option labels from the attribute\'s `multiCategoryOptions`; clear works for both and takes no value); `call_webhook` `{"url", "include_contact_attributes", "include_event_data", "auth", "headers"}` (include_event_data when not every trigger is an event is accepted with an event_data_unavailable warning; send `auth` or `headers` only when call_webhook in `GET /automation/catalog` has no `unavailable_fields` listing them: they are refused with `not_available` when webhook authentication is not enabled for the account); `send_sms` `{"sender", "content" or "template_id", "sms_type": transactional|marketing, optional "unicode", "send_window", "event_data", "link_tracking" (true shortens and tracks the links of the SMS, as the editor\'s link shortener does), and for a text SMS "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions"}` ("template_id": an SMS template from `GET /transactionalSMS/templates`, copied for the automation, instead of "content"; it is not allowed with content or the US compliance fields, and it is refused with `not_available` when send_sms in `GET /automation/catalog` lists it in `unavailable_fields`; warnings: unicode_needed, us_compliance_off and event_data_unavailable, see the send_sms object); `delete_contact` `{}` (deletes the contact and its data, which cannot be undone; it must be the last step); `blocklist_contact` `{"scope": transactional|marketing|both, "senders": [sender email addresses]}` ("senders" is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account). `start_another_workflow` `{"workflow_id", optional "step_id"}` (moves the contact into another automation of the account, from `GET /automation/workflows`, at its first step or at "step_id", a step id of that automation as `GET /automation/workflows/{workflowId}` returns it; never this automation itself, use go_to_step for that; the target must be active when contacts reach the step, otherwise they skip it: an inactive target gives the warning destination_inactive, and an unknown one is refused with workflow_not_found or workflow_step_not_found); `go_to_step` `{"step"}` (jumps back to another step of this automation, by its id or label, not to itself or to another go_to_step; it ends its path, so its own next is null; the engine sends a contact through the same go_to_step at most 5 times; a loop with no time_delay in it gives the warning loop_without_delay); `percentage_split` `{"variants": [{"percentage", "next"}]}` (divides contacts at random between 2 or more paths: each variant has a percentage, above 0 with at most one decimal, all of them summing to 100, and "next", the id of the first step of its path or null to end that path at the split; the split\'s own next is null; 2 variants on any plan and up to 10 on Enterprise and Pro plans, more is refused with restricted_by_plan). "send_window" (send_email and send_sms) is `{"timezone": IANA such as Europe/Paris, required, and exactly one of "days": [{"day": monday ... sunday, "from": "HH:MM", "to": "HH:MM"}] (each day at most once, two-digit 24-hour times from 00:00 to 23:59, from before to; outside them the message waits for the next allowed time) or "exact_date_time": RFC 3339 such as 2026-12-24T09:00:00+01:00, in the future and at most 2 years ahead}`; without it the message is sent as soon as the contact reaches the step. "event_data" (send_email and send_sms, optional) is `{"mode": "event_triggered_automation"}` (the event that started the run) or `{"mode": "latest_event_instance", "source", "event_name"}` (the contact\'s latest event of that kind, whatever started the run; source and event_name are required and must be an event the account has, as in `GET /automation/catalog`); it is what the `{{ params.* }}` variables of the message read. Without it, a step of a workflow whose triggers are all events uses the triggering event (reading the workflow back shows it as event_triggered_automation), and other workflows get no event data. event_triggered_automation with no event trigger is accepted with the warning event_data_unavailable (the variables stay empty).\n',
+                }),
+              version: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Only with `workflow_id`, and then required. The `version` that `GET /automation/workflows/{workflowId}` returned. Refused without `workflow_id`.',
+                }),
+              confirm_contact_exit: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Only with `workflow_id`. True to accept that the contacts waiting on the removed steps leave the automation. Refused without `workflow_id`.',
+                }),
+            })
+            .openapi({ required: ['name', 'triggers', 'steps'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Validation result. A 200 does not mean valid; read `valid`.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              valid: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description: 'True when `POST /automation/workflows` would accept this body',
+                }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      path: z.string().exactOptional(),
+                      code: z.string().exactOptional(),
+                      message: z.string().exactOptional(),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Every problem found, each with the JSON `path` in the request (for example steps[2].time_delay.duration), a `code` (required, invalid_value, invalid_graph, unknown_field (a key the request does not have; `version` or `confirm_contact_exit` without `workflow_id` means an update body: validate it with `workflow_id`), unknown_step, unsupported_type, restricted_by_plan, not_available, event_not_found, template_not_found; with `workflow_id` also version_required, version_conflict, unsupported_workflow, unknown_step_id, unknown_trigger_id, unsupported_setting and contacts_would_exit) and a `message`. Empty when valid.\n',
+                }),
+              warnings: z
+                .array(
+                  z
+                    .object({
+                      path: z.string().exactOptional(),
+                      code: z.string().exactOptional(),
+                      message: z.string().exactOptional(),
+                      template_id: z.int().exactOptional(),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Problems that do not block the draft but should be resolved before activating it, each with `path`, `code` and `message`: template_inactive and template_no_sender (with `template_id`; a template made with `POST /smtp/templates` sends from the sender of its `senderId`, so pass an active sender from `GET /senders` when you make one), reentry_recommended (path triggers[i]) for an order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger when `reentry` is not allowed, because each contact will then run the workflow at most once, ever; list_name_replaced and segment_name_replaced (a list or segment name differs from the account's; the account's name is stored); unicode_needed (SMS content with characters outside the GSM 7-bit alphabet and unicode false); us_compliance_off (organisation_prefix or unsubscribe_instructions sent with manage_us_compliance false; they are not stored); event_data_unavailable (a call_webhook include_event_data, or SMS content with `{{ params.* }}` and no event_data, when not every trigger is an event: the event variables stay empty).\n",
+                }),
+              definition: AutomationWorkflowDefinitionSchema.exactOptional().openapi({
+                description:
+                  'When valid, the automation as it would be created or, with `workflow_id`, as it would be after the edit. Its `version` is only a preview of the version after the edit; never send it as `version` (send `current_version`).',
+              }),
+              changes: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description:
+                    'With `workflow_id` only. What the edit would do, as `PUT /automation/workflows/{workflowId}` returns it (workflow name_changed, description_changed and reentry_changed; triggers and steps kept, changed, added, replaced, removed, moved, where moved is a subset of kept; templates copied and kept)',
+                }),
+              impact: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description:
+                    'With `workflow_id` only. `{"waiting_contacts", "steps": [{id, type, waiting_contacts}]}`: the contacts waiting on steps the edit removes from an active or paused automation; they would leave it',
+                }),
+              current_version: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "With `workflow_id`, always (valid or not). The automation's stored version, the one to send as `version` to `PUT /automation/workflows/{workflowId}`; when it differs from the `version` you sent, the answer has a version_conflict error.",
+                }),
+              unsupported: z
+                .array(z.looseObject({}))
+                .exactOptional()
+                .openapi({
+                  description:
+                    'With `workflow_id`, on an unsupported_workflow error only. The parts the public API cannot express, each `{kind (trigger, step, condition or workflow, as for more than 3 entry triggers), id, type, reason}`; the automation can only be edited in the Brevo editor.',
+                }),
+            })
+            .openapi({ required: [] }),
+          examples: {
+            response: {
+              value: {
+                valid: false,
+                errors: [
+                  {
+                    path: 'steps[1].time_delay.duration',
+                    code: 'invalid_value',
+                    message:
+                      'duration "2 days" is not an ISO 8601 duration such as P2D, PT2H30M, P1M or P2W',
+                  },
+                ],
+                warnings: [],
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description:
+        'The body is not JSON (malformed, empty or truncated) or has data after the JSON value; a `next` is not a whole number, a text label or null, or an id or `next` is above 2147483647; or `workflow_id` is not a positive integer. Unknown fields and values of the wrong JSON type are not a 400: they come back as `unknown_field` and `invalid_value` errors of a 200 with `valid: false`.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to create automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    404: {
+      description: 'No automation with this `workflow_id` in the account',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    503: {
+      description: 'A lookup the validation needs is unavailable. Try again later.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const getAutomationWorkflowsWorkflowIdRoute = createRoute({
+  method: 'get',
+  path: '/automation/workflows/{workflowId}',
+  tags: ['Automation'],
+  summary: 'Get an automation workflow',
+  description:
+    "Returns how an automation workflow is built: its name, status, `editor_url` (the link that opens it in the Brevo automation editor), re-entry, and its triggers and steps in order, with their settings under the same names as `POST /automation/workflows` takes. It also returns `version`, which `PUT /automation/workflows/{workflowId}` needs.\n\nStep IDs are the ones Brevo assigned, not the labels sent at creation. Secrets are never returned: webhook `auth` and `headers` are left out, and a webhook `url` reads back as its origin only (`https://host`), because its path and query can hold a secret. Settings that are not stored are left out, and a trigger with `incomplete: true` (a custom event with no event picked, or a list trigger with no list) starts nothing. A `go_to_step` reads back with `next: null` and `go_to_step.step`; a `start_another_workflow` with the target's `workflow_name` and `step_name`; a `percentage_split` as `split.variants` and as `percentage_split`. Each email step's `message` has the `template_name` and `subject` of the email it sends.\n\nTo edit a workflow, call this with `format=request`: `request` is the body to edit and send to `PUT /automation/workflows/{workflowId}`, with the integer IDs of the existing triggers and steps.\n\nThe read view also returns steps set in the Brevo editor that the API cannot create, such as conditions and WhatsApp messages; their `type` is listed in the schema.\n",
+  operationId: 'getWorkflow',
+  request: {
+    params: z.object({
+      workflowId: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(1n))
+        .openapi({
+          param: {
+            description: 'ID of the automation workflow',
+            in: 'path',
+            name: 'workflowId',
+            required: true,
+            schema: { format: 'int64', minimum: 1, type: 'integer' },
+          },
+        }),
+    }),
+    query: z.object({
+      format: z
+        .literal('request')
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              '`request` returns the workflow as an editable body for `PUT /automation/workflows/{workflowId}` (`version`, `request`, `templates`, `unsupported`, `preserved`) instead of the read view.',
+            in: 'query',
+            name: 'format',
+            required: false,
+            schema: { enum: ['request'], type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'The workflow; with `format=request`, as an editable body',
+      content: {
+        'application/json': {
+          schema: z.xor([AutomationWorkflowDefinitionSchema, AutomationWorkflowEditableSchema]),
+        },
+      },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    404: {
+      description: 'No automation with this ID in the account',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const putAutomationWorkflowsWorkflowIdRoute = createRoute({
+  method: 'put',
+  path: '/automation/workflows/{workflowId}',
+  tags: ['Automation'],
+  summary: 'Update an automation workflow',
+  description:
+    'Replaces the definition of an existing automation workflow (a draft, an active or a paused one): its name, description, re-entry, triggers and steps. A `description` or `reentry` left out is removed. The status does not change: use `PUT /automation/workflows/{workflowId}/status` for that.\n\nStart from `GET /automation/workflows/{workflowId}?format=request`: its `request` is this body, with the `version` to send. The integer `id` of an existing trigger or step keeps it, and contacts waiting on a kept step stay on it; a text label, such as `reminder`, adds a new one; a stored trigger or step the body leaves out is removed. A label written as a whole number, such as "3", is not a label: it is the id 3, so it names the existing trigger or step 3 (refused with `unknown_trigger_id` or `unknown_step_id` when there is none). Give new triggers and steps labels that contain a letter. IDs are never reused, and a step whose type changes is replaced by a new step. A `send_email` step sent with the `template_id` it already uses keeps its copy of the template. A `call_webhook` step keeps its stored URL, auth and headers only when its `url` is sent back exactly as read (the origin); changing the URL of a webhook that has stored auth or headers without sending them again is refused with `unsupported_setting`.\n\nTo see what an edit would do without writing it, send the same body to `POST /automation/workflows/validate?workflow_id={workflowId}`.\n\nRefusals, with nothing changed: 409 `version_conflict` (the workflow changed since it was read: read it again and redo the edit), 409 `unsupported_workflow` (it has conditions or other parts the API cannot express, listed in `unsupported`: edit it in the Brevo automation editor), 409 `contacts_would_exit` (contacts wait on steps the edit removes from an active or paused workflow: send `confirm_contact_exit: true` to accept), and 400 with every problem and its path (`unknown_step_id`: an integer ID that is not a step of this workflow).\n',
+  operationId: 'updateWorkflow',
+  request: {
+    params: z.object({
+      workflowId: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(1n))
+        .openapi({
+          param: {
+            description: 'ID of the automation workflow to edit',
+            in: 'path',
+            name: 'workflowId',
+            required: true,
+            schema: { format: 'int64', minimum: 1, type: 'integer' },
+          },
+        }),
+    }),
+    body: {
+      description:
+        'The whole new automation, the body `GET /automation/workflows/{workflowId}` returns with `format` request, edited, with its `version`. Unknown fields are refused.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              name: z
+                .string()
+                .max(255)
+                .openapi({
+                  description: 'Name of the automation, as shown in Brevo. 1 to 255 characters.',
+                  example: 'Welcome series',
+                }),
+              description: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional internal description of the automation. The edit is a full replace, so leaving it out removes the stored description; `GET /automation/workflows/{workflowId}` with `format` request includes it in `request` when the automation has one, so keep it to keep it.',
+                  example: 'Welcomes new newsletter subscribers',
+                }),
+              reentry: z
+                .object({
+                  allowed: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Contacts can enter the automation again. Omitted or false = each contact runs this workflow at most once, ever.',
+                    }),
+                  delay: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Minimum time before a contact can enter again, one ISO 8601 unit such as P1D',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional. Whether a contact can enter the automation again: `{"allowed": true, "delay": "P1D"}`. Omitted = each contact runs this workflow at most once, ever. Set allowed:true (optionally delay) for recurring intents like every order/visit/week/year. `delay` is one ISO 8601 unit (P1M, P2W, P3D, PT5H, PT30M, at most 12 months), the minimum time before the same contact can enter again. Send `delay` only with `allowed: true`; it is refused otherwise. Without `allowed: true`, validate and create return a `reentry_recommended` warning for each order_created, cart_updated, page_visited, contact_match_one_segment or anniversary trigger.\n',
+                  required: [],
+                }),
+              triggers: z
+                .array(
+                  z
+                    .strictObject({
+                      id: z
+                        .union([z.int(), z.string()])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Optional. The integer id of an existing trigger, as `GET /automation/workflows/{workflowId}` returns it, keeps that trigger. Without an id, or with a text label, the trigger is new. A label written as a whole number, such as "3", is the id 3: it names the existing trigger 3, or is refused with `unknown_trigger_id`.',
+                          example: 1,
+                        }),
+                      type: z
+                        .enum([
+                          'added_to_lists',
+                          'order_created',
+                          'cart_updated',
+                          'custom_event',
+                          'contact_match_one_segment',
+                          'anniversary',
+                          'page_visited',
+                          'removed_from_lists',
+                          'manual_trigger',
+                        ])
+                        .openapi({
+                          description: 'Trigger type, as listed by `GET /automation/catalog`',
+                        }),
+                      lists: z
+                        .array(
+                          z
+                            .object({
+                              id: z.int().min(1).openapi({ description: 'List ID' }),
+                              name: z
+                                .string()
+                                .openapi({
+                                  description:
+                                    "List name. When it differs from the account's name, the account's name is stored and a list_name_replaced warning is returned.",
+                                }),
+                            })
+                            .openapi({ required: ['id', 'name'] }),
+                        )
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'added_to_lists and removed_from_lists only. Lists that start the automation when a contact is added to one of them (added_to_lists) or removed from one of them (removed_from_lists), each `{"id", "name"}` from `GET /contacts/lists`.',
+                        }),
+                      event_name: z
+                        .string()
+                        .max(100)
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'custom_event only. Name of the custom event, at most 100 characters; one of `event_names` from `GET /automation/catalog`.',
+                        }),
+                      segment: z
+                        .object({
+                          id: z.int().min(1).openapi({ description: 'Segment ID' }),
+                          name: z.string().openapi({ description: 'Segment name' }),
+                        })
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'contact_match_one_segment only. The segment, `{"id", "name"}` from `GET /contacts/segments`.',
+                          required: ['id', 'name'],
+                        }),
+                      schedule: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'contact_match_one_segment and anniversary. When the trigger runs. `time` (24-hour H:MM or HH:MM, for example 9:00, 09:00 or 14:30) and `timezone` (IANA, for example Europe/Paris) are required. contact_match_one_segment also takes `interval` (daily, weekly, monthly, yearly; daily when omitted) and only the fields that interval uses: daily `weekdays_only`; weekly `day_of_week` (required, ISO 1=Monday ... 7=Sunday); monthly `repeat_on` (required: first_day_of_month, last_day_of_month, specific_date_of_month or specific_day_of_week); yearly `month` (required, 1 to 12) and `repeat_on`. With repeat_on specific_date_of_month, `date_of_month` (1 to 31) is required; with specific_day_of_week, `week_of_month` (first, second, third, fourth, last) and `day_of_week` are; first_day_of_month and last_day_of_month take neither. A field the interval does not use is refused with invalid_value, an explicit 0 included, and in a yearly schedule date_of_month must exist in month (at most 29 in February, 30 in April, June, September and November). Errors point at the field, for example triggers[0].schedule.day_of_week. anniversary takes only time and timezone.',
+                        }),
+                      attribute: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            "anniversary only. Name of a date attribute, from `GET /contacts/attributes`; send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account's name, and names that differ only in case are refused with invalid_value listing them.",
+                        }),
+                      when: z
+                        .enum(['same_day', 'before_the_date', 'after_the_date'])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'anniversary only. On the date, or before or after it by `offset`. Only the day and month are compared, so the trigger matches every year; a yearly send needs `reentry` allowed.',
+                        }),
+                      offset: z
+                        .object({
+                          duration: z
+                            .int()
+                            .min(1)
+                            .openapi({ description: 'How many units before or after the date' }),
+                          unit: z
+                            .enum(['day', 'week', 'month'])
+                            .openapi({ description: 'Unit of duration' }),
+                        })
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'anniversary only. Required with before_the_date and after_the_date, not used with same_day.',
+                          required: ['duration', 'unit'],
+                        }),
+                    })
+                    .openapi({ required: ['type'] }),
+                )
+                .min(1)
+                .max(3)
+                .openapi({
+                  description:
+                    'The whole new list of triggers, 1 to 3 trigger objects, each type at most once. A trigger with the integer `id` that `GET /automation/workflows/{workflowId}` returned keeps that trigger; a trigger without `id` (or with a text label) is new; a stored trigger the body leaves out is removed. Ids are never reused. Each object has `type` plus the fields of that type, at the top level of the object; a field the type does not use is refused. Get the fields with `GET /automation/catalog/{type}/schema`. Types and their fields: `added_to_lists` and `removed_from_lists` (`lists`: [`{"id", "name"}`] from `GET /contacts/lists`; removed_from_lists starts when a contact is removed from one of the lists, not when it is moved from one list to another); `order_created`, `cart_updated`, `page_visited` (no field); `manual_trigger` (no field: it starts only for the contacts someone adds by hand in the Brevo app once the automation is active; this API cannot add them); `custom_event` (`event_name`, one of the `event_names` that `GET /automation/catalog` lists for custom_event); `contact_match_one_segment` (`segment`: `{"id", "name"}` from `GET /contacts/segments`, `schedule`: `{"time": "9:00" (24-hour H:MM or HH:MM), "timezone": "Europe/Paris", "interval": "daily|weekly|monthly|yearly", "day_of_week": 1=Monday ... 7=Sunday (ISO), ...}`; it runs on every scheduled date, but without `reentry` allowed a contact goes through it only once); `anniversary` (`attribute`: a date attribute from `GET /contacts/attributes`, `when`: same_day|before_the_date|after_the_date, `offset`: `{"duration", "unit": day|week|month}` for before or after, `schedule`: `{"time", "timezone"}`; it compares day and month only, so it matches every year, and a yearly send, such as a birthday email, needs `reentry` allowed).\n',
+                }),
+              steps: z
+                .array(
+                  z
+                    .strictObject({
+                      id: z
+                        .union([z.int(), z.string()])
+                        .openapi({
+                          description:
+                            'The integer id of an existing step, as `GET /automation/workflows/{workflowId}` returns it, keeps that step; a text label (1 to 32 letters, digits, _ or -) adds a new step. Unique in the request. A label written as a whole number, such as "3", is not a label: it is the id 3, which names the existing step 3, or is refused with `unknown_step_id` when the workflow has no step 3.',
+                          example: 3,
+                        }),
+                      type: z
+                        .enum([
+                          'send_email',
+                          'time_delay',
+                          'add_to_list',
+                          'remove_from_list',
+                          'update_contact_attribute',
+                          'call_webhook',
+                          'send_sms',
+                          'delete_contact',
+                          'blocklist_contact',
+                          'start_another_workflow',
+                          'go_to_step',
+                          'percentage_split',
+                        ])
+                        .openapi({
+                          description: 'Step type, as listed by `GET /automation/catalog`',
+                        }),
+                      next: z
+                        .union([z.int().nullable(), z.string().nullable()])
+                        .openapi({
+                          description:
+                            'The id (integer) or label (text) of the step that runs after this one, or null for the last step. Always send it.',
+                        }),
+                      send_email: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'send_email steps only: `{"template_id": <ID of an email template>}`, plus optional "tags" (a non-empty array of unique, non-empty strings), "frequency_cap" (true applies the account\'s email frequency cap), "send_window" (`{"timezone", "days": [{"day", "from", "to"}]}` or `{"timezone", "exact_date_time"}`) and "cc" and "bcc" (`{"contact_attribute": <exact name of a text attribute that holds an email address>}`; a unique case-insensitive match is rewritten to the account\'s name, names that differ only in case are refused with invalid_value). The template is copied for this automation.',
+                        }),
+                      time_delay: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'time_delay steps only: `{"duration": "P2D"}`. ISO 8601 duration in months, weeks, days, hours and minutes; at least 1 minute, at most 999 minutes, hours or days and 60 months.',
+                        }),
+                      add_to_list: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'add_to_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.',
+                        }),
+                      remove_from_list: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'remove_from_list steps only: `{"lists": [{"id": <list ID>, "name": "<list name>"}]}`.',
+                        }),
+                      update_contact_attribute: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'update_contact_attribute steps only: `{"attribute", "action": "set" or "clear", "type": "text", "boolean", "category", "date", "number" or "multiple_choice"}`. "attribute" is the exact name from `GET /contacts/attributes`: an exact match wins, a unique case-insensitive match is rewritten to the account\'s name, and names that differ only in case are refused with invalid_value listing them. An attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available; Brevo default attributes such as OPT_IN or DOUBLE_OPT-IN, and user attributes starting with "_", are accepted. With set: "value" (a string for text, true or false for boolean; for category both "index", the integer option value from the attribute\'s enumeration in `GET /contacts/attributes`, which is what is written to the contact, and "value", that option\'s label, shown in the editor (if they name different options, the contact gets the index\'s option); for date with "date_mode": "custom" a date YYYY-MM-DD such as 2026-12-25, any other format is refused); "date_mode": "dynamic" writes the date the step runs and takes no value. For number, set needs "operation": "replace", "add" or "subtract" and a JSON number "value" (not negative with add or subtract); "operation" is refused on other types. For multiple_choice, set takes a non-empty array of option labels from the attribute\'s multiCategoryOptions. clear takes no value.',
+                        }),
+                      call_webhook: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'call_webhook steps only: `{"url" (public http or https URL, at most 2048 characters, no credentials in it; localhost, private IP and cluster-internal hosts are refused), "include_contact_attributes": bool, "include_event_data": bool (sends the triggering event; when not every trigger is an event (order_created, cart_updated, custom_event, page_visited) it is accepted with an event_data_unavailable warning, and contacts that did not start from an event send no event data), "auth": {"type": "none", "basic" (username, password) or "token" (token)}, "headers": [{"key", "value"}] (at most 20; keys unique, compared ignoring case; no Authorization header with auth basic or token, which sets it)}`. Errors point at the field: auth.type, auth.username, auth.password, auth.token or headers[i].key. auth and headers are refused (not_available) when `GET /automation/catalog` lists them in call_webhook\'s `unavailable_fields`: webhook authentication is not enabled for this account. They are never returned by `GET /automation/workflows/{workflowId}`.',
+                        }),
+                      send_sms: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'send_sms steps only: `{"sender", "content", "sms_type": "transactional" or "marketing", "unicode": bool}`, or "template_id" (an SMS template from `GET /transactionalSMS/templates`, copied for the automation) instead of "content". Optional "send_window", as for send_email. Optional US compliance, text SMS only: "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions" (the last two are used only with manage_us_compliance true). Warnings: unicode_needed when content has characters outside the GSM 7-bit alphabet and unicode is not true; us_compliance_off when organisation_prefix or unsubscribe_instructions are sent without manage_us_compliance true (they are not stored); event_data_unavailable when content uses event variables (`{{ params.* }}`) while not every trigger is an event and no event_data is set (they stay empty).',
+                        }),
+                      delete_contact: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'delete_contact steps only: `{}` (no fields). Deletes the contact and its data from the account, which cannot be undone. It must be the last step (next null).',
+                        }),
+                      blocklist_contact: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'blocklist_contact steps only: `{"scope": "transactional", "marketing" or "both", "senders": [sender email addresses]}`. transactional blocks transactional emails from the senders listed, marketing every marketing email, both both of them. senders is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account.',
+                        }),
+                      start_another_workflow: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'start_another_workflow steps only: `{"workflow_id": <ID of another automation of the account>, "step_id": <optional step ID of that automation>}`. The contact moves into that automation, at its first step or at `step_id`. The target must be active when contacts reach the step, otherwise they skip it.',
+                        }),
+                      go_to_step: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'go_to_step steps only: `{"step": <id or label of another step of this automation>}`. Jumps back to that step; it ends its path, so its own `next` is null. A contact goes through the same go_to_step at most 5 times.',
+                        }),
+                      percentage_split: z
+                        .looseObject({})
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'percentage_split steps only: `{"variants": [{"percentage": <above 0, at most one decimal>, "next": <first step of the path, or null>}]}`. Divides contacts at random between 2 or more paths whose percentages sum to 100; its own `next` is null. 2 variants on any plan, up to 10 on Enterprise and Pro plans.',
+                        }),
+                    })
+                    .openapi({ required: ['id', 'type', 'next'] }),
+                )
+                .min(1)
+                .max(50)
+                .openapi({
+                  description:
+                    'The whole new chain of steps, 1 to 50 step objects: `{"id": <id or label>, "type": "<step type>", "<step type>": {<fields>}, "next": <id or label of the next step> or null}`. `id`: the integer id of an existing step, as `GET /automation/workflows/{workflowId}` returned it, keeps that step and the contacts waiting on it; a text label (letters, digits, _ or -, such as "reminder") adds a new step; a stored step the body leaves out is removed, and contacts waiting on it leave the automation. Ids are never reused: a new step always gets a new id, and a step sent with another type than the stored one is replaced by a new step. A send_email step sent with the template_id it already uses (as `GET /automation/workflows/{workflowId}` returns it) keeps its copy of the template; another template_id is copied again. Changing only the tags, frequency_cap, send_window, cc or bcc of a send_email step keeps its copy and updates those settings; this is refused (`unsupported_setting`) when the step\'s template is a saved template rather than the automation\'s own copy, or when it would overwrite a stored setting that `GET /automation/workflows/{workflowId}` does not return. A send_sms step sent with the template_id it already uses (as `GET /automation/workflows/{workflowId}` returns it) also keeps its copy. Unique ids; a step follows at most one other step, so paths never join again; every path ends with a step whose next is null; the only paths are the variants of a percentage_split and the only loop is a go_to_step. At least one step must not be a time_delay, and the last step cannot be a time_delay. A delete_contact step must be the last step (next null). The fields of each type go in the object named after the type; get them with `GET /automation/catalog/{type}/schema`. Types and their object: `send_email` `{"template_id", optional "tags", "frequency_cap", "send_window", "cc", "bcc", "event_data"}` (an email template from `GET /smtp/templates`, or one made with `POST /smtp/templates` with the `senderId` of an active sender from `GET /senders`, which the automation sends from; it is copied for the automation; "tags": a non-empty array of unique, non-empty strings; "frequency_cap": true applies the account\'s email frequency cap to this email; "cc" and "bcc": `{"contact_attribute"}`, the exact name of a text attribute from `GET /contacts/attributes` that holds an email address, matched as for update_contact_attribute, fixed addresses are not supported; "send_window": see below); `time_delay` `{"duration": ISO 8601 such as P2D, PT2H30M, P1M, P2W}`; `add_to_list` and `remove_from_list` `{"lists": [{"id", "name"}]}` from `GET /contacts/lists`; `update_contact_attribute` `{"attribute", "action": set|clear, "type": text|boolean|category|date|number|multiple_choice, "value", "index", "date_mode": custom|dynamic, "operation": replace|add|subtract}` from `GET /contacts/attributes` (send the exact name: an exact match wins, a unique case-insensitive match is rewritten to the account\'s name, and names that differ only in case are refused with invalid_value listing them; an attribute that Brevo maintains itself, such as _LAST_EMAIL_OPEN_DATE, is refused with not_available, while Brevo default attributes such as OPT_IN, DOUBLE_OPT-IN or JOB_TITLE, and user attributes whose name starts with "_", are accepted, as in the editor; a category needs both "index", the option\'s `value` in the attribute\'s enumeration, which is what is written to the contact, and "value", that option\'s label, shown in the editor; they must name the same option, otherwise the step is refused with invalid_value; a custom date is YYYY-MM-DD, other formats are refused; a number attribute (the float type of `GET /contacts/attributes`) needs "operation" with set, and "operation" is refused on any other type: replace writes "value", a JSON number, and add or subtract change the contact\'s current value by it (not negative); a multiple_choice "value" is a non-empty array of option labels from the attribute\'s `multiCategoryOptions`; clear works for both and takes no value); `call_webhook` `{"url", "include_contact_attributes", "include_event_data", "auth", "headers"}` (include_event_data when not every trigger is an event is accepted with an event_data_unavailable warning; send `auth` or `headers` only when call_webhook in `GET /automation/catalog` has no `unavailable_fields` listing them: they are refused with `not_available` when webhook authentication is not enabled for the account); `send_sms` `{"sender", "content" or "template_id", "sms_type": transactional|marketing, optional "unicode", "send_window", "event_data", "link_tracking" (true shortens and tracks the links of the SMS, as the editor\'s link shortener does), and for a text SMS "manage_us_compliance", "organisation_prefix", "unsubscribe_instructions"}` ("template_id": an SMS template from `GET /transactionalSMS/templates`, copied for the automation, instead of "content"; it is not allowed with content or the US compliance fields, and it is refused with `not_available` when send_sms in `GET /automation/catalog` lists it in `unavailable_fields`; warnings: unicode_needed, us_compliance_off and event_data_unavailable, see the send_sms object); `delete_contact` `{}` (deletes the contact and its data, which cannot be undone; it must be the last step); `blocklist_contact` `{"scope": transactional|marketing|both, "senders": [sender email addresses]}` ("senders" is required with transactional, optional with both and refused with marketing; take them from `GET /senders`, as they are not checked against the account). `start_another_workflow` `{"workflow_id", optional "step_id"}` (moves the contact into another automation of the account, from `GET /automation/workflows`, at its first step or at "step_id", a step id of that automation as `GET /automation/workflows/{workflowId}` returns it; never this automation itself, use go_to_step for that; the target must be active when contacts reach the step, otherwise they skip it: an inactive target gives the warning destination_inactive, and an unknown one is refused with workflow_not_found or workflow_step_not_found); `go_to_step` `{"step"}` (jumps back to another step of this automation, by its id or label, not to itself or to another go_to_step; it ends its path, so its own next is null; the engine sends a contact through the same go_to_step at most 5 times; a loop with no time_delay in it gives the warning loop_without_delay); `percentage_split` `{"variants": [{"percentage", "next"}]}` (divides contacts at random between 2 or more paths: each variant has a percentage, above 0 with at most one decimal, all of them summing to 100, and "next", the id of the first step of its path or null to end that path at the split; the split\'s own next is null; 2 variants on any plan and up to 10 on Enterprise and Pro plans, more is refused with restricted_by_plan). "send_window" (send_email and send_sms) is `{"timezone": IANA such as Europe/Paris, required, and exactly one of "days": [{"day": monday ... sunday, "from": "HH:MM", "to": "HH:MM"}] (each day at most once, two-digit 24-hour times from 00:00 to 23:59, from before to; outside them the message waits for the next allowed time) or "exact_date_time": RFC 3339 such as 2026-12-24T09:00:00+01:00, in the future and at most 2 years ahead}`; without it the message is sent as soon as the contact reaches the step. "event_data" (send_email and send_sms, optional) is `{"mode": "event_triggered_automation"}` (the event that started the run) or `{"mode": "latest_event_instance", "source", "event_name"}` (the contact\'s latest event of that kind, whatever started the run; source and event_name are required and must be an event the account has, as in `GET /automation/catalog`); it is what the `{{ params.* }}` variables of the message read. Without it, a step of a workflow whose triggers are all events uses the triggering event (reading the workflow back shows it as event_triggered_automation), and other workflows get no event data. event_triggered_automation with no event trigger is accepted with the warning event_data_unavailable (the variables stay empty).\n',
+                }),
+              version: z
+                .string()
+                .openapi({
+                  description:
+                    'Required. The `version` that `GET /automation/workflows/{workflowId}` returned for this automation (with `format` request it is also inside `request`). An automation changed since that read is refused with 409 `version_conflict`.',
+                  example: 'v1.b8ae68c34cca6767f93e7a371b35a9ec',
+                }),
+              confirm_contact_exit: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional. True to accept that the contacts waiting on the steps this edit removes leave the automation (the count is in `impact` of a dry run). Without it, such an edit of an active or paused automation is refused with 409 `contacts_would_exit`.',
+                }),
+            })
+            .openapi({ required: ['name', 'version', 'triggers', 'steps'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Automation updated',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({ type: 'integer', format: 'int64', description: 'ID of the automation' }),
+              status: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Status of the automation, unchanged by the edit' }),
+              version: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'The new version, the one `GET /automation/workflows/{workflowId}` now returns; send it with the next edit',
+                }),
+              warnings: z
+                .array(
+                  z
+                    .object({
+                      path: z.string().exactOptional(),
+                      code: z.string().exactOptional(),
+                      message: z.string().exactOptional(),
+                      template_id: z.int().exactOptional(),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Problems that do not block, each with `path`, `code`, `message` and, for template warnings, `template_id`. The codes of validation with `workflow_id`, plus: `template_already_copied` (a step kept its copy of a template, so later edits of the source are not used); `contacts_may_exit` (steps of an active or paused workflow were removed, returned even when no contact was waiting on them); `restricted_by_plan`, `not_available`, `event_not_found`, `list_not_found`, `segment_not_found`, `attribute_not_found`, `workflow_not_found` and `workflow_step_not_found` on a trigger or step the edit kept unchanged (create would refuse them); and `propagation_incomplete` (the change is saved but may take up to an hour to reach running contacts; sending the same edit again repairs it).',
+                }),
+              changes: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description:
+                    'What the edit did: `workflow` `{"name_changed", "description_changed", "reentry_changed"}`; `triggers` and `steps` each `{"kept", "changed", "added" [{ref, id, type}], "replaced" [{old_id, old_type, id, type}], "removed", "moved"}` (`moved` is a subset of `kept`: kept nodes now at another place in the chain); and `templates` `{"copied" [{step_id, source_template_id, template_id}], "kept" [{step_id, template_id}]}`',
+                }),
+              impact: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description:
+                    '`{"waiting_contacts", "steps": [{id, type, waiting_contacts}]}`: the contacts that were waiting on removed steps of an active or paused automation',
+                }),
+              definition: AutomationWorkflowDefinitionSchema.exactOptional().openapi({
+                description:
+                  'The workflow after the edit, as `GET /automation/workflows/{workflowId}` returns it',
+              }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: {
+      description:
+        'The edit is not valid. Nothing was changed. Fix every item of `errors` and send the request again.',
+      content: {
+        'application/json': {
+          schema: ErrorModelSchema.and(
+            z
+              .object({
+                errors: z
+                  .array(
+                    z
+                      .object({
+                        path: z.string().exactOptional(),
+                        code: z.string().exactOptional(),
+                        message: z.string().exactOptional(),
+                      })
+                      .openapi({ required: [] }),
+                  )
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Every problem found, each with the JSON `path` in the request, a `code` (the validate codes including unknown_field, plus version_required, unknown_step_id, unknown_trigger_id and unsupported_setting) and a `message`. Nothing was changed.',
+                  }),
+              })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to edit automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    404: {
+      description: 'No automation with this ID in the account',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    409: {
+      description:
+        'Nothing was changed. `version_conflict`: the automation changed since it was read; read it again with `GET /automation/workflows/{workflowId}` format request and redo the edit on it. `unsupported_workflow`: it has parts the API cannot express; it can only be edited in the Brevo automation editor. `contacts_would_exit`: contacts wait on steps the edit removes; resend with `confirm_contact_exit: true` to accept that they leave the automation.',
+      content: {
+        'application/json': {
+          schema: ErrorModelSchema.and(
+            z
+              .object({
+                current_version: z
+                  .string()
+                  .exactOptional()
+                  .openapi({
+                    description: "version_conflict only. The automation's current version.",
+                  }),
+                unsupported: z
+                  .array(z.looseObject({}))
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'unsupported_workflow only. The parts the public API cannot express, each `{kind (trigger, step or workflow), id, type, reason}`.',
+                  }),
+                impact: z
+                  .looseObject({})
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'contacts_would_exit only. `{"waiting_contacts", "steps": [{id, type, waiting_contacts}]}`',
+                  }),
+              })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    424: {
+      description:
+        'An email template could not be copied for the automation (code `failed_dependency`). Nothing was changed.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    503: {
+      description: 'A lookup or a write was unavailable. Try again later.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const getAutomationWorkflowsWorkflowIdMetricsRoute = createRoute({
+  method: 'get',
+  path: '/automation/workflows/{workflowId}/metrics',
+  tags: ['Automation'],
+  summary: 'Get the metrics of an automation workflow',
+  description:
+    'Returns the performance of one automation workflow over a date range: how many contacts started, finished or were suspended, how many are in it now, its conversions, and its message metrics per channel (email, SMS, WhatsApp, push). With `include=steps`, it also returns the contact count of every step and the message metrics of each message step.\n\nGive either `date_range`, or `from_date` and `to_date` together, or neither for all the data since the workflow was created. A metric that a channel does not report is `null`, never 0. Rates are fractions between 0 and 1, rounded to 4 decimals, and `null` when their denominator is 0.\n',
+  operationId: 'getWorkflowMetrics',
+  request: {
+    params: z.object({
+      workflowId: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(1n))
+        .openapi({
+          param: {
+            description: 'ID of the automation workflow',
+            in: 'path',
+            name: 'workflowId',
+            required: true,
+            schema: { format: 'int64', minimum: 1, type: 'integer' },
+          },
+        }),
+    }),
+    query: z.object({
+      date_range: z
+        .enum(['last_7_days', 'last_30_days', 'last_90_days'])
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'A preset date range ending now. Cannot be combined with `from_date` or `to_date`.',
+            in: 'query',
+            name: 'date_range',
+            required: false,
+            schema: { enum: ['last_7_days', 'last_30_days', 'last_90_days'], type: 'string' },
+          },
+        }),
+      from_date: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'Start of a custom date range, `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`. Required with `to_date`, and before it.',
+            example: '2026-11-01',
+            in: 'query',
+            name: 'from_date',
+            required: false,
+            schema: { type: 'string' },
+          },
+        }),
+      to_date: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'End of a custom date range, `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`. Required with `from_date`.',
+            example: '2026-11-30',
+            in: 'query',
+            name: 'to_date',
+            required: false,
+            schema: { type: 'string' },
+          },
+        }),
+      include: z
+        .literal('steps')
+        .exactOptional()
+        .openapi({
+          param: {
+            description: '`steps` adds the `steps` array to the response.',
+            in: 'query',
+            name: 'include',
+            required: false,
+            schema: { enum: ['steps'], type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: "The workflow's metrics over the date range",
+      content: { 'application/json': { schema: AutomationWorkflowMetricsSchema } },
+    },
+    400: {
+      description:
+        'A query parameter is unknown, given twice or invalid: `date_range` combined with `from_date` or `to_date`, only one of `from_date` and `to_date`, a date in another format, or `from_date` after `to_date`.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    404: {
+      description: 'No automation workflow with this ID in the account',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    503: {
+      description: 'A metrics source is unavailable. Try again later.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const putAutomationWorkflowsWorkflowIdStatusRoute = createRoute({
+  method: 'put',
+  path: '/automation/workflows/{workflowId}/status',
+  tags: ['Automation'],
+  summary: 'Update the status of an automation workflow',
+  description:
+    'Activates (`active`), pauses (`pause`) or stops (`inactive`) an automation workflow.\n\n- `active` starts it for real contacts. Before activating, resolve the warnings returned when the workflow was created (for example an email template with no sender).\n- `pause` stops new contacts from entering. The contacts already in the workflow continue through it.\n- `inactive` stops the workflow, and every contact still in it leaves it. This cannot be undone for those contacts.\n\nA status change is applied asynchronously: while the previous one is still running, the request is refused with 409 `status_change_in_progress`; wait the `Retry-After` seconds and read the workflow to see its status.\n\nSome refusals currently come back as `{"error": "<text>"}`, without `code` and `message`: see the 400 and 500 responses.\n',
+  operationId: 'updateWorkflowStatus',
+  request: {
+    params: z.object({
+      workflowId: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(1n))
+        .openapi({
+          param: {
+            description: 'ID of the automation workflow',
+            in: 'path',
+            name: 'workflowId',
+            required: true,
+            schema: { format: 'int64', minimum: 1, type: 'integer' },
+          },
+        }),
+    }),
+    body: {
+      description: 'The new status. No other field is accepted.',
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              status: z
+                .enum(['active', 'pause', 'inactive'])
+                .openapi({
+                  description:
+                    'active starts the automation for real contacts; pause stops new contacts from entering while the contacts already in it continue; inactive stops it, and every contact still in it leaves the automation',
+                }),
+            })
+            .openapi({ required: ['status'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Status updated',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              status: z
+                .boolean()
+                .exactOptional()
+                .openapi({ description: 'True when the status changed' }),
+              reason: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Why the status was not changed, when it was not' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: {
+      description:
+        'The body is not `{"status": "active"}`, `{"status": "pause"}` or `{"status": "inactive"}`, or the change is not possible from the current status (code `invalid_state`, for example pausing a stopped or never-activated workflow). Other refusals currently come back as `{"error": "<text>"}` without `code` or `message`: activating a workflow with no complete trigger or no complete step, pausing a workflow that is already paused, or a failed lookup.',
+      content: {
+        'application/json': {
+          schema: z.xor([
+            ErrorModelSchema,
+            z.object({ error: z.string() }).openapi({ required: ['error'] }),
+          ]),
+        },
+      },
+    },
+    401: {
+      description: 'Authentication failed',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The API key or OAuth token is not allowed to activate automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    404: {
+      description: 'No automation workflow with this ID in the account (code `not_found`).',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    409: {
+      description:
+        'A previous status change of this workflow is still being applied (code `status_change_in_progress`). Retry after the `Retry-After` seconds.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+      headers: z.object({
+        'Retry-After': z
+          .int()
+          .exactOptional()
+          .openapi({ description: 'Seconds to wait before retrying', param: { required: false } }),
+      }),
+    },
+    500: {
+      description:
+        'The status change failed. Currently returned as `{"error": "<text>"}`. Try again later.',
+      content: {
+        'application/json': {
+          schema: z.object({ error: z.string() }).openapi({ required: ['error'] }),
+        },
+      },
+    },
+    503: {
+      description: 'A lookup the request needs is unavailable. Try again later.',
       content: { 'application/json': { schema: ErrorModelSchema } },
     },
   },

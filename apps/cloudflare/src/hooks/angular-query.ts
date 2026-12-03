@@ -83380,6 +83380,121 @@ export function injectAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArtic
   })
 }
 
+export function getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/cloudforce-one/v2/threat-signals/articles/:article_id/processing',
+    args,
+  ] as const
+}
+
+export function getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey
+    >
+  >({
+    queryKey:
+      getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id']['cloudforce-one'].v2['threat-signals'].articles[
+          ':article_id'
+        ].processing.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessing<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<
+          typeof getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
 export function getPostAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessMutationKey() {
   return [
     'accounts',
@@ -89154,6 +89269,293 @@ export function injectPostAccountsAccountIdContainersRegistriesDomainCredentials
         TError,
         TOnMutateResult
       >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getAccountsAccountIdContainersSnapshotsQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/containers/snapshots', args] as const
+}
+
+export function getAccountsAccountIdContainersSnapshotsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdContainersSnapshotsQueryKey>
+  >({
+    queryKey: getAccountsAccountIdContainersSnapshotsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id'].containers.snapshots.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectAccountsAccountIdContainersSnapshots<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdContainersSnapshotsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAccountsAccountIdContainersSnapshotsQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/containers/snapshots/:snapshot_id', args] as const
+}
+
+export function getAccountsAccountIdContainersSnapshotsSnapshotIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey>
+  >({
+    queryKey: getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectAccountsAccountIdContainersSnapshotsSnapshotId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAccountsAccountIdContainersSnapshotsSnapshotIdQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationKey() {
+  return ['accounts', '/accounts/:account_id/containers/snapshots/:snapshot_id', 'DELETE'] as const
+}
+
+export function getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function injectDeleteAccountsAccountIdContainersSnapshotsSnapshotId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
     return {
       ...mutation,
       ...mutationDefaults,

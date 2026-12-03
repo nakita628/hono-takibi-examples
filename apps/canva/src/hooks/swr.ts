@@ -473,6 +473,100 @@ export function useImmutableGetV1DesignsDesignIdAnalyticsLinks<TError = unknown>
   }
 }
 
+export function getGetV1ApiSpecificationsVersionKey(
+  args: InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>,
+) {
+  return ['v1', '/v1/api-specifications/:version', args] as const
+}
+
+export function useGetV1ApiSpecificationsVersion<TError = unknown>(
+  args: InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1ApiSpecificationsVersionKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v1['api-specifications'][':version'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1ApiSpecificationsVersion<TError = unknown>(
+  args: InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1ApiSpecificationsVersionKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v1['api-specifications'][':version'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetV1AppsAppIdJwksKey(
   args: InferRequestType<(typeof client.v1.apps)[':appId']['jwks']['$get']>,
 ) {
@@ -2988,6 +3082,101 @@ export function useImmutableGetV1ImageToDesignImportsJobId<TError = unknown>(
       async () =>
         parseResponse(client.v1['image-to-design-imports'][':jobId'].$get(args, clientOptions)),
       restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV1ReviewsKey(args: InferRequestType<typeof client.v1.reviews.$get>) {
+  return ['v1', '/v1/reviews', args] as const
+}
+
+export function useGetV1Reviews<TError = unknown>(
+  args: InferRequestType<typeof client.v1.reviews.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>>,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1ReviewsKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>>,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.reviews.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1Reviews<TError = unknown>(
+  args: InferRequestType<typeof client.v1.reviews.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>>,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1ReviewsKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>>,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.reviews.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPatchV1DesignsDesignIdReviewKey() {
+  return ['v1', '/v1/designs/:designId/review', 'PATCH'] as const
+}
+
+export function usePatchV1DesignsDesignIdReview<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.designs)[':designId']['review']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchV1DesignsDesignIdReviewKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']> },
+      ) => parseResponse(client.v1.designs[':designId'].review.$patch(arg, clientOptions)),
+      restMutationOptions,
     ),
   }
 }

@@ -9352,6 +9352,20 @@ const OAuth2ProviderSchema = z
         description:
           'When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).',
       }),
+    refresh_token_revoke_family_on_reuse: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.',
+      }),
+    refresh_token_reuse_grace_period: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).',
+      }),
     include_claims_in_id_token: z
       .boolean()
       .exactOptional()
@@ -9487,6 +9501,21 @@ const OAuth2ProviderRequestSchema = z
       .openapi({
         description:
           'When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).',
+      }),
+    refresh_token_revoke_family_on_reuse: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.',
+      }),
+    refresh_token_reuse_grace_period: z
+      .string()
+      .min(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).',
       }),
     include_claims_in_id_token: z
       .boolean()
@@ -16917,6 +16946,21 @@ const PatchedOAuth2ProviderRequestSchema = z
       .openapi({
         description:
           'When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).',
+      }),
+    refresh_token_revoke_family_on_reuse: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.',
+      }),
+    refresh_token_reuse_grace_period: z
+      .string()
+      .min(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).',
       }),
     include_claims_in_id_token: z
       .boolean()

@@ -20298,7 +20298,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/telemetry/report': {
       $get:
         | {
-            input: {}
+            input: { query: { channels?: unknown } }
             output: {
               device_report: string
               report: {
@@ -20432,10 +20432,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: {}; output: {}; outputFormat: string; status: 400 }
-        | { input: {}; output: {}; outputFormat: string; status: 401 }
-        | { input: {}; output: {}; outputFormat: string; status: 403 }
-        | { input: {}; output: {}; outputFormat: string; status: 500 }
+        | {
+            input: { query: { channels?: unknown } }
+            output: {}
+            outputFormat: string
+            status: 400
+          }
+        | {
+            input: { query: { channels?: unknown } }
+            output: {}
+            outputFormat: string
+            status: 401
+          }
+        | {
+            input: { query: { channels?: unknown } }
+            output: {}
+            outputFormat: string
+            status: 403
+          }
+        | {
+            input: { query: { channels?: unknown } }
+            output: {}
+            outputFormat: string
+            status: 500
+          }
     }
   } & {
     '/api/user': {

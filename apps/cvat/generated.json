@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-03",
     "generated": true,
     "config": "b16f5cbf7e6b48ebff5742ba1787a4e32a2dd606a4647073829aa49ca076785a",
     "sources": {
       "https://raw.githubusercontent.com/cvat-ai/cvat/develop/cvat/schema.yml": {
-        "etag": "W/\"57532947c07ea0164dc473654cb1d5e52dfdd2f4c832b021c58e40cbfc5f801a\"",
-        "sha256": "2d83824545648421556473e7f39c8d6fa88a725ef483de07abab807c6e7679ad"
+        "etag": "W/\"778e1b7846088870184b69e74c821b82090eaa0a211b48fd77a634810832ec73\"",
+        "sha256": "98cab17094c767558a0cfe37b6e3ecfe8e08d7a35cd9d4cf89446af2f54eaf9d"
       }
     },
     "typecheck": {

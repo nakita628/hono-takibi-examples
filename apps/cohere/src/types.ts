@@ -1,51 +1,42 @@
 type ChatRole = 'CHATBOT' | 'SYSTEM' | 'USER' | 'TOOL'
-type ToolCall = { name: string; parameters: { [x: string]: unknown } }
-type ChatMessage = { role: ChatRole; message: string; tool_calls?: ToolCall[] | undefined }
-type ToolResult = { call: ToolCall; outputs: { [x: string]: unknown }[] }
-type ChatToolMessage = { role: ChatRole; tool_results?: ToolResult[] | undefined }
+type ToolCall = { name: string; parameters: { [key: string]: unknown } }
+type ChatMessage = { role: ChatRole; message: string; tool_calls?: ToolCall[] }
+type ToolResult = { call: ToolCall; outputs: { [key: string]: unknown }[] }
+type ChatToolMessage = { role: ChatRole; tool_results?: ToolResult[] }
 type Message = ChatMessage | ChatToolMessage
 type ChatConnector = {
   id: string
-  user_access_token?: string | undefined
-  continue_on_failure?: boolean | undefined
-  options?: { [x: string]: unknown } | undefined
+  user_access_token?: string
+  continue_on_failure?: boolean
+  options?: { [key: string]: unknown }
 }
-type ChatDocument = { id?: string | undefined }
+type ChatDocument = { id?: string }
 type Tool = {
   name: string
   description: string
-  parameter_definitions?:
-    | {
-        [x: string]: {
-          description?: string | undefined
-          type: string
-          required?: boolean | undefined
-        }
-      }
-    | undefined
+  parameter_definitions?: {
+    [key: string]: { description?: string; type: string; required?: boolean }
+  }
 }
 type ResponseFormatType = 'text' | 'json_object'
 type ChatTextResponseFormat = { type: ResponseFormatType }
-type JSONResponseFormat = {
-  type: ResponseFormatType
-  schema?: { [x: string]: unknown } | undefined
-}
+type JSONResponseFormat = { type: ResponseFormatType; schema?: { [key: string]: unknown } }
 type ResponseFormat = ChatTextResponseFormat | JSONResponseFormat
 type ChatCitation = {
   start: number
   end: number
   text: string
   document_ids: string[]
-  type?: 'TEXT_CONTENT' | 'PLAN' | undefined
+  type?: 'TEXT_CONTENT' | 'PLAN'
 }
 type ChatSearchQuery = { text: string; generation_id: string }
 type ChatSearchResultConnector = { id: string }
 type ChatSearchResult = {
-  search_query?: ChatSearchQuery | undefined
+  search_query?: ChatSearchQuery
   connector: ChatSearchResultConnector
   document_ids: string[]
-  error_message?: string | undefined
-  continue_on_failure?: boolean | undefined
+  error_message?: string
+  continue_on_failure?: boolean
 }
 type FinishReason =
   | 'COMPLETE'
@@ -57,44 +48,36 @@ type FinishReason =
   | 'MAX_TOKENS'
   | 'TIMEOUT'
 type ApiMeta = {
-  api_version?:
-    | {
-        version: string
-        is_deprecated?: boolean | undefined
-        is_experimental?: boolean | undefined
-      }
-    | undefined
-  billed_units?:
-    | {
-        images?: number | undefined
-        input_tokens?: number | undefined
-        image_tokens?: number | undefined
-        text_tokens?: number | undefined
-        output_tokens?: number | undefined
-        search_units?: number | undefined
-        classifications?: number | undefined
-        pages?: number | undefined
-      }
-    | undefined
-  tokens?: { input_tokens?: number | undefined; output_tokens?: number | undefined } | undefined
-  cached_tokens?: number | undefined
-  warnings?: string[] | undefined
+  api_version?: { version: string; is_deprecated?: boolean; is_experimental?: boolean }
+  billed_units?: {
+    images?: number
+    input_tokens?: number
+    image_tokens?: number
+    text_tokens?: number
+    output_tokens?: number
+    search_units?: number
+    classifications?: number
+    pages?: number
+  }
+  tokens?: { input_tokens?: number; output_tokens?: number }
+  cached_tokens?: number
+  warnings?: string[]
 }
 type NonStreamedChatResponse = {
   text: string
-  generation_id?: string | undefined
-  response_id?: string | undefined
-  citations?: ChatCitation[] | undefined
-  documents?: ChatDocument[] | undefined
-  is_search_required?: boolean | undefined
-  search_queries?: ChatSearchQuery[] | undefined
-  search_results?: ChatSearchResult[] | undefined
-  finish_reason?: FinishReason | undefined
-  tool_calls?: ToolCall[] | undefined
-  chat_history?: Message[] | undefined
-  meta?: ApiMeta | undefined
+  generation_id?: string
+  response_id?: string
+  citations?: ChatCitation[]
+  documents?: ChatDocument[]
+  is_search_required?: boolean
+  search_queries?: ChatSearchQuery[]
+  search_results?: ChatSearchResult[]
+  finish_reason?: FinishReason
+  tool_calls?: ToolCall[]
+  chat_history?: Message[]
+  meta?: ApiMeta
 }
-type ChatStreamStartEvent = {
+type ChatStreamEvent = {
   event_type:
     | 'stream-start'
     | 'search-queries-generation'
@@ -103,106 +86,23 @@ type ChatStreamStartEvent = {
     | 'citation-generation'
     | 'stream-end'
     | 'debug'
-  generation_id: string
 }
-type ChatSearchQueriesGenerationEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
-  search_queries: ChatSearchQuery[]
+type ChatStreamStartEvent = ChatStreamEvent & { generation_id: string }
+type ChatSearchQueriesGenerationEvent = ChatStreamEvent & { search_queries: ChatSearchQuery[] }
+type ChatSearchResultsEvent = ChatStreamEvent & {
+  search_results?: ChatSearchResult[]
+  documents?: ChatDocument[]
 }
-type ChatSearchResultsEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
-  search_results?: ChatSearchResult[] | undefined
-  documents?: ChatDocument[] | undefined
-}
-type ChatTextGenerationEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
-  text: string
-}
-type ChatCitationGenerationEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
-  citations: ChatCitation[]
-}
-type ChatToolCallsGenerationEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
-  text?: string | undefined
-  tool_calls: ToolCall[]
-}
-type ChatStreamEndEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
+type ChatTextGenerationEvent = ChatStreamEvent & { text: string }
+type ChatCitationGenerationEvent = ChatStreamEvent & { citations: ChatCitation[] }
+type ChatToolCallsGenerationEvent = ChatStreamEvent & { text?: string; tool_calls: ToolCall[] }
+type ChatStreamEndEvent = ChatStreamEvent & {
   finish_reason: 'COMPLETE' | 'ERROR_LIMIT' | 'MAX_TOKENS' | 'ERROR' | 'ERROR_TOXIC'
   response: NonStreamedChatResponse
 }
-type ToolCallDelta = {
-  name?: string | undefined
-  index?: number | undefined
-  parameters?: string | undefined
-  text?: string | undefined
-}
-type ChatToolCallsChunkEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
-  tool_call_delta: ToolCallDelta
-  text?: string | undefined
-}
-type ChatDebugEvent = {
-  event_type:
-    | 'stream-start'
-    | 'search-queries-generation'
-    | 'search-results'
-    | 'text-generation'
-    | 'citation-generation'
-    | 'stream-end'
-    | 'debug'
-  prompt?: string | undefined
-}
+type ToolCallDelta = { name?: string; index?: number; parameters?: string; text?: string }
+type ChatToolCallsChunkEvent = ChatStreamEvent & { tool_call_delta: ToolCallDelta; text?: string }
+type ChatDebugEvent = ChatStreamEvent & { prompt?: string }
 type StreamedChatResponse =
   | ChatStreamStartEvent
   | ChatSearchQueriesGenerationEvent
@@ -215,43 +115,33 @@ type StreamedChatResponse =
   | ChatDebugEvent
 type ChatTextContent = { type: 'text'; text: string }
 type ContentType = 'text' | 'image_url'
-type ImageUrl = { url: string; detail?: 'auto' | 'low' | 'high' | undefined }
+type ImageUrl = { url: string; detail?: 'auto' | 'low' | 'high' }
 type ImageContent = { type: ContentType; image_url: ImageUrl }
 type Content = ChatTextContent | ImageContent
 type UserMessageV2 = { role: 'user'; content: string | Content[] }
-type ToolCallV2 = {
-  id: string
-  type: 'function'
-  function?: { name?: string | undefined; arguments?: string | undefined } | undefined
-}
+type ToolCallV2 = { id: string; type: 'function'; function?: { name?: string; arguments?: string } }
 type ChatThinkingContent = { type: 'thinking'; thinking: string }
-type ChatToolSource = {
-  id?: string | undefined
-  tool_output?: { [x: string]: unknown } | undefined
-}
-type ChatDocumentSource = {
-  id?: string | undefined
-  document?: { [x: string]: unknown } | undefined
-}
+type ChatToolSource = { id?: string; tool_output?: { [key: string]: unknown } }
+type ChatDocumentSource = { id?: string; document?: { [key: string]: unknown } }
 type Source = ChatToolSource | ChatDocumentSource
 type CitationType = 'TEXT_CONTENT' | 'THINKING_CONTENT' | 'PLAN'
 type Citation = {
-  start?: number | undefined
-  end?: number | undefined
-  text?: string | undefined
-  sources?: Source[] | undefined
-  content_index?: number | undefined
-  type?: CitationType | undefined
+  start?: number
+  end?: number
+  text?: string
+  sources?: Source[]
+  content_index?: number
+  type?: CitationType
 }
 type AssistantMessageV2 = {
   role: 'assistant'
-  tool_calls?: ToolCallV2[] | undefined
-  tool_plan?: string | undefined
-  content?: string | (ChatTextContent | ChatThinkingContent)[] | undefined
-  citations?: Citation[] | undefined
+  tool_calls?: ToolCallV2[]
+  tool_plan?: string
+  content?: string | (ChatTextContent | ChatThinkingContent)[]
+  citations?: Citation[]
 }
 type SystemMessageV2 = { role: 'system'; content: string | ChatTextContent[] }
-type Document = { data: { [x: string]: unknown }; id?: string | undefined }
+type Document = { data: { [key: string]: unknown }; id?: string }
 type DocumentContent = { type: 'document'; document: Document }
 type ToolContent = ChatTextContent | DocumentContent
 type ToolMessageV2 = { role: 'tool'; tool_call_id: string; content: string | ToolContent[] }
@@ -259,19 +149,14 @@ type ChatMessageV2 = UserMessageV2 | AssistantMessageV2 | SystemMessageV2 | Tool
 type ChatMessages = ChatMessageV2[]
 type ToolV2 = {
   type: 'function'
-  function?:
-    | { name: string; description?: string | undefined; parameters: { [x: string]: unknown } }
-    | undefined
+  function?: { name: string; description?: string; parameters: { [key: string]: unknown } }
 }
-type CitationOptions = { mode?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined }
+type CitationOptions = { mode?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' }
 type ResponseFormatTypeV2 = 'text' | 'json_object'
 type ChatTextResponseFormatV2 = { type: ResponseFormatTypeV2 }
-type JsonResponseFormatV2 = {
-  type: ResponseFormatTypeV2
-  json_schema?: { [x: string]: unknown } | undefined
-}
+type JsonResponseFormatV2 = { type: ResponseFormatTypeV2; json_schema?: { [key: string]: unknown } }
 type ResponseFormatV2 = ChatTextResponseFormatV2 | JsonResponseFormatV2
-type Thinking = { type: 'enabled' | 'disabled'; token_budget?: number | undefined }
+type Thinking = { type: 'enabled' | 'disabled'; token_budget?: number }
 type ChatFinishReason =
   | 'COMPLETE'
   | 'STOP_SEQUENCE'
@@ -281,36 +166,30 @@ type ChatFinishReason =
   | 'TIMEOUT'
 type AssistantMessageResponse = {
   role: 'assistant'
-  tool_calls?: ToolCallV2[] | undefined
-  tool_plan?: string | undefined
-  content?: (ChatTextContent | ChatThinkingContent)[] | undefined
-  citations?: Citation[] | undefined
+  tool_calls?: ToolCallV2[]
+  tool_plan?: string
+  content?: (ChatTextContent | ChatThinkingContent)[]
+  citations?: Citation[]
 }
 type Usage = {
-  billed_units?:
-    | {
-        input_tokens?: number | undefined
-        output_tokens?: number | undefined
-        search_units?: number | undefined
-        classifications?: number | undefined
-      }
-    | undefined
-  tokens?: { input_tokens?: number | undefined; output_tokens?: number | undefined } | undefined
-  cached_tokens?: number | undefined
+  billed_units?: {
+    input_tokens?: number
+    output_tokens?: number
+    search_units?: number
+    classifications?: number
+  }
+  tokens?: { input_tokens?: number; output_tokens?: number }
+  cached_tokens?: number
 }
-type LogprobItem = {
-  text?: string | undefined
-  token_ids: number[]
-  logprobs?: number[] | undefined
-}
+type LogprobItem = { text?: string; token_ids: number[]; logprobs?: number[] }
 type ChatResponseV2 = {
   id: string
   finish_reason: ChatFinishReason
   message: AssistantMessageResponse
-  usage?: Usage | undefined
-  logprobs?: LogprobItem[] | undefined
+  usage?: Usage
+  logprobs?: LogprobItem[]
 }
-type ChatMessageStartEvent = {
+type ChatStreamEventType = {
   type:
     | 'message-start'
     | 'content-start'
@@ -323,168 +202,36 @@ type ChatMessageStartEvent = {
     | 'citation-start'
     | 'citation-end'
     | 'message-end'
-  id?: string | undefined
-  delta?: { message?: { role?: 'assistant' | undefined } | undefined } | undefined
 }
-type ChatContentStartEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  index?: number | undefined
-  delta?:
-    | {
-        message?:
-          | {
-              content?:
-                | {
-                    thinking?: string | undefined
-                    text?: string | undefined
-                    type?: 'text' | 'thinking' | undefined
-                  }
-                | undefined
-            }
-          | undefined
-      }
-    | undefined
+type ChatMessageStartEvent = ChatStreamEventType & {
+  id?: string
+  delta?: { message?: { role?: 'assistant' } }
 }
-type ChatContentDeltaEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  index?: number | undefined
-  delta?:
-    | {
-        message?:
-          | { content?: { thinking?: string | undefined; text?: string | undefined } | undefined }
-          | undefined
-      }
-    | undefined
-  logprobs?: LogprobItem | undefined
+type ChatContentStartEvent = ChatStreamEventType & {
+  index?: number
+  delta?: {
+    message?: { content?: { thinking?: string; text?: string; type?: 'text' | 'thinking' } }
+  }
 }
-type ChatContentEndEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  index?: number | undefined
+type ChatContentDeltaEvent = ChatStreamEventType & {
+  index?: number
+  delta?: { message?: { content?: { thinking?: string; text?: string } } }
+  logprobs?: LogprobItem
 }
-type ChatToolPlanDeltaEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  delta?: { message?: { tool_plan?: string | undefined } | undefined } | undefined
+type ChatContentEndEvent = ChatStreamEventType & { index?: number }
+type ChatToolPlanDeltaEvent = ChatStreamEventType & { delta?: { message?: { tool_plan?: string } } }
+type ChatToolCallStartEvent = ChatStreamEventType & {
+  index?: number
+  delta?: { message?: { tool_calls?: ToolCallV2 } }
 }
-type ChatToolCallStartEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  index?: number | undefined
-  delta?: { message?: { tool_calls?: ToolCallV2 | undefined } | undefined } | undefined
+type ChatToolCallDeltaEvent = ChatStreamEventType & {
+  index?: number
+  delta?: { message?: { tool_calls?: { function?: { arguments?: string } } } }
 }
-type ChatToolCallDeltaEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  index?: number | undefined
-  delta?:
-    | {
-        message?:
-          | {
-              tool_calls?: { function?: { arguments?: string | undefined } | undefined } | undefined
-            }
-          | undefined
-      }
-    | undefined
-}
-type ChatToolCallEndEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  index?: number | undefined
-}
-type ChatMessageEndEvent = {
-  type:
-    | 'message-start'
-    | 'content-start'
-    | 'content-delta'
-    | 'content-end'
-    | 'tool-call-start'
-    | 'tool-call-delta'
-    | 'tool-call-end'
-    | 'tool-plan-delta'
-    | 'citation-start'
-    | 'citation-end'
-    | 'message-end'
-  id?: string | undefined
-  delta?:
-    | {
-        error?: string | undefined
-        finish_reason?: ChatFinishReason | undefined
-        usage?: Usage | undefined
-      }
-    | undefined
+type ChatToolCallEndEvent = ChatStreamEventType & { index?: number }
+type ChatMessageEndEvent = ChatStreamEventType & {
+  id?: string
+  delta?: { error?: string; finish_reason?: ChatFinishReason; usage?: Usage }
 }
 type StreamedChatResponseV2 =
   | ChatMessageStartEvent
@@ -526,61 +273,50 @@ type ParseTableContentType = 'html'
 type ParseTableBlock = {
   type: ParseTableContentType
   html: string
-  title?: string | undefined
-  description?: string | undefined
+  title?: string
+  description?: string
   bounding_box: ParseBoundingBox
   bounding_box_normalized: ParseBoundingBoxNormalized
 }
 type ParseTableContentBlock = { type: 'table'; table: ParseTableBlock }
 type ParseBlock = ParseTextContentBlock | ParseImageContentBlock | ParseTableContentBlock
 type ParseBlocksPageVariant = { index: number; type: 'blocks'; blocks: ParseBlock[] }
-type ParseMarkdownPage = { content: string; images?: ParseImageBlock[] | undefined }
+type ParseMarkdownPage = { content: string; images?: ParseImageBlock[] }
 type ParseMarkdownPageVariant = { index: number; type: 'markdown'; markdown: ParseMarkdownPage }
 type ParsePage = ParseBlocksPageVariant | ParseMarkdownPageVariant
 type ParseResponse = {
   id: string
   pages: ParsePage[]
-  meta?: ApiMeta | undefined
-  finish_reason?: ChatFinishReason | undefined
+  meta?: ApiMeta
+  finish_reason?: ChatFinishReason
 }
 type SingleGeneration = {
   id: string
   text: string
-  index?: number | undefined
-  likelihood?: number | undefined
-  token_likelihoods?: { token: string; likelihood: number }[] | undefined
+  index?: number
+  likelihood?: number
+  token_likelihoods?: { token: string; likelihood: number }[]
 }
-type Generation = {
-  id: string
-  prompt?: string | undefined
-  generations: SingleGeneration[]
-  meta?: ApiMeta | undefined
-}
-type GenerateStreamText = {
-  event_type: 'text-generation' | 'stream-end' | 'stream-error'
+type Generation = { id: string; prompt?: string; generations: SingleGeneration[]; meta?: ApiMeta }
+type GenerateStreamEvent = { event_type: 'text-generation' | 'stream-end' | 'stream-error' }
+type GenerateStreamText = GenerateStreamEvent & {
   text: string
-  index?: number | undefined
+  index?: number
   is_finished: boolean
 }
 type SingleGenerationInStream = {
   id: string
   text: string
-  index?: number | undefined
+  index?: number
   finish_reason: FinishReason
 }
-type GenerateStreamEnd = {
-  event_type: 'text-generation' | 'stream-end' | 'stream-error'
+type GenerateStreamEnd = GenerateStreamEvent & {
   is_finished: boolean
-  finish_reason?: FinishReason | undefined
-  response: {
-    id: string
-    prompt?: string | undefined
-    generations?: SingleGenerationInStream[] | undefined
-  }
+  finish_reason?: FinishReason
+  response: { id: string; prompt?: string; generations?: SingleGenerationInStream[] }
 }
-type GenerateStreamError = {
-  event_type: 'text-generation' | 'stream-end' | 'stream-error'
-  index?: number | undefined
+type GenerateStreamError = GenerateStreamEvent & {
+  index?: number
   is_finished: boolean
   finish_reason: FinishReason
   err: string
@@ -590,32 +326,32 @@ type EmbedInputType = 'search_document' | 'search_query' | 'classification' | 'c
 type EmbeddingType = 'float' | 'int8' | 'uint8' | 'binary' | 'ubinary' | 'base64'
 type Image = { width: number; height: number; format: string; bit_depth: number }
 type EmbedFloatsResponse = {
-  response_type?: 'embeddings_floats' | 'embeddings_by_type' | undefined
+  response_type?: 'embeddings_floats' | 'embeddings_by_type'
   id: string
   embeddings: number[][]
   texts: string[]
-  images?: Image[] | undefined
-  meta?: ApiMeta | undefined
+  images?: Image[]
+  meta?: ApiMeta
 }
 type EmbedByTypeResponse = {
-  response_type?: 'embeddings_floats' | 'embeddings_by_type' | undefined
+  response_type?: 'embeddings_floats' | 'embeddings_by_type'
   id: string
   embeddings: {
-    float?: number[][] | undefined
-    int8?: number[][] | undefined
-    uint8?: number[][] | undefined
-    binary?: number[][] | undefined
-    ubinary?: number[][] | undefined
-    base64?: string[] | undefined
+    float?: number[][]
+    int8?: number[][]
+    uint8?: number[][]
+    binary?: number[][]
+    ubinary?: number[][]
+    base64?: string[]
   }
-  texts?: string[] | undefined
-  images?: Image[] | undefined
-  meta?: ApiMeta | undefined
+  texts?: string[]
+  images?: Image[]
+  meta?: ApiMeta
 }
 type EmbedContentType = 'text' | 'image_url'
 type EmbedImageUrl = { url: string }
-type EmbedImage = { type?: EmbedContentType | undefined; image_url?: EmbedImageUrl | undefined }
-type EmbedText = { type?: EmbedContentType | undefined; text?: string | undefined }
+type EmbedImage = { type?: EmbedContentType; image_url?: EmbedImageUrl }
+type EmbedText = { type?: EmbedContentType; text?: string }
 type EmbedContent = EmbedImage | EmbedText
 type EmbedInput = { content: EmbedContent[] }
 type BatchStatus =
@@ -627,57 +363,53 @@ type BatchStatus =
   | 'BATCH_STATUS_FAILED'
   | 'BATCH_STATUS_CANCELED'
 type Batch = {
-  id?: string | undefined
+  id?: string
   name: string
-  creator_id?: string | undefined
-  org_id?: string | undefined
-  status?: BatchStatus | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  creator_id?: string
+  org_id?: string
+  status?: BatchStatus
+  created_at?: string
+  updated_at?: string
   input_dataset_id: string
-  output_dataset_id?: string | undefined
-  input_tokens?: string | undefined
-  output_tokens?: string | undefined
+  output_dataset_id?: string
+  input_tokens?: string
+  output_tokens?: string
   model: string
-  num_records?: number | undefined
-  num_successful_records?: number | undefined
-  num_failed_records?: number | undefined
-  status_reason?: string | undefined
+  num_records?: number
+  num_successful_records?: number
+  num_failed_records?: number
+  status_reason?: string
 }
-type ListBatchesResponse = { batches?: Batch[] | undefined; next_page_token?: string | undefined }
-type BatchError = { message?: string | undefined }
+type ListBatchesResponse = { batches?: Batch[]; next_page_token?: string }
+type BatchError = { message?: string }
 type CreateBatchResponse = { batch: Batch }
 type GetBatchResponse = { batch: Batch }
-type CancelBatchResponse = { [x: string]: unknown }
+type CancelBatchResponse = { [key: string]: unknown }
 type CreateEmbedJobRequest = {
   model: string
   dataset_id: string
   input_type: EmbedInputType
-  name?: string | undefined
-  embedding_types?: EmbeddingType[] | undefined
-  truncate?: 'START' | 'END' | undefined
+  name?: string
+  embedding_types?: EmbeddingType[]
+  truncate?: 'START' | 'END'
 }
-type CreateEmbedJobResponse = { job_id: string; meta?: ApiMeta | undefined }
+type CreateEmbedJobResponse = { job_id: string; meta?: ApiMeta }
 type EmbedJob = {
   job_id: string
-  name?: string | undefined
+  name?: string
   status: 'processing' | 'complete' | 'cancelling' | 'cancelled' | 'failed'
   created_at: string
   input_dataset_id: string
-  output_dataset_id?: string | undefined
+  output_dataset_id?: string
   model: string
   truncate: 'START' | 'END'
-  meta?: ApiMeta | undefined
+  meta?: ApiMeta
 }
-type ListEmbedJobResponse = { embed_jobs?: EmbedJob[] | undefined }
+type ListEmbedJobResponse = { embed_jobs?: EmbedJob[] }
 type RerankDocument = { text: string }
-type RerankRelevantSpans = {
-  mode: 'enabled' | 'disabled'
-  threshold?: number | undefined
-  max_spans?: number | undefined
-}
+type RerankRelevantSpans = { mode: 'enabled' | 'disabled'; threshold?: number; max_spans?: number }
 type RerankRelevantSpanResponse = { start: number; end: number; score: number }
-type ClassifyExample = { text?: string | undefined; label?: string | undefined }
+type ClassifyExample = { text?: string; label?: string }
 type DatasetType =
   | 'embed-input'
   | 'embed-result'
@@ -701,45 +433,37 @@ type DatasetValidationStatus =
 type DatasetPart = {
   id: string
   name: string
-  url?: string | undefined
-  index?: number | undefined
-  size_bytes?: number | undefined
-  num_rows?: number | undefined
-  original_url?: string | undefined
-  samples?: string[] | undefined
+  url?: string
+  index?: number
+  size_bytes?: number
+  num_rows?: number
+  original_url?: string
+  samples?: string[]
 }
-type ParseInfo = { separator?: string | undefined; delimiter?: string | undefined }
+type ParseInfo = { separator?: string; delimiter?: string }
 type RerankerDataMetrics = {
-  num_train_queries?: number | undefined
-  num_train_relevant_passages?: number | undefined
-  num_train_hard_negatives?: number | undefined
-  num_eval_queries?: number | undefined
-  num_eval_relevant_passages?: number | undefined
-  num_eval_hard_negatives?: number | undefined
+  num_train_queries?: number
+  num_train_relevant_passages?: number
+  num_train_hard_negatives?: number
+  num_eval_queries?: number
+  num_eval_relevant_passages?: number
+  num_eval_hard_negatives?: number
 }
-type ChatDataMetrics = {
-  num_train_turns?: number | undefined
-  num_eval_turns?: number | undefined
-  preamble?: string | undefined
-}
-type LabelMetric = {
-  total_examples?: number | undefined
-  label?: string | undefined
-  samples?: string[] | undefined
-}
-type ClassifyDataMetrics = { label_metrics?: LabelMetric[] | undefined }
+type ChatDataMetrics = { num_train_turns?: number; num_eval_turns?: number; preamble?: string }
+type LabelMetric = { total_examples?: number; label?: string; samples?: string[] }
+type ClassifyDataMetrics = { label_metrics?: LabelMetric[] }
 type FinetuneDatasetMetrics = {
-  trainable_token_count?: number | undefined
-  total_examples?: number | undefined
-  train_examples?: number | undefined
-  train_size_bytes?: number | undefined
-  eval_examples?: number | undefined
-  eval_size_bytes?: number | undefined
-  reranker_data_metrics?: RerankerDataMetrics | undefined
-  chat_data_metrics?: ChatDataMetrics | undefined
-  classify_data_metrics?: ClassifyDataMetrics | undefined
+  trainable_token_count?: number
+  total_examples?: number
+  train_examples?: number
+  train_size_bytes?: number
+  eval_examples?: number
+  eval_size_bytes?: number
+  reranker_data_metrics?: RerankerDataMetrics
+  chat_data_metrics?: ChatDataMetrics
+  classify_data_metrics?: ClassifyDataMetrics
 }
-type Metrics = { finetune_dataset_metrics?: FinetuneDatasetMetrics | undefined }
+type Metrics = { finetune_dataset_metrics?: FinetuneDatasetMetrics }
 type Dataset = {
   id: string
   name: string
@@ -747,71 +471,71 @@ type Dataset = {
   updated_at: string
   dataset_type: DatasetType
   validation_status: DatasetValidationStatus
-  validation_error?: string | undefined
-  schema?: string | undefined
-  required_fields?: string[] | undefined
-  preserve_fields?: string[] | undefined
-  dataset_parts?: DatasetPart[] | undefined
-  validation_warnings?: string[] | undefined
-  parse_info?: ParseInfo | undefined
-  metrics?: Metrics | undefined
+  validation_error?: string
+  schema?: string
+  required_fields?: string[]
+  preserve_fields?: string[]
+  dataset_parts?: DatasetPart[]
+  validation_warnings?: string[]
+  parse_info?: ParseInfo
+  metrics?: Metrics
 }
 type ConnectorOAuth = {
-  client_id?: string | undefined
-  client_secret?: string | undefined
+  client_id?: string
+  client_secret?: string
   authorize_url: string
   token_url: string
-  scope?: string | undefined
+  scope?: string
 }
 type Connector = {
   id: string
-  organization_id?: string | undefined
+  organization_id?: string
   name: string
-  description?: string | undefined
-  url?: string | undefined
+  description?: string
+  url?: string
   created_at: string
   updated_at: string
-  excludes?: string[] | undefined
-  auth_type?: string | undefined
-  oauth?: ConnectorOAuth | undefined
-  auth_status?: 'valid' | 'expired' | undefined
-  active?: boolean | undefined
-  continue_on_failure?: boolean | undefined
+  excludes?: string[]
+  auth_type?: string
+  oauth?: ConnectorOAuth
+  auth_status?: 'valid' | 'expired'
+  active?: boolean
+  continue_on_failure?: boolean
 }
-type ListConnectorsResponse = { connectors: Connector[]; total_count?: number | undefined }
+type ListConnectorsResponse = { connectors: Connector[]; total_count?: number }
 type CreateConnectorOAuth = {
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  authorize_url?: string | undefined
-  token_url?: string | undefined
-  scope?: string | undefined
+  client_id?: string
+  client_secret?: string
+  authorize_url?: string
+  token_url?: string
+  scope?: string
 }
 type AuthTokenType = 'bearer' | 'basic' | 'noscheme'
 type CreateConnectorServiceAuth = { type: AuthTokenType; token: string }
 type CreateConnectorRequest = {
   name: string
-  description?: string | undefined
+  description?: string
   url: string
-  excludes?: string[] | undefined
-  oauth?: CreateConnectorOAuth | undefined
-  active?: boolean | undefined
-  continue_on_failure?: boolean | undefined
-  service_auth?: CreateConnectorServiceAuth | undefined
+  excludes?: string[]
+  oauth?: CreateConnectorOAuth
+  active?: boolean
+  continue_on_failure?: boolean
+  service_auth?: CreateConnectorServiceAuth
 }
 type CreateConnectorResponse = { connector: Connector }
 type GetConnectorResponse = { connector: Connector }
 type UpdateConnectorRequest = {
-  name?: string | undefined
-  url?: string | undefined
-  excludes?: string[] | undefined
-  oauth?: CreateConnectorOAuth | undefined
-  active?: boolean | undefined
-  continue_on_failure?: boolean | undefined
-  service_auth?: CreateConnectorServiceAuth | undefined
+  name?: string
+  url?: string
+  excludes?: string[]
+  oauth?: CreateConnectorOAuth
+  active?: boolean
+  continue_on_failure?: boolean
+  service_auth?: CreateConnectorServiceAuth
 }
 type UpdateConnectorResponse = { connector: Connector }
-type DeleteConnectorResponse = { [x: string]: unknown }
-type OAuthAuthorizeResponse = { redirect_url?: string | undefined }
+type DeleteConnectorResponse = { [key: string]: unknown }
+type OAuthAuthorizeResponse = { redirect_url?: string }
 type CompatibleEndpoint =
   | 'chat'
   | 'embed'
@@ -821,26 +545,24 @@ type CompatibleEndpoint =
   | 'rate'
   | 'generate'
 type GetModelResponse = {
-  name?: string | undefined
-  is_deprecated?: boolean | undefined
-  endpoints?: CompatibleEndpoint[] | undefined
-  finetuned?: boolean | undefined
-  context_length?: number | undefined
-  tokenizer_url?: string | undefined
-  default_endpoints?: CompatibleEndpoint[] | undefined
-  features?: string[] | undefined
-  sampling_defaults?:
-    | {
-        temperature?: number | undefined
-        k?: number | undefined
-        p?: number | undefined
-        frequency_penalty?: number | undefined
-        presence_penalty?: number | undefined
-        max_tokens_per_doc?: number | undefined
-      }
-    | undefined
+  name?: string
+  is_deprecated?: boolean
+  endpoints?: CompatibleEndpoint[]
+  finetuned?: boolean
+  context_length?: number
+  tokenizer_url?: string
+  default_endpoints?: CompatibleEndpoint[]
+  features?: string[]
+  sampling_defaults?: {
+    temperature?: number
+    k?: number
+    p?: number
+    frequency_penalty?: number
+    presence_penalty?: number
+    max_tokens_per_doc?: number
+  }
 }
-type ListModelsResponse = { models: GetModelResponse[]; next_page_token?: string | undefined }
+type ListModelsResponse = { models: GetModelResponse[]; next_page_token?: string }
 type BaseType =
   | 'BASE_TYPE_UNSPECIFIED'
   | 'BASE_TYPE_GENERATIVE'
@@ -848,34 +570,29 @@ type BaseType =
   | 'BASE_TYPE_RERANK'
   | 'BASE_TYPE_CHAT'
 type Strategy = 'STRATEGY_UNSPECIFIED' | 'STRATEGY_VANILLA' | 'STRATEGY_TFEW'
-type BaseModel = {
-  name?: string | undefined
-  version?: string | undefined
-  base_type: BaseType
-  strategy?: Strategy | undefined
-}
+type BaseModel = { name?: string; version?: string; base_type: BaseType; strategy?: Strategy }
 type LoraTargetModules =
   | 'LORA_TARGET_MODULES_UNSPECIFIED'
   | 'LORA_TARGET_MODULES_QV'
   | 'LORA_TARGET_MODULES_QKVO'
   | 'LORA_TARGET_MODULES_QKVO_FFN'
 type Hyperparameters = {
-  early_stopping_patience?: number | undefined
-  early_stopping_threshold?: number | undefined
-  train_batch_size?: number | undefined
-  train_epochs?: number | undefined
-  learning_rate?: number | undefined
-  lora_alpha?: number | undefined
-  lora_rank?: number | undefined
-  lora_target_modules?: LoraTargetModules | undefined
+  early_stopping_patience?: number
+  early_stopping_threshold?: number
+  train_batch_size?: number
+  train_epochs?: number
+  learning_rate?: number
+  lora_alpha?: number
+  lora_rank?: number
+  lora_target_modules?: LoraTargetModules
 }
-type WandbConfig = { project: string; api_key: string; entity?: string | undefined }
+type WandbConfig = { project: string; api_key: string; entity?: string }
 type Settings = {
   base_model: BaseModel
   dataset_id: string
-  hyperparameters?: Hyperparameters | undefined
-  multi_label?: boolean | undefined
-  wandb?: WandbConfig | undefined
+  hyperparameters?: Hyperparameters
+  multi_label?: boolean
+  wandb?: WandbConfig
 }
 type Status =
   | 'STATUS_UNSPECIFIED'
@@ -888,45 +605,37 @@ type Status =
   | 'STATUS_PAUSED'
   | 'STATUS_QUEUED'
 type FinetunedModel = {
-  id?: string | undefined
+  id?: string
   name: string
-  creator_id?: string | undefined
-  organization_id?: string | undefined
+  creator_id?: string
+  organization_id?: string
   settings: Settings
-  status?: Status | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  completed_at?: string | undefined
-  last_used?: string | undefined
+  status?: Status
+  created_at?: string
+  updated_at?: string
+  completed_at?: string
+  last_used?: string
 }
 type ListFinetunedModelsResponse = {
-  finetuned_models?: FinetunedModel[] | undefined
-  next_page_token?: string | undefined
-  total_size?: number | undefined
+  finetuned_models?: FinetunedModel[]
+  next_page_token?: string
+  total_size?: number
 }
-type Error = { message?: string | undefined }
-type CreateFinetunedModelResponse = { finetuned_model?: FinetunedModel | undefined }
-type UpdateFinetunedModelResponse = { finetuned_model?: FinetunedModel | undefined }
-type GetFinetunedModelResponse = { finetuned_model?: FinetunedModel | undefined }
-type DeleteFinetunedModelResponse = { [x: string]: unknown }
-type Event = {
-  user_id?: string | undefined
-  status?: Status | undefined
-  created_at?: string | undefined
-}
-type ListEventsResponse = {
-  events?: Event[] | undefined
-  next_page_token?: string | undefined
-  total_size?: number | undefined
-}
+type Error = { message?: string }
+type CreateFinetunedModelResponse = { finetuned_model?: FinetunedModel }
+type UpdateFinetunedModelResponse = { finetuned_model?: FinetunedModel }
+type GetFinetunedModelResponse = { finetuned_model?: FinetunedModel }
+type DeleteFinetunedModelResponse = { [key: string]: unknown }
+type Event = { user_id?: string; status?: Status; created_at?: string }
+type ListEventsResponse = { events?: Event[]; next_page_token?: string; total_size?: number }
 type TrainingStepMetrics = {
-  created_at?: string | undefined
-  step_number?: number | undefined
-  metrics?: { [x: string]: number } | undefined
+  created_at?: string
+  step_number?: number
+  metrics?: { [key: string]: number }
 }
 type ListTrainingStepMetricsResponse = {
-  step_metrics?: TrainingStepMetrics[] | undefined
-  next_page_token?: string | undefined
+  step_metrics?: TrainingStepMetrics[]
+  next_page_token?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -934,39 +643,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/chat': {
       $post:
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
             output: NonStreamedChatResponse | StreamedChatResponse
@@ -974,402 +678,352 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: {
-              header: {
-                'X-Client-Name'?: string | undefined
-                Accepts?: 'text/event-stream' | undefined
-              }
-            } & {
+            input: { header: { 'X-Client-Name'?: string; Accepts?: 'text/event-stream' } } & {
               json: {
                 message: string
-                model?: string | undefined
-                stream?: boolean | undefined
-                preamble?: string | undefined
-                chat_history?: Message[] | undefined
-                conversation_id?: string | undefined
-                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER' | undefined
-                connectors?: ChatConnector[] | undefined
-                search_queries_only?: boolean | undefined
-                documents?: ChatDocument[] | undefined
-                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF' | undefined
-                temperature?: number | undefined
-                max_tokens?: number | undefined
-                max_input_tokens?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                seed?: number | undefined
-                stop_sequences?: string[] | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                raw_prompting?: boolean | undefined
-                tools?: Tool[] | undefined
-                tool_results?: ToolResult[] | undefined
-                force_single_step?: boolean | undefined
-                response_format?: ResponseFormat | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE' | undefined
+                model?: string
+                stream?: boolean
+                preamble?: string
+                chat_history?: Message[]
+                conversation_id?: string
+                prompt_truncation?: 'OFF' | 'AUTO' | 'AUTO_PRESERVE_ORDER'
+                connectors?: ChatConnector[]
+                search_queries_only?: boolean
+                documents?: ChatDocument[]
+                citation_quality?: 'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'
+                temperature?: number
+                max_tokens?: number
+                max_input_tokens?: number
+                k?: number
+                p?: number
+                seed?: number
+                stop_sequences?: string[]
+                frequency_penalty?: number
+                presence_penalty?: number
+                raw_prompting?: boolean
+                tools?: Tool[]
+                tool_results?: ToolResult[]
+                force_single_step?: boolean
+                response_format?: ResponseFormat
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'NONE'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -1378,29 +1032,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/chat': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
             output: ChatResponseV2 | StreamedChatResponseV2
@@ -1408,302 +1062,302 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                stream?: boolean | undefined
+                stream?: boolean
                 model: string
                 messages: ChatMessages
-                tools?: ToolV2[] | undefined
-                strict_tools?: boolean | undefined
-                documents?: (string | Document)[] | undefined
-                citation_options?: CitationOptions | undefined
-                response_format?: ResponseFormatV2 | undefined
-                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF' | undefined
-                max_tokens?: number | undefined
-                stop_sequences?: string[] | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                k?: number | undefined
-                p?: number | undefined
-                logprobs?: boolean | undefined
-                tool_choice?: 'REQUIRED' | 'NONE' | undefined
-                thinking?: Thinking | undefined
-                priority?: number | undefined
+                tools?: ToolV2[]
+                strict_tools?: boolean
+                documents?: (string | Document)[]
+                citation_options?: CitationOptions
+                response_format?: ResponseFormatV2
+                safety_mode?: 'CONTEXTUAL' | 'STRICT' | 'OFF'
+                max_tokens?: number
+                stop_sequences?: string[]
+                temperature?: number
+                seed?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                k?: number
+                p?: number
+                logprobs?: boolean
+                tool_choice?: 'REQUIRED' | 'NONE'
+                thinking?: Thinking
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -1712,134 +1366,90 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/parse': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
             output: ParseResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: {
-                model: string
-                document: ParseDocument
-                output_format?: ParseOutputFormat | undefined
-              }
+            input: { header: { 'X-Client-Name'?: string } } & {
+              json: { model: string; document: ParseDocument; output_format?: ParseOutputFormat }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -1848,25 +1458,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/generate': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
             output: Generation
@@ -1874,25 +1484,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
             output: GenerateStreamedResponse
@@ -1900,262 +1510,262 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 prompt: string
-                model?: string | undefined
-                num_generations?: number | undefined
-                stream?: boolean | undefined
-                max_tokens?: number | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                temperature?: number | undefined
-                seed?: number | undefined
-                preset?: string | undefined
-                end_sequences?: string[] | undefined
-                stop_sequences?: string[] | undefined
-                k?: number | undefined
-                p?: number | undefined
-                frequency_penalty?: number | undefined
-                presence_penalty?: number | undefined
-                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE' | undefined
-                raw_prompting?: boolean | undefined
+                model?: string
+                num_generations?: number
+                stream?: boolean
+                max_tokens?: number
+                truncate?: 'NONE' | 'START' | 'END'
+                temperature?: number
+                seed?: number
+                preset?: string
+                end_sequences?: string[]
+                stop_sequences?: string[]
+                k?: number
+                p?: number
+                frequency_penalty?: number
+                presence_penalty?: number
+                return_likelihoods?: 'GENERATION' | 'ALL' | 'NONE'
+                raw_prompting?: boolean
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -2164,14 +1774,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/embed': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
             output: EmbedFloatsResponse | EmbedByTypeResponse
@@ -2179,152 +1789,152 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
-                model?: string | undefined
-                input_type?: EmbedInputType | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                texts?: string[]
+                images?: string[]
+                model?: string
+                input_type?: EmbedInputType
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -2333,18 +1943,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/embed': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
             output: EmbedByTypeResponse
@@ -2352,192 +1962,192 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                texts?: string[] | undefined
-                images?: string[] | undefined
+                texts?: string[]
+                images?: string[]
                 model: string
                 input_type: EmbedInputType
-                inputs?: EmbedInput[] | undefined
-                max_tokens?: number | undefined
-                output_dimension?: number | undefined
-                embedding_types?: EmbeddingType[] | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
-                priority?: number | undefined
+                inputs?: EmbedInput[]
+                max_tokens?: number
+                output_dimension?: number
+                embedding_types?: EmbeddingType[]
+                truncate?: 'NONE' | 'START' | 'END'
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -2546,145 +2156,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/audio/transcriptions': {
       $post:
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
             output: { text: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: {
-              form: {
-                model: string
-                language: string
-                temperature?: number | undefined
-                file: File
-              }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { form: { model: string; language: string; temperature?: number; file: File } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -2693,128 +2226,100 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/batches': {
       $get:
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: ListBatchesResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: BatchError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: BatchError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: BatchError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: BatchError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: BatchError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: BatchError
             outputFormat: 'json'
             status: 503
           }
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: Batch }
+            input: { header: { 'X-Client-Name'?: string } } & { json: Batch }
             output: CreateBatchResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: Batch }
+            input: { header: { 'X-Client-Name'?: string } } & { json: Batch }
             output: BatchError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: Batch }
+            input: { header: { 'X-Client-Name'?: string } } & { json: Batch }
             output: BatchError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: Batch }
+            input: { header: { 'X-Client-Name'?: string } } & { json: Batch }
             output: BatchError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: Batch }
+            input: { header: { 'X-Client-Name'?: string } } & { json: Batch }
             output: BatchError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: Batch }
+            input: { header: { 'X-Client-Name'?: string } } & { json: Batch }
             output: BatchError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: Batch }
+            input: { header: { 'X-Client-Name'?: string } } & { json: Batch }
             output: BatchError
             outputFormat: 'json'
             status: 503
@@ -2824,43 +2329,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/batches/:id': {
       $get:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: GetBatchResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 503
@@ -2870,43 +2375,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/batches/:id:cancel': {
       $post:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: CancelBatchResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: BatchError
             outputFormat: 'json'
             status: 503
@@ -2916,157 +2421,135 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/embed-jobs': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
             output: CreateEmbedJobResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateEmbedJobRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateEmbedJobRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
       $get:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
+            input: { header: { 'X-Client-Name'?: string } }
             output: ListEmbedJobResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -3075,68 +2558,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/embed-jobs/:id': {
       $get:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: EmbedJob
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -3145,68 +2628,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/embed-jobs/:id/cancel': {
       $post:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -3215,186 +2698,182 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/rerank': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
             output: {
-              id?: string | undefined
-              results: {
-                document?: { text: string } | undefined
-                index: number
-                relevance_score: number
-              }[]
-              meta?: ApiMeta | undefined
+              id?: string
+              results: { document?: { text: string }; index: number; relevance_score: number }[]
+              meta?: ApiMeta
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
-                model?: string | undefined
+                model?: string
                 query: string
                 documents: (string | RerankDocument)[]
-                top_n?: number | undefined
-                rank_fields?: string[] | undefined
-                return_documents?: boolean | undefined
-                max_chunks_per_doc?: number | undefined
+                top_n?: number
+                rank_fields?: string[]
+                return_documents?: boolean
+                max_chunks_per_doc?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -3403,186 +2882,186 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/rerank': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
             output: {
-              id?: string | undefined
+              id?: string
               results: {
                 index: number
                 relevance_score: number
-                relevant_spans?: RerankRelevantSpanResponse[] | undefined
+                relevant_spans?: RerankRelevantSpanResponse[]
               }[]
-              meta?: ApiMeta | undefined
+              meta?: ApiMeta
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 model: string
                 query: string
                 documents: string[]
-                top_n?: number | undefined
-                max_tokens_per_doc?: number | undefined
-                relevant_spans?: RerankRelevantSpans | undefined
-                priority?: number | undefined
+                top_n?: number
+                max_tokens_per_doc?: number
+                relevant_spans?: RerankRelevantSpans
+                priority?: number
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -3591,169 +3070,169 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/classify': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
             output: {
               id: string
               classifications: {
                 id: string
-                input?: string | undefined
-                prediction?: string | undefined
+                input?: string
+                prediction?: string
                 predictions: string[]
-                confidence?: number | undefined
+                confidence?: number
                 confidences: number[]
-                labels: { [x: string]: { confidence?: number | undefined } }
+                labels: { [key: string]: { confidence?: number } }
                 classification_type: 'single-label' | 'multi-label'
               }[]
-              meta?: ApiMeta | undefined
+              meta?: ApiMeta
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 inputs: string[]
-                examples?: ClassifyExample[] | undefined
-                model?: string | undefined
-                preset?: string | undefined
-                truncate?: 'NONE' | 'START' | 'END' | undefined
+                examples?: ClassifyExample[]
+                model?: string
+                preset?: string
+                truncate?: 'NONE' | 'START' | 'END'
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -3766,17 +3245,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { id?: string | undefined }
+            output: { id?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -3785,17 +3264,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -3804,17 +3283,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -3823,17 +3302,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
@@ -3842,17 +3321,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -3861,17 +3340,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
@@ -3880,17 +3359,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -3899,17 +3378,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3918,17 +3397,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
@@ -3937,17 +3416,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
@@ -3956,17 +3435,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 name: string
                 type: DatasetType
-                keep_original_file?: boolean | undefined
-                skip_malformed_input?: boolean | undefined
-                keep_fields?: string[] | undefined
-                optional_fields?: string[] | undefined
-                text_separator?: string | undefined
-                csv_delimiter?: string | undefined
+                keep_original_file?: string
+                skip_malformed_input?: string
+                keep_fields?: unknown
+                optional_fields?: unknown
+                text_separator?: string
+                csv_delimiter?: string
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } } & {
-              form: { data: File; eval_data?: File | undefined }
+            } & { header: { 'X-Client-Name'?: string } } & {
+              form: { data: File; eval_data?: File }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -3974,165 +3453,165 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { datasets?: Dataset[] | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { datasets?: Dataset[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
             input: {
               query: {
-                datasetType?: string | undefined
-                before?: string | undefined
-                after?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                validationStatus?: DatasetValidationStatus | undefined
+                datasetType?: string
+                before?: string
+                after?: string
+                limit?: unknown
+                offset?: unknown
+                validationStatus?: DatasetValidationStatus
               }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -4141,68 +3620,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/datasets/usage': {
       $get:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { organization_usage?: number | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { organization_usage?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -4211,135 +3690,135 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/datasets/:id': {
       $get:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: { dataset: Dataset }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
       $delete:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -4348,182 +3827,178 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/summarize': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: {
-              id?: string | undefined
-              summary?: string | undefined
-              meta?: ApiMeta | undefined
-            }
+            output: { id?: string; summary?: string; meta?: ApiMeta }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: {
                 text: string
-                length?: 'short' | 'medium' | 'long' | undefined
-                format?: 'paragraph' | 'bullets' | undefined
-                model?: string | undefined
-                extractiveness?: 'low' | 'medium' | 'high' | undefined
-                temperature?: number | undefined
-                additional_command?: string | undefined
+                length?: 'short' | 'medium' | 'long'
+                format?: 'paragraph' | 'bullets'
+                model?: string
+                extractiveness?: 'low' | 'medium' | 'high'
+                temperature?: number
+                additional_command?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -4532,90 +4007,90 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/tokenize': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { tokens: number[]; token_strings: string[]; meta?: ApiMeta | undefined }
+            output: { tokens: number[]; token_strings: string[]; meta?: ApiMeta }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { text: string; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -4624,90 +4099,90 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/detokenize': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { text: string; meta?: ApiMeta | undefined }
+            output: { text: string; meta?: ApiMeta }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
+            input: { header: { 'X-Client-Name'?: string } } & {
               json: { tokens: number[]; model: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -4716,179 +4191,157 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/connectors': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
             output: ListConnectorsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } } & {
-              header: { 'X-Client-Name'?: string | undefined }
+            input: { query: { limit?: unknown; offset?: unknown } } & {
+              header: { 'X-Client-Name'?: string }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
             output: CreateConnectorResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & {
-              json: CreateConnectorRequest
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } } & { json: CreateConnectorRequest }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -4897,224 +4350,224 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/connectors/:id': {
       $get:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: GetConnectorResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
       $patch:
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
             output: UpdateConnectorResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & { json: UpdateConnectorRequest }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
+              json: UpdateConnectorRequest
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
       $delete:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: DeleteConnectorResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -5123,90 +4576,90 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/connectors/:id/oauth/authorize': {
       $post:
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: OAuthAuthorizeResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { id: string } } & {
-              query: { after_token_redirect?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { id: string } } & { query: { after_token_redirect?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -5215,90 +4668,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/models/:model': {
       $get:
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
             output: GetModelResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { model: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { param: { model: string } } & { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -5309,10 +4740,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
             output: ListModelsResponse
@@ -5322,130 +4753,130 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
             input: {
               query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                endpoint?: CompatibleEndpoint | undefined
-                default_only?: boolean | undefined
+                page_size?: unknown
+                page_token?: string
+                endpoint?: CompatibleEndpoint
+                default_only?: string
               }
             }
-            output: { message?: string | undefined; id?: string | undefined }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -5454,72 +4885,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/check-api-key': {
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: {
-              valid: boolean
-              organization_id?: string | undefined
-              owner_id?: string | undefined
-            }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { valid: boolean; organization_id?: string; owner_id?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 501
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } }
-            output: { message?: string | undefined; id?: string | undefined }
+            input: { header: { 'X-Client-Name'?: string } }
+            output: { message?: string; id?: string }
             outputFormat: 'json'
             status: 504
           }
@@ -5528,128 +4955,100 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/finetuning/finetuned-models': {
       $get:
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: ListFinetunedModelsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { query: { page_size?: unknown; page_token?: string; order_by?: string } } & {
+              header: { 'X-Client-Name'?: string }
+            }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $post:
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: FinetunedModel }
+            input: { header: { 'X-Client-Name'?: string } } & { json: FinetunedModel }
             output: CreateFinetunedModelResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: FinetunedModel }
+            input: { header: { 'X-Client-Name'?: string } } & { json: FinetunedModel }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: FinetunedModel }
+            input: { header: { 'X-Client-Name'?: string } } & { json: FinetunedModel }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: FinetunedModel }
+            input: { header: { 'X-Client-Name'?: string } } & { json: FinetunedModel }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: FinetunedModel }
+            input: { header: { 'X-Client-Name'?: string } } & { json: FinetunedModel }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: FinetunedModel }
+            input: { header: { 'X-Client-Name'?: string } } & { json: FinetunedModel }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { header: { 'X-Client-Name'?: string | undefined } } & { json: FinetunedModel }
+            input: { header: { 'X-Client-Name'?: string } } & { json: FinetunedModel }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -5659,19 +5058,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/finetuning/finetuned-models/:id': {
       $patch:
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & {
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
               json: {
                 name: string
-                creator_id?: string | undefined
-                organization_id?: string | undefined
+                creator_id?: string
+                organization_id?: string
                 settings: Settings
-                status?: Status | undefined
-                created_at?: string | undefined
-                updated_at?: string | undefined
-                completed_at?: string | undefined
-                last_used?: string | undefined
+                status?: Status
+                created_at?: string
+                updated_at?: string
+                completed_at?: string
+                last_used?: string
               }
             }
             output: UpdateFinetunedModelResponse
@@ -5679,19 +5076,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & {
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
               json: {
                 name: string
-                creator_id?: string | undefined
-                organization_id?: string | undefined
+                creator_id?: string
+                organization_id?: string
                 settings: Settings
-                status?: Status | undefined
-                created_at?: string | undefined
-                updated_at?: string | undefined
-                completed_at?: string | undefined
-                last_used?: string | undefined
+                status?: Status
+                created_at?: string
+                updated_at?: string
+                completed_at?: string
+                last_used?: string
               }
             }
             output: Error
@@ -5699,19 +5094,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & {
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
               json: {
                 name: string
-                creator_id?: string | undefined
-                organization_id?: string | undefined
+                creator_id?: string
+                organization_id?: string
                 settings: Settings
-                status?: Status | undefined
-                created_at?: string | undefined
-                updated_at?: string | undefined
-                completed_at?: string | undefined
-                last_used?: string | undefined
+                status?: Status
+                created_at?: string
+                updated_at?: string
+                completed_at?: string
+                last_used?: string
               }
             }
             output: Error
@@ -5719,19 +5112,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & {
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
               json: {
                 name: string
-                creator_id?: string | undefined
-                organization_id?: string | undefined
+                creator_id?: string
+                organization_id?: string
                 settings: Settings
-                status?: Status | undefined
-                created_at?: string | undefined
-                updated_at?: string | undefined
-                completed_at?: string | undefined
-                last_used?: string | undefined
+                status?: Status
+                created_at?: string
+                updated_at?: string
+                completed_at?: string
+                last_used?: string
               }
             }
             output: Error
@@ -5739,19 +5130,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & {
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
               json: {
                 name: string
-                creator_id?: string | undefined
-                organization_id?: string | undefined
+                creator_id?: string
+                organization_id?: string
                 settings: Settings
-                status?: Status | undefined
-                created_at?: string | undefined
-                updated_at?: string | undefined
-                completed_at?: string | undefined
-                last_used?: string | undefined
+                status?: Status
+                created_at?: string
+                updated_at?: string
+                completed_at?: string
+                last_used?: string
               }
             }
             output: Error
@@ -5759,19 +5148,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & {
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
               json: {
                 name: string
-                creator_id?: string | undefined
-                organization_id?: string | undefined
+                creator_id?: string
+                organization_id?: string
                 settings: Settings
-                status?: Status | undefined
-                created_at?: string | undefined
-                updated_at?: string | undefined
-                completed_at?: string | undefined
-                last_used?: string | undefined
+                status?: Status
+                created_at?: string
+                updated_at?: string
+                completed_at?: string
+                last_used?: string
               }
             }
             output: Error
@@ -5779,19 +5166,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { id: string } } & {
-              header: { 'X-Client-Name'?: string | undefined }
-            } & {
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } } & {
               json: {
                 name: string
-                creator_id?: string | undefined
-                organization_id?: string | undefined
+                creator_id?: string
+                organization_id?: string
                 settings: Settings
-                status?: Status | undefined
-                created_at?: string | undefined
-                updated_at?: string | undefined
-                completed_at?: string | undefined
-                last_used?: string | undefined
+                status?: Status
+                created_at?: string
+                updated_at?: string
+                completed_at?: string
+                last_used?: string
               }
             }
             output: Error
@@ -5800,86 +5185,86 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: GetFinetunedModelResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
           }
       $delete:
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: DeleteFinetunedModelResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string | undefined } }
+            input: { param: { id: string } } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -5890,84 +5275,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string; order_by?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: ListEventsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string; order_by?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string; order_by?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string; order_by?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string; order_by?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string; order_by?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: {
-                page_size?: number | undefined
-                page_token?: string | undefined
-                order_by?: string | undefined
-              }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string; order_by?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 503
@@ -5978,56 +5335,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: { page_size?: number | undefined; page_token?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: ListTrainingStepMetricsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: { page_size?: number | undefined; page_token?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: { page_size?: number | undefined; page_token?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: { page_size?: number | undefined; page_token?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: { page_size?: number | undefined; page_token?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: { page_size?: number | undefined; page_token?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
             input: { param: { finetuned_model_id: string } } & {
-              query: { page_size?: number | undefined; page_token?: string | undefined }
-            } & { header: { 'X-Client-Name'?: string | undefined } }
+              query: { page_size?: unknown; page_token?: string }
+            } & { header: { 'X-Client-Name'?: string } }
             output: Error
             outputFormat: 'json'
             status: 503

@@ -2413,22 +2413,22 @@ const AiGatewayModelPricingRatesSchema = z
       .float64()
       .min(0)
       .exactOptional()
-      .openapi({ description: 'Cost per million tokens for cache reads.' }),
+      .openapi({ description: 'Cost per million tokens for cache reads.', example: 0.6 }),
     cache_write_cost_per_mtok: z
       .float64()
       .min(0)
       .exactOptional()
-      .openapi({ description: 'Cost per million tokens for cache writes.' }),
+      .openapi({ description: 'Cost per million tokens for cache writes.', example: 7.5 }),
     non_cached_input_cost_per_mtok: z
       .float64()
       .min(0)
       .exactOptional()
-      .openapi({ description: 'Cost per million tokens for non-cached input.' }),
+      .openapi({ description: 'Cost per million tokens for non-cached input.', example: 6 }),
     output_cost_per_mtok: z
       .float64()
       .min(0)
       .exactOptional()
-      .openapi({ description: 'Cost per million tokens for output.' }),
+      .openapi({ description: 'Cost per million tokens for output.', example: 22.5 }),
   })
   .refine((val) => Object.keys(val).length >= 1)
   .openapi({ description: 'Pricing rates for a model.', required: [] })
@@ -2453,6 +2453,47 @@ const AiGatewayModelPricingSourceSchema = z
   })
   .openapi({ description: "Source information for a model's pricing.", required: ['type'] })
   .openapi('AiGatewayModelPricingSource')
+
+const AiGatewayModelPricingTierSchema = z
+  .strictObject({
+    context_min_tokens: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64().min(0n),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        minimum: 0,
+        description: 'Minimum input tokens for the price to apply.',
+        example: 200000,
+      }),
+    rates: AiGatewayModelPricingRatesSchema.openapi({
+      description: 'Rates that replace the base custom rates. At least one is required.',
+    }),
+    service_tier: z
+      .string()
+      .regex(/^[a-z0-9_-]+$/)
+      .max(64)
+      .exactOptional()
+      .openapi({
+        description:
+          'Provider service tier the price applies to. Lowercase letters, digits, `_` and `-`.',
+        example: 'priority',
+      }),
+  })
+  .openapi({
+    description:
+      'Custom price for requests at or above `context_min_tokens` input tokens, in `service_tier` when it is set.\nEach tier needs a `service_tier`, a positive `context_min_tokens`, or both. Rates it omits keep the base custom rate.',
+    required: ['rates'],
+  })
+  .openapi('AiGatewayModelPricingTier')
 
 const AiGatewayModelPricingVersionSchema = z
   .preprocess(
@@ -2485,6 +2526,14 @@ const AiGatewayModelPricingConfigSchema = z
     source: AiGatewayModelPricingSourceSchema.openapi({
       description: 'Source of the pricing data.',
     }),
+    tiers: z
+      .array(AiGatewayModelPricingTierSchema)
+      .max(16)
+      .exactOptional()
+      .openapi({
+        description:
+          'Custom prices that replace the base rates for the requests they select. Only valid for custom pricing.\nAt most 16 tiers, and no two may share the same `service_tier` and `context_min_tokens`.',
+      }),
     version: AiGatewayModelPricingVersionSchema,
   })
   .openapi({ description: 'Pricing configuration for a model.', required: ['version', 'source'] })
@@ -2574,6 +2623,8 @@ const AiGatewaySupportedOperationSchema = z
     'OPENAI_RESPONSES',
     'OPENAI_WEB_SEARCH',
     'OPENAI_EMBEDDINGS',
+    'OPENAI_DECISIONS',
+    'SYSTEM_ONE',
     'GEMINI_GENERATE_CONTENT',
     'GEMINI_RAW_PREDICTIONS',
   ])
@@ -2587,6 +2638,8 @@ const AiGatewaySupportedOperationSchema = z
       'OPENAI_RESPONSES',
       'OPENAI_WEB_SEARCH',
       'OPENAI_EMBEDDINGS',
+      'OPENAI_DECISIONS',
+      'SYSTEM_ONE',
       'GEMINI_GENERATE_CONTENT',
       'GEMINI_RAW_PREDICTIONS',
     ],
@@ -3312,11 +3365,16 @@ const AiGatewayProviderCredentialSourceSchema = z
   .openapi('AiGatewayProviderCredentialSource')
 
 const AiGatewayCustomProviderSupportedOperationSchema = z
-  .enum(['OPENAI_CHAT_COMPLETIONS', 'OPENAI_RESPONSES', 'ANTHROPIC_MESSAGES'])
+  .enum(['OPENAI_CHAT_COMPLETIONS', 'OPENAI_RESPONSES', 'ANTHROPIC_MESSAGES', 'SYSTEM_ONE'])
   .openapi({
     description: 'Operation supported by a custom provider.',
     example: 'OPENAI_CHAT_COMPLETIONS',
-    'x-enum-varnames': ['OPENAI_CHAT_COMPLETIONS', 'OPENAI_RESPONSES', 'ANTHROPIC_MESSAGES'],
+    'x-enum-varnames': [
+      'OPENAI_CHAT_COMPLETIONS',
+      'OPENAI_RESPONSES',
+      'ANTHROPIC_MESSAGES',
+      'SYSTEM_ONE',
+    ],
   })
   .openapi('AiGatewayCustomProviderSupportedOperation')
 
@@ -3786,6 +3844,21 @@ const AiGatewayRoutingRuleAttributesSchema = z
       .openapi({
         description: 'Time when the resource was created.',
         example: '2026-08-24T12:00:00Z',
+      }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Description of the routing rule. Absent when unset.',
+        example: 'Routes coding traffic to the fastest available model.',
+      }),
+    display_name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Human-readable name of the routing rule. Absent when unset; show the slug instead.',
+        example: 'Coding fallback',
       }),
     route_id: z
       .preprocess(
@@ -22429,6 +22502,13 @@ const SecurityMonitoringRuleImpossibleTravelOptionsSchema = z
       SecurityMonitoringRuleImpossibleTravelOptionsBaselineUserLocationsSchema.exactOptional(),
     baselineUserLocationsDuration:
       SecurityMonitoringRuleImpossibleTravelOptionsBaselineUserLocationsDurationSchema.exactOptional(),
+    detectIpTransition: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'If true, the rule detects transitions between IP addresses of the same user. At least one of `baselineUserLocations` and `detectIpTransition` must be true.',
+      }),
   })
   .openapi({ description: 'Options on impossible travel detection method.', required: [] })
   .openapi('SecurityMonitoringRuleImpossibleTravelOptions')
@@ -22545,6 +22625,15 @@ const SecurityMonitoringRuleNewValueOptionsSchema = z
   .object({
     forgetAfter: SecurityMonitoringRuleNewValueOptionsForgetAfterSchema.exactOptional(),
     instantaneousBaseline: SecurityMonitoringRuleInstantaneousBaselineSchema.exactOptional(),
+    instantaneousBaselineTimeoutMinutes: z
+      .int32()
+      .min(0)
+      .max(360)
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum time in minutes to build the instantaneous baseline. Only used when `instantaneousBaseline` is true.',
+      }),
     learningDuration: SecurityMonitoringRuleNewValueOptionsLearningDurationSchema.exactOptional(),
     learningMethod: SecurityMonitoringRuleNewValueOptionsLearningMethodSchema.exactOptional(),
     learningThreshold: SecurityMonitoringRuleNewValueOptionsLearningThresholdSchema.exactOptional(),
@@ -24035,6 +24124,7 @@ const SecurityMonitoringRuleCaseCreateSchema = z
         description:
           'A case contains logical operations (`>`,`>=`, `&&`, `||`) to determine if a signal should be generated\nbased on the event counts in the previously defined queries.',
       }),
+    customStatus: SecurityMonitoringRuleSeveritySchema.exactOptional(),
     name: z.string().exactOptional().openapi({ description: 'Name of the case.' }),
     notifications: z
       .array(z.string().openapi({ description: 'Notification.' }))
@@ -24048,8 +24138,12 @@ const SecurityMonitoringRuleCaseCreateSchema = z
 const HistoricalJobOptionsSchema = z
   .object({
     anomalyDetectionOptions: SecurityMonitoringRuleAnomalyDetectionOptionsSchema.exactOptional(),
+    complianceRuleOptions: CloudConfigurationComplianceRuleOptionsSchema.exactOptional(),
+    decreaseCriticalityBasedOnEnv:
+      SecurityMonitoringRuleDecreaseCriticalityBasedOnEnvSchema.exactOptional(),
     detectionMethod: SecurityMonitoringRuleDetectionMethodSchema.exactOptional(),
     evaluationWindow: SecurityMonitoringRuleEvaluationWindowSchema.exactOptional(),
+    hardcodedEvaluatorType: SecurityMonitoringRuleHardcodedEvaluatorTypeSchema.exactOptional(),
     impossibleTravelOptions: SecurityMonitoringRuleImpossibleTravelOptionsSchema.exactOptional(),
     keepAlive: SecurityMonitoringRuleKeepAliveSchema.exactOptional(),
     maxSignalDuration: SecurityMonitoringRuleMaxSignalDurationSchema.exactOptional(),
@@ -24101,6 +24195,27 @@ const HistoricalJobQuerySchema = z
       .array(z.string().openapi({ description: 'Dataset ID.' }))
       .exactOptional()
       .openapi({ description: 'IDs of reference datasets used by this query.' }),
+    datasetVersions: z
+      .record(
+        z.string(),
+        z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({ type: 'integer', format: 'int64', description: 'Dataset version.' }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          'Version of each dataset used by the job, keyed by dataset ID. Pinned when the job is created.',
+        readOnly: true,
+      }),
     distinctFields: z
       .array(z.string().openapi({ description: 'Field.' }))
       .exactOptional()
@@ -24129,6 +24244,14 @@ const HistoricalJobQuerySchema = z
         description:
           'Indexes used to load the data for this query. Mutually exclusive with `index`.',
       }),
+    metric: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          '(Deprecated) The target field to aggregate over when using the sum or max\naggregations. Use the `metrics` field instead.',
+      }),
     metrics: z
       .array(z.string().openapi({ description: 'Field.' }))
       .exactOptional()
@@ -24154,6 +24277,7 @@ const HistoricalJobQuerySchema = z
 
 const SecurityMonitoringThirdPartyRuleCaseCreateSchema = z
   .object({
+    customStatus: SecurityMonitoringRuleSeveritySchema.exactOptional(),
     name: z.string().exactOptional().openapi({ description: 'Name of the case.' }),
     notifications: z
       .array(z.string().openapi({ description: 'Notification.' }))
@@ -24210,6 +24334,20 @@ const JobDefinitionSchema = z
     index: z
       .string()
       .openapi({ description: 'Index used to load the data.', example: 'cloud_siem' }),
+    isBackfillJob: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether the job was run by Datadog to reprocess past data.',
+        readOnly: true,
+      }),
+    isShadowDeployed: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether the job is a shadow deployment run by Datadog.',
+        readOnly: true,
+      }),
     message: z
       .string()
       .openapi({
@@ -24220,6 +24358,14 @@ const JobDefinitionSchema = z
       .string()
       .openapi({ description: 'Job name.', example: 'Excessive number of failed attempts.' }),
     options: HistoricalJobOptionsSchema.exactOptional(),
+    projectedPerQuery: z
+      .array(z.string().openapi({ description: 'Projected field.' }))
+      .exactOptional()
+      .openapi({
+        description:
+          'Fields projected for each query, copied from the rule the job was created from.',
+        readOnly: true,
+      }),
     queries: z
       .array(HistoricalJobQuerySchema)
       .max(10)
@@ -32632,6 +32778,16 @@ const FeatureFlagStatusSchema = z
   })
   .openapi('FeatureFlagStatus')
 
+const EnvironmentSubjectAuthorizationStateSchema = z
+  .enum(['disabled', 'enabled'])
+  .openapi({
+    description:
+      "Whether assignment requests for this environment require subject authorization. Allowed values are `disabled` and `enabled`. Enabling requires a provider ID formatted as a nonzero UUID. If omitted on create, defaults to `disabled`. If omitted on update, the stored state is preserved. `null` is not accepted. This setting applies only to the current Datadog site and is not copied to other sites. Before you enable it, configure an eligible Custom OIDC provider in the same organization and site, and verify that the provider's keys are published. Assignment requests fail when the required verification configuration is unavailable.",
+    example: 'disabled',
+    'x-enum-varnames': ['DISABLED', 'ENABLED'],
+  })
+  .openapi('EnvironmentSubjectAuthorizationState')
+
 const FeatureFlagEnvironmentListItemSchema = z
   .object({
     default_allocation_key: z
@@ -32711,6 +32867,16 @@ const FeatureFlagEnvironmentListItemSchema = z
         example: false,
       }),
     status: FeatureFlagStatusSchema,
+    subject_authorization_oidc_provider_id: z
+      .uuid()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "The environment's associated Custom OIDC provider ID, or `null` when no provider is associated.",
+        example: '550e8400-e29b-41d4-a716-446655440003',
+      }),
+    subject_authorization_state: EnvironmentSubjectAuthorizationStateSchema.exactOptional(),
   })
   .openapi({
     description: 'Environment-specific settings for a feature flag in list responses.',
@@ -33241,6 +33407,22 @@ type ListHistoricalJobsResponseType = {
   data?: z.infer<typeof HistoricalJobResponseDataSchema>[]
   meta?: z.infer<typeof HistoricalJobListMetaSchema>
 }
+
+const ObservabilityPipelineAnomalyDetectionSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .openapi({
+        description: 'Whether anomaly detection is enabled for the pipeline.',
+        example: true,
+      }),
+  })
+  .openapi({
+    description:
+      'Anomaly detection settings for the pipeline.\nOnly applies to `logs` pipelines. Requires Observability Pipelines Worker 2.25 or later.',
+    required: ['enabled'],
+  })
+  .openapi('ObservabilityPipelineAnomalyDetection')
 
 const ObservabilityPipelineElasticsearchDestinationApiVersionSchema = z
   .enum(['auto', 'v6', 'v7', 'v8'])
@@ -42356,7 +42538,9 @@ const ObservabilityPipelineConfigSourceItemSchema = z
   .openapi('ObservabilityPipelineConfigSourceItem')
 
 type ObservabilityPipelineConfigType = {
+  anomaly_detection?: z.infer<typeof ObservabilityPipelineAnomalyDetectionSchema>
   destinations: z.infer<typeof ObservabilityPipelineConfigDestinationItemSchema>[]
+  end_to_end_acknowledgements?: boolean
   pipeline_type?: z.infer<typeof ObservabilityPipelineConfigPipelineTypeSchema>
   processor_groups?: z.infer<typeof ObservabilityPipelineConfigProcessorGroupSchema>[]
   processors?: z.infer<typeof ObservabilityPipelineConfigProcessorGroupSchema>[]
@@ -42366,6 +42550,7 @@ type ObservabilityPipelineConfigType = {
 
 const ObservabilityPipelineConfigSchema: z.ZodType<ObservabilityPipelineConfigType> = z
   .object({
+    anomaly_detection: ObservabilityPipelineAnomalyDetectionSchema.exactOptional(),
     destinations: z
       .array(ObservabilityPipelineConfigDestinationItemSchema)
       .openapi({
@@ -42373,6 +42558,14 @@ const ObservabilityPipelineConfigSchema: z.ZodType<ObservabilityPipelineConfigTy
         example: [
           { id: 'datadog-logs-destination', inputs: ['my-processor-group'], type: 'datadog_logs' },
         ],
+      }),
+    end_to_end_acknowledgements: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set to `true` to enable end-to-end acknowledgments for the pipeline.\nRequires Observability Pipelines Worker 2.14 or later.',
+        example: false,
       }),
     pipeline_type: ObservabilityPipelineConfigPipelineTypeSchema.exactOptional(),
     processor_groups: z
@@ -44324,7 +44517,7 @@ const MonitorNotificationRuleOptionsSchema = z
       .boolean()
       .openapi({
         description:
-          'Whether notifications from this rule are threaded. When `true`, follow-up notifications for the same monitor alert are posted in Slack as replies to the first notification.\nCannot be `true` when `bundle_config` is set.',
+          'Whether notifications from this rule are threaded. When `true`, Datadog posts follow-up notifications\nfor the same monitor alert cycle as replies in a single thread. Supported chat integrations are Slack,\nMicrosoft Teams, and Google Chat. Threading is not supported on Datadog for Government sites\n(US1-FED and US2-FED). Defaults to `false` (not threaded) when `rule_options` is omitted.\nCannot be `true` when `bundle_config` is set.',
         example: true,
       }),
   })
@@ -56984,7 +57177,7 @@ const SyntheticsTestResultWarningSchema = z
 
 type SyntheticsTestResultStepType = {
   allow_failure?: boolean
-  api_test?: { [key: string]: unknown }
+  api_test?: { [key: string]: any }
   assertion_result?: z.infer<typeof SyntheticsTestResultStepAssertionResultSchema>
   assertions?: z.infer<typeof SyntheticsTestResultAssertionResultSchema>[]
   blocked_requests_urls?: string[]
@@ -56994,7 +57187,7 @@ type SyntheticsTestResultStepType = {
   cdn_resources?: z.infer<typeof SyntheticsTestResultCdnResourceSchema>[]
   click_type?: string
   compressed_json_descriptor?: string
-  config?: { [key: string]: unknown }
+  config?: { [key: string]: any }
   description?: string
   duration?: number
   element_description?: string
@@ -57018,11 +57211,11 @@ type SyntheticsTestResultStepType = {
   sub_test?: z.infer<typeof SyntheticsTestResultSubTestSchema>
   subtype?: string
   tabs?: z.infer<typeof SyntheticsTestResultTabSchema>[]
-  timings?: { [key: string]: unknown }
+  timings?: { [key: string]: any }
   tunnel?: boolean
   type?: string
   url?: string
-  value?: unknown
+  value?: any
   variables?: z.infer<typeof SyntheticsTestResultVariablesSchema>
   vitals_metrics?: z.infer<typeof SyntheticsTestResultVitalsMetricsSchema>[]
   warnings?: z.infer<typeof SyntheticsTestResultWarningSchema>[]
@@ -57177,7 +57370,7 @@ const SyntheticsTestVersionChangeMetadataItemSchema = z
 type SyntheticsTestVersionAttributesType = {
   author?: z.infer<typeof SyntheticsTestVersionAuthorSchema>
   change_metadata?: z.infer<typeof SyntheticsTestVersionChangeMetadataItemSchema>[]
-  payload?: { [key: string]: unknown }
+  payload?: { [key: string]: any }
   version_payload_created_at?: string
 }
 
@@ -57445,6 +57638,45 @@ const TeamRoutingRulesDataSchema = z
   })
   .openapi('TeamRoutingRulesData')
 
+const SendSlackMessageActionCustomizableContentSchema = z
+  .object({
+    include_description: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether to include the Page description in the Slack message.',
+        example: true,
+      }),
+    include_source: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether to include the source that triggered the Page in the Slack message.',
+        example: true,
+      }),
+    mirror_replies: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether to mirror replies posted in the Slack message thread to the Page timeline.',
+        example: false,
+      }),
+    thread_timeline: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether to post Page timeline updates as replies in the Slack message thread.',
+        example: false,
+      }),
+  })
+  .openapi({
+    description: 'Options that customize the content of the Slack message sent for a Page.',
+    required: [],
+  })
+  .openapi('SendSlackMessageActionCustomizableContent')
+
 const SendSlackMessageActionTypeSchema = z
   .literal('send_slack_message')
   .default('send_slack_message')
@@ -57458,6 +57690,7 @@ const SendSlackMessageActionTypeSchema = z
 const SendSlackMessageActionSchema = z
   .object({
     channel: z.string().openapi({ description: 'The channel ID.', example: 'CHANNEL' }),
+    customizable_content: SendSlackMessageActionCustomizableContentSchema.exactOptional(),
     type: SendSlackMessageActionTypeSchema,
     workspace: z.string().openapi({ description: 'The workspace ID.', example: 'WORKSPACE' }),
   })
@@ -62523,37 +62756,25 @@ const AgentHealthRemediationScriptSchema = z
       .openapi({ description: 'The language version used by the script.', example: '5' }),
     requires_root: z
       .boolean()
-      .exactOptional()
       .openapi({ description: 'Whether the script requires root privileges.', example: true }),
   })
-  .openapi({ description: 'A script that can be used to remediate the issue.', required: [] })
+  .openapi({
+    description: 'A script that can be used to remediate the issue.',
+    required: ['requires_root'],
+  })
   .openapi('AgentHealthRemediationScript')
 
 const AgentHealthRemediationStepSchema = z
   .object({
     order: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'The order in which to perform the step.',
-        example: 1,
-      }),
+      .int32()
+      .max(2147483647)
+      .openapi({ description: 'The order in which to perform the step.', example: 1 }),
     text: z
       .string()
-      .exactOptional()
       .openapi({ description: 'The instructions for the step.', example: 'Open datadog.yaml' }),
   })
-  .openapi({ description: 'A step to remediate the issue.', required: [] })
+  .openapi({ description: 'A step to remediate the issue.', required: ['order', 'text'] })
   .openapi('AgentHealthRemediationStep')
 
 const AgentHealthRemediationStepsSchema = z
@@ -62600,6 +62821,25 @@ const AgentHealthRemediationSchema = z
     required: [],
   })
   .openapi('AgentHealthRemediation')
+
+const AgentHealthIssueResourceKindSchema = z
+  .enum(['host', 'deployment', 'cluster', 'cluster_agent', 'otel'])
+  .openapi({
+    description:
+      'The kind of affected resource. The meaning of `resource_id` depends on this: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, or OpenTelemetry collector ID for `otel`.',
+    example: 'host',
+    'x-enum-varnames': ['HOST', 'DEPLOYMENT', 'CLUSTER', 'CLUSTER_AGENT', 'OTEL'],
+  })
+  .openapi('AgentHealthIssueResourceKind')
+
+const AgentHealthIssueSeveritySchema = z
+  .enum(['low', 'medium', 'high', 'unknown'])
+  .openapi({
+    description: 'The severity of the issue.',
+    example: 'high',
+    'x-enum-varnames': ['LOW', 'MEDIUM', 'HIGH', 'UNKNOWN'],
+  })
+  .openapi('AgentHealthIssueSeverity')
 
 const AgentHealthIssueTagsSchema = z
   .array(z.string().openapi({ description: 'A tag associated with the issue.' }))
@@ -62657,13 +62897,7 @@ const AgentHealthIssueAttributesSchema = z
           'The identifier of the affected resource, interpreted according to `resource_kind`: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, or OpenTelemetry collector ID for `otel`.',
         example: 'my-hostname',
       }),
-    resource_kind: z
-      .string()
-      .openapi({
-        description:
-          'The kind of affected resource. Known values are `host`, `deployment`, `cluster`, `cluster_agent`, and `otel`.',
-        example: 'host',
-      }),
+    resource_kind: AgentHealthIssueResourceKindSchema,
     resource_type: z
       .string()
       .exactOptional()
@@ -62671,19 +62905,10 @@ const AgentHealthIssueAttributesSchema = z
         description: 'The type of the affected resource. Omitted when empty.',
         example: 'host',
       }),
-    severity: z
-      .string()
-      .openapi({
-        description:
-          'The severity of the issue. Known values are `low`, `medium`, `high`, and `unknown`.',
-        example: 'high',
-      }),
+    severity: AgentHealthIssueSeveritySchema,
     state: z
       .string()
-      .openapi({
-        description: 'The state of the issue. Only issues with state `open` are returned.',
-        example: 'open',
-      }),
+      .openapi({ description: 'The state of the issue, such as `open`.', example: 'open' }),
     tags: AgentHealthIssueTagsSchema.exactOptional(),
     title: z
       .string()
@@ -62826,9 +63051,42 @@ const AgentHealthIssuesResponsePageSchema = z
           )
           .openapi({ type: 'integer', format: 'int64' }),
       )
+      .exactOptional()
       .openapi({
         description: 'The number of open issues matching the filters in each issue-type group.',
         example: { invalid_config: 8382, 'read-only_filesystem_error': 82 },
+      }),
+    limit: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'The maximum number of issues returned, echoing the requested `page[limit]`.',
+        example: 100,
+      }),
+    offset: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'The number of issues skipped, echoing the requested `page[offset]`.',
+        example: 0,
       }),
     total_count: z
       .preprocess(
@@ -62848,12 +63106,14 @@ const AgentHealthIssuesResponsePageSchema = z
       }),
   })
   .openapi({
-    description: 'Counts for the matching Agent Health issues.',
+    description: 'Pagination details and counts for the matching Agent Health issues.',
     example: {
       counts_by_issue_type: { invalid_config: 8382, 'read-only_filesystem_error': 82 },
+      limit: 100,
+      offset: 0,
       total_count: 25526,
     },
-    required: ['total_count', 'counts_by_issue_type'],
+    required: ['limit', 'offset', 'total_count'],
   })
   .openapi('AgentHealthIssuesResponsePage')
 
@@ -62861,10 +63121,12 @@ const AgentHealthIssuesResponseMetaSchema = z
   .object({ page: AgentHealthIssuesResponsePageSchema })
   .openapi({
     description:
-      'Aggregate counts for the matching Agent Health issues. Present only when `count_by=issue_type` is requested.',
+      'Pagination metadata for the matching Agent Health issues. Always present. Includes per-issue-type counts only when `count_by=issue_type` is requested.',
     example: {
       page: {
         counts_by_issue_type: { invalid_config: 8382, 'read-only_filesystem_error': 82 },
+        limit: 100,
+        offset: 0,
         total_count: 25526,
       },
     },
@@ -62913,9 +63175,12 @@ const AgentHealthIssuesResponseSchema = z
           },
         ],
       }),
-    meta: AgentHealthIssuesResponseMetaSchema.exactOptional(),
+    meta: AgentHealthIssuesResponseMetaSchema,
   })
-  .openapi({ description: 'A response containing open Agent Health issues.', required: ['data'] })
+  .openapi({
+    description: 'A response containing open Agent Health issues.',
+    required: ['data', 'meta'],
+  })
   .openapi('AgentHealthIssuesResponse')
 
 const AggregatedWaterfallPerformanceCriteriaSchema = z
@@ -66311,6 +66576,14 @@ const AiGatewayModelPricingCustomRequestConfigSchema = z
   .strictObject({
     rates: AiGatewayModelPricingRequiredRatesSchema,
     source: AiGatewayModelPricingCustomRequestSourceSchema,
+    tiers: z
+      .array(AiGatewayModelPricingTierSchema)
+      .max(16)
+      .exactOptional()
+      .openapi({
+        description:
+          'Custom prices that replace the base rates for the requests they select. Only valid for custom pricing.\nAt most 16 tiers, and no two may share the same `service_tier` and `context_min_tokens`.',
+      }),
     version: AiGatewayModelPricingVersionSchema,
   })
   .openapi({
@@ -66625,7 +66898,7 @@ const AiGatewayProviderCreateAttributesSchema = z
       .exactOptional()
       .openapi({ description: 'Provider integration account identifier.', example: 'account-123' }),
     integration_config: AiGatewayProviderIntegrationConfigSchema.exactOptional(),
-    known_provider: AiGatewayKnownProviderSchema.exactOptional(),
+    known_provider: AiGatewayKnownProviderSchema,
     models: z
       .array(AiGatewayModelInputSchema)
       .exactOptional()
@@ -66655,7 +66928,7 @@ const AiGatewayProviderCreateAttributesSchema = z
   })
   .openapi({
     description: 'Attributes used to create an AI Gateway provider.',
-    required: ['name', 'slug'],
+    required: ['name', 'slug', 'known_provider'],
   })
   .openapi('AiGatewayProviderCreateAttributes')
 
@@ -68172,6 +68445,24 @@ const AiGatewayRoutingRuleTierRequestSchema = z
 
 const AiGatewayRoutingRuleCreateAttributesSchema = z
   .object({
+    description: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Optional description of what the routing rule is for. Up to 500 characters. Line breaks are allowed.\nLeading and trailing spaces are trimmed, and a blank value is the same as none.',
+        example: 'Routes coding traffic to the fastest available model.',
+      }),
+    display_name: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Optional human-readable name shown in place of the slug. Up to 100 characters on one line. Need not be unique.\nLeading and trailing spaces are trimmed, and a blank value is the same as none.',
+        example: 'Coding fallback',
+      }),
     initial_bindings: z
       .array(AiGatewayProviderInitialBindingSchema)
       .exactOptional()
@@ -68215,6 +68506,24 @@ const AiGatewayRoutingRuleListResponseSchema: z.ZodType<AiGatewayRoutingRuleList
 
 const AiGatewayRoutingRuleReplaceAttributesSchema = z
   .object({
+    description: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Optional description of what the routing rule is for. Up to 500 characters.\nOmit it or send null to keep the saved description. Send an empty string to clear it.',
+        example: 'Routes coding traffic to the fastest available model.',
+      }),
+    display_name: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Optional human-readable name shown in place of the slug. Up to 100 characters on one line.\nOmit it or send null to keep the saved display name. Send an empty string to clear it.',
+        example: 'Coding fallback',
+      }),
     expected_updated_at: z.iso
       .datetime({ offset: true })
       .exactOptional()
@@ -73080,7 +73389,8 @@ const AttachCaseRequestDataSchema = z
     id: z
       .string()
       .openapi({
-        description: 'Unique identifier of the case.',
+        description:
+          'Unique identifier of the case. This field is required but not used: the API attaches security findings to the case in the `case_id` path parameter.',
         example: 'c1234567-89ab-cdef-0123-456789abcdef',
       }),
     relationships: AttachCaseRequestDataRelationshipsSchema.exactOptional(),
@@ -74368,7 +74678,8 @@ const SecurityFindingTypesSchema = z
   .array(SecurityFindingTypeSchema)
   .min(1)
   .openapi({
-    description: 'The list of security finding types that the automation rule applies to.',
+    description:
+      'The security finding types that the automation rule applies to. At least one is required, and\neach type may appear only once. Allowed values: `api_security`, `attack_path`,\n`host_and_container_vulnerability`, `iac_misconfiguration`, `identity_risk`,\n`library_vulnerability`, `misconfiguration`, `runtime_code_vulnerability`, `secret`,\n`static_code_vulnerability`, and `workload_activity`.',
     example: ['misconfiguration'],
   })
   .openapi('SecurityFindingTypes')
@@ -81605,7 +81916,8 @@ const ChatGPTEnterpriseIntegrationAccountBearerTokenAuthRequestSchema = z
     token: z
       .string()
       .openapi({
-        description: 'Secret token used to authenticate with ChatGPT Enterprise.',
+        description:
+          'ChatGPT Enterprise admin API key with the **Costs** permission set to **Read** and every other permission category set to **None**. Create it in the [OpenAI Admin Console](https://admin.openai.com/credentials?tab=admin-keys) of your ChatGPT Enterprise workspace, not in the API Platform admin-key console.',
         example: 'your-token',
         writeOnly: true,
       }),
@@ -81647,7 +81959,8 @@ const ChatGPTEnterpriseIntegrationAccountBearerTokenAuthUpdateSchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Secret token used to authenticate with ChatGPT Enterprise.',
+        description:
+          'ChatGPT Enterprise admin API key with the **Costs** permission set to **Read** and every other permission category set to **None**. Create it in the [OpenAI Admin Console](https://admin.openai.com/credentials?tab=admin-keys) of your ChatGPT Enterprise workspace, not in the API Platform admin-key console.',
         example: 'your-token',
         writeOnly: true,
       }),
@@ -81920,7 +82233,8 @@ const ClaudeComplianceIntegrationAccountBearerTokenAuthRequestSchema = z
     token: z
       .string()
       .openapi({
-        description: 'Secret token used to authenticate with Claude Compliance.',
+        description:
+          'Anthropic Admin API key (prefix `sk-ant-admin01-`) with the `read:compliance_activities` scope, or a dedicated Compliance Access key (prefix `sk-ant-api01-`). Generate an Admin API key in the Anthropic Console under **Organization settings > API keys**.',
         example: 'your-token',
         writeOnly: true,
       }),
@@ -81962,7 +82276,8 @@ const ClaudeComplianceIntegrationAccountBearerTokenAuthUpdateSchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Secret token used to authenticate with Claude Compliance.',
+        description:
+          'Anthropic Admin API key (prefix `sk-ant-admin01-`) with the `read:compliance_activities` scope, or a dedicated Compliance Access key (prefix `sk-ant-api01-`). Generate an Admin API key in the Anthropic Console under **Organization settings > API keys**.',
         example: 'your-token',
         writeOnly: true,
       }),
@@ -83487,7 +83802,8 @@ const CloudWorkloadSecurityAgentRuleCreateAttributesSchema = z
     expression: z
       .string()
       .openapi({
-        description: 'The SECL expression of the Agent rule.',
+        description:
+          'The SECL expression of the Agent rule. See [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/).',
         example: 'exec.file.name == "sh"',
       }),
     filters: z
@@ -84475,6 +84791,7 @@ const CommitmentsUnitSchema = z
   .object({
     family: z
       .string()
+      .exactOptional()
       .openapi({
         description: 'The unit family (for example, percentage or money).',
         example: 'percentage',
@@ -84489,6 +84806,7 @@ const CommitmentsUnitSchema = z
               : val,
         z.int64(),
       )
+      .exactOptional()
       .openapi({
         type: 'integer',
         format: 'int64',
@@ -84497,23 +84815,29 @@ const CommitmentsUnitSchema = z
       }),
     name: z
       .string()
+      .exactOptional()
       .openapi({
         description: 'The unit name (for example, percent or dollar).',
         example: 'percent',
       }),
     plural: z
       .string()
+      .exactOptional()
       .openapi({ description: 'The plural form of the unit name.', example: 'percent' }),
     scale_factor: z
       .float64()
+      .exactOptional()
       .openapi({ description: 'The scale factor for the unit.', example: 1 }),
     short_name: z
       .string()
+      .exactOptional()
       .openapi({ description: 'The abbreviated unit name (for example, % or $).', example: '%' }),
   })
+  .nullable()
   .openapi({
-    description: 'Unit metadata for a numeric metric.',
-    required: ['family', 'id', 'name', 'plural', 'scale_factor', 'short_name'],
+    description:
+      'Unit metadata for a numeric metric. Unset fields are omitted, and the unit is `null` when it is unknown.',
+    required: [],
   })
   .openapi('CommitmentsUnit')
 
@@ -84567,114 +84891,6 @@ const CommitmentsScalarColumnsSchema = z
   .array(CommitmentsScalarColumnSchema)
   .openapi({ description: 'Array of scalar columns in the response.' })
   .openapi('CommitmentsScalarColumns')
-
-const CommitmentsCoverageScalarResponseSchema = z
-  .object({ columns: CommitmentsScalarColumnsSchema })
-  .openapi({
-    description: 'Response containing scalar coverage metrics for cloud commitment programs.',
-    required: ['columns'],
-  })
-  .openapi('CommitmentsCoverageScalarResponse')
-
-const CommitmentsTimeseriesValuesSchema = z
-  .array(z.float64().openapi({ description: 'A single numeric value in the timeseries.' }))
-  .openapi({ description: 'A series of numeric values for a timeseries metric.' })
-  .openapi('CommitmentsTimeseriesValues')
-
-const CommitmentsTimeseriesSeriesSchema = z
-  .record(z.string(), CommitmentsTimeseriesValuesSchema)
-  .openapi({
-    description: 'Timeseries data as a map of series names to their corresponding value arrays.',
-  })
-  .openapi('CommitmentsTimeseriesSeries')
-
-const CommitmentsTimestampsSchema = z
-  .array(
-    z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({ type: 'integer', format: 'int64', description: 'A Unix timestamp in seconds.' }),
-  )
-  .openapi({
-    description: 'Unix timestamps in seconds for the timeseries data points.',
-    example: [1693526400, 1693612800],
-  })
-  .openapi('CommitmentsTimestamps')
-
-const CommitmentsTimeseriesMetricSchema = z
-  .object({
-    series: CommitmentsTimeseriesSeriesSchema,
-    times: CommitmentsTimestampsSchema,
-    unit: CommitmentsUnitSchema.exactOptional(),
-  })
-  .openapi({
-    description:
-      'A timeseries metric containing timestamps, series values, and optional unit metadata.',
-    required: ['series', 'times'],
-  })
-  .openapi('CommitmentsTimeseriesMetric')
-
-const CommitmentsCoverageTimeseriesResponseSchema = z
-  .object({ cost: CommitmentsTimeseriesMetricSchema, hours: CommitmentsTimeseriesMetricSchema })
-  .openapi({
-    description: 'Response containing timeseries coverage metrics for cloud commitment programs.',
-    required: ['cost', 'hours'],
-  })
-  .openapi('CommitmentsCoverageTimeseriesResponse')
-
-const CommitmentsListItemSchema = z
-  .xor([
-    CommitmentsAwsEC2RICommitmentSchema,
-    CommitmentsAwsRDSRICommitmentSchema,
-    CommitmentsAwsElasticacheRICommitmentSchema,
-    CommitmentsAwsSPCommitmentSchema,
-    CommitmentsAzureVMRICommitmentSchema,
-    CommitmentsAzureComputeSPCommitmentSchema,
-  ])
-  .openapi({
-    description:
-      'A commitment item, which varies based on the provider, product, and commitment type.',
-  })
-  .openapi('CommitmentsListItem')
-
-const CommitmentsListItemsSchema = z
-  .array(CommitmentsListItemSchema)
-  .openapi({
-    description: 'Array of commitment items.',
-    example: [
-      {
-        commitment_id: 'ri-0123456789abcdef0',
-        instance_type: 'm5.xlarge',
-        offering_class: 'standard',
-        operating_system: 'Linux',
-        purchase_option: 'All Upfront',
-        region: 'us-east-1',
-      },
-    ],
-  })
-  .openapi('CommitmentsListItems')
-
-const CommitmentsListMetaSchema = z
-  .object({
-    committed_spend_unit: CommitmentsUnitSchema.exactOptional(),
-    unused_cost_unavailable: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          'Whether Azure cost data lacks the unused cost of some commitments, for example when an export is\nscoped below the billing profile. When `true`, utilization is overstated.',
-        example: true,
-      }),
-  })
-  .openapi({ description: 'Metadata for a commitments list response.', required: [] })
-  .openapi('CommitmentsListMeta')
 
 const CommitmentsQueryDefinitionFormulaSchema = z
   .object({
@@ -84754,6 +84970,185 @@ const CommitmentsQueryDefinitionSchema = z
   })
   .openapi('CommitmentsQueryDefinition')
 
+const CommitmentsCoverageScalarResponseAttributesSchema = z
+  .object({
+    columns: CommitmentsScalarColumnsSchema,
+    query_definition: CommitmentsQueryDefinitionSchema.exactOptional(),
+  })
+  .openapi({ description: 'Attributes of a scalar coverage response.', required: ['columns'] })
+  .openapi('CommitmentsCoverageScalarResponseAttributes')
+
+const CommitmentsCoverageScalarResponseDataSchema = z
+  .object({
+    attributes: CommitmentsCoverageScalarResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The identifier of the scalar coverage response.',
+        example: 'scalar_response',
+      }),
+    type: ScalarFormulaResponseTypeSchema,
+  })
+  .openapi({ description: 'The scalar coverage resource.', required: ['attributes', 'id', 'type'] })
+  .openapi('CommitmentsCoverageScalarResponseData')
+
+const CommitmentsCoverageScalarResponseSchema = z
+  .object({ data: CommitmentsCoverageScalarResponseDataSchema })
+  .openapi({
+    description: 'Response containing scalar coverage metrics for cloud commitment programs.',
+    required: ['data'],
+  })
+  .openapi('CommitmentsCoverageScalarResponse')
+
+const CommitmentsProviderSchema = z
+  .enum(['aws', 'azure', 'gcp'])
+  .openapi({
+    description: 'Cloud provider for commitment programs.',
+    example: 'aws',
+    'x-enum-varnames': ['AWS', 'AZURE', 'GCP'],
+  })
+  .openapi('CommitmentsProvider')
+
+const CommitmentsTimeseriesValuesSchema = z
+  .array(z.float64().openapi({ description: 'A single numeric value in the timeseries.' }))
+  .openapi({ description: 'A series of numeric values for a timeseries metric.' })
+  .openapi('CommitmentsTimeseriesValues')
+
+const CommitmentsTimeseriesSeriesSchema = z
+  .record(z.string(), CommitmentsTimeseriesValuesSchema)
+  .openapi({
+    description: 'Timeseries data as a map of series names to their corresponding value arrays.',
+  })
+  .openapi('CommitmentsTimeseriesSeries')
+
+const CommitmentsTimestampsSchema = z
+  .array(
+    z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', description: 'A Unix timestamp in seconds.' }),
+  )
+  .openapi({
+    description: 'Unix timestamps in seconds for the timeseries data points.',
+    example: [1693526400, 1693612800],
+  })
+  .openapi('CommitmentsTimestamps')
+
+const CommitmentsCoverageTimeseriesMetricSchema = z
+  .object({
+    provider: CommitmentsProviderSchema,
+    series: CommitmentsTimeseriesSeriesSchema,
+    times: CommitmentsTimestampsSchema,
+    unit: CommitmentsUnitSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'A coverage timeseries metric. For AWS and Azure, `series` holds the `on_demand_only`, `spot_only`, `ri`,\nand `sp` buckets, plus `ppp` for Azure pre-purchase plans when enabled. For GCP, `series` holds the\n`on_demand_only` and `flex_cud` buckets.',
+    required: ['provider', 'series', 'times'],
+  })
+  .openapi('CommitmentsCoverageTimeseriesMetric')
+
+const CommitmentsCoverageTimeseriesResponseAttributesSchema = z
+  .object({
+    cost: CommitmentsCoverageTimeseriesMetricSchema,
+    hours: CommitmentsCoverageTimeseriesMetricSchema,
+    query_definition: CommitmentsQueryDefinitionSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Attributes of a timeseries coverage response.',
+    required: ['cost', 'hours'],
+  })
+  .openapi('CommitmentsCoverageTimeseriesResponseAttributes')
+
+const CommitmentsCoverageTimeseriesResponseTypeSchema = z
+  .literal('coverage_timeseries_response')
+  .default('coverage_timeseries_response')
+  .openapi({
+    description: 'Type of the timeseries coverage response resource.',
+    example: 'coverage_timeseries_response',
+    'x-enum-varnames': ['COVERAGE_TIMESERIES_RESPONSE'],
+  })
+  .openapi('CommitmentsCoverageTimeseriesResponseType')
+
+const CommitmentsCoverageTimeseriesResponseDataSchema = z
+  .object({
+    attributes: CommitmentsCoverageTimeseriesResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The identifier of the timeseries coverage response.',
+        example: 'coverage_timeseries_response',
+      }),
+    type: CommitmentsCoverageTimeseriesResponseTypeSchema,
+  })
+  .openapi({
+    description: 'The timeseries coverage resource.',
+    required: ['attributes', 'id', 'type'],
+  })
+  .openapi('CommitmentsCoverageTimeseriesResponseData')
+
+const CommitmentsCoverageTimeseriesResponseSchema = z
+  .object({ data: CommitmentsCoverageTimeseriesResponseDataSchema })
+  .openapi({
+    description: 'Response containing timeseries coverage metrics for cloud commitment programs.',
+    required: ['data'],
+  })
+  .openapi('CommitmentsCoverageTimeseriesResponse')
+
+const CommitmentsListItemSchema = z
+  .xor([
+    CommitmentsAwsEC2RICommitmentSchema,
+    CommitmentsAwsRDSRICommitmentSchema,
+    CommitmentsAwsElasticacheRICommitmentSchema,
+    CommitmentsAwsSPCommitmentSchema,
+    CommitmentsAzureVMRICommitmentSchema,
+    CommitmentsAzureComputeSPCommitmentSchema,
+  ])
+  .openapi({
+    description:
+      'A commitment item, which varies based on the provider, product, and commitment type.',
+  })
+  .openapi('CommitmentsListItem')
+
+const CommitmentsListItemsSchema = z
+  .array(CommitmentsListItemSchema)
+  .openapi({
+    description: 'Array of commitment items.',
+    example: [
+      {
+        commitment_id: 'ri-0123456789abcdef0',
+        instance_type: 'm5.xlarge',
+        offering_class: 'standard',
+        operating_system: 'Linux',
+        purchase_option: 'All Upfront',
+        region: 'us-east-1',
+      },
+    ],
+  })
+  .openapi('CommitmentsListItems')
+
+const CommitmentsListMetaSchema = z
+  .object({
+    committed_spend_unit: CommitmentsUnitSchema.exactOptional(),
+    unused_cost_unavailable: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether Azure cost data lacks the unused cost of some commitments, for example when an export is\nscoped below the billing profile. When `true`, utilization is overstated.',
+        example: true,
+      }),
+  })
+  .openapi({ description: 'Metadata for a commitments list response.', required: [] })
+  .openapi('CommitmentsListMeta')
+
 const CommitmentsListResponseAttributesSchema = z
   .object({
     commitments: CommitmentsListItemsSchema,
@@ -84798,66 +85193,157 @@ const CommitmentsListResponseSchema = z
   })
   .openapi('CommitmentsListResponse')
 
-const CommitmentsOnDemandHotspotsScalarMetaSchema = z
-  .object({
-    on_demand_filters: z
-      .string()
-      .openapi({
-        description: 'Active on-demand filters applied to the response.',
-        example: 'region:us-east-1',
-      }),
-  })
-  .openapi({
-    description: 'Metadata for the on-demand hot-spots scalar response.',
-    required: ['on_demand_filters'],
-  })
-  .openapi('CommitmentsOnDemandHotspotsScalarMeta')
-
-const CommitmentsOnDemandHotspotsScalarResponseSchema = z
+const CommitmentsOnDemandHotspotsScalarResponseAttributesSchema = z
   .object({
     columns: CommitmentsScalarColumnsSchema,
-    meta: CommitmentsOnDemandHotspotsScalarMetaSchema.exactOptional(),
+    query_definition: CommitmentsQueryDefinitionSchema.exactOptional(),
     total: CommitmentsScalarColumnsSchema,
   })
   .openapi({
+    description: 'Attributes of a scalar on-demand hot-spots response.',
+    required: ['columns', 'total'],
+  })
+  .openapi('CommitmentsOnDemandHotspotsScalarResponseAttributes')
+
+const CommitmentsOnDemandHotspotsScalarResponseDataSchema = z
+  .object({
+    attributes: CommitmentsOnDemandHotspotsScalarResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The identifier of the scalar on-demand hot-spots response.',
+        example: 'scalar_response',
+      }),
+    type: ScalarFormulaResponseTypeSchema,
+  })
+  .openapi({
+    description: 'The scalar on-demand hot-spots resource.',
+    required: ['attributes', 'id', 'type'],
+  })
+  .openapi('CommitmentsOnDemandHotspotsScalarResponseData')
+
+const CommitmentsOnDemandHotspotsScalarResponseSchema = z
+  .object({ data: CommitmentsOnDemandHotspotsScalarResponseDataSchema })
+  .openapi({
     description:
       'Response containing scalar on-demand hot-spots data for cloud commitment programs.',
-    required: ['columns', 'total'],
+    required: ['data'],
   })
   .openapi('CommitmentsOnDemandHotspotsScalarResponse')
 
-const CommitmentsProviderSchema = z
-  .enum(['aws', 'azure'])
-  .openapi({
-    description: 'Cloud provider for commitment programs.',
-    example: 'aws',
-    'x-enum-varnames': ['AWS', 'AZURE'],
+const CommitmentsUnusedCostMetaSchema = z
+  .object({
+    unused_cost_unavailable: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether the cost data lacks the unused costs of some commitments.',
+        example: true,
+      }),
   })
-  .openapi('CommitmentsProvider')
+  .openapi({
+    description:
+      'Metadata reporting that the cost data lacks the unused costs of some commitments, as with Azure exports\nscoped below the billing profile. Utilization is then overstated, and realized savings and effective\nsavings rate are upper bounds. Omitted when the unused costs are available.',
+    required: [],
+  })
+  .openapi('CommitmentsUnusedCostMeta')
+
+const CommitmentsSavingsScalarResponseAttributesSchema = z
+  .object({
+    columns: CommitmentsScalarColumnsSchema,
+    meta: CommitmentsUnusedCostMetaSchema.exactOptional(),
+    query_definition: CommitmentsQueryDefinitionSchema.exactOptional(),
+  })
+  .openapi({ description: 'Attributes of a scalar savings response.', required: ['columns'] })
+  .openapi('CommitmentsSavingsScalarResponseAttributes')
+
+const CommitmentsSavingsScalarResponseDataSchema = z
+  .object({
+    attributes: CommitmentsSavingsScalarResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The identifier of the scalar savings response.',
+        example: 'scalar_response',
+      }),
+    type: ScalarFormulaResponseTypeSchema,
+  })
+  .openapi({ description: 'The scalar savings resource.', required: ['attributes', 'id', 'type'] })
+  .openapi('CommitmentsSavingsScalarResponseData')
 
 const CommitmentsSavingsScalarResponseSchema = z
-  .object({ columns: CommitmentsScalarColumnsSchema })
+  .object({ data: CommitmentsSavingsScalarResponseDataSchema })
   .openapi({
     description: 'Response containing scalar savings metrics for cloud commitment programs.',
-    required: ['columns'],
+    required: ['data'],
   })
   .openapi('CommitmentsSavingsScalarResponse')
 
-const CommitmentsSavingsTimeseriesResponseSchema = z
+const CommitmentsTimeseriesMetricSchema = z
+  .object({
+    series: CommitmentsTimeseriesSeriesSchema,
+    times: CommitmentsTimestampsSchema,
+    unit: CommitmentsUnitSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'A timeseries metric containing timestamps, series values, and optional unit metadata.',
+    required: ['series', 'times'],
+  })
+  .openapi('CommitmentsTimeseriesMetric')
+
+const CommitmentsSavingsTimeseriesResponseAttributesSchema = z
   .object({
     actual_cost: CommitmentsTimeseriesMetricSchema,
     effective_savings_rate: CommitmentsTimeseriesMetricSchema,
+    meta: CommitmentsUnusedCostMetaSchema.exactOptional(),
     on_demand_equivalent_cost: CommitmentsTimeseriesMetricSchema,
+    query_definition: CommitmentsQueryDefinitionSchema.exactOptional(),
     realized_savings: CommitmentsTimeseriesMetricSchema,
   })
   .openapi({
-    description: 'Response containing timeseries savings metrics for cloud commitment programs.',
+    description: 'Attributes of a timeseries savings response.',
     required: [
       'actual_cost',
       'effective_savings_rate',
       'on_demand_equivalent_cost',
       'realized_savings',
     ],
+  })
+  .openapi('CommitmentsSavingsTimeseriesResponseAttributes')
+
+const CommitmentsSavingsTimeseriesResponseTypeSchema = z
+  .literal('savings_timeseries_response')
+  .default('savings_timeseries_response')
+  .openapi({
+    description: 'Type of the timeseries savings response resource.',
+    example: 'savings_timeseries_response',
+    'x-enum-varnames': ['SAVINGS_TIMESERIES_RESPONSE'],
+  })
+  .openapi('CommitmentsSavingsTimeseriesResponseType')
+
+const CommitmentsSavingsTimeseriesResponseDataSchema = z
+  .object({
+    attributes: CommitmentsSavingsTimeseriesResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The identifier of the timeseries savings response.',
+        example: 'savings_timeseries_response',
+      }),
+    type: CommitmentsSavingsTimeseriesResponseTypeSchema,
+  })
+  .openapi({
+    description: 'The timeseries savings resource.',
+    required: ['attributes', 'id', 'type'],
+  })
+  .openapi('CommitmentsSavingsTimeseriesResponseData')
+
+const CommitmentsSavingsTimeseriesResponseSchema = z
+  .object({ data: CommitmentsSavingsTimeseriesResponseDataSchema })
+  .openapi({
+    description: 'Response containing timeseries savings metrics for cloud commitment programs.',
+    required: ['data'],
   })
   .openapi('CommitmentsSavingsTimeseriesResponse')
 
@@ -84879,27 +85365,88 @@ const CommitmentsUtilizationScalarProductBreakdownSchema = z
   .openapi({ description: 'Array of per-product utilization breakdown entries.' })
   .openapi('CommitmentsUtilizationScalarProductBreakdown')
 
-const CommitmentsUtilizationScalarResponseSchema = z
+const CommitmentsUtilizationScalarResponseAttributesSchema = z
   .object({
     columns: CommitmentsScalarColumnsSchema,
+    meta: CommitmentsUnusedCostMetaSchema.exactOptional(),
     product_breakdown: CommitmentsUtilizationScalarProductBreakdownSchema.exactOptional(),
+    query_definition: CommitmentsQueryDefinitionSchema.exactOptional(),
+  })
+  .openapi({ description: 'Attributes of a scalar utilization response.', required: ['columns'] })
+  .openapi('CommitmentsUtilizationScalarResponseAttributes')
+
+const CommitmentsUtilizationScalarResponseDataSchema = z
+  .object({
+    attributes: CommitmentsUtilizationScalarResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The identifier of the scalar utilization response.',
+        example: 'scalar_response',
+      }),
+    type: ScalarFormulaResponseTypeSchema,
   })
   .openapi({
+    description: 'The scalar utilization resource.',
+    required: ['attributes', 'id', 'type'],
+  })
+  .openapi('CommitmentsUtilizationScalarResponseData')
+
+const CommitmentsUtilizationScalarResponseSchema = z
+  .object({ data: CommitmentsUtilizationScalarResponseDataSchema })
+  .openapi({
     description: 'Response containing scalar utilization metrics for cloud commitment programs.',
-    required: ['columns'],
+    required: ['data'],
   })
   .openapi('CommitmentsUtilizationScalarResponse')
 
-const CommitmentsUtilizationTimeseriesResponseSchema = z
+const CommitmentsUtilizationTimeseriesResponseAttributesSchema = z
   .object({
+    meta: CommitmentsUnusedCostMetaSchema.exactOptional(),
+    query_definition: CommitmentsQueryDefinitionSchema.exactOptional(),
     series: CommitmentsTimeseriesSeriesSchema,
     times: CommitmentsTimestampsSchema,
     unit: CommitmentsUnitSchema.exactOptional(),
   })
   .openapi({
+    description: 'Attributes of a timeseries utilization response.',
+    required: ['series', 'times'],
+  })
+  .openapi('CommitmentsUtilizationTimeseriesResponseAttributes')
+
+const CommitmentsUtilizationTimeseriesResponseTypeSchema = z
+  .literal('utilization_timeseries_response')
+  .default('utilization_timeseries_response')
+  .openapi({
+    description: 'Type of the timeseries utilization response resource.',
+    example: 'utilization_timeseries_response',
+    'x-enum-varnames': ['UTILIZATION_TIMESERIES_RESPONSE'],
+  })
+  .openapi('CommitmentsUtilizationTimeseriesResponseType')
+
+const CommitmentsUtilizationTimeseriesResponseDataSchema = z
+  .object({
+    attributes: CommitmentsUtilizationTimeseriesResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The identifier of the timeseries utilization response.',
+        example: 'utilization_timeseries_response',
+      }),
+    type: CommitmentsUtilizationTimeseriesResponseTypeSchema,
+  })
+  .openapi({
+    description: 'The timeseries utilization resource.',
+    required: ['attributes', 'id', 'type'],
+  })
+  .openapi('CommitmentsUtilizationTimeseriesResponseData')
+
+const CommitmentsUtilizationTimeseriesResponseSchema = z
+  .object({ data: CommitmentsUtilizationTimeseriesResponseDataSchema })
+  .openapi({
     description:
       'Response containing timeseries utilization metrics for cloud commitment programs.',
-    required: ['series', 'times'],
+    required: ['data'],
   })
   .openapi('CommitmentsUtilizationTimeseriesResponse')
 
@@ -87475,6 +88022,29 @@ const CostOrchestratorsResponseSchema = z
   })
   .openapi('CostOrchestratorsResponse')
 
+const CostRecommendationExtraFieldSchema = z
+  .object({
+    path: z
+      .string()
+      .openapi({
+        description:
+          "Dotted path of the matched field in the recommendation event's custom attributes.",
+        example: 'tags.env',
+      }),
+    value: z
+      .any()
+      .openapi({
+        description:
+          'Matched JSON value. Paths through arrays return the matched values as an array.',
+        example: 'prod',
+      }),
+  })
+  .openapi({
+    description: "A recommendation field selected by the request's `extra_fields` patterns.",
+    required: ['path', 'value'],
+  })
+  .openapi('CostRecommendationExtraField')
+
 const CostRecommendationDataAttributesPotentialDailySavingsSchema = z
   .object({
     amount: z
@@ -87498,6 +88068,12 @@ const CostRecommendationDataAttributesSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'Datadog resource key identifying the recommended resource.' }),
+    extra_fields: z
+      .array(CostRecommendationExtraFieldSchema)
+      .exactOptional()
+      .openapi({
+        description: 'Selected recommendation fields. Omitted when no requested fields match.',
+      }),
     potential_daily_savings:
       CostRecommendationDataAttributesPotentialDailySavingsSchema.exactOptional(),
     recommendation_type: z
@@ -89678,7 +90254,11 @@ const CreateDeploymentGateParamsDataAttributesSchema = z
       .openapi({ description: 'Whether this gate is run in dry-run mode.', example: false }),
     env: z
       .string()
-      .openapi({ description: 'The environment of the deployment gate.', example: 'production' }),
+      .openapi({
+        description:
+          'Required environment of the deployment gate. Use `*` to apply the gate to all environments.',
+        example: 'production',
+      }),
     identifier: z
       .string()
       .default('default')
@@ -89689,7 +90269,8 @@ const CreateDeploymentGateParamsDataAttributesSchema = z
       .openapi({ description: 'The service of the deployment gate.', example: 'my-service' }),
   })
   .openapi({
-    description: 'Parameters for creating a deployment gate.',
+    description:
+      'Parameters for creating a deployment gate. For the same organization, service, and identifier,\na gate for all environments cannot coexist with gates for specific environments.',
     required: ['env', 'service'],
   })
   .openapi('CreateDeploymentGateParamsDataAttributes')
@@ -89850,6 +90431,16 @@ const CreateEnvironmentAttributesSchema = z
         description: 'Indicates whether feature flag changes require approval in this environment.',
         example: false,
       }),
+    subject_authorization_oidc_provider_id: z
+      .uuid()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The ID of a Custom OIDC provider, formatted as a nonzero UUID. Required when `subject_authorization_state` is `enabled`. If omitted or `null`, no provider is associated. A non-null ID must be registered in the current organization and site, even when subject authorization is disabled. An unregistered ID returns `400 Bad Request`, and an unavailable registry returns `503 Service Unavailable`. Saving does not verify provider eligibility or key publication.',
+        example: '550e8400-e29b-41d4-a716-446655440003',
+      }),
+    subject_authorization_state: EnvironmentSubjectAuthorizationStateSchema.exactOptional(),
   })
   .openapi({
     description: 'Attributes for creating a new environment.',
@@ -90724,7 +91315,11 @@ const EnabledSchema = z
 
 const RuleNameSchema = z
   .string()
-  .openapi({ description: 'Name of the notification rule.', example: 'Rule 1' })
+  .openapi({
+    description:
+      'Name of the notification rule. At most 500 characters, and unique in the organization (case-insensitive).',
+    example: 'Rule 1',
+  })
   .openapi('RuleName')
 
 const NotificationRuleRoutingModeSchema = z
@@ -90746,7 +91341,7 @@ const NotificationRuleQuerySchema = z
   .string()
   .openapi({
     description:
-      'The query is composed of one or several key:value pairs, which can be used to filter security issues on tags and attributes.',
+      "The query is composed of one or several key:value pairs, which can be used to filter security issues on tags and attributes.\nIt is at most 6,000 characters. Finding-based rules can't filter on attributes in the `@workflow` or `@_dd`\nnamespaces, on `@status`, or on `@compliance.evaluation`.",
     example: '(source:production_service OR env:prod)',
   })
   .openapi('NotificationRuleQuery')
@@ -90776,7 +91371,7 @@ const RuleTypesItemsSchema = z
   ])
   .openapi({
     description:
-      'Security rule type which can be used in security rules.\nSignal-based notification rules can filter signals based on rule types application_security, log_detection,\nworkload_security, signal_correlation, cloud_configuration and infrastructure_configuration.\nVulnerability-based notification rules can filter vulnerabilities based on rule types application_code_vulnerability,\napplication_library_vulnerability, attack_path, container_image_vulnerability, identity_risk, misconfiguration,\napi_security, host_vulnerability, iac_misconfiguration, sast_vulnerability, secret_vulnerability, workload_activity,\nsensitive_data and serverless_function_code_vulnerability.',
+      'Security rule type which can be used in security rules.\nSignal-based notification rules can filter signals based on rule types application_security, log_detection,\nworkload_security and signal_correlation.\nFinding-based notification rules can filter findings based on rule types application_code_vulnerability,\napplication_library_vulnerability, attack_path, container_image_vulnerability, identity_risk, misconfiguration,\napi_security, host_vulnerability, iac_misconfiguration, sast_vulnerability, secret_vulnerability, workload_activity,\nsensitive_data and serverless_function_code_vulnerability.',
     example: 'log_detection',
     'x-enum-varnames': [
       'APPLICATION_SECURITY',
@@ -90806,7 +91401,8 @@ const RuleTypesItemsSchema = z
 const RuleTypesSchema = z
   .array(RuleTypesItemsSchema)
   .openapi({
-    description: 'Security rule types used as filters in security rules.',
+    description:
+      "Security rule types used as filters in security rules.\nSignal-based notification rules accept `application_security`, `log_detection`, `workload_security`, and\n`signal_correlation`.\nFinding-based notification rules accept `application_code_vulnerability`,\n`application_library_vulnerability`, `attack_path`, `container_image_vulnerability`, `identity_risk`,\n`misconfiguration`, `api_security`, `host_vulnerability`, `iac_misconfiguration`, `sast_vulnerability`,\n`secret_vulnerability`, `workload_activity`, `sensitive_data`, and `serverless_function_code_vulnerability`.\nRule types that don't match the rule's `trigger_source` are rejected.",
     example: ['misconfiguration', 'attack_path'],
   })
   .openapi('RuleTypes')
@@ -90824,7 +91420,7 @@ const TriggerSourceSchema = z
   .enum(['security_findings', 'security_signals'])
   .openapi({
     description:
-      'The type of security issues on which the rule applies. Notification rules based on security signals need to use the trigger source "security_signals",\nwhile notification rules based on security vulnerabilities need to use the trigger source "security_findings".',
+      'The type of security issues on which the rule applies. Notification rules based on security signals need to use the trigger source "security_signals",\nwhile notification rules based on security findings need to use the trigger source "security_findings".',
     example: 'security_findings',
     'x-enum-varnames': ['SECURITY_FINDINGS', 'SECURITY_SIGNALS'],
   })
@@ -90837,7 +91433,10 @@ const SelectorsSchema = z
     severities: z
       .array(RuleSeveritySchema)
       .exactOptional()
-      .openapi({ description: 'The security rules severities to consider.' }),
+      .openapi({
+        description:
+          'The security rules severities to consider.\nAllowed values are `critical`, `high`, `medium`, `low`, and `info`; `unknown` is rejected.',
+      }),
     trigger_source: TriggerSourceSchema,
   })
   .openapi({
@@ -90851,7 +91450,7 @@ const TargetsSchema = z
   .array(z.string().openapi({ description: 'Recipients to notify.' }))
   .openapi({
     description:
-      'List of recipients to notify when a notification rule is triggered. Many different target types are supported,\nsuch as email addresses, Slack channels, and PagerDuty services.\nThe appropriate integrations need to be properly configured to send notifications to the specified targets.',
+      "List of recipients to notify when a notification rule is triggered. Many different target types are supported,\nsuch as email addresses, Slack channels, and PagerDuty services.\nThe appropriate integrations need to be properly configured to send notifications to the specified targets.\nEach target is a handle that starts with `@`. Use `@<EMAIL>` for an email address\n(for example, `@john.doe@email.com`), and `@<INTEGRATION_NAME>-<VALUES>` for an integration, such as\n`@slack-<VALUES>`, `@pagerduty-<VALUES>`, `@jira-<VALUES>`, `@teams-<VALUES>`, `@servicenow-<VALUES>`,\nor `@webhook-<WEBHOOK_NAME>`.\nHandles that include parentheses are not supported.\nA rule can have at most 20 targets, each at most 500 characters long. Finding-based rules don't accept\n`case`, `incident`, `jira`, or `linear` targets; use an automatic ticket creation rule for cases,\nJira, and Linear.",
     example: ['@john.doe@email.com'],
   })
   .openapi('Targets')
@@ -90870,7 +91469,7 @@ const TimeAggregationSchema = z
     type: 'integer',
     format: 'int64',
     description:
-      'Time aggregation period (in seconds) is used to aggregate the results of the notification rule evaluation.\nResults are aggregated over a selected time frame using a rolling window, which updates with each new evaluation.\nNotifications are only sent for new issues discovered during the window.\nTime aggregation is only available for vulnerability-based notification rules. When omitted or set to 0, no aggregation\nis done.',
+      'Time aggregation period (in seconds) is used to aggregate the results of the notification rule evaluation.\nResults are aggregated over a selected time frame using a rolling window, which updates with each new evaluation.\nNotifications are only sent for new issues discovered during the window.\nTime aggregation is only available for finding-based notification rules. When omitted or set to 0, no aggregation\nis done. Otherwise, it must be between 1800 (30 minutes) and 2592000 (30 days).',
     example: 86400,
   })
   .openapi('TimeAggregation')
@@ -100910,7 +101509,10 @@ const DeploymentGateResponseDataAttributesSchema = z
       .openapi({ description: 'Whether this gate is run in dry-run mode.', example: false }),
     env: z
       .string()
-      .openapi({ description: 'The environment of the deployment gate.', example: 'production' }),
+      .openapi({
+        description: 'The environment of the deployment gate. `*` means all environments.',
+        example: 'production',
+      }),
     identifier: z
       .string()
       .openapi({ description: 'The identifier of the deployment gate.', example: 'pre' }),
@@ -100927,7 +101529,8 @@ const DeploymentGateResponseDataAttributesSchema = z
     updated_by: DeploymentGateResponseDataAttributesUpdatedBySchema.exactOptional(),
   })
   .openapi({
-    description: 'Basic information about a deployment gate.',
+    description:
+      'Basic information about a deployment gate. The environment is `*` for a gate that applies to all environments.',
     required: ['created_at', 'created_by', 'dry_run', 'env', 'identifier', 'service'],
   })
   .openapi('DeploymentGateResponseDataAttributes')
@@ -101590,7 +102193,8 @@ const DetachCaseRequestDataSchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Unique identifier of the detachment request.',
+        description:
+          "Optional identifier of the detachment request. The API doesn't use it to select a case: it detaches each security finding in `relationships.findings` from the case it's attached to.",
         example: 'c1234567-89ab-cdef-0123-456789abcdef',
       }),
     relationships: DetachCaseRequestDataRelationshipsSchema.exactOptional(),
@@ -103086,7 +103690,8 @@ const DueDatePerSeverityItemSchema = z
 const DueDatePerSeverityListSchema = z
   .array(DueDatePerSeverityItemSchema)
   .openapi({
-    description: 'A list of severity-to-due-date mappings. Each severity may appear at most once.',
+    description:
+      'A list of severity-to-due-date mappings. Each severity may appear at most once. The rule only matches findings whose severity is listed here.',
   })
   .openapi('DueDatePerSeverityList')
 
@@ -103115,7 +103720,11 @@ const DueDateRuleAttributesCreateSchema = z
     enabled: z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Whether the due date rule is enabled.', example: true }),
+      .openapi({
+        description:
+          "Whether the due date rule is enabled. If it is omitted, the API saves it as `false` and the rule doesn't apply.",
+        example: true,
+      }),
     name: z
       .string()
       .min(1)
@@ -104657,6 +105266,16 @@ const EnvironmentAttributesSchema = z
         description: 'Indicates whether feature flag changes require approval in this environment.',
         example: false,
       }),
+    subject_authorization_oidc_provider_id: z
+      .uuid()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The associated Custom OIDC provider ID, or `null` when no provider is associated. Disabled environments may retain a provider association.',
+        example: '550e8400-e29b-41d4-a716-446655440003',
+      }),
+    subject_authorization_state: EnvironmentSubjectAuthorizationStateSchema.exactOptional(),
     updated_at: z.iso
       .datetime({ offset: true })
       .exactOptional()
@@ -112267,6 +112886,16 @@ const FeatureFlagEnvironmentSchema = z
         example: false,
       }),
     status: FeatureFlagStatusSchema,
+    subject_authorization_oidc_provider_id: z
+      .uuid()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "The environment's associated Custom OIDC provider ID, or `null` when no provider is associated.",
+        example: '550e8400-e29b-41d4-a716-446655440003',
+      }),
+    subject_authorization_state: EnvironmentSubjectAuthorizationStateSchema.exactOptional(),
   })
   .openapi({
     description: 'Environment-specific settings for a feature flag.',
@@ -114514,7 +115143,8 @@ const FleetDeploymentOperationSchema = z
     file_path: z
       .string()
       .openapi({
-        description: 'Absolute path to the target configuration file on the host.',
+        description:
+          "Path to the target configuration file, relative to the Agent's configuration directory.\nFor example, `/datadog.yaml` or `/conf.d/postgres.d/conf.yaml`. Absolute host paths,\nsuch as `/etc/datadog-agent/datadog.yaml`, are rejected.",
         example: '/datadog.yaml',
       }),
     patch: z
@@ -119734,6 +120364,323 @@ const GitHubCloudAuthPersonaMappingsResponseSchema = z
   })
   .openapi('GitHubCloudAuthPersonaMappingsResponse')
 
+const GitHubCostsCloudCostMetricsIntegrationDataflowResponseSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether Datadog collects this data. Always `true`, because this collection cannot be turned off.',
+        example: true,
+        readOnly: true,
+      }),
+    status: IntegrationAccountDataflowStatusSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'GitHub costs, including Actions, storage, and Copilot, which you can analyze in [Cloud Cost Management](https://docs.datadoghq.com/cloud_cost_management/). Reported costs are estimates based on list prices and usage data and include discounts when available, but not negotiated rates. Requires Cloud Cost Management on your Datadog organization and a GitHub account on the enhanced billing platform. Without them, this dataflow collects no data. This dataflow is always on and cannot be turned off, so it appears in responses only.',
+    required: [],
+  })
+  .openapi('GitHubCostsCloudCostMetricsIntegrationDataflowResponse')
+
+const GitHubCostsIntegrationAccountBearerTokenAuthTypeSchema = z
+  .literal('bearer_token')
+  .default('bearer_token')
+  .openapi({
+    description: 'The authentication method type.',
+    example: 'bearer_token',
+    'x-enum-varnames': ['BEARER_TOKEN'],
+  })
+  .openapi('GitHubCostsIntegrationAccountBearerTokenAuthType')
+
+const GitHubCostsIntegrationAccountBearerTokenAuthRequestSchema = z
+  .strictObject({
+    auth_type: GitHubCostsIntegrationAccountBearerTokenAuthTypeSchema,
+    token: z
+      .string()
+      .openapi({
+        description:
+          'For an enterprise, a personal access token (classic) from an Enterprise Admin user with the `manage_billing:enterprise` and `read:org` scopes. For an organization, a fine-grained personal access token owned by that organization and created by an organization owner, with the `Administration` organization permission set to read-only.',
+        example: 'your-token',
+        writeOnly: true,
+      }),
+  })
+  .openapi({
+    description:
+      'Bearer token authentication. Use the token type that matches `settings.enterprise_name`: a classic personal access token for an enterprise, or a fine-grained personal access token for an organization.',
+    required: ['auth_type', 'token'],
+  })
+  .openapi('GitHubCostsIntegrationAccountBearerTokenAuthRequest')
+
+const GitHubCostsIntegrationAccountAuthenticationRequestSchema = z
+  .xor([GitHubCostsIntegrationAccountBearerTokenAuthRequestSchema])
+  .openapi({
+    description:
+      'Authentication for creating the GitHub Costs integration account. Exactly one method is set.',
+  })
+  .openapi('GitHubCostsIntegrationAccountAuthenticationRequest')
+
+const GitHubCostsIntegrationAccountBearerTokenAuthResponseSchema = z
+  .object({ auth_type: GitHubCostsIntegrationAccountBearerTokenAuthTypeSchema })
+  .openapi({
+    description: 'The bearer token authentication method configured on the account.',
+    required: ['auth_type'],
+  })
+  .openapi('GitHubCostsIntegrationAccountBearerTokenAuthResponse')
+
+const GitHubCostsIntegrationAccountAuthenticationResponseSchema = z
+  .xor([GitHubCostsIntegrationAccountBearerTokenAuthResponseSchema])
+  .openapi({ description: 'Authentication configured on the GitHub Costs integration account.' })
+  .openapi('GitHubCostsIntegrationAccountAuthenticationResponse')
+
+const GitHubCostsIntegrationAccountBearerTokenAuthUpdateSchema = z
+  .strictObject({
+    auth_type: GitHubCostsIntegrationAccountBearerTokenAuthTypeSchema,
+    token: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'For an enterprise, a personal access token (classic) from an Enterprise Admin user with the `manage_billing:enterprise` and `read:org` scopes. For an organization, a fine-grained personal access token owned by that organization and created by an organization owner, with the `Administration` organization permission set to read-only.',
+        example: 'your-token',
+        writeOnly: true,
+      }),
+  })
+  .openapi({
+    description:
+      'Bearer token authentication. Use the token type that matches `settings.enterprise_name`: a classic personal access token for an enterprise, or a fine-grained personal access token for an organization. Only the provided fields are changed. To keep the stored token, omit `token`.',
+    required: ['auth_type'],
+  })
+  .openapi('GitHubCostsIntegrationAccountBearerTokenAuthUpdate')
+
+const GitHubCostsIntegrationAccountAuthenticationUpdateSchema = z
+  .xor([GitHubCostsIntegrationAccountBearerTokenAuthUpdateSchema])
+  .openapi({
+    description:
+      'Authentication for updating the GitHub Costs integration account. Exactly one method is set.',
+  })
+  .openapi('GitHubCostsIntegrationAccountAuthenticationUpdate')
+
+const GitHubCostsIntegrationAccountSettingsRequestSchema = z
+  .strictObject({
+    enterprise_name: z
+      .string()
+      .openapi({
+        description:
+          "Slug of the GitHub enterprise, as in `https://github.com/enterprises/<enterprise-name>`, or login of a GitHub organization, as in `https://github.com/<organization-name>`. An enterprise covers every organization it owns. Connecting both an enterprise and one of its organizations counts that organization's costs twice. The token in `authentication` must match: classic for an enterprise, fine-grained for an organization.",
+        example: 'enterprise-name',
+      }),
+    tags: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Comma-separated list of custom tags for this GitHub Costs account.',
+        example: 'env:prod,team:example',
+      }),
+  })
+  .openapi({
+    description: 'Settings for creating the GitHub Costs integration account.',
+    required: ['enterprise_name'],
+  })
+  .openapi('GitHubCostsIntegrationAccountSettingsRequest')
+
+const GitHubCostsIntegrationAccountCreateAttributesSchema = z
+  .object({
+    authentication: GitHubCostsIntegrationAccountAuthenticationRequestSchema,
+    name: z
+      .string()
+      .openapi({
+        description: 'Human-readable name of the GitHub Costs integration account.',
+        example: 'github-costs-acme',
+      }),
+    settings: GitHubCostsIntegrationAccountSettingsRequestSchema,
+  })
+  .openapi({
+    description: 'Writable attributes used to create a GitHub Costs integration account.',
+    required: ['name', 'authentication', 'settings'],
+  })
+  .openapi('GitHubCostsIntegrationAccountCreateAttributes')
+
+const GitHubCostsIntegrationAccountCreateDataSchema = z
+  .object({
+    attributes: GitHubCostsIntegrationAccountCreateAttributesSchema,
+    type: IntegrationAccountTypeSchema,
+  })
+  .openapi({
+    description: 'Data envelope for creating a GitHub Costs integration account.',
+    required: ['type', 'attributes'],
+  })
+  .openapi('GitHubCostsIntegrationAccountCreateData')
+
+const GitHubCostsIntegrationAccountCreateRequestSchema = z
+  .object({ data: GitHubCostsIntegrationAccountCreateDataSchema })
+  .openapi({
+    description: 'Request payload to create a GitHub Costs integration account.',
+    required: ['data'],
+  })
+  .openapi('GitHubCostsIntegrationAccountCreateRequest')
+
+const GitHubCostsIntegrationDataflowsResponseSchema = z
+  .object({
+    'github-cloud-cost-metrics':
+      GitHubCostsCloudCostMetricsIntegrationDataflowResponseSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Data Datadog collects from GitHub Costs, keyed by dataflow ID.',
+    required: [],
+  })
+  .openapi('GitHubCostsIntegrationDataflowsResponse')
+
+const GitHubCostsIntegrationAccountSettingsResponseSchema = z
+  .object({
+    enterprise_name: z
+      .string()
+      .openapi({
+        description:
+          'Slug of the GitHub enterprise, as in `https://github.com/enterprises/<enterprise-name>`, or login of a GitHub organization, as in `https://github.com/<organization-name>`.',
+        example: 'enterprise-name',
+      }),
+    tags: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Comma-separated list of custom tags for this GitHub Costs account.',
+        example: 'env:prod,team:example',
+      }),
+  })
+  .openapi({
+    description: 'Settings configured on the GitHub Costs integration account.',
+    required: ['enterprise_name'],
+  })
+  .openapi('GitHubCostsIntegrationAccountSettingsResponse')
+
+const GitHubCostsIntegrationAccountResponseAttributesSchema = z
+  .object({
+    authentication: GitHubCostsIntegrationAccountAuthenticationResponseSchema.exactOptional(),
+    dataflows: GitHubCostsIntegrationDataflowsResponseSchema.exactOptional(),
+    name: z
+      .string()
+      .openapi({
+        description: 'Human-readable name of the GitHub Costs integration account.',
+        example: 'github-costs-acme',
+      }),
+    settings: GitHubCostsIntegrationAccountSettingsResponseSchema,
+  })
+  .openapi({
+    description: 'Attributes of a GitHub Costs integration account returned in responses.',
+    required: ['name', 'settings'],
+  })
+  .openapi('GitHubCostsIntegrationAccountResponseAttributes')
+
+const GitHubCostsIntegrationAccountResponseDataSchema = z
+  .object({
+    attributes: GitHubCostsIntegrationAccountResponseAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'Server-generated unique identifier of the GitHub Costs integration account.',
+        example: '5f1a8d3c-7e2b-4f9a-b6c4-8d0e3a7f1b52',
+        readOnly: true,
+      }),
+    type: IntegrationAccountTypeSchema,
+  })
+  .openapi({
+    description:
+      'Data envelope of a GitHub Costs integration account, including server-assigned identity.',
+    required: ['id', 'attributes', 'type'],
+  })
+  .openapi('GitHubCostsIntegrationAccountResponseData')
+
+const GitHubCostsIntegrationAccountResponseSchema = z
+  .object({ data: GitHubCostsIntegrationAccountResponseDataSchema })
+  .openapi({
+    description: 'Response payload for a single GitHub Costs integration account.',
+    required: ['data'],
+  })
+  .openapi('GitHubCostsIntegrationAccountResponse')
+
+const GitHubCostsIntegrationAccountSettingsUpdateSchema = z
+  .strictObject({
+    enterprise_name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "Slug of the GitHub enterprise, as in `https://github.com/enterprises/<enterprise-name>`, or login of a GitHub organization, as in `https://github.com/<organization-name>`. An enterprise covers every organization it owns. Connecting both an enterprise and one of its organizations counts that organization's costs twice. The token in `authentication` must match: classic for an enterprise, fine-grained for an organization.",
+        example: 'enterprise-name',
+      }),
+    tags: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Comma-separated list of custom tags for this GitHub Costs account.',
+        example: 'env:prod,team:example',
+      }),
+  })
+  .openapi({
+    description:
+      'Settings for updating the GitHub Costs integration account. Only the provided fields are changed.',
+    required: [],
+  })
+  .openapi('GitHubCostsIntegrationAccountSettingsUpdate')
+
+const GitHubCostsIntegrationAccountUpdateAttributesSchema = z
+  .object({
+    authentication: GitHubCostsIntegrationAccountAuthenticationUpdateSchema.exactOptional(),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Human-readable name of the GitHub Costs integration account.',
+        example: 'github-costs-acme',
+      }),
+    settings: GitHubCostsIntegrationAccountSettingsUpdateSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Writable attributes used to update a GitHub Costs integration account. Every field is optional. Only the provided fields are changed.',
+    required: [],
+  })
+  .openapi('GitHubCostsIntegrationAccountUpdateAttributes')
+
+const GitHubCostsIntegrationAccountUpdateDataSchema = z
+  .object({
+    attributes: GitHubCostsIntegrationAccountUpdateAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'Unique identifier of the GitHub Costs integration account to update.',
+        example: '5f1a8d3c-7e2b-4f9a-b6c4-8d0e3a7f1b52',
+      }),
+    type: IntegrationAccountTypeSchema,
+  })
+  .openapi({
+    description: 'Data envelope for updating a GitHub Costs integration account.',
+    required: ['id', 'type', 'attributes'],
+  })
+  .openapi('GitHubCostsIntegrationAccountUpdateData')
+
+const GitHubCostsIntegrationAccountUpdateRequestSchema = z
+  .object({ data: GitHubCostsIntegrationAccountUpdateDataSchema })
+  .openapi({
+    description: 'Request payload to update a GitHub Costs integration account.',
+    required: ['data'],
+  })
+  .openapi('GitHubCostsIntegrationAccountUpdateRequest')
+
+const GitHubCostsIntegrationAccountsResponseSchema = z
+  .object({
+    data: z
+      .array(GitHubCostsIntegrationAccountResponseDataSchema)
+      .openapi({ description: 'List of GitHub Costs integration accounts.' }),
+  })
+  .openapi({
+    description: 'Response payload for a list of GitHub Costs integration accounts.',
+    required: ['data'],
+  })
+  .openapi('GitHubCostsIntegrationAccountsResponse')
+
 const GlobalAnnotationIdsSchema = z
   .array(z.uuid().openapi({ description: 'Annotation ID.' }))
   .openapi({
@@ -122548,7 +123495,11 @@ const InboxRuleAttributesCreateSchema = z
     enabled: z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Whether the inbox rule is enabled.', example: true }),
+      .openapi({
+        description:
+          "Whether the inbox rule is enabled. If it is omitted, the API saves it as `false` and the rule doesn't apply.",
+        example: true,
+      }),
     name: z
       .string()
       .min(1)
@@ -143757,7 +144708,7 @@ const MuteRuleActionSchema = z
         type: 'integer',
         format: 'int64',
         description:
-          'The Unix timestamp in milliseconds at which the mute expires. If omitted, the mute does not expire.',
+          'The Unix timestamp in milliseconds at which the mute expires. It must be in the future. If the timestamp is omitted, the mute does not expire.',
         example: 4070908800000,
       }),
     reason: MuteReasonSchema,
@@ -143782,7 +144733,11 @@ const MuteRuleAttributesCreateSchema = z
     enabled: z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Whether the mute rule is enabled.', example: true }),
+      .openapi({
+        description:
+          "Whether the mute rule is enabled. If it is omitted, the API saves it as `false` and the rule doesn't apply.",
+        example: true,
+      }),
     name: z
       .string()
       .min(1)
@@ -144548,7 +145503,8 @@ const VersionSchema = z
   .openapi({
     type: 'integer',
     format: 'int64',
-    description: 'Version of the notification rule. It is updated when the rule is modified.',
+    description:
+      'Version of the notification rule. It is updated when the rule is modified.\nWhen patching a rule, send the current `version` returned by the get or list operation; an older\n`version` returns 409.',
     example: 1,
   })
   .openapi('Version')
@@ -144599,7 +145555,7 @@ const NotificationRulePreviewNotificationStatusSchema = z
   .enum(['SUCCESS', 'DEFAULT', 'ERROR'])
   .openapi({
     description:
-      'The notification status for the given rule type. `SUCCESS` means a matching event was found and the notification was sent successfully. `DEFAULT` means no matching event was found and a default placeholder notification was sent instead. `ERROR` means an error occurred while sending the notification.',
+      "The notification status for the given rule type. `SUCCESS` means a matching event was found and the test notification was queued. `DEFAULT` means no matching event was found and a placeholder test notification was queued instead. `ERROR` means the test notification couldn't be built or queued. A queued notification can still fail to reach its target later, and this status doesn't report it.",
     example: 'SUCCESS',
     'x-enum-varnames': ['SUCCESS', 'DEFAULT', 'ERROR'],
   })
@@ -145151,7 +146107,7 @@ const OIDCCloudAuthClaimMatcherCreateSchema = z
   })
   .openapi({
     description:
-      'Claim condition for creating a provider or persona mapping. A token claim must match at least one configured value.',
+      'Claim condition for creating a provider, persona mapping, or intake mapping. A token claim must\nmatch at least one configured value.',
     required: ['claim', 'values'],
   })
   .openapi('OIDCCloudAuthClaimMatcherCreate')
@@ -145164,6 +146120,141 @@ const OIDCCloudAuthDiscoveryTypeSchema = z
     'x-enum-varnames': ['OIDC_DISCOVERY', 'DIRECT_JWKS'],
   })
   .openapi('OIDCCloudAuthDiscoveryType')
+
+const OIDCCloudAuthIntakeMappingAttributesResponseSchema = z
+  .object({
+    claim_matchers: z
+      .array(OIDCCloudAuthClaimMatcherSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.',
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ description: 'Time the configuration was created.', readOnly: true }),
+    created_by: z
+      .uuid()
+      .exactOptional()
+      .openapi({ description: 'UUID of the user who created the configuration.', readOnly: true }),
+    identity_pattern: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Legacy glob pattern matched against the provider identity claim. A mapping uses either\n`identity_pattern` or `claim_matchers`.',
+        example: 'system:serviceaccount:agents:example-agent',
+      }),
+    provider_id: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        description: 'UUID of the registered Custom OIDC provider.',
+        example: '00000000-0000-0000-0000-000000000002',
+      }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ description: 'Time the configuration was last updated.', readOnly: true }),
+    updated_by: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        description: 'UUID of the user who last updated the configuration.',
+        readOnly: true,
+      }),
+  })
+  .openapi({ description: 'Stored Custom OIDC intake mapping attributes.', required: [] })
+  .openapi('OIDCCloudAuthIntakeMappingAttributesResponse')
+
+const OIDCCloudAuthIntakeMappingCreateAttributesSchema = z
+  .object({
+    claim_matchers: z
+      .array(OIDCCloudAuthClaimMatcherCreateSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          "Claim conditions that a token must match. Every condition must match. Provide `claim_matchers`\nor `identity_pattern`, but not both. You can omit this field when the provider's issuer or\n`required_claims` already restrict tokens to your organization.",
+      }),
+    identity_pattern: z
+      .string()
+      .max(500)
+      .exactOptional()
+      .openapi({
+        description:
+          'Legacy glob pattern matched against the provider identity claim, up to 500 UTF-8 bytes. Provide\n`identity_pattern` or `claim_matchers`, but not both. Datadog recommends `claim_matchers`.',
+        example: 'system:serviceaccount:agents:example-agent',
+      }),
+    provider_id: z
+      .uuid()
+      .openapi({
+        description: 'UUID of the registered Custom OIDC provider.',
+        example: '00000000-0000-0000-0000-000000000002',
+      }),
+  })
+  .openapi({
+    description: 'Attributes for creating a Custom OIDC intake mapping.',
+    required: ['provider_id'],
+  })
+  .openapi('OIDCCloudAuthIntakeMappingCreateAttributes')
+
+const OIDCCloudAuthIntakeMappingTypeSchema = z
+  .literal('custom_oidc_intake_mapping')
+  .default('custom_oidc_intake_mapping')
+  .openapi({
+    description: 'Resource type for a Custom OIDC intake mapping.',
+    example: 'custom_oidc_intake_mapping',
+    'x-enum-varnames': ['CUSTOM_OIDC_INTAKE_MAPPING'],
+  })
+  .openapi('OIDCCloudAuthIntakeMappingType')
+
+const OIDCCloudAuthIntakeMappingCreateDataSchema = z
+  .object({
+    attributes: OIDCCloudAuthIntakeMappingCreateAttributesSchema,
+    type: OIDCCloudAuthIntakeMappingTypeSchema,
+  })
+  .openapi({
+    description: 'Custom OIDC intake mapping creation data.',
+    required: ['type', 'attributes'],
+  })
+  .openapi('OIDCCloudAuthIntakeMappingCreateData')
+
+const OIDCCloudAuthIntakeMappingCreateRequestSchema = z
+  .object({ data: OIDCCloudAuthIntakeMappingCreateDataSchema })
+  .openapi({ description: 'Request to create a Custom OIDC intake mapping.', required: ['data'] })
+  .openapi('OIDCCloudAuthIntakeMappingCreateRequest')
+
+const OIDCCloudAuthIntakeMappingDataResponseSchema = z
+  .object({
+    attributes: OIDCCloudAuthIntakeMappingAttributesResponseSchema,
+    id: z
+      .uuid()
+      .openapi({
+        description: 'Unique resource identifier.',
+        example: '00000000-0000-0000-0000-000000000004',
+      }),
+    type: OIDCCloudAuthIntakeMappingTypeSchema,
+  })
+  .openapi({
+    description: 'Custom OIDC intake mapping resource.',
+    required: ['id', 'type', 'attributes'],
+  })
+  .openapi('OIDCCloudAuthIntakeMappingDataResponse')
+
+const OIDCCloudAuthIntakeMappingResponseSchema = z
+  .object({ data: OIDCCloudAuthIntakeMappingDataResponseSchema })
+  .openapi({ description: 'Custom OIDC intake mapping response.', required: ['data'] })
+  .openapi('OIDCCloudAuthIntakeMappingResponse')
+
+const OIDCCloudAuthIntakeMappingsResponseSchema = z
+  .object({
+    data: z
+      .array(OIDCCloudAuthIntakeMappingDataResponseSchema)
+      .openapi({ description: 'Custom OIDC intake mappings in the organization.' }),
+  })
+  .openapi({ description: 'List of Custom OIDC intake mapping resources.', required: ['data'] })
+  .openapi('OIDCCloudAuthIntakeMappingsResponse')
 
 const OIDCCloudAuthOrgUUIDSourceSchema = z
   .enum(['dd_org_uuid', 'aud'])
@@ -145385,6 +146476,17 @@ const OIDCCloudAuthProviderAttributesResponseSchema = z
       .openapi({
         description:
           'Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.',
+      }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ description: 'Time the configuration was last updated.', readOnly: true }),
+    updated_by: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        description: 'UUID of the user who last updated the configuration.',
+        readOnly: true,
       }),
   })
   .openapi({ description: 'Stored Custom OIDC provider attributes.', required: [] })
@@ -146653,7 +147755,8 @@ const OpenAICodexIntegrationAccountBearerTokenAuthRequestSchema = z
     token: z
       .string()
       .openapi({
-        description: 'Secret token used to authenticate with OpenAI Codex.',
+        description:
+          'Workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key.',
         example: 'your-token',
         writeOnly: true,
       }),
@@ -146693,7 +147796,8 @@ const OpenAICodexIntegrationAccountBearerTokenAuthUpdateSchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Secret token used to authenticate with OpenAI Codex.',
+        description:
+          'Workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key.',
         example: 'your-token',
         writeOnly: true,
       }),
@@ -151310,8 +152414,30 @@ const SavedFilterAPIErrorResponseSchema = z
   })
   .openapi('SavedFilterAPIErrorResponse')
 
+const SavedFilterEnvironmentReferenceSchema = z
+  .object({
+    id: z
+      .uuid()
+      .openapi({
+        description: 'The ID of the environment.',
+        example: '550e8400-e29b-41d4-a716-446655440001',
+      }),
+    name: z
+      .string()
+      .openapi({ description: 'The name of the environment.', example: 'Production' }),
+  })
+  .openapi({
+    description: 'An environment of a feature flag that references the saved filter.',
+    required: ['id', 'name'],
+  })
+  .openapi('SavedFilterEnvironmentReference')
+
 const SavedFilterPermissionDeniedAttributesSchema = z
   .object({
+    denied_environments: z
+      .array(SavedFilterEnvironmentReferenceSchema)
+      .exactOptional()
+      .openapi({ description: 'Environments preventing this update.' }),
     denied_flags: z
       .array(SavedFilterFlagReferenceSchema)
       .openapi({ description: 'Feature flags preventing this update.' }),
@@ -151325,7 +152451,7 @@ const SavedFilterPermissionDeniedAttributesSchema = z
   })
   .openapi({
     description:
-      'The caller lacks edit permission on one or more feature flags that reference this saved filter.',
+      'The caller lacks edit permission on one or more feature flags that reference this saved filter, or on one or more of their environments.',
     required: ['message', 'denied_flags'],
   })
   .openapi('SavedFilterPermissionDeniedAttributes')
@@ -151352,7 +152478,7 @@ const SavedFilterPermissionDeniedDataSchema = z
   })
   .openapi({
     description:
-      'The caller lacks edit permission on one or more feature flags that reference this saved filter.',
+      'The caller lacks edit permission on one or more feature flags that reference this saved filter, or on one or more of their environments.',
     required: ['id', 'type', 'attributes'],
   })
   .openapi('SavedFilterPermissionDeniedData')
@@ -151361,7 +152487,7 @@ const SavedFilterPermissionDeniedResponseSchema = z
   .strictObject({ data: SavedFilterPermissionDeniedDataSchema })
   .openapi({
     description:
-      'The caller lacks edit permission on one or more feature flags that reference this saved filter.',
+      'The caller lacks edit permission on one or more feature flags that reference this saved filter, or on one or more of their environments.',
     required: ['data'],
   })
   .openapi('SavedFilterPermissionDeniedResponse')
@@ -157208,6 +158334,15 @@ const RecommendationsFilterRequestSortItemsSchema = z
 
 const RecommendationsFilterRequestDataAttributesSchema = z
   .object({
+    extra_fields: z
+      .array(z.string().openapi({ description: 'A dotted field path or wildcard pattern.' }))
+      .max(256)
+      .exactOptional()
+      .openapi({
+        description:
+          "Additional fields to return from the recommendation event's custom attributes, selected\nby dotted paths such as `tags.env` or wildcard patterns such as `*target*`.\nArrays are traversed without indexes. Matched objects and arrays are returned whole.\nA maximum of 256 selectors can be requested. Selectors that match nothing return no field.",
+        example: ['tags.env', '*target*'],
+      }),
     filter: z
       .string()
       .exactOptional()
@@ -157274,6 +158409,7 @@ const RecommendationsFilterRequestSchema = z
     example: {
       data: {
         attributes: {
+          extra_fields: ['tags.env'],
           scope: 'ccm',
           sort: [{ expression: '@potential_daily_savings', order: 'DESC' }],
         },
@@ -157576,16 +158712,15 @@ const RemediationGroupFindingsSchema = z
   })
   .openapi('RemediationGroupFindings')
 
-const RemediationGroupImageUpdateSchema = z
+const RemediationGroupOwnerListSchema = z
   .object({
-    action: z
-      .string()
+    items: z
+      .array(z.string())
       .openapi({
-        description:
-          'Name of the container image, base image, or package to upgrade. The value comes from the first of these\nattributes that the findings have: `@remediation.container_image.latest_major.name`,\n`@remediation.base_image.latest_major.name`, or `@remediation.recommended.name`.',
-        example: 'alpine',
+        description: 'Owners of the most findings in the group, at most 5.',
+        example: ['@acme/payments', '@acme/platform'],
       }),
-    advisory_count: z
+    total: z
       .preprocess(
         (val) =>
           typeof val === 'number' && Number.isSafeInteger(val)
@@ -157598,87 +158733,25 @@ const RemediationGroupImageUpdateSchema = z
       .openapi({
         type: 'integer',
         format: 'int64',
-        description: "Number of distinct values of `@advisory.id` across the group's findings.",
-        example: 25,
-      }),
-    exploitable_cve_count: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description:
-          "Number of distinct values of `@advisory.id` across the group's findings that have\n`@risk.has_exploit_available` set to `true`.",
+        description: "Number of distinct owners across the group's findings.",
         example: 2,
-      }),
-    file_count: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description:
-          "Number of distinct values of `@code_location.filename` across the group's findings.",
-        example: 1,
-      }),
-    grouping_location: z
-      .string()
-      .openapi({
-        description:
-          "File that contains the findings, from their `@code_location.filename` attribute. When no file is known,\nthe value is the findings' `@container_image.name`.",
-        example: 'Dockerfile',
-      }),
-    location_is_filename: z
-      .boolean()
-      .openapi({
-        description:
-          'Whether `grouping_location` is a `@code_location.filename` rather than a `@container_image.name`.',
-        example: true,
-      }),
-    remediation_kind: z
-      .string()
-      .openapi({
-        description:
-          'Kind of upgrade: `image_update` when the findings have a `@remediation.container_image.latest_major.name`,\n`base_image_bump` when they have `@vulnerability.is_inherited_from_base_image` set to `true`, and\n`package_update` otherwise.',
-        example: 'image_update',
-      }),
-    target_version: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "Version to upgrade to: the `@remediation.container_image.latest_major.tag` or\n`@remediation.base_image.latest_major.tag` of the image in `action`, or else the highest\n`@remediation.recommended.version` across the group's findings. Omitted when no version is recommended\nor when the recommended versions can't be ordered.",
-        example: '3.20.3',
       }),
   })
   .openapi({
     description:
-      'An image or package to upgrade, for a group of host and container vulnerabilities (`cloudvm.image_update`).\nThe group gathers the open vulnerabilities of running production images that have a fix available, and groups\nthem by `grouping_location`, `remediation_kind`, and `action`.',
-    required: [
-      'grouping_location',
-      'location_is_filename',
-      'remediation_kind',
-      'action',
-      'advisory_count',
-      'exploitable_cve_count',
-      'file_count',
-    ],
+      "Owners of the group's open findings. `items` lists at most 5 owners, the owners of the most findings first,\nthen by name. `total` counts every distinct owner, so the list is cut when `total` is larger than the number\nof items.",
+    required: ['items', 'total'],
   })
-  .openapi('RemediationGroupImageUpdate')
+  .openapi('RemediationGroupOwnerList')
+
+const RemediationGroupOwnersSchema = z
+  .object({ codeowners: RemediationGroupOwnerListSchema, teams: RemediationGroupOwnerListSchema })
+  .openapi({
+    description:
+      "Who should fix the group: the code owners of the group's findings, from their `@git.codeowners` attribute,\nand their Datadog teams, from their `team` tag. A group with no owners has empty `items` and a `total` of 0.",
+    required: ['codeowners', 'teams'],
+  })
+  .openapi('RemediationGroupOwners')
 
 const RemediationGroupPackageUpdateSchema = z
   .object({
@@ -157780,11 +158853,10 @@ const RemediationGroupAttributesSchema = z
     grouping_definition_id: z
       .string()
       .openapi({
-        description:
-          'Grouping definition that formed the group: `sca.package_update` or `cloudvm.image_update`.',
+        description: 'Grouping definition that formed the group, such as `sca.package_update`.',
         example: 'sca.package_update',
       }),
-    image_update: RemediationGroupImageUpdateSchema.exactOptional(),
+    owners: RemediationGroupOwnersSchema,
     package_update: RemediationGroupPackageUpdateSchema.exactOptional(),
     title: z
       .string()
@@ -157795,8 +158867,8 @@ const RemediationGroupAttributesSchema = z
   })
   .openapi({
     description:
-      'Attributes of a remediation group. Each group includes one kind object, `package_update` or `image_update`,\ndepending on its grouping definition.',
-    required: ['grouping_definition_id', 'title', 'findings'],
+      'Attributes of a remediation group. Each group includes one kind object, depending on its grouping definition.',
+    required: ['grouping_definition_id', 'title', 'findings', 'owners'],
   })
   .openapi('RemediationGroupAttributes')
 
@@ -157861,12 +158933,12 @@ const RemediationGroupDataSchema = z
   .openapi('RemediationGroupData')
 
 const RemediationGroupFindingTypeSchema = z
-  .enum(['library_vulnerability', 'host_and_container_vulnerability'])
+  .literal('library_vulnerability')
   .openapi({
     description:
       "Value of the findings' `@finding_type` attribute that a grouping definition covers.",
     example: 'library_vulnerability',
-    'x-enum-varnames': ['LIBRARY_VULNERABILITY', 'HOST_AND_CONTAINER_VULNERABILITY'],
+    'x-enum-varnames': ['LIBRARY_VULNERABILITY'],
   })
   .openapi('RemediationGroupFindingType')
 
@@ -166256,6 +167328,228 @@ const SecurityAgentInvestigationsListResponseSchema = z
   .openapi({ description: 'A page of investigations.', required: ['data', 'meta'] })
   .openapi('SecurityAgentInvestigationsListResponse')
 
+const SecurityAgentOutreachDomainAddRequestDataAttributesSchema = z
+  .object({
+    domain: z
+      .string()
+      .openapi({
+        description:
+          'The email domain to allow: a fully qualified domain name, like `example.com`. Lowercased\nbefore being stored.',
+        example: 'acme.com',
+      }),
+  })
+  .openapi({ description: 'The email domain to allow.', required: ['domain'] })
+  .openapi('SecurityAgentOutreachDomainAddRequestDataAttributes')
+
+const SecurityAgentOutreachDomainAddTypeSchema = z
+  .literal('outreach_policy_domain_add')
+  .default('outreach_policy_domain_add')
+  .openapi({
+    description: 'Type of an allowed outreach domain add request.',
+    example: 'outreach_policy_domain_add',
+    'x-enum-varnames': ['OUTREACH_POLICY_DOMAIN_ADD'],
+  })
+  .openapi('SecurityAgentOutreachDomainAddType')
+
+const SecurityAgentOutreachDomainAddRequestDataSchema = z
+  .object({
+    attributes: SecurityAgentOutreachDomainAddRequestDataAttributesSchema,
+    type: SecurityAgentOutreachDomainAddTypeSchema,
+  })
+  .openapi({ description: 'The email domain to allow.', required: ['type', 'attributes'] })
+  .openapi('SecurityAgentOutreachDomainAddRequestData')
+
+const SecurityAgentOutreachDomainAddRequestSchema = z
+  .object({ data: SecurityAgentOutreachDomainAddRequestDataSchema })
+  .openapi({ description: 'Request to add one allowed email domain.', required: ['data'] })
+  .openapi('SecurityAgentOutreachDomainAddRequest')
+
+const SecurityAgentOutreachModeSchema = z
+  .enum(['off', 'manual', 'automated'])
+  .openapi({
+    description:
+      "The organization's outreach mode. `off` disables user outreach. `manual` only sends outreach an analyst\ntriggers. `automated` auto-sends automated interviews for rules with outreach enabled, to users whose email\ndomain is allowed.",
+    example: 'automated',
+    'x-enum-varnames': ['OFF', 'MANUAL', 'AUTOMATED'],
+  })
+  .openapi('SecurityAgentOutreachMode')
+
+const SecurityAgentOutreachModeAttributesSchema = z
+  .object({ mode: SecurityAgentOutreachModeSchema })
+  .openapi({ description: 'Attributes of a mode-only policy update.', required: ['mode'] })
+  .openapi('SecurityAgentOutreachModeAttributes')
+
+const SecurityAgentOutreachPolicyTypeSchema = z
+  .literal('outreach_policy')
+  .default('outreach_policy')
+  .openapi({
+    description: 'Type of the outreach policy resource.',
+    example: 'outreach_policy',
+    'x-enum-varnames': ['OUTREACH_POLICY'],
+  })
+  .openapi('SecurityAgentOutreachPolicyType')
+
+const SecurityAgentOutreachModeResponseDataSchema = z
+  .object({
+    attributes: SecurityAgentOutreachModeAttributesSchema,
+    id: z.string().openapi({ description: 'The organization ID.', example: '1234567' }),
+    type: SecurityAgentOutreachPolicyTypeSchema,
+  })
+  .openapi({
+    description: "The organization's outreach mode.",
+    required: ['id', 'type', 'attributes'],
+  })
+  .openapi('SecurityAgentOutreachModeResponseData')
+
+const SecurityAgentOutreachModeResponseSchema = z
+  .object({ data: SecurityAgentOutreachModeResponseDataSchema })
+  .openapi({ description: "Response with the organization's outreach mode.", required: ['data'] })
+  .openapi('SecurityAgentOutreachModeResponse')
+
+const SecurityAgentOutreachModeUpdateDataSchema = z
+  .object({
+    attributes: SecurityAgentOutreachModeAttributesSchema,
+    type: SecurityAgentOutreachPolicyTypeSchema,
+  })
+  .openapi({
+    description: 'Data of a mode-only policy update request.',
+    required: ['type', 'attributes'],
+  })
+  .openapi('SecurityAgentOutreachModeUpdateData')
+
+const SecurityAgentOutreachModeUpdateRequestSchema = z
+  .object({ data: SecurityAgentOutreachModeUpdateDataSchema })
+  .openapi({ description: "Request to set the organization's outreach mode.", required: ['data'] })
+  .openapi('SecurityAgentOutreachModeUpdateRequest')
+
+const SecurityAgentOutreachRuleSchema = z
+  .object({
+    is_enabled: z
+      .boolean()
+      .openapi({
+        description: 'Whether the rule auto-sends automated interviews in `automated` mode.',
+        example: true,
+      }),
+    rule_id: z
+      .string()
+      .openapi({ description: 'ID of the detection rule.', example: 'abc-def-ghi' }),
+  })
+  .openapi({
+    description: 'The outreach automation state of one detection rule.',
+    required: ['rule_id', 'is_enabled'],
+  })
+  .openapi('SecurityAgentOutreachRule')
+
+const SecurityAgentOutreachPolicyAttributesSchema = z
+  .object({
+    allowed_domains: z
+      .array(z.string())
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Email domains user outreach can be sent to, at most 20. `null` when none are allowed.',
+        example: ['example.com'],
+      }),
+    mode: SecurityAgentOutreachModeSchema,
+    rules: z
+      .array(SecurityAgentOutreachRuleSchema)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The stored per-rule automation state, including rules that are explicitly disabled. `null` when the\norganization has no stored rule state.',
+      }),
+    suggested_domains: z
+      .array(z.string())
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Domains the caller could allow next: their own email domain when it is not allowed yet and is not a\nconsumer mailbox provider. Read-only, never stored. `null` when there is no suggestion.',
+        example: ['acme.com'],
+      }),
+  })
+  .openapi({ description: "Attributes of the organization's outreach policy.", required: ['mode'] })
+  .openapi('SecurityAgentOutreachPolicyAttributes')
+
+const SecurityAgentOutreachPolicySchema = z
+  .object({
+    attributes: SecurityAgentOutreachPolicyAttributesSchema,
+    id: z.string().openapi({ description: 'The organization ID.', example: '1234567' }),
+    type: SecurityAgentOutreachPolicyTypeSchema,
+  })
+  .openapi({
+    description: "The organization's outreach policy.",
+    required: ['id', 'type', 'attributes'],
+  })
+  .openapi('SecurityAgentOutreachPolicy')
+
+const SecurityAgentOutreachPolicyResponseSchema = z
+  .object({ data: SecurityAgentOutreachPolicySchema })
+  .openapi({ description: "Response with the organization's outreach policy.", required: ['data'] })
+  .openapi('SecurityAgentOutreachPolicyResponse')
+
+const SecurityAgentOutreachRuleUpdateSchema = z
+  .object({
+    is_enabled: z
+      .boolean()
+      .openapi({
+        description:
+          'Whether the rule auto-sends automated interviews in `automated` mode. Required.',
+        example: true,
+      }),
+    rule_id: z
+      .string()
+      .openapi({
+        description: 'ID of the detection rule. Must be non-empty.',
+        example: 'abc-def-ghi',
+      }),
+  })
+  .openapi({
+    description: 'The outreach automation state to set for one detection rule.',
+    required: ['rule_id', 'is_enabled'],
+  })
+  .openapi('SecurityAgentOutreachRuleUpdate')
+
+const SecurityAgentOutreachRulesUpdateAttributesSchema = z
+  .object({
+    rules: z
+      .array(SecurityAgentOutreachRuleUpdateSchema)
+      .openapi({ description: 'The rules to upsert, at least one.' }),
+  })
+  .openapi({
+    description: 'Attributes of an outreach policy rules update request.',
+    required: ['rules'],
+  })
+  .openapi('SecurityAgentOutreachRulesUpdateAttributes')
+
+const SecurityAgentOutreachRulesUpdateTypeSchema = z
+  .literal('outreach_policy_rules_update')
+  .default('outreach_policy_rules_update')
+  .openapi({
+    description: 'Type of an outreach policy rules update request.',
+    example: 'outreach_policy_rules_update',
+    'x-enum-varnames': ['OUTREACH_POLICY_RULES_UPDATE'],
+  })
+  .openapi('SecurityAgentOutreachRulesUpdateType')
+
+const SecurityAgentOutreachRulesUpdateRequestDataSchema = z
+  .object({
+    attributes: SecurityAgentOutreachRulesUpdateAttributesSchema,
+    type: SecurityAgentOutreachRulesUpdateTypeSchema,
+  })
+  .openapi({ description: 'The rules to upsert.', required: ['type', 'attributes'] })
+  .openapi('SecurityAgentOutreachRulesUpdateRequestData')
+
+const SecurityAgentOutreachRulesUpdateRequestSchema = z
+  .object({ data: SecurityAgentOutreachRulesUpdateRequestDataSchema })
+  .openapi({
+    description: 'Request to upsert the outreach automation state of detection rules.',
+    required: ['data'],
+  })
+  .openapi('SecurityAgentOutreachRulesUpdateRequest')
+
 const SecurityEntityConfigRisksSchema = z
   .object({
     hasIdentityRisk: z
@@ -166887,6 +168181,184 @@ const SecurityFindingsSearchRequestSchema = z
   .object({ data: SecurityFindingsSearchRequestDataSchema.exactOptional() })
   .openapi({ description: 'The request body for searching security findings.', required: [] })
   .openapi('SecurityFindingsSearchRequest')
+
+const SecurityMonitoringAWSIdentityCenterAWSAccountSchema = z
+  .object({
+    account_config_id: z
+      .string()
+      .openapi({
+        description: 'The ID of the AWS account integration configuration.',
+        example: '11111111-2222-3333-4444-555555555555',
+      }),
+    account_id: z.string().openapi({ description: 'The AWS account ID.', example: '111122223333' }),
+    account_name: z
+      .string()
+      .openapi({ description: 'The name of the AWS account integration.', example: 'management' }),
+    collecting_users: z
+      .boolean()
+      .openapi({
+        description: 'Whether AWS IAM Identity Center users were collected from this AWS account.',
+        example: false,
+      }),
+    resource_collection_enabled: z
+      .boolean()
+      .openapi({
+        description: 'Whether resource collection is enabled for this AWS account.',
+        example: true,
+      }),
+  })
+  .openapi({
+    description:
+      'An integrated AWS account the AWS IAM Identity Center integration reads users from.',
+    required: [
+      'account_id',
+      'account_config_id',
+      'account_name',
+      'resource_collection_enabled',
+      'collecting_users',
+    ],
+  })
+  .openapi('SecurityMonitoringAWSIdentityCenterAWSAccount')
+
+const SecurityMonitoringAWSIdentityCenterAWSAccountsAttributesSchema = z
+  .object({
+    aws_accounts: z
+      .array(SecurityMonitoringAWSIdentityCenterAWSAccountSchema)
+      .openapi({
+        description:
+          'The integrated AWS accounts that users are read from, including AWS Organization management accounts\nand any accounts that users were collected from.',
+      }),
+    has_valid_prerequisite: z
+      .boolean()
+      .openapi({
+        description: 'Whether AWS IAM Identity Center users were collected for the organization.',
+        example: false,
+      }),
+    reason: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The missing setup step when `has_valid_prerequisite` is `false`.',
+        example: 'Resource collection on an AWS Organization management account is required',
+      }),
+  })
+  .openapi({
+    description: 'The attributes of the AWS IAM Identity Center AWS account prerequisites.',
+    required: ['aws_accounts', 'has_valid_prerequisite'],
+  })
+  .openapi('SecurityMonitoringAWSIdentityCenterAWSAccountsAttributes')
+
+const SecurityMonitoringAWSIdentityCenterAWSAccountsResourceTypeSchema = z
+  .literal('aws_identity_center_aws_accounts')
+  .default('aws_identity_center_aws_accounts')
+  .openapi({
+    description:
+      'The type of the resource. The value should always be `aws_identity_center_aws_accounts`.',
+    example: 'aws_identity_center_aws_accounts',
+    'x-enum-varnames': ['AWS_IDENTITY_CENTER_AWS_ACCOUNTS'],
+  })
+  .openapi('SecurityMonitoringAWSIdentityCenterAWSAccountsResourceType')
+
+const SecurityMonitoringAWSIdentityCenterAWSAccountsDataSchema = z
+  .object({
+    attributes: SecurityMonitoringAWSIdentityCenterAWSAccountsAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'The ID of the organization the AWS accounts belong to.',
+        example: '123456',
+      }),
+    type: SecurityMonitoringAWSIdentityCenterAWSAccountsResourceTypeSchema,
+  })
+  .openapi({
+    description: 'The AWS account prerequisites for the AWS IAM Identity Center integration.',
+    required: ['id', 'type', 'attributes'],
+  })
+  .openapi('SecurityMonitoringAWSIdentityCenterAWSAccountsData')
+
+const SecurityMonitoringAWSIdentityCenterAWSAccountsResponseSchema = z
+  .object({ data: SecurityMonitoringAWSIdentityCenterAWSAccountsDataSchema })
+  .openapi({
+    description:
+      'Response containing the AWS account prerequisites for the AWS IAM Identity Center integration.',
+    required: ['data'],
+  })
+  .openapi('SecurityMonitoringAWSIdentityCenterAWSAccountsResponse')
+
+const SecurityMonitoringIntegrationTypeAWSIdentityCenterSchema = z
+  .literal('AWS_IDENTITY_CENTER')
+  .openapi({
+    description: 'The source type for an AWS IAM Identity Center entity context sync.',
+    example: 'AWS_IDENTITY_CENTER',
+    'x-enum-varnames': ['AWS_IDENTITY_CENTER'],
+  })
+  .openapi('SecurityMonitoringIntegrationTypeAWSIdentityCenter')
+
+const SecurityMonitoringIntegrationConfigSettingsSchema = z
+  .record(z.string(), z.any())
+  .openapi({
+    description:
+      'Free-form, non-sensitive settings for the entity context sync. The accepted keys depend on the source type.',
+    example: { setting1: 'value1' },
+  })
+  .openapi('SecurityMonitoringIntegrationConfigSettings')
+
+const SecurityMonitoringAWSIdentityCenterIntegrationConfigCreateAttributesSchema = z
+  .object({
+    domain: z
+      .string()
+      .openapi({
+        description: 'The domain associated with the external entity source.',
+        example: 'default',
+      }),
+    integration_type: SecurityMonitoringIntegrationTypeAWSIdentityCenterSchema,
+    name: z
+      .string()
+      .openapi({
+        description: 'The display name for the entity context sync configuration.',
+        example: 'AWS IAM Identity Center',
+      }),
+    settings: SecurityMonitoringIntegrationConfigSettingsSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      "The attributes of an AWS IAM Identity Center entity context sync configuration to create. The sync reads\nthe users that the AWS integration collects, so it doesn't require any secrets.",
+    required: ['integration_type', 'domain', 'name'],
+  })
+  .openapi('SecurityMonitoringAWSIdentityCenterIntegrationConfigCreateAttributes')
+
+const SecurityMonitoringAWSIdentityCenterIntegrationConfigUpdateAttributesSchema = z
+  .object({
+    domain: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The new domain associated with the external entity source.',
+        example: 'default',
+      }),
+    enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether the entity context sync should be enabled.',
+        example: true,
+      }),
+    integration_type: SecurityMonitoringIntegrationTypeAWSIdentityCenterSchema,
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The new display name for the entity context sync configuration.',
+        example: 'AWS IAM Identity Center (renamed)',
+      }),
+    settings: SecurityMonitoringIntegrationConfigSettingsSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Fields to update on an AWS IAM Identity Center entity context sync configuration. Enabling the sync requires\nthe AWS integration to have collected AWS IAM Identity Center users.',
+    required: ['integration_type'],
+  })
+  .openapi('SecurityMonitoringAWSIdentityCenterIntegrationConfigUpdateAttributes')
 
 const SecurityMonitoringAzureAppRegistrationSchema = z
   .object({
@@ -168561,15 +170033,6 @@ const SecurityMonitoringIntegrationConfigCrowdStrikeSecretsSchema = z
   })
   .openapi('SecurityMonitoringIntegrationConfigCrowdStrikeSecrets')
 
-const SecurityMonitoringIntegrationConfigSettingsSchema = z
-  .record(z.string(), z.any())
-  .openapi({
-    description:
-      'Free-form, non-sensitive settings for the entity context sync. The accepted keys depend on the source type.',
-    example: { setting1: 'value1' },
-  })
-  .openapi('SecurityMonitoringIntegrationConfigSettings')
-
 const SecurityMonitoringCrowdStrikeIntegrationConfigCreateAttributesSchema = z
   .object({
     domain: z
@@ -169291,11 +170754,25 @@ const SecurityMonitoringIntegrationActivateRequestSchema = z
   .openapi('SecurityMonitoringIntegrationActivateRequest')
 
 const SecurityMonitoringIntegrationTypeSchema = z
-  .enum(['GOOGLE_WORKSPACE', 'OKTA', 'ENTRA_ID', 'CROWDSTRIKE', 'SENTINELONE'])
+  .enum([
+    'GOOGLE_WORKSPACE',
+    'OKTA',
+    'ENTRA_ID',
+    'AWS_IDENTITY_CENTER',
+    'CROWDSTRIKE',
+    'SENTINELONE',
+  ])
   .openapi({
     description: 'The type of external source that provides entities to Cloud SIEM.',
     example: 'GOOGLE_WORKSPACE',
-    'x-enum-varnames': ['GOOGLE_WORKSPACE', 'OKTA', 'ENTRA_ID', 'CROWDSTRIKE', 'SENTINELONE'],
+    'x-enum-varnames': [
+      'GOOGLE_WORKSPACE',
+      'OKTA',
+      'ENTRA_ID',
+      'AWS_IDENTITY_CENTER',
+      'CROWDSTRIKE',
+      'SENTINELONE',
+    ],
   })
   .openapi('SecurityMonitoringIntegrationType')
 
@@ -169452,6 +170929,7 @@ const SecurityMonitoringIntegrationConfigCreateAttributesSchema = z
     SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributesSchema,
     SecurityMonitoringOktaIntegrationConfigCreateAttributesSchema,
     SecurityMonitoringEntraIdIntegrationConfigCreateAttributesSchema,
+    SecurityMonitoringAWSIdentityCenterIntegrationConfigCreateAttributesSchema,
     SecurityMonitoringCrowdStrikeIntegrationConfigCreateAttributesSchema,
     SecurityMonitoringSentinelOneIntegrationConfigCreateAttributesSchema,
   ])
@@ -169583,6 +171061,7 @@ const SecurityMonitoringIntegrationConfigUpdateAttributesSchema = z
     SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributesSchema,
     SecurityMonitoringOktaIntegrationConfigUpdateAttributesSchema,
     SecurityMonitoringEntraIdIntegrationConfigUpdateAttributesSchema,
+    SecurityMonitoringAWSIdentityCenterIntegrationConfigUpdateAttributesSchema,
     SecurityMonitoringCrowdStrikeIntegrationConfigUpdateAttributesSchema,
     SecurityMonitoringSentinelOneIntegrationConfigUpdateAttributesSchema,
   ])
@@ -170999,6 +172478,47 @@ const SecurityMonitoringSignalAssigneeUpdateRequestSchema = z
   })
   .openapi('SecurityMonitoringSignalAssigneeUpdateRequest')
 
+const SecurityMonitoringSignalCaseSchema = z
+  .object({
+    assigneeId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The UUID of the user assigned to the case.',
+        example: '773b045d-ccf8-4808-bd3b-955ef6a8c940',
+      }),
+    assigneeName: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the user assigned to the case.', example: 'John Doe' }),
+    id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The unique ID of the case.',
+        example: '3dbe4ef2-8d2d-4e3d-9e8e-4a5b6c7d8e9f',
+      }),
+    key: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The key of the case.', example: 'SEC-1234' }),
+    status: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The status of the case.', example: 'OPEN' }),
+    title: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The title of the case.', example: 'Suspicious login activity' }),
+  })
+  .openapi({ description: 'A case linked to a security signal.', required: [] })
+  .openapi('SecurityMonitoringSignalCase')
+
+const SecurityMonitoringSignalCasesSchema = z
+  .array(SecurityMonitoringSignalCaseSchema)
+  .openapi({ description: 'Cases linked to the security signal.' })
+  .openapi('SecurityMonitoringSignalCases')
+
 const SecurityMonitoringSignalIncidentIdsSchema = z
   .array(
     z
@@ -171313,6 +172833,11 @@ const SecurityMonitoringSignalTriageAttributesSchema = z
     archive_comment_user: SecurityMonitoringTriageUserSchema.exactOptional(),
     archive_reason: SecurityMonitoringSignalArchiveReasonSchema.exactOptional(),
     assignee: SecurityMonitoringTriageUserSchema,
+    cases: SecurityMonitoringSignalCasesSchema.exactOptional(),
+    hasCase: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether the signal is linked to at least one case.' }),
     incident_ids: SecurityMonitoringSignalIncidentIdsSchema,
     state: SecurityMonitoringSignalStateSchema,
     state_update_timestamp: z
@@ -172611,6 +174136,66 @@ const SensitiveDataScannerCreateRuleResponseSchema = z
   .openapi({ description: 'Create rule response.', required: [] })
   .openapi('SensitiveDataScannerCreateRuleResponse')
 
+const SensitiveDataScannerRulePrioritySchema = z
+  .enum(['critical', 'high', 'medium', 'low', 'info'])
+  .openapi({
+    description: 'Severity of the issues found by the rule.',
+    example: 'high',
+    'x-enum-varnames': ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO'],
+  })
+  .openapi('SensitiveDataScannerRulePriority')
+
+const SensitiveDataScannerCustomRegexRuleTypeSchema = z
+  .literal('regex_custom_rule')
+  .openapi({
+    description: 'Type of a custom rule.',
+    example: 'regex_custom_rule',
+    'x-enum-varnames': ['REGEX_CUSTOM_RULE'],
+  })
+  .openapi('SensitiveDataScannerCustomRegexRuleType')
+
+const SensitiveDataScannerCustomRegexRuleAttributesSchema = z
+  .object({
+    description: z.string().exactOptional().openapi({ description: 'Description of the rule.' }),
+    excluded_namespaces: z
+      .array(z.string().openapi({ description: 'An attribute path to exclude from the scan.' }))
+      .exactOptional()
+      .openapi({
+        description:
+          'Attributes excluded from the scan. If namespaces is provided, it has to be a sub-path of the namespaces array.',
+        example: ['admin.name'],
+      }),
+    included_keyword_configuration:
+      SensitiveDataScannerIncludedKeywordConfigurationSchema.exactOptional(),
+    is_enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether or not the rule is enabled.' }),
+    name: z.string().exactOptional().openapi({ description: 'Name of the rule.' }),
+    namespaces: z
+      .array(z.string().openapi({ description: 'An attribute path to include in the scan.' }))
+      .exactOptional()
+      .openapi({
+        description:
+          'Attributes included in the scan. If namespaces is empty or missing, all attributes except excluded_namespaces are scanned.\nIf both are missing the whole event is scanned.',
+        example: ['admin'],
+      }),
+    pattern: z.string().openapi({ description: 'Regular expression of the rule.', example: '' }),
+    priority: SensitiveDataScannerRulePrioritySchema.exactOptional(),
+    rule_type: SensitiveDataScannerCustomRegexRuleTypeSchema,
+    suppressions: SensitiveDataScannerSuppressionsSchema.exactOptional(),
+    tags: z
+      .array(z.string().openapi({ description: 'A tag associated with the rule.' }))
+      .exactOptional()
+      .openapi({ description: 'List of tags.' }),
+    text_replacement: SensitiveDataScannerTextReplacementSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Attributes of a custom rule, which matches the regular expression in `pattern`.',
+    required: ['rule_type', 'pattern'],
+  })
+  .openapi('SensitiveDataScannerCustomRegexRuleAttributes')
+
 const SensitiveDataScannerRuleIncludedItemSchema = z
   .object({
     attributes: SensitiveDataScannerRuleAttributesSchema.exactOptional(),
@@ -172700,6 +174285,21 @@ const SensitiveDataScannerGroupDeleteResponseSchema = z
   .openapi({ description: 'Delete group response.', required: [] })
   .openapi('SensitiveDataScannerGroupDeleteResponse')
 
+const SensitiveDataScannerGroupTargetTypeSchema = z
+  .literal('llm_observability')
+  .openapi({
+    description:
+      'Type of target whose scanning groups are served by the target-scoped group routes. `llm_observability` is Agent Observability.',
+    example: 'llm_observability',
+    'x-enum-varnames': ['LLM_OBSERVABILITY'],
+  })
+  .openapi('SensitiveDataScannerGroupTargetType')
+
+const SensitiveDataScannerGroupTargetSchema = z
+  .object({ type: SensitiveDataScannerGroupTargetTypeSchema })
+  .openapi({ description: 'A target the scanning group applies to.', required: ['type'] })
+  .openapi('SensitiveDataScannerGroupTarget')
+
 const SensitiveDataScannerGroupUpdateSchema = z
   .object({
     attributes: SensitiveDataScannerGroupAttributesSchema.exactOptional(),
@@ -172729,6 +174329,55 @@ const SensitiveDataScannerGroupUpdateResponseSchema = z
   })
   .openapi({ description: 'Update group response.', required: [] })
   .openapi('SensitiveDataScannerGroupUpdateResponse')
+
+const SensitiveDataScannerMachineLearningRuleTypeSchema = z
+  .literal('machine_learning_standard_rule')
+  .openapi({
+    description: 'Type of a rule based on a standard machine learning rule.',
+    example: 'machine_learning_standard_rule',
+    'x-enum-varnames': ['MACHINE_LEARNING_STANDARD_RULE'],
+  })
+  .openapi('SensitiveDataScannerMachineLearningRuleType')
+
+const SensitiveDataScannerMachineLearningRuleAttributesSchema = z
+  .object({
+    description: z.string().exactOptional().openapi({ description: 'Description of the rule.' }),
+    excluded_namespaces: z
+      .array(z.string().openapi({ description: 'An attribute path to exclude from the scan.' }))
+      .exactOptional()
+      .openapi({
+        description:
+          'Attributes excluded from the scan. If namespaces is provided, it has to be a sub-path of the namespaces array.',
+        example: ['admin.name'],
+      }),
+    is_enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether or not the rule is enabled.' }),
+    name: z.string().exactOptional().openapi({ description: 'Name of the rule.' }),
+    namespaces: z
+      .array(z.string().openapi({ description: 'An attribute path to include in the scan.' }))
+      .exactOptional()
+      .openapi({
+        description:
+          'Attributes included in the scan. If namespaces is empty or missing, all attributes except excluded_namespaces are scanned.\nIf both are missing the whole event is scanned.',
+        example: ['admin'],
+      }),
+    priority: SensitiveDataScannerRulePrioritySchema.exactOptional(),
+    rule_type: SensitiveDataScannerMachineLearningRuleTypeSchema,
+    suppressions: SensitiveDataScannerSuppressionsSchema.exactOptional(),
+    tags: z
+      .array(z.string().openapi({ description: 'A tag associated with the rule.' }))
+      .exactOptional()
+      .openapi({ description: 'List of tags.' }),
+    text_replacement: SensitiveDataScannerTextReplacementSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Attributes of a rule based on a standard machine learning rule. It has no pattern or keywords.',
+    required: ['rule_type'],
+  })
+  .openapi('SensitiveDataScannerMachineLearningRuleAttributes')
 
 const SensitiveDataScannerReorderGroupsResponseSchema = z
   .object({ meta: SensitiveDataScannerMetaSchema.exactOptional() })
@@ -172875,6 +174524,193 @@ const SensitiveDataScannerStandardPatternsResponseDataSchema = z
   .object({ data: SensitiveDataScannerStandardPatternsResponseSchema.exactOptional() })
   .openapi({ description: 'List Standard patterns response data.', required: [] })
   .openapi('SensitiveDataScannerStandardPatternsResponseData')
+
+const SensitiveDataScannerStandardRegexRuleTypeSchema = z
+  .literal('regex_standard_rule')
+  .openapi({
+    description: 'Type of a rule based on a standard regex rule.',
+    example: 'regex_standard_rule',
+    'x-enum-varnames': ['REGEX_STANDARD_RULE'],
+  })
+  .openapi('SensitiveDataScannerStandardRegexRuleType')
+
+const SensitiveDataScannerStandardRegexRuleAttributesSchema = z
+  .object({
+    description: z.string().exactOptional().openapi({ description: 'Description of the rule.' }),
+    excluded_namespaces: z
+      .array(z.string().openapi({ description: 'An attribute path to exclude from the scan.' }))
+      .exactOptional()
+      .openapi({
+        description:
+          'Attributes excluded from the scan. If namespaces is provided, it has to be a sub-path of the namespaces array.',
+        example: ['admin.name'],
+      }),
+    included_keyword_configuration:
+      SensitiveDataScannerIncludedKeywordConfigurationSchema.exactOptional(),
+    is_enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether or not the rule is enabled.' }),
+    name: z.string().exactOptional().openapi({ description: 'Name of the rule.' }),
+    namespaces: z
+      .array(z.string().openapi({ description: 'An attribute path to include in the scan.' }))
+      .exactOptional()
+      .openapi({
+        description:
+          'Attributes included in the scan. If namespaces is empty or missing, all attributes except excluded_namespaces are scanned.\nIf both are missing the whole event is scanned.',
+        example: ['admin'],
+      }),
+    priority: SensitiveDataScannerRulePrioritySchema.exactOptional(),
+    rule_type: SensitiveDataScannerStandardRegexRuleTypeSchema,
+    suppressions: SensitiveDataScannerSuppressionsSchema.exactOptional(),
+    tags: z
+      .array(z.string().openapi({ description: 'A tag associated with the rule.' }))
+      .exactOptional()
+      .openapi({ description: 'List of tags.' }),
+    text_replacement: SensitiveDataScannerTextReplacementSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Attributes of a rule based on a standard regex rule, whose pattern is maintained by Datadog.',
+    required: ['rule_type'],
+  })
+  .openapi('SensitiveDataScannerStandardRegexRuleAttributes')
+
+const SensitiveDataScannerStandardRuleTypeSchema = z
+  .enum(['regex_standard_rule', 'machine_learning_standard_rule'])
+  .openapi({
+    description: 'Type of standard rule, based on how it detects sensitive data.',
+    example: 'regex_standard_rule',
+    'x-enum-varnames': ['REGEX_STANDARD_RULE', 'MACHINE_LEARNING_STANDARD_RULE'],
+  })
+  .openapi('SensitiveDataScannerStandardRuleType')
+
+const SensitiveDataScannerStandardRuleDataSchema = z
+  .object({
+    id: z
+      .string()
+      .openapi({ description: 'ID of the standard rule.', example: 'ruleIdBank-123456789' }),
+    type: SensitiveDataScannerStandardRuleTypeSchema,
+  })
+  .openapi({ description: 'A standard rule.', required: ['id', 'type'] })
+  .openapi('SensitiveDataScannerStandardRuleData')
+
+const SensitiveDataScannerStandardRuleSchema = z
+  .object({ data: SensitiveDataScannerStandardRuleDataSchema.exactOptional() })
+  .openapi({
+    description: 'The standard rule a rule is based on. Not included for custom rules.',
+    required: [],
+  })
+  .openapi('SensitiveDataScannerStandardRule')
+
+const SensitiveDataScannerTargetGroupAttributesSchema = z
+  .object({
+    description: z.string().openapi({ description: 'Description of the group.', example: '' }),
+    is_enabled: z
+      .boolean()
+      .openapi({ description: 'Whether or not the group is enabled.', example: true }),
+    name: z
+      .string()
+      .openapi({ description: 'Name of the group.', example: 'Agent Observability Span Scanning' }),
+    targets: z
+      .array(SensitiveDataScannerGroupTargetSchema)
+      .openapi({
+        description:
+          'Targets the scanning group applies to. A scanning group has a single target for now.',
+      }),
+  })
+  .openapi({
+    description: 'Attributes of a scanning group of a target.',
+    required: ['name', 'description', 'is_enabled', 'targets'],
+  })
+  .openapi('SensitiveDataScannerTargetGroupAttributes')
+
+const SensitiveDataScannerTargetGroupRelationshipsSchema = z
+  .object({ rules: SensitiveDataScannerRuleDataSchema })
+  .openapi({ description: 'Relationships of a scanning group of a target.', required: ['rules'] })
+  .openapi('SensitiveDataScannerTargetGroupRelationships')
+
+const SensitiveDataScannerTargetGroupDataSchema = z
+  .object({
+    attributes: SensitiveDataScannerTargetGroupAttributesSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'ID of the group.',
+        example: '6f1c2a4e-3b5d-4e8f-9a7b-1c2d3e4f5a6b',
+      }),
+    relationships: SensitiveDataScannerTargetGroupRelationshipsSchema,
+    type: SensitiveDataScannerGroupTypeSchema,
+  })
+  .openapi({
+    description: 'A scanning group of a target.',
+    required: ['id', 'type', 'attributes', 'relationships'],
+  })
+  .openapi('SensitiveDataScannerTargetGroupData')
+
+const SensitiveDataScannerTargetRuleAttributesSchema = z
+  .xor([
+    SensitiveDataScannerCustomRegexRuleAttributesSchema,
+    SensitiveDataScannerStandardRegexRuleAttributesSchema,
+    SensitiveDataScannerMachineLearningRuleAttributesSchema,
+  ])
+  .openapi({
+    description:
+      'Attributes of a rule of a scanning group of a target. They depend on the type of rule.',
+  })
+  .openapi('SensitiveDataScannerTargetRuleAttributes')
+
+const SensitiveDataScannerTargetRuleRelationshipsSchema = z
+  .object({
+    group: SensitiveDataScannerGroupDataSchema.exactOptional(),
+    standard_rule: SensitiveDataScannerStandardRuleSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Relationships of a rule of a scanning group of a target.',
+    required: [],
+  })
+  .openapi('SensitiveDataScannerTargetRuleRelationships')
+
+const SensitiveDataScannerTargetRuleIncludedItemSchema = z
+  .object({
+    attributes: SensitiveDataScannerTargetRuleAttributesSchema.exactOptional(),
+    id: z.string().exactOptional().openapi({ description: 'ID of the rule.' }),
+    relationships: SensitiveDataScannerTargetRuleRelationshipsSchema.exactOptional(),
+    type: SensitiveDataScannerRuleTypeSchema.exactOptional(),
+  })
+  .openapi({ description: 'A rule of a scanning group of a target.', required: [] })
+  .openapi('SensitiveDataScannerTargetRuleIncludedItem')
+
+const SensitiveDataScannerTargetGroupIncludedArraySchema = z
+  .array(SensitiveDataScannerTargetRuleIncludedItemSchema)
+  .openapi({ description: 'Rules of the returned groups.' })
+  .openapi('SensitiveDataScannerTargetGroupIncludedArray')
+
+const SensitiveDataScannerTargetGroupListResponseSchema = z
+  .object({
+    data: z
+      .array(SensitiveDataScannerTargetGroupDataSchema)
+      .openapi({ description: 'Scanning groups of the target, in order.' }),
+    included: SensitiveDataScannerTargetGroupIncludedArraySchema.exactOptional(),
+    meta: SensitiveDataScannerMetaSchema,
+  })
+  .openapi({
+    description: 'Scanning groups of a target, with their rules included.',
+    required: ['data', 'meta'],
+  })
+  .openapi('SensitiveDataScannerTargetGroupListResponse')
+
+const SensitiveDataScannerTargetGroupResponseSchema = z
+  .object({
+    data: SensitiveDataScannerTargetGroupDataSchema,
+    included: SensitiveDataScannerTargetGroupIncludedArraySchema.exactOptional(),
+    meta: SensitiveDataScannerMetaSchema,
+  })
+  .openapi({
+    description: 'A scanning group of a target, with its rules included.',
+    required: ['data', 'meta'],
+  })
+  .openapi('SensitiveDataScannerTargetGroupResponse')
 
 const ServiceAccessTokenCreateResponseSchema = z
   .object({ data: FullServiceAccessTokenSchema.exactOptional() })
@@ -174723,7 +176559,8 @@ const SeverityModifierRuleSetActionSchema = z
 const SeverityModifierSeverityDeltaSchema = z
   .enum(['up_one', 'down_one'])
   .openapi({
-    description: 'The direction in which to shift the severity of matched findings by one rank.',
+    description:
+      'The direction in which to shift the severity of matched findings by one rank. Shifting down stops at the lowest severity available for the finding type.',
     example: 'up_one',
     'x-enum-varnames': ['UP_ONE', 'DOWN_ONE'],
   })
@@ -174753,7 +176590,8 @@ const SeverityModifierRuleShiftActionSchema = z
     type: SeverityModifierRuleShiftActionTypeSchema,
   })
   .openapi({
-    description: 'Shifts matched findings up or down by one severity rank.',
+    description:
+      "Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest severity available for the finding type, for example `low` for `iac_misconfiguration`, `runtime_code_vulnerability`, `secret`, and `static_code_vulnerability` findings. A rule that wouldn't change a finding's severity doesn't match it, so Datadog checks the next rule.",
     required: ['type', 'severity_delta'],
   })
   .openapi('SeverityModifierRuleShiftAction')
@@ -174762,7 +176600,7 @@ const SeverityModifierRuleActionSchema = z
   .xor([SeverityModifierRuleSetActionSchema, SeverityModifierRuleShiftActionSchema])
   .openapi({
     description:
-      "The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one rank.\n\nA severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace.\n\nUse `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.",
+      "The action to take when a severity modifier rule matches a finding. This is a discriminated union on `type`: `set` assigns a fixed severity, while `shift` moves the severity up or down by one rank.\n\nWith `type: set`, send `severity` (`info_none`, `low`, `medium`, `high`, or `critical`) and no `severity_delta`. With `type: shift`, send `severity_delta` (`up_one` or `down_one`) and no `severity`. Both accept an optional `description`. A `shift` rule doesn't match findings with an unknown severity.\n\nA severity modifier rule's `rule.query` must not filter on `@severity` or on the `@severity_details.user_adjusted.*` namespace.\n\nUse `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.",
   })
   .openapi('SeverityModifierRuleAction')
 
@@ -174772,7 +176610,11 @@ const SeverityModifierRuleAttributesCreateSchema = z
     enabled: z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Whether the severity modifier rule is enabled.', example: true }),
+      .openapi({
+        description:
+          "Whether the severity modifier rule is enabled. If it is omitted, the API saves it as `false` and the rule doesn't apply.",
+        example: true,
+      }),
     name: z
       .string()
       .min(1)
@@ -187485,7 +189327,8 @@ const TestOptimizationUpdateServiceSettingsRequestSchema = z
 const TicketCreationTargetSchema = z
   .enum(['jira', 'case_management', 'linear'])
   .openapi({
-    description: 'The ticketing system to create tickets in.',
+    description:
+      'The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management.',
     example: 'jira',
     'x-enum-varnames': ['JIRA', 'CASE_MANAGEMENT', 'LINEAR'],
   })
@@ -187530,7 +189373,7 @@ const TicketCreationRuleActionSchema = z
     project_id: z
       .uuid()
       .openapi({
-        description: 'The UUID of the case management project.',
+        description: 'The UUID of the Datadog Work Management (formerly Case Management) project.',
         example: '11111111-1111-1111-1111-111111111111',
       }),
     target: TicketCreationTargetSchema,
@@ -187588,7 +189431,7 @@ const TicketCreationRuleActionResponseSchema = z
     project_id: z
       .uuid()
       .openapi({
-        description: 'The UUID of the case management project.',
+        description: 'The UUID of the Datadog Work Management (formerly Case Management) project.',
         example: '11111111-1111-1111-1111-111111111111',
       }),
     target: TicketCreationTargetSchema,
@@ -187605,7 +189448,11 @@ const TicketCreationRuleAttributesCreateSchema = z
     enabled: z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Whether the ticket creation rule is enabled.', example: true }),
+      .openapi({
+        description:
+          "Whether the ticket creation rule is enabled. If it is omitted, the API saves it as `false` and the rule doesn't apply.",
+        example: true,
+      }),
     name: z
       .string()
       .min(1)
@@ -189811,6 +191658,16 @@ const UpdateEnvironmentAttributesSchema = z
           'Indicates whether feature flag changes require approval in this environment. If omitted, resets to false. Include the existing value to preserve it.',
         example: true,
       }),
+    subject_authorization_oidc_provider_id: z
+      .uuid()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The ID of a Custom OIDC provider, formatted as a nonzero UUID. If omitted, the stored association is preserved. Set to `null` to clear the association, which is allowed only when the resulting `subject_authorization_state` is `disabled`. A new non-null ID must be registered in the current organization and site, even when subject authorization is disabled. An unregistered ID returns `400 Bad Request`, and an unavailable registry returns `503 Service Unavailable`. Omitted, cleared, and unchanged IDs skip this check, including when you enable a retained provider. An ID that matches the stored ID in a different format, such as different letter case, is treated as unchanged. Saving does not verify provider eligibility or key publication.',
+        example: '550e8400-e29b-41d4-a716-446655440003',
+      }),
+    subject_authorization_state: EnvironmentSubjectAuthorizationStateSchema.exactOptional(),
   })
   .openapi({ description: 'Attributes for updating an environment.', required: [] })
   .openapi('UpdateEnvironmentAttributes')
@@ -193564,6 +195421,76 @@ const SpansUnprocessableEntityResponseResponse = {
 const TooManyRequestsResponseResponse = {
   description: 'Too many requests',
   content: { 'application/json': { schema: APIErrorResponseSchema } },
+  headers: z.object({
+    'X-RateLimit-Limit': z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        description: 'Number of requests allowed in the rate-limit period.',
+        param: { required: false },
+        type: 'integer',
+        format: 'int64',
+      }),
+    'X-RateLimit-Period': z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        description: 'Length of the rate-limit period in seconds.',
+        param: { required: false },
+        type: 'integer',
+        format: 'int64',
+      }),
+    'X-RateLimit-Remaining': z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        description: 'Number of requests remaining in the current rate-limit period.',
+        param: { required: false },
+        type: 'integer',
+        format: 'int64',
+      }),
+    'X-RateLimit-Reset': z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        description: 'Number of seconds until the current rate-limit period resets.',
+        param: { required: false },
+        type: 'integer',
+        format: 'int64',
+      }),
+  }),
 }
 
 const UnauthorizedResponseResponse = {
@@ -193933,6 +195860,20 @@ const AiGatewayModelCanonicalIDParamsSchema = z
       description: 'Canonical model identifier.',
       example: 'gpt-5.2-codex',
       in: 'path',
+      name: 'canonical',
+      required: true,
+      schema: { maxLength: 256, type: 'string' },
+    },
+  })
+
+const AiGatewayModelCanonicalIDQueryParamsSchema = z
+  .string()
+  .max(256)
+  .openapi({
+    param: {
+      description: 'Canonical model identifier. It can contain `/`, such as `openai/gpt-4o`.',
+      example: 'openai/gpt-4o',
+      in: 'query',
       name: 'canonical',
       required: true,
       schema: { maxLength: 256, type: 'string' },
@@ -194736,7 +196677,7 @@ const CommitmentsProductParamsSchema = z
 
 const CommitmentsProviderParamsSchema = CommitmentsProviderSchema.openapi({
   param: {
-    description: 'Cloud provider for commitment programs (aws or azure).',
+    description: 'Cloud provider for commitment programs (aws, azure, or gcp).',
     example: 'aws',
     in: 'query',
     name: 'provider',
@@ -197720,6 +199661,20 @@ const SecurityAgentInvestigationsSortParamsSchema = z
       in: 'query',
       name: 'sort',
       required: false,
+      schema: { type: 'string' },
+    },
+  })
+
+const SecurityAgentOutreachPolicyDomainParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      description:
+        'The allowed email domain to remove, for example `example.com`. Case-insensitive.',
+      example: 'example.com',
+      in: 'path',
+      name: 'domain',
+      required: true,
       schema: { type: 'string' },
     },
   })
@@ -201143,14 +203098,14 @@ export const getApiV2AgenthealthIssuesRoute = createRoute({
   tags: ['Agent Health'],
   summary: 'List Agent Health issues',
   description:
-    'List open Agent Health issues across your organization. Returns `403` if you\nlack the `hosts_read` permission.\n\nEach item in `data` is a JSON:API resource object whose `attributes` hold the issue\nfields, including its `issue_type`. Issues use a stable order: severity rank\n(`high`, `medium`, `low`, then other values), then `first_seen_at` descending with\nmissing timestamps last, then issue ID ascending.\n\nSet `count_by=issue_type` to include `meta.page`, where `total_count` is the number of\nopen issues matching the filters and `counts_by_issue_type` holds the per-type counts.\n`meta` is omitted when `count_by` is not requested.\n\nEach filter accepts up to 50 comma-separated exact values of at most 256 characters\neach, combined with OR within a filter and AND across filters. Blank entries are ignored; an all-blank filter\nis treated as absent.',
+    'List open Agent Health issues across your organization. Returns `403` if you\nlack the `hosts_read` permission.\n\nEach item in `data` is a JSON:API resource object whose `attributes` hold the issue\nfields, including its `issue_type`. Issues use a stable order: severity rank\n(`high`, `medium`, `low`, then other values), then `first_seen_at` descending with\nmissing timestamps last, then issue ID ascending.\n\nThe response always includes `meta.page` with the applied `limit`, `offset`, and\n`total_count` (the number of open issues matching the filters). Set `count_by=issue_type`\nto also include `counts_by_issue_type` with per-issue-type counts.\n\nEach filter accepts up to 50 comma-separated exact values of at most 256 characters\neach, combined with OR within a filter and AND across filters. Blank entries are ignored; an all-blank filter\nis treated as absent.',
   operationId: 'ListAgentHealthIssues',
   request: {
     query: z.object({
       count_by: AgentHealthIssuesCountBySchema.openapi({
         param: {
           description:
-            "Set to `issue_type` to include `meta.page` with `total_count` and per-issue-type counts. If you don't set this parameter, the response omits `meta`. Only `issue_type` is supported.",
+            'Set to `issue_type` to also include `counts_by_issue_type` in `meta.page` with per-issue-type counts. Pagination metadata is always included. Only `issue_type` is supported.',
           example: 'issue_type',
           in: 'query',
           name: 'count_by',
@@ -201158,6 +203113,50 @@ export const getApiV2AgenthealthIssuesRoute = createRoute({
           schema: { $ref: '#/components/schemas/AgentHealthIssuesCountBy' },
         },
       }).exactOptional(),
+      'page[limit]': z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(1n).max(1000n))
+        .default(100n)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'The maximum number of issues to return. Defaults to 100, with a minimum of 1 and a maximum of 1000.',
+            example: 100,
+            in: 'query',
+            name: 'page[limit]',
+            required: false,
+            schema: { default: 100, format: 'int64', maximum: 1000, minimum: 1, type: 'integer' },
+          },
+          default: 100,
+        }),
+      'page[offset]': z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64().min(0n))
+        .default(0n)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'The number of issues to skip before returning results. Defaults to 0, with a minimum of 0.',
+            example: 0,
+            in: 'query',
+            name: 'page[offset]',
+            required: false,
+            schema: { default: 0, format: 'int64', minimum: 0, type: 'integer' },
+          },
+          default: 0,
+        }),
       'filter[severity]': z
         .string()
         .max(12850)
@@ -201272,7 +203271,12 @@ export const getApiV2AgenthealthIssuesRoute = createRoute({
                   },
                 ],
                 meta: {
-                  page: { counts_by_issue_type: { invalid_config: 8382 }, total_count: 25526 },
+                  page: {
+                    counts_by_issue_type: { invalid_config: 8382 },
+                    limit: 100,
+                    offset: 0,
+                    total_count: 25526,
+                  },
                 },
               },
             },
@@ -201303,7 +203307,7 @@ export const getApiV2AgenthealthIssuesIssueIdRoute = createRoute({
   tags: ['Agent Health'],
   summary: 'Get an Agent Health issue',
   description:
-    'Get an Agent Health issue and its available remediation in your organization.\nOnly open issues are returned. The `remediation` attribute is omitted when\nthe issue has no remediation.\n\nReturns `404` if the issue does not exist, is not open, belongs to another\norganization, or you do not have access to its data. This response does not\nreveal whether the issue exists. Returns `403` if you lack the `hosts_read` permission.',
+    'Get an Agent Health issue and its available remediation in your organization.\nThe `remediation` attribute is omitted when the issue has no remediation.\n\nReturns `404` if the issue does not exist, belongs to another organization, or\nyou do not have access to its data. This response does not reveal whether the\nissue exists. Returns `403` if you lack the `hosts_read` permission.',
   operationId: 'GetAgentHealthIssue',
   request: {
     params: z.object({
@@ -201367,6 +203371,10 @@ export const getApiV2AgenthealthIssuesIssueIdRoute = createRoute({
           },
         },
       },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
     },
     401: {
       description: 'Unauthorized',
@@ -210261,7 +212269,7 @@ export const postApiV2CasesCaseIdRelationshipsNotebookRoute = createRoute({
     },
     429: TooManyRequestsResponseResponse,
   },
-  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['cases_write'] }],
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['cases_read', 'notebooks_write'] }],
 })
 
 export const patchApiV2CasesCaseIdRelationshipsProjectRoute = createRoute({
@@ -210876,7 +212884,7 @@ export const postApiV2CasesCaseIdWatchersUserUuidRoute = createRoute({
     404: NotFoundResponseResponse,
     429: TooManyRequestsResponseResponse,
   },
-  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['cases_write'] }],
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['cases_read'] }],
 })
 
 export const deleteApiV2CasesCaseIdWatchersUserUuidRoute = createRoute({
@@ -210901,7 +212909,7 @@ export const deleteApiV2CasesCaseIdWatchersUserUuidRoute = createRoute({
     404: NotFoundResponseResponse,
     429: TooManyRequestsResponseResponse,
   },
-  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['cases_write'] }],
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['cases_read'] }],
 })
 
 export const getApiV2CatalogEntityRoute = createRoute({
@@ -216514,24 +218522,30 @@ export const getApiV2CostCommitmentsCoverageScalarRoute = createRoute({
           examples: {
             default: {
               value: {
-                columns: [
-                  { name: 'service', type: 'group', values: [['ec2']] },
-                  {
-                    meta: {
-                      unit: {
-                        family: 'percentage',
-                        id: 17,
-                        name: 'percent',
-                        plural: 'percent',
-                        scale_factor: 1,
-                        short_name: '%',
+                data: {
+                  attributes: {
+                    columns: [
+                      { name: 'service', type: 'group', values: [['ec2']] },
+                      {
+                        meta: {
+                          unit: {
+                            family: 'percentage',
+                            id: 17,
+                            name: 'percent',
+                            plural: 'percent',
+                            scale_factor: 1,
+                            short_name: '%',
+                          },
+                        },
+                        name: 'hours_coverage',
+                        type: 'number',
+                        values: [0.78],
                       },
-                    },
-                    name: 'hours_coverage',
-                    type: 'number',
-                    values: [0.78],
+                    ],
                   },
-                ],
+                  id: 'scalar_response',
+                  type: 'scalar_response',
+                },
               },
             },
           },
@@ -216553,7 +218567,7 @@ export const getApiV2CostCommitmentsCoverageTimeseriesRoute = createRoute({
   tags: ['Cloud Cost Management'],
   summary: 'Get commitments coverage (timeseries)',
   description:
-    'Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type (Reserved Instances, Savings Plans, On-Demand, and Spot) for both hours and cost.',
+    'Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type for both hours and cost. AWS and Azure report Reserved Instances, Savings Plans, On-Demand, and Spot. GCP reports Flex Committed Use Discounts and On-Demand.',
   operationId: 'GetCommitmentsCoverageTimeseries',
   request: {
     query: z.object({
@@ -216573,23 +218587,31 @@ export const getApiV2CostCommitmentsCoverageTimeseriesRoute = createRoute({
           examples: {
             default: {
               value: {
-                cost: {
-                  series: {
-                    on_demand_only: [1000, 900],
-                    ri: [3600, 3700],
-                    sp: [400, 400],
-                    spot_only: [50, 50],
+                data: {
+                  attributes: {
+                    cost: {
+                      provider: 'aws',
+                      series: {
+                        on_demand_only: [1000, 900],
+                        ri: [3600, 3700],
+                        sp: [400, 400],
+                        spot_only: [50, 50],
+                      },
+                      times: [1693526400, 1693612800],
+                    },
+                    hours: {
+                      provider: 'aws',
+                      series: {
+                        on_demand_only: [500, 450],
+                        ri: [1800, 1850],
+                        sp: [200, 200],
+                        spot_only: [100, 100],
+                      },
+                      times: [1693526400, 1693612800],
+                    },
                   },
-                  times: [1693526400, 1693612800],
-                },
-                hours: {
-                  series: {
-                    on_demand_only: [500, 450],
-                    ri: [1800, 1850],
-                    sp: [200, 200],
-                    spot_only: [100, 100],
-                  },
-                  times: [1693526400, 1693612800],
+                  id: 'coverage_timeseries_response',
+                  type: 'coverage_timeseries_response',
                 },
               },
             },
@@ -216632,41 +218654,47 @@ export const getApiV2CostCommitmentsOnDemandHotSpotsScalarRoute = createRoute({
           examples: {
             default: {
               value: {
-                columns: [
-                  { name: 'service', type: 'group', values: [['ec2']] },
-                  {
-                    meta: {
-                      unit: {
-                        family: 'money',
-                        id: 1,
-                        name: 'dollar',
-                        plural: 'dollars',
-                        scale_factor: 1,
-                        short_name: '$',
+                data: {
+                  attributes: {
+                    columns: [
+                      { name: 'service', type: 'group', values: [['ec2']] },
+                      {
+                        meta: {
+                          unit: {
+                            family: 'money',
+                            id: 1,
+                            name: 'dollar',
+                            plural: 'dollars',
+                            scale_factor: 1,
+                            short_name: '$',
+                          },
+                        },
+                        name: 'on_demand_cost',
+                        type: 'number',
+                        values: [1500],
                       },
-                    },
-                    name: 'on_demand_cost',
-                    type: 'number',
-                    values: [1500],
-                  },
-                ],
-                total: [
-                  {
-                    meta: {
-                      unit: {
-                        family: 'money',
-                        id: 1,
-                        name: 'dollar',
-                        plural: 'dollars',
-                        scale_factor: 1,
-                        short_name: '$',
+                    ],
+                    total: [
+                      {
+                        meta: {
+                          unit: {
+                            family: 'money',
+                            id: 1,
+                            name: 'dollar',
+                            plural: 'dollars',
+                            scale_factor: 1,
+                            short_name: '$',
+                          },
+                        },
+                        name: 'on_demand_cost',
+                        type: 'number',
+                        values: [1500],
                       },
-                    },
-                    name: 'on_demand_cost',
-                    type: 'number',
-                    values: [1500],
+                    ],
                   },
-                ],
+                  id: 'scalar_response',
+                  type: 'scalar_response',
+                },
               },
             },
           },
@@ -216708,38 +218736,44 @@ export const getApiV2CostCommitmentsSavingsScalarRoute = createRoute({
           examples: {
             default: {
               value: {
-                columns: [
-                  {
-                    meta: {
-                      unit: {
-                        family: 'money',
-                        id: 1,
-                        name: 'dollar',
-                        plural: 'dollars',
-                        scale_factor: 1,
-                        short_name: '$',
+                data: {
+                  attributes: {
+                    columns: [
+                      {
+                        meta: {
+                          unit: {
+                            family: 'money',
+                            id: 1,
+                            name: 'dollar',
+                            plural: 'dollars',
+                            scale_factor: 1,
+                            short_name: '$',
+                          },
+                        },
+                        name: 'realized_savings',
+                        type: 'number',
+                        values: [2500],
                       },
-                    },
-                    name: 'realized_savings',
-                    type: 'number',
-                    values: [2500],
-                  },
-                  {
-                    meta: {
-                      unit: {
-                        family: 'percentage',
-                        id: 17,
-                        name: 'percent',
-                        plural: 'percent',
-                        scale_factor: 1,
-                        short_name: '%',
+                      {
+                        meta: {
+                          unit: {
+                            family: 'percentage',
+                            id: 17,
+                            name: 'percent',
+                            plural: 'percent',
+                            scale_factor: 1,
+                            short_name: '%',
+                          },
+                        },
+                        name: 'effective_savings_rate',
+                        type: 'number',
+                        values: [0.33],
                       },
-                    },
-                    name: 'effective_savings_rate',
-                    type: 'number',
-                    values: [0.33],
+                    ],
                   },
-                ],
+                  id: 'scalar_response',
+                  type: 'scalar_response',
+                },
               },
             },
           },
@@ -216781,29 +218815,35 @@ export const getApiV2CostCommitmentsSavingsTimeseriesRoute = createRoute({
           examples: {
             default: {
               value: {
-                actual_cost: {
-                  series: { total: [5000, 5200] },
-                  times: [1693526400, 1693612800],
-                  unit: {
-                    family: 'money',
-                    id: 1,
-                    name: 'dollar',
-                    plural: 'dollars',
-                    scale_factor: 1,
-                    short_name: '$',
+                data: {
+                  attributes: {
+                    actual_cost: {
+                      series: { total: [5000, 5200] },
+                      times: [1693526400, 1693612800],
+                      unit: {
+                        family: 'money',
+                        id: 1,
+                        name: 'dollar',
+                        plural: 'dollars',
+                        scale_factor: 1,
+                        short_name: '$',
+                      },
+                    },
+                    effective_savings_rate: {
+                      series: { total: [0.33, 0.33] },
+                      times: [1693526400, 1693612800],
+                    },
+                    on_demand_equivalent_cost: {
+                      series: { total: [7500, 7800] },
+                      times: [1693526400, 1693612800],
+                    },
+                    realized_savings: {
+                      series: { total: [2500, 2600] },
+                      times: [1693526400, 1693612800],
+                    },
                   },
-                },
-                effective_savings_rate: {
-                  series: { total: [0.33, 0.33] },
-                  times: [1693526400, 1693612800],
-                },
-                on_demand_equivalent_cost: {
-                  series: { total: [7500, 7800] },
-                  times: [1693526400, 1693612800],
-                },
-                realized_savings: {
-                  series: { total: [2500, 2600] },
-                  times: [1693526400, 1693612800],
+                  id: 'savings_timeseries_response',
+                  type: 'savings_timeseries_response',
                 },
               },
             },
@@ -216847,24 +218887,30 @@ export const getApiV2CostCommitmentsUtilizationScalarRoute = createRoute({
           examples: {
             default: {
               value: {
-                columns: [
-                  { name: 'service', type: 'group', values: [['ec2'], ['rds']] },
-                  {
-                    meta: {
-                      unit: {
-                        family: 'percentage',
-                        id: 17,
-                        name: 'percent',
-                        plural: 'percent',
-                        scale_factor: 1,
-                        short_name: '%',
+                data: {
+                  attributes: {
+                    columns: [
+                      { name: 'service', type: 'group', values: [['ec2'], ['rds']] },
+                      {
+                        meta: {
+                          unit: {
+                            family: 'percentage',
+                            id: 17,
+                            name: 'percent',
+                            plural: 'percent',
+                            scale_factor: 1,
+                            short_name: '%',
+                          },
+                        },
+                        name: 'utilization',
+                        type: 'number',
+                        values: [0.85, 0.72],
                       },
-                    },
-                    name: 'utilization',
-                    type: 'number',
-                    values: [0.85, 0.72],
+                    ],
                   },
-                ],
+                  id: 'scalar_response',
+                  type: 'scalar_response',
+                },
               },
             },
           },
@@ -216907,15 +218953,21 @@ export const getApiV2CostCommitmentsUtilizationTimeseriesRoute = createRoute({
           examples: {
             default: {
               value: {
-                series: { unused: [750, 600], used: [4250, 4400] },
-                times: [1693526400, 1693612800],
-                unit: {
-                  family: 'money',
-                  id: 1,
-                  name: 'dollar',
-                  plural: 'dollars',
-                  scale_factor: 1,
-                  short_name: '$',
+                data: {
+                  attributes: {
+                    series: { unused: [750, 600], used: [4250, 4400] },
+                    times: [1693526400, 1693612800],
+                    unit: {
+                      family: 'money',
+                      id: 1,
+                      name: 'dollar',
+                      plural: 'dollars',
+                      scale_factor: 1,
+                      short_name: '$',
+                    },
+                  },
+                  id: 'utilization_timeseries_response',
+                  type: 'utilization_timeseries_response',
                 },
               },
             },
@@ -217719,6 +219771,7 @@ export const postApiV2CostRecommendationsRoute = createRoute({
               value: {
                 data: {
                   attributes: {
+                    extra_fields: ['tags.env'],
                     scope: 'ccm',
                     sort: [{ expression: '@potential_daily_savings', order: 'DESC' }],
                   },
@@ -217747,6 +219800,7 @@ export const postApiV2CostRecommendationsRoute = createRoute({
                     attributes: {
                       dd_resource_key:
                         'arn:aws:ec2:us-east-1:123456789012:instance/i-1234567890abcdef0',
+                      extra_fields: [{ path: 'tags.env', value: 'prod' }],
                       potential_daily_savings: { amount: 1.23, currency: 'USD' },
                       recommendation_type: 'terminate',
                       recommender_id: 'aws_ec2_instance_unused',
@@ -223974,7 +226028,8 @@ export const postApiV2DeploymentGatesRoute = createRoute({
   path: '/api/v2/deployment_gates',
   tags: ['Deployment Gates'],
   summary: 'Create deployment gate',
-  description: 'Endpoint to create a deployment gate.',
+  description:
+    'Create a deployment gate for a specific environment or for all environments using `*`.\nA gate for all environments and a gate for a specific environment cannot coexist for the\nsame organization, service, and identifier. A conflicting creation returns 400 Bad Request.',
   operationId: 'CreateDeploymentGate',
   request: {
     body: {
@@ -223982,6 +226037,20 @@ export const postApiV2DeploymentGatesRoute = createRoute({
         'application/json': {
           schema: CreateDeploymentGateParamsSchema,
           examples: {
+            'all-environments': {
+              summary: 'Create a gate for all environments',
+              value: {
+                data: {
+                  attributes: {
+                    dry_run: false,
+                    env: '*',
+                    identifier: 'pre',
+                    service: 'my-service',
+                  },
+                  type: 'deployment_gate',
+                },
+              },
+            },
             default: {
               value: {
                 data: {
@@ -236680,7 +238749,8 @@ export const postApiV2FeatureFlagsEnvironmentsRoute = createRoute({
   path: '/api/v2/feature-flags/environments',
   tags: ['Feature Flags'],
   summary: 'Create an environment',
-  description: 'Creates a new environment for organizing feature flags.',
+  description:
+    'Creates an environment for organizing feature flags. A non-null subject authorization provider ID\nmust be registered in the current organization and site, even when authorization is disabled. An unknown\nID returns `400 Bad Request`; an unavailable registry returns `503 Service Unavailable`.',
   operationId: 'CreateFeatureFlagsEnvironment',
   request: {
     body: {
@@ -236722,6 +238792,8 @@ export const postApiV2FeatureFlagsEnvironmentsRoute = createRoute({
                     observe_full_evaluation_data: true,
                     queries: ['staging', 'canary'],
                     require_feature_flag_approval: false,
+                    subject_authorization_oidc_provider_id: null,
+                    subject_authorization_state: 'disabled',
                   },
                   id: '00000000-0000-0000-0000-000000000017',
                   type: 'environments',
@@ -236776,6 +238848,8 @@ export const getApiV2FeatureFlagsEnvironmentsEnvironmentIdRoute = createRoute({
                     observe_full_evaluation_data: true,
                     queries: ['staging'],
                     require_feature_flag_approval: false,
+                    subject_authorization_oidc_provider_id: null,
+                    subject_authorization_state: 'disabled',
                   },
                   id: '00000000-0000-0000-0000-000000000018',
                   type: 'environments',
@@ -236808,7 +238882,7 @@ export const putApiV2FeatureFlagsEnvironmentsEnvironmentIdRoute = createRoute({
   tags: ['Feature Flags'],
   summary: 'Update an environment',
   description:
-    "Updates an environment's name, DD_ENV values, and settings.\n\nEvery request must include `name` and `queries`, even when changing only `observe_full_evaluation_data`.\nTo preserve the current name and DD_ENV values, get the environment first and include those values in the request.\n\nOmitting `is_production` or `require_feature_flag_approval` resets that setting to `false`.\nInclude their current values to preserve them. Omitting `observe_full_evaluation_data` preserves its current value.",
+    "Updates an environment's name, DD_ENV values, and settings.\n\nEvery request must include `name` and `queries`, even when changing only subject authorization or evaluation data settings.\nTo preserve the current name and DD_ENV values, get the environment first and include those values in the request.\n\nOmitting `is_production` or `require_feature_flag_approval` resets that setting to `false`.\nInclude their current values to preserve them. Omitting `observe_full_evaluation_data` preserves its current value. Omitting either subject authorization field preserves its stored value. Set `subject_authorization_oidc_provider_id` to `null` to clear the association while subject authorization is disabled. The following requests return `400 Bad Request`: enabling subject authorization without a provider, an unrecognized `subject_authorization_state` value, a malformed or zero UUID provider ID, or an unregistered provider ID. If the provider registry is unavailable, a new provider ID returns `503 Service Unavailable`. Omitted, cleared, or unchanged provider IDs skip the registry check, including when enabling a retained provider. Saving does not verify provider eligibility or key publication, so a successful save does not mean the environment is ready for assignment requests. Concurrent policy changes return `409 Conflict`; reload the environment and retry.",
   operationId: 'UpdateFeatureFlagsEnvironment',
   request: {
     params: z.object({ environment_id: EnvironmentIdParamsSchema }),
@@ -236853,6 +238927,8 @@ export const putApiV2FeatureFlagsEnvironmentsEnvironmentIdRoute = createRoute({
                     observe_full_evaluation_data: true,
                     queries: ['production', 'prod-us'],
                     require_feature_flag_approval: true,
+                    subject_authorization_oidc_provider_id: null,
+                    subject_authorization_state: 'disabled',
                   },
                   id: '00000000-0000-0000-0000-000000000019',
                   type: 'environments',
@@ -236874,6 +238950,10 @@ export const putApiV2FeatureFlagsEnvironmentsEnvironmentIdRoute = createRoute({
     404: {
       description: 'Not Found',
       content: { 'application/json': { schema: APIErrorResponseSchema } },
+    },
+    409: {
+      description: 'Conflict',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
     },
     429: TooManyRequestsResponseResponse,
   },
@@ -249637,6 +251717,232 @@ export const patchApiV2IntegrationInterfacesElasticCloudAccountsAccountIdRoute =
                     },
                   },
                   id: '953a0060-81ec-4221-aed4-d4733b59cd96',
+                  type: 'integration-account',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: IntegrationAccountBadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: IntegrationAccountNotFoundResponseResponse,
+    422: UnprocessableEntityResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+})
+
+export const getApiV2IntegrationInterfacesGithubCostsAccountsRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/integration-interfaces/github-costs/accounts',
+  tags: ['GitHub Costs Integration'],
+  summary: 'List GitHub Costs integration accounts',
+  description: 'List GitHub Costs integration accounts.',
+  operationId: 'ListGitHubCostsIntegrationAccounts',
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: GitHubCostsIntegrationAccountsResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: [
+                  {
+                    attributes: {
+                      authentication: { auth_type: 'bearer_token' },
+                      dataflows: {
+                        'github-cloud-cost-metrics': {
+                          enabled: true,
+                          status: {
+                            health: 'DATAFLOW_HEALTH_OK',
+                            updated_at: '2026-11-10T08:30:50Z',
+                          },
+                        },
+                      },
+                      name: 'github-costs-acme',
+                      settings: {
+                        enterprise_name: 'enterprise-name',
+                        tags: 'env:prod,team:example',
+                      },
+                    },
+                    id: '5f1a8d3c-7e2b-4f9a-b6c4-8d0e3a7f1b52',
+                    type: 'integration-account',
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+    400: IntegrationAccountBadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: IntegrationAccountNotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+})
+
+export const postApiV2IntegrationInterfacesGithubCostsAccountsRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/integration-interfaces/github-costs/accounts',
+  tags: ['GitHub Costs Integration'],
+  summary: 'Create a GitHub Costs integration account',
+  description: 'Create a GitHub Costs integration account.',
+  operationId: 'CreateGitHubCostsIntegrationAccount',
+  request: {
+    body: {
+      content: { 'application/json': { schema: GitHubCostsIntegrationAccountCreateRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Created',
+      content: {
+        'application/json': {
+          schema: GitHubCostsIntegrationAccountResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    authentication: { auth_type: 'bearer_token' },
+                    dataflows: {
+                      'github-cloud-cost-metrics': {
+                        enabled: true,
+                        status: {
+                          health: 'DATAFLOW_HEALTH_OK',
+                          updated_at: '2026-11-10T08:30:50Z',
+                        },
+                      },
+                    },
+                    name: 'github-costs-acme',
+                    settings: { enterprise_name: 'enterprise-name', tags: 'env:prod,team:example' },
+                  },
+                  id: '5f1a8d3c-7e2b-4f9a-b6c4-8d0e3a7f1b52',
+                  type: 'integration-account',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: IntegrationAccountBadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: IntegrationAccountNotFoundResponseResponse,
+    422: UnprocessableEntityResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+})
+
+export const getApiV2IntegrationInterfacesGithubCostsAccountsAccountIdRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/integration-interfaces/github-costs/accounts/{account_id}',
+  tags: ['GitHub Costs Integration'],
+  summary: 'Get a GitHub Costs integration account',
+  description: 'Get a GitHub Costs integration account.',
+  operationId: 'GetGitHubCostsIntegrationAccount',
+  request: { params: z.object({ account_id: IntegrationAccountIdParameterParamsSchema }) },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: GitHubCostsIntegrationAccountResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    authentication: { auth_type: 'bearer_token' },
+                    dataflows: {
+                      'github-cloud-cost-metrics': {
+                        enabled: true,
+                        status: {
+                          health: 'DATAFLOW_HEALTH_OK',
+                          updated_at: '2026-11-10T08:30:50Z',
+                        },
+                      },
+                    },
+                    name: 'github-costs-acme',
+                    settings: { enterprise_name: 'enterprise-name', tags: 'env:prod,team:example' },
+                  },
+                  id: '5f1a8d3c-7e2b-4f9a-b6c4-8d0e3a7f1b52',
+                  type: 'integration-account',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: IntegrationAccountBadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: IntegrationAccountNotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+})
+
+export const deleteApiV2IntegrationInterfacesGithubCostsAccountsAccountIdRoute = createRoute({
+  method: 'delete',
+  path: '/api/v2/integration-interfaces/github-costs/accounts/{account_id}',
+  tags: ['GitHub Costs Integration'],
+  summary: 'Delete a GitHub Costs integration account',
+  description: 'Delete a GitHub Costs integration account.',
+  operationId: 'DeleteGitHubCostsIntegrationAccount',
+  request: { params: z.object({ account_id: IntegrationAccountIdParameterParamsSchema }) },
+  responses: {
+    200: { description: 'OK' },
+    400: IntegrationAccountBadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: IntegrationAccountNotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+})
+
+export const patchApiV2IntegrationInterfacesGithubCostsAccountsAccountIdRoute = createRoute({
+  method: 'patch',
+  path: '/api/v2/integration-interfaces/github-costs/accounts/{account_id}',
+  tags: ['GitHub Costs Integration'],
+  summary: 'Update a GitHub Costs integration account',
+  description: 'Update a GitHub Costs integration account. Only the fields provided are changed.',
+  operationId: 'UpdateGitHubCostsIntegrationAccount',
+  request: {
+    params: z.object({ account_id: IntegrationAccountIdParameterParamsSchema }),
+    body: {
+      content: { 'application/json': { schema: GitHubCostsIntegrationAccountUpdateRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: GitHubCostsIntegrationAccountResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    authentication: { auth_type: 'bearer_token' },
+                    dataflows: {
+                      'github-cloud-cost-metrics': {
+                        enabled: true,
+                        status: {
+                          health: 'DATAFLOW_HEALTH_OK',
+                          updated_at: '2026-11-10T08:30:50Z',
+                        },
+                      },
+                    },
+                    name: 'github-costs-acme',
+                    settings: { enterprise_name: 'enterprise-name', tags: 'env:prod,team:example' },
+                  },
+                  id: '5f1a8d3c-7e2b-4f9a-b6c4-8d0e3a7f1b52',
                   type: 'integration-account',
                 },
               },
@@ -282968,6 +285274,237 @@ export const patchApiV2ProvidersIdRoute = createRoute({
   security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['ai_gateway_config_write'] }],
 })
 
+export const deleteApiV2ProvidersProviderIdModelRoute = createRoute({
+  method: 'delete',
+  path: '/api/v2/providers/{provider_id}/model',
+  tags: ['AI Gateway'],
+  summary: 'Delete a provider model by canonical ID',
+  description:
+    'Delete a manually managed model catalog entry, naming the model in the `canonical` query parameter. Discovered entries are read-only. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.',
+  operationId: 'DeleteAIGatewayModelByCanonical',
+  request: {
+    params: z.object({ provider_id: AiGatewayProviderIDForModelsParamsSchema }),
+    query: z.object({ canonical: AiGatewayModelCanonicalIDQueryParamsSchema }),
+  },
+  responses: {
+    204: { description: 'No Content' },
+    400: BadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: NotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['ai_gateway_config_write'] }],
+})
+
+export const patchApiV2ProvidersProviderIdModelRoute = createRoute({
+  method: 'patch',
+  path: '/api/v2/providers/{provider_id}/model',
+  tags: ['AI Gateway'],
+  summary: 'Update a provider model by canonical ID',
+  description:
+    'Update a manually managed model catalog entry, naming the model in the `canonical` query parameter. Discovered entries are read-only. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.',
+  operationId: 'UpdateAIGatewayModelByCanonical',
+  request: {
+    params: z.object({ provider_id: AiGatewayProviderIDForModelsParamsSchema }),
+    query: z.object({ canonical: AiGatewayModelCanonicalIDQueryParamsSchema }),
+    body: {
+      content: { 'application/json': { schema: AiGatewayModelUpdateRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: AiGatewayModelCatalogEntryResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    created_at: '2026-08-24T12:00:00Z',
+                    enabled: true,
+                    model_id_canonical: 'openai/gpt-4o',
+                    model_id_wire: 'openai/gpt-4o-2024-08-06',
+                    provider_id: 42,
+                    source: 'manual',
+                    supported_operations: ['OPENAI_CHAT_COMPLETIONS'],
+                    updated_at: '2026-08-24T12:00:00Z',
+                  },
+                  id: '101',
+                  type: 'model-catalog-entries',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: BadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: NotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['ai_gateway_config_write'] }],
+})
+
+export const getApiV2ProvidersProviderIdModelPricingRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/providers/{provider_id}/model-pricing',
+  tags: ['AI Gateway'],
+  summary: 'Get a model pricing override by canonical ID',
+  description:
+    "Get a provider model's pricing override and effective pricing source, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_read` and provider View. Catalog and pricing metadata inherit provider access. Direct reads of hidden resources return 404.",
+  operationId: 'GetAIGatewayModelPricingByCanonical',
+  request: {
+    params: z.object({ provider_id: AiGatewayProviderIDForModelsParamsSchema }),
+    query: z.object({ canonical: AiGatewayModelCanonicalIDQueryParamsSchema }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: AiGatewayModelPricingResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    effective_source: 'model_override',
+                    pricing_config: {
+                      rates: {
+                        cache_read_cost_per_mtok: 0.02,
+                        cache_write_cost_per_mtok: 0.25,
+                        non_cached_input_cost_per_mtok: 0.2,
+                        output_cost_per_mtok: 1,
+                      },
+                      source: { type: 'custom' },
+                      version: 1,
+                    },
+                  },
+                  id: '7/openai/gpt-4o',
+                  type: 'model-pricing',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: BadRequestResponseResponse,
+    404: NotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['ai_gateway_config_read'] }],
+})
+
+export const putApiV2ProvidersProviderIdModelPricingRoute = createRoute({
+  method: 'put',
+  path: '/api/v2/providers/{provider_id}/model-pricing',
+  tags: ['AI Gateway'],
+  summary: 'Set a model pricing override by canonical ID',
+  description:
+    "Set a provider model's pricing override, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.",
+  operationId: 'UpdateAIGatewayModelPricingByCanonical',
+  request: {
+    params: z.object({ provider_id: AiGatewayProviderIDForModelsParamsSchema }),
+    query: z.object({ canonical: AiGatewayModelCanonicalIDQueryParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: AiGatewayModelPricingRequestSchema,
+          examples: {
+            custom: {
+              summary: 'Set custom pricing',
+              value: {
+                data: {
+                  attributes: {
+                    pricing_config: {
+                      rates: {
+                        cache_read_cost_per_mtok: 0.02,
+                        cache_write_cost_per_mtok: 0.25,
+                        non_cached_input_cost_per_mtok: 0.2,
+                        output_cost_per_mtok: 1,
+                      },
+                      source: { type: 'custom' },
+                      version: 1,
+                    },
+                  },
+                  id: '7/openai/gpt-4o',
+                  type: 'model-pricing',
+                },
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: AiGatewayModelPricingResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    effective_source: 'model_override',
+                    pricing_config: {
+                      rates: {
+                        cache_read_cost_per_mtok: 0.02,
+                        cache_write_cost_per_mtok: 0.25,
+                        non_cached_input_cost_per_mtok: 0.2,
+                        output_cost_per_mtok: 1,
+                      },
+                      source: { type: 'custom' },
+                      version: 1,
+                    },
+                  },
+                  id: '7/openai/gpt-4o',
+                  type: 'model-pricing',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: BadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: NotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['ai_gateway_config_write'] }],
+})
+
+export const deleteApiV2ProvidersProviderIdModelPricingRoute = createRoute({
+  method: 'delete',
+  path: '/api/v2/providers/{provider_id}/model-pricing',
+  tags: ['AI Gateway'],
+  summary: 'Delete a model pricing override by canonical ID',
+  description:
+    "Clear a provider model's pricing override, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.",
+  operationId: 'DeleteAIGatewayModelPricingByCanonical',
+  request: {
+    params: z.object({ provider_id: AiGatewayProviderIDForModelsParamsSchema }),
+    query: z.object({ canonical: AiGatewayModelCanonicalIDQueryParamsSchema }),
+  },
+  responses: {
+    204: { description: 'No Content' },
+    400: BadRequestResponseResponse,
+    403: ForbiddenResponseResponse,
+    404: NotFoundResponseResponse,
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['ai_gateway_config_write'] }],
+})
+
 export const getApiV2ProvidersProviderIdModelsRoute = createRoute({
   method: 'get',
   path: '/api/v2/providers/{provider_id}/models',
@@ -283121,7 +285658,7 @@ export const deleteApiV2ProvidersProviderIdModelsCanonicalRoute = createRoute({
   tags: ['AI Gateway'],
   summary: 'Delete a model from an AI Gateway provider',
   description:
-    'Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.\nDelete a manually managed model catalog entry by its canonical model ID. Discovered entries are read-only.',
+    "Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.\nDelete a manually managed model catalog entry by its canonical model ID. Discovered entries are read-only.\nA canonical ID that contains `/` can't be sent in the path; use the `/api/v2/providers/{provider_id}/model` endpoint with the `canonical` query parameter instead.",
   operationId: 'DeleteAiGatewayModel',
   request: {
     params: z.object({
@@ -283144,7 +285681,7 @@ export const patchApiV2ProvidersProviderIdModelsCanonicalRoute = createRoute({
   tags: ['AI Gateway'],
   summary: 'Update a model for an AI Gateway provider',
   description:
-    'Update a manually managed model catalog entry. Discovered entries are read-only. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.',
+    "Update a manually managed model catalog entry. Discovered entries are read-only. A canonical ID that contains `/` can't be sent in the path; use the `/api/v2/providers/{provider_id}/model` endpoint with the `canonical` query parameter instead. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.",
   operationId: 'UpdateAiGatewayModel',
   request: {
     params: z.object({
@@ -283199,7 +285736,7 @@ export const getApiV2ProvidersProviderIdModelsCanonicalPricingRoute = createRout
   tags: ['AI Gateway'],
   summary: 'Get a model pricing override',
   description:
-    "Get a custom provider model's pricing override and effective pricing source. Requires `ai_gateway_config_read` and provider View. Catalog and pricing metadata inherit provider access. Lists omit hidden entries; direct reads of hidden resources return 404.",
+    "Get a custom provider model's pricing override and effective pricing source. A canonical ID that contains `/` can't be sent in the path; use the `/api/v2/providers/{provider_id}/model-pricing` endpoint with the `canonical` query parameter instead. Requires `ai_gateway_config_read` and provider View. Catalog and pricing metadata inherit provider access. Lists omit hidden entries; direct reads of hidden resources return 404.",
   operationId: 'GetAiGatewayModelPricing',
   request: {
     params: z.object({
@@ -283252,7 +285789,7 @@ export const putApiV2ProvidersProviderIdModelsCanonicalPricingRoute = createRout
   tags: ['AI Gateway'],
   summary: 'Set a model pricing override',
   description:
-    "Set a custom provider model's pricing override. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.",
+    "Set a custom provider model's pricing override. A canonical ID that contains `/` can't be sent in the path; use the `/api/v2/providers/{provider_id}/model-pricing` endpoint with the `canonical` query parameter instead. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.",
   operationId: 'UpdateAiGatewayModelPricing',
   request: {
     params: z.object({
@@ -283353,7 +285890,7 @@ export const deleteApiV2ProvidersProviderIdModelsCanonicalPricingRoute = createR
   tags: ['AI Gateway'],
   summary: 'Delete a model pricing override',
   description:
-    "Clear a custom provider model's pricing override. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.",
+    "Clear a custom provider model's pricing override. A canonical ID that contains `/` can't be sent in the path; use the `/api/v2/providers/{provider_id}/model-pricing` endpoint with the `canonical` query parameter instead. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.",
   operationId: 'DeleteAiGatewayModelPricing',
   request: {
     params: z.object({
@@ -285875,7 +288412,7 @@ export const getApiV2RemoteConfigProductsCwsAgentRulesRoute = createRoute({
   tags: ['CSM Threats'],
   summary: 'Get all Workload Protection agent rules',
   description:
-    'Get the list of Workload Protection agent rules.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+    'Get the list of Workload Protection agent rules.\n\nSet `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.',
   operationId: 'ListCSMThreatsAgentRules',
   request: { query: z.object({ policy_id: CloudWorkloadSecurityQueryAgentPolicyIDParamsSchema }) },
   responses: {
@@ -285919,7 +288456,7 @@ export const postApiV2RemoteConfigProductsCwsAgentRulesRoute = createRoute({
   tags: ['CSM Threats'],
   summary: 'Create a Workload Protection agent rule',
   description:
-    'Create a new Workload Protection agent rule with the given parameters.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+    'Create a new Workload Protection agent rule with the given parameters.\n\nThe `expression` attribute is written in the Security Agent Expression Language (SECL),\nfor example `exec.file.name == "sh"`. See [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/)\nfor the syntax and the list of available event types and fields.\n\nIf `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.\nTo add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.\n\nThis endpoint does not accept `kill` or `network_filter` actions, or `blocking` policies. A request that contains them returns a `400` error.',
   operationId: 'CreateCSMThreatsAgentRule',
   request: {
     body: {
@@ -285995,8 +288532,7 @@ export const getApiV2RemoteConfigProductsCwsAgentRulesAgentRuleIdRoute = createR
   path: '/api/v2/remote_config/products/cws/agent_rules/{agent_rule_id}',
   tags: ['CSM Threats'],
   summary: 'Get a Workload Protection agent rule',
-  description:
-    'Get the details of a specific Workload Protection agent rule.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+  description: 'Get the details of a specific Workload Protection agent rule.',
   operationId: 'GetCSMThreatsAgentRule',
   request: {
     params: z.object({ agent_rule_id: CloudWorkloadSecurityAgentRuleIDParamsSchema }),
@@ -286045,7 +288581,7 @@ export const deleteApiV2RemoteConfigProductsCwsAgentRulesAgentRuleIdRoute = crea
   tags: ['CSM Threats'],
   summary: 'Delete a Workload Protection agent rule',
   description:
-    'Delete a specific Workload Protection agent rule.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+    'Delete a specific Workload Protection agent rule.\n\nThe rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.\nThis action cannot be undone.',
   operationId: 'DeleteCSMThreatsAgentRule',
   request: {
     params: z.object({ agent_rule_id: CloudWorkloadSecurityAgentRuleIDParamsSchema }),
@@ -286071,7 +288607,7 @@ export const patchApiV2RemoteConfigProductsCwsAgentRulesAgentRuleIdRoute = creat
   tags: ['CSM Threats'],
   summary: 'Update a Workload Protection agent rule',
   description:
-    'Update a specific Workload Protection Agent rule.\nReturns the agent rule object when the request is successful.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+    'Update a specific Workload Protection Agent rule.\nReturns the agent rule object when the request is successful.\n\nThe `expression` attribute is written in the Security Agent Expression Language (SECL).\nSee [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/) for the syntax.\n\nThis endpoint does not accept `kill` or `network_filter` actions, or `blocking` policies. A request that contains them returns a `400` error.',
   operationId: 'UpdateCSMThreatsAgentRule',
   request: {
     params: z.object({ agent_rule_id: CloudWorkloadSecurityAgentRuleIDParamsSchema }),
@@ -286153,8 +288689,7 @@ export const getApiV2RemoteConfigProductsCwsPolicyRoute = createRoute({
   path: '/api/v2/remote_config/products/cws/policy',
   tags: ['CSM Threats'],
   summary: 'Get all Workload Protection policies',
-  description:
-    'Get the list of Workload Protection policies.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+  description: 'Get the list of Workload Protection policies.',
   operationId: 'ListCSMThreatsAgentPolicies',
   responses: {
     200: {
@@ -286192,8 +288727,7 @@ export const postApiV2RemoteConfigProductsCwsPolicyRoute = createRoute({
   path: '/api/v2/remote_config/products/cws/policy',
   tags: ['CSM Threats'],
   summary: 'Create a Workload Protection policy',
-  description:
-    'Create a new Workload Protection policy with the given parameters.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+  description: 'Create a new Workload Protection policy with the given parameters.',
   operationId: 'CreateCSMThreatsAgentPolicy',
   request: {
     body: {
@@ -286258,7 +288792,7 @@ export const getApiV2RemoteConfigProductsCwsPolicyDownloadRoute = createRoute({
   tags: ['CSM Threats'],
   summary: 'Download the Workload Protection policy',
   description:
-    'The download endpoint generates a Workload Protection policy file from your currently active\nWorkload Protection agent rules, and downloads them as a `.policy` file. This file can then be deployed to\nyour agents to update the policy running in your environment.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+    'The download endpoint generates a Workload Protection policy file from your currently active\nWorkload Protection agent rules, and downloads them as a `.policy` file. This file can then be deployed to\nyour agents to update the policy running in your environment.',
   operationId: 'DownloadCSMThreatsPolicy',
   responses: {
     200: {
@@ -286280,8 +288814,7 @@ export const getApiV2RemoteConfigProductsCwsPolicyPolicyIdRoute = createRoute({
   path: '/api/v2/remote_config/products/cws/policy/{policy_id}',
   tags: ['CSM Threats'],
   summary: 'Get a Workload Protection policy',
-  description:
-    'Get the details of a specific Workload Protection policy.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+  description: 'Get the details of a specific Workload Protection policy.',
   operationId: 'GetCSMThreatsAgentPolicy',
   request: { params: z.object({ policy_id: CloudWorkloadSecurityPathAgentPolicyIDParamsSchema }) },
   responses: {
@@ -286320,7 +288853,7 @@ export const deleteApiV2RemoteConfigProductsCwsPolicyPolicyIdRoute = createRoute
   tags: ['CSM Threats'],
   summary: 'Delete a Workload Protection policy',
   description:
-    'Delete a specific Workload Protection policy.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+    'Delete a specific Workload Protection policy.\n\nDatadog-managed policies cannot be deleted. This action cannot be undone.',
   operationId: 'DeleteCSMThreatsAgentPolicy',
   request: { params: z.object({ policy_id: CloudWorkloadSecurityPathAgentPolicyIDParamsSchema }) },
   responses: {
@@ -286338,7 +288871,7 @@ export const patchApiV2RemoteConfigProductsCwsPolicyPolicyIdRoute = createRoute(
   tags: ['CSM Threats'],
   summary: 'Update a Workload Protection policy',
   description:
-    'Update a specific Workload Protection policy.\nReturns the policy object when the request is successful.\n\n**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.',
+    'Update a specific Workload Protection policy.\nReturns the policy object when the request is successful.',
   operationId: 'UpdateCSMThreatsAgentPolicy',
   request: {
     params: z.object({ policy_id: CloudWorkloadSecurityPathAgentPolicyIDParamsSchema }),
@@ -290899,9 +293432,15 @@ export const postApiV2RumConfigMetricsRoute = createRoute({
         },
       },
     },
-    400: BadRequestResponseResponse,
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
     403: NotAuthorizedResponseResponse,
-    409: ConflictResponseResponse,
+    409: {
+      description: 'Conflict',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
     429: TooManyRequestsResponseResponse,
   },
 })
@@ -290946,7 +293485,10 @@ export const getApiV2RumConfigMetricsMetricIdRoute = createRoute({
       },
     },
     403: NotAuthorizedResponseResponse,
-    404: NotFoundResponseResponse,
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
     429: TooManyRequestsResponseResponse,
   },
 })
@@ -290963,7 +293505,10 @@ export const deleteApiV2RumConfigMetricsMetricIdRoute = createRoute({
   responses: {
     204: { description: 'No Content' },
     403: NotAuthorizedResponseResponse,
-    404: NotFoundResponseResponse,
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
     429: TooManyRequestsResponseResponse,
   },
 })
@@ -291043,10 +293588,19 @@ export const patchApiV2RumConfigMetricsMetricIdRoute = createRoute({
         },
       },
     },
-    400: BadRequestResponseResponse,
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
     403: NotAuthorizedResponseResponse,
-    404: NotFoundResponseResponse,
-    409: ConflictResponseResponse,
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    409: {
+      description: 'Conflict',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
     429: TooManyRequestsResponseResponse,
   },
 })
@@ -297224,7 +299778,7 @@ export const getApiV2SecurityFindingsRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'List security findings',
   description:
-    'Get a list of security findings that match a search query. [See the schema for security findings](https://docs.datadoghq.com/security/guide/findings-schema/).\n\n### Query Syntax\n\nThis endpoint uses the logs query syntax. Findings attributes (living in the attributes.attributes. namespace) are prefixed by @ when queried. Tags are queried without a prefix.\n\nExample: `@severity:(critical OR high) @status:open team:platform`',
+    'Get a list of security findings that match a search query. [See the schema for security findings](https://docs.datadoghq.com/security/guide/findings-schema/).\n\nThis endpoint takes the query, sort, and pagination as URL query parameters. `SearchSecurityFindings` (`POST /api/v2/security/findings/search`) accepts the same parameters in a JSON request body and returns the same results, so pick by how you want to send them. Use this endpoint when the query fits easily in a URL. To send the query in a JSON body without URL encoding, use `SearchSecurityFindings` instead. A `meta.page.after` cursor from either endpoint works on the other.\n\nUse this endpoint rather than `ListFindings` (`GET /api/v2/posture_management/findings`), which uses the legacy security findings data model and is planned for deprecation.\n\n### Query Syntax\n\nThis endpoint uses the logs query syntax. Findings attributes (living in the attributes.attributes. namespace) are prefixed by @ when queried. Tags are queried without a prefix.\n\nExample: `@severity:(critical OR high) @status:open team:platform`',
   operationId: 'ListSecurityFindings',
   request: {
     query: z.object({
@@ -297548,7 +300102,8 @@ export const postApiV2SecurityFindingsAutomationDefaultInboxRulesRuleIdDisableRo
   path: '/api/v2/security/findings/automation/default_inbox_rules/{rule_id}/disable',
   tags: ['Security Monitoring'],
   summary: 'Disable a default inbox rule',
-  description: 'Disable a default inbox rule for the current organization.',
+  description:
+    "Disable a default inbox rule for the current organization.\nA disabled default rule stops adding the findings that match its `rule` to the Security\nInbox, and Datadog removes findings it added from the inbox unless another inbox rule matches them.\nDisable a default rule when it doesn't fit how your organization reviews findings. To add your own\nrules, use `CreateSecurityFindingsAutomationInboxRule`. Only `enabled`\nchanges. Existing findings can take up to two hours to update. To turn it back on, use `EnableSecurityFindingsAutomationDefaultInboxRule`.",
   operationId: 'DisableSecurityFindingsAutomationDefaultInboxRule',
   request: {
     params: z.object({
@@ -297622,7 +300177,8 @@ export const postApiV2SecurityFindingsAutomationDefaultInboxRulesRuleIdEnableRou
   path: '/api/v2/security/findings/automation/default_inbox_rules/{rule_id}/enable',
   tags: ['Security Monitoring'],
   summary: 'Enable a default inbox rule',
-  description: 'Enable a default inbox rule for the current organization.',
+  description:
+    "Enable a default inbox rule for the current organization.\nAn enabled default rule adds the findings that match its `rule` to the Security Inbox.\nDefault rules are enabled unless the organization disabled them. Only `enabled` changes;\nthe rule's `name`, `rule`, and `action` stay managed by Datadog. Existing findings can take up to two hours to update.\nTo turn it off again, use\n`DisableSecurityFindingsAutomationDefaultInboxRule`.",
   operationId: 'EnableSecurityFindingsAutomationDefaultInboxRule',
   request: {
     params: z.object({
@@ -297696,7 +300252,8 @@ export const getApiV2SecurityFindingsAutomationDueDateRulesRoute = createRoute({
   path: '/api/v2/security/findings/automation/due_date_rules',
   tags: ['Security Monitoring'],
   summary: 'Get all due date rules',
-  description: 'Get all due date rules for the current organization.',
+  description:
+    'Get all due date rules for the current organization.\nA due date rule sets a remediation due date on the findings that match its `rule`: a number of\ndays per severity, counted from `action.due_from` (when the finding was first seen, or when a\nfix became available).\nThe response lists rules in evaluation order: Datadog checks each finding against the due date\nrules in this order and applies the first one that matches. A rule only matches findings whose\nseverity is listed in its `action.due_days_per_severity`. To change the order, use\n`ReorderSecurityFindingsAutomationDueDateRules`.',
   operationId: 'ListSecurityFindingsAutomationDueDateRules',
   request: {
     query: z.object({
@@ -297712,7 +300269,7 @@ export const getApiV2SecurityFindingsAutomationDueDateRulesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'The number of rules per page. Maximum is 1000.',
+            description: 'The number of rules per page. Maximum is 1,000.',
             in: 'query',
             name: 'page[size]',
             required: false,
@@ -297740,7 +300297,7 @@ export const getApiV2SecurityFindingsAutomationDueDateRulesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'The page number to return.',
+            description: 'The page number to return, starting at 0.',
             in: 'query',
             name: 'page[number]',
             required: false,
@@ -297813,7 +300370,8 @@ export const postApiV2SecurityFindingsAutomationDueDateRulesRoute = createRoute(
   path: '/api/v2/security/findings/automation/due_date_rules',
   tags: ['Security Monitoring'],
   summary: 'Create a due date rule',
-  description: 'Create a due date rule for the current organization.',
+  description:
+    'Create a due date rule for the current organization.\nThe rule sets a due date on every finding that matches `rule.finding_types`, `rule.query`, and\na severity listed in `action.due_days_per_severity`. It applies immediately to new findings;\nExisting findings can take up to two hours to update.\nDatadog adds the new rule to the end of the evaluation order. To move it, use\n`ReorderSecurityFindingsAutomationDueDateRules`. An organization can have at most 1,000 due date rules;\ncreating more fails with a `422` error.',
   operationId: 'CreateSecurityFindingsAutomationDueDateRule',
   request: {
     body: {
@@ -297908,7 +300466,8 @@ export const postApiV2SecurityFindingsAutomationDueDateRulesReorderRoute = creat
   path: '/api/v2/security/findings/automation/due_date_rules/reorder',
   tags: ['Security Monitoring'],
   summary: 'Reorder due date rules',
-  description: 'Reorder the list of due date rules for the current organization.',
+  description:
+    "Set the order in which due date rules are evaluated for the current organization.\nDatadog checks each finding against the due date rules in this order and applies only the first rule that matches.\nA rule only matches findings whose severity is listed in its `action.due_days_per_severity`.\nThe first item in `data` is evaluated first.\n`data` must list every due date rule exactly once, using the IDs that\n`ListSecurityFindingsAutomationDueDateRules` returns. If a rule is missing, unknown, or listed twice, the\nrequest fails with a `422` error and the order doesn't change. Datadog adds rules created later\nto the end of the evaluation order.",
   operationId: 'ReorderSecurityFindingsAutomationDueDateRules',
   request: {
     body: {
@@ -297976,7 +300535,8 @@ export const getApiV2SecurityFindingsAutomationDueDateRulesRuleIdRoute = createR
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the due date rule.',
+            description:
+              'The ID of the due date rule, as returned by `ListSecurityFindingsAutomationDueDateRules` or `CreateSecurityFindingsAutomationDueDateRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -298045,7 +300605,8 @@ export const putApiV2SecurityFindingsAutomationDueDateRulesRuleIdRoute = createR
   path: '/api/v2/security/findings/automation/due_date_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Update a due date rule',
-  description: 'Update a due date rule by ID.',
+  description:
+    'Update a due date rule by ID.\nThis request replaces the whole rule. Send every attribute you want to keep, because the API clears\noptional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and\nits position in the evaluation order.',
   operationId: 'UpdateSecurityFindingsAutomationDueDateRule',
   request: {
     params: z.object({
@@ -298053,7 +300614,8 @@ export const putApiV2SecurityFindingsAutomationDueDateRulesRuleIdRoute = createR
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the due date rule.',
+            description:
+              'The ID of the due date rule, as returned by `ListSecurityFindingsAutomationDueDateRules` or `CreateSecurityFindingsAutomationDueDateRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -298162,7 +300724,8 @@ export const deleteApiV2SecurityFindingsAutomationDueDateRulesRuleIdRoute = crea
   path: '/api/v2/security/findings/automation/due_date_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Delete a due date rule',
-  description: 'Delete a due date rule by ID.',
+  description:
+    "Delete a due date rule by ID.\nDeleting the rule removes the due dates it set on findings, unless another due date rule\nmatches them. Existing findings can take up to two hours to update. You can't restore a deleted rule. To stop a rule temporarily,\nupdate it with `enabled: false` instead.",
   operationId: 'DeleteSecurityFindingsAutomationDueDateRule',
   request: {
     params: z.object({
@@ -298170,7 +300733,8 @@ export const deleteApiV2SecurityFindingsAutomationDueDateRulesRuleIdRoute = crea
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the due date rule.',
+            description:
+              'The ID of the due date rule, as returned by `ListSecurityFindingsAutomationDueDateRules` or `CreateSecurityFindingsAutomationDueDateRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -298198,7 +300762,8 @@ export const getApiV2SecurityFindingsAutomationInboxRulesRoute = createRoute({
   path: '/api/v2/security/findings/automation/inbox_rules',
   tags: ['Security Monitoring'],
   summary: 'Get all inbox rules',
-  description: 'Get all inbox rules for the current organization.',
+  description:
+    "Get all inbox rules for the current organization.\nAn inbox rule adds the findings that match its `rule` to the Security Inbox. This list\ndoesn't include the default inbox rules that Datadog manages. To get those, use\n`ListSecurityFindingsAutomationDefaultInboxRules`.\nThe response lists rules in evaluation order: Datadog checks each finding against the inbox\nrules in this order and applies the first one that matches. Datadog checks the default inbox rules\nbefore these rules. To change the order, use `ReorderSecurityFindingsAutomationInboxRules`.",
   operationId: 'ListSecurityFindingsAutomationInboxRules',
   request: {
     query: z.object({
@@ -298214,7 +300779,7 @@ export const getApiV2SecurityFindingsAutomationInboxRulesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'The number of rules per page. Maximum is 1000.',
+            description: 'The number of rules per page. Maximum is 1,000.',
             in: 'query',
             name: 'page[size]',
             required: false,
@@ -298242,7 +300807,7 @@ export const getApiV2SecurityFindingsAutomationInboxRulesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'The page number to return.',
+            description: 'The page number to return, starting at 0.',
             in: 'query',
             name: 'page[number]',
             required: false,
@@ -298309,7 +300874,8 @@ export const postApiV2SecurityFindingsAutomationInboxRulesRoute = createRoute({
   path: '/api/v2/security/findings/automation/inbox_rules',
   tags: ['Security Monitoring'],
   summary: 'Create an inbox rule',
-  description: 'Create an inbox rule for the current organization.',
+  description:
+    "Create an inbox rule for the current organization.\nThe rule adds every finding that matches `rule.finding_types` and `rule.query` to the\nSecurity Inbox. It applies immediately to new findings; existing findings can\ntake up to two hours to update. Use inbox rules to surface findings that the Datadog default inbox rules\n(`ListSecurityFindingsAutomationDefaultInboxRules`) don't cover.\nDatadog adds the new rule to the end of the evaluation order. To move it, use\n`ReorderSecurityFindingsAutomationInboxRules`. An organization can have at most 1,000 inbox rules;\ncreating more fails with a `422` error.",
   operationId: 'CreateSecurityFindingsAutomationInboxRule',
   request: {
     body: {
@@ -298392,7 +300958,8 @@ export const postApiV2SecurityFindingsAutomationInboxRulesReorderRoute = createR
   path: '/api/v2/security/findings/automation/inbox_rules/reorder',
   tags: ['Security Monitoring'],
   summary: 'Reorder inbox rules',
-  description: 'Reorder the list of inbox rules for the current organization.',
+  description:
+    "Set the order in which inbox rules are evaluated for the current organization.\nDatadog checks each finding against the inbox rules in this order and applies only the first rule that matches.\nDatadog checks the default inbox rules (`ListSecurityFindingsAutomationDefaultInboxRules`) before these rules.\nThe first item in `data` is evaluated first.\n`data` must list every inbox rule exactly once, using the IDs that\n`ListSecurityFindingsAutomationInboxRules` returns. If a rule is missing, unknown, or listed twice, the\nrequest fails with a `422` error and the order doesn't change. Datadog adds rules created later\nto the end of the evaluation order.",
   operationId: 'ReorderSecurityFindingsAutomationInboxRules',
   request: {
     body: {
@@ -298460,7 +301027,8 @@ export const getApiV2SecurityFindingsAutomationInboxRulesRuleIdRoute = createRou
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the inbox rule.',
+            description:
+              'The ID of the inbox rule, as returned by `ListSecurityFindingsAutomationInboxRules` or `CreateSecurityFindingsAutomationInboxRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -298523,7 +301091,8 @@ export const putApiV2SecurityFindingsAutomationInboxRulesRuleIdRoute = createRou
   path: '/api/v2/security/findings/automation/inbox_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Update an inbox rule',
-  description: 'Update an inbox rule by ID.',
+  description:
+    'Update an inbox rule by ID.\nThis request replaces the whole rule. Send every attribute you want to keep, because the API clears\noptional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and\nits position in the evaluation order.',
   operationId: 'UpdateSecurityFindingsAutomationInboxRule',
   request: {
     params: z.object({
@@ -298531,7 +301100,8 @@ export const putApiV2SecurityFindingsAutomationInboxRulesRuleIdRoute = createRou
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the inbox rule.',
+            description:
+              'The ID of the inbox rule, as returned by `ListSecurityFindingsAutomationInboxRules` or `CreateSecurityFindingsAutomationInboxRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -298626,7 +301196,8 @@ export const deleteApiV2SecurityFindingsAutomationInboxRulesRuleIdRoute = create
   path: '/api/v2/security/findings/automation/inbox_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Delete an inbox rule',
-  description: 'Delete an inbox rule by ID.',
+  description:
+    "Delete an inbox rule by ID.\nDatadog removes findings that the rule added from the Security Inbox, unless another inbox rule\nmatches them. Existing findings can take up to two hours to update.\nYou can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`\ninstead.",
   operationId: 'DeleteSecurityFindingsAutomationInboxRule',
   request: {
     params: z.object({
@@ -298634,7 +301205,8 @@ export const deleteApiV2SecurityFindingsAutomationInboxRulesRuleIdRoute = create
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the inbox rule.',
+            description:
+              'The ID of the inbox rule, as returned by `ListSecurityFindingsAutomationInboxRules` or `CreateSecurityFindingsAutomationInboxRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -298662,7 +301234,8 @@ export const getApiV2SecurityFindingsAutomationMuteRulesRoute = createRoute({
   path: '/api/v2/security/findings/automation/mute_rules',
   tags: ['Security Monitoring'],
   summary: 'Get all mute rules',
-  description: 'Get all mute rules for the current organization.',
+  description:
+    'Get all mute rules for the current organization.\nA mute rule automatically mutes new and existing findings that match its `rule` (finding types and query),\nusing the reason in its `action`. To mute or unmute specific findings by ID as a one-time action,\nuse `MuteSecurityFindings` instead.\nThe response lists rules in evaluation order: Datadog checks each finding against the mute\nrules in this order and applies the first one that matches. To change the order, use\n`ReorderSecurityFindingsAutomationMuteRules`.',
   operationId: 'ListSecurityFindingsAutomationMuteRules',
   request: {
     query: z.object({
@@ -298678,7 +301251,7 @@ export const getApiV2SecurityFindingsAutomationMuteRulesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'The number of rules per page. Maximum is 1000.',
+            description: 'The number of rules per page. Maximum is 1,000.',
             in: 'query',
             name: 'page[size]',
             required: false,
@@ -298706,7 +301279,7 @@ export const getApiV2SecurityFindingsAutomationMuteRulesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'The page number to return.',
+            description: 'The page number to return, starting at 0.',
             in: 'query',
             name: 'page[number]',
             required: false,
@@ -298780,7 +301353,8 @@ export const postApiV2SecurityFindingsAutomationMuteRulesRoute = createRoute({
   path: '/api/v2/security/findings/automation/mute_rules',
   tags: ['Security Monitoring'],
   summary: 'Create a mute rule',
-  description: 'Create a mute rule for the current organization.',
+  description:
+    "Create a mute rule for the current organization.\nThe rule mutes every finding that matches `rule.finding_types` and `rule.query`, with the\nreason in `action.reason`, until `action.expire_at` if set. It applies immediately to\nnew findings; existing findings can take up to two hours to update. Use a rule to keep\nmuting a class of findings, including ones detected later. To mute or unmute specific\nfindings by ID as a one-time action, use `MuteSecurityFindings` instead. Mute rules don't change\nmanually muted findings.\nDatadog adds the new rule to the end of the evaluation order. To move it, use\n`ReorderSecurityFindingsAutomationMuteRules`. An organization can have at most 1,000 mute rules;\ncreating more fails with a `422` error.",
   operationId: 'CreateSecurityFindingsAutomationMuteRule',
   request: {
     body: {
@@ -298877,7 +301451,8 @@ export const postApiV2SecurityFindingsAutomationMuteRulesReorderRoute = createRo
   path: '/api/v2/security/findings/automation/mute_rules/reorder',
   tags: ['Security Monitoring'],
   summary: 'Reorder mute rules',
-  description: 'Reorder the list of mute rules for the current organization.',
+  description:
+    "Set the order in which mute rules are evaluated for the current organization.\nDatadog checks each finding against the mute rules in this order and applies only the first rule that matches.\nThe first item in `data` is evaluated first.\n`data` must list every mute rule exactly once, using the IDs that\n`ListSecurityFindingsAutomationMuteRules` returns. If a rule is missing, unknown, or listed twice, the\nrequest fails with a `422` error and the order doesn't change. Datadog adds rules created later\nto the end of the order.",
   operationId: 'ReorderSecurityFindingsAutomationMuteRules',
   request: {
     body: {
@@ -298945,7 +301520,8 @@ export const getApiV2SecurityFindingsAutomationMuteRulesRuleIdRoute = createRout
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the mute rule.',
+            description:
+              'The ID of the mute rule, as returned by `ListSecurityFindingsAutomationMuteRules` or `CreateSecurityFindingsAutomationMuteRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -299015,7 +301591,8 @@ export const putApiV2SecurityFindingsAutomationMuteRulesRuleIdRoute = createRout
   path: '/api/v2/security/findings/automation/mute_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Update a mute rule',
-  description: 'Update a mute rule by ID.',
+  description:
+    'Update a mute rule by ID.\nThis request replaces the whole rule. Send every attribute you want to keep, because the API clears\noptional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and\nits position in the evaluation order.',
   operationId: 'UpdateSecurityFindingsAutomationMuteRule',
   request: {
     params: z.object({
@@ -299023,7 +301600,8 @@ export const putApiV2SecurityFindingsAutomationMuteRulesRuleIdRoute = createRout
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the mute rule.',
+            description:
+              'The ID of the mute rule, as returned by `ListSecurityFindingsAutomationMuteRules` or `CreateSecurityFindingsAutomationMuteRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -299118,7 +301696,8 @@ export const deleteApiV2SecurityFindingsAutomationMuteRulesRuleIdRoute = createR
   path: '/api/v2/security/findings/automation/mute_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Delete a mute rule',
-  description: 'Delete a mute rule by ID.',
+  description:
+    "Delete a mute rule by ID.\nDatadog unmutes findings that the rule muted, unless another mute rule matches them. Manually\nmuted findings stay muted. Existing findings can take up to two hours to update.\nYou can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`\ninstead. Disabling a rule has the same effect on findings as deleting it.",
   operationId: 'DeleteSecurityFindingsAutomationMuteRule',
   request: {
     params: z.object({
@@ -299126,7 +301705,8 @@ export const deleteApiV2SecurityFindingsAutomationMuteRulesRuleIdRoute = createR
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the mute rule.',
+            description:
+              'The ID of the mute rule, as returned by `ListSecurityFindingsAutomationMuteRules` or `CreateSecurityFindingsAutomationMuteRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -299154,7 +301734,8 @@ export const getApiV2SecurityFindingsAutomationSeverityModifierRulesRoute = crea
   path: '/api/v2/security/findings/automation/severity_modifier_rules',
   tags: ['Security Monitoring'],
   summary: 'Get all severity modifier rules',
-  description: 'Get all severity modifier rules for the current organization.',
+  description:
+    "Get all severity modifier rules for the current organization.\nA severity modifier rule changes the severity of the findings that match its `rule`: it either\nsets a fixed severity or shifts it up or down by one rank. Severity modifier rules run before\nmute, due date, inbox, and ticket creation rules, so those rules see the modified severity.\nTo override the severity of specific findings by ID, use `UpdateFindingsSeverity` instead.\nThe response lists rules in evaluation order: Datadog checks each finding against the severity modifier\nrules in this order and applies the first one that would change the finding's severity. To change the order, use\n`ReorderSecurityFindingsAutomationSeverityModifierRules`.",
   operationId: 'ListSecurityFindingsAutomationSeverityModifierRules',
   request: {
     query: z.object({
@@ -299170,7 +301751,7 @@ export const getApiV2SecurityFindingsAutomationSeverityModifierRulesRoute = crea
         .exactOptional()
         .openapi({
           param: {
-            description: 'The number of rules per page. Maximum is 1000.',
+            description: 'The number of rules per page. Maximum is 1,000.',
             in: 'query',
             name: 'page[size]',
             required: false,
@@ -299198,7 +301779,7 @@ export const getApiV2SecurityFindingsAutomationSeverityModifierRulesRoute = crea
         .exactOptional()
         .openapi({
           param: {
-            description: 'The page number to return.',
+            description: 'The page number to return, starting at 0.',
             in: 'query',
             name: 'page[number]',
             required: false,
@@ -299270,7 +301851,8 @@ export const postApiV2SecurityFindingsAutomationSeverityModifierRulesRoute = cre
   path: '/api/v2/security/findings/automation/severity_modifier_rules',
   tags: ['Security Monitoring'],
   summary: 'Create a severity modifier rule',
-  description: 'Create a severity modifier rule for the current organization.',
+  description:
+    "Create a severity modifier rule for the current organization.\nThe rule changes the severity of every finding that matches `rule.finding_types` and\n`rule.query`. It applies immediately to new findings; existing findings can\ntake up to two hours to update. Use a rule to continuously adjust the severity of a class of findings,\nsuch as all findings in a development environment. To override the severity of specific\nfindings by ID as a one-time action, use `UpdateFindingsSeverity` instead. `UpdateFindingsSeverity` can't\noverride or clear a severity set by a rule.\nDatadog adds the new rule to the end of the evaluation order. To move it, use\n`ReorderSecurityFindingsAutomationSeverityModifierRules`. An organization can have at most 1,000 severity modifier rules;\ncreating more fails with a `422` error.",
   operationId: 'CreateSecurityFindingsAutomationSeverityModifierRule',
   request: {
     body: {
@@ -299361,7 +301943,8 @@ export const postApiV2SecurityFindingsAutomationSeverityModifierRulesReorderRout
   path: '/api/v2/security/findings/automation/severity_modifier_rules/reorder',
   tags: ['Security Monitoring'],
   summary: 'Reorder severity modifier rules',
-  description: 'Reorder the list of severity modifier rules for the current organization.',
+  description:
+    "Set the order in which severity modifier rules are evaluated for the current organization.\nDatadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the finding's severity.\nThe first item in `data` is evaluated first.\n`data` must list every severity modifier rule exactly once, using the IDs that\n`ListSecurityFindingsAutomationSeverityModifierRules` returns. If a rule is missing, unknown, or listed twice, the\nrequest fails with a `422` error and the order doesn't change. Datadog adds rules created later\nto the end of the order.",
   operationId: 'ReorderSecurityFindingsAutomationSeverityModifierRules',
   request: {
     body: {
@@ -299429,7 +302012,8 @@ export const getApiV2SecurityFindingsAutomationSeverityModifierRulesRuleIdRoute 
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the severity modifier rule.',
+            description:
+              'The ID of the severity modifier rule, as returned by `ListSecurityFindingsAutomationSeverityModifierRules` or `CreateSecurityFindingsAutomationSeverityModifierRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -299500,7 +302084,8 @@ export const putApiV2SecurityFindingsAutomationSeverityModifierRulesRuleIdRoute 
   path: '/api/v2/security/findings/automation/severity_modifier_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Update a severity modifier rule',
-  description: 'Update a severity modifier rule by ID.',
+  description:
+    'Update a severity modifier rule by ID.\nThis request replaces the whole rule. Send every attribute you want to keep, because the API clears\noptional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and\nits position in the evaluation order.',
   operationId: 'UpdateSecurityFindingsAutomationSeverityModifierRule',
   request: {
     params: z.object({
@@ -299508,7 +302093,8 @@ export const putApiV2SecurityFindingsAutomationSeverityModifierRulesRuleIdRoute 
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the severity modifier rule.',
+            description:
+              'The ID of the severity modifier rule, as returned by `ListSecurityFindingsAutomationSeverityModifierRules` or `CreateSecurityFindingsAutomationSeverityModifierRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -299603,7 +302189,8 @@ export const deleteApiV2SecurityFindingsAutomationSeverityModifierRulesRuleIdRou
   path: '/api/v2/security/findings/automation/severity_modifier_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Delete a severity modifier rule',
-  description: 'Delete a severity modifier rule by ID.',
+  description:
+    "Delete a severity modifier rule by ID.\nUnresolved findings whose severity the rule changed go back to their Datadog severity, unless\nanother severity modifier rule matches them. Resolved findings keep the severity they had.\nExisting findings can take up to two hours to update.\nYou can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`\ninstead.",
   operationId: 'DeleteSecurityFindingsAutomationSeverityModifierRule',
   request: {
     params: z.object({
@@ -299611,7 +302198,8 @@ export const deleteApiV2SecurityFindingsAutomationSeverityModifierRulesRuleIdRou
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the severity modifier rule.',
+            description:
+              'The ID of the severity modifier rule, as returned by `ListSecurityFindingsAutomationSeverityModifierRules` or `CreateSecurityFindingsAutomationSeverityModifierRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -299643,7 +302231,8 @@ export const getApiV2SecurityFindingsAutomationTicketCreationRulesRoute = create
   path: '/api/v2/security/findings/automation/ticket_creation_rules',
   tags: ['Security Monitoring'],
   summary: 'Get all ticket creation rules',
-  description: 'Get all ticket creation rules for the current organization.',
+  description:
+    'Get all ticket creation rules for the current organization.\nA ticket creation rule automatically creates tickets for new findings that match its `rule`,\nin Jira, Linear, or Datadog Work Management (`action.target`; formerly Case Management), up to\n`action.max_tickets_per_day`.\nEach returned rule includes its scope (`rule`), its target project, assignee, and ticket\nfields (`action`), and `action.auto_disabled_reason` when Datadog disabled the rule after a\nticketing integration error.\nThe response lists rules in evaluation order: Datadog checks each finding against the ticket creation\nrules in this order and applies the first one that matches. To change the order, use\n`ReorderSecurityFindingsAutomationTicketCreationRules`.',
   operationId: 'ListSecurityFindingsAutomationTicketCreationRules',
   request: {
     query: z.object({
@@ -299659,7 +302248,7 @@ export const getApiV2SecurityFindingsAutomationTicketCreationRulesRoute = create
         .exactOptional()
         .openapi({
           param: {
-            description: 'The number of rules per page. Maximum is 1000.',
+            description: 'The number of rules per page. Maximum is 1,000.',
             in: 'query',
             name: 'page[size]',
             required: false,
@@ -299687,7 +302276,7 @@ export const getApiV2SecurityFindingsAutomationTicketCreationRulesRoute = create
         .exactOptional()
         .openapi({
           param: {
-            description: 'The page number to return.',
+            description: 'The page number to return, starting at 0.',
             in: 'query',
             name: 'page[number]',
             required: false,
@@ -299758,7 +302347,8 @@ export const postApiV2SecurityFindingsAutomationTicketCreationRulesRoute = creat
   path: '/api/v2/security/findings/automation/ticket_creation_rules',
   tags: ['Security Monitoring'],
   summary: 'Create a ticket creation rule',
-  description: 'Create a ticket creation rule for the current organization.',
+  description:
+    "Create a ticket creation rule for the current organization.\nThe rule automatically creates tickets for new findings that match `rule.finding_types` and\n`rule.query`, in the project set by `action.target` and `action.project_id`. It doesn't\ncreate tickets for findings that existed before the rule. Use a rule to create tickets for findings\ncontinuously as Datadog detects them. To create tickets for specific existing findings, use\n`CreateJiraIssues` or `CreateCases` instead.\nDatadog adds the new rule to the end of the evaluation order. To move it, use\n`ReorderSecurityFindingsAutomationTicketCreationRules`. An organization can have at most 1,000 ticket creation rules;\ncreating more fails with a `422` error.",
   operationId: 'CreateSecurityFindingsAutomationTicketCreationRule',
   request: {
     body: {
@@ -299849,7 +302439,8 @@ export const postApiV2SecurityFindingsAutomationTicketCreationRulesReorderRoute 
   path: '/api/v2/security/findings/automation/ticket_creation_rules/reorder',
   tags: ['Security Monitoring'],
   summary: 'Reorder ticket creation rules',
-  description: 'Reorder the list of ticket creation rules for the current organization.',
+  description:
+    "Set the order in which ticket creation rules are evaluated for the current organization.\nDatadog checks each finding against the ticket creation rules in this order and applies only the first rule that matches.\nThe first item in `data` is evaluated first.\n`data` must list every ticket creation rule exactly once, using the IDs that\n`ListSecurityFindingsAutomationTicketCreationRules` returns. If a rule is missing, unknown, or listed twice, the\nrequest fails with a `422` error and the order doesn't change. Datadog adds rules created later\nto the end of the order.",
   operationId: 'ReorderSecurityFindingsAutomationTicketCreationRules',
   request: {
     body: {
@@ -299917,7 +302508,8 @@ export const getApiV2SecurityFindingsAutomationTicketCreationRulesRuleIdRoute = 
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the ticket creation rule.',
+            description:
+              'The ID of the ticket creation rule, as returned by `ListSecurityFindingsAutomationTicketCreationRules` or `CreateSecurityFindingsAutomationTicketCreationRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -299984,7 +302576,8 @@ export const putApiV2SecurityFindingsAutomationTicketCreationRulesRuleIdRoute = 
   path: '/api/v2/security/findings/automation/ticket_creation_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Update a ticket creation rule',
-  description: 'Update a ticket creation rule by ID.',
+  description:
+    'Update a ticket creation rule by ID.\nThis request replaces the whole rule. Send every attribute you want to keep, because the API clears\noptional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and\nits position in the evaluation order.\nTo re-enable a rule that Datadog disabled after a ticketing integration error, update it.\nUpdating a rule clears `action.auto_disabled_reason`.',
   operationId: 'UpdateSecurityFindingsAutomationTicketCreationRule',
   request: {
     params: z.object({
@@ -299992,7 +302585,8 @@ export const putApiV2SecurityFindingsAutomationTicketCreationRulesRuleIdRoute = 
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the ticket creation rule.',
+            description:
+              'The ID of the ticket creation rule, as returned by `ListSecurityFindingsAutomationTicketCreationRules` or `CreateSecurityFindingsAutomationTicketCreationRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -300095,7 +302689,8 @@ export const deleteApiV2SecurityFindingsAutomationTicketCreationRulesRuleIdRoute
   path: '/api/v2/security/findings/automation/ticket_creation_rules/{rule_id}',
   tags: ['Security Monitoring'],
   summary: 'Delete a ticket creation rule',
-  description: 'Delete a ticket creation rule by ID.',
+  description:
+    "Delete a ticket creation rule by ID.\nTickets that the rule already created stay attached to their findings and aren't deleted.\nYou can't restore a deleted rule. To stop a rule temporarily, update it with\n`enabled: false` instead.",
   operationId: 'DeleteSecurityFindingsAutomationTicketCreationRule',
   request: {
     params: z.object({
@@ -300103,7 +302698,8 @@ export const deleteApiV2SecurityFindingsAutomationTicketCreationRulesRuleIdRoute
         .uuid()
         .openapi({
           param: {
-            description: 'The ID of the ticket creation rule.',
+            description:
+              'The ID of the ticket creation rule, as returned by `ListSecurityFindingsAutomationTicketCreationRules` or `CreateSecurityFindingsAutomationTicketCreationRule`.',
             in: 'path',
             name: 'rule_id',
             required: true,
@@ -300132,7 +302728,7 @@ export const postApiV2SecurityFindingsCasesRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Create cases for security findings',
   description:
-    'Create cases for security findings.\nYou can create up to 50 cases per request and associate up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.',
+    'Create cases for security findings.\nTo add security findings to a case that already exists, use `AttachCase` instead.\nYou can create up to 50 cases per request and associate up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.',
   operationId: 'CreateCases',
   request: {
     body: {
@@ -300214,7 +302810,7 @@ export const deleteApiV2SecurityFindingsCasesRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Detach security findings from their case',
   description:
-    'Detach security findings from their case.\nThis operation dissociates security findings from their associated cases without deleting the cases themselves. You can detach security findings from multiple different cases in a single request, with a limit of 50 security findings per request. Security findings that are not currently attached to any case will be ignored.',
+    "Detach security findings from their case.\nThis operation dissociates security findings from their associated cases without deleting the cases themselves. List the security findings to detach in `data.relationships.findings`. The API detaches each one from its current case, so you don't need to pass a case ID. You can detach security findings from multiple different cases in a single request, with a limit of 50 security findings per request. Security findings that are not currently attached to any case will be ignored.",
   operationId: 'DetachCase',
   request: {
     body: {
@@ -300258,7 +302854,7 @@ export const patchApiV2SecurityFindingsCasesCaseIdRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Attach security findings to a case',
   description:
-    'Attach security findings to a case.\nYou can attach up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.',
+    'Attach security findings to a case.\nIdentify the existing Case Management case with the `case_id` path parameter, using the case `id` or `key` that `SearchCases` or `CreateCases` returns. To open a new case for security findings, use `CreateCases` instead.\nYou can attach up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.',
   operationId: 'AttachCase',
   request: {
     params: z.object({
@@ -300266,7 +302862,8 @@ export const patchApiV2SecurityFindingsCasesCaseIdRoute = createRoute({
         .string()
         .openapi({
           param: {
-            description: 'Unique identifier of the case to attach security findings to',
+            description:
+              'Unique identifier (UUID) or key (for example, `PROJ-123`) of the case to attach security findings to.',
             in: 'path',
             name: 'case_id',
             required: true,
@@ -300639,7 +303236,7 @@ export const patchApiV2SecurityFindingsMuteRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Mute or unmute security findings',
   description:
-    'Mute or unmute security findings.\nYou can mute or unmute up to 100 security findings per request. The request body must include `is_muted` and `reason` attributes. The allowed reasons depend on whether the finding is being muted or unmuted:\n  - To mute a finding: `PENDING_FIX`, `FALSE_POSITIVE`, `OTHER`, `NO_FIX`, `DUPLICATE`, `RISK_ACCEPTED`.\n  - To unmute a finding: `NO_PENDING_FIX`, `HUMAN_ERROR`, `NO_LONGER_ACCEPTED_RISK`, `OTHER`.',
+    'Mute or unmute security findings.\nMute security findings that you want to ignore, such as false positives, accepted risks, or findings with a pending fix. Datadog issue explorers hide muted findings by default, and muted misconfigurations no longer count toward the posture score. Datadog automatically unmutes findings when their `expire_at` date passes. To unmute them earlier, set `is_muted` to `false`.\nYou can mute or unmute up to 100 security findings per request. The request body must include `is_muted` and `reason` attributes. The allowed reasons depend on whether the finding is being muted or unmuted:\n  - To mute a finding: `PENDING_FIX`, `FALSE_POSITIVE`, `OTHER`, `NO_FIX`, `DUPLICATE`, `RISK_ACCEPTED`.\n  - To unmute a finding: `NO_PENDING_FIX`, `HUMAN_ERROR`, `NO_LONGER_ACCEPTED_RISK`, `OTHER`.',
   operationId: 'MuteSecurityFindings',
   request: {
     body: {
@@ -300707,7 +303304,7 @@ export const postApiV2SecurityFindingsSearchRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Search security findings',
   description:
-    'Get a list of security findings that match a search query. [See the schema for security findings](https://docs.datadoghq.com/security/guide/findings-schema/).\n\n### Query Syntax\n\nThe API uses the logs query syntax. Findings attributes (living in the attributes.attributes. namespace) are prefixed by @ when queried. Tags are queried without a prefix.\n\nExample: `@severity:(critical OR high) @status:open team:platform`',
+    'Get a list of security findings that match a search query. [See the schema for security findings](https://docs.datadoghq.com/security/guide/findings-schema/).\n\nThis endpoint takes the query, sort, and pagination in a JSON request body. `ListSecurityFindings` (`GET /api/v2/security/findings`) accepts the same parameters as URL query parameters and returns the same results, so pick by how you want to send them. Use this endpoint to send the query without URL encoding, for example when it has many quotes, parentheses, or spaces. To get the next page, send `meta.page.after` as `data.attributes.page.cursor` in the request body. The `links.next` URL always points to `ListSecurityFindings`, with the query in the URL.\n\nUse this endpoint rather than `ListFindings` (`GET /api/v2/posture_management/findings`), which uses the legacy security findings data model and is planned for deprecation.\n\n### Query Syntax\n\nThe API uses the logs query syntax. Findings attributes (living in the attributes.attributes. namespace) are prefixed by @ when queried. Tags are queried without a prefix.\n\nExample: `@severity:(critical OR high) @status:open team:platform`',
   operationId: 'SearchSecurityFindings',
   request: {
     body: {
@@ -300932,7 +303529,7 @@ export const patchApiV2SecurityFindingsSeverityRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Override the severity of security findings',
   description:
-    'Set or clear the manual severity override of security findings.\n\nYou can update up to 100 security findings per request.\nUse the `set` action with a `value` to apply a manual severity override.\n`value` is required for `set` and must be omitted for `clear`.\nThe `info` value sets the lowest severity the finding type allows.\nUse the `clear` action to remove a manual severity override.\n`clear` does not remove a severity set by an automation rule.\nThe optional `description` is accepted with both actions and has a limit of 280 characters.\n\nAuto-closed findings are excluded.\nFindings whose severity was set by an automation rule are skipped and listed in the response `meta.warnings`.\nIf every finding is skipped this way, the request fails with a `400` error.\nFindings that cannot be found are skipped without a warning.\nThe request fails with a `404` error only if none of the findings can be found.',
+    'Set or clear the manual severity override of security findings.\n\nYou can update up to 100 security findings per request.\nUse the `set` action with a `value` to apply a manual severity override.\nThe allowed values are `critical`, `high`, `medium`, `low`, and `info`.\n`value` is required for `set` and must be omitted for `clear`.\nThe `info` value sets the lowest severity the finding type allows.\nUse the `clear` action to remove a manual severity override.\n`clear` does not remove a severity set by an automation rule.\nThe optional `description` is accepted with both actions and has a limit of 280 characters.\n\nAuto-closed findings are excluded.\nFindings whose severity was set by an automation rule are skipped and listed in the response `meta.warnings`.\nIf every finding is skipped this way, the request fails with a `400` error.\nFindings that cannot be found are skipped without a warning.\nThe request fails with a `404` error only if none of the findings can be found.',
   operationId: 'UpdateFindingsSeverity',
   request: {
     body: {
@@ -301658,7 +304255,7 @@ export const getApiV2SecurityRemediationGroupsRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Search remediation groups',
   description:
-    'Search the remediation groups of your organization. A remediation group gathers the open security findings\nthat one change fixes, such as updating a package in a repository or upgrading an image.\n\nEach group comes from a grouping definition, which sets the finding type it covers and the kind object the\ngroup returns:\n\n| Grouping definition    | Finding type                       | Kind object      |\n| ---------------------- | ---------------------------------- | ---------------- |\n| `sca.package_update`   | `library_vulnerability`            | `package_update` |\n| `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`   |\n\nGroups are computed from the attributes of security findings, described in the\n[security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of\neach kind object lists the findings its grouping definition reads and the attribute each field comes from.\n\nThe search includes all open findings, regardless of when they were first detected.\n\nThis endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or\n`appsec_vm_read` permission.',
+    'Search the remediation groups of your organization. A remediation group gathers the open security findings\nthat one change fixes, such as updating a package in a repository.\n\nEach group comes from a grouping definition, which sets the finding type it covers and the kind object the\ngroup returns:\n\n| Grouping definition  | Finding type            | Kind object      |\n| -------------------- | ----------------------- | ---------------- |\n| `sca.package_update` | `library_vulnerability` | `package_update` |\n\nGroups are computed from the attributes of security findings, described in the\n[security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of\neach kind object lists the findings its grouping definition reads and the attribute each field comes from.\n\nThe search includes all open findings, regardless of when they were first detected.\n\nThis endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or\n`appsec_vm_read` permission.',
   operationId: 'SearchRemediationGroups',
   request: {
     query: z.object({
@@ -301770,45 +304367,6 @@ export const getApiV2SecurityRemediationGroupsRoute = createRoute({
         'application/json': {
           schema: SearchRemediationGroupsResponseSchema,
           examples: {
-            cloud_vm_group_without_case: {
-              summary: 'A host and container vulnerability group with no case yet',
-              value: {
-                data: [
-                  {
-                    attributes: {
-                      findings: {
-                        by_severity: {
-                          critical: 1,
-                          high: 9,
-                          info: 0,
-                          low: 10,
-                          medium: 20,
-                          none: 0,
-                          unknown: 0,
-                        },
-                        total: 40,
-                      },
-                      grouping_definition_id: 'cloudvm.image_update',
-                      image_update: {
-                        action: 'alpine',
-                        advisory_count: 25,
-                        exploitable_cve_count: 2,
-                        file_count: 1,
-                        grouping_location: 'Dockerfile',
-                        location_is_filename: true,
-                        remediation_kind: 'image_update',
-                        target_version: '3.20.3',
-                      },
-                      title: 'Upgrade alpine to 3.20.3',
-                    },
-                    id: 'cloudvm.image_update:eyJhY3Rpb24iOiJhbHBpbmUiLCJncm91cGluZ19sb2NhdGlvbiI6IkRvY2tlcmZpbGUiLCJyZW1lZGlhdGlvbl9raW5kIjoiaW1hZ2VfdXBkYXRlIn0',
-                    relationships: { case: { data: null } },
-                    type: 'remediation_groups',
-                  },
-                ],
-                meta: { page: { number: 1, size: 50, total_filtered_count: 134 } },
-              },
-            },
             default: {
               summary: 'A library vulnerability group with a case, with include=case',
               value: {
@@ -301828,6 +304386,10 @@ export const getApiV2SecurityRemediationGroupsRoute = createRoute({
                         total: 12,
                       },
                       grouping_definition_id: 'sca.package_update',
+                      owners: {
+                        codeowners: { items: ['@acme/payments', '@acme/platform'], total: 2 },
+                        teams: { items: ['payments'], total: 1 },
+                      },
                       package_update: {
                         advisory_count: 3,
                         ecosystem: 'npm',
@@ -302664,7 +305226,8 @@ export const getApiV2SecuritySignalsNotificationRulesRoute = createRoute({
   path: '/api/v2/security/signals/notification_rules',
   tags: ['Security Monitoring'],
   summary: 'Get the list of signal-based notification rules',
-  description: 'Returns the list of notification rules for security signals.',
+  description:
+    "Returns the list of notification rules for security signals.\nA signal-based notification rule sends a notification to its `targets` when a security signal matches its\nselectors (rule types, severities, and query), so you don't have to set up notifications on each detection rule.\nUse the signal routes for rules whose `trigger_source` is `security_signals`. For rules on security findings,\nsuch as vulnerabilities and misconfigurations (`trigger_source` `security_findings`), use\n`GetVulnerabilityNotificationRules`.\nThis route only returns rules whose `trigger_source` is `security_signals`. The response isn't paginated: it\ncontains every such rule in the organization, and the route takes no paging parameters.",
   operationId: 'GetSignalNotificationRules',
   responses: {
     200: NotificationRulesListResponse,
@@ -302679,7 +305242,8 @@ export const postApiV2SecuritySignalsNotificationRulesRoute = createRoute({
   path: '/api/v2/security/signals/notification_rules',
   tags: ['Security Monitoring'],
   summary: 'Create a new signal-based notification rule',
-  description: 'Create a new notification rule for security signals and return the created rule.',
+  description:
+    "Create a new notification rule for security signals and return the created rule.\nSet `selectors.trigger_source` to `security_signals`. The signal routes only return rules with that trigger\nsource, so a rule with `security_findings` is read through `GetVulnerabilityNotificationRules` instead.\nTo notify on security findings, use `CreateVulnerabilityNotificationRule`.\n`selectors.rule_types` accepts the signal rule types `application_security`, `log_detection`,\n`workload_security`, and `signal_correlation`.\nGive at least one; finding rule types are rejected.\n`selectors.severities` accepts `critical`, `high`, `medium`, `low`, and `info`; `unknown` is rejected.\n`selectors.query` is at most 6,000 characters.\nEach entry in `targets` is a handle that starts with `@`, such as an email address\n(`@john.doe@email.com`) or an integration handle (`@slack-<VALUES>`); see `targets`.\n`time_aggregation` is only available for finding-based rules: omit it or set it to `0`.\nTrial organizations can't use email address targets: the request returns 400.\nRule names must be unique in the organization (case-insensitive); a duplicate name returns 409.\nAn organization can have at most 1,000 signal-based rules; past that, the request returns 429.",
   operationId: 'CreateSignalNotificationRule',
   request: {
     body: {
@@ -302761,7 +305325,8 @@ export const getApiV2SecuritySignalsNotificationRulesIdRoute = createRoute({
   path: '/api/v2/security/signals/notification_rules/{id}',
   tags: ['Security Monitoring'],
   summary: 'Get details of a signal-based notification rule',
-  description: 'Get the details of a notification rule for security signals.',
+  description:
+    "Get the details of a notification rule for security signals.\nGet the rule `id` from `GetSignalNotificationRules`.\nReturns 404 when the rule's `trigger_source` is `security_findings`; read that rule with\n`GetVulnerabilityNotificationRule` instead.",
   operationId: 'GetSignalNotificationRule',
   request: {
     params: z.object({
@@ -302769,7 +305334,8 @@ export const getApiV2SecuritySignalsNotificationRulesIdRoute = createRoute({
         .string()
         .openapi({
           param: {
-            description: 'ID of the notification rule.',
+            description:
+              'ID of the notification rule, as returned in `data[].id` by `GetSignalNotificationRules`.',
             in: 'path',
             name: 'id',
             required: true,
@@ -302826,7 +305392,8 @@ export const deleteApiV2SecuritySignalsNotificationRulesIdRoute = createRoute({
   path: '/api/v2/security/signals/notification_rules/{id}',
   tags: ['Security Monitoring'],
   summary: 'Delete a signal-based notification rule',
-  description: 'Delete a notification rule for security signals.',
+  description:
+    "Delete a notification rule for security signals.\nGet the rule `id` from `GetSignalNotificationRules`.\nThis route doesn't check the rule's `trigger_source`, so make sure the `id` belongs to a signal rule.\nTo stop notifications without deleting the rule, set `enabled` to `false` with\n`PatchSignalNotificationRule` instead.",
   operationId: 'DeleteSignalNotificationRule',
   request: {
     params: z.object({
@@ -302834,7 +305401,8 @@ export const deleteApiV2SecuritySignalsNotificationRulesIdRoute = createRoute({
         .string()
         .openapi({
           param: {
-            description: 'ID of the notification rule.',
+            description:
+              'ID of the notification rule, as returned in `data[].id` by `GetSignalNotificationRules`.',
             in: 'path',
             name: 'id',
             required: true,
@@ -302858,7 +305426,7 @@ export const patchApiV2SecuritySignalsNotificationRulesIdRoute = createRoute({
   tags: ['Security Monitoring'],
   summary: 'Patch a signal-based notification rule',
   description:
-    'Partially update the notification rule. All fields are optional; if a field is not provided, it is not updated.',
+    "Partially update the notification rule. All fields except `version` are optional; if a field is not provided,\nit is not updated. Give at least one field to change.\nGet the rule `id` from `GetSignalNotificationRules`, then read the rule with `GetSignalNotificationRule`\nand send its current `version`. The `version` is incremented each time the rule is modified.\nA `version` that isn't the current one returns 409: fetch the rule again and retry.\nA missing or `0` `version` is rejected.\nIf you send `selectors`, it must include `trigger_source`, and every entry in `selectors.rule_types` must\nmatch that trigger source (give at least one). For `security_findings`, the rule types are\n`application_code_vulnerability`, `application_library_vulnerability`, `attack_path`,\n`container_image_vulnerability`, `identity_risk`, `misconfiguration`, `api_security`, `host_vulnerability`,\n`iac_misconfiguration`, `sast_vulnerability`, `secret_vulnerability`, `workload_activity`, `sensitive_data`,\nand `serverless_function_code_vulnerability`.\nFor `security_signals`, they are `application_security`, `log_detection`, `workload_security`, and\n`signal_correlation`.\nChanging `trigger_source` moves the rule to the other family's routes, and the change counts toward that\nfamily's limit of 1,000 rules.\n`selectors.severities` accepts `critical`, `high`, `medium`, `low`, and `info`; `unknown` is rejected.\n`selectors.query` is at most 6,000 characters. Finding-based rules can't filter on attributes in the\n`@workflow` or `@_dd` namespaces, on `@status`, or on `@compliance.evaluation`.\nEach entry in `targets` is a handle that starts with `@`, such as an email address\n(`@john.doe@email.com`) or an integration handle (`@slack-<VALUES>`); see `targets`.\nTrial organizations can't use email address targets: the request returns 400.",
   operationId: 'PatchSignalNotificationRule',
   request: {
     params: z.object({
@@ -302866,7 +305434,8 @@ export const patchApiV2SecuritySignalsNotificationRulesIdRoute = createRoute({
         .string()
         .openapi({
           param: {
-            description: 'ID of the notification rule.',
+            description:
+              'ID of the notification rule, as returned in `data[].id` by `GetSignalNotificationRules`.',
             in: 'path',
             name: 'id',
             required: true,
@@ -303751,7 +306320,8 @@ export const getApiV2SecurityVulnerabilitiesNotificationRulesRoute = createRoute
   path: '/api/v2/security/vulnerabilities/notification_rules',
   tags: ['Security Monitoring'],
   summary: 'Get the list of vulnerability notification rules',
-  description: 'Returns the list of notification rules for security vulnerabilities.',
+  description:
+    "Returns the list of notification rules for security findings.\nA finding-based notification rule sends a notification to its `targets` when a security finding, such as a\nvulnerability or a misconfiguration, matches its selectors (rule types, severities, and query). It can group\nnotifications over a `time_aggregation` window.\nUse the finding routes (under `/api/v2/security/vulnerabilities/`) for rules whose `trigger_source` is\n`security_findings`. For rules on security\nsignals (`trigger_source` `security_signals`), use `GetSignalNotificationRules`.\nThis route only returns rules whose `trigger_source` is `security_findings`. The response isn't paginated: it\ncontains every such rule in the organization, and the route takes no paging parameters.",
   operationId: 'GetVulnerabilityNotificationRules',
   responses: {
     200: NotificationRulesListResponse,
@@ -303767,7 +306337,7 @@ export const postApiV2SecurityVulnerabilitiesNotificationRulesRoute = createRout
   tags: ['Security Monitoring'],
   summary: 'Create a new vulnerability-based notification rule',
   description:
-    'Create a new notification rule for security vulnerabilities and return the created rule.',
+    "Create a new notification rule for security findings and return the created rule.\nSet `selectors.trigger_source` to `security_findings`. The finding routes only return rules with that\ntrigger source, so a rule with `security_signals` is read through `GetSignalNotificationRules` instead.\nTo notify on security signals, use `CreateSignalNotificationRule`.\n`selectors.rule_types` accepts the finding rule types `application_code_vulnerability`,\n`application_library_vulnerability`, `attack_path`, `container_image_vulnerability`, `identity_risk`,\n`misconfiguration`, `api_security`, `host_vulnerability`, `iac_misconfiguration`, `sast_vulnerability`,\n`secret_vulnerability`, `workload_activity`, `sensitive_data`, and `serverless_function_code_vulnerability`.\nGive at least one; signal rule types are rejected.\n`selectors.severities` accepts `critical`, `high`, `medium`, `low`, and `info`; `unknown` is rejected.\n`selectors.query` is at most 6,000 characters, and can't filter on attributes in the `@workflow` or `@_dd`\nnamespaces, on `@status`, or on `@compliance.evaluation`.\nEach entry in `targets` is a handle that starts with `@`, such as an email address\n(`@john.doe@email.com`) or an integration handle (`@slack-<VALUES>`); see `targets`.\n`time_aggregation` is a rolling window in seconds, from `1800` (30 minutes) to `2592000` (30 days); omit it\nor set it to `0` for no aggregation.\nTrial organizations can't use email address targets: the request returns 400.\nRule names must be unique in the organization (case-insensitive); a duplicate name returns 409.\nAn organization can have at most 1,000 finding-based rules; past that, the request returns 429.",
   operationId: 'CreateVulnerabilityNotificationRule',
   request: {
     body: {
@@ -303850,7 +306420,8 @@ export const getApiV2SecurityVulnerabilitiesNotificationRulesIdRoute = createRou
   path: '/api/v2/security/vulnerabilities/notification_rules/{id}',
   tags: ['Security Monitoring'],
   summary: 'Get details of a vulnerability notification rule',
-  description: 'Get the details of a notification rule for security vulnerabilities.',
+  description:
+    "Get the details of a notification rule for security findings.\nGet the rule `id` from `GetVulnerabilityNotificationRules`.\nReturns 404 when the rule's `trigger_source` is `security_signals`; read that rule with\n`GetSignalNotificationRule` instead.",
   operationId: 'GetVulnerabilityNotificationRule',
   request: {
     params: z.object({
@@ -303858,7 +306429,8 @@ export const getApiV2SecurityVulnerabilitiesNotificationRulesIdRoute = createRou
         .string()
         .openapi({
           param: {
-            description: 'ID of the notification rule.',
+            description:
+              'ID of the notification rule, as returned in `data[].id` by `GetVulnerabilityNotificationRules`.',
             in: 'path',
             name: 'id',
             required: true,
@@ -303916,7 +306488,8 @@ export const deleteApiV2SecurityVulnerabilitiesNotificationRulesIdRoute = create
   path: '/api/v2/security/vulnerabilities/notification_rules/{id}',
   tags: ['Security Monitoring'],
   summary: 'Delete a vulnerability-based notification rule',
-  description: 'Delete a notification rule for security vulnerabilities.',
+  description:
+    "Delete a notification rule for security findings.\nGet the rule `id` from `GetVulnerabilityNotificationRules`.\nThis route doesn't check the rule's `trigger_source`, so make sure the `id` belongs to a finding rule.\nTo stop notifications without deleting the rule, set `enabled` to `false` with\n`PatchVulnerabilityNotificationRule` instead.",
   operationId: 'DeleteVulnerabilityNotificationRule',
   request: {
     params: z.object({
@@ -303924,7 +306497,8 @@ export const deleteApiV2SecurityVulnerabilitiesNotificationRulesIdRoute = create
         .string()
         .openapi({
           param: {
-            description: 'ID of the notification rule.',
+            description:
+              'ID of the notification rule, as returned in `data[].id` by `GetVulnerabilityNotificationRules`.',
             in: 'path',
             name: 'id',
             required: true,
@@ -303948,7 +306522,7 @@ export const patchApiV2SecurityVulnerabilitiesNotificationRulesIdRoute = createR
   tags: ['Security Monitoring'],
   summary: 'Patch a vulnerability-based notification rule',
   description:
-    'Partially update the notification rule. All fields are optional; if a field is not provided, it is not updated.',
+    "Partially update the notification rule. All fields except `version` are optional; if a field is not provided,\nit is not updated. Give at least one field to change.\nGet the rule `id` from `GetVulnerabilityNotificationRules`, then read the rule with\n`GetVulnerabilityNotificationRule` and send its current `version`. The `version` is incremented each time\nthe rule is modified. A `version` that isn't the current one returns 409: fetch the rule again and retry.\nA missing or `0` `version` is rejected.\nIf you send `selectors`, it must include `trigger_source`, and every entry in `selectors.rule_types` must\nmatch that trigger source (give at least one). For `security_findings`, the rule types are\n`application_code_vulnerability`, `application_library_vulnerability`, `attack_path`,\n`container_image_vulnerability`, `identity_risk`, `misconfiguration`, `api_security`, `host_vulnerability`,\n`iac_misconfiguration`, `sast_vulnerability`, `secret_vulnerability`, `workload_activity`, `sensitive_data`,\nand `serverless_function_code_vulnerability`.\nFor `security_signals`, they are `application_security`, `log_detection`, `workload_security`, and\n`signal_correlation`.\nChanging `trigger_source` moves the rule to the other family's routes, and the change counts toward that\nfamily's limit of 1,000 rules.\n`selectors.severities` accepts `critical`, `high`, `medium`, `low`, and `info`; `unknown` is rejected.\n`selectors.query` is at most 6,000 characters. Finding-based rules can't filter on attributes in the\n`@workflow` or `@_dd` namespaces, on `@status`, or on `@compliance.evaluation`.\nEach entry in `targets` is a handle that starts with `@`, such as an email address\n(`@john.doe@email.com`) or an integration handle (`@slack-<VALUES>`); see `targets`.\nTrial organizations can't use email address targets: the request returns 400.",
   operationId: 'PatchVulnerabilityNotificationRule',
   request: {
     params: z.object({
@@ -303956,7 +306530,8 @@ export const patchApiV2SecurityVulnerabilitiesNotificationRulesIdRoute = createR
         .string()
         .openapi({
           param: {
-            description: 'ID of the notification rule.',
+            description:
+              'ID of the notification rule, as returned in `data[].id` by `GetVulnerabilityNotificationRules`.',
             in: 'path',
             name: 'id',
             required: true,
@@ -305017,7 +307592,7 @@ export const getApiV2SecurityMonitoringCloudWorkloadSecurityAgentRulesRoute = cr
   tags: ['CSM Threats'],
   summary: 'Get all Workload Protection agent rules (US1-FED)',
   description:
-    'Get the list of agent rules.\n\n**Note**: This endpoint should only be used for the Government (US1-FED) site.',
+    '**Note**: This endpoint is deprecated. Use [Get all Workload Protection agent rules](https://docs.datadoghq.com/api/latest/csm-threats/#get-all-workload-protection-agent-rules)\ninstead, on all sites including US1-FED.\n\nGet the list of agent rules.',
   operationId: 'ListCloudWorkloadSecurityAgentRules',
   responses: {
     200: {
@@ -305052,6 +307627,7 @@ export const getApiV2SecurityMonitoringCloudWorkloadSecurityAgentRulesRoute = cr
     },
     429: TooManyRequestsResponseResponse,
   },
+  deprecated: true,
 })
 
 export const getApiV2SecurityMonitoringCloudWorkloadSecurityAgentRulesAgentRuleIdRoute =
@@ -305061,7 +307637,7 @@ export const getApiV2SecurityMonitoringCloudWorkloadSecurityAgentRulesAgentRuleI
     tags: ['CSM Threats'],
     summary: 'Get a Workload Protection agent rule (US1-FED)',
     description:
-      'Get the details of a specific agent rule.\n\n**Note**: This endpoint should only be used for the Government (US1-FED) site.',
+      '**Note**: This endpoint is deprecated. Use [Get a Workload Protection agent rule](https://docs.datadoghq.com/api/latest/csm-threats/#get-a-workload-protection-agent-rule)\ninstead, on all sites including US1-FED.\n\nGet the details of a specific agent rule.',
     operationId: 'GetCloudWorkloadSecurityAgentRule',
     request: { params: z.object({ agent_rule_id: CloudWorkloadSecurityAgentRuleIDParamsSchema }) },
     responses: {
@@ -305099,6 +307675,7 @@ export const getApiV2SecurityMonitoringCloudWorkloadSecurityAgentRulesAgentRuleI
       },
       429: TooManyRequestsResponseResponse,
     },
+    deprecated: true,
   })
 
 export const getApiV2SecurityMonitoringConfigurationCriticalAssetsRoute = createRoute({
@@ -305538,6 +308115,54 @@ export const postApiV2SecurityMonitoringConfigurationIntegrationConfigRoute = cr
   security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['manage_integrations'] }],
 })
 
+export const getApiV2SecurityMonitoringConfigurationIntegrationConfigAwsIdentityCenterAwsAccountsRoute =
+  createRoute({
+    method: 'get',
+    path: '/api/v2/security_monitoring/configuration/integration_config/aws_identity_center/aws_accounts',
+    tags: ['Security Monitoring'],
+    summary: 'Get AWS IAM Identity Center account prerequisites',
+    description:
+      'Get the integrated AWS accounts that the AWS IAM Identity Center entity context sync reads users from, and\nwhether users have been collected from them. Collected users are a prerequisite for creating or enabling the\nAWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management\naccounts and any accounts that users were collected from.',
+    operationId: 'GetAWSIdentityCenterAWSAccounts',
+    responses: {
+      200: {
+        description: 'OK',
+        content: {
+          'application/json': {
+            schema: SecurityMonitoringAWSIdentityCenterAWSAccountsResponseSchema,
+            examples: {
+              default: {
+                value: {
+                  data: {
+                    attributes: {
+                      aws_accounts: [
+                        {
+                          account_config_id: '11111111-2222-3333-4444-555555555555',
+                          account_id: '111122223333',
+                          account_name: 'management',
+                          collecting_users: false,
+                          resource_collection_enabled: true,
+                        },
+                      ],
+                      has_valid_prerequisite: false,
+                      reason:
+                        'AWS IAM Identity Center users collected from an AWS Organization management account are required',
+                    },
+                    id: '123456',
+                    type: 'aws_identity_center_aws_accounts',
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      403: NotAuthorizedResponseResponse,
+      429: TooManyRequestsResponseResponse,
+    },
+    security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['integrations_read'] }],
+  })
+
 export const getApiV2SecurityMonitoringConfigurationIntegrationConfigEntraIdAzureAppRegistrationsRoute =
   createRoute({
     method: 'get',
@@ -305941,7 +308566,7 @@ export const postApiV2SecurityMonitoringConfigurationNotificationRulesSendNotifi
     tags: ['Security Monitoring'],
     summary: 'Test a notification rule',
     description:
-      "Send a notification preview to test that a notification rule's targets are properly configured.",
+      "Send a notification preview to test that a notification rule's targets are properly configured.\nThe request body has the same shape as the body of `CreateSignalNotificationRule` and `CreateVulnerabilityNotificationRule`.\nThe preview sends test notifications to the targets but doesn't save a notification rule. To save the rule, use\n`CreateSignalNotificationRule` or `CreateVulnerabilityNotificationRule`.\n\nFields to set in `data.attributes`:\n- `selectors.trigger_source`: `security_signals` for a signal-based rule, or `security_findings` for a rule on security findings and vulnerabilities.\n- `selectors.rule_types`: with `security_signals`, any of `application_security`, `log_detection`, `workload_security`\n  and `signal_correlation`. With `security_findings`, any of\n  `application_code_vulnerability`, `application_library_vulnerability`, `attack_path`, `container_image_vulnerability`,\n  `identity_risk`, `misconfiguration`, `api_security`, `host_vulnerability`, `iac_misconfiguration`, `sast_vulnerability`,\n  `secret_vulnerability`, `workload_activity`, `sensitive_data` and `serverless_function_code_vulnerability`.\n  Set at least one rule type. An empty list, or a rule type that doesn't match `selectors.trigger_source`, is rejected with HTTP 400.\n  The preview runs once for each rule type in this list.\n- `selectors.severities`: any of `critical`, `high`, `medium`, `low` and `info`. The value `unknown` is rejected with HTTP 400.\n- `selectors.query`: one or several `key:value` pairs on tags and attributes, for example `env:prod`, up to 6,000 characters.\n- `targets`: a list of 1 to 20 notification handles, each starting with `@` and up to 500 characters. Use `@<EMAIL>` for an email address,\n  `@slack-<CHANNEL>` or `@slack-<ACCOUNT>-<CHANNEL>` for a Slack channel, `@pagerduty-<SERVICE_NAME>` for a PagerDuty service,\n  and `@webhook-<WEBHOOK_NAME>` for a webhook. Other integrations use `@<INTEGRATION_NAME>-<VALUES>`, such as `@teams-` or `@jira-`.\n  Handles that contain parentheses `()` are not supported. In HIPAA-compliant organizations, webhook targets are rejected with a 403.\n  With `security_findings`, `@case-`, `@incident-`, `@jira-` and `@linear-` targets are rejected with HTTP 400.\n- `time_aggregation`: with `security_signals`, leave it out or set it to `0`. With `security_findings`, leave it out, set it to `0`,\n  or set it between 1,800 and 2,592,000 seconds (30 minutes to 30 days). `@workflow-` targets are rejected when it's greater than `0`.\n\nThe integration behind each target (Slack, PagerDuty, and so on) must already be configured in Datadog.\nThe response has one result per rule type. `SUCCESS` means a matching event was found and the test notification was queued.\n`DEFAULT` means no matching event was found and a placeholder test notification was queued instead.\n`ERROR` means the test notification couldn't be built or queued. A queued notification can still fail to reach its target later,\nfor example when the target's integration isn't configured or a target team doesn't exist, and the response doesn't report it.",
     operationId: 'SendSecurityMonitoringNotificationPreview',
     request: {
       body: {
@@ -309830,6 +312455,330 @@ export const getApiV2SecurityMonitoringSecurityAgentInvestigationsInvestigationI
     security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['security_monitoring_signals_read'] }],
   })
 
+export const getApiV2SecurityMonitoringSecurityAgentOutreachPolicyRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/security_monitoring/security_agent/outreach_policy',
+  tags: ['Bits Security Analyst'],
+  summary: 'Get the user outreach policy',
+  description:
+    "Get the organization's user outreach policy for Bits Security Analyst: the outreach mode, the per-rule\nautomation state, the allowed email domains that user outreach can be sent to, and, for the caller, domains\nthat could be allowed next.",
+  operationId: 'GetSecurityAgentOutreachPolicy',
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: SecurityAgentOutreachPolicyResponseSchema,
+          examples: {
+            default: {
+              summary: "The organization's outreach policy",
+              value: {
+                data: {
+                  attributes: {
+                    allowed_domains: ['example.com'],
+                    mode: 'automated',
+                    rules: [
+                      { is_enabled: true, rule_id: 'abc-def-ghi' },
+                      { is_enabled: false, rule_id: 'jkl-mno-pqr' },
+                    ],
+                    suggested_domains: ['acme.com'],
+                  },
+                  id: '1234567',
+                  type: 'outreach_policy',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['security_monitoring_signals_read'] }],
+})
+
+export const putApiV2SecurityMonitoringSecurityAgentOutreachPolicyRoute = createRoute({
+  method: 'put',
+  path: '/api/v2/security_monitoring/security_agent/outreach_policy',
+  tags: ['Bits Security Analyst'],
+  summary: 'Update the outreach mode',
+  description:
+    "Set the organization's outreach mode: `off` (no user outreach), `manual` (outreach is only sent when an\nanalyst triggers it), or `automated` (rules with outreach enabled auto-send automated interviews to users\nwhose email domain is allowed).",
+  operationId: 'UpdateSecurityAgentOutreachMode',
+  request: {
+    body: {
+      description: 'The new outreach mode.',
+      content: {
+        'application/json': {
+          schema: SecurityAgentOutreachModeUpdateRequestSchema,
+          examples: {
+            default: {
+              value: { data: { attributes: { mode: 'automated' }, type: 'outreach_policy' } },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: SecurityAgentOutreachModeResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: { attributes: { mode: 'automated' }, id: '1234567', type: 'outreach_policy' },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['bits_security_analyst_config_write'] }],
+})
+
+export const postApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsRoute =
+  createRoute({
+    method: 'post',
+    path: '/api/v2/security_monitoring/security_agent/outreach_policy/allowed_domains',
+    tags: ['Bits Security Analyst'],
+    summary: 'Add an allowed outreach domain',
+    description:
+      'Add one allowed email domain. User outreach is only sent to users whose email domain is allowed. The\ndomain must be a fully qualified domain name, like `example.com`; it is lowercased before being stored.\nAn organization can allow at most 20 domains.',
+    operationId: 'AddSecurityAgentOutreachPolicyDomain',
+    request: {
+      body: {
+        description: 'The email domain to allow.',
+        content: {
+          'application/json': {
+            schema: SecurityAgentOutreachDomainAddRequestSchema,
+            examples: {
+              default: {
+                value: {
+                  data: { attributes: { domain: 'acme.com' }, type: 'outreach_policy_domain_add' },
+                },
+              },
+            },
+          },
+        },
+        required: true,
+      },
+    },
+    responses: {
+      200: {
+        description: 'OK',
+        content: {
+          'application/json': {
+            schema: SecurityAgentOutreachPolicyResponseSchema,
+            examples: {
+              default: {
+                summary: "The organization's outreach policy with the domain allowed",
+                value: {
+                  data: {
+                    attributes: {
+                      allowed_domains: ['acme.com', 'example.com'],
+                      mode: 'automated',
+                      rules: [{ is_enabled: true, rule_id: 'abc-def-ghi' }],
+                    },
+                    id: '1234567',
+                    type: 'outreach_policy',
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      400: {
+        description: 'Bad Request',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      403: {
+        description: 'Forbidden',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      404: {
+        description: 'Not Found',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      409: {
+        description: 'Conflict',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      429: TooManyRequestsResponseResponse,
+    },
+    security: [
+      { apiKeyAuth: [], appKeyAuth: [] },
+      { AuthZ: ['bits_security_analyst_config_write'] },
+    ],
+  })
+
+export const deleteApiV2SecurityMonitoringSecurityAgentOutreachPolicyAllowedDomainsDomainRoute =
+  createRoute({
+    method: 'delete',
+    path: '/api/v2/security_monitoring/security_agent/outreach_policy/allowed_domains/{domain}',
+    tags: ['Bits Security Analyst'],
+    summary: 'Remove an allowed outreach domain',
+    description: 'Remove one allowed email domain, by its name.',
+    operationId: 'RemoveSecurityAgentOutreachPolicyDomain',
+    request: { params: z.object({ domain: SecurityAgentOutreachPolicyDomainParamsSchema }) },
+    responses: {
+      200: {
+        description: 'OK',
+        content: {
+          'application/json': {
+            schema: SecurityAgentOutreachPolicyResponseSchema,
+            examples: {
+              default: {
+                summary: "The organization's outreach policy with the domain removed",
+                value: {
+                  data: {
+                    attributes: {
+                      allowed_domains: ['example.com'],
+                      mode: 'automated',
+                      rules: [{ is_enabled: true, rule_id: 'abc-def-ghi' }],
+                    },
+                    id: '1234567',
+                    type: 'outreach_policy',
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      400: {
+        description: 'Bad Request',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      403: {
+        description: 'Forbidden',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      404: {
+        description: 'Not Found',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      409: {
+        description: 'Conflict',
+        content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+      },
+      429: TooManyRequestsResponseResponse,
+    },
+    security: [
+      { apiKeyAuth: [], appKeyAuth: [] },
+      { AuthZ: ['bits_security_analyst_config_write'] },
+    ],
+  })
+
+export const postApiV2SecurityMonitoringSecurityAgentOutreachPolicyRulesRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/security_monitoring/security_agent/outreach_policy/rules',
+  tags: ['Bits Security Analyst'],
+  summary: 'Update outreach policy rules',
+  description:
+    'Upsert the outreach automation state of detection rules. Each rule in the request gets the given state;\nrules not in the request keep their state. A rule with `is_enabled: true` auto-sends automated interviews\nin `automated` mode.',
+  operationId: 'UpdateSecurityAgentOutreachPolicyRules',
+  request: {
+    body: {
+      description: 'The rules to upsert.',
+      content: {
+        'application/json': {
+          schema: SecurityAgentOutreachRulesUpdateRequestSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    rules: [
+                      { is_enabled: true, rule_id: 'abc-def-ghi' },
+                      { is_enabled: false, rule_id: 'jkl-mno-pqr' },
+                    ],
+                  },
+                  type: 'outreach_policy_rules_update',
+                },
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: SecurityAgentOutreachPolicyResponseSchema,
+          examples: {
+            default: {
+              summary: "The organization's outreach policy after the update",
+              value: {
+                data: {
+                  attributes: {
+                    allowed_domains: ['example.com'],
+                    mode: 'automated',
+                    rules: [
+                      { is_enabled: true, rule_id: 'abc-def-ghi' },
+                      { is_enabled: false, rule_id: 'jkl-mno-pqr' },
+                    ],
+                  },
+                  id: '1234567',
+                  type: 'outreach_policy',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    409: {
+      description: 'Conflict',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['bits_security_analyst_config_write'] }],
+})
+
 export const getApiV2SecurityMonitoringSignalsRoute = createRoute({
   method: 'get',
   path: '/api/v2/security_monitoring/signals',
@@ -310269,6 +313218,8 @@ export const patchApiV2SecurityMonitoringSignalsSignalIdAssigneeRoute = createRo
                 data: {
                   attributes: {
                     assignee: { uuid: '00000000-0000-0000-0000-000000000001' },
+                    cases: [],
+                    hasCase: false,
                     incident_ids: [],
                     state: 'archived',
                   },
@@ -310496,6 +313447,8 @@ export const patchApiV2SecurityMonitoringSignalsSignalIdStateRoute = createRoute
                 data: {
                   attributes: {
                     assignee: { uuid: '00000000-0000-0000-0000-000000000001' },
+                    cases: [],
+                    hasCase: false,
                     incident_ids: [],
                     state: 'archived',
                   },
@@ -311400,6 +314353,212 @@ export const getApiV2SensitiveDataScannerConfigStandardPatternsRoute = createRou
     403: {
       description: 'Authentication Error',
       content: { 'application/json': { schema: APIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+})
+
+export const getApiV2SensitiveDataScannerGroupsRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/sensitive-data-scanner/groups',
+  tags: ['Sensitive Data Scanner'],
+  summary: 'List Agent Observability Scanning Groups',
+  description:
+    'List the Agent Observability scanning groups, with their rules included.\nThe list always includes the default Agent Observability scanning group.\nScanning groups of logs, RUM, events, and APM are listed by the List Scanning Groups endpoint.',
+  operationId: 'ListTargetScanningGroups',
+  request: {
+    query: z.object({
+      'filter[target]': SensitiveDataScannerGroupTargetTypeSchema.openapi({
+        param: {
+          description: 'Target whose scanning groups are listed.',
+          in: 'query',
+          name: 'filter[target]',
+          required: true,
+          schema: { $ref: '#/components/schemas/SensitiveDataScannerGroupTargetType' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: SensitiveDataScannerTargetGroupListResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: [
+                  {
+                    attributes: {
+                      description: '',
+                      is_enabled: true,
+                      name: 'Agent Observability Span Scanning',
+                      targets: [{ type: 'llm_observability' }],
+                    },
+                    id: '6f1c2a4e-3b5d-4e8f-9a7b-1c2d3e4f5a6b',
+                    relationships: {
+                      rules: {
+                        data: [
+                          {
+                            id: '0e9d8c7b-6a5f-4e3d-8c1b-0a9f8e7d6c5b',
+                            type: 'sensitive_data_scanner_rule',
+                          },
+                        ],
+                      },
+                    },
+                    type: 'sensitive_data_scanner_group',
+                  },
+                ],
+                included: [
+                  {
+                    attributes: {
+                      description: 'Detects credit card numbers.',
+                      excluded_namespaces: [],
+                      included_keyword_configuration: {
+                        character_count: 30,
+                        keywords: ['credit card'],
+                        use_recommended_keywords: true,
+                      },
+                      is_enabled: true,
+                      name: 'Credit card scanner',
+                      namespaces: [],
+                      priority: 'high',
+                      rule_type: 'regex_standard_rule',
+                      suppressions: { use_recommended_suppressions: true },
+                      tags: ['sensitive_data:credit_card', 'sensitive_data_category:financial'],
+                      text_replacement: {
+                        replacement_string: '[Credit card scanner]',
+                        type: 'replacement_string',
+                      },
+                    },
+                    id: '0e9d8c7b-6a5f-4e3d-8c1b-0a9f8e7d6c5b',
+                    relationships: {
+                      group: {
+                        data: {
+                          id: '6f1c2a4e-3b5d-4e8f-9a7b-1c2d3e4f5a6b',
+                          type: 'sensitive_data_scanner_group',
+                        },
+                      },
+                      standard_rule: {
+                        data: { id: 'ruleIdBank-123456789', type: 'regex_standard_rule' },
+                      },
+                    },
+                    type: 'sensitive_data_scanner_rule',
+                  },
+                ],
+                meta: {},
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+})
+
+export const getApiV2SensitiveDataScannerGroupsGroupIdRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/sensitive-data-scanner/groups/{group_id}',
+  tags: ['Sensitive Data Scanner'],
+  summary: 'Get Agent Observability Scanning Group',
+  description:
+    'Get an Agent Observability scanning group, with its rules included.\nScanning groups of logs, RUM, events, and APM are reported as not found.',
+  operationId: 'GetScanningGroup',
+  request: { params: z.object({ group_id: SensitiveDataScannerGroupIDParamsSchema }) },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: SensitiveDataScannerTargetGroupResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    description: '',
+                    is_enabled: true,
+                    name: 'Agent Observability Span Scanning',
+                    targets: [{ type: 'llm_observability' }],
+                  },
+                  id: '6f1c2a4e-3b5d-4e8f-9a7b-1c2d3e4f5a6b',
+                  relationships: {
+                    rules: {
+                      data: [
+                        {
+                          id: '0e9d8c7b-6a5f-4e3d-8c1b-0a9f8e7d6c5b',
+                          type: 'sensitive_data_scanner_rule',
+                        },
+                      ],
+                    },
+                  },
+                  type: 'sensitive_data_scanner_group',
+                },
+                included: [
+                  {
+                    attributes: {
+                      description: 'Detects credit card numbers.',
+                      excluded_namespaces: [],
+                      included_keyword_configuration: {
+                        character_count: 30,
+                        keywords: ['credit card'],
+                        use_recommended_keywords: true,
+                      },
+                      is_enabled: true,
+                      name: 'Credit card scanner',
+                      namespaces: [],
+                      priority: 'high',
+                      rule_type: 'regex_standard_rule',
+                      suppressions: { use_recommended_suppressions: true },
+                      tags: ['sensitive_data:credit_card', 'sensitive_data_category:financial'],
+                      text_replacement: {
+                        replacement_string: '[Credit card scanner]',
+                        type: 'replacement_string',
+                      },
+                    },
+                    id: '0e9d8c7b-6a5f-4e3d-8c1b-0a9f8e7d6c5b',
+                    relationships: {
+                      group: {
+                        data: {
+                          id: '6f1c2a4e-3b5d-4e8f-9a7b-1c2d3e4f5a6b',
+                          type: 'sensitive_data_scanner_group',
+                        },
+                      },
+                      standard_rule: {
+                        data: { id: 'ruleIdBank-123456789', type: 'regex_standard_rule' },
+                      },
+                    },
+                    type: 'sensitive_data_scanner_rule',
+                  },
+                ],
+                meta: {},
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
     },
     429: TooManyRequestsResponseResponse,
   },
@@ -322329,7 +325488,7 @@ export const getApiV2SyntheticsTestsBrowserPublicIdResultsRoute = createRoute({
   tags: ['Synthetics'],
   summary: "Get a browser test's latest results",
   description:
-    'Get the latest result summaries for a given Synthetic browser test.\nTo filter tests across your organization by monitor status, state, or tags, use\nthe Search Synthetic tests with filters endpoint.',
+    'Get the latest result summaries for a Synthetic browser test.\nFor browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.\nTo filter tests across your organization by monitor status, state, or tags, use\nthe Search Synthetic tests with filters endpoint.',
   operationId: 'ListSyntheticsBrowserTestLatestResults',
   request: {
     params: z.object({
@@ -322486,7 +325645,8 @@ export const getApiV2SyntheticsTestsBrowserPublicIdResultsResultIdRoute = create
   path: '/api/v2/synthetics/tests/browser/{public_id}/results/{result_id}',
   tags: ['Synthetics'],
   summary: 'Get a browser test result',
-  description: 'Get a specific full result from a given Synthetic browser test.',
+  description:
+    'Get the full result of a Synthetic browser test.\nFor browser tests, `GetSyntheticsTestResult` returns the same result.',
   operationId: 'GetSyntheticsBrowserTestResult',
   request: {
     params: z.object({
@@ -322538,7 +325698,7 @@ export const getApiV2SyntheticsTestsBrowserPublicIdResultsResultIdRoute = create
         .exactOptional()
         .openapi({
           param: {
-            description: 'Timestamp in seconds to look up the result.',
+            description: 'The exact result event timestamp in Unix milliseconds. Omit if unknown.',
             in: 'query',
             name: 'timestamp',
             required: false,
@@ -323360,7 +326520,7 @@ export const getApiV2SyntheticsTestsPublicIdResultsRoute = createRoute({
   tags: ['Synthetics'],
   summary: "Get a test's latest results",
   description:
-    'Get the latest result summaries for a given Synthetic test.\nTo filter tests across your organization by monitor status, state, or tags, use\nthe Search Synthetic tests with filters endpoint.',
+    "Get the latest run summaries for a Synthetic test, including API and browser tests.\nIf you know the test public ID and result ID, fetch that run directly with `GetSyntheticsTestResult`.\n\nTo find a failed run without a result ID, use `status=failed` with bounded `from_ts` and `to_ts` values\nin Unix milliseconds. For an unresolved alert, treat nearby failures as candidates only.\nPass the selected summary's `id` as `result_id` to `GetSyntheticsTestResult`.\nTo filter tests across your organization by monitor status, state, or tags, use\nthe Search Synthetic tests with filters endpoint.",
   operationId: 'ListSyntheticsTestLatestResults',
   request: {
     params: z.object({
@@ -323513,7 +326673,8 @@ export const getApiV2SyntheticsTestsPublicIdResultsResultIdRoute = createRoute({
   path: '/api/v2/synthetics/tests/{public_id}/results/{result_id}',
   tags: ['Synthetics'],
   summary: 'Get a test result',
-  description: 'Get a specific full result from a given Synthetic test.',
+  description:
+    'Get the full result of a Synthetic test, including API and browser tests, by test public ID and result ID.\nKeep result IDs as strings. Leave the optional `timestamp` unset unless you know the exact result event time\nin Unix milliseconds.\n\nTo inspect what ran, follow `data.relationships.test` to the test resource in `included`, when present.\nIts `attributes.config` and `attributes.options` reflect run overrides and may differ from the current test.\n`attributes.version` identifies the saved test version when available.',
   operationId: 'GetSyntheticsTestResult',
   request: {
     params: z.object({
@@ -323564,7 +326725,7 @@ export const getApiV2SyntheticsTestsPublicIdResultsResultIdRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Timestamp in seconds to look up the result.',
+            description: 'The exact result event timestamp in Unix milliseconds. Omit if unknown.',
             in: 'query',
             name: 'timestamp',
             required: false,
@@ -332229,6 +335390,249 @@ export const deleteApiV2WifGithubPersonaMappingPersonaMappingIdRoute = createRou
     },
     429: TooManyRequestsResponseResponse,
   },
+})
+
+export const getApiV2WifOidcIntakeMappingRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/wif/oidc/intake_mapping',
+  tags: ['Cloud Authentication'],
+  summary: 'List all Custom OIDC intake mappings',
+  description: 'List all Custom OIDC intake mappings in the organization.',
+  operationId: 'ListOIDCCloudAuthIntakeMappings',
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: OIDCCloudAuthIntakeMappingsResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: [
+                  {
+                    attributes: {
+                      claim_matchers: [
+                        {
+                          claim: 'sub',
+                          mode: 'exact',
+                          values: ['system:serviceaccount:agents:example-agent'],
+                        },
+                      ],
+                      provider_id: '00000000-0000-0000-0000-000000000002',
+                    },
+                    id: '00000000-0000-0000-0000-000000000004',
+                    type: 'custom_oidc_intake_mapping',
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['workload_identity_federation_read'] }],
+})
+
+export const postApiV2WifOidcIntakeMappingRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/wif/oidc/intake_mapping',
+  tags: ['Cloud Authentication'],
+  summary: 'Create a Custom OIDC intake mapping',
+  description:
+    'Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC\nprovider submit telemetry when their claims match the mapping. Both Custom OIDC authentication\nand managed API key rotation must be enabled for the organization.',
+  operationId: 'CreateOIDCCloudAuthIntakeMapping',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: OIDCCloudAuthIntakeMappingCreateRequestSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    claim_matchers: [
+                      {
+                        claim: 'sub',
+                        mode: 'exact',
+                        values: ['system:serviceaccount:agents:example-agent'],
+                      },
+                    ],
+                    provider_id: '00000000-0000-0000-0000-000000000002',
+                  },
+                  type: 'custom_oidc_intake_mapping',
+                },
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Created',
+      content: {
+        'application/json': {
+          schema: OIDCCloudAuthIntakeMappingResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    claim_matchers: [
+                      {
+                        claim: 'sub',
+                        mode: 'exact',
+                        values: ['system:serviceaccount:agents:example-agent'],
+                      },
+                    ],
+                    provider_id: '00000000-0000-0000-0000-000000000002',
+                  },
+                  id: '00000000-0000-0000-0000-000000000004',
+                  type: 'custom_oidc_intake_mapping',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    409: {
+      description: 'Conflict',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['workload_identity_federation_write'] }],
+})
+
+export const getApiV2WifOidcIntakeMappingIntakeMappingIdRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}',
+  tags: ['Cloud Authentication'],
+  summary: 'Get a Custom OIDC intake mapping',
+  description: 'Get a Custom OIDC intake mapping by UUID.',
+  operationId: 'GetOIDCCloudAuthIntakeMapping',
+  request: {
+    params: z.object({
+      intake_mapping_id: z
+        .uuid()
+        .openapi({
+          param: {
+            description: 'UUID of the Custom OIDC intake mapping.',
+            in: 'path',
+            name: 'intake_mapping_id',
+            required: true,
+            schema: { format: 'uuid', type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: {
+        'application/json': {
+          schema: OIDCCloudAuthIntakeMappingResponseSchema,
+          examples: {
+            default: {
+              value: {
+                data: {
+                  attributes: {
+                    claim_matchers: [
+                      {
+                        claim: 'sub',
+                        mode: 'exact',
+                        values: ['system:serviceaccount:agents:example-agent'],
+                      },
+                    ],
+                    provider_id: '00000000-0000-0000-0000-000000000002',
+                  },
+                  id: '00000000-0000-0000-0000-000000000004',
+                  type: 'custom_oidc_intake_mapping',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['workload_identity_federation_read'] }],
+})
+
+export const deleteApiV2WifOidcIntakeMappingIntakeMappingIdRoute = createRoute({
+  method: 'delete',
+  path: '/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}',
+  tags: ['Cloud Authentication'],
+  summary: 'Delete a Custom OIDC intake mapping',
+  description: 'Delete a Custom OIDC intake mapping.',
+  operationId: 'DeleteOIDCCloudAuthIntakeMapping',
+  request: {
+    params: z.object({
+      intake_mapping_id: z
+        .uuid()
+        .openapi({
+          param: {
+            description: 'UUID of the Custom OIDC intake mapping.',
+            in: 'path',
+            name: 'intake_mapping_id',
+            required: true,
+            schema: { format: 'uuid', type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'No Content' },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: JSONAPIErrorResponseSchema } },
+    },
+    429: TooManyRequestsResponseResponse,
+  },
+  security: [{ apiKeyAuth: [], appKeyAuth: [] }, { AuthZ: ['workload_identity_federation_write'] }],
 })
 
 export const getApiV2WifOidcPersonaMappingRoute = createRoute({

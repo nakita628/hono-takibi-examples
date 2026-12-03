@@ -1,20 +1,21 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSandboxesSandboxIDRoute,
-  getSandboxesMetricsRoute,
   getSandboxesRoute,
-  getSandboxesSandboxIDLogsRoute,
-  getSandboxesSandboxIDMetricsRoute,
-  getSandboxesSandboxIDRoute,
   postSandboxesRoute,
-  postSandboxesSandboxIDConnectRoute,
-  postSandboxesSandboxIDForkRoute,
+  getSandboxesMetricsRoute,
+  getSandboxesSandboxIDLogsRoute,
+  getSandboxesSandboxIDRoute,
+  deleteSandboxesSandboxIDRoute,
+  getSandboxesSandboxIDMetricsRoute,
   postSandboxesSandboxIDPauseRoute,
-  postSandboxesSandboxIDRefreshesRoute,
   postSandboxesSandboxIDResumeRoute,
-  postSandboxesSandboxIDSnapshotsRoute,
+  postSandboxesSandboxIDForkRoute,
+  postSandboxesSandboxIDConnectRoute,
   postSandboxesSandboxIDTimeoutRoute,
+  putSandboxesSandboxIDPausedRetentionRoute,
   putSandboxesSandboxIDNetworkRoute,
+  postSandboxesSandboxIDRefreshesRoute,
+  postSandboxesSandboxIDSnapshotsRoute,
 } from '../routes'
 
 export const getSandboxesRouteHandler: RouteHandler<typeof getSandboxesRoute> = async (c) => {
@@ -81,6 +82,12 @@ export const postSandboxesSandboxIDConnectRouteHandler: RouteHandler<
 
 export const postSandboxesSandboxIDTimeoutRouteHandler: RouteHandler<
   typeof postSandboxesSandboxIDTimeoutRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putSandboxesSandboxIDPausedRetentionRouteHandler: RouteHandler<
+  typeof putSandboxesSandboxIDPausedRetentionRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

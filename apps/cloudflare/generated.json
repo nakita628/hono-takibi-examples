@@ -1,14 +1,14 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "generated": true,
     "config": "15c66a4f75b9597502be9c9efa0e1757fdbe29e4c265341a62c3a06ad1570b61",
     "sources": {
       "https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json": {
-        "etag": "W/\"33129729d900f040a200af93b5adc518c37474029e97950a583be4219efae4fe\"",
-        "sha256": "07e88c5e7b5581f56adbcaf40d4b5dfa8b8aa931214525f774deadc3f9106dbf",
-        "canonical": "add5e1cd77ee8e03b995b83e4bf9f50138f9b02e0f6c86f0006ba17c09c9f02f"
+        "etag": "W/\"0f82446b883d549688956c3a10da32e6edadedb9d0b3a3c19120ef71cad4f3c8\"",
+        "sha256": "b0135b67f896ff33fc095a7f99334ebc317ff9bd18f2ba9de717a2ede98505ed",
+        "canonical": "f52ed05c6c1dee30fddfb99286188602714a93b4cedfc542dc69a9436b0cb639"
       }
     },
     "typecheck": {

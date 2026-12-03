@@ -1,190 +1,202 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteV2CustomersCustomerIdRoute,
-  deleteV2DataWebhooksSubscriptionsSubscriptionIdRoute,
-  deleteV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRoute,
-  deleteV2EmbeddedWalletApiEndUsersUserIdDelegationRoute,
-  deleteV2PolicyEnginePoliciesPolicyIdRoute,
-  getV2AccountsAccountIdBalancesAssetRoute,
-  getV2AccountsAccountIdBalancesRoute,
-  getV2AccountsAccountIdRoute,
   getV2AccountsRoute,
-  getV2CustomersCustomerIdRoute,
-  getV2CustomersRequirementsRoute,
+  postV2AccountsRoute,
+  getV2AccountsAccountIdRoute,
+  getV2AccountsAccountIdPolicyRoute,
+  putV2AccountsAccountIdPolicyRoute,
+  deleteV2AccountsAccountIdPolicyRoute,
+  getV2AccountsAccountIdBalancesRoute,
+  getV2AccountsAccountIdBalancesAssetRoute,
+  postV2CustomersRoute,
   getV2CustomersRoute,
-  getV2DataEvmTokenBalancesNetworkAddressRoute,
-  getV2DataEvmTokenOwnershipNetworkAddressRoute,
-  getV2DataQueryGrammarRoute,
-  getV2DataQuerySchemaRoute,
-  getV2DataWebhooksSubscriptionsRoute,
-  getV2DataWebhooksSubscriptionsSubscriptionIdEventsRoute,
-  getV2DataWebhooksSubscriptionsSubscriptionIdRoute,
-  getV2DepositDestinationsDepositDestinationIdRoute,
+  getV2CustomersRequirementsRoute,
+  getV2CustomersCustomerIdRoute,
+  deleteV2CustomersCustomerIdRoute,
+  putV2CustomersCustomerIdRoute,
   getV2DepositDestinationsRoute,
-  getV2DisbursementsDisbursementIdRoute,
-  getV2DisbursementsRoute,
-  getV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRoute,
-  getV2EmbeddedWalletApiEndUsersUserIdDelegationRoute,
-  getV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsRoute,
-  getV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressUserOperationsUserOpHashRoute,
-  getV2EmbeddedWalletApiEvmBorrowProductsBorrowProductIdRoute,
-  getV2EmbeddedWalletApiEvmBorrowProductsRoute,
-  getV2EndUsersLookupRoute,
-  getV2EndUsersRoute,
-  getV2EndUsersUserIdRoute,
-  getV2EvmAccountsAddressRoute,
-  getV2EvmAccountsByNameNameRoute,
-  getV2EvmAccountsRoute,
-  getV2EvmEip7702DelegationOperationsDelegationOperationIdRoute,
-  getV2EvmSmartAccountsAddressRoute,
-  getV2EvmSmartAccountsAddressSpendPermissionsListRoute,
-  getV2EvmSmartAccountsAddressUserOperationsUserOpHashRoute,
-  getV2EvmSmartAccountsByNameNameRoute,
-  getV2EvmSmartAccountsRoute,
-  getV2EvmSwapsQuoteRoute,
-  getV2EvmTokenBalancesNetworkAddressRoute,
-  getV2LendPositionsRoute,
-  getV2LendVaultsRoute,
-  getV2LendVaultsVaultIdRoute,
-  getV2MandatesMandateIdApprovalsApprovalIdRoute,
-  getV2MandatesMandateIdApprovalsRoute,
-  getV2MandatesMandateIdApprovalsWalletOptionsRoute,
-  getV2MandatesMandateIdRevocationsRevocationIdRoute,
-  getV2MandatesMandateIdRevocationsRoute,
-  getV2MandatesMandateIdRevocationsWalletOptionsRoute,
-  getV2MandatesMandateIdRoute,
-  getV2MandatesRoute,
-  getV2OnrampOrdersOrderIdRoute,
-  getV2PaymentMethodsPaymentMethodIdRoute,
-  getV2PaymentMethodsRoute,
-  getV2PaymentSessionsPaymentSessionIdAuthorizationsAuthorizationIdRoute,
-  getV2PaymentSessionsPaymentSessionIdAuthorizationsRoute,
-  getV2PaymentSessionsPaymentSessionIdAuthorizationsWalletOptionsRoute,
-  getV2PaymentSessionsPaymentSessionIdCapturesCaptureIdRoute,
-  getV2PaymentSessionsPaymentSessionIdCapturesRoute,
-  getV2PaymentSessionsPaymentSessionIdRefundsRefundIdRoute,
-  getV2PaymentSessionsPaymentSessionIdRefundsRoute,
-  getV2PaymentSessionsPaymentSessionIdRoute,
-  getV2PaymentSessionsPaymentSessionIdVoidsRoute,
-  getV2PaymentSessionsPaymentSessionIdVoidsVoidIdRoute,
-  getV2PaymentSessionsRoute,
-  getV2PolicyEnginePoliciesPolicyIdRoute,
-  getV2PolicyEnginePoliciesRoute,
-  getV2SolanaAccountsAddressRoute,
-  getV2SolanaAccountsByNameNameRoute,
-  getV2SolanaAccountsRoute,
-  getV2SolanaTokenBalancesNetworkAddressRoute,
+  postV2DepositDestinationsRoute,
+  getV2DepositDestinationsDepositDestinationIdRoute,
+  postV2TransfersRoute,
   getV2TransfersRoute,
   getV2TransfersTransferIdRoute,
-  getV2X402DiscoveryBundlesBundleSlugRoute,
-  getV2X402DiscoveryBundlesRoute,
-  getV2X402DiscoveryMerchantRoute,
-  getV2X402DiscoveryResourcesRoute,
-  getV2X402DiscoverySearchRoute,
-  getV2X402SupportedRoute,
-  postV2AccountsRoute,
-  postV2CustomersRoute,
-  postV2DataQueryRunRoute,
-  postV2DataWebhooksSubscriptionsRoute,
-  postV2DepositDestinationsRoute,
+  postV2TransfersTransferIdExecuteRoute,
+  postV2TransfersTransferIdTravelRuleRoute,
+  postV2PaymentSessionsRoute,
+  getV2PaymentSessionsRoute,
+  getV2PaymentSessionsPaymentSessionIdRoute,
+  postV2PaymentSessionsPaymentSessionIdCancelRoute,
+  getV2PaymentSessionsPaymentSessionIdAuthorizationsWalletOptionsRoute,
+  postV2PaymentSessionsPaymentSessionIdAuthorizationsWalletRoute,
+  postV2PaymentSessionsPaymentSessionIdAuthorizationsX402Route,
+  postV2PaymentSessionsPaymentSessionIdAuthorizationsCoinbaseRoute,
+  postV2PaymentSessionsPaymentSessionIdAuthorizationsMandateRoute,
+  getV2PaymentSessionsPaymentSessionIdAuthorizationsRoute,
+  getV2PaymentSessionsPaymentSessionIdAuthorizationsAuthorizationIdRoute,
+  postV2PaymentSessionsPaymentSessionIdCapturesRoute,
+  getV2PaymentSessionsPaymentSessionIdCapturesRoute,
+  getV2PaymentSessionsPaymentSessionIdCapturesCaptureIdRoute,
+  postV2PaymentSessionsPaymentSessionIdVoidsRoute,
+  getV2PaymentSessionsPaymentSessionIdVoidsRoute,
+  getV2PaymentSessionsPaymentSessionIdVoidsVoidIdRoute,
+  postV2PaymentSessionsPaymentSessionIdRefundsRoute,
+  getV2PaymentSessionsPaymentSessionIdRefundsRoute,
+  getV2PaymentSessionsPaymentSessionIdRefundsRefundIdRoute,
+  postV2MandatesRoute,
+  getV2MandatesRoute,
+  getV2MandatesMandateIdRoute,
+  postV2MandatesMandateIdCancelRoute,
+  getV2MandatesMandateIdRevocationsRoute,
+  getV2MandatesMandateIdRevocationsRevocationIdRoute,
+  postV2MandatesMandateIdRevocationsWalletRoute,
+  getV2MandatesMandateIdRevocationsWalletOptionsRoute,
+  getV2MandatesMandateIdApprovalsRoute,
+  getV2MandatesMandateIdApprovalsApprovalIdRoute,
+  postV2MandatesMandateIdApprovalsWalletRoute,
+  getV2MandatesMandateIdApprovalsWalletOptionsRoute,
+  postV2AcceptanceTopUpLinksRoute,
   postV2DisbursementsRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRevokeRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdDelegationRevokeRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAssetRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmEip7702DelegationRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSendTransactionRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSignMessageRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSignTransactionRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSignTypedDataRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsAdjustRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsCloseRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressSendRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdSolanaAddressSendAssetRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdSolanaSendTransactionRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdSolanaSignMessageRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdSolanaSignTransactionRoute,
-  postV2EmbeddedWalletApiEndUsersUserIdSolanaSignX402PaymentRoute,
-  postV2EndUsersAuthValidateTokenRoute,
-  postV2EndUsersImportRoute,
+  getV2DisbursementsRoute,
+  getV2DisbursementsDisbursementIdRoute,
   postV2EndUsersRoute,
+  getV2EndUsersRoute,
+  postV2EndUsersAuthValidateTokenRoute,
+  getV2EndUsersUserIdRoute,
+  getV2EndUsersLookupRoute,
   postV2EndUsersUserIdEvmRoute,
   postV2EndUsersUserIdEvmSmartAccountRoute,
   postV2EndUsersUserIdSolanaRoute,
-  postV2EvmAccountsAddressEip7702DelegationRoute,
-  postV2EvmAccountsAddressExportRoute,
-  postV2EvmAccountsAddressLendDepositRoute,
-  postV2EvmAccountsAddressLendRedeemFeesRoute,
-  postV2EvmAccountsAddressLendWithdrawRoute,
-  postV2EvmAccountsAddressSendTransactionRoute,
-  postV2EvmAccountsAddressSignMessageRoute,
-  postV2EvmAccountsAddressSignRoute,
-  postV2EvmAccountsAddressSignTransactionRoute,
-  postV2EvmAccountsAddressSignTypedDataRoute,
-  postV2EvmAccountsExportByNameNameRoute,
-  postV2EvmAccountsImportRoute,
+  postV2EndUsersImportRoute,
+  getV2EmbeddedWalletApiEvmBorrowProductsRoute,
+  getV2EmbeddedWalletApiEvmBorrowProductsBorrowProductIdRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSignTransactionRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSendTransactionRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAssetRoute,
+  getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSignMessageRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSignTypedDataRoute,
+  getV2EmbeddedWalletApiEndUsersUserIdDelegationRoute,
+  deleteV2EmbeddedWalletApiEndUsersUserIdDelegationRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdDelegationRevokeRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRoute,
+  getV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRoute,
+  deleteV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdAddressAddressDelegationRevokeRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmEip7702DelegationRoute,
+  getV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressUserOperationsUserOpHashRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressSendRoute,
+  getV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsAdjustRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsCloseRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdSolanaSignMessageRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdSolanaSignTransactionRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdSolanaSignX402PaymentRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdSolanaSendTransactionRoute,
+  postV2EmbeddedWalletApiEndUsersUserIdSolanaAddressSendAssetRoute,
+  getV2EvmAccountsRoute,
   postV2EvmAccountsRoute,
-  postV2EvmFaucetRoute,
-  postV2EvmSmartAccountsAddressLendDepositRoute,
-  postV2EvmSmartAccountsAddressLendRedeemFeesRoute,
-  postV2EvmSmartAccountsAddressLendWithdrawRoute,
-  postV2EvmSmartAccountsAddressSpendPermissionsRevokeRoute,
-  postV2EvmSmartAccountsAddressSpendPermissionsRoute,
-  postV2EvmSmartAccountsAddressUserOperationsPrepareAndSendRoute,
-  postV2EvmSmartAccountsAddressUserOperationsRoute,
-  postV2EvmSmartAccountsAddressUserOperationsUserOpHashSendRoute,
+  getV2EvmAccountsAddressRoute,
+  putV2EvmAccountsAddressRoute,
+  getV2EvmAccountsByNameNameRoute,
+  postV2EvmAccountsAddressSendTransactionRoute,
+  postV2EvmAccountsAddressSignTransactionRoute,
+  postV2EvmAccountsAddressSignRoute,
+  postV2EvmAccountsAddressSignMessageRoute,
+  postV2EvmAccountsAddressSignTypedDataRoute,
+  postV2EvmAccountsAddressEip7702DelegationRoute,
+  getV2EvmEip7702DelegationOperationsDelegationOperationIdRoute,
+  getV2EvmSmartAccountsRoute,
   postV2EvmSmartAccountsRoute,
+  getV2EvmSmartAccountsByNameNameRoute,
+  postV2EvmAccountsImportRoute,
+  postV2EvmAccountsAddressExportRoute,
+  postV2EvmAccountsExportByNameNameRoute,
+  getV2EvmSmartAccountsAddressRoute,
+  putV2EvmSmartAccountsAddressRoute,
+  postV2EvmSmartAccountsAddressUserOperationsRoute,
+  postV2EvmSmartAccountsAddressUserOperationsPrepareAndSendRoute,
+  getV2EvmSmartAccountsAddressUserOperationsUserOpHashRoute,
+  postV2EvmSmartAccountsAddressUserOperationsUserOpHashSendRoute,
+  postV2EvmSmartAccountsAddressSpendPermissionsRoute,
+  getV2EvmSmartAccountsAddressSpendPermissionsListRoute,
+  postV2EvmSmartAccountsAddressSpendPermissionsRevokeRoute,
+  getV2LendVaultsRoute,
+  getV2LendVaultsVaultIdRoute,
+  getV2LendPositionsRoute,
+  postV2EvmAccountsAddressLendRedeemFeesRoute,
+  postV2EvmSmartAccountsAddressLendRedeemFeesRoute,
+  postV2EvmAccountsAddressLendDepositRoute,
+  postV2EvmSmartAccountsAddressLendDepositRoute,
+  postV2EvmAccountsAddressLendWithdrawRoute,
+  postV2EvmSmartAccountsAddressLendWithdrawRoute,
+  getV2EvmSwapsQuoteRoute,
   postV2EvmSwapsRoute,
-  postV2MandatesMandateIdApprovalsWalletRoute,
-  postV2MandatesMandateIdCancelRoute,
-  postV2MandatesMandateIdRevocationsWalletRoute,
-  postV2MandatesRoute,
-  postV2OnrampLimitsRoute,
-  postV2OnrampLimitsUpgradeRoute,
-  postV2OnrampMobileAttestationChallengesRoute,
-  postV2OnrampMobileAttestationRegistrationsRoute,
-  postV2OnrampMobileSessionsChallengesRoute,
-  postV2OnrampMobileSessionsRoute,
-  postV2OnrampOrdersRoute,
-  postV2OnrampSessionsRoute,
-  postV2OnrampVerificationsRoute,
-  postV2OnrampVerificationsVerificationIdSubmitRoute,
-  postV2PaymentSessionsPaymentSessionIdAuthorizationsCoinbaseRoute,
-  postV2PaymentSessionsPaymentSessionIdAuthorizationsMandateRoute,
-  postV2PaymentSessionsPaymentSessionIdAuthorizationsWalletRoute,
-  postV2PaymentSessionsPaymentSessionIdAuthorizationsX402Route,
-  postV2PaymentSessionsPaymentSessionIdCancelRoute,
-  postV2PaymentSessionsPaymentSessionIdCapturesRoute,
-  postV2PaymentSessionsPaymentSessionIdRefundsRoute,
-  postV2PaymentSessionsPaymentSessionIdVoidsRoute,
-  postV2PaymentSessionsRoute,
-  postV2PolicyEnginePoliciesPolicyIdPauseRoute,
-  postV2PolicyEnginePoliciesPolicyIdResumeRoute,
+  getV2EvmTokenBalancesNetworkAddressRoute,
+  postV2EvmFaucetRoute,
+  getV2PolicyEnginePoliciesRoute,
   postV2PolicyEnginePoliciesRoute,
   postV2PolicyEngineSimulateRoute,
-  postV2SolanaAccountsAddressExportRoute,
-  postV2SolanaAccountsAddressSignMessageRoute,
-  postV2SolanaAccountsAddressSignTransactionRoute,
-  postV2SolanaAccountsExportByNameNameRoute,
-  postV2SolanaAccountsImportRoute,
+  getV2PolicyEnginePoliciesPolicyIdRoute,
+  deleteV2PolicyEnginePoliciesPolicyIdRoute,
+  putV2PolicyEnginePoliciesPolicyIdRoute,
+  postV2PolicyEnginePoliciesPolicyIdPauseRoute,
+  postV2PolicyEnginePoliciesPolicyIdResumeRoute,
+  getV2SolanaAccountsRoute,
   postV2SolanaAccountsRoute,
+  getV2SolanaAccountsAddressRoute,
+  putV2SolanaAccountsAddressRoute,
+  getV2SolanaAccountsByNameNameRoute,
+  postV2SolanaAccountsImportRoute,
+  postV2SolanaAccountsAddressExportRoute,
+  postV2SolanaAccountsExportByNameNameRoute,
+  postV2SolanaAccountsAddressSignTransactionRoute,
+  postV2SolanaAccountsAddressSignMessageRoute,
   postV2SolanaAccountsSendTransactionRoute,
   postV2SolanaFaucetRoute,
-  postV2TopUpLinksRoute,
-  postV2TransfersRoute,
-  postV2TransfersTransferIdExecuteRoute,
-  postV2TransfersTransferIdTravelRuleRoute,
-  postV2X402DiscoveryMcpRoute,
-  postV2X402SettleRoute,
-  postV2X402ValidateRoute,
-  postV2X402VerifyRoute,
-  putV2CustomersCustomerIdRoute,
+  getV2SolanaTokenBalancesNetworkAddressRoute,
+  postV2DataQueryRunRoute,
+  getV2DataQueryGrammarRoute,
+  getV2DataQuerySchemaRoute,
+  getV2DataEvmTokenOwnershipNetworkAddressRoute,
+  getV2DataEvmTokenBalancesNetworkAddressRoute,
+  getV2DataWebhooksSubscriptionsRoute,
+  postV2DataWebhooksSubscriptionsRoute,
+  getV2DataWebhooksSubscriptionsSubscriptionIdRoute,
   putV2DataWebhooksSubscriptionsSubscriptionIdRoute,
-  putV2EvmAccountsAddressRoute,
-  putV2EvmSmartAccountsAddressRoute,
-  putV2PolicyEnginePoliciesPolicyIdRoute,
-  putV2SolanaAccountsAddressRoute,
+  deleteV2DataWebhooksSubscriptionsSubscriptionIdRoute,
+  getV2DataWebhooksSubscriptionsSubscriptionIdEventsRoute,
+  getV2DataWebhooksSubscriptionsSubscriptionIdMatchesRoute,
+  getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdRoute,
+  getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesRoute,
+  getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdRoute,
+  postV2X402VerifyRoute,
+  postV2X402SettleRoute,
+  getV2X402SupportedRoute,
+  getV2X402DiscoveryResourcesRoute,
+  getV2X402DiscoveryMerchantRoute,
+  getV2X402DiscoverySearchRoute,
+  postV2X402DiscoveryMcpRoute,
+  getV2X402DiscoveryBundlesRoute,
+  getV2X402DiscoveryBundlesBundleSlugRoute,
+  postV2X402ValidateRoute,
+  postV2OnrampVerificationsRoute,
+  postV2OnrampVerificationsVerificationIdSubmitRoute,
+  postV2OnrampOrdersRoute,
+  getV2OnrampOrdersOrderIdRoute,
+  postV2OnrampSessionsRoute,
+  postV2OnrampMobileSessionsChallengesRoute,
+  postV2OnrampMobileSessionsRoute,
+  postV2OnrampMobileAttestationChallengesRoute,
+  postV2OnrampMobileAttestationRegistrationsRoute,
+  postV2OnrampLimitsRoute,
+  postV2OnrampLimitsUpgradeRoute,
+  getV2PaymentMethodsRoute,
+  getV2PaymentMethodsPaymentMethodIdRoute,
 } from '../routes'
 
 export const getV2AccountsRouteHandler: RouteHandler<typeof getV2AccountsRoute> = async (c) => {
@@ -197,6 +209,24 @@ export const postV2AccountsRouteHandler: RouteHandler<typeof postV2AccountsRoute
 
 export const getV2AccountsAccountIdRouteHandler: RouteHandler<
   typeof getV2AccountsAccountIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2AccountsAccountIdPolicyRouteHandler: RouteHandler<
+  typeof getV2AccountsAccountIdPolicyRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putV2AccountsAccountIdPolicyRouteHandler: RouteHandler<
+  typeof putV2AccountsAccountIdPolicyRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2AccountsAccountIdPolicyRouteHandler: RouteHandler<
+  typeof deleteV2AccountsAccountIdPolicyRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -477,9 +507,9 @@ export const getV2MandatesMandateIdApprovalsWalletOptionsRouteHandler: RouteHand
   throw new Error('Not implemented')
 }
 
-export const postV2TopUpLinksRouteHandler: RouteHandler<typeof postV2TopUpLinksRoute> = async (
-  c,
-) => {
+export const postV2AcceptanceTopUpLinksRouteHandler: RouteHandler<
+  typeof postV2AcceptanceTopUpLinksRoute
+> = async (c) => {
   throw new Error('Not implemented')
 }
 
@@ -581,6 +611,24 @@ export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAssetRouteHandle
   throw new Error('Not implemented')
 }
 
+export const getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsRouteHandler: RouteHandler<
+  typeof getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositionsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositRouteHandler: RouteHandler<
+  typeof postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDepositRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawRouteHandler: RouteHandler<
+  typeof postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdrawRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const postV2EmbeddedWalletApiEndUsersUserIdEvmSignMessageRouteHandler: RouteHandler<
   typeof postV2EmbeddedWalletApiEndUsersUserIdEvmSignMessageRoute
 > = async (c) => {
@@ -673,6 +721,18 @@ export const postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowP
 
 export const postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsCloseRouteHandler: RouteHandler<
   typeof postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressBorrowPositionsCloseRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositRouteHandler: RouteHandler<
+  typeof postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDepositRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawRouteHandler: RouteHandler<
+  typeof postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdrawRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -869,12 +929,6 @@ export const postV2EvmSmartAccountsAddressSpendPermissionsRevokeRouteHandler: Ro
   throw new Error('Not implemented')
 }
 
-export const getV2LendPositionsRouteHandler: RouteHandler<typeof getV2LendPositionsRoute> = async (
-  c,
-) => {
-  throw new Error('Not implemented')
-}
-
 export const getV2LendVaultsRouteHandler: RouteHandler<typeof getV2LendVaultsRoute> = async (c) => {
   throw new Error('Not implemented')
 }
@@ -882,6 +936,12 @@ export const getV2LendVaultsRouteHandler: RouteHandler<typeof getV2LendVaultsRou
 export const getV2LendVaultsVaultIdRouteHandler: RouteHandler<
   typeof getV2LendVaultsVaultIdRoute
 > = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2LendPositionsRouteHandler: RouteHandler<typeof getV2LendPositionsRoute> = async (
+  c,
+) => {
   throw new Error('Not implemented')
 }
 
@@ -1129,6 +1189,30 @@ export const deleteV2DataWebhooksSubscriptionsSubscriptionIdRouteHandler: RouteH
 
 export const getV2DataWebhooksSubscriptionsSubscriptionIdEventsRouteHandler: RouteHandler<
   typeof getV2DataWebhooksSubscriptionsSubscriptionIdEventsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdMatchesRouteHandler: RouteHandler<
+  typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdRouteHandler: RouteHandler<
+  typeof getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesRouteHandler: RouteHandler<
+  typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdRouteHandler: RouteHandler<
+  typeof getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryIdRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

@@ -1,0 +1,18 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-03",
+    "generated": true,
+    "config": "e8d2cf79761c36296ec07b6d21f4cc445b128517b18dce07dfaa3b0277b63b29",
+    "sources": {
+      "https://raw.githubusercontent.com/ory/oathkeeper/master/spec/api.json": {
+        "etag": "W/\"d14c334ba979eb64f72cf3ed0bee86c1aa7245d1c9ccc22d69973c495487744b\"",
+        "sha256": "3a8f56666af1fa418649bc2d56f2c84bd2010638381c05a70a18b7af344121f9",
+        "canonical": "fe95d79bacc28ed82a22af7991e75ec1cc0ddbae5546f1f7c9d3cd781ceaac79"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

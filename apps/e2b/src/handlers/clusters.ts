@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteClustersClusterIDRigsInstancesInstanceIDRoute,
-  getClustersClusterIDRigsRigIDErrorsRoute,
-  getClustersClusterIDRigsRigIDInstancesRoute,
   getClustersClusterIDRigsRoute,
   putClustersClusterIDRigsRigIDCapacityRoute,
+  deleteClustersClusterIDRigsInstancesInstanceIDRoute,
+  getClustersClusterIDRigsRigIDInstancesRoute,
+  getClustersClusterIDRigsRigIDErrorsRoute,
 } from '../routes'
 
 export const getClustersClusterIDRigsRouteHandler: RouteHandler<

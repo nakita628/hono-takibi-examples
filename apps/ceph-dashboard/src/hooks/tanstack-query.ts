@@ -38914,8 +38914,10 @@ export function usePutApiTelemetry<TError = DefaultError, TOnMutateResult = unkn
   )
 }
 
-export function getApiTelemetryReportQueryKey() {
-  return ['api', '/api/telemetry/report'] as const
+export function getApiTelemetryReportQueryKey(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
+) {
+  return ['api', '/api/telemetry/report', args] as const
 }
 
 export function getApiTelemetryReportQueryOptions<
@@ -38923,7 +38925,7 @@ export function getApiTelemetryReportQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>>
   >,
   TError = DefaultError,
->(options?: ClientRequestOptions) {
+>(args: InferRequestType<typeof client.api.telemetry.report.$get>, options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<
       ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>>
@@ -38932,13 +38934,10 @@ export function getApiTelemetryReportQueryOptions<
     TData,
     ReturnType<typeof getApiTelemetryReportQueryKey>
   >({
-    queryKey: getApiTelemetryReportQueryKey(),
+    queryKey: getApiTelemetryReportQueryKey(args),
     queryFn({ signal }) {
       return parseResponse(
-        client.api.telemetry.report.$get(undefined, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
+        client.api.telemetry.report.$get(args, { ...options, init: { ...options?.init, signal } }),
       )
     },
   })
@@ -38950,6 +38949,7 @@ export function useApiTelemetryReport<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
   options?: {
     query?: Omit<
       UseQueryOptions<
@@ -38970,7 +38970,7 @@ export function useApiTelemetryReport<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useQuery(
-    { ...getApiTelemetryReportQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    { ...getApiTelemetryReportQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
     queryClient,
   )
 }
@@ -38981,6 +38981,7 @@ export function useSuspenseApiTelemetryReport<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
   options?: {
     query?: Omit<
       UseSuspenseQueryOptions<
@@ -39001,7 +39002,7 @@ export function useSuspenseApiTelemetryReport<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useSuspenseQuery(
-    { ...getApiTelemetryReportQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    { ...getApiTelemetryReportQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
     queryClient,
   )
 }

@@ -5,6 +5,7 @@ import type {
   getV1DesignsDesignIdAnalyticsViewsOverTimeRoute,
   postV1DesignsDesignIdAnalyticsPageViewsRoute,
   getV1DesignsDesignIdAnalyticsLinksRoute,
+  getV1ApiSpecificationsVersionRoute,
   getV1AppsAppIdJwksRoute,
   deleteV1AssetsAssetIdRoute,
   getV1AssetsAssetIdRoute,
@@ -42,6 +43,8 @@ import type {
   getV1UrlImportsJobIdRoute,
   postV1ImageToDesignImportsRoute,
   getV1ImageToDesignImportsJobIdRoute,
+  getV1ReviewsRoute,
+  patchV1DesignsDesignIdReviewRoute,
   postV1ExportsRoute,
   postV1PrintPartnerExportsRoute,
   getV1ExportsExportIdRoute,
@@ -95,6 +98,12 @@ export const postV1DesignsDesignIdAnalyticsPageViewsRouteHandler: RouteHandler<
 
 export const getV1DesignsDesignIdAnalyticsLinksRouteHandler: RouteHandler<
   typeof getV1DesignsDesignIdAnalyticsLinksRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ApiSpecificationsVersionRouteHandler: RouteHandler<
+  typeof getV1ApiSpecificationsVersionRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -307,6 +316,16 @@ export const postV1ImageToDesignImportsRouteHandler: RouteHandler<
 
 export const getV1ImageToDesignImportsJobIdRouteHandler: RouteHandler<
   typeof getV1ImageToDesignImportsJobIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ReviewsRouteHandler: RouteHandler<typeof getV1ReviewsRoute> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const patchV1DesignsDesignIdReviewRouteHandler: RouteHandler<
+  typeof patchV1DesignsDesignIdReviewRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

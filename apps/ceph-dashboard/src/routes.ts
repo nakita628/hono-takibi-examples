@@ -17082,14 +17082,14 @@ export const deleteApiNvmeofSubsystemNqnNamespaceNsidRoute = createRoute({
     }),
     query: z.object({
       force: z
-        .string()
+        .stringbool()
         .exactOptional()
         .openapi({
           param: {
             description: 'Force remove the RBD image',
             in: 'query',
             name: 'force',
-            schema: { type: 'string' },
+            schema: { type: 'boolean' },
             required: false,
           },
         }),
@@ -29058,6 +29058,32 @@ export const getApiTelemetryReportRoute = createRoute({
   summary: 'Get Detailed Telemetry report',
   description:
     '\n        Get Ceph and device report data\n        :return: Ceph and device report data\n        :rtype: dict\n        ',
+  request: {
+    query: z.object({
+      channels: z
+        .preprocess(
+          (val) => (val === '' ? undefined : val),
+          z
+            .preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            )
+            .optional(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            allowEmptyValue: true,
+            description:
+              'Channels to report, an empty value selects none. Defaults to the enabled ones.',
+            in: 'query',
+            name: 'channels',
+            schema: { items: { type: 'string' }, type: 'array' },
+            required: false,
+          },
+        }),
+    }),
+  },
   responses: {
     200: {
       description: 'OK',

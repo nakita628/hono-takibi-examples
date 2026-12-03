@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-03",
     "generated": true,
     "config": "eeab6b6c2f076a24e9c9ef5aacc4d7d280dcb083a3c76e04ceb22beaea3b0071",
     "sources": {
       "https://raw.githubusercontent.com/cohere-ai/cohere-developer-experience/main/cohere-openapi.yaml": {
-        "etag": "W/\"7b696a5b72af71100cf67741f92e054b7d523d04be1a15d670ddba562083293a\"",
-        "sha256": "2a018e8f34bfd1ee4203c69583349290c7eedc2f0fbfe52bc65b061a70b7dec4"
+        "etag": "W/\"37793374389a75aa7937d1ba8cc04779e4db8077896c796f8beb72e51bfd4506\"",
+        "sha256": "cd7edf2a81f6acb451e7884840d708c57325e97fbd18b5ded26d7bf31bb95c56"
       },
       "https://raw.githubusercontent.com/cohere-ai/cohere-developer-experience/main/snippets/node/finetuning/create-finetuned-model.ts": {
         "etag": "W/\"8c67210a4884528002fec15884fa1a6a53b3b0d2a3a858be03fc7634abfd4911\"",

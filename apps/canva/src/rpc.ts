@@ -45,6 +45,13 @@ export async function getV1DesignsDesignIdAnalyticsLinks(
   return await parseResponse(client.v1.designs[':designId'].analytics.links.$get(args, options))
 }
 
+export async function getV1ApiSpecificationsVersion(
+  args: InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1['api-specifications'][':version'].$get(args, options))
+}
+
 export async function getV1AppsAppIdJwks(
   args: InferRequestType<(typeof client.v1.apps)[':appId']['jwks']['$get']>,
   options?: ClientRequestOptions,
@@ -317,6 +324,20 @@ export async function getV1ImageToDesignImportsJobId(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v1['image-to-design-imports'][':jobId'].$get(args, options))
+}
+
+export async function getV1Reviews(
+  args: InferRequestType<typeof client.v1.reviews.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.reviews.$get(args, options))
+}
+
+export async function patchV1DesignsDesignIdReview(
+  args: InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.designs[':designId'].review.$patch(args, options))
 }
 
 export async function postV1Exports(

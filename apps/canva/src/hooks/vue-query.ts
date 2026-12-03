@@ -531,6 +531,105 @@ export function useV1DesignsDesignIdAnalyticsLinks<
   )
 }
 
+export function getV1ApiSpecificationsVersionQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>
+  >,
+) {
+  return ['v1', '/v1/api-specifications/:version', toValue(args)] as const
+}
+
+export function getV1ApiSpecificationsVersionQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1ApiSpecificationsVersionQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1['api-specifications'][':version'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1ApiSpecificationsVersion<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getV1ApiSpecificationsVersionQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1ApiSpecificationsVersionQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1ApiSpecificationsVersionQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1['api-specifications'][':version'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getV1AppsAppIdJwksQueryKey(
   args: MaybeRefOrGetter<InferRequestType<(typeof client.v1.apps)[':appId']['jwks']['$get']>>,
 ) {
@@ -3583,6 +3682,145 @@ export function useV1ImageToDesignImportsJobId<
           }),
         )
       },
+    },
+    queryClient,
+  )
+}
+
+export function getV1ReviewsQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.reviews.$get>>,
+) {
+  return ['v1', '/v1/reviews', toValue(args)] as const
+}
+
+export function getV1ReviewsQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.reviews.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1ReviewsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.reviews.$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useV1Reviews<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.reviews.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>
+          >,
+          ReturnType<typeof getV1ReviewsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>>,
+    TError,
+    TData,
+    ReturnType<typeof getV1ReviewsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1ReviewsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.reviews.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPatchV1DesignsDesignIdReviewMutationKey() {
+  return ['v1', '/v1/designs/:designId/review', 'PATCH'] as const
+}
+
+export function getPatchV1DesignsDesignIdReviewMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.designs)[':designId']['review']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchV1DesignsDesignIdReviewMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>,
+    ) {
+      return parseResponse(client.v1.designs[':designId'].review.$patch(args, options))
+    },
+  })
+}
+
+export function usePatchV1DesignsDesignIdReview<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.designs)[':designId']['review']['$patch']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchV1DesignsDesignIdReviewMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
     },
     queryClient,
   )

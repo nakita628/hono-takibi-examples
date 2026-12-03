@@ -1,4 +1,4 @@
-<h1 id="cvat-rest-api">CVAT REST API v2.83.1</h1>
+<h1 id="cvat-rest-api">CVAT REST API v2.84.1</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -3011,6 +3011,7 @@ curl http://localhost:8080/api/invitations/string/decline \
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|The invitation has been declined|None|
+|400|Bad Request|The invitation is already accepted|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:

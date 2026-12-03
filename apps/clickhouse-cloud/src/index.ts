@@ -81,6 +81,7 @@ import {
   getV1OrganizationsOrganizationIdMembersUserIdNotificationSettingsRoute,
   patchV1OrganizationsOrganizationIdMembersUserIdNotificationSettingsRoute,
   getV1OrganizationsOrganizationIdUsageCostRoute,
+  getV1OrganizationsOrganizationIdObservabilityUsageCostRoute,
   getV1OrganizationsOrganizationIdInferenceUsageCostRoute,
   getV1OrganizationsOrganizationIdActiveBalancesRoute,
   getV1OrganizationsOrganizationIdCreditBalancesRoute,
@@ -130,6 +131,12 @@ import {
   getV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute,
   putV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute,
   deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute,
+  getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute,
+  postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute,
+  getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+  putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+  deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+  postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRoute,
   postV1OrganizationsOrganizationIdPostgresRoute,
   getV1OrganizationsOrganizationIdPostgresRoute,
   getV1OrganizationsOrganizationIdPostgresPrometheusRoute,
@@ -277,6 +284,7 @@ import {
   getV1OrganizationsOrganizationIdMembersUserIdNotificationSettingsRouteHandler,
   patchV1OrganizationsOrganizationIdMembersUserIdNotificationSettingsRouteHandler,
   getV1OrganizationsOrganizationIdUsageCostRouteHandler,
+  getV1OrganizationsOrganizationIdObservabilityUsageCostRouteHandler,
   getV1OrganizationsOrganizationIdInferenceUsageCostRouteHandler,
   getV1OrganizationsOrganizationIdActiveBalancesRouteHandler,
   getV1OrganizationsOrganizationIdCreditBalancesRouteHandler,
@@ -326,6 +334,12 @@ import {
   getV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRouteHandler,
   putV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRouteHandler,
   deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRouteHandler,
+  getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRouteHandler,
+  postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRouteHandler,
+  getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler,
+  putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler,
+  deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler,
+  postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRouteHandler,
   postV1OrganizationsOrganizationIdPostgresRouteHandler,
   getV1OrganizationsOrganizationIdPostgresRouteHandler,
   getV1OrganizationsOrganizationIdPostgresPrometheusRouteHandler,
@@ -708,6 +722,10 @@ export const api = app
     getV1OrganizationsOrganizationIdUsageCostRouteHandler,
   )
   .openapi(
+    getV1OrganizationsOrganizationIdObservabilityUsageCostRoute,
+    getV1OrganizationsOrganizationIdObservabilityUsageCostRouteHandler,
+  )
+  .openapi(
     getV1OrganizationsOrganizationIdInferenceUsageCostRoute,
     getV1OrganizationsOrganizationIdInferenceUsageCostRouteHandler,
   )
@@ -902,6 +920,30 @@ export const api = app
   .openapi(
     deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute,
     deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRouteHandler,
+  )
+  .openapi(
+    getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute,
+    getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRouteHandler,
+  )
+  .openapi(
+    postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute,
+    postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRouteHandler,
+  )
+  .openapi(
+    getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+    getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler,
+  )
+  .openapi(
+    putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+    putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler,
+  )
+  .openapi(
+    deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+    deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler,
+  )
+  .openapi(
+    postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRoute,
+    postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRouteHandler,
   )
   .openapi(
     postV1OrganizationsOrganizationIdPostgresRoute,

@@ -81,6 +81,7 @@ import type {
   getV1OrganizationsOrganizationIdMembersUserIdNotificationSettingsRoute,
   patchV1OrganizationsOrganizationIdMembersUserIdNotificationSettingsRoute,
   getV1OrganizationsOrganizationIdUsageCostRoute,
+  getV1OrganizationsOrganizationIdObservabilityUsageCostRoute,
   getV1OrganizationsOrganizationIdInferenceUsageCostRoute,
   getV1OrganizationsOrganizationIdActiveBalancesRoute,
   getV1OrganizationsOrganizationIdCreditBalancesRoute,
@@ -130,6 +131,12 @@ import type {
   getV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute,
   putV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute,
   deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute,
+  getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute,
+  postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute,
+  getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+  putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+  deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute,
+  postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRoute,
   postV1OrganizationsOrganizationIdPostgresRoute,
   getV1OrganizationsOrganizationIdPostgresRoute,
   getV1OrganizationsOrganizationIdPostgresPrometheusRoute,
@@ -680,6 +687,12 @@ export const getV1OrganizationsOrganizationIdUsageCostRouteHandler: RouteHandler
   throw new Error('Not implemented')
 }
 
+export const getV1OrganizationsOrganizationIdObservabilityUsageCostRouteHandler: RouteHandler<
+  typeof getV1OrganizationsOrganizationIdObservabilityUsageCostRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const getV1OrganizationsOrganizationIdInferenceUsageCostRouteHandler: RouteHandler<
   typeof getV1OrganizationsOrganizationIdInferenceUsageCostRoute
 > = async (c) => {
@@ -970,6 +983,42 @@ export const putV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSea
 
 export const deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRouteHandler: RouteHandler<
   typeof deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackSavedSearchesClickStackSavedSearchIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRouteHandler: RouteHandler<
+  typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRouteHandler: RouteHandler<
+  typeof postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler: RouteHandler<
+  typeof getV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler: RouteHandler<
+  typeof putV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRouteHandler: RouteHandler<
+  typeof deleteV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsClickStackAppIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRouteHandler: RouteHandler<
+  typeof postV1OrganizationsOrganizationIdServicesServiceIdClickstackAppsValidateRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

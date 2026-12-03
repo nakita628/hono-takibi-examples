@@ -66391,6 +66391,8 @@ OAuth2Provider Viewset
       "access_token_validity": "string",
       "refresh_token_validity": "string",
       "refresh_token_threshold": "string",
+      "refresh_token_revoke_family_on_reuse": true,
+      "refresh_token_reuse_grace_period": "string",
       "include_claims_in_id_token": true,
       "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -66485,6 +66487,8 @@ curl https://authentik.example.com/api/v3/providers/oauth2/ \
     "access_token_validity": "string",
     "refresh_token_validity": "string",
     "refresh_token_threshold": "string",
+    "refresh_token_revoke_family_on_reuse": true,
+    "refresh_token_reuse_grace_period": "string",
     "include_claims_in_id_token": true,
     "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -66533,6 +66537,8 @@ OAuth2Provider Viewset
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -66574,6 +66580,8 @@ OAuth2Provider Viewset
 |» access_token_validity|body|string|false|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |» refresh_token_validity|body|string|false|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |» refresh_token_threshold|body|string|false|When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).|
+|» refresh_token_revoke_family_on_reuse|body|boolean|false|When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.|
+|» refresh_token_reuse_grace_period|body|string|false|Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).|
 |» include_claims_in_id_token|body|boolean|false|Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.|
 |» signing_key|body|string(uuid) \| null|false|Key used to sign the tokens.|
 |» encryption_key|body|string(uuid) \| null|false|Key used to encrypt the tokens. When set, tokens will be encrypted and returned as JWEs.|
@@ -66630,6 +66638,8 @@ OAuth2Provider Viewset
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -67408,6 +67418,8 @@ OAuth2Provider Viewset
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -67496,6 +67508,8 @@ curl https://authentik.example.com/api/v3/providers/oauth2/0/ \
     "access_token_validity": "string",
     "refresh_token_validity": "string",
     "refresh_token_threshold": "string",
+    "refresh_token_revoke_family_on_reuse": true,
+    "refresh_token_reuse_grace_period": "string",
     "include_claims_in_id_token": true,
     "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -67544,6 +67558,8 @@ OAuth2Provider Viewset
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -67586,6 +67602,8 @@ OAuth2Provider Viewset
 |» access_token_validity|body|string|false|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |» refresh_token_validity|body|string|false|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |» refresh_token_threshold|body|string|false|When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).|
+|» refresh_token_revoke_family_on_reuse|body|boolean|false|When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.|
+|» refresh_token_reuse_grace_period|body|string|false|Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).|
 |» include_claims_in_id_token|body|boolean|false|Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.|
 |» signing_key|body|string(uuid) \| null|false|Key used to sign the tokens.|
 |» encryption_key|body|string(uuid) \| null|false|Key used to encrypt the tokens. When set, tokens will be encrypted and returned as JWEs.|
@@ -67642,6 +67660,8 @@ OAuth2Provider Viewset
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -67790,6 +67810,8 @@ curl https://authentik.example.com/api/v3/providers/oauth2/0/ \
     "access_token_validity": "string",
     "refresh_token_validity": "string",
     "refresh_token_threshold": "string",
+    "refresh_token_revoke_family_on_reuse": true,
+    "refresh_token_reuse_grace_period": "string",
     "include_claims_in_id_token": true,
     "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -67838,6 +67860,8 @@ OAuth2Provider Viewset
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -67880,6 +67904,8 @@ OAuth2Provider Viewset
 |» access_token_validity|body|string|false|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |» refresh_token_validity|body|string|false|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |» refresh_token_threshold|body|string|false|When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).|
+|» refresh_token_revoke_family_on_reuse|body|boolean|false|When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.|
+|» refresh_token_reuse_grace_period|body|string|false|Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).|
 |» include_claims_in_id_token|body|boolean|false|Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.|
 |» signing_key|body|string(uuid) \| null|false|Key used to sign the tokens.|
 |» encryption_key|body|string(uuid) \| null|false|Key used to encrypt the tokens. When set, tokens will be encrypted and returned as JWEs.|
@@ -67936,6 +67962,8 @@ OAuth2Provider Viewset
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -143240,6 +143268,8 @@ Serializer for OAuth2DynamicClientRegistration
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -143291,6 +143321,8 @@ OAuth2Provider Serializer
 |access_token_validity|string|false|none|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |refresh_token_validity|string|false|none|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |refresh_token_threshold|string|false|none|When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).|
+|refresh_token_revoke_family_on_reuse|boolean|false|none|When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.|
+|refresh_token_reuse_grace_period|string|false|none|Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).|
 |include_claims_in_id_token|boolean|false|none|Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.|
 |signing_key|string(uuid) \| null|false|none|Key used to sign the tokens.|
 |encryption_key|string(uuid) \| null|false|none|Key used to encrypt the tokens. When set, tokens will be encrypted and returned as JWEs.|
@@ -143352,6 +143384,8 @@ OAuth2Provider Serializer
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -143394,6 +143428,8 @@ OAuth2Provider Serializer
 |access_token_validity|string|false|none|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |refresh_token_validity|string|false|none|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |refresh_token_threshold|string|false|none|When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).|
+|refresh_token_revoke_family_on_reuse|boolean|false|none|When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.|
+|refresh_token_reuse_grace_period|string|false|none|Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).|
 |include_claims_in_id_token|boolean|false|none|Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.|
 |signing_key|string(uuid) \| null|false|none|Key used to sign the tokens.|
 |encryption_key|string(uuid) \| null|false|none|Key used to encrypt the tokens. When set, tokens will be encrypted and returned as JWEs.|
@@ -150086,6 +150122,8 @@ Outpost Serializer
       "access_token_validity": "string",
       "refresh_token_validity": "string",
       "refresh_token_threshold": "string",
+      "refresh_token_revoke_family_on_reuse": true,
+      "refresh_token_reuse_grace_period": "string",
       "include_claims_in_id_token": true,
       "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -158889,6 +158927,8 @@ Serializer for OAuth2DynamicClientRegistration
   "access_token_validity": "string",
   "refresh_token_validity": "string",
   "refresh_token_threshold": "string",
+  "refresh_token_revoke_family_on_reuse": true,
+  "refresh_token_reuse_grace_period": "string",
   "include_claims_in_id_token": true,
   "signing_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "encryption_key": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
@@ -158931,6 +158971,8 @@ OAuth2Provider Serializer
 |access_token_validity|string|false|none|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |refresh_token_validity|string|false|none|Tokens not valid on or after current time + this value (Format: hours=1;minutes=2;seconds=3).|
 |refresh_token_threshold|string|false|none|When refreshing a token, if the refresh token is valid for less than this duration, it will be renewed. When set to seconds=0, token will always be renewed. (Format: hours=1;minutes=2;seconds=3).|
+|refresh_token_revoke_family_on_reuse|boolean|false|none|When a refresh token which has already been rotated is used again, revoke all refresh and access tokens issued from the same authorization. Reuse indicates that the token may have been stolen.|
+|refresh_token_reuse_grace_period|string|false|none|Allow the most recently rotated refresh token to be used again for this duration without revoking its family, for clients which retry or send concurrent refresh requests. Only applies when revoking the family on reuse is enabled. (Format: hours=1;minutes=2;seconds=3).|
 |include_claims_in_id_token|boolean|false|none|Include User claims from scopes in the id_token, for applications that don't access the userinfo endpoint.|
 |signing_key|string(uuid) \| null|false|none|Key used to sign the tokens.|
 |encryption_key|string(uuid) \| null|false|none|Key used to encrypt the tokens. When set, tokens will be encrypted and returned as JWEs.|

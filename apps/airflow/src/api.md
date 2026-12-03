@@ -3547,6 +3547,9 @@ curl http://localhost:8080/api/v2/connections/test \
 
 Test an API connection.
 
+Send only ``connection_id`` to test the stored connection as it is, or a complete connection to
+test it exactly as given.
+
 This method first creates an in-memory transient conn_id & exports that to an env var,
 as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found.
 It also deletes the conn id env connection after the test.
@@ -3572,9 +3575,11 @@ It also deletes the conn id env connection after the test.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[ConnectionBody](#schemaconnectionbody)|true|none|
+|body|body|[ConnectionTestBody](#schemaconnectiontestbody)|true|none|
 |» connection_id|body|string|true|none|
-|» conn_type|body|string|true|none|
+|» conn_type|body|string \| null|false|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
 |» description|body|string \| null|false|none|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
@@ -3611,14 +3616,6 @@ It also deletes the conn id env connection after the test.
 }
 ```
 
-> 400 Response
-
-```json
-{
-  "detail": "string"
-}
-```
-
 > 401 Response
 
 ```json
@@ -3628,6 +3625,14 @@ It also deletes the conn id env connection after the test.
 ```
 
 > 403 Response
+
+```json
+{
+  "detail": "string"
+}
+```
+
+> 404 Response
 
 ```json
 {
@@ -3658,9 +3663,9 @@ It also deletes the conn id env connection after the test.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful Response|[ConnectionTestResponse](#schemaconnectiontestresponse)|
-|400|Bad Request|Bad Request|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
 |401|Unauthorized|Unauthorized|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
 |403|Forbidden|Forbidden|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
+|404|Not Found|Not Found|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="warning">
@@ -6553,6 +6558,9 @@ curl http://localhost:8080/api/v2/dagWarnings \
 `GET /api/v2/dagWarnings`
 
 Get a list of Dag warnings.
+
+Some warnings are computed for a whole Dag file rather than for a single Dag.
+Their message is replaced with a placeholder when the file also defines Dags the user cannot read.
 
 <h3 id="list-dag-warnings-parameters">Parameters</h3>
 
@@ -21780,6 +21788,49 @@ Connection serializer for responses.
 |password|string \| null|true|none|none|
 |extra|string \| null|true|none|none|
 |team_name|string \| null|true|none|none|
+
+<h2 id="tocS_ConnectionTestBody">ConnectionTestBody</h2>
+<!-- backwards compatibility -->
+<a id="schemaconnectiontestbody"></a>
+<a id="schema_ConnectionTestBody"></a>
+<a id="tocSconnectiontestbody"></a>
+<a id="tocsconnectiontestbody"></a>
+
+```json
+{
+  "connection_id": "string",
+  "conn_type": "string",
+  "description": "string",
+  "host": "string",
+  "login": "string",
+  "schema": "string",
+  "port": 0,
+  "password": "string",
+  "extra": "string",
+  "team_name": "string"
+}
+```
+
+Connection to test.
+
+Either only ``connection_id``, to test the stored connection as it is, or a complete
+connection, tested exactly as given. A stored connection's secrets are never
+combined with a connection supplied in the request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|connection_id|string|true|none|none|
+|conn_type|string \| null|false|none|none|
+|description|string \| null|false|none|none|
+|host|string \| null|false|none|none|
+|login|string \| null|false|none|none|
+|schema|string \| null|false|none|none|
+|port|integer \| null|false|none|none|
+|password|string \| null|false|none|none|
+|extra|string \| null|false|none|none|
+|team_name|string \| null|false|none|none|
 
 <h2 id="tocS_ConnectionTestQueuedResponse">ConnectionTestQueuedResponse</h2>
 <!-- backwards compatibility -->

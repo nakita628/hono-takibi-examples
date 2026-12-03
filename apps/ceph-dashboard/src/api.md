@@ -12498,7 +12498,7 @@ curl https://localhost:8443/api/nvmeof/subsystem/string/namespace/string \
 |---|---|---|---|---|
 |nqn|path|string|true|NVMeoF subsystem NQN|
 |nsid|path|string|true|NVMeoF Namespace ID|
-|force|query|string|false|Force remove the RBD image|
+|force|query|boolean|false|Force remove the RBD image|
 |gw_group|query|string|false|NVMeoF gateway group|
 |server_address|query|string|false|NVMeoF gateway address|
 |traddr|query|string|false|NVMeoF gateway address (deprecated)|
@@ -27958,6 +27958,12 @@ curl https://localhost:8443/api/telemetry/report \
         :return: Ceph and device report data
         :rtype: dict
         
+
+<h3 id="get-detailed-telemetry-report-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|channels|query|[string]|false|Channels to report, an empty value selects none. Defaults to the enabled ones.|
 
 > Example responses
 

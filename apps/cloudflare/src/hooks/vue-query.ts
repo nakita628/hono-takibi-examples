@@ -92644,6 +92644,140 @@ export function useAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleI
   )
 }
 
+export function getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/cloudforce-one/v2/threat-signals/articles/:article_id/processing',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id']['cloudforce-one'].v2['threat-signals'].articles[
+          ':article_id'
+        ].processing.$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessing<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<
+            typeof getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey
+          >
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['cloudforce-one']['v2']['threat-signals']['articles'][':article_id']['processing']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<
+      typeof getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey
+    >
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdProcessingQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id']['cloudforce-one'].v2['threat-signals'].articles[
+            ':article_id'
+          ].processing.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getPostAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdReprocessMutationKey() {
   return [
     'accounts',
@@ -99094,6 +99228,329 @@ export function usePostAccountsAccountIdContainersRegistriesDomainCredentials<
       TError,
       TOnMutateResult
     >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdContainersSnapshotsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/containers/snapshots', toValue(args)] as const
+}
+
+export function getAccountsAccountIdContainersSnapshotsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdContainersSnapshotsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].containers.snapshots.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdContainersSnapshots<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['containers']['snapshots']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdContainersSnapshotsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.accounts)[':account_id']['containers']['snapshots']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdContainersSnapshotsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdContainersSnapshotsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].containers.snapshots.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/containers/snapshots/:snapshot_id',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdContainersSnapshotsSnapshotIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdContainersSnapshotsSnapshotId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdContainersSnapshotsSnapshotIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationKey() {
+  return ['accounts', '/accounts/:account_id/containers/snapshots/:snapshot_id', 'DELETE'] as const
+}
+
+export function getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].containers.snapshots[':snapshot_id'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteAccountsAccountIdContainersSnapshotsSnapshotId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['containers']['snapshots'][':snapshot_id']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteAccountsAccountIdContainersSnapshotsSnapshotIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,

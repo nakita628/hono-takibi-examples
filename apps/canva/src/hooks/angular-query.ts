@@ -453,6 +453,88 @@ export function injectV1DesignsDesignIdAnalyticsLinks<
   })
 }
 
+export function getV1ApiSpecificationsVersionQueryKey(
+  args: InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>,
+) {
+  return ['v1', '/v1/api-specifications/:version', args] as const
+}
+
+export function getV1ApiSpecificationsVersionQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1ApiSpecificationsVersionQueryKey>
+  >({
+    queryKey: getV1ApiSpecificationsVersionQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v1['api-specifications'][':version'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectV1ApiSpecificationsVersion<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.v1)['api-specifications'][':version']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.v1)['api-specifications'][':version']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV1ApiSpecificationsVersionQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getV1ApiSpecificationsVersionQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
 export function getV1AppsAppIdJwksQueryKey(
   args: InferRequestType<(typeof client.v1.apps)[':appId']['jwks']['$get']>,
 ) {
@@ -3055,6 +3137,125 @@ export function injectV1ImageToDesignImportsJobId<
     return {
       ...getV1ImageToDesignImportsJobIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
+    }
+  })
+}
+
+export function getV1ReviewsQueryKey(args: InferRequestType<typeof client.v1.reviews.$get>) {
+  return ['v1', '/v1/reviews', args] as const
+}
+
+export function getV1ReviewsQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.v1.reviews.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>>,
+    TError,
+    TData,
+    ReturnType<typeof getV1ReviewsQueryKey>
+  >({
+    queryKey: getV1ReviewsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.v1.reviews.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectV1Reviews<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.v1.reviews.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.reviews.$get>>>>
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getV1ReviewsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getV1ReviewsQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  })
+}
+
+export function getPatchV1DesignsDesignIdReviewMutationKey() {
+  return ['v1', '/v1/designs/:designId/review', 'PATCH'] as const
+}
+
+export function getPatchV1DesignsDesignIdReviewMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.designs)[':designId']['review']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchV1DesignsDesignIdReviewMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>,
+    ) {
+      return parseResponse(client.v1.designs[':designId'].review.$patch(args, options))
+    },
+  })
+}
+
+export function injectPatchV1DesignsDesignIdReview<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.v1.designs)[':designId']['review']['$patch']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.v1.designs)[':designId']['review']['$patch']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPatchV1DesignsDesignIdReviewMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
   })
 }

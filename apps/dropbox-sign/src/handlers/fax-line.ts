@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFaxLineRoute,
-  getFaxLineAreaCodesRoute,
-  getFaxLineListRoute,
-  getFaxLineRoute,
-  postFaxLineCreateRoute,
   putFaxLineAddUserRoute,
+  getFaxLineAreaCodesRoute,
+  postFaxLineCreateRoute,
+  getFaxLineRoute,
+  deleteFaxLineRoute,
+  getFaxLineListRoute,
   putFaxLineRemoveUserRoute,
 } from '../routes'
 

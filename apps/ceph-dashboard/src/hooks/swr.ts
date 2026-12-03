@@ -26300,23 +26300,34 @@ export function usePutApiTelemetry<TError = unknown>(options?: {
   }
 }
 
-export function getGetApiTelemetryReportKey() {
-  return ['api', '/api/telemetry/report'] as const
+export function getGetApiTelemetryReportKey(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
+) {
+  return ['api', '/api/telemetry/report', args] as const
 }
 
-export function useGetApiTelemetryReport<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>>
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useGetApiTelemetryReport<TError = unknown>(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetApiTelemetryReportKey() : customKey) : null
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiTelemetryReportKey(args)
+        : customKey
+      : null
   return {
     swrKey,
     ...useSWR<
@@ -26328,25 +26339,34 @@ export function useGetApiTelemetryReport<TError = unknown>(options?: {
       TError
     >(
       swrKey,
-      async () => parseResponse(client.api.telemetry.report.$get(undefined, clientOptions)),
+      async () => parseResponse(client.api.telemetry.report.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetApiTelemetryReport<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>>
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useImmutableGetApiTelemetryReport<TError = unknown>(
+  args: InferRequestType<typeof client.api.telemetry.report.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.api.telemetry.report.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetApiTelemetryReportKey() : customKey) : null
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiTelemetryReportKey(args)
+        : customKey
+      : null
   return {
     swrKey,
     ...useSWRImmutable<
@@ -26358,7 +26378,7 @@ export function useImmutableGetApiTelemetryReport<TError = unknown>(options?: {
       TError
     >(
       swrKey,
-      async () => parseResponse(client.api.telemetry.report.$get(undefined, clientOptions)),
+      async () => parseResponse(client.api.telemetry.report.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }

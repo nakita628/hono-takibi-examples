@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getWhatsappCampaignsRoute,
+  postWhatsappCampaignsRoute,
+  getWhatsappCampaignsConfigRoute,
+  postWhatsappCampaignsTemplateRoute,
+  getWhatsappCampaignsTemplateListRoute,
+  postWhatsappCampaignsTemplateApprovalTemplateIdRoute,
   deleteWhatsappCampaignsCampaignIdRoute,
   getWhatsappCampaignsCampaignIdRoute,
-  getWhatsappCampaignsConfigRoute,
-  getWhatsappCampaignsRoute,
-  getWhatsappCampaignsTemplateListRoute,
-  postWhatsappCampaignsRoute,
-  postWhatsappCampaignsTemplateApprovalTemplateIdRoute,
-  postWhatsappCampaignsTemplateRoute,
   putWhatsappCampaignsCampaignIdRoute,
 } from '../routes'
 

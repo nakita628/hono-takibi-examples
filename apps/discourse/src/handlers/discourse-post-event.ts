@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getDiscoursePostEventEventsIcsRoute,
   getDiscoursePostEventEventsJsonRoute,
+  getDiscoursePostEventEventsIcsRoute,
 } from '../routes'
 
 export const getDiscoursePostEventEventsJsonRouteHandler: RouteHandler<

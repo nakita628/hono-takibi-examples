@@ -23,6 +23,27 @@ export async function getV2AccountsAccountId(
   return await parseResponse(client.v2.accounts[':accountId'].$get(args, options))
 }
 
+export async function getV2AccountsAccountIdPolicy(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.accounts[':accountId'].policy.$get(args, options))
+}
+
+export async function putV2AccountsAccountIdPolicy(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.accounts[':accountId'].policy.$put(args, options))
+}
+
+export async function deleteV2AccountsAccountIdPolicy(
+  args: InferRequestType<(typeof client.v2.accounts)[':accountId']['policy']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.accounts[':accountId'].policy.$delete(args, options))
+}
+
 export async function getV2AccountsAccountIdBalances(
   args: InferRequestType<(typeof client.v2.accounts)[':accountId']['balances']['$get']>,
   options?: ClientRequestOptions,
@@ -459,11 +480,11 @@ export async function getV2MandatesMandateIdApprovalsWalletOptions(
   )
 }
 
-export async function postV2TopUpLinks(
-  args: InferRequestType<(typeof client.v2)['top-up-links']['$post']>,
+export async function postV2AcceptanceTopUpLinks(
+  args: InferRequestType<(typeof client.v2.acceptance)['top-up-links']['$post']>,
   options?: ClientRequestOptions,
 ) {
-  return await parseResponse(client.v2['top-up-links'].$post(args, options))
+  return await parseResponse(client.v2.acceptance['top-up-links'].$post(args, options))
 }
 
 export async function getV2Disbursements(
@@ -610,6 +631,48 @@ export async function postV2EmbeddedWalletApiEndUsersUserIdEvmAddressSendAsset(
 ) {
   return await parseResponse(
     client.v2['embedded-wallet-api']['end-users'][':userId'].evm[':address'].send[':asset'].$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendPositions(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['positions']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2['embedded-wallet-api']['end-users'][':userId'].evm[':address'].lend.positions.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendDeposit(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['deposit']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2['embedded-wallet-api']['end-users'][':userId'].evm[':address'].lend.deposit.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postV2EmbeddedWalletApiEndUsersUserIdEvmAddressLendWithdraw(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm'][':address']['lend']['withdraw']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2['embedded-wallet-api']['end-users'][':userId'].evm[':address'].lend.withdraw.$post(
       args,
       options,
     ),
@@ -818,6 +881,32 @@ export async function postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddre
     client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][':address'][
       'borrow-positions'
     ].close.$post(args, options),
+  )
+}
+
+export async function postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendDeposit(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['deposit']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][
+      ':address'
+    ].lend.deposit.$post(args, options),
+  )
+}
+
+export async function postV2EmbeddedWalletApiEndUsersUserIdEvmSmartAccountsAddressLendWithdraw(
+  args: InferRequestType<
+    (typeof client.v2)['embedded-wallet-api']['end-users'][':userId']['evm']['smart-accounts'][':address']['lend']['withdraw']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2['embedded-wallet-api']['end-users'][':userId'].evm['smart-accounts'][
+      ':address'
+    ].lend.withdraw.$post(args, options),
   )
 }
 
@@ -1138,13 +1227,6 @@ export async function postV2EvmSmartAccountsAddressSpendPermissionsRevoke(
   )
 }
 
-export async function getV2LendPositions(
-  args: InferRequestType<typeof client.v2.lend.positions.$get>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.v2.lend.positions.$get(args, options))
-}
-
 export async function getV2LendVaults(
   args: InferRequestType<typeof client.v2.lend.vaults.$get>,
   options?: ClientRequestOptions,
@@ -1157,6 +1239,13 @@ export async function getV2LendVaultsVaultId(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v2.lend.vaults[':vaultId'].$get(args, options))
+}
+
+export async function getV2LendPositions(
+  args: InferRequestType<typeof client.v2.lend.positions.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.lend.positions.$get(args, options))
 }
 
 export async function postV2EvmAccountsAddressLendRedeemFees(
@@ -1509,6 +1598,56 @@ export async function getV2DataWebhooksSubscriptionsSubscriptionIdEvents(
 ) {
   return await parseResponse(
     client.v2.data.webhooks.subscriptions[':subscriptionId'].events.$get(args, options),
+  )
+}
+
+export async function getV2DataWebhooksSubscriptionsSubscriptionIdMatches(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.data.webhooks.subscriptions[':subscriptionId'].matches.$get(args, options),
+  )
+}
+
+export async function getV2DataWebhooksSubscriptionsSubscriptionIdMatchesMatchId(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['matches'][':matchId']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.data.webhooks.subscriptions[':subscriptionId'].matches[':matchId'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getV2DataWebhooksSubscriptionsSubscriptionIdDeliveries(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries.$get(args, options),
+  )
+}
+
+export async function getV2DataWebhooksSubscriptionsSubscriptionIdDeliveriesDeliveryId(
+  args: InferRequestType<
+    (typeof client.v2.data.webhooks.subscriptions)[':subscriptionId']['deliveries'][':deliveryId']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.data.webhooks.subscriptions[':subscriptionId'].deliveries[':deliveryId'].$get(
+      args,
+      options,
+    ),
   )
 }
 

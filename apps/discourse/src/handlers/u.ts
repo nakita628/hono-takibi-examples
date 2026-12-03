@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getUByExternalExternalIdJsonRoute,
-  getUByExternalProviderExternalIdJsonRoute,
-  getUUsernameEmailsJsonRoute,
   getUUsernameJsonRoute,
   putUUsernameJsonRoute,
+  getUByExternalExternalIdJsonRoute,
+  getUByExternalProviderExternalIdJsonRoute,
   putUUsernamePreferencesAvatarPickJsonRoute,
   putUUsernamePreferencesEmailJsonRoute,
   putUUsernamePreferencesUsernameJsonRoute,
+  getUUsernameEmailsJsonRoute,
 } from '../routes'
 
 export const getUUsernameJsonRouteHandler: RouteHandler<typeof getUUsernameJsonRoute> = async (

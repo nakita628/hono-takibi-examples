@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getEmbeddedSignUrlSignatureIdRoute,
   postEmbeddedEditUrlTemplateIdRoute,
+  getEmbeddedSignUrlSignatureIdRoute,
 } from '../routes'
 
 export const postEmbeddedEditUrlTemplateIdRouteHandler: RouteHandler<

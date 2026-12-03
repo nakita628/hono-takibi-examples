@@ -327,6 +327,14 @@ const SandboxNetworkConfigSchema = z
         description:
           "Whether sandbox URLs accept traffic without the sandbox's traffic access token. When omitted or null on create, the project's default applies, which is true unless the project changed it.",
       }),
+    exposeLocalhostPorts: z
+      .boolean()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "Whether services listening only on loopback (127.0.0.1, localhost, ::1) inside the sandbox are reachable through sandbox URLs. Services listening on all interfaces are reachable either way. When omitted or null on create, the project's default applies, which is true unless the project changed it. A sandbox keeps the value it was created with through pause and resume. Setting it to false needs a template built with a recent envd: for an older template the create is refused until the template is rebuilt, and a project default of false does not apply, so its sandboxes keep exposing them.",
+      }),
     allowOut: z
       .array(z.string())
       .exactOptional()
@@ -441,6 +449,27 @@ const SandboxAutoResumeConfigSchema = z
     required: ['enabled'],
   })
   .openapi('SandboxAutoResumeConfig')
+
+const SandboxPausedRetentionSecondsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'number' && Number.isSafeInteger(val)
+        ? BigInt(val)
+        : typeof val === 'string' && /^-?\d+$/.test(val)
+          ? BigInt(val)
+          : val,
+    z.int64().min(3600n).max(3153600000n),
+  )
+  .nullable()
+  .openapi({
+    type: ['integer', 'null'],
+    format: 'int64',
+    minimum: 3600,
+    maximum: 3153600000,
+    description:
+      'Seconds a paused sandbox may stay unused before it is deleted, from 1 hour to 100 years. The clock restarts every time a run of the sandbox ends, by pause or by kill. Null means the sandbox is never deleted automatically.',
+  })
+  .openapi('SandboxPausedRetentionSeconds')
 
 const SandboxOnTimeoutSchema = z
   .enum(['kill', 'pause'])
@@ -650,6 +679,14 @@ const SandboxSchema = z
       .nullable()
       .exactOptional()
       .openapi({ description: 'Base domain where the sandbox traffic is accessible' }),
+    cpuCount: CPUCountSchema.exactOptional().openapi({
+      description:
+        'Online vCPUs the sandbox runs with. A connect reports the count of the sandbox it returns, which differs from a requested cpuCount when the request was ignored. Absent from older API versions.',
+    }),
+    memoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions.",
+    }),
   })
   .openapi({ required: ['templateID', 'sandboxID', 'clientID', 'envdVersion'] })
   .openapi('Sandbox')
@@ -695,6 +732,30 @@ const SandboxDetailSchema = z
     network: SandboxNetworkConfigSchema.exactOptional(),
     lifecycle: SandboxLifecycleSchema.exactOptional(),
     pauseMode: SandboxPauseModeSchema.exactOptional(),
+    pausedRetentionSeconds: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description:
+          'Seconds the sandbox may stay paused and unused before it is deleted. Null when no retention is set.',
+      }),
+    expiresAt: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .openapi({
+        description:
+          'When the paused sandbox will be deleted. Null while the sandbox is running or pausing, and when no retention is set.',
+      }),
     volumeMounts: z.array(SandboxVolumeMountSchema).exactOptional(),
   })
   .openapi({
@@ -709,6 +770,8 @@ const SandboxDetailSchema = z
       'endAt',
       'state',
       'envdVersion',
+      'pausedRetentionSeconds',
+      'expiresAt',
     ],
   })
   .openapi('SandboxDetail')
@@ -784,6 +847,30 @@ const ListedSandboxSchema = z
     state: SandboxStateSchema,
     envdVersion: EnvdVersionSchema,
     envdUnresponsiveAtPause: EnvdUnresponsiveAtPauseSchema.exactOptional(),
+    pausedRetentionSeconds: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description:
+          'Seconds the sandbox may stay paused and unused before it is deleted. Null when no retention is set.',
+      }),
+    expiresAt: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .openapi({
+        description:
+          'When the paused sandbox will be deleted. Null while the sandbox is running or pausing, and when no retention is set.',
+      }),
     volumeMounts: z.array(SandboxVolumeMountSchema).exactOptional(),
   })
   .openapi({
@@ -798,6 +885,8 @@ const ListedSandboxSchema = z
       'endAt',
       'state',
       'envdVersion',
+      'pausedRetentionSeconds',
+      'expiresAt',
     ],
   })
   .openapi('ListedSandbox')
@@ -845,6 +934,10 @@ const NewSandboxSchema = z
     cpuCount: CPUCountSchema.exactOptional().openapi({
       description:
         "Online vCPU target for the sandbox. Defaults to the template's cpuCount; at most its maxCpuCount (fixed-size templates accept only their cpuCount).",
+    }),
+    memoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory for the sandbox in MiB. Defaults to the template's memoryMB; at most its maxMemoryMB, in steps of 128 MiB above memoryMB (templates without a maxMemoryMB accept only their memoryMB).",
     }),
     autoPause: z
       .boolean()
@@ -898,6 +991,10 @@ const NewSandboxV2Schema = z
       description:
         "Online vCPU target for the sandbox. Defaults to the template's cpuCount; at most its maxCpuCount (fixed-size templates accept only their cpuCount).",
     }),
+    memoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory for the sandbox in MiB. Defaults to the template's memoryMB; at most its maxMemoryMB, in steps of 128 MiB above memoryMB (templates without a maxMemoryMB accept only their memoryMB).",
+    }),
     autoPause: z
       .boolean()
       .default(false)
@@ -912,6 +1009,7 @@ const NewSandboxV2Schema = z
           'Controls the snapshot kind taken when the sandbox auto-pauses on timeout (only relevant when autoPause is true). When false, the auto-pause drops the in-memory state and persists only the filesystem (a filesystem-only snapshot); resuming it cold-boots (reboots) the sandbox from disk. Such a snapshot cannot be auto-resumed by traffic and must be resumed explicitly, so it cannot be combined with autoResume. Defaults to true (full memory snapshot).',
       }),
     autoResume: SandboxAutoResumeConfigSchema.exactOptional(),
+    pausedRetentionSeconds: SandboxPausedRetentionSecondsSchema.exactOptional(),
     allow_internet_access: z
       .boolean()
       .exactOptional()
@@ -944,6 +1042,10 @@ const ResumedSandboxSchema = z
     cpuCount: CPUCountSchema.exactOptional().openapi({
       description:
         "Online vCPU target for the resumed sandbox. Defaults to the snapshot's cpuCount; at most the template's maxCpuCount (fixed-size templates accept only their cpuCount).",
+    }),
+    memoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory for the resumed sandbox in MiB. Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB.",
     }),
     autoPause: z
       .boolean()
@@ -1001,9 +1103,22 @@ const ConnectSandboxV2Schema = z
         description:
           'Defaults to true. When false and the sandbox is paused, resume from disk state only: the sandbox cold-boots fresh and any memory in the snapshot is ignored, never modified or deleted. Disk state has crash-recovery semantics — writes not flushed before the pause may be lost. A no-op for snapshots that contain no memory. Rejected with an error in environments where this capability is not enabled, never silently downgraded to a memory restore. A snapshot taken while the sandbox guest agent was not responding (envdUnresponsiveAtPause) can only be resumed this way, and needs no enablement.',
       }),
+    memoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory for the sandbox in MiB when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB. A sandbox that is already running keeps its size and the field is ignored. For a paused sandbox, a size the snapshot or the team cannot take is refused with 400; a size it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's memoryMB reports the size the sandbox runs with.",
+    }),
+    cpuCount: CPUCountSchema.exactOptional().openapi({
+      description:
+        "Online vCPU target for the sandbox when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the snapshot's cpuCount; for a resizable template (one with maxCpuCount) that count is lowered to the team's vCPU limit when above it. A requested count is at most the template's maxCpuCount (fixed-size templates accept only their cpuCount) and the team's vCPU limit, and is refused when resizable templates are not enabled for the team. Like memoryMB: a sandbox that is already running keeps its count and the field is ignored. For a paused sandbox, a count the snapshot or the team cannot take is refused with 400; a count it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's cpuCount reports the count the sandbox runs with.",
+    }),
   })
   .openapi({ required: [] })
   .openapi('ConnectSandboxV2')
+
+const SandboxPausedRetentionRequestSchema = z
+  .object({ pausedRetentionSeconds: SandboxPausedRetentionSecondsSchema })
+  .openapi({ required: ['pausedRetentionSeconds'] })
+  .openapi('SandboxPausedRetentionRequest')
 
 const SandboxTimeoutRequestSchema = z
   .object({
@@ -1102,7 +1217,7 @@ const ErrorSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Machine-readable semantic error code. Not a closed set; initial values: sandbox_capacity_unavailable, sandbox_placement_timeout, sandbox_no_compatible_node, sandbox_create_failed (a node could not create the sandbox this time; retry), sandbox_create_refused (a node refused the sandbox for a reason no retry changes, such as a vcpu count out of bounds in the stored build; a server error, since no request field reaches that check), internal_server_error, secret_limit_reached, idempotency_request_mismatch, idempotency_in_progress, idempotency_outcome_unknown, cluster_registration_invalid, cluster_registration_conflict, cluster_assignment_invalid, cluster_assignment_project_not_found, cluster_assignment_cluster_not_found, cluster_assignment_already_assigned, cluster_assignment_cluster_deleting, sandbox_snapshot_guest_agent_unresponsive (a plain resume of a snapshot taken while the sandbox guest agent was not responding; resume it with memory: false).',
+          'Machine-readable semantic error code. Not a closed set; initial values: sandbox_capacity_unavailable, sandbox_placement_timeout, sandbox_no_compatible_node, sandbox_create_failed (a node could not create the sandbox this time; retry), sandbox_create_refused (a node refused the sandbox for a reason no retry changes, such as a vcpu count out of bounds in the stored build; a server error, since no request field reaches that check), internal_server_error, secret_limit_reached, idempotency_request_mismatch, idempotency_in_progress, idempotency_outcome_unknown, sandbox_snapshot_guest_agent_unresponsive (a plain resume of a snapshot taken while the sandbox guest agent was not responding; resume it with memory: false).',
       }),
     message: z.string().openapi({ description: 'Error' }),
   })
@@ -1392,24 +1507,6 @@ const TeamLimitsResponseSchema = z
   .openapi({ required: ['limits'] })
   .openapi('TeamLimitsResponse')
 
-const ClusterDetailSchema = z
-  .object({
-    id: z.uuid(),
-    name: z.string(),
-    endpoint: z.string(),
-    endpointTls: z.boolean(),
-    sandboxProxyDomain: z.string().nullable().exactOptional(),
-    authOrgId: z.string().nullable().exactOptional(),
-    deletionProtection: z
-      .boolean()
-      .openapi({ description: 'While true, deleting the cluster is refused.' }),
-  })
-  .openapi({
-    description: "A cluster's configuration. The cluster's token is never returned.",
-    required: ['id', 'name', 'endpoint', 'endpointTls', 'deletionProtection'],
-  })
-  .openapi('ClusterDetail')
-
 const ClusterTeamListItemSchema = z
   .object({
     id: z.uuid(),
@@ -1421,6 +1518,33 @@ const ClusterTeamListItemSchema = z
   })
   .openapi({ required: ['id', 'email', 'isBanned', 'createdAt'] })
   .openapi('ClusterTeamListItem')
+
+const ClusterTeamCountSchema = z
+  .object({
+    clusterId: z.uuid(),
+    teamCount: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Number of live teams assigned to the cluster',
+      }),
+  })
+  .openapi({ required: ['clusterId', 'teamCount'] })
+  .openapi('ClusterTeamCount')
+
+const ClusterTeamCountListSchema = z
+  .object({ items: z.array(ClusterTeamCountSchema) })
+  .openapi({ required: ['items'] })
+  .openapi('ClusterTeamCountList')
 
 const ClusterTeamListResponseSchema = z
   .object({
@@ -1443,134 +1567,6 @@ const ClusterTeamListResponseSchema = z
   })
   .openapi({ required: ['items', 'total'] })
   .openapi('ClusterTeamListResponse')
-
-const ClusterDetailWithTeamsSchema = z
-  .object({
-    cluster: ClusterDetailSchema,
-    teams: ClusterTeamListResponseSchema,
-    teamCount: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Teams assigned to the cluster. Must be 0 before the cluster can be deleted.',
-      }),
-    templateCount: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Live templates on the cluster. Deleting the cluster deletes them.',
-      }),
-  })
-  .openapi({ required: ['cluster', 'teams', 'teamCount', 'templateCount'] })
-  .openapi('ClusterDetailWithTeams')
-
-const ClusterListItemSchema = z
-  .object({
-    id: z.uuid(),
-    name: z.string(),
-    endpoint: z.string(),
-    sandboxProxyDomain: z.string().nullable().exactOptional(),
-    teamCount: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Number of teams assigned to the cluster.',
-      }),
-  })
-  .openapi({ required: ['id', 'name', 'endpoint', 'teamCount'] })
-  .openapi('ClusterListItem')
-
-const ClusterListResponseSchema = z
-  .object({
-    items: z.array(ClusterListItemSchema),
-    total: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Number of clusters matching the search, ignoring limit and offset',
-      }),
-  })
-  .openapi({ required: ['items', 'total'] })
-  .openapi('ClusterListResponse')
-
-const AdminClusterCreateRequestSchema = z
-  .object({
-    cluster_id: z
-      .uuid()
-      .exactOptional()
-      .openapi({
-        description:
-          'Optional stable identifier for idempotent creation. Reuse succeeds only when the immutable configuration is identical.',
-      }),
-    name: z.string().min(1),
-    endpoint: z.string().min(1),
-    endpoint_tls: z.boolean(),
-    token: z.string().min(1),
-    sandbox_proxy_domain: z.string().nullable().exactOptional(),
-    auth_org_id: z.string().nullable().exactOptional(),
-    telemetry_client_id: z.string().min(1).exactOptional(),
-  })
-  .openapi({ required: ['name', 'endpoint', 'endpoint_tls', 'token'] })
-  .openapi('AdminClusterCreateRequest')
-
-const ClusterUpdateRequestSchema = z
-  .object({
-    name: z.string().min(1).exactOptional(),
-    endpoint: z.string().min(1).exactOptional(),
-    endpointTls: z.boolean().exactOptional(),
-    sandboxProxyDomain: z.string().nullable().exactOptional(),
-    authOrgId: z.string().nullable().exactOptional(),
-    deletionProtection: z.boolean().exactOptional(),
-  })
-  .openapi({
-    description:
-      'Partial update; only the properties present are written. An explicit null or an empty string clears `sandboxProxyDomain` or `authOrgId`.',
-    required: [],
-  })
-  .openapi('ClusterUpdateRequest')
-
-const ClusterTokenRotateRequestSchema = z
-  .object({
-    token: z.string().min(1).openapi({ description: 'New cluster access token. Write-only.' }),
-  })
-  .openapi({ required: ['token'] })
-  .openapi('ClusterTokenRotateRequest')
 
 const AdminSandboxKillResultSchema = z
   .object({
@@ -2193,6 +2189,81 @@ const AdminTemplateAliasesSchema = z
   .openapi({ required: ['templateID', 'public', 'team', 'aliases'] })
   .openapi('AdminTemplateAliases')
 
+const AdminTemplateAliasResolveRequestSchema = z
+  .object({
+    namespace: z
+      .string()
+      .min(1)
+      .openapi({
+        description: 'Namespace to resolve each name in, next to the alias without a namespace',
+      }),
+    names: z
+      .array(z.string().min(1))
+      .min(1)
+      .max(200)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({ description: 'Aliases to resolve, matched exactly' }),
+  })
+  .openapi({ required: ['namespace', 'names'] })
+  .openapi('AdminTemplateAliasResolveRequest')
+
+const AdminResolvedTemplateAliasSchema = z
+  .object({
+    alias: z.string().openapi({ description: 'The alias' }),
+    namespace: z
+      .string()
+      .nullable()
+      .openapi({
+        description: 'Namespace of the alias, or null for an alias that resolves for every team',
+      }),
+  })
+  .openapi({ required: ['alias', 'namespace'] })
+  .openapi('AdminResolvedTemplateAlias')
+
+const AdminResolvedTemplateSchema = z
+  .object({
+    templateID: z
+      .string()
+      .openapi({ description: 'Identifier of the template that holds the alias' }),
+    public: z.boolean().openapi({ description: 'Whether the template is public' }),
+    aliases: z
+      .array(AdminResolvedTemplateAliasSchema)
+      .exactOptional()
+      .openapi({ description: 'Every alias of the template, in any namespace' }),
+  })
+  .openapi({ required: ['templateID', 'public'] })
+  .openapi('AdminResolvedTemplate')
+
+const AdminTemplateAliasResolutionSchema = z
+  .object({
+    name: z.string().openapi({ description: 'The name as given' }),
+    naked: AdminResolvedTemplateSchema.nullable().openapi({
+      description:
+        'The template holding the name as an alias without a namespace, null when none does',
+    }),
+    namespaced: AdminResolvedTemplateSchema.nullable().openapi({
+      description: 'The template holding the name in the requested namespace, null when none does',
+    }),
+  })
+  .openapi({ required: ['name', 'naked', 'namespaced'] })
+  .openapi('AdminTemplateAliasResolution')
+
+const AdminTemplateAliasResolveResponseSchema = z
+  .object({
+    results: z
+      .array(AdminTemplateAliasResolutionSchema)
+      .openapi({ description: 'One entry per requested name, in request order' }),
+  })
+  .openapi({ required: ['results'] })
+  .openapi('AdminTemplateAliasResolveResponse')
+
 const AdminTemplateAliasCreateRequestSchema = z
   .object({
     templateID: z
@@ -2280,7 +2351,14 @@ const TemplateBuildSchema = z
     maxCpuCount: CPUCountSchema.exactOptional().openapi({
       description: 'Maximum CPU count for resizable templates; absent for fixed-size templates.',
     }),
-    memoryMB: MemoryMBSchema,
+    memoryMB: MemoryMBSchema.openapi({
+      description:
+        "Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at. A create that names no memoryMB starts at this size.",
+    }),
+    maxMemoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory the template's sandboxes can grow to, in MiB; absent for templates whose memory cannot grow.",
+    }),
     diskSizeMB: DiskSizeMBSchema.exactOptional(),
     envdVersion: EnvdVersionSchema.exactOptional(),
   })
@@ -2294,6 +2372,12 @@ const AdminTemplateLookupSchema = z
     names: z
       .array(z.string())
       .openapi({ description: 'Names of the template (namespace/alias format when namespaced)' }),
+    aliases: z
+      .array(AdminTemplateAliasSchema)
+      .openapi({
+        description:
+          "The template's aliases, those without a namespace first, then by namespace and alias\n",
+      }),
     public: z.boolean().openapi({ description: 'Whether the template is public' }),
     createdAt: z.iso
       .datetime({ offset: true })
@@ -2340,6 +2424,7 @@ const AdminTemplateLookupSchema = z
       'templateID',
       'team',
       'names',
+      'aliases',
       'public',
       'createdAt',
       'lastSpawnedAt',
@@ -2367,7 +2452,14 @@ const TemplateSchema = z
     maxCpuCount: CPUCountSchema.exactOptional().openapi({
       description: 'Maximum CPU count for resizable templates; absent for fixed-size templates.',
     }),
-    memoryMB: MemoryMBSchema,
+    memoryMB: MemoryMBSchema.openapi({
+      description:
+        "Memory in MiB a sandbox created from this template starts with: the build's memory, or for a snapshot template of a grown sandbox the size it was taken at. A create that names no memoryMB starts at this size.",
+    }),
+    maxMemoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory the template's sandboxes can grow to, in MiB; absent for templates whose memory cannot grow.",
+    }),
     diskSizeMB: DiskSizeMBSchema,
     public: z
       .boolean()
@@ -2772,6 +2864,10 @@ const TemplateBuildRequestV3Schema = z
         "Maximum CPU count the template's sandboxes can be resized to; makes the template resizable. Must be at least cpuCount.",
     }),
     memoryMB: MemoryMBSchema.exactOptional(),
+    maxMemoryMB: MemoryMBSchema.exactOptional().openapi({
+      description:
+        "Memory the template's sandboxes can grow to, in MiB. memoryMB is what they boot with; the rest is added when a sandbox asks for it. Must be at least memoryMB, and the difference a multiple of 128 MiB.",
+    }),
     minFreeDiskMb: MinFreeDiskMbSchema.exactOptional(),
   })
   .openapi({ required: [] })
@@ -4018,19 +4114,6 @@ const WebhookDeliveriesListPayloadSchema = z
   })
   .openapi('WebhookDeliveriesListPayload')
 
-const ManagementClusterRegistrationRequestSchema = z
-  .object({
-    name: z.string().min(1),
-    endpoint: z.string().min(1),
-    endpoint_tls: z.boolean(),
-    token: z.string().min(1),
-    sandbox_proxy_domain: z.string().nullable().exactOptional(),
-    auth_org_id: z.string().nullable().exactOptional(),
-    telemetry_client_id: z.string().min(1).exactOptional(),
-  })
-  .openapi({ required: ['name', 'endpoint', 'endpoint_tls', 'token'] })
-  .openapi('ManagementClusterRegistrationRequest')
-
 const ManagementClusterProjectsSchema = z
   .object({ project_ids: z.array(z.uuid()) })
   .openapi({ required: ['project_ids'] })
@@ -4044,6 +4127,13 @@ const SandboxSettingsSchema = z
       .openapi({
         description:
           'Whether new sandboxes without an explicit network.allowPublicTraffic accept traffic without a traffic access token. Omission uses the public default. Existing sandboxes, resumes and forks keep their settings.',
+      }),
+    defaultExposeLocalhostPorts: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether new sandboxes without an explicit network.exposeLocalhostPorts make services listening only on loopback reachable through sandbox URLs. Omission exposes them. Existing sandboxes, resumes and forks keep their settings.',
       }),
   })
   .openapi({ required: [] })
@@ -4088,7 +4178,7 @@ const ManagementProjectUpsertRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Cluster assignment to synchronize. Omission preserves the existing assignment.',
+          "Remote cluster fixed at creation. Omit to create a local project or to preserve an existing project's cluster. A different cluster returns 409. The response reports the stored cluster; local projects omit it.",
       }),
     name: z.string().min(1).max(255),
     slug: z
@@ -4107,7 +4197,7 @@ const ManagementProjectUpsertRequestSchema = z
   })
   .openapi({
     description:
-      "The properties of a project this side stores. Name, slug and email are synchronized on every push. The optional cluster assignment is preserved when omitted.\n\nA project's tier is not among them, and this side assigns none. Limits arrive separately and in full through managementUpsertProjectLimits.",
+      "The properties of a project this side stores. Name, slug and email are synchronized on every accepted push. The cluster is fixed at creation.\n\nA project's tier is not among them, and this side assigns none. Limits arrive separately and in full through managementUpsertProjectLimits.",
     required: ['name', 'slug', 'email'],
   })
   .openapi('ManagementProjectUpsertRequest')
@@ -6158,6 +6248,37 @@ export const postSandboxesSandboxIDTimeoutRoute = createRoute({
   ],
 })
 
+export const putSandboxesSandboxIDPausedRetentionRoute = createRoute({
+  method: 'put',
+  path: '/sandboxes/{sandboxID}/paused-retention',
+  tags: ['sandboxes'],
+  summary: 'Set the paused sandbox retention',
+  description:
+    "Replace the sandbox's paused retention (pausedRetentionSeconds); null removes it. For a paused sandbox the clock restarts: expiresAt becomes the time of the request plus the new retention, or null when the retention is removed. A running sandbox keeps the new retention for when its current run ends.",
+  request: {
+    params: z.object({ sandboxID: SandboxIDParamsSchema }),
+    body: {
+      content: { 'application/json': { schema: SandboxPausedRetentionRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    204: { description: 'Successfully set the paused sandbox retention' },
+    400: _400Response,
+    401: _401Response,
+    404: _404Response,
+    409: _409Response,
+    429: _429Response,
+    500: _500Response,
+  },
+  security: [
+    { ApiKeyAuth: [] },
+    { AuthProviderBearerAuth: [], AuthProviderTeamAuth: [] },
+    { AdminApiKeyAuth: [], AdminTeamAuth: [] },
+    { AdminJWTAuth: [], AdminTeamAuth: [] },
+  ],
+})
+
 export const putSandboxesSandboxIDNetworkRoute = createRoute({
   method: 'put',
   path: '/sandboxes/{sandboxID}/network',
@@ -8024,39 +8145,13 @@ export const getUnstableManagementTelemetryNamesRoute = createRoute({
   security: [],
 })
 
-export const putUnstableManagementClustersClusterIDRoute = createRoute({
-  method: 'put',
-  path: '/unstable/management/clusters/{clusterID}',
-  tags: ['admin'],
-  summary: 'Register a cluster.',
-  description:
-    'A cluster registered here for the first time starts with deletion protection turned off. Registering an existing cluster again with the same auth organization updates its endpoint, TLS setting, sandbox proxy domain and token, while preserving its regional display name and deletion protection, then sets a telemetry client ID the cluster does not have yet. An omitted telemetry client ID preserves the stored one. A different auth organization returns a conflict with error_code cluster_registration_conflict, and so does a telemetry client ID different from the stored one, after the endpoint, TLS setting, sandbox proxy domain and token are updated. An invalid registration returns 400 with error_code cluster_registration_invalid.',
-  operationId: 'managementRegisterCluster',
-  request: {
-    params: z.object({ clusterID: ClusterIDParamsSchema }),
-    body: {
-      content: { 'application/json': { schema: ManagementClusterRegistrationRequestSchema } },
-      required: true,
-    },
-  },
-  responses: {
-    204: { description: 'Cluster registration is present.' },
-    400: _400Response,
-    401: _401Response,
-    409: _409Response,
-    500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminJWTAuth: [] }],
-})
-
 export const deleteUnstableManagementClustersClusterIDRoute = createRoute({
   method: 'delete',
   path: '/unstable/management/clusters/{clusterID}',
   tags: ['admin'],
   summary: 'Delete a cluster and its environments.',
   description:
-    "Deletes a cluster after all team assignments are detached. Deletion protection on the cluster rejects the deletion, and so does a live team assignment, before anything changes. In one transaction it then soft-deletes every live template, snapshot template and paused sandbox snapshot on the cluster, releases their aliases, and releases all environment references while preserving environment and build history, and afterwards the cluster service deletes the cluster. A team assigned between those two steps returns a conflict with the templates already deleted; repeating the deletion once that team is detached completes it. The local cluster's nil ID is rejected. Repeating a completed deletion succeeds.",
+    "Deletes a cluster after all team assignments are detached. Deletion protection on the cluster rejects the deletion, and so does a live team assignment, before anything changes. In one transaction, which no team assignment can interleave with, it then soft-deletes every live template, snapshot template and paused sandbox snapshot on the cluster, releases their aliases, and releases all environment references while preserving environment and build history; the cluster service records the deletion and then deletes the cluster. An assignment requested meanwhile waits and is then refused. If the cluster service does not delete the cluster, nothing is soft-deleted and the cluster stays recorded as being deleted. Deleting an absent cluster still releases its templates, and is refused while a live team is assigned to it. The local cluster's nil ID is rejected. Repeating a completed deletion succeeds.",
   operationId: 'managementDeleteCluster',
   request: { params: z.object({ clusterID: ClusterIDParamsSchema }) },
   responses: {
@@ -8070,35 +8165,20 @@ export const deleteUnstableManagementClustersClusterIDRoute = createRoute({
   security: [{ AdminJWTAuth: [] }],
 })
 
-export const putUnstableManagementClustersClusterIDTelemetryRoute = createRoute({
-  method: 'put',
-  path: '/unstable/management/clusters/{clusterID}/telemetry',
+export const deleteUnstableManagementClustersClusterIDRegistrationRoute = createRoute({
+  method: 'delete',
+  path: '/unstable/management/clusters/{clusterID}/registration',
   tags: ['admin'],
-  summary: 'Update the telemetry identity of an existing cluster.',
-  description:
-    'Changes only the telemetry client mapping. Missing or deleting clusters are refused; connection settings, credentials and names are preserved.',
-  operationId: 'managementUpdateClusterTelemetry',
-  request: {
-    params: z.object({ clusterID: ClusterIDParamsSchema }),
-    body: {
-      content: {
-        'application/json': {
-          schema: z
-            .object({ telemetry_client_id: z.string().min(1) })
-            .openapi({ required: ['telemetry_client_id'] }),
-        },
-      },
-      required: true,
-    },
-  },
+  summary: 'Remove a cluster and leave surviving projects without a runtime.',
+  operationId: 'managementRemoveClusterRegistration',
+  request: { params: z.object({ clusterID: ClusterIDParamsSchema }) },
   responses: {
-    204: { description: 'Telemetry identity updated.' },
-    400: _400Response,
-    401: _401Response,
-    404: _404Response,
+    204: {
+      description:
+        'Surviving projects keep their original cluster and lose runtime access. To run on another cluster, create a project with a new ID. Deleting the old project releases its slug but does not transfer its templates or API keys.',
+    },
     409: _409Response,
     500: _500Response,
-    503: _503Response,
   },
   security: [{ AdminJWTAuth: [] }],
 })
@@ -8130,7 +8210,7 @@ export const putUnstableManagementClustersClusterIDDeletionRoute = createRoute({
   tags: ['admin'],
   summary: 'Record that a cluster is being deleted.',
   description:
-    "Records that the caller is deleting the cluster, for a caller that deletes the cluster's teams before the cluster itself. Refused while the cluster has deletion protection turned on; a protection change in flight commits before or after the check, never between. Once recorded, deletion protection cannot be turned on, so the cluster delete that follows is not refused for protection, and no team can be newly assigned to the cluster. An assignment either commits before the deletion is recorded, where the caller's next project listing finds it, or is refused with cluster_assignment_cluster_deleting. Succeeds when the cluster is absent. Repeating the request succeeds. The local cluster's nil ID is rejected.",
+    "Records that the caller is deleting the cluster, for a caller that deletes the cluster's teams before the cluster itself. Refused while the cluster has deletion protection turned on; a protection change in flight commits before or after the check, never between. Once recorded, deletion protection cannot be turned on, so the cluster delete that follows is not refused for protection, and no team can be newly assigned to the cluster. An assignment either commits before this request returns, where the caller's next project listing finds it, or is refused with a conflict. Succeeds when the cluster is absent. Repeating the request succeeds. The local cluster's nil ID is rejected.",
   operationId: 'managementRequestClusterDeletion',
   request: { params: z.object({ clusterID: ClusterIDParamsSchema }) },
   responses: {
@@ -8162,78 +8242,11 @@ export const getUnstableManagementClustersClusterIDDestroyReadinessRoute = creat
     401: _401Response,
     409: {
       description:
-        'The cluster has deletion protection turned on, or more than one team uses it and the other teams and their templates must move off it before destroying the cluster.',
+        'The cluster has deletion protection turned on, or more than one team still uses it.',
       content: { 'application/json': { schema: ErrorSchema } },
     },
     500: _500Response,
     503: _503Response,
-  },
-  security: [{ AdminJWTAuth: [] }],
-})
-
-export const putUnstableManagementProjectsProjectIDClusterClusterIDRoute = createRoute({
-  method: 'put',
-  path: '/unstable/management/projects/{projectID}/cluster/{clusterID}',
-  tags: ['admin'],
-  summary: 'Assign a cluster to a project.',
-  description:
-    'Assigns the cluster when the project has no cluster assigned. Replaying the identical assignment succeeds; replacing a different assigned cluster returns a conflict. Answers 404 when the project is missing or deleted.',
-  operationId: 'managementAssignProjectCluster',
-  request: {
-    params: z.object({
-      projectID: z
-        .uuid()
-        .openapi({
-          param: {
-            name: 'projectID',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', format: 'uuid' },
-          },
-        }),
-      clusterID: ClusterIDParamsSchema,
-    }),
-  },
-  responses: {
-    204: { description: 'Cluster is assigned to the project.' },
-    400: _400Response,
-    401: _401Response,
-    404: _404Response,
-    409: _409Response,
-    500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminJWTAuth: [] }],
-})
-
-export const deleteUnstableManagementProjectsProjectIDClusterClusterIDRoute = createRoute({
-  method: 'delete',
-  path: '/unstable/management/projects/{projectID}/cluster/{clusterID}',
-  tags: ['admin'],
-  summary: 'Detach a cluster assignment from a project.',
-  description: 'Answers 404 when the project is missing or deleted.',
-  operationId: 'managementDetachProjectCluster',
-  request: {
-    params: z.object({
-      projectID: z
-        .uuid()
-        .openapi({
-          param: {
-            name: 'projectID',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', format: 'uuid' },
-          },
-        }),
-      clusterID: ClusterIDParamsSchema,
-    }),
-  },
-  responses: {
-    204: { description: 'The matching assignment is absent.' },
-    401: _401Response,
-    404: _404Response,
-    409: _409Response,
-    500: _500Response,
   },
   security: [{ AdminJWTAuth: [] }],
 })
@@ -8276,7 +8289,11 @@ export const putUnstableManagementProjectsProjectIDRoute = createRoute({
     404: _404Response,
     409: _409Response,
     500: _500Response,
-    503: _503Response,
+    503: {
+      description: 'Cluster admission is unavailable. The project upsert can be retried.',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
   },
   security: [{ AdminJWTAuth: [] }],
 })
@@ -8287,7 +8304,7 @@ export const deleteUnstableManagementProjectsProjectIDRoute = createRoute({
   tags: ['admin'],
   summary: 'Soft-delete a project.',
   description:
-    'Marks the project deleted and blocked, releases its cluster assignment, scrubs its name and email to DELETED and its slug to deleted-<project ID>, which releases the old slug for reuse, deletes its memberships and API keys, soft-deletes its templates and snapshots, and enqueues the teardown of its running sandboxes, all in one transaction. The project row remains. Afterwards the project answers 404 to other management writes. Repeating the call answers 204 and repeats every step except the deletion time: it re-blocks and re-scrubs the project, clears a cluster assignment written since, deletes any memberships, keys, templates or snapshots created since, and enqueues the teardown again.',
+    "Marks the project deleted and blocked, releases its cluster assignment, scrubs its name and email to DELETED and its slug to deleted-<project ID>, which releases the old slug for reuse, deletes its memberships and API keys, soft-deletes its templates and snapshots, and enqueues the teardown of its running sandboxes, all in one transaction. The project row remains. Afterwards the project answers 404 to other management writes. Repeating the call answers 204 and repeats every step except the deletion time: it re-blocks and re-scrubs the project, clears a cluster assignment written since, deletes any memberships, keys, templates or snapshots created since, and enqueues the teardown again. When webhooks are configured, the deletion transaction also queues retirement of the project's subscriptions.",
   operationId: 'managementDeleteProject',
   request: {
     params: z.object({
@@ -8304,7 +8321,10 @@ export const deleteUnstableManagementProjectsProjectIDRoute = createRoute({
     }),
   },
   responses: {
-    204: { description: 'Project is deleted and its teardown is enqueued.' },
+    204: {
+      description:
+        'Project is deleted and cleanup is durably queued. Webhook retirement may still be pending.',
+    },
     400: _400Response,
     401: _401Response,
     404: _404Response,
@@ -8698,289 +8718,21 @@ export const deleteUnstableAdminTeamsTeamIDBanRoute = createRoute({
   security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
 })
 
-export const getUnstableAdminClustersRoute = createRoute({
+export const getUnstableAdminClustersTeamCountsRoute = createRoute({
   method: 'get',
-  path: '/unstable/admin/clusters',
+  path: '/unstable/admin/clusters/team-counts',
   tags: ['admin'],
-  summary: 'List clusters as admin',
+  summary: "Count each cluster's teams as admin",
   description:
-    "Lists the registered clusters with the number of teams assigned to each. Never returns a cluster's token. The local cluster is not a registered cluster and is not listed.",
-  operationId: 'adminListClusters',
-  request: {
-    query: z.object({
-      limit: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32().min(1).max(100),
-        )
-        .default(50)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'limit',
-            in: 'query',
-            required: false,
-            description: 'Maximum number of clusters to return',
-            schema: { type: 'integer', format: 'int32', minimum: 1, maximum: 100, default: 50 },
-          },
-        }),
-      offset: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32().min(0),
-        )
-        .default(0)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'offset',
-            in: 'query',
-            required: false,
-            description: 'Number of matching clusters to skip',
-            schema: { type: 'integer', format: 'int32', minimum: 0, default: 0 },
-          },
-        }),
-      search: z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'search',
-            in: 'query',
-            required: false,
-            description: 'Case-insensitive substring match on the cluster name or endpoint',
-            schema: { type: 'string' },
-          },
-        }),
-      sortBy: z
-        .enum(['endpoint', 'name', 'teamCount'])
-        .default('endpoint')
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'sortBy',
-            in: 'query',
-            required: false,
-            description: 'Column to order by',
-            schema: {
-              type: 'string',
-              enum: ['endpoint', 'name', 'teamCount'],
-              default: 'endpoint',
-            },
-          },
-        }),
-      sortOrder: z
-        .enum(['asc', 'desc'])
-        .default('asc')
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'sortOrder',
-            in: 'query',
-            required: false,
-            schema: {
-              type: 'string',
-              enum: ['asc', 'desc'],
-              default: 'asc',
-              'x-enum-varnames': [
-                'AdminListClustersSortOrderAsc',
-                'AdminListClustersSortOrderDesc',
-              ],
-            },
-          },
-          'x-enum-varnames': ['AdminListClustersSortOrderAsc', 'AdminListClustersSortOrderDesc'],
-        }),
-    }),
-  },
+    'Returns the number of live teams assigned to each remote cluster. A cluster no live team is assigned to is absent. It reads only the teams, so it answers without a cluster service.',
+  operationId: 'adminListClusterTeamCounts',
   responses: {
     200: {
-      description: 'The page of matching clusters and the number of all matching clusters',
-      content: { 'application/json': { schema: ClusterListResponseSchema } },
+      description: 'The team count of every cluster a live team is assigned to',
+      content: { 'application/json': { schema: ClusterTeamCountListSchema } },
     },
-    400: _400Response,
     401: _401Response,
     500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
-})
-
-export const postUnstableAdminClustersRoute = createRoute({
-  method: 'post',
-  path: '/unstable/admin/clusters',
-  tags: ['admin'],
-  summary: 'Create a cluster as admin',
-  description:
-    'Creates a cluster whose configuration cannot be modified through this route. A new cluster starts with deletion protection turned on. Creating a cluster again with the same `cluster_id` and an identical configuration answers 201 with the stored cluster, whose deletionProtection is whatever is stored; a different configuration, or an auth organization another cluster uses, returns 409 with error_code cluster_registration_conflict. An invalid request returns 400 with error_code cluster_registration_invalid.',
-  operationId: 'adminCreateCluster',
-  request: {
-    body: {
-      content: { 'application/json': { schema: AdminClusterCreateRequestSchema } },
-      required: true,
-    },
-  },
-  responses: {
-    201: {
-      description: 'Cluster created.',
-      content: { 'application/json': { schema: ClusterDetailSchema } },
-    },
-    400: _400Response,
-    401: _401Response,
-    409: _409Response,
-    500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
-})
-
-export const getUnstableAdminClustersClusterIDRoute = createRoute({
-  method: 'get',
-  path: '/unstable/admin/clusters/{clusterID}',
-  tags: ['admin'],
-  summary: 'Cluster as admin',
-  description:
-    "Returns a cluster with the first page of its assigned teams, the number of teams assigned to it and the number of live templates on it. Never returns the cluster's token.",
-  operationId: 'adminGetCluster',
-  request: {
-    params: z.object({ clusterID: ClusterIDParamsSchema }),
-    query: z.object({
-      teamsLimit: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32().min(1).max(100),
-        )
-        .default(50)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'teamsLimit',
-            in: 'query',
-            required: false,
-            description: 'Page size for the embedded teams page',
-            schema: { type: 'integer', format: 'int32', minimum: 1, maximum: 100, default: 50 },
-          },
-        }),
-      teamsOffset: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32().min(0),
-        )
-        .default(0)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'teamsOffset',
-            in: 'query',
-            required: false,
-            description: 'Offset for the embedded teams page',
-            schema: { type: 'integer', format: 'int32', minimum: 0, default: 0 },
-          },
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'The cluster',
-      content: { 'application/json': { schema: ClusterDetailWithTeamsSchema } },
-    },
-    400: _400Response,
-    401: _401Response,
-    404: _404Response,
-    500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
-})
-
-export const deleteUnstableAdminClustersClusterIDRoute = createRoute({
-  method: 'delete',
-  path: '/unstable/admin/clusters/{clusterID}',
-  tags: ['admin'],
-  summary: 'Delete a cluster and its environments as admin',
-  description:
-    "Deletes a cluster after all team assignments are detached. Deletion protection on the cluster rejects the deletion, and so does a live team assignment, before anything changes. In one transaction it then soft-deletes every live template, snapshot template and paused sandbox snapshot on the cluster, releases their aliases, and releases all environment references while preserving environment and build history, and afterwards the cluster service deletes the cluster. A team assigned between those two steps returns a conflict with the templates already deleted; repeating the deletion once that team is detached completes it. The local cluster's nil ID is rejected. Repeating a completed deletion succeeds.",
-  operationId: 'adminDeleteCluster',
-  request: { params: z.object({ clusterID: ClusterIDParamsSchema }) },
-  responses: {
-    204: { description: 'Cluster deleted or already absent.' },
-    400: _400Response,
-    401: _401Response,
-    409: _409Response,
-    500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
-})
-
-export const patchUnstableAdminClustersClusterIDRoute = createRoute({
-  method: 'patch',
-  path: '/unstable/admin/clusters/{clusterID}',
-  tags: ['admin'],
-  summary: 'Update a cluster as admin',
-  description:
-    "Writes only the properties present in the body. `endpoint` and `endpointTls` change where orchestration traffic for every team on the cluster goes, `sandboxProxyDomain` changes the public URL of every sandbox on it, and `authOrgId` changes how the cluster authenticates. A body with no property returns 400. Another cluster using the auth organization returns 409, and so does turning deletion protection on after the cluster's deletion is recorded. The token is rotated through `PUT /unstable/admin/clusters/{clusterID}/token`.",
-  operationId: 'adminUpdateCluster',
-  request: {
-    params: z.object({ clusterID: ClusterIDParamsSchema }),
-    body: {
-      content: { 'application/json': { schema: ClusterUpdateRequestSchema } },
-      required: true,
-    },
-  },
-  responses: {
-    200: {
-      description: 'The cluster as updated',
-      content: { 'application/json': { schema: ClusterDetailSchema } },
-    },
-    400: _400Response,
-    401: _401Response,
-    404: _404Response,
-    409: _409Response,
-    500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
-})
-
-export const getUnstableAdminClustersClusterIDMetadataRoute = createRoute({
-  method: 'get',
-  path: '/unstable/admin/clusters/{clusterID}/metadata',
-  tags: ['admin'],
-  summary: 'Cluster metadata as admin',
-  description:
-    "Returns cluster metadata without reading assigned teams or counting teams and templates. Never returns the cluster's token.",
-  operationId: 'adminGetClusterMetadata',
-  request: { params: z.object({ clusterID: ClusterIDParamsSchema }) },
-  responses: {
-    200: {
-      description: 'Cluster metadata',
-      content: { 'application/json': { schema: ClusterDetailSchema } },
-    },
-    400: _400Response,
-    401: _401Response,
-    404: _404Response,
-    500: _500Response,
-    503: _503Response,
   },
   security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
 })
@@ -9047,8 +8799,20 @@ export const getUnstableAdminClustersClusterIDTeamsRoute = createRoute({
             in: 'query',
             required: false,
             description: 'Column to order by',
-            schema: { type: 'string', enum: ['createdAt', 'name'], default: 'createdAt' },
+            schema: {
+              type: 'string',
+              enum: ['createdAt', 'name'],
+              default: 'createdAt',
+              'x-enum-varnames': [
+                'AdminListClusterTeamsParamsSortByCreatedAt',
+                'AdminListClusterTeamsParamsSortByName',
+              ],
+            },
           },
+          'x-enum-varnames': [
+            'AdminListClusterTeamsParamsSortByCreatedAt',
+            'AdminListClusterTeamsParamsSortByName',
+          ],
         }),
       sortOrder: z
         .enum(['asc', 'desc'])
@@ -9081,32 +8845,6 @@ export const getUnstableAdminClustersClusterIDTeamsRoute = createRoute({
       description: 'The page of teams assigned to the cluster',
       content: { 'application/json': { schema: ClusterTeamListResponseSchema } },
     },
-    400: _400Response,
-    401: _401Response,
-    404: _404Response,
-    500: _500Response,
-    503: _503Response,
-  },
-  security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
-})
-
-export const putUnstableAdminClustersClusterIDTokenRoute = createRoute({
-  method: 'put',
-  path: '/unstable/admin/clusters/{clusterID}/token',
-  tags: ['admin'],
-  summary: "Rotate a cluster's token as admin",
-  description:
-    "Replaces the token used to reach the cluster. The previous token stops working at once. No route returns a cluster's token.",
-  operationId: 'adminRotateClusterToken',
-  request: {
-    params: z.object({ clusterID: ClusterIDParamsSchema }),
-    body: {
-      content: { 'application/json': { schema: ClusterTokenRotateRequestSchema } },
-      required: true,
-    },
-  },
-  responses: {
-    204: { description: 'Token rotated.' },
     400: _400Response,
     401: _401Response,
     404: _404Response,
@@ -9176,6 +8914,31 @@ export const postUnstableAdminTemplatesAliasesRoute = createRoute({
     401: _401Response,
     404: _404Response,
     409: _409Response,
+    500: _500Response,
+  },
+  security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
+})
+
+export const postUnstableAdminTemplatesAliasesResolveRoute = createRoute({
+  method: 'post',
+  path: '/unstable/admin/templates/aliases/resolve',
+  tags: ['admin'],
+  summary: 'Resolve template names as admin',
+  description:
+    'For each name, reports the template that holds it as an alias without a namespace and the template that holds it in `namespace`, each with whether the template is public. A name no template holds in that place answers null there. Each template found also lists every alias it has, in any namespace. Deleted templates are left out. Names are matched exactly and answered in the order given.\n',
+  request: {
+    body: {
+      content: { 'application/json': { schema: AdminTemplateAliasResolveRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully resolved the names',
+      content: { 'application/json': { schema: AdminTemplateAliasResolveResponseSchema } },
+    },
+    400: _400Response,
+    401: _401Response,
     500: _500Response,
   },
   security: [{ AdminApiKeyAuth: [] }, { AdminJWTAuth: [] }],
@@ -9279,7 +9042,7 @@ export const getUnstableAdminTemplatesLookupRoute = createRoute({
   tags: ['admin'],
   summary: 'Look up a template as admin',
   description:
-    "Resolves `query` as, in order: a build ID (a UUID, matched to the template of the build's newest assignment, with no fallback), a template ID, or a template name (`namespace/alias`, or an alias without a namespace). Returns the template with its owning team and its newest builds. Deleted templates are not found.\n",
+    "Resolves `query` as, in order: a build ID (a UUID, matched to the template of the build's newest assignment, with no fallback), a template ID, or a template name (`namespace/alias`, or an alias without a namespace). Returns the template with its owning team, its aliases and its newest builds. Deleted templates are not found.\n",
   request: {
     query: z.object({
       query: z
@@ -9536,8 +9299,9 @@ export const postSecretsRoute = createRoute({
   tags: ['secrets'],
   summary: 'Create a secret',
   description:
-    'Create a secret by storing a runtime marker as its first version. The response carries metadata only.',
+    'Create a secret by storing a runtime marker as its first version. The response carries metadata only. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result.',
   request: {
+    headers: z.object({ 'Idempotency-Key': IdempotencyKeyParamsSchema }),
     body: { content: { 'application/json': { schema: NewSecretSchema } }, required: true },
   },
   responses: {
@@ -9545,13 +9309,24 @@ export const postSecretsRoute = createRoute({
       description: 'Successfully created the secret',
       content: { 'application/json': { schema: SecretSchema } },
     },
-    400: _400Response,
+    400: {
+      description: 'Invalid request or value too large',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
     401: _401Response,
-    403: _403Response,
-    404: _404Response,
+    403: {
+      description: 'Forbidden, blocked team, or secrets unavailable',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
+    404: {
+      description: 'Backend secret not found; creation may have partially committed',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
     409: {
       description:
-        'Secret name conflict or project live-secret limit reached. A quota response has error_code secret_limit_reached and, when reported by the backend, the effective cap in message.',
+        'Secret name conflict or project live-secret limit reached. A quota response has error_code secret_limit_reached and, when reported by the backend, the effective cap in message. With an Idempotency-Key, also returned when the key conflicts with a different request (error_code idempotency_request_mismatch), or the matching original request has no recorded response yet and is within its expected response window (error_code idempotency_in_progress); this request was not executed again.',
       content: {
         'application/json': {
           schema: ErrorSchema,
@@ -9566,11 +9341,40 @@ export const postSecretsRoute = createRoute({
           },
         },
       },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
+    413: {
+      description: 'Request body exceeds the size limit',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+    422: {
+      description:
+        'The matching original request has no recorded response and its expected response deadline has passed or is unknown (error_code idempotency_outcome_unknown); this request was not executed again',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
     },
     429: _429Response,
-    500: _500Response,
-    502: _502Response,
-    504: _504Response,
+    500: {
+      description: 'Server error',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
+    502: {
+      description: 'Backend error',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
+    503: {
+      description:
+        'With an Idempotency-Key, the request result is unavailable because the idempotency record could not be reserved or read, or idempotency is misconfigured; this request was not executed. Should-Retry true means a retry with the same Idempotency-Key may succeed; false means configuration must be corrected.',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
+    504: {
+      description: 'Deadline exceeded',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({ 'Should-Retry': ShouldRetryHeaderSchema }),
+    },
   },
   security: [
     { ApiKeyAuth: [] },
@@ -10069,7 +9873,9 @@ export const postEventsWebhooksRoute = createRoute({
     400: _400Response,
     401: _401Response,
     404: _404Response,
+    409: _409Response,
     500: _500Response,
+    503: _503Response,
   },
   security: [
     { ApiKeyAuth: [] },
@@ -10112,7 +9918,9 @@ export const deleteEventsWebhooksWebhookIDRoute = createRoute({
     200: { description: 'Successfully deleted webhook.' },
     401: _401Response,
     404: _404Response,
+    409: _409Response,
     500: _500Response,
+    503: _503Response,
   },
   security: [
     { ApiKeyAuth: [] },
@@ -10142,7 +9950,9 @@ export const patchEventsWebhooksWebhookIDRoute = createRoute({
     400: _400Response,
     401: _401Response,
     404: _404Response,
+    409: _409Response,
     500: _500Response,
+    503: _503Response,
   },
   security: [
     { ApiKeyAuth: [] },

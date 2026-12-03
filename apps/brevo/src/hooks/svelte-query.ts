@@ -13,6 +13,10 @@ export function getAccountKey() {
   return ['account'] as const
 }
 
+export function getAutomationKey() {
+  return ['automation'] as const
+}
+
 export function getCategoriesKey() {
   return ['categories'] as const
 }
@@ -2035,6 +2039,338 @@ export function createOrganizationInvitedUsers<
   return createQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOrganizationInvitedUsersQueryOptions<TData, TError>(clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getOrganizationRolesQueryKey(
+  args: InferRequestType<typeof client.organization.roles.$get>,
+) {
+  return ['organization', '/organization/roles', args] as const
+}
+
+export function getOrganizationRolesQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.organization.roles.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getOrganizationRolesQueryKey>
+  >({
+    queryKey: getOrganizationRolesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.organization.roles.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function createOrganizationRoles<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.organization.roles.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getOrganizationRolesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getOrganizationRolesQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getPostOrganizationRolesMutationKey() {
+  return ['organization', '/organization/roles', 'POST'] as const
+}
+
+export function getPostOrganizationRolesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.organization.roles.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostOrganizationRolesMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.organization.roles.$post>) {
+      return parseResponse(client.organization.roles.$post(args, options))
+    },
+  })
+}
+
+export function createPostOrganizationRoles<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.organization.roles.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.organization.roles.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostOrganizationRolesMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getOrganizationRolesRoleIdQueryKey(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+) {
+  return ['organization', '/organization/roles/:roleId', args] as const
+}
+
+export function getOrganizationRolesRoleIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getOrganizationRolesRoleIdQueryKey>
+  >({
+    queryKey: getOrganizationRolesRoleIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.organization.roles[':roleId'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createOrganizationRolesRoleId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.organization.roles)[':roleId']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getOrganizationRolesRoleIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getOrganizationRolesRoleIdQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPutOrganizationRolesRoleIdMutationKey() {
+  return ['organization', '/organization/roles/:roleId', 'PUT'] as const
+}
+
+export function getPutOrganizationRolesRoleIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$put']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutOrganizationRolesRoleIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>,
+    ) {
+      return parseResponse(client.organization.roles[':roleId'].$put(args, options))
+    },
+  })
+}
+
+export function createPutOrganizationRolesRoleId<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$put']>>
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<(typeof client.organization.roles)[':roleId']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutOrganizationRolesRoleIdMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getDeleteOrganizationRolesRoleIdMutationKey() {
+  return ['organization', '/organization/roles/:roleId', 'DELETE'] as const
+}
+
+export function getDeleteOrganizationRolesRoleIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteOrganizationRolesRoleIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>,
+    ) {
+      return parseResponse(client.organization.roles[':roleId'].$delete(args, options))
+    },
+  })
+}
+
+export function createDeleteOrganizationRolesRoleId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.organization.roles)[':roleId']['$delete']>>
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<(typeof client.organization.roles)[':roleId']['$delete']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getDeleteOrganizationRolesRoleIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
   }, queryClient)
 }
 
@@ -13685,6 +14021,637 @@ export function createPostWalletPassesInstallationIdRedeem<
   return createMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
     const mutationDefaults = getPostWalletPassesInstallationIdRedeemMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getAutomationCatalogQueryKey(
+  args: InferRequestType<typeof client.automation.catalog.$get>,
+) {
+  return ['automation', '/automation/catalog', args] as const
+}
+
+export function getAutomationCatalogQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.automation.catalog.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationCatalogQueryKey>
+  >({
+    queryKey: getAutomationCatalogQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.catalog.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function createAutomationCatalog<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.automation.catalog.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.automation.catalog.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationCatalogQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getAutomationCatalogQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getAutomationCatalogTypeSchemaQueryKey(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+) {
+  return ['automation', '/automation/catalog/:type/schema', args] as const
+}
+
+export function getAutomationCatalogTypeSchemaQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationCatalogTypeSchemaQueryKey>
+  >({
+    queryKey: getAutomationCatalogTypeSchemaQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.catalog[':type'].schema.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createAutomationCatalogTypeSchema<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.automation.catalog)[':type']['schema']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.automation.catalog)[':type']['schema']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationCatalogTypeSchemaQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAutomationCatalogTypeSchemaQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getAutomationWorkflowsQueryKey(
+  args: InferRequestType<typeof client.automation.workflows.$get>,
+) {
+  return ['automation', '/automation/workflows', args] as const
+}
+
+export function getAutomationWorkflowsQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>>
+  >,
+  TError = DefaultError,
+>(args: InferRequestType<typeof client.automation.workflows.$get>, options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationWorkflowsQueryKey>
+  >({
+    queryKey: getAutomationWorkflowsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.workflows.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function createAutomationWorkflows<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.automation.workflows.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationWorkflowsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getAutomationWorkflowsQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getPostAutomationWorkflowsMutationKey() {
+  return ['automation', '/automation/workflows', 'POST'] as const
+}
+
+export function getPostAutomationWorkflowsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.automation.workflows.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAutomationWorkflowsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.automation.workflows.$post>) {
+      return parseResponse(client.automation.workflows.$post(args, options))
+    },
+  })
+}
+
+export function createPostAutomationWorkflows<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.automation.workflows.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostAutomationWorkflowsMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostAutomationWorkflowsValidateMutationKey() {
+  return ['automation', '/automation/workflows/validate', 'POST'] as const
+}
+
+export function getPostAutomationWorkflowsValidateMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.automation.workflows.validate.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.automation.workflows.validate.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAutomationWorkflowsValidateMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.automation.workflows.validate.$post>) {
+      return parseResponse(client.automation.workflows.validate.$post(args, options))
+    },
+  })
+}
+
+export function createPostAutomationWorkflowsValidate<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<typeof client.automation.workflows.validate.$post>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.automation.workflows.validate.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostAutomationWorkflowsValidateMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getAutomationWorkflowsWorkflowIdQueryKey(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+) {
+  return ['automation', '/automation/workflows/:workflowId', args] as const
+}
+
+export function getAutomationWorkflowsWorkflowIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationWorkflowsWorkflowIdQueryKey>
+  >({
+    queryKey: getAutomationWorkflowsWorkflowIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.workflows[':workflowId'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createAutomationWorkflowsWorkflowId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.automation.workflows)[':workflowId']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationWorkflowsWorkflowIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAutomationWorkflowsWorkflowIdQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPutAutomationWorkflowsWorkflowIdMutationKey() {
+  return ['automation', '/automation/workflows/:workflowId', 'PUT'] as const
+}
+
+export function getPutAutomationWorkflowsWorkflowIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAutomationWorkflowsWorkflowIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>,
+    ) {
+      return parseResponse(client.automation.workflows[':workflowId'].$put(args, options))
+    },
+  })
+}
+
+export function createPutAutomationWorkflowsWorkflowId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['$put']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.automation.workflows)[':workflowId']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutAutomationWorkflowsWorkflowIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getAutomationWorkflowsWorkflowIdMetricsQueryKey(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+) {
+  return ['automation', '/automation/workflows/:workflowId/metrics', args] as const
+}
+
+export function getAutomationWorkflowsWorkflowIdMetricsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAutomationWorkflowsWorkflowIdMetricsQueryKey>
+  >({
+    queryKey: getAutomationWorkflowsWorkflowIdMetricsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.automation.workflows[':workflowId'].metrics.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createAutomationWorkflowsWorkflowIdMetrics<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.automation.workflows)[':workflowId']['metrics']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<(typeof client.automation.workflows)[':workflowId']['metrics']['$get']>
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAutomationWorkflowsWorkflowIdMetricsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getAutomationWorkflowsWorkflowIdMetricsQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPutAutomationWorkflowsWorkflowIdStatusMutationKey() {
+  return ['automation', '/automation/workflows/:workflowId/status', 'PUT'] as const
+}
+
+export function getPutAutomationWorkflowsWorkflowIdStatusMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAutomationWorkflowsWorkflowIdStatusMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>,
+    ) {
+      return parseResponse(client.automation.workflows[':workflowId'].status.$put(args, options))
+    },
+  })
+}
+
+export function createPutAutomationWorkflowsWorkflowIdStatus<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.automation.workflows)[':workflowId']['status']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutAutomationWorkflowsWorkflowIdStatusMutationOptions<
       TError,
       TOnMutateResult
     >(clientOptions)

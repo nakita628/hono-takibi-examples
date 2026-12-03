@@ -6308,6 +6308,9 @@ Lists all Access applications in an account.
       "domain": "test.example.com/admin",
       "name": "Admin Site",
       "oauth_configuration": {
+        "device_authorization": {
+          "enabled": false
+        },
         "dynamic_client_registration": {
           "allow_any_on_localhost": true,
           "allow_any_on_loopback": true,
@@ -6395,6 +6398,9 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -6447,6 +6453,9 @@ Adds a new application to Access.
   "domain": "test.example.com/admin",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -7128,6 +7137,9 @@ Adds a new application to Access.
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -7256,6 +7268,9 @@ Fetches information about an Access application.
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -7342,6 +7357,9 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -7394,6 +7412,9 @@ Updates an Access application.
   "domain": "test.example.com/admin",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -8076,6 +8097,9 @@ Updates an Access application.
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -8663,6 +8687,9 @@ Lists all Access applications in an account or zone.
       "domain": "test.example.com/admin",
       "name": "Admin Site",
       "oauth_configuration": {
+        "device_authorization": {
+          "enabled": false
+        },
         "dynamic_client_registration": {
           "allow_any_on_localhost": true,
           "allow_any_on_loopback": true,
@@ -8750,6 +8777,9 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -8802,6 +8832,9 @@ Adds a new application to Access.
   "domain": "test.example.com/admin",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -9486,6 +9519,9 @@ Adds a new application to Access.
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -9622,6 +9658,9 @@ Fetches information about an Access application.
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -9708,6 +9747,9 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -9760,6 +9802,9 @@ Updates an Access application.
   "domain": "test.example.com/admin",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -10445,6 +10490,9 @@ Updates an Access application.
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -49336,7 +49384,7 @@ Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instance
 |» » vector|body|boolean|true|Enable vector (embedding) storage backend.|
 |» indexing_options|body|object \| null|false|none|
 |» » file_summary|body|boolean|false|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|body|boolean|false|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» max_num_results|body|integer|false|none|
 |» metadata|body|object|false|none|
@@ -49701,7 +49749,7 @@ Status Code **201**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -50146,7 +50194,7 @@ Status Code **200**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -50585,7 +50633,7 @@ Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instance
 |» » vector|body|boolean|true|Enable vector (embedding) storage backend.|
 |» indexing_options|body|object \| null|false|none|
 |» » file_summary|body|boolean|false|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|body|boolean|false|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» max_num_results|body|integer|false|none|
 |» metadata|body|object|false|none|
@@ -50951,7 +50999,7 @@ Status Code **200**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -51401,7 +51449,7 @@ Status Code **200**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -53350,7 +53398,7 @@ Create a new AI Search instance with the given configuration. If type is omitted
 |» » vector|body|boolean|true|Enable vector (embedding) storage backend.|
 |» indexing_options|body|object \| null|false|none|
 |» » file_summary|body|boolean|false|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|body|boolean|false|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» max_num_results|body|integer|false|none|
 |» metadata|body|object|false|none|
@@ -53715,7 +53763,7 @@ Status Code **201**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -54155,7 +54203,7 @@ Status Code **200**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -54589,7 +54637,7 @@ Updates the configuration of an AI Search instance.
 |» » vector|body|boolean|true|Enable vector (embedding) storage backend.|
 |» indexing_options|body|object \| null|false|none|
 |» » file_summary|body|boolean|false|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|body|string|false|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|body|boolean|false|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» max_num_results|body|integer|false|none|
 |» metadata|body|object|false|none|
@@ -54955,7 +55003,7 @@ Status Code **200**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -55400,7 +55448,7 @@ Status Code **200**
 |» » vector|boolean|true|none|Enable vector (embedding) storage backend.|
 |» indexing_options|object \| null|false|none|none|
 |» » file_summary|boolean|false|none|Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.|
-|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.|
+|» » keyword_tokenizer|string|false|none|Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.|
 |» » use_ocr|boolean|false|none|Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.|
 |» last_activity|string(date-time) \| null|false|read-only|none|
 |» max_num_results|integer|false|none|none|
@@ -97899,7 +97947,7 @@ Returns the page's accessibility tree. Use `interestingOnly` to only return sema
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» interestingOnly|body|boolean|false|none|
 |» rejectRequestPattern|body|[string]|false|Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.|
 |» rejectResourceTypes|body|[string]|false|Block undesired requests that match the provided resource types, eg. 'image' or 'script'.|
@@ -98089,6 +98137,20 @@ Returns the page's accessibility tree. Use `interestingOnly` to only return sema
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -98137,6 +98199,7 @@ Returns the page's accessibility tree. Use `interestingOnly` to only return sema
 |---|---|---|---|
 |200|OK|Returns the requested formats information.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -98205,6 +98268,15 @@ Status Code **200**
 |» » » *oneOf*|mixed|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -98362,7 +98434,7 @@ Fetches rendered HTML content from provided URL or HTML. Check available options
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» rejectRequestPattern|body|[string]|false|Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.|
 |» rejectResourceTypes|body|[string]|false|Block undesired requests that match the provided resource types, eg. 'image' or 'script'.|
 |» » *anyOf*|body|string|false|none|
@@ -98519,6 +98591,20 @@ Fetches rendered HTML content from provided URL or HTML. Check available options
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -98567,6 +98653,7 @@ Fetches rendered HTML content from provided URL or HTML. Check available options
 |---|---|---|---|
 |200|OK|Returns the page's content.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -98595,6 +98682,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -98975,6 +99071,20 @@ Starts a crawl job for the provided URL and its children. Check available option
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 429 Response
 
 ```json
@@ -99009,6 +99119,7 @@ Starts a crawl job for the provided URL and its children. Check available option
 |---|---|---|---|
 |200|OK|Returns the ID for the started crawl job.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
 
@@ -99025,6 +99136,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -99172,6 +99292,20 @@ Returns the result of a crawl job.
 }
 ```
 
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
 > 500 Response
 
 ```json
@@ -99192,6 +99326,7 @@ Returns the result of a crawl job.
 |---|---|---|---|
 |200|OK|Returns the result of a crawl job.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|404|Not Found|Crawl job not found.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
 
 <h3 id="get-crawl-result-responseschema">Response Schema</h3>
@@ -99266,6 +99401,15 @@ Status Code **200**
 |» » state|fetch_failed|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **404**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -99502,6 +99646,20 @@ Acquires a browser and returns its session ID and websocket URL. Optionally acce
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 429 Response
 
 ```json
@@ -99521,6 +99679,7 @@ Acquires a browser and returns its session ID and websocket URL. Optionally acce
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returns a session ID ready to be connected to.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 
 <h3 id="get-a-browser-session-id-responseschema">Response Schema</h3>
@@ -99531,6 +99690,15 @@ Status Code **200**
 |---|---|---|---|---|
 |sessionId|string|true|none|Browser session ID.|
 |webSocketDebuggerUrl|string|false|none|WebSocket URL for the session.|
+
+Status Code **413**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
 
 Status Code **429**
 
@@ -100726,6 +100894,20 @@ Generates time-limited URLs to view a remote browser session. Set `guardrails: {
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 500 Response
 
 ```json
@@ -100747,6 +100929,7 @@ Generates time-limited URLs to view a remote browser session. Set `guardrails: {
 |200|OK|Live view URLs generated successfully|Inline|
 |400|Bad Request|Bad request - invalid parameters|Inline|
 |404|Not Found|Browser session or target not found|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |500|Internal Server Error|Internal server error|Inline|
 
 <h3 id="mint-live-view-urls-for-a-browser-session-responseschema">Response Schema</h3>
@@ -100782,6 +100965,15 @@ Status Code **400**
 |success|boolean|true|none|Response status.|
 
 Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -101073,7 +101265,7 @@ Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` 
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» prompt|body|string|false|none|
 |» rejectRequestPattern|body|[string]|false|Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.|
 |» rejectResourceTypes|body|[string]|false|Block undesired requests that match the provided resource types, eg. 'image' or 'script'.|
@@ -101237,6 +101429,20 @@ Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` 
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -101286,6 +101492,7 @@ Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` 
 |---|---|---|---|
 |200|OK|Returns the JSON based on a user prompt or JSON schema.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -101315,6 +101522,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -101474,7 +101690,7 @@ Get links from a web page.
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» rejectRequestPattern|body|[string]|false|Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.|
 |» rejectResourceTypes|body|[string]|false|Block undesired requests that match the provided resource types, eg. 'image' or 'script'.|
 |» » *anyOf*|body|string|false|none|
@@ -101634,6 +101850,20 @@ Get links from a web page.
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -101682,6 +101912,7 @@ Get links from a web page.
 |---|---|---|---|
 |200|OK|Returns the links.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -101710,6 +101941,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -101867,7 +102107,7 @@ Gets markdown of a webpage from provided URL or HTML. Control page loading with 
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» rejectRequestPattern|body|[string]|false|Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.|
 |» rejectResourceTypes|body|[string]|false|Block undesired requests that match the provided resource types, eg. 'image' or 'script'.|
 |» » *anyOf*|body|string|false|none|
@@ -102024,6 +102264,20 @@ Gets markdown of a webpage from provided URL or HTML. Control page loading with 
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -102072,6 +102326,7 @@ Gets markdown of a webpage from provided URL or HTML. Control page loading with 
 |---|---|---|---|
 |200|OK|Returns the page markdown.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -102100,6 +102355,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -102257,7 +102521,7 @@ Fetches rendered PDF from provided URL or HTML. Check available options like `go
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» pdfOptions|body|object|false|Check [options](https://pptr.dev/api/puppeteer.pdfoptions).|
 |» » displayHeaderFooter|body|boolean|false|Whether to show the header and footer.|
 |» » footerTemplate|body|string|false|HTML template for the print footer.|
@@ -102424,6 +102688,20 @@ Fetches rendered PDF from provided URL or HTML. Check available options like `go
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -102472,6 +102750,7 @@ Fetches rendered PDF from provided URL or HTML. Check available options like `go
 |---|---|---|---|
 |200|OK|Returns the PDF.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -102479,6 +102758,15 @@ Fetches rendered PDF from provided URL or HTML. Check available options like `go
 <h3 id="get-pdf-responseschema">Response Schema</h3>
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -102912,7 +103200,7 @@ Get meta attributes like height, width, text and others of selected elements.
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» rejectRequestPattern|body|[string]|false|Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.|
 |» rejectResourceTypes|body|[string]|false|Block undesired requests that match the provided resource types, eg. 'image' or 'script'.|
 |» » *anyOf*|body|string|false|none|
@@ -103087,6 +103375,20 @@ Get meta attributes like height, width, text and others of selected elements.
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -103135,6 +103437,7 @@ Get meta attributes like height, width, text and others of selected elements.
 |---|---|---|---|
 |200|OK|Returns the scraped elements.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -103174,6 +103477,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -103331,7 +103643,7 @@ Takes a screenshot of a webpage from provided URL or HTML. Control page loading 
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» rejectRequestPattern|body|[string]|false|Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.|
 |» rejectResourceTypes|body|[string]|false|Block undesired requests that match the provided resource types, eg. 'image' or 'script'.|
 |» » *anyOf*|body|string|false|none|
@@ -103495,6 +103807,20 @@ Takes a screenshot of a webpage from provided URL or HTML. Control page loading 
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -103543,6 +103869,7 @@ Takes a screenshot of a webpage from provided URL or HTML. Control page loading 
 |---|---|---|---|
 |200|OK|Returns the screenshot.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -103559,6 +103886,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -104250,7 +104586,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/browser-rendering/snap
 
 `POST /accounts/{account_id}/browser-rendering/snapshot`
 
-Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
 
 > Body parameter
 
@@ -104351,7 +104687,7 @@ Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
 |» *anyOf*|body|string|false|none|
-|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.|
+|» html|body|string|false|Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.|
 |» interestingOnly|body|boolean|false|none|
 |» pdfOptions|body|object|false|Check [options](https://pptr.dev/api/puppeteer.pdfoptions).|
 |» » displayHeaderFooter|body|boolean|false|Whether to show the header and footer.|
@@ -104649,6 +104985,20 @@ Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
 }
 ```
 
+> 413 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 > 422 Response
 
 ```json
@@ -104697,6 +105047,7 @@ Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
 |---|---|---|---|
 |200|OK|Returns the requested formats information.|Inline|
 |400|Bad Request|The request contains errors or didn't properly encode content.|Inline|
+|413|Payload Too Large|The request body exceeds the 32 MiB limit.|Inline|
 |422|Unprocessable Entity|Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
@@ -104747,6 +105098,15 @@ Status Code **200**
 |success|boolean|true|none|Response status.|
 
 Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|false|none|none|
+|» code|number|true|none|Error code.|
+|» message|string|true|none|Error message.|
+|success|boolean|true|none|Response status.|
+
+Status Code **413**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -126125,7 +126485,7 @@ curl 'https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/events
 This operation is deprecated
 </aside>
 
-Legacy. Use `threat-intel events delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.
+Legacy. Use `threat-intel events bulk-delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.
 
 <h3 id="delete-events-legacy-parameters">Parameters</h3>
 
@@ -127807,7 +128167,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/events/
 This operation is deprecated
 </aside>
 
-Legacy. Use `threat-intel events categories update` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+Legacy. Use `threat-intel events categories edit` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
 
 > Body parameter
 
@@ -128017,7 +128377,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/events/
 This operation is deprecated
 </aside>
 
-Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
 
 > Body parameter
 
@@ -138464,7 +138824,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/events/
 This operation is deprecated
 </aside>
 
-Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
+Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
 
 > Body parameter
 
@@ -147418,7 +147778,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_token
 </aside>
 
-## Get URL scan information
+## [Deprecated] Get URL scan information
 
 <a id="opIdget_BrandProtectionUrlInfo"></a>
 
@@ -147432,9 +147792,13 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/v2/bran
 
 `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/url/info`
 
-Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.
+<aside class="warning">
+This operation is deprecated
+</aside>
 
-<h3 id="get-url-scan-information-parameters">Parameters</h3>
+DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL info remains the supported path. Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.
+
+<h3 id="deprecated-get-url-scan-information-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -147474,14 +147838,14 @@ Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups 
 }
 ```
 
-<h3 id="get-url-scan-information-responses">Responses</h3>
+<h3 id="deprecated-get-url-scan-information-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|URL scan information|Inline|
 |429|Too Many Requests|URL information rate limit exceeded|None|
 
-<h3 id="get-url-scan-information-responseschema">Response Schema</h3>
+<h3 id="deprecated-get-url-scan-information-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -147507,7 +147871,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_token
 </aside>
 
-## Submit a URL for scanning
+## [Deprecated] Submit a URL for scanning
 
 <a id="opIdpost_BrandProtectionUrlSubmit"></a>
 
@@ -147522,9 +147886,13 @@ curl 'https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/v2/bra
 
 `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit`
 
-Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+<aside class="warning">
+This operation is deprecated
+</aside>
 
-<h3 id="submit-a-url-for-scanning-parameters">Parameters</h3>
+DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+
+<h3 id="deprecated-submit-a-url-for-scanning-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -147567,7 +147935,7 @@ Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the
 }
 ```
 
-<h3 id="submit-a-url-for-scanning-responses">Responses</h3>
+<h3 id="deprecated-submit-a-url-for-scanning-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -147575,7 +147943,7 @@ Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the
 |409|Conflict|The hostname was scanned recently|None|
 |429|Too Many Requests|URL submission rate limit exceeded|None|
 
-<h3 id="submit-a-url-for-scanning-responseschema">Response Schema</h3>
+<h3 id="deprecated-submit-a-url-for-scanning-responseschema">Response Schema</h3>
 
 Status Code **201**
 
@@ -153784,8 +154152,8 @@ Retrieves the published, non-deleted messages visible to the agent for an RFI re
 |account_id|path|string|true|none|
 |project_type|path|string|true|none|
 |request_id|path|string|true|none|
-|page|query|string|false|none|
-|per_page|query|string|false|none|
+|page|query|integer|false|none|
+|per_page|query|integer|false|none|
 
 > Example responses
 
@@ -154598,6 +154966,12 @@ Lists articles from the account's Threat Signals feeds.
         "fetched_at": "string",
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "link": "string",
+        "processing": {
+          "content": "pending",
+          "done": true,
+          "enrichment": "pending",
+          "indicators": "pending"
+        },
         "published_at": "string",
         "read": true,
         "read_at": "string",
@@ -154659,6 +155033,11 @@ Status Code **200**
 |» » fetched_at|string|true|none|none|
 |» » id|string(uuid)|true|none|none|
 |» » link|string \| null|true|none|none|
+|» » processing|object \| null|true|none|Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read.|
+|» » » content|string|true|none|pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.|
+|» » » done|boolean|true|none|True when every stage succeeded, failed or was skipped. Clients can stop polling then.|
+|» » » enrichment|string|true|none|pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.|
+|» » » indicators|string|true|none|pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.|
 |» » published_at|string \| null|true|none|none|
 |» » read|boolean|true|none|none|
 |» » read_at|string \| null|true|none|none|
@@ -154688,6 +155067,21 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
+|» » » content|pending|
+|» » » content|running|
+|» » » content|succeeded|
+|» » » content|failed|
+|» » » content|skipped|
+|» » » enrichment|pending|
+|» » » enrichment|running|
+|» » » enrichment|succeeded|
+|» » » enrichment|failed|
+|» » » enrichment|skipped|
+|» » » indicators|pending|
+|» » » indicators|running|
+|» » » indicators|succeeded|
+|» » » indicators|failed|
+|» » » indicators|skipped|
 |» » » band|low|
 |» » » band|medium|
 |» » » band|high|
@@ -155053,7 +155447,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/v2/thre
 
 `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}`
 
-Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account's Priority Intelligence Requirements.
+Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account's Priority Intelligence Requirements.
 
 <h3 id="get-threat-signals-article-parameters">Parameters</h3>
 
@@ -155087,6 +155481,63 @@ Retrieves a Threat Signals article with its summary, tags, indicator status and 
     "indicator_extraction_status": "in_progress",
     "link": "string",
     "metadata": {},
+    "processing": {
+      "counts": {
+        "failed": 0,
+        "not_recorded": 0,
+        "pending": 0,
+        "running": 0,
+        "skipped": 0,
+        "succeeded": 0,
+        "total": 0
+      },
+      "done": true,
+      "stages": {
+        "content": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "string",
+          "started_at": "string",
+          "status": "pending"
+        },
+        "enrichment": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "string",
+          "started_at": "string",
+          "status": "pending"
+        },
+        "indicators": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "string",
+          "started_at": "string",
+          "status": "pending"
+        }
+      },
+      "updated_at": "string"
+    },
     "published_at": "string",
     "read": true,
     "read_at": "string",
@@ -155150,6 +155601,54 @@ Status Code **200**
 |» indicator_extraction_status|string|true|none|Progress of the article's indicator extraction and IOC contextualization run. complete and failed are terminal; unknown means no run has been recorded.|
 |» link|string \| null|true|none|none|
 |» metadata|object \| null|true|none|none|
+|» processing|object \| null|true|none|Processing status of each stage, with times and step counts. Every step is at /articles/{article_id}/processing. Null when it could not be read.|
+|» » counts|object|true|none|Step counts by status. Custom skills count once they start; the other steps always count.|
+|» » » failed|integer|true|none|none|
+|» » » not_recorded|integer|true|none|none|
+|» » » pending|integer|true|none|none|
+|» » » running|integer|true|none|none|
+|» » » skipped|integer|true|none|none|
+|» » » succeeded|integer|true|none|none|
+|» » » total|integer|true|none|none|
+|» » done|boolean|true|none|True when every stage succeeded, failed or was skipped. Clients can stop polling then.|
+|» » stages|object|true|none|none|
+|» » » content|object|true|none|none|
+|» » » » counts|object|true|none|Step counts by status. Custom skills count once they start; the other steps always count.|
+|» » » » » failed|integer|true|none|none|
+|» » » » » not_recorded|integer|true|none|none|
+|» » » » » pending|integer|true|none|none|
+|» » » » » running|integer|true|none|none|
+|» » » » » skipped|integer|true|none|none|
+|» » » » » succeeded|integer|true|none|none|
+|» » » » » total|integer|true|none|none|
+|» » » » finished_at|string \| null|true|none|When the stage's last step finished. Null until the stage is done.|
+|» » » » started_at|string \| null|true|none|When the stage's first step started.|
+|» » » » status|string|true|none|pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.|
+|» » » enrichment|object|true|none|none|
+|» » » » counts|object|true|none|Step counts by status. Custom skills count once they start; the other steps always count.|
+|» » » » » failed|integer|true|none|none|
+|» » » » » not_recorded|integer|true|none|none|
+|» » » » » pending|integer|true|none|none|
+|» » » » » running|integer|true|none|none|
+|» » » » » skipped|integer|true|none|none|
+|» » » » » succeeded|integer|true|none|none|
+|» » » » » total|integer|true|none|none|
+|» » » » finished_at|string \| null|true|none|When the stage's last step finished. Null until the stage is done.|
+|» » » » started_at|string \| null|true|none|When the stage's first step started.|
+|» » » » status|string|true|none|pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.|
+|» » » indicators|object|true|none|none|
+|» » » » counts|object|true|none|Step counts by status. Custom skills count once they start; the other steps always count.|
+|» » » » » failed|integer|true|none|none|
+|» » » » » not_recorded|integer|true|none|none|
+|» » » » » pending|integer|true|none|none|
+|» » » » » running|integer|true|none|none|
+|» » » » » skipped|integer|true|none|none|
+|» » » » » succeeded|integer|true|none|none|
+|» » » » » total|integer|true|none|none|
+|» » » » finished_at|string \| null|true|none|When the stage's last step finished. Null until the stage is done.|
+|» » » » started_at|string \| null|true|none|When the stage's first step started.|
+|» » » » status|string|true|none|pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.|
+|» » updated_at|string|true|none|When the article's processing last changed.|
 |» published_at|string \| null|true|none|none|
 |» read|boolean|true|none|none|
 |» read_at|string \| null|true|none|none|
@@ -155183,6 +155682,21 @@ Status Code **200**
 |» indicator_extraction_status|complete|
 |» indicator_extraction_status|failed|
 |» indicator_extraction_status|unknown|
+|» » » » status|pending|
+|» » » » status|running|
+|» » » » status|succeeded|
+|» » » » status|failed|
+|» » » » status|skipped|
+|» » » » status|pending|
+|» » » » status|running|
+|» » » » status|succeeded|
+|» » » » status|failed|
+|» » » » status|skipped|
+|» » » » status|pending|
+|» » » » status|running|
+|» » » » status|succeeded|
+|» » » » status|failed|
+|» » » » status|skipped|
 |» » band|low|
 |» » band|medium|
 |» » band|high|
@@ -155400,6 +155914,155 @@ Retrieves the stored content of a Threat Signals article, unchanged. Depending o
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
 |4XX|Client Error|Client error response.|None|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token
+</aside>
+
+## Get Threat Signals article processing
+
+<a id="opIdrssArticleProcessingGet"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/v2/threat-signals/articles/497f6eca-6276-4993-bfeb-53cbbbba6f08/processing \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing`
+
+Retrieves a Threat Signals article's processing: the status and times of each stage (content, indicators, enrichment), step counts, and every step. Free Threat Signals accounts do not see custom skill steps.
+
+<h3 id="get-threat-signals-article-processing-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|none|
+|article_id|path|string(uuid)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": {
+    "counts": {
+      "failed": 0,
+      "not_recorded": 0,
+      "pending": 0,
+      "running": 0,
+      "skipped": 0,
+      "succeeded": 0,
+      "total": 0
+    },
+    "done": true,
+    "stages": [
+      {
+        "counts": {
+          "failed": 0,
+          "not_recorded": 0,
+          "pending": 0,
+          "running": 0,
+          "skipped": 0,
+          "succeeded": 0,
+          "total": 0
+        },
+        "finished_at": "string",
+        "stage": "content",
+        "started_at": "string",
+        "status": "pending",
+        "steps": [
+          {
+            "finished_at": "string",
+            "key": "string",
+            "started_at": "string",
+            "status": "pending",
+            "step": "string"
+          }
+        ]
+      }
+    ],
+    "updated_at": "string"
+  },
+  "success": true
+}
+```
+
+<h3 id="get-threat-signals-article-processing-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Threat Signals response.|Inline|
+|4XX|Client Error|Client error response.|None|
+
+<h3 id="get-threat-signals-article-processing-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» message|string|true|none|none|
+|result|object|true|none|none|
+|» counts|object|true|none|Step counts by status. Custom skills count once they start; the other steps always count.|
+|» » failed|integer|true|none|none|
+|» » not_recorded|integer|true|none|none|
+|» » pending|integer|true|none|none|
+|» » running|integer|true|none|none|
+|» » skipped|integer|true|none|none|
+|» » succeeded|integer|true|none|none|
+|» » total|integer|true|none|none|
+|» done|boolean|true|none|True when every stage succeeded, failed or was skipped. Clients can stop polling then.|
+|» stages|[object]|true|none|content, indicators and enrichment, in that order.|
+|» » counts|object|true|none|Step counts by status. Custom skills count once they start; the other steps always count.|
+|» » » failed|integer|true|none|none|
+|» » » not_recorded|integer|true|none|none|
+|» » » pending|integer|true|none|none|
+|» » » running|integer|true|none|none|
+|» » » skipped|integer|true|none|none|
+|» » » succeeded|integer|true|none|none|
+|» » » total|integer|true|none|none|
+|» » finished_at|string \| null|true|none|When the stage's last step finished. Null until the stage is done.|
+|» » stage|string|true|none|none|
+|» » started_at|string \| null|true|none|When the stage's first step started.|
+|» » status|string|true|none|pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.|
+|» » steps|[object]|true|none|In the order they started.|
+|» » » finished_at|string \| null|true|none|none|
+|» » » key|string|true|none|The custom skill ID for skill steps; empty otherwise.|
+|» » » started_at|string \| null|true|none|none|
+|» » » status|string|true|none|pending: not reached yet. skipped: did no work, for example because there was nothing to work on. not_recorded: the article was processed before steps were recorded.|
+|» » » step|string|true|none|content: pull, clean. indicators: extract, filter, cves, event. enrichment: summary, tags, ioc_context, skill, pir.|
+|» updated_at|string|true|none|When the article's processing last changed.|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » stage|content|
+|» » stage|indicators|
+|» » stage|enrichment|
+|» » status|pending|
+|» » status|running|
+|» » status|succeeded|
+|» » status|failed|
+|» » status|skipped|
+|» » » status|pending|
+|» » » status|running|
+|» » » status|succeeded|
+|» » » status|failed|
+|» » » status|skipped|
+|» » » status|not_recorded|
+|success|true|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -165371,6 +166034,521 @@ Status Code **201**
 |messages|[cc_Messages](#schemacc_messages)|true|none|none|
 |success|boolean|true|none|Whether the API call was successful.|
 |result|[cc_ContainersAccountRegistryToken](#schemacc_containersaccountregistrytoken)|true|none|Credentials returned for an authenticated registry configured on a Containers account.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+<h1 id="cloudflare-api-snapshots">Snapshots</h1>
+
+## List snapshots
+
+<a id="opIdlistSnapshots"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/account-123/containers/snapshots \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/containers/snapshots`
+
+Lists the account's snapshots in a managed registry, by application and newest
+first within each. A new snapshot can take up to a minute to appear, and a
+deleted one to disappear.
+
+
+<h3 id="list-snapshots-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|application_id|query|string|false|Only list the snapshots of this application.|
+|per_page|query|integer|false|Maximum number of snapshots to return. Defaults to 100.|
+|page_token|query|string|false|Opaque token from a previous response to retrieve the next page.|
+|jurisdiction|query|[cc_SnapshotRegistryJurisdiction](#schemacc_snapshotregistryjurisdiction)|false|The jurisdiction of the managed registry to list. Without it, the default managed registry is listed.|
+|account_id|path|string|true|Account identifier.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|jurisdiction|eu|
+|jurisdiction|fedramp|
+|jurisdiction|us|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": [
+    {
+      "application_id": "string",
+      "blob_size_bytes": 0,
+      "created_at": {},
+      "dir_id": "string",
+      "id": "string",
+      "image_digest": "string",
+      "image_ref": "string",
+      "parent_snapshot_id": "string",
+      "snapshot_type": "rootfs"
+    }
+  ],
+  "result_info": {
+    "next_page_token": "string",
+    "page_token": "string",
+    "per_page": 0
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+<h3 id="list-snapshots-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A page of the account's snapshots.|Inline|
+|400|Bad Request|Bad Request that contains a specific constant code and details object about the error.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|401|Unauthorized|Unauthorized.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|403|Forbidden|The account does not have the required capability for this operation.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|500|Internal Server Error|An internal error has occurred.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|503|Service Unavailable|The account's snapshots are still being indexed. Retry later.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+
+<h3 id="list-snapshots-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[cc_Messages](#schemacc_messages)|true|none|none|
+|messages|[cc_Messages](#schemacc_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[cc_ListSnapshots](#schemacc_listsnapshots)|true|none|A page of snapshots.|
+|result_info|[cc_V4PaginatedResultInfo](#schemacc_v4paginatedresultinfo)|true|none|Cursor pagination details for a v4 API list response.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get a snapshot
+
+<a id="opIdgetSnapshot"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/account-123/containers/snapshots/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/containers/snapshots/{snapshot_id}`
+
+Returns a snapshot from the managed registry it was saved in.
+
+<h3 id="get-a-snapshot-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|snapshot_id|path|[cc_SnapshotID](#schemacc_snapshotid)|true|none|
+|jurisdiction|query|[cc_SnapshotRegistryJurisdiction](#schemacc_snapshotregistryjurisdiction)|false|The jurisdiction of the managed registry that holds the snapshot. Without it, the default managed registry is read.|
+|account_id|path|string|true|Account identifier.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|jurisdiction|eu|
+|jurisdiction|fedramp|
+|jurisdiction|us|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "application_id": "string",
+    "blob_size_bytes": 0,
+    "created_at": {},
+    "dir_id": "string",
+    "id": "string",
+    "image_digest": "string",
+    "image_ref": "string",
+    "parent_snapshot_id": "string",
+    "snapshot_type": "rootfs"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+<h3 id="get-a-snapshot-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The snapshot.|Inline|
+|400|Bad Request|Bad Request that contains a specific constant code and details object about the error.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|401|Unauthorized|Unauthorized.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|403|Forbidden|The account does not have the required capability for this operation.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|404|Not Found|The snapshot does not exist.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|500|Internal Server Error|An internal error has occurred.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+
+<h3 id="get-a-snapshot-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[cc_Messages](#schemacc_messages)|true|none|none|
+|messages|[cc_Messages](#schemacc_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[cc_Snapshot](#schemacc_snapshot)|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Delete a snapshot
+
+<a id="opIddeleteSnapshot"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/account-123/containers/snapshots/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /accounts/{account_id}/containers/snapshots/{snapshot_id}`
+
+Deletes a snapshot and its data from the managed registry it was saved in.
+A snapshot can't be deleted while other snapshots are built on it, or while
+a container lazy loads it.
+
+
+<h3 id="delete-a-snapshot-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|snapshot_id|path|[cc_SnapshotID](#schemacc_snapshotid)|true|none|
+|jurisdiction|query|[cc_SnapshotRegistryJurisdiction](#schemacc_snapshotregistryjurisdiction)|false|The jurisdiction of the managed registry that holds the snapshot. Without it, the snapshot is deleted from the default managed registry.|
+|account_id|path|string|true|Account identifier.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|jurisdiction|eu|
+|jurisdiction|fedramp|
+|jurisdiction|us|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "bytes_reclaimed": 0,
+    "id": "string"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 409 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": true
+}
+```
+
+<h3 id="delete-a-snapshot-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The snapshot was deleted.|Inline|
+|400|Bad Request|Bad Request that contains a specific constant code and details object about the error.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|401|Unauthorized|Unauthorized.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|403|Forbidden|The account does not have the required capability for this operation.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|404|Not Found|The snapshot does not exist.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|409|Conflict|The snapshot has children, or a container is lazy loading it.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+|500|Internal Server Error|An internal error has occurred.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
+
+<h3 id="delete-a-snapshot-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[cc_Messages](#schemacc_messages)|true|none|none|
+|messages|[cc_Messages](#schemacc_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[cc_DeletedSnapshot](#schemacc_deletedsnapshot)|true|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -189049,6 +190227,7 @@ Fetches the default device settings profile for an account.
     "auto_connect": 0,
     "captive_portal": 180,
     "default": true,
+    "description": "Policy for test teams.",
     "disable_auto_fallback": true,
     "dns_search_suffixes": [],
     "enable_device_credential_authentication": false,
@@ -189244,6 +190423,12 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "allow_mode_switch": true,
     "allow_updates": true,
     "allowed_to_leave": true,
+    "always_exclude": [
+      {}
+    ],
+    "always_include": [
+      {}
+    ],
     "auto_connect": 0,
     "browser_extension_config": {
       "proxy_control": "unlocked",
@@ -189260,7 +190445,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "exclude": [
       {
         "address": "192.0.2.0/24",
-        "description": "Exclude testing domains from the tunnel"
+        "description": "Exclude testing domains from the tunnel",
+        "host": "*.example.com"
       }
     ],
     "exclude_office_ips": true,
@@ -189325,7 +190511,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "include": [
       {
         "address": "192.0.2.0/24",
-        "description": "Include testing domains in the tunnel"
+        "description": "Include testing domains in the tunnel",
+        "host": "*.example.com"
       }
     ],
     "lan_allow_minutes": 30,
@@ -189340,6 +190527,7 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
       "mode": "proxy",
       "port": 3000
     },
+    "speed_test_settings": {},
     "support_url": "https://1.1.1.1/help",
     "switch_locked": true,
     "tunnel_protocol": "wireguard",
@@ -189364,6 +190552,12 @@ Creates a device settings profile to be applied to certain devices matching the 
   "allow_mode_switch": true,
   "allow_updates": true,
   "allowed_to_leave": true,
+  "always_exclude": [
+    {}
+  ],
+  "always_include": [
+    {}
+  ],
   "auto_connect": 0,
   "browser_extension_config": {
     "proxy_control": "unlocked",
@@ -189380,7 +190574,8 @@ Creates a device settings profile to be applied to certain devices matching the 
   "exclude": [
     {
       "address": "192.0.2.0/24",
-      "description": "Exclude testing domains from the tunnel"
+      "description": "Exclude testing domains from the tunnel",
+      "host": "*.example.com"
     }
   ],
   "exclude_office_ips": true,
@@ -189445,7 +190640,8 @@ Creates a device settings profile to be applied to certain devices matching the 
   "include": [
     {
       "address": "192.0.2.0/24",
-      "description": "Include testing domains in the tunnel"
+      "description": "Include testing domains in the tunnel",
+      "host": "*.example.com"
     }
   ],
   "lan_allow_minutes": 30,
@@ -189460,6 +190656,7 @@ Creates a device settings profile to be applied to certain devices matching the 
     "mode": "proxy",
     "port": 3000
   },
+  "speed_test_settings": {},
   "support_url": "https://1.1.1.1/help",
   "switch_locked": true,
   "tunnel_protocol": "wireguard",
@@ -189482,6 +190679,8 @@ Creates a device settings profile to be applied to certain devices matching the 
 |» allow_mode_switch|body|[teams-devices_allow_mode_switch](#schemateams-devices_allow_mode_switch)|false|Whether to allow the user to switch WARP between modes.|
 |» allow_updates|body|[teams-devices_allow_updates](#schemateams-devices_allow_updates)|false|Whether to receive update notifications when a new version of the client is available.|
 |» allowed_to_leave|body|[teams-devices_allowed_to_leave](#schemateams-devices_allowed_to_leave)|false|Whether to allow devices to leave the organization.|
+|» always_exclude|body|[teams-devices_always_exclude_request](#schemateams-devices_always_exclude_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
+|» always_include|body|[teams-devices_always_include_request](#schemateams-devices_always_include_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
 |» auto_connect|body|[teams-devices_auto_connect](#schemateams-devices_auto_connect)|false|The amount of time in seconds to reconnect after having been disabled.|
 |» browser_extension_config|body|[teams-devices_browser_extension_config](#schemateams-devices_browser_extension_config)|false|Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles.|
 |» captive_portal|body|[teams-devices_captive_portal](#schemateams-devices_captive_portal)|false|Turn on the captive portal after the specified amount of time.|
@@ -189494,7 +190693,7 @@ Creates a device settings profile to be applied to certain devices matching the 
 |» enabled|body|boolean|false|Whether the policy will be applied to matching devices.|
 |» exclude|body|[teams-devices_exclude_request](#schemateams-devices_exclude_request)|false|List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.|
 |» exclude_office_ips|body|[teams-devices_exclude_office_ips](#schemateams-devices_exclude_office_ips)|false|Whether to add Microsoft IPs to Split Tunnel exclusions.|
-|» fallback_domains|body|[teams-devices_fallback_domains](#schemateams-devices_fallback_domains)|false|none|
+|» fallback_domains|body|[teams-devices_fallback_domains_request](#schemateams-devices_fallback_domains_request)|false|none|
 |» global_acceleration|body|[teams-devices_global_acceleration](#schemateams-devices_global_acceleration)|false|Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.|
 |» include|body|[teams-devices_include_request](#schemateams-devices_include_request)|false|List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.|
 |» lan_allow_minutes|body|[teams-devices_lan_allow_minutes_request](#schemateams-devices_lan_allow_minutes_request)|false|The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.|
@@ -189502,10 +190701,11 @@ Creates a device settings profile to be applied to certain devices matching the 
 |» match|body|[teams-devices_schemas-match](#schemateams-devices_schemas-match)|false|The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".|
 |» name|body|string|true|The name of the device settings profile.|
 |» precedence|body|[teams-devices_precedence](#schemateams-devices_precedence)|false|The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.|
-|» profile_type|body|[teams-devices_profile_type](#schemateams-devices_profile_type)|false|The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.|
+|» profile_type|body|[teams-devices_profile_type](#schemateams-devices_profile_type)|false|The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.|
 |» register_interface_ip_with_dns|body|[teams-devices_register_interface_ip_with_dns](#schemateams-devices_register_interface_ip_with_dns)|false|Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.|
 |» sccm_vpn_boundary_support|body|[teams-devices_sccm_vpn_boundary_support](#schemateams-devices_sccm_vpn_boundary_support)|false|Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).|
 |» service_mode_v2|body|[teams-devices_service_mode_v2](#schemateams-devices_service_mode_v2)|false|none|
+|» speed_test_settings|body|[teams-devices_speed_test_settings_request](#schemateams-devices_speed_test_settings_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
 |» support_url|body|[teams-devices_support_url](#schemateams-devices_support_url)|false|The URL to launch when the Send Feedback button is clicked.|
 |» switch_locked|body|[teams-devices_switch_locked](#schemateams-devices_switch_locked)|false|Whether to allow the user to turn off the WARP switch and disconnect the client.|
 |» tunnel_protocol|body|[teams-devices_tunnel_protocol](#schemateams-devices_tunnel_protocol)|false|Determines which tunnel protocol to use.|
@@ -189743,8 +190943,15 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "allow_mode_switch": true,
     "allow_updates": true,
     "allowed_to_leave": true,
+    "always_exclude": [
+      {}
+    ],
+    "always_include": [
+      {}
+    ],
     "auto_connect": 0,
     "captive_portal": 180,
+    "description": "Policy for test teams.",
     "disable_auto_fallback": true,
     "dns_search_suffixes": [],
     "enable_device_credential_authentication": false,
@@ -189752,7 +190959,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "exclude": [
       {
         "address": "192.0.2.0/24",
-        "description": "Exclude testing domains from the tunnel"
+        "description": "Exclude testing domains from the tunnel",
+        "host": "*.example.com"
       }
     ],
     "exclude_office_ips": true,
@@ -189773,7 +190981,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "include": [
       {
         "address": "192.0.2.0/24",
-        "description": "Include testing domains in the tunnel"
+        "description": "Include testing domains in the tunnel",
+        "host": "*.example.com"
       }
     ],
     "lan_allow_minutes": 30,
@@ -189784,6 +190993,7 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
       "mode": "proxy",
       "port": 3000
     },
+    "speed_test_settings": {},
     "support_url": "https://1.1.1.1/help",
     "switch_locked": true,
     "tunnel_protocol": "wireguard",
@@ -189808,8 +191018,15 @@ Updates the default device settings profile for an account.
   "allow_mode_switch": true,
   "allow_updates": true,
   "allowed_to_leave": true,
+  "always_exclude": [
+    {}
+  ],
+  "always_include": [
+    {}
+  ],
   "auto_connect": 0,
   "captive_portal": 180,
+  "description": "Policy for test teams.",
   "disable_auto_fallback": true,
   "dns_search_suffixes": [],
   "enable_device_credential_authentication": false,
@@ -189817,7 +191034,8 @@ Updates the default device settings profile for an account.
   "exclude": [
     {
       "address": "192.0.2.0/24",
-      "description": "Exclude testing domains from the tunnel"
+      "description": "Exclude testing domains from the tunnel",
+      "host": "*.example.com"
     }
   ],
   "exclude_office_ips": true,
@@ -189838,7 +191056,8 @@ Updates the default device settings profile for an account.
   "include": [
     {
       "address": "192.0.2.0/24",
-      "description": "Include testing domains in the tunnel"
+      "description": "Include testing domains in the tunnel",
+      "host": "*.example.com"
     }
   ],
   "lan_allow_minutes": 30,
@@ -189849,6 +191068,7 @@ Updates the default device settings profile for an account.
     "mode": "proxy",
     "port": 3000
   },
+  "speed_test_settings": {},
   "support_url": "https://1.1.1.1/help",
   "switch_locked": true,
   "tunnel_protocol": "wireguard",
@@ -189871,8 +191091,11 @@ Updates the default device settings profile for an account.
 |» allow_mode_switch|body|[teams-devices_allow_mode_switch](#schemateams-devices_allow_mode_switch)|false|Whether to allow the user to switch WARP between modes.|
 |» allow_updates|body|[teams-devices_allow_updates](#schemateams-devices_allow_updates)|false|Whether to receive update notifications when a new version of the client is available.|
 |» allowed_to_leave|body|[teams-devices_allowed_to_leave](#schemateams-devices_allowed_to_leave)|false|Whether to allow devices to leave the organization.|
+|» always_exclude|body|[teams-devices_always_exclude_request](#schemateams-devices_always_exclude_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
+|» always_include|body|[teams-devices_always_include_request](#schemateams-devices_always_include_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
 |» auto_connect|body|[teams-devices_auto_connect](#schemateams-devices_auto_connect)|false|The amount of time in seconds to reconnect after having been disabled.|
 |» captive_portal|body|[teams-devices_captive_portal](#schemateams-devices_captive_portal)|false|Turn on the captive portal after the specified amount of time.|
+|» description|body|[teams-devices_schemas-description-request](#schemateams-devices_schemas-description-request)|false|A description of the profile. Set to null to unset.|
 |» disable_auto_fallback|body|[teams-devices_disable_auto_fallback](#schemateams-devices_disable_auto_fallback)|false|If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.|
 |» dns_search_suffixes|body|[teams-devices_dns_search_suffixes](#schemateams-devices_dns_search_suffixes)|false|List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.|
 |» enable_device_credential_authentication|body|[teams-devices_enable_device_credential_authentication](#schemateams-devices_enable_device_credential_authentication)|false|Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.|
@@ -189886,11 +191109,12 @@ Updates the default device settings profile for an account.
 |» register_interface_ip_with_dns|body|[teams-devices_register_interface_ip_with_dns](#schemateams-devices_register_interface_ip_with_dns)|false|Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.|
 |» sccm_vpn_boundary_support|body|[teams-devices_sccm_vpn_boundary_support](#schemateams-devices_sccm_vpn_boundary_support)|false|Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).|
 |» service_mode_v2|body|[teams-devices_service_mode_v2](#schemateams-devices_service_mode_v2)|false|none|
+|» speed_test_settings|body|[teams-devices_speed_test_settings_request](#schemateams-devices_speed_test_settings_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
 |» support_url|body|[teams-devices_support_url](#schemateams-devices_support_url)|false|The URL to launch when the Send Feedback button is clicked.|
 |» switch_locked|body|[teams-devices_switch_locked](#schemateams-devices_switch_locked)|false|Whether to allow the user to turn off the WARP switch and disconnect the client.|
 |» tunnel_protocol|body|[teams-devices_tunnel_protocol](#schemateams-devices_tunnel_protocol)|false|Determines which tunnel protocol to use.|
 |» uninstall_protection|body|[teams-devices_uninstall_protection](#schemateams-devices_uninstall_protection)|false|Determines whether uninstalling the WARP client requires an override code. (Windows only).|
-|» virtual_networks|body|[teams-devices_virtual_networks](#schemateams-devices_virtual_networks)|false|Virtual network access settings for the device.|
+|» virtual_networks|body|[teams-devices_virtual_networks_update_request](#schemateams-devices_virtual_networks_update_request)|false|Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.|
 
 > Example responses
 
@@ -189907,6 +191131,7 @@ Updates the default device settings profile for an account.
     "auto_connect": 0,
     "captive_portal": 180,
     "default": true,
+    "description": "Policy for test teams.",
     "disable_auto_fallback": true,
     "dns_search_suffixes": [],
     "enable_device_credential_authentication": false,
@@ -190177,7 +191402,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
   -d '[
     {
       "address": "192.0.2.0/24",
-      "description": "Exclude testing domains from the tunnel"
+      "description": "Exclude testing domains from the tunnel",
+      "host": "*.example.com"
     }
   ]'
 ```
@@ -190192,7 +191418,8 @@ Sets the list of routes excluded from the WARP client's tunnel.
 [
   {
     "address": "192.0.2.0/24",
-    "description": "Exclude testing domains from the tunnel"
+    "description": "Exclude testing domains from the tunnel",
+    "host": "*.example.com"
   }
 ]
 ```
@@ -190429,11 +191656,46 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '[
     {
-      "description": "Domain bypass for local development",
-      "dns_server": [
-        "1.1.1.1"
-      ],
-      "suffix": "example.com"
+      "suffix": "intranet"
+    },
+    {
+      "suffix": "internal"
+    },
+    {
+      "suffix": "private"
+    },
+    {
+      "suffix": "localdomain"
+    },
+    {
+      "suffix": "domain"
+    },
+    {
+      "suffix": "lan"
+    },
+    {
+      "suffix": "home"
+    },
+    {
+      "suffix": "host"
+    },
+    {
+      "suffix": "corp"
+    },
+    {
+      "suffix": "local"
+    },
+    {
+      "suffix": "localhost"
+    },
+    {
+      "suffix": "home.arpa"
+    },
+    {
+      "suffix": "invalid"
+    },
+    {
+      "suffix": "test"
     }
   ]'
 ```
@@ -190447,11 +191709,46 @@ Sets the list of domains to bypass Gateway DNS resolution. These domains will us
 ```json
 [
   {
-    "description": "Domain bypass for local development",
-    "dns_server": [
-      "1.1.1.1"
-    ],
-    "suffix": "example.com"
+    "suffix": "intranet"
+  },
+  {
+    "suffix": "internal"
+  },
+  {
+    "suffix": "private"
+  },
+  {
+    "suffix": "localdomain"
+  },
+  {
+    "suffix": "domain"
+  },
+  {
+    "suffix": "lan"
+  },
+  {
+    "suffix": "home"
+  },
+  {
+    "suffix": "host"
+  },
+  {
+    "suffix": "corp"
+  },
+  {
+    "suffix": "local"
+  },
+  {
+    "suffix": "localhost"
+  },
+  {
+    "suffix": "home.arpa"
+  },
+  {
+    "suffix": "invalid"
+  },
+  {
+    "suffix": "test"
   }
 ]
 ```
@@ -190461,7 +191758,10 @@ Sets the list of domains to bypass Gateway DNS resolution. These domains will us
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|[teams-devices_identifier](#schemateams-devices_identifier)|true|none|
-|body|body|[[teams-devices_fallback_domain](#schemateams-devices_fallback_domain)]|true|none|
+|body|body|[teams-devices_fallback_domains_request](#schemateams-devices_fallback_domains_request)|true|none|
+|» description|body|string \| null|false|A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.|
+|» dns_server|body|[[teams-devices_ip](#schemateams-devices_ip)]|false|A list of IP addresses to handle domain resolution. Null is treated as an empty list.|
+|» suffix|body|string|true|The domain suffix to match when resolving locally.|
 
 > Example responses
 
@@ -190692,7 +191992,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
   -d '[
     {
       "address": "192.0.2.0/24",
-      "description": "Include testing domains in the tunnel"
+      "description": "Include testing domains in the tunnel",
+      "host": "*.example.com"
     }
   ]'
 ```
@@ -190707,7 +192008,8 @@ Sets the list of routes included in the WARP client's tunnel.
 [
   {
     "address": "192.0.2.0/24",
-    "description": "Include testing domains in the tunnel"
+    "description": "Include testing domains in the tunnel",
+    "host": "*.example.com"
   }
 ]
 ```
@@ -191260,6 +192562,12 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "allow_mode_switch": true,
     "allow_updates": true,
     "allowed_to_leave": true,
+    "always_exclude": [
+      {}
+    ],
+    "always_include": [
+      {}
+    ],
     "auto_connect": 0,
     "browser_extension_config": {
       "proxy_control": "unlocked",
@@ -191276,7 +192584,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "exclude": [
       {
         "address": "192.0.2.0/24",
-        "description": "Exclude testing domains from the tunnel"
+        "description": "Exclude testing domains from the tunnel",
+        "host": "*.example.com"
       }
     ],
     "exclude_office_ips": true,
@@ -191297,7 +192606,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "include": [
       {
         "address": "192.0.2.0/24",
-        "description": "Include testing domains in the tunnel"
+        "description": "Include testing domains in the tunnel",
+        "host": "*.example.com"
       }
     ],
     "lan_allow_minutes": 30,
@@ -191305,12 +192615,14 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
     "match": "identity.email == \"test@cloudflare.com\"",
     "name": "Allow Developers",
     "precedence": 100,
+    "profile_type": "warp",
     "register_interface_ip_with_dns": true,
     "sccm_vpn_boundary_support": false,
     "service_mode_v2": {
       "mode": "proxy",
       "port": 3000
     },
+    "speed_test_settings": {},
     "support_url": "https://1.1.1.1/help",
     "switch_locked": true,
     "tunnel_protocol": "wireguard",
@@ -191335,6 +192647,12 @@ Updates a configured device settings profile.
   "allow_mode_switch": true,
   "allow_updates": true,
   "allowed_to_leave": true,
+  "always_exclude": [
+    {}
+  ],
+  "always_include": [
+    {}
+  ],
   "auto_connect": 0,
   "browser_extension_config": {
     "proxy_control": "unlocked",
@@ -191351,7 +192669,8 @@ Updates a configured device settings profile.
   "exclude": [
     {
       "address": "192.0.2.0/24",
-      "description": "Exclude testing domains from the tunnel"
+      "description": "Exclude testing domains from the tunnel",
+      "host": "*.example.com"
     }
   ],
   "exclude_office_ips": true,
@@ -191372,7 +192691,8 @@ Updates a configured device settings profile.
   "include": [
     {
       "address": "192.0.2.0/24",
-      "description": "Include testing domains in the tunnel"
+      "description": "Include testing domains in the tunnel",
+      "host": "*.example.com"
     }
   ],
   "lan_allow_minutes": 30,
@@ -191380,12 +192700,14 @@ Updates a configured device settings profile.
   "match": "identity.email == \"test@cloudflare.com\"",
   "name": "Allow Developers",
   "precedence": 100,
+  "profile_type": "warp",
   "register_interface_ip_with_dns": true,
   "sccm_vpn_boundary_support": false,
   "service_mode_v2": {
     "mode": "proxy",
     "port": 3000
   },
+  "speed_test_settings": {},
   "support_url": "https://1.1.1.1/help",
   "switch_locked": true,
   "tunnel_protocol": "wireguard",
@@ -191409,11 +192731,13 @@ Updates a configured device settings profile.
 |» allow_mode_switch|body|[teams-devices_allow_mode_switch](#schemateams-devices_allow_mode_switch)|false|Whether to allow the user to switch WARP between modes.|
 |» allow_updates|body|[teams-devices_allow_updates](#schemateams-devices_allow_updates)|false|Whether to receive update notifications when a new version of the client is available.|
 |» allowed_to_leave|body|[teams-devices_allowed_to_leave](#schemateams-devices_allowed_to_leave)|false|Whether to allow devices to leave the organization.|
+|» always_exclude|body|[teams-devices_always_exclude_request](#schemateams-devices_always_exclude_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
+|» always_include|body|[teams-devices_always_include_request](#schemateams-devices_always_include_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
 |» auto_connect|body|[teams-devices_auto_connect](#schemateams-devices_auto_connect)|false|The amount of time in seconds to reconnect after having been disabled.|
 |» browser_extension_config|body|[teams-devices_browser_extension_config](#schemateams-devices_browser_extension_config)|false|Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles.|
 |» captive_portal|body|[teams-devices_captive_portal](#schemateams-devices_captive_portal)|false|Turn on the captive portal after the specified amount of time.|
 |» default|body|[teams-devices_default](#schemateams-devices_default)|false|Whether the policy is the account default. WARP group profiles cannot set this field.|
-|» description|body|[teams-devices_schemas-description](#schemateams-devices_schemas-description)|false|A description of the policy.|
+|» description|body|[teams-devices_schemas-description-request](#schemateams-devices_schemas-description-request)|false|A description of the profile. Set to null to unset.|
 |» disable_auto_fallback|body|[teams-devices_disable_auto_fallback](#schemateams-devices_disable_auto_fallback)|false|If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.|
 |» dns_search_suffixes|body|[teams-devices_dns_search_suffixes](#schemateams-devices_dns_search_suffixes)|false|List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.|
 |» enable_device_credential_authentication|body|[teams-devices_enable_device_credential_authentication](#schemateams-devices_enable_device_credential_authentication)|false|Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.|
@@ -191428,14 +192752,23 @@ Updates a configured device settings profile.
 |» match|body|[teams-devices_schemas-match](#schemateams-devices_schemas-match)|false|The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".|
 |» name|body|string|false|The name of the device settings profile.|
 |» precedence|body|[teams-devices_precedence](#schemateams-devices_precedence)|false|The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.|
+|» profile_type|body|[teams-devices_profile_type](#schemateams-devices_profile_type)|false|The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.|
 |» register_interface_ip_with_dns|body|[teams-devices_register_interface_ip_with_dns](#schemateams-devices_register_interface_ip_with_dns)|false|Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.|
 |» sccm_vpn_boundary_support|body|[teams-devices_sccm_vpn_boundary_support](#schemateams-devices_sccm_vpn_boundary_support)|false|Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).|
 |» service_mode_v2|body|[teams-devices_service_mode_v2](#schemateams-devices_service_mode_v2)|false|none|
+|» speed_test_settings|body|[teams-devices_speed_test_settings_request](#schemateams-devices_speed_test_settings_request)|false|**Deprecated.** Deprecated and unused. This field is ignored by the server.|
 |» support_url|body|[teams-devices_support_url](#schemateams-devices_support_url)|false|The URL to launch when the Send Feedback button is clicked.|
 |» switch_locked|body|[teams-devices_switch_locked](#schemateams-devices_switch_locked)|false|Whether to allow the user to turn off the WARP switch and disconnect the client.|
 |» tunnel_protocol|body|[teams-devices_tunnel_protocol](#schemateams-devices_tunnel_protocol)|false|Determines which tunnel protocol to use.|
 |» uninstall_protection|body|[teams-devices_uninstall_protection](#schemateams-devices_uninstall_protection)|false|Determines whether uninstalling the WARP client requires an override code. (Windows only).|
-|» virtual_networks|body|[teams-devices_virtual_networks](#schemateams-devices_virtual_networks)|false|Virtual network access settings for the device.|
+|» virtual_networks|body|[teams-devices_virtual_networks_update_request](#schemateams-devices_virtual_networks_update_request)|false|Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» profile_type|warp|
+|» profile_type|browser_extension|
 
 > Example responses
 
@@ -191737,7 +193070,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
   -d '[
     {
       "address": "192.0.2.0/24",
-      "description": "Exclude testing domains from the tunnel"
+      "description": "Exclude testing domains from the tunnel",
+      "host": "*.example.com"
     }
   ]'
 ```
@@ -191752,7 +193086,8 @@ Sets the list of routes excluded from the WARP client's tunnel for a specific de
 [
   {
     "address": "192.0.2.0/24",
-    "description": "Exclude testing domains from the tunnel"
+    "description": "Exclude testing domains from the tunnel",
+    "host": "*.example.com"
   }
 ]
 ```
@@ -191992,11 +193327,46 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '[
     {
-      "description": "Domain bypass for local development",
-      "dns_server": [
-        "1.1.1.1"
-      ],
-      "suffix": "example.com"
+      "suffix": "intranet"
+    },
+    {
+      "suffix": "internal"
+    },
+    {
+      "suffix": "private"
+    },
+    {
+      "suffix": "localdomain"
+    },
+    {
+      "suffix": "domain"
+    },
+    {
+      "suffix": "lan"
+    },
+    {
+      "suffix": "home"
+    },
+    {
+      "suffix": "host"
+    },
+    {
+      "suffix": "corp"
+    },
+    {
+      "suffix": "local"
+    },
+    {
+      "suffix": "localhost"
+    },
+    {
+      "suffix": "home.arpa"
+    },
+    {
+      "suffix": "invalid"
+    },
+    {
+      "suffix": "test"
     }
   ]'
 ```
@@ -192010,11 +193380,46 @@ Sets the list of domains to bypass Gateway DNS resolution. These domains will us
 ```json
 [
   {
-    "description": "Domain bypass for local development",
-    "dns_server": [
-      "1.1.1.1"
-    ],
-    "suffix": "example.com"
+    "suffix": "intranet"
+  },
+  {
+    "suffix": "internal"
+  },
+  {
+    "suffix": "private"
+  },
+  {
+    "suffix": "localdomain"
+  },
+  {
+    "suffix": "domain"
+  },
+  {
+    "suffix": "lan"
+  },
+  {
+    "suffix": "home"
+  },
+  {
+    "suffix": "host"
+  },
+  {
+    "suffix": "corp"
+  },
+  {
+    "suffix": "local"
+  },
+  {
+    "suffix": "localhost"
+  },
+  {
+    "suffix": "home.arpa"
+  },
+  {
+    "suffix": "invalid"
+  },
+  {
+    "suffix": "test"
   }
 ]
 ```
@@ -192025,7 +193430,10 @@ Sets the list of domains to bypass Gateway DNS resolution. These domains will us
 |---|---|---|---|---|
 |policy_id|path|[teams-devices_schemas-uuid](#schemateams-devices_schemas-uuid)|true|none|
 |account_id|path|[teams-devices_identifier](#schemateams-devices_identifier)|true|none|
-|body|body|[[teams-devices_fallback_domain](#schemateams-devices_fallback_domain)]|true|none|
+|body|body|[teams-devices_fallback_domains_request](#schemateams-devices_fallback_domains_request)|true|none|
+|» description|body|string \| null|false|A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.|
+|» dns_server|body|[[teams-devices_ip](#schemateams-devices_ip)]|false|A list of IP addresses to handle domain resolution. Null is treated as an empty list.|
+|» suffix|body|string|true|The domain suffix to match when resolving locally.|
 
 > Example responses
 
@@ -192258,7 +193666,8 @@ curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7
   -d '[
     {
       "address": "192.0.2.0/24",
-      "description": "Include testing domains in the tunnel"
+      "description": "Include testing domains in the tunnel",
+      "host": "*.example.com"
     }
   ]'
 ```
@@ -192273,7 +193682,8 @@ Sets the list of routes included in the WARP client's tunnel for a specific devi
 [
   {
     "address": "192.0.2.0/24",
-    "description": "Include testing domains in the tunnel"
+    "description": "Include testing domains in the tunnel",
+    "host": "*.example.com"
   }
 ]
 ```
@@ -280582,8 +281992,11 @@ List configured pools.
       "load_shedding": {
         "default_percent": 0,
         "default_policy": "random",
+        "mode": "dynamic",
+        "scaling_factor": 0.1,
         "session_percent": 0,
-        "session_policy": "hash"
+        "session_policy": "hash",
+        "target_load": 0
       },
       "longitude": 0,
       "minimum_origins": 1,
@@ -280686,8 +282099,11 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -280751,8 +282167,11 @@ Create a new pool.
   "load_shedding": {
     "default_percent": 0,
     "default_policy": "random",
+    "mode": "dynamic",
+    "scaling_factor": 0.1,
     "session_percent": 0,
-    "session_policy": "hash"
+    "session_policy": "hash",
+    "target_load": 0
   },
   "longitude": 0,
   "minimum_origins": 1,
@@ -280805,7 +282224,7 @@ Create a new pool.
 |» enabled|body|[load-balancing_enabled](#schemaload-balancing_enabled)|false|Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).|
 |» health_sources|body|[load-balancing_health_sources](#schemaload-balancing_health_sources)|false|A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.|
 |» latitude|body|[load-balancing_latitude](#schemaload-balancing_latitude)|false|The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.|
-|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool.|
+|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.|
 |» longitude|body|[load-balancing_longitude](#schemaload-balancing_longitude)|false|The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.|
 |» minimum_origins|body|[load-balancing_minimum_origins](#schemaload-balancing_minimum_origins)|false|The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.|
 |» monitor|body|[load-balancing_monitor_id](#schemaload-balancing_monitor_id)|false|The ID of the Monitor to use for checking the health of origins within this pool.|
@@ -280867,8 +282286,11 @@ Create a new pool.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -281021,8 +282443,11 @@ Apply changes to a number of existing pools, overwriting the supplied properties
       "load_shedding": {
         "default_percent": 0,
         "default_policy": "random",
+        "mode": "dynamic",
+        "scaling_factor": 0.1,
         "session_percent": 0,
-        "session_policy": "hash"
+        "session_policy": "hash",
+        "target_load": 0
       },
       "longitude": 0,
       "minimum_origins": 1,
@@ -281148,8 +282573,11 @@ Fetch a single configured pool.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -281251,8 +282679,11 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -281316,8 +282747,11 @@ Modify a configured pool.
   "load_shedding": {
     "default_percent": 0,
     "default_policy": "random",
+    "mode": "dynamic",
+    "scaling_factor": 0.1,
     "session_percent": 0,
-    "session_policy": "hash"
+    "session_policy": "hash",
+    "target_load": 0
   },
   "longitude": 0,
   "minimum_origins": 1,
@@ -281371,7 +282805,7 @@ Modify a configured pool.
 |» enabled|body|[load-balancing_enabled](#schemaload-balancing_enabled)|false|Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).|
 |» health_sources|body|[load-balancing_health_sources](#schemaload-balancing_health_sources)|false|A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.|
 |» latitude|body|[load-balancing_latitude](#schemaload-balancing_latitude)|false|The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.|
-|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool.|
+|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.|
 |» longitude|body|[load-balancing_longitude](#schemaload-balancing_longitude)|false|The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.|
 |» minimum_origins|body|[load-balancing_minimum_origins](#schemaload-balancing_minimum_origins)|false|The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.|
 |» monitor|body|[load-balancing_monitor_id](#schemaload-balancing_monitor_id)|false|The ID of the Monitor to use for checking the health of origins within this pool.|
@@ -281433,8 +282867,11 @@ Modify a configured pool.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -281605,8 +283042,11 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -281670,8 +283110,11 @@ Apply changes to an existing pool, overwriting the supplied properties.
   "load_shedding": {
     "default_percent": 0,
     "default_policy": "random",
+    "mode": "dynamic",
+    "scaling_factor": 0.1,
     "session_percent": 0,
-    "session_policy": "hash"
+    "session_policy": "hash",
+    "target_load": 0
   },
   "longitude": 0,
   "minimum_origins": 1,
@@ -281725,7 +283168,7 @@ Apply changes to an existing pool, overwriting the supplied properties.
 |» enabled|body|[load-balancing_enabled](#schemaload-balancing_enabled)|false|Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).|
 |» health_sources|body|[load-balancing_health_sources](#schemaload-balancing_health_sources)|false|A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.|
 |» latitude|body|[load-balancing_latitude](#schemaload-balancing_latitude)|false|The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.|
-|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool.|
+|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.|
 |» longitude|body|[load-balancing_longitude](#schemaload-balancing_longitude)|false|The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.|
 |» minimum_origins|body|[load-balancing_minimum_origins](#schemaload-balancing_minimum_origins)|false|The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.|
 |» monitor|body|[load-balancing_monitor_id](#schemaload-balancing_monitor_id)|false|The ID of the Monitor to use for checking the health of origins within this pool.|
@@ -281787,8 +283230,11 @@ Apply changes to an existing pool, overwriting the supplied properties.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -299866,7 +301312,7 @@ curl 'https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0
 
 Lists Magic WAN Connector Telemetry Snapshots
 
-<h3 id="list-snapshots-parameters">Parameters</h3>
+<h3 id="list-snapshots-1-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -300009,7 +301455,7 @@ Lists Magic WAN Connector Telemetry Snapshots
 }
 ```
 
-<h3 id="list-snapshots-responses">Responses</h3>
+<h3 id="list-snapshots-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -309023,6 +310469,7 @@ Gets the repository projection of the active operator-reviewed scan report. `sca
             {
               "hit_volume": 0,
               "id": "string",
+              "name": "string",
               "paths": [
                 {
                   "hit_volume": 0,
@@ -309453,7 +310900,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
 
 `POST /accounts/{account_id}/managed-defense/vulnerability-discovery/scans`
 
-Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted.
+Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted. A request without `telemetry_window` is fixed to the 24 hours before it is accepted; the response, idempotent replays, and later reads return that window, and review timing never moves it.
 
 > Body parameter
 
@@ -309486,7 +310933,9 @@ Submits repository intent for operator review. This endpoint does not immediatel
 |» » branch|body|string|false|Branch to scan. Defaults to the repository's default branch.|
 |» » hosts|body|[string]|false|Explicit hostname scopes. Every hostname must be authorized for this repository before review admission; rejected scopes return 422 and do not persist a scan request.|
 |» » name|body|string|true|none|
-|» telemetry_window|body|[managed-defense-vulnerability-discovery_TelemetryWindow](#schemamanaged-defense-vulnerability-discovery_telemetrywindow)|false|UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.|
+|» telemetry_window|body|object|false|Telemetry interval to analyze. Defaults to the 24 hours before the request is accepted, fixed at acceptance.|
+|» » end|body|string(date-time)|true|none|
+|» » start|body|string(date-time)|true|none|
 
 > Example responses
 
@@ -309943,6 +311392,7 @@ Gets the active operator-reviewed scan report. Repository metadata records repor
                 {
                   "hit_volume": 0,
                   "id": "string",
+                  "name": "string",
                   "paths": [
                     {
                       "hit_volume": 0,
@@ -349327,13 +350777,7 @@ domain registrations are non-refundable — once the workflow completes with
 ### Supported extensions
 
 This API supports programmatic registration for all extensions supported by
-the dashboard experience, with the following exceptions:
-
-`giving`, `mom`, `inc`, `lol`, `sh`, `link`, `cc`, `new`
-
-Cloudflare Registrar supports 400+ extensions in the dashboard. Extensions
-listed above can be registered at
-`https://dash.cloudflare.com/{account_id}/domains/registrations`.
+the dashboard experience.
 
 ### Express mode
 The only required field is `domain_name`. If `contacts` is omitted, the system
@@ -365190,6 +366634,7 @@ Lists all store secrets.
 |scopes|access|
 |scopes|containers|
 |scopes|websearch|
+|scopes|agents|
 
 > Example responses
 
@@ -365831,6 +367276,7 @@ Updates a single secret.
 |» scopes|access|
 |» scopes|containers|
 |» scopes|websearch|
+|» scopes|agents|
 
 > Example responses
 
@@ -365986,6 +367432,7 @@ Creates a duplicate of the secret, keeping the value.
 |» scopes|access|
 |» scopes|containers|
 |» scopes|websearch|
+|» scopes|agents|
 
 > Example responses
 
@@ -405041,7 +406488,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -F 'files=["export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello, world!\");\n  }\n};"]' \
-  -F 'metadata={"annotations":{"workers/message":"Fixed bug.","workers/tag":"v1.0.1"}}'
+  -F 'metadata={"compatibility_date":{},"compatibility_flags":["nodejs_compat"],"main_module":"worker.js"}'
 ```
 
 `PUT /accounts/{account_id}/workers/scripts/{script_name}`
@@ -405066,9 +406513,10 @@ Learn more about multipart metadata in the [documentation](https://developers.cl
 files:
   - "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello, world!\");\n  }\n};"
 metadata:
-  annotations:
-    workers/message: Fixed bug.
-    workers/tag: v1.0.1
+  compatibility_date: {}
+  compatibility_flags:
+    - nodejs_compat
+  main_module: worker.js
 ```
 
 <h3 id="upload-worker-parameters">Parameters</h3>
@@ -405080,7 +406528,7 @@ metadata:
 |bindings_inherit|query|string|false|When set to "strict", the upload will fail with error 10057 if any `inherit` type bindings cannot be resolved against the latest uploaded version of the Worker, which may not be the deployed version. Without this, unresolvable inherit bindings are silently dropped.|
 |body|body|object|true|none|
 |» files|body|[string(binary)]|false|An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.|
-|» metadata|body|object|true|JSON-encoded metadata about the uploaded parts and Worker configuration.|
+|» metadata|body|object|true|none|
 |» » assets|body|[workers_assets-2](#schemaworkers_assets-2)|false|Configuration for assets within a Worker.|
 |» » bindings|body|[workers_bindings](#schemaworkers_bindings)|false|List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.|
 |» » body_part|body|string|false|Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.|
@@ -405119,7 +406567,6 @@ metadata:
 |» » tags|body|[string]|false|List of strings to use as tags for this Worker.|
 |» » tail_consumers|body|[workers_tail_consumers](#schemaworkers_tail_consumers)|false|List of Workers that will consume logs from the attached Worker.|
 |» » usage_model|body|[workers_usage_model](#schemaworkers_usage_model)|false|Usage model for the Worker invocations.|
-|» metadata|body|object|true|none|
 |» » annotations|body|object|false|Annotations for the version created by this upload.|
 |» » » workers/message|body|string|false|Human-readable message about the version. Truncated to 1000 bytes if longer.|
 |» » » workers/tag|body|string|false|User-provided identifier for the version. Maximum 100 bytes.|
@@ -408430,55 +409877,13 @@ metadata:
 |bindings_inherit|query|string|false|When set to "strict", the upload will fail with error 10057 if any `inherit` type bindings cannot be resolved against the latest uploaded version of the script, which may not be the deployed version. Without this, unresolvable inherit bindings are silently dropped.|
 |body|body|[workers_multipart-script](#schemaworkers_multipart-script)|true|none|
 |» files|body|[string(binary)]|false|An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.|
-|» metadata|body|object|true|JSON-encoded metadata about the uploaded parts and Worker configuration.|
-|» » assets|body|[workers_assets-2](#schemaworkers_assets-2)|false|Configuration for assets within a Worker.|
-|» » bindings|body|[workers_bindings](#schemaworkers_bindings)|false|List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.|
-|» » body_part|body|string|false|Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.|
-|» » cache_options|body|[workers_cache_options](#schemaworkers_cache_options)|false|Global CacheW configuration for the Worker. When caching is on,<br>the platform provisions a `cloudflare.app` zone for the Worker.<br>A `type: worker` entry in the `exports` map can override this<br>value for a single entrypoint.<br>|
-|» » code_update_strategy|body|[workers_code_update_strategy](#schemaworkers_code_update_strategy) \| object \| null|false|Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.|
-|» » » *oneOf*|body|[workers_code_update_strategy](#schemaworkers_code_update_strategy)|false|none|
-|» » » *oneOf*|body|object \| null|false|none|
-|» » compatibility_date|body|[workers_compatibility_date](#schemaworkers_compatibility_date)|false|Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.|
-|» » compatibility_flags|body|[workers_compatibility_flags](#schemaworkers_compatibility_flags)|false|Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.|
-|» » exports|body|object|false|Declarative exports for the Worker. Worker entrypoint<br>entries (`type: worker`) carry cache configuration for<br>that entrypoint.<br>|
-|» » » **additionalProperties**|body|[workers_export_config](#schemaworkers_export_config)|false|A single entry in the `exports` map, keyed by export name (a<br>`WorkerEntrypoint` class name, a Durable Object class name, or<br>`default` for the Worker's default export). The `type`<br>discriminator selects the top-level shape: `worker` entrypoint<br>entries may carry `cache` configuration, while `durable-object`<br>entries are further refined by the optional `state` field<br>(default `created`). Tombstone states (`deleted`, `renamed`,<br>`transferred`) express destructive lifecycle operations<br>declaratively; `expecting-transfer` is the live target side of a<br>transfer. The server validates the exact per-(type, state) field<br>combinations; fields not listed for a variant are rejected.<br>|
-|» » exports_reconciliation|body|object|false|Summary of the declarative exports reconciliation that ran<br>on this upload. Populated only when the uploaded metadata<br>included an `exports` block. Durable Object entries drive<br>reconciliation; `type: worker` entries do not contribute to<br>this summary.<br>|
-|» » » created|body|[string]|true|Class names for which a new namespace was provisioned.|
-|» » » deleted|body|[string]|true|Class names whose namespace was deleted by a `deleted` tombstone.|
-|» » » info|body|[[workers_exports_reconciliation_info](#schemaworkers_exports_reconciliation_info)]|true|Non-blocking info entries (stale tombstones, tombstone applied<br>with class still in code). See `exports_reconciliation_info`.<br>|
-|» » » removable_entries|body|[string]|true|Source class names whose tombstone entry is now stale and safe<br>to delete from `exports` (no remaining referencing scripts).<br>|
-|» » » renamed|body|[[workers_exports_reconciliation_rename](#schemaworkers_exports_reconciliation_rename)]|true|Applied `renamed` tombstones.|
-|» » » transfer_pending|body|[[workers_exports_reconciliation_transfer_pending](#schemaworkers_exports_reconciliation_transfer_pending)]|true|Phase-1 transfer hints recorded on the target side.|
-|» » » transferred|body|[[workers_exports_reconciliation_transfer](#schemaworkers_exports_reconciliation_transfer)]|true|Committed `transferred` tombstones (phase-2).|
-|» » » updated|body|[string]|true|Class names whose provisioned namespace was mutated in place.|
-|» » » warnings|body|[[workers_exports_reconciliation_warning](#schemaworkers_exports_reconciliation_warning)]|true|Non-blocking warnings. See `exports_reconciliation_warning`.|
-|» » keep_assets|body|boolean|false|Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.|
-|» » keep_bindings|body|[string]|false|List of binding types to keep from previous_upload.|
-|» » limits|body|[workers_limits](#schemaworkers_limits)|false|Limits to apply for this Worker.|
-|» » logpush|body|[workers_logpush](#schemaworkers_logpush)|false|Whether Logpush is turned on for the Worker.|
-|» » main_module|body|string|false|Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.|
-|» » migrations|body|[workers_single_step_migrations](#schemaworkers_single_step_migrations) \| [workers_multiple_step_migrations](#schemaworkers_multiple_step_migrations)|false|Migrations to apply for Durable Objects associated with this Worker.|
-|» » » *oneOf*|body|[workers_single_step_migrations](#schemaworkers_single_step_migrations)|false|A single set of migrations to apply.|
-|» » » *oneOf*|body|[workers_multiple_step_migrations](#schemaworkers_multiple_step_migrations)|false|none|
-|» » observability|body|[workers_observability-2](#schemaworkers_observability-2)|false|Observability settings for the Worker.|
-|» » package_dependencies|body|[object]|false|The list of npm packages that were installed and used when this Worker<br>version was built.<br>|
-|» » » installedVersion|body|string|true|The exact version that was resolved and installed by the package manager.|
-|» » » name|body|string|true|The npm package name.|
-|» » » packageJsonVersion|body|string|true|The version constraint as written in package.json.|
-|» » placement|body|[workers_placement_info](#schemaworkers_placement_info)|false|Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.|
-|» » tags|body|[string]|false|List of strings to use as tags for this Worker.|
-|» » tail_consumers|body|[workers_tail_consumers](#schemaworkers_tail_consumers)|false|List of Workers that will consume logs from the attached Worker.|
-|» » usage_model|body|[workers_usage_model](#schemaworkers_usage_model)|false|Usage model for the Worker invocations.|
+|» metadata|body|[workers_multipart-script-metadata](#schemaworkers_multipart-script-metadata)|true|JSON-encoded metadata about the uploaded parts and Worker configuration.|
 
 #### Enumerated Values
 
 |Parameter|Value|
 |---|---|
 |bindings_inherit|strict|
-|» » » *oneOf*|null|
-|» » usage_model|standard|
-|» » usage_model|bundled|
-|» » usage_model|unbound|
 
 > Example responses
 
@@ -508624,8 +510029,11 @@ List configured pools.
       "load_shedding": {
         "default_percent": 0,
         "default_policy": "random",
+        "mode": "dynamic",
+        "scaling_factor": 0.1,
         "session_percent": 0,
-        "session_policy": "hash"
+        "session_policy": "hash",
+        "target_load": 0
       },
       "longitude": 0,
       "minimum_origins": 1,
@@ -508728,8 +510136,11 @@ curl https://api.cloudflare.com/client/v4/user/load_balancers/pools \
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -508793,8 +510204,11 @@ Create a new pool.
   "load_shedding": {
     "default_percent": 0,
     "default_policy": "random",
+    "mode": "dynamic",
+    "scaling_factor": 0.1,
     "session_percent": 0,
-    "session_policy": "hash"
+    "session_policy": "hash",
+    "target_load": 0
   },
   "longitude": 0,
   "minimum_origins": 1,
@@ -508846,7 +510260,7 @@ Create a new pool.
 |» enabled|body|[load-balancing_enabled](#schemaload-balancing_enabled)|false|Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).|
 |» health_sources|body|[load-balancing_health_sources](#schemaload-balancing_health_sources)|false|A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.|
 |» latitude|body|[load-balancing_latitude](#schemaload-balancing_latitude)|false|The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.|
-|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool.|
+|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.|
 |» longitude|body|[load-balancing_longitude](#schemaload-balancing_longitude)|false|The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.|
 |» minimum_origins|body|[load-balancing_minimum_origins](#schemaload-balancing_minimum_origins)|false|The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.|
 |» monitor|body|[load-balancing_monitor_id](#schemaload-balancing_monitor_id)|false|The ID of the Monitor to use for checking the health of origins within this pool.|
@@ -508908,8 +510322,11 @@ Create a new pool.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -509061,8 +510478,11 @@ Apply changes to a number of existing pools, overwriting the supplied properties
       "load_shedding": {
         "default_percent": 0,
         "default_policy": "random",
+        "mode": "dynamic",
+        "scaling_factor": 0.1,
         "session_percent": 0,
-        "session_policy": "hash"
+        "session_policy": "hash",
+        "target_load": 0
       },
       "longitude": 0,
       "minimum_origins": 1,
@@ -509187,8 +510607,11 @@ Fetch a single configured pool.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -509290,8 +510713,11 @@ curl https://api.cloudflare.com/client/v4/user/load_balancers/pools/17b5962d775c
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -509355,8 +510781,11 @@ Modify a configured pool.
   "load_shedding": {
     "default_percent": 0,
     "default_policy": "random",
+    "mode": "dynamic",
+    "scaling_factor": 0.1,
     "session_percent": 0,
-    "session_policy": "hash"
+    "session_policy": "hash",
+    "target_load": 0
   },
   "longitude": 0,
   "minimum_origins": 1,
@@ -509409,7 +510838,7 @@ Modify a configured pool.
 |» enabled|body|[load-balancing_enabled](#schemaload-balancing_enabled)|false|Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).|
 |» health_sources|body|[load-balancing_health_sources](#schemaload-balancing_health_sources)|false|A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.|
 |» latitude|body|[load-balancing_latitude](#schemaload-balancing_latitude)|false|The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.|
-|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool.|
+|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.|
 |» longitude|body|[load-balancing_longitude](#schemaload-balancing_longitude)|false|The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.|
 |» minimum_origins|body|[load-balancing_minimum_origins](#schemaload-balancing_minimum_origins)|false|The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.|
 |» monitor|body|[load-balancing_monitor_id](#schemaload-balancing_monitor_id)|false|The ID of the Monitor to use for checking the health of origins within this pool.|
@@ -509471,8 +510900,11 @@ Modify a configured pool.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -509642,8 +511074,11 @@ curl https://api.cloudflare.com/client/v4/user/load_balancers/pools/17b5962d775c
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -509707,8 +511142,11 @@ Apply changes to an existing pool, overwriting the supplied properties.
   "load_shedding": {
     "default_percent": 0,
     "default_policy": "random",
+    "mode": "dynamic",
+    "scaling_factor": 0.1,
     "session_percent": 0,
-    "session_policy": "hash"
+    "session_policy": "hash",
+    "target_load": 0
   },
   "longitude": 0,
   "minimum_origins": 1,
@@ -509761,7 +511199,7 @@ Apply changes to an existing pool, overwriting the supplied properties.
 |» enabled|body|[load-balancing_enabled](#schemaload-balancing_enabled)|false|Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).|
 |» health_sources|body|[load-balancing_health_sources](#schemaload-balancing_health_sources)|false|A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.|
 |» latitude|body|[load-balancing_latitude](#schemaload-balancing_latitude)|false|The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.|
-|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool.|
+|» load_shedding|body|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.|
 |» longitude|body|[load-balancing_longitude](#schemaload-balancing_longitude)|false|The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.|
 |» minimum_origins|body|[load-balancing_minimum_origins](#schemaload-balancing_minimum_origins)|false|The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.|
 |» monitor|body|[load-balancing_monitor_id](#schemaload-balancing_monitor_id)|false|The ID of the Monitor to use for checking the health of origins within this pool.|
@@ -509823,8 +511261,11 @@ Apply changes to an existing pool, overwriting the supplied properties.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -570787,6 +572228,12 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
 
 Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses.
 
+Send a `value` with every request:
+
+- `enabled: false` turns Aegis off and removes its `pool_id`, whatever else the request sets.
+- A `pool_id` sets the pool, which must belong to your account. Send `enabled: true` with it. Currently a `pool_id` without `enabled` also turns Aegis on while it's off, but don't rely on that: it may be rejected in the future.
+- A request without `pool_id` is rejected unless it sends `enabled: false` to turn Aegis off.
+
 > Body parameter
 
 ```json
@@ -593936,6 +595383,9 @@ A JSON that links a reusable policy to an application.
   "domain": "test.example.com/admin",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -594552,6 +596002,9 @@ Contains the targets secured by the application.
   "domain": "test.example.com/admin",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -598239,6 +599692,9 @@ Public hostname and Workers destinations secured by Access.
 
 ```json
 {
+  "device_authorization": {
+    "enabled": false
+  },
   "dynamic_client_registration": {
     "allow_any_on_localhost": true,
     "allow_any_on_loopback": true,
@@ -598260,6 +599716,7 @@ Public hostname and Workers destinations secured by Access.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|device_authorization|object|false|none|Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.<br>|
 |dynamic_client_registration|object|false|none|Settings for OAuth dynamic client registration.|
 |enabled|boolean|false|none|Whether the OAuth configuration is enabled for this application. When set to `false`, Access will not handle OAuth for this application. Defaults to `true` if omitted.<br>|
 |grant|object|false|none|Settings for OAuth grant behavior.|
@@ -598332,6 +599789,9 @@ Public hostname and Workers destinations secured by Access.
   "domain": "test.example.com/admin",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -601822,6 +603282,9 @@ The maximum number of seconds the results of a preflight request can be cached.
   "logo_url": "https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -601966,6 +603429,9 @@ The maximum number of seconds the results of a preflight request can be cached.
   "logo_url": "https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg",
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -602437,6 +603903,9 @@ The name of the Access policy.
 
 ```json
 {
+  "device_authorization": {
+    "enabled": false
+  },
   "dynamic_client_registration": {
     "allow_any_on_localhost": true,
     "allow_any_on_loopback": true,
@@ -602460,6 +603929,7 @@ The name of the Access policy.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|device_authorization|object|false|none|Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.<br>|
 |dynamic_client_registration|object|false|none|Settings for OAuth dynamic client registration.|
 |enabled|boolean|false|none|Whether the OAuth configuration is enabled for this application. When set to `false`, Access will not handle OAuth for this application. Defaults to `true` if omitted.<br>|
 |grant|object|false|none|Settings for OAuth grant behavior.|
@@ -604796,6 +606266,9 @@ Clipboard format for RDP connections.
   },
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -606434,6 +607907,9 @@ emails in one request.
       "domain": "test.example.com/admin",
       "name": "Admin Site",
       "oauth_configuration": {
+        "device_authorization": {
+          "enabled": false
+        },
         "dynamic_client_registration": {
           "allow_any_on_localhost": true,
           "allow_any_on_loopback": true,
@@ -608780,6 +610256,9 @@ List of public domains that Access will secure. This field is deprecated in favo
   },
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -610451,6 +611930,9 @@ the timestamp of the earliest update log.
     "domain": "test.example.com/admin",
     "name": "Admin Site",
     "oauth_configuration": {
+      "device_authorization": {
+        "enabled": false
+      },
       "dynamic_client_registration": {
         "allow_any_on_localhost": true,
         "allow_any_on_loopback": true,
@@ -610744,6 +612226,9 @@ Enables automatic authentication through cloudflared.
   },
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -612088,6 +613573,9 @@ The result of validating a template's content.
   },
   "name": "Admin Site",
   "oauth_configuration": {
+    "device_authorization": {
+      "enabled": false
+    },
     "dynamic_client_registration": {
       "allow_any_on_localhost": true,
       "allow_any_on_loopback": true,
@@ -638496,6 +639984,27 @@ An image registry added in a customer account.
 "default"
 ```
 
+<h2 id="tocS_cc_DeletedSnapshot">cc_DeletedSnapshot</h2>
+<!-- backwards compatibility -->
+<a id="schemacc_deletedsnapshot"></a>
+<a id="schema_cc_DeletedSnapshot"></a>
+<a id="tocScc_deletedsnapshot"></a>
+<a id="tocscc_deletedsnapshot"></a>
+
+```json
+{
+  "bytes_reclaimed": 0,
+  "id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|bytes_reclaimed|integer|true|none|The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.|
+|id|[cc_SnapshotID](#schemacc_snapshotid)|true|none|The ID of a snapshot.|
+
 <h2 id="tocS_cc_DeploymentObservability">cc_DeploymentObservability</h2>
 <!-- backwards compatibility -->
 <a id="schemacc_deploymentobservability"></a>
@@ -639111,6 +640620,31 @@ The instance type configures vCPU, memory, and disk.
 |*anyOf*|standard-3|
 |*anyOf*|standard-4|
 
+<h2 id="tocS_cc_ListSnapshots">cc_ListSnapshots</h2>
+<!-- backwards compatibility -->
+<a id="schemacc_listsnapshots"></a>
+<a id="schema_cc_ListSnapshots"></a>
+<a id="tocScc_listsnapshots"></a>
+<a id="tocscc_listsnapshots"></a>
+
+```json
+[
+  {
+    "application_id": "string",
+    "blob_size_bytes": 0,
+    "created_at": {},
+    "dir_id": "string",
+    "id": "string",
+    "image_digest": "string",
+    "image_ref": "string",
+    "parent_snapshot_id": "string",
+    "snapshot_type": "rootfs"
+  }
+]
+```
+
+A page of snapshots.
+
 <h2 id="tocS_cc_LocationID">cc_LocationID</h2>
 <!-- backwards compatibility -->
 <a id="schemacc_locationid"></a>
@@ -639567,6 +641101,74 @@ This reference does not contain or upload the secret value.
 |---|---|---|---|---|
 |secret_name|string|true|none|Name of the secret within the store.|
 |store_id|string|true|none|Identifier of the Secrets Store containing the secret.|
+
+<h2 id="tocS_cc_Snapshot">cc_Snapshot</h2>
+<!-- backwards compatibility -->
+<a id="schemacc_snapshot"></a>
+<a id="schema_cc_Snapshot"></a>
+<a id="tocScc_snapshot"></a>
+<a id="tocscc_snapshot"></a>
+
+```json
+{
+  "application_id": "string",
+  "blob_size_bytes": 0,
+  "created_at": {},
+  "dir_id": "string",
+  "id": "string",
+  "image_digest": "string",
+  "image_ref": "string",
+  "parent_snapshot_id": "string",
+  "snapshot_type": "rootfs"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|application_id|[cc_ApplicationID](#schemacc_applicationid)|true|none|An Application ID represents an identifier of an application.|
+|blob_size_bytes|integer|true|none|The size of the snapshot's own data, without its parents.|
+|created_at|object|true|none|When the snapshot was created, to the second.|
+|dir_id|string \| null|true|none|The directory a directory snapshot is of. Null for a rootfs snapshot.|
+|id|[cc_SnapshotID](#schemacc_snapshotid)|true|none|The ID of a snapshot.|
+|image_digest|string \| null|true|none|The digest of the image a rootfs snapshot was taken from. Null for a directory snapshot.|
+|image_ref|string \| null|true|none|The image a rootfs snapshot was taken from. Null for a directory snapshot.|
+|parent_snapshot_id|string \| null|true|none|The snapshot this one is built on. Restoring it also needs its parent. Null for the first snapshot of a chain.|
+|snapshot_type|string|true|none|A snapshot of a container's root filesystem, or of one of its directories.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|snapshot_type|rootfs|
+|snapshot_type|directory|
+
+<h2 id="tocS_cc_SnapshotID">cc_SnapshotID</h2>
+<!-- backwards compatibility -->
+<a id="schemacc_snapshotid"></a>
+<a id="schema_cc_SnapshotID"></a>
+<a id="tocScc_snapshotid"></a>
+<a id="tocscc_snapshotid"></a>
+
+```json
+"string"
+```
+
+The ID of a snapshot.
+
+<h2 id="tocS_cc_SnapshotRegistryJurisdiction">cc_SnapshotRegistryJurisdiction</h2>
+<!-- backwards compatibility -->
+<a id="schemacc_snapshotregistryjurisdiction"></a>
+<a id="schema_cc_SnapshotRegistryJurisdiction"></a>
+<a id="tocScc_snapshotregistryjurisdiction"></a>
+<a id="tocscc_snapshotregistryjurisdiction"></a>
+
+```json
+"eu"
+```
+
+The jurisdiction of a managed registry.
 
 <h2 id="tocS_cc_UserDeploymentConfiguration">cc_UserDeploymentConfiguration</h2>
 <!-- backwards compatibility -->
@@ -701500,21 +703102,27 @@ The editable properties shared by load balancer create, update, and patch reques
 {
   "default_percent": 0,
   "default_policy": "random",
+  "mode": "dynamic",
+  "scaling_factor": 0.1,
   "session_percent": 0,
-  "session_policy": "hash"
+  "session_policy": "hash",
+  "target_load": 0
 }
 ```
 
-Configures load shedding policies and percentages for the pool.
+Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|default_percent|number|false|none|The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity.|
-|default_policy|string|false|none|The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs.|
-|session_percent|number|false|none|The percent of existing sessions to shed from the pool, according to the session policy.|
-|session_policy|string|false|none|Only the hash policy is supported for existing sessions (to avoid exponential decay).|
+|default_percent|number|false|none|The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic.|
+|default_policy|string|false|none|The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported.|
+|mode|string|false|none|How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.|
+|scaling_factor|number|false|none|Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise.|
+|session_percent|number|false|none|The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic.|
+|session_policy|string|false|none|Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic.|
+|target_load|number|false|none|The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header.|
 
 #### Enumerated Values
 
@@ -701522,6 +703130,7 @@ Configures load shedding policies and percentages for the pool.
 |---|---|
 |default_policy|random|
 |default_policy|hash|
+|mode|dynamic|
 |session_policy|hash|
 
 <h2 id="tocS_load-balancing_location_strategy">load-balancing_location_strategy</h2>
@@ -702556,8 +704165,11 @@ The endpoint path you want to conduct a health check against. This parameter is 
   "load_shedding": {
     "default_percent": 0,
     "default_policy": "random",
+    "mode": "dynamic",
+    "scaling_factor": 0.1,
     "session_percent": 0,
-    "session_policy": "hash"
+    "session_policy": "hash",
+    "target_load": 0
   },
   "longitude": 0,
   "minimum_origins": 1,
@@ -702613,7 +704225,7 @@ The endpoint path you want to conduct a health check against. This parameter is 
 |health_sources|[load-balancing_health_sources](#schemaload-balancing_health_sources)|false|none|A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.|
 |id|[load-balancing_schemas-identifier](#schemaload-balancing_schemas-identifier)|false|none|none|
 |latitude|[load-balancing_latitude](#schemaload-balancing_latitude)|false|none|The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.|
-|load_shedding|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|none|Configures load shedding policies and percentages for the pool.|
+|load_shedding|[load-balancing_load_shedding](#schemaload-balancing_load_shedding)|false|none|Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.|
 |longitude|[load-balancing_longitude](#schemaload-balancing_longitude)|false|none|The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.|
 |minimum_origins|[load-balancing_minimum_origins](#schemaload-balancing_minimum_origins)|false|none|The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.|
 |modified_on|[load-balancing_timestamp](#schemaload-balancing_timestamp)|false|read-only|none|
@@ -703656,8 +705268,11 @@ A human-identifiable name for the origin.
       "load_shedding": {
         "default_percent": 0,
         "default_policy": "random",
+        "mode": "dynamic",
+        "scaling_factor": 0.1,
         "session_percent": 0,
-        "session_policy": "hash"
+        "session_policy": "hash",
+        "target_load": 0
       },
       "longitude": 0,
       "minimum_origins": 1,
@@ -703749,8 +705364,11 @@ A human-identifiable name for the origin.
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 0.1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 1,
@@ -716650,6 +718268,7 @@ Optional weight of the ECMP scope - if provided.
                 {
                   "hit_volume": 0,
                   "id": "string",
+                  "name": "string",
                   "paths": [
                     {
                       "hit_volume": 0,
@@ -716889,6 +718508,7 @@ Optional weight of the ECMP scope - if provided.
               {
                 "hit_volume": 0,
                 "id": "string",
+                "name": "string",
                 "paths": [
                   {
                     "hit_volume": 0,
@@ -717153,7 +718773,7 @@ Optional weight of the ECMP scope - if provided.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |repos|[object]|true|none|Repository names must be unique within a request.|
-|telemetry_window|[managed-defense-vulnerability-discovery_TelemetryWindow](#schemamanaged-defense-vulnerability-discovery_telemetrywindow)|false|none|UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.|
+|telemetry_window|object|false|none|Telemetry interval to analyze. Defaults to the 24 hours before the request is accepted, fixed at acceptance.|
 
 <h2 id="tocS_managed-defense-vulnerability-discovery_CreatedRepository">managed-defense-vulnerability-discovery_CreatedRepository</h2>
 <!-- backwards compatibility -->
@@ -717382,6 +719002,7 @@ Optional weight of the ECMP scope - if provided.
             {
               "hit_volume": 0,
               "id": "string",
+              "name": "string",
               "paths": [
                 {
                   "hit_volume": 0,
@@ -717605,6 +719226,7 @@ Optional weight of the ECMP scope - if provided.
           {
             "hit_volume": 0,
             "id": "string",
+            "name": "string",
             "paths": [
               {
                 "hit_volume": 0,
@@ -717928,6 +719550,7 @@ Optional weight of the ECMP scope - if provided.
             {
               "hit_volume": 0,
               "id": "string",
+              "name": "string",
               "paths": [
                 {
                   "hit_volume": 0,
@@ -718262,6 +719885,7 @@ Optional weight of the ECMP scope - if provided.
 {
   "hit_volume": 0,
   "id": "string",
+  "name": "string",
   "paths": [
     {
       "hit_volume": 0,
@@ -718281,6 +719905,7 @@ Optional weight of the ECMP scope - if provided.
 |---|---|---|---|---|
 |hit_volume|number|true|none|none|
 |id|string|true|none|none|
+|name|string \| null|false|none|Name of the rule from its definition fetched during the scan. For a custom rule this is the account's own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule's definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included.|
 |paths|[[managed-defense-vulnerability-discovery_ReportObservedPath](#schemamanaged-defense-vulnerability-discovery_reportobservedpath)]|true|none|none|
 |rule_id|string|true|none|none|
 |rule_version|integer \| null|true|none|none|
@@ -718416,6 +720041,7 @@ Optional weight of the ECMP scope - if provided.
       {
         "hit_volume": 0,
         "id": "string",
+        "name": "string",
         "paths": [
           {
             "hit_volume": 0,
@@ -718969,6 +720595,7 @@ Optional weight of the ECMP scope - if provided.
         {
           "hit_volume": 0,
           "id": "string",
+          "name": "string",
           "paths": [
             {
               "hit_volume": 0,
@@ -719242,7 +720869,7 @@ Optional weight of the ECMP scope - if provided.
 |started_at|string(date-time) \| null|true|read-only|none|
 |status|string|true|none|none|
 |submitted_at|string(date-time)|true|read-only|none|
-|telemetry_window|[managed-defense-vulnerability-discovery_TelemetryWindow](#schemamanaged-defense-vulnerability-discovery_telemetrywindow)|false|none|UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.|
+|telemetry_window|object|false|none|Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.|
 
 #### Enumerated Values
 
@@ -766381,6 +768008,7 @@ Freeform text describing the secret.
 |scopes|access|
 |scopes|containers|
 |scopes|websearch|
+|scopes|agents|
 
 <h2 id="tocS_secrets-store_createStoreObject">secrets-store_createStoreObject</h2>
 <!-- backwards compatibility -->
@@ -766507,6 +768135,7 @@ Request body for bulk deleting secrets.
 |scopes|access|
 |scopes|containers|
 |scopes|websearch|
+|scopes|agents|
 
 <h2 id="tocS_secrets-store_identifier">secrets-store_identifier</h2>
 <!-- backwards compatibility -->
@@ -766603,6 +768232,7 @@ When the secret was modified.
 |scopes|access|
 |scopes|containers|
 |scopes|websearch|
+|scopes|agents|
 
 <h2 id="tocS_secrets-store_quota">secrets-store_quota</h2>
 <!-- backwards compatibility -->
@@ -766729,6 +768359,7 @@ The list of services that can use this secret. Omit it on create or duplicate to
 |scopes|access|
 |scopes|containers|
 |scopes|websearch|
+|scopes|agents|
 |status|pending|
 |status|active|
 |status|deleted|
@@ -771193,7 +772824,7 @@ Lookup status of the Worker origin. Unknown indicates that its name could not be
 |origin_worker_name|[spectrum-config_origin_worker_name](#schemaspectrum-config_origin_worker_name)|false|read-only|Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved.|
 |origin_worker_status|[spectrum-config_origin_worker_status](#schemaspectrum-config_origin_worker_status)|false|read-only|Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins.|
 |protocol|[spectrum-config_protocol](#schemaspectrum-config_protocol)|true|none|The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`.|
-|traffic_type|string|false|none|Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.|
+|traffic_type|string|false|none|Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.|
 
 #### Enumerated Values
 
@@ -771202,6 +772833,8 @@ Lookup status of the Worker origin. Unknown indicates that its name could not be
 |origin_worker_status|available|
 |origin_worker_status|not_found|
 |origin_worker_status|unknown|
+|traffic_type|direct|
+|traffic_type|worker|
 
 <h2 id="tocS_spectrum-config_protocol">spectrum-config_protocol</h2>
 <!-- backwards compatibility -->
@@ -776077,6 +777710,36 @@ true
 
 Whether to allow devices to leave the organization.
 
+<h2 id="tocS_teams-devices_always_exclude_request">teams-devices_always_exclude_request</h2>
+<!-- backwards compatibility -->
+<a id="schemateams-devices_always_exclude_request"></a>
+<a id="schema_teams-devices_always_exclude_request"></a>
+<a id="tocSteams-devices_always_exclude_request"></a>
+<a id="tocsteams-devices_always_exclude_request"></a>
+
+```json
+[
+  {}
+]
+```
+
+Deprecated and unused. This field is ignored by the server.
+
+<h2 id="tocS_teams-devices_always_include_request">teams-devices_always_include_request</h2>
+<!-- backwards compatibility -->
+<a id="schemateams-devices_always_include_request"></a>
+<a id="schema_teams-devices_always_include_request"></a>
+<a id="tocSteams-devices_always_include_request"></a>
+<a id="tocsteams-devices_always_include_request"></a>
+
+```json
+[
+  {}
+]
+```
+
+Deprecated and unused. This field is ignored by the server.
+
 <h2 id="tocS_teams-devices_antivirus_input_request">teams-devices_antivirus_input_request</h2>
 <!-- backwards compatibility -->
 <a id="schemateams-devices_antivirus_input_request"></a>
@@ -776866,6 +778529,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
   "auto_connect": 0,
   "captive_portal": 180,
   "default": true,
+  "description": "Policy for test teams.",
   "disable_auto_fallback": true,
   "dns_search_suffixes": [],
   "enable_device_credential_authentication": false,
@@ -777023,6 +778687,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
 |auto_connect|[teams-devices_auto_connect](#schemateams-devices_auto_connect)|false|none|The amount of time in seconds to reconnect after having been disabled.|
 |captive_portal|[teams-devices_captive_portal](#schemateams-devices_captive_portal)|false|none|Turn on the captive portal after the specified amount of time.|
 |default|boolean|false|none|Whether the policy will be applied to matching devices.|
+|description|[teams-devices_schemas-description](#schemateams-devices_schemas-description)|false|none|A description of the profile.|
 |disable_auto_fallback|[teams-devices_disable_auto_fallback](#schemateams-devices_disable_auto_fallback)|false|none|If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.|
 |dns_search_suffixes|[teams-devices_dns_search_suffixes](#schemateams-devices_dns_search_suffixes)|false|none|List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.|
 |enable_device_credential_authentication|[teams-devices_enable_device_credential_authentication](#schemateams-devices_enable_device_credential_authentication)|false|none|Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.|
@@ -777037,7 +778702,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
 |lan_allow_minutes|[teams-devices_lan_allow_minutes](#schemateams-devices_lan_allow_minutes)|false|none|The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Note that this field is omitted from the response if null or unset.|
 |lan_allow_subnet_size|[teams-devices_lan_allow_subnet_size](#schemateams-devices_lan_allow_subnet_size)|false|none|The size of the subnet for the local access network. Note that this field is omitted from the response if null or unset.|
 |policy_id|[teams-devices_schemas-uuid](#schemateams-devices_schemas-uuid)|false|none|none|
-|profile_type|[teams-devices_profile_type](#schemateams-devices_profile_type)|false|none|The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.|
+|profile_type|[teams-devices_profile_type](#schemateams-devices_profile_type)|false|none|The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.|
 |register_interface_ip_with_dns|[teams-devices_register_interface_ip_with_dns](#schemateams-devices_register_interface_ip_with_dns)|false|none|Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.|
 |sccm_vpn_boundary_support|[teams-devices_sccm_vpn_boundary_support](#schemateams-devices_sccm_vpn_boundary_support)|false|none|Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).|
 |service_mode_v2|[teams-devices_service_mode_v2](#schemateams-devices_service_mode_v2)|false|none|none|
@@ -777072,6 +778737,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
     "auto_connect": 0,
     "captive_portal": 180,
     "default": true,
+    "description": "Policy for test teams.",
     "disable_auto_fallback": true,
     "dns_search_suffixes": [],
     "enable_device_credential_authentication": false,
@@ -777902,7 +779568,7 @@ The name of the device managed network. This name must be unique.
 |browser_extension_config|[teams-devices_browser_extension_config](#schemateams-devices_browser_extension_config)|false|none|Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles.|
 |captive_portal|[teams-devices_captive_portal](#schemateams-devices_captive_portal)|false|none|Turn on the captive portal after the specified amount of time.|
 |default|[teams-devices_default](#schemateams-devices_default)|false|none|Whether the policy is the account default. WARP group profiles cannot set this field.|
-|description|[teams-devices_schemas-description](#schemateams-devices_schemas-description)|false|none|A description of the policy.|
+|description|[teams-devices_schemas-description](#schemateams-devices_schemas-description)|false|none|A description of the profile.|
 |disable_auto_fallback|[teams-devices_disable_auto_fallback](#schemateams-devices_disable_auto_fallback)|false|none|If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.|
 |dns_search_suffixes|[teams-devices_dns_search_suffixes](#schemateams-devices_dns_search_suffixes)|false|none|List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.|
 |enable_device_credential_authentication|[teams-devices_enable_device_credential_authentication](#schemateams-devices_enable_device_credential_authentication)|false|none|Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.|
@@ -777920,7 +779586,7 @@ The name of the device managed network. This name must be unique.
 |name|string|false|none|The name of the device settings profile.|
 |policy_id|[teams-devices_schemas-uuid](#schemateams-devices_schemas-uuid)|false|none|none|
 |precedence|[teams-devices_precedence](#schemateams-devices_precedence)|false|none|The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field.|
-|profile_type|[teams-devices_profile_type](#schemateams-devices_profile_type)|false|none|The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.|
+|profile_type|[teams-devices_profile_type](#schemateams-devices_profile_type)|false|none|The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.|
 |register_interface_ip_with_dns|[teams-devices_register_interface_ip_with_dns](#schemateams-devices_register_interface_ip_with_dns)|false|none|Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.|
 |sccm_vpn_boundary_support|[teams-devices_sccm_vpn_boundary_support](#schemateams-devices_sccm_vpn_boundary_support)|false|none|Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).|
 |service_mode_v2|[teams-devices_service_mode_v2](#schemateams-devices_service_mode_v2)|false|none|none|
@@ -778825,7 +780491,8 @@ Whether to add Microsoft IPs to Split Tunnel exclusions.
 [
   {
     "address": "192.0.2.0/24",
-    "description": "Exclude testing domains from the tunnel"
+    "description": "Exclude testing domains from the tunnel",
+    "host": "*.example.com"
   }
 ]
 ```
@@ -778853,27 +780520,6 @@ List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include
 |address|[teams-devices_split_tunnel_address](#schemateams-devices_split_tunnel_address)|true|none|The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.|
 |description|[teams-devices_split_tunnel_description](#schemateams-devices_split_tunnel_description)|false|none|A description of the Split Tunnel item, displayed in the client UI.|
 
-<h2 id="tocS_teams-devices_exclude_split_tunnel_with_address_request">teams-devices_exclude_split_tunnel_with_address_request</h2>
-<!-- backwards compatibility -->
-<a id="schemateams-devices_exclude_split_tunnel_with_address_request"></a>
-<a id="schema_teams-devices_exclude_split_tunnel_with_address_request"></a>
-<a id="tocSteams-devices_exclude_split_tunnel_with_address_request"></a>
-<a id="tocsteams-devices_exclude_split_tunnel_with_address_request"></a>
-
-```json
-{
-  "address": "192.0.2.0/24",
-  "description": "Exclude testing domains from the tunnel"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|address|[teams-devices_split_tunnel_address](#schemateams-devices_split_tunnel_address)|true|none|The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.|
-|description|[teams-devices_split_tunnel_description_request](#schemateams-devices_split_tunnel_description_request)|false|none|A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.|
-
 <h2 id="tocS_teams-devices_exclude_split_tunnel_with_host">teams-devices_exclude_split_tunnel_with_host</h2>
 <!-- backwards compatibility -->
 <a id="schemateams-devices_exclude_split_tunnel_with_host"></a>
@@ -778893,27 +780539,6 @@ List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |description|[teams-devices_split_tunnel_description](#schemateams-devices_split_tunnel_description)|false|none|A description of the Split Tunnel item, displayed in the client UI.|
-|host|[teams-devices_split_tunnel_host](#schemateams-devices_split_tunnel_host)|true|none|The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.|
-
-<h2 id="tocS_teams-devices_exclude_split_tunnel_with_host_request">teams-devices_exclude_split_tunnel_with_host_request</h2>
-<!-- backwards compatibility -->
-<a id="schemateams-devices_exclude_split_tunnel_with_host_request"></a>
-<a id="schema_teams-devices_exclude_split_tunnel_with_host_request"></a>
-<a id="tocSteams-devices_exclude_split_tunnel_with_host_request"></a>
-<a id="tocsteams-devices_exclude_split_tunnel_with_host_request"></a>
-
-```json
-{
-  "description": "Exclude testing domains from the tunnel",
-  "host": "*.example.com"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|description|[teams-devices_split_tunnel_description_request](#schemateams-devices_split_tunnel_description_request)|false|none|A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.|
 |host|[teams-devices_split_tunnel_host](#schemateams-devices_split_tunnel_host)|true|none|The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.|
 
 <h2 id="tocS_teams-devices_expiration">teams-devices_expiration</h2>
@@ -779019,6 +780644,60 @@ Sets the expiration time for a posture check result. If empty, the result remain
 <a id="schema_teams-devices_fallback_domains"></a>
 <a id="tocSteams-devices_fallback_domains"></a>
 <a id="tocsteams-devices_fallback_domains"></a>
+
+```json
+[
+  {
+    "suffix": "intranet"
+  },
+  {
+    "suffix": "internal"
+  },
+  {
+    "suffix": "private"
+  },
+  {
+    "suffix": "localdomain"
+  },
+  {
+    "suffix": "domain"
+  },
+  {
+    "suffix": "lan"
+  },
+  {
+    "suffix": "home"
+  },
+  {
+    "suffix": "host"
+  },
+  {
+    "suffix": "corp"
+  },
+  {
+    "suffix": "local"
+  },
+  {
+    "suffix": "localhost"
+  },
+  {
+    "suffix": "home.arpa"
+  },
+  {
+    "suffix": "invalid"
+  },
+  {
+    "suffix": "test"
+  }
+]
+```
+
+<h2 id="tocS_teams-devices_fallback_domains_request">teams-devices_fallback_domains_request</h2>
+<!-- backwards compatibility -->
+<a id="schemateams-devices_fallback_domains_request"></a>
+<a id="schema_teams-devices_fallback_domains_request"></a>
+<a id="tocSteams-devices_fallback_domains_request"></a>
+<a id="tocsteams-devices_fallback_domains_request"></a>
 
 ```json
 [
@@ -779342,7 +781021,8 @@ List of routes included in the WARP client's tunnel.
 [
   {
     "address": "192.0.2.0/24",
-    "description": "Include testing domains in the tunnel"
+    "description": "Include testing domains in the tunnel",
+    "host": "*.example.com"
   }
 ]
 ```
@@ -779422,27 +781102,6 @@ The domain name to include in the tunnel. If `host` is present, `address` must n
 |address|[teams-devices_include_split_tunnel_address](#schemateams-devices_include_split_tunnel_address)|true|none|The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.|
 |description|[teams-devices_include_split_tunnel_description](#schemateams-devices_include_split_tunnel_description)|false|none|A description of the Split Tunnel item, displayed in the client UI.|
 
-<h2 id="tocS_teams-devices_include_split_tunnel_with_address_request">teams-devices_include_split_tunnel_with_address_request</h2>
-<!-- backwards compatibility -->
-<a id="schemateams-devices_include_split_tunnel_with_address_request"></a>
-<a id="schema_teams-devices_include_split_tunnel_with_address_request"></a>
-<a id="tocSteams-devices_include_split_tunnel_with_address_request"></a>
-<a id="tocsteams-devices_include_split_tunnel_with_address_request"></a>
-
-```json
-{
-  "address": "192.0.2.0/24",
-  "description": "Include testing domains in the tunnel"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|address|[teams-devices_include_split_tunnel_address](#schemateams-devices_include_split_tunnel_address)|true|none|The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.|
-|description|[teams-devices_include_split_tunnel_description_request](#schemateams-devices_include_split_tunnel_description_request)|false|none|A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.|
-
 <h2 id="tocS_teams-devices_include_split_tunnel_with_host">teams-devices_include_split_tunnel_with_host</h2>
 <!-- backwards compatibility -->
 <a id="schemateams-devices_include_split_tunnel_with_host"></a>
@@ -779462,27 +781121,6 @@ The domain name to include in the tunnel. If `host` is present, `address` must n
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |description|[teams-devices_include_split_tunnel_description](#schemateams-devices_include_split_tunnel_description)|false|none|A description of the Split Tunnel item, displayed in the client UI.|
-|host|[teams-devices_include_split_tunnel_host](#schemateams-devices_include_split_tunnel_host)|true|none|The domain name to include in the tunnel. If `host` is present, `address` must not be present.|
-
-<h2 id="tocS_teams-devices_include_split_tunnel_with_host_request">teams-devices_include_split_tunnel_with_host_request</h2>
-<!-- backwards compatibility -->
-<a id="schemateams-devices_include_split_tunnel_with_host_request"></a>
-<a id="schema_teams-devices_include_split_tunnel_with_host_request"></a>
-<a id="tocSteams-devices_include_split_tunnel_with_host_request"></a>
-<a id="tocsteams-devices_include_split_tunnel_with_host_request"></a>
-
-```json
-{
-  "description": "Include testing domains in the tunnel",
-  "host": "*.example.com"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|description|[teams-devices_include_split_tunnel_description_request](#schemateams-devices_include_split_tunnel_description_request)|false|none|A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.|
 |host|[teams-devices_include_split_tunnel_host](#schemateams-devices_include_split_tunnel_host)|true|none|The domain name to include in the tunnel. If `host` is present, `address` must not be present.|
 
 <h2 id="tocS_teams-devices_input">teams-devices_input</h2>
@@ -780261,7 +781899,7 @@ Additional operating system version details. For Windows, the UBR (Update Build 
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|disable_for_time|object|false|none|none|
+|disable_for_time|object|false|none|Admin override codes keyed by the number of hours they remain valid.|
 
 <h2 id="tocS_teams-devices_override_codes_response">teams-devices_override_codes_response</h2>
 <!-- backwards compatibility -->
@@ -780509,7 +782147,7 @@ The precedence of the policy. Lower values indicate higher precedence. Policies 
 "warp"
 ```
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 <h2 id="tocS_teams-devices_register_interface_ip_with_dns">teams-devices_register_interface_ip_with_dns</h2>
 <!-- backwards compatibility -->
@@ -780879,7 +782517,20 @@ The configuration object containing information for the WARP client to detect th
 "Policy for test teams."
 ```
 
-A description of the policy.
+A description of the profile.
+
+<h2 id="tocS_teams-devices_schemas-description-request">teams-devices_schemas-description-request</h2>
+<!-- backwards compatibility -->
+<a id="schemateams-devices_schemas-description-request"></a>
+<a id="schema_teams-devices_schemas-description-request"></a>
+<a id="tocSteams-devices_schemas-description-request"></a>
+<a id="tocsteams-devices_schemas-description-request"></a>
+
+```json
+"Policy for test teams."
+```
+
+A description of the profile. Set to null to unset.
 
 <h2 id="tocS_teams-devices_schemas-id_response">teams-devices_schemas-id_response</h2>
 <!-- backwards compatibility -->
@@ -781250,6 +782901,19 @@ The device serial number.
 |---|---|
 |success|true|
 
+<h2 id="tocS_teams-devices_speed_test_settings_request">teams-devices_speed_test_settings_request</h2>
+<!-- backwards compatibility -->
+<a id="schemateams-devices_speed_test_settings_request"></a>
+<a id="schema_teams-devices_speed_test_settings_request"></a>
+<a id="tocSteams-devices_speed_test_settings_request"></a>
+<a id="tocsteams-devices_speed_test_settings_request"></a>
+
+```json
+{}
+```
+
+Deprecated and unused. This field is ignored by the server.
+
 <h2 id="tocS_teams-devices_split_tunnel">teams-devices_split_tunnel</h2>
 <!-- backwards compatibility -->
 <a id="schemateams-devices_split_tunnel"></a>
@@ -781354,16 +783018,20 @@ The domain name to exclude from the tunnel. If `host` is present, `address` must
 ```json
 {
   "address": "192.0.2.0/24",
-  "description": "Include testing domains in the tunnel"
+  "description": "Include testing domains in the tunnel",
+  "host": "*.example.com"
 }
 ```
+
+A Split Tunnel include entry. Only one of `address` or `host` can be provided.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*oneOf*|[teams-devices_include_split_tunnel_with_address_request](#schemateams-devices_include_split_tunnel_with_address_request)|false|none|none|
-|*oneOf*|[teams-devices_include_split_tunnel_with_host_request](#schemateams-devices_include_split_tunnel_with_host_request)|false|none|none|
+|address|[teams-devices_include_split_tunnel_address](#schemateams-devices_include_split_tunnel_address)|false|none|The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.|
+|description|[teams-devices_include_split_tunnel_description_request](#schemateams-devices_include_split_tunnel_description_request)|false|none|A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.|
+|host|[teams-devices_include_split_tunnel_host](#schemateams-devices_include_split_tunnel_host)|false|none|The domain name to include in the tunnel. If `host` is present, `address` must not be present.|
 
 <h2 id="tocS_teams-devices_split_tunnel_include_response_collection">teams-devices_split_tunnel_include_response_collection</h2>
 <!-- backwards compatibility -->
@@ -781420,16 +783088,20 @@ The domain name to exclude from the tunnel. If `host` is present, `address` must
 ```json
 {
   "address": "192.0.2.0/24",
-  "description": "Exclude testing domains from the tunnel"
+  "description": "Exclude testing domains from the tunnel",
+  "host": "*.example.com"
 }
 ```
+
+A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*oneOf*|[teams-devices_exclude_split_tunnel_with_address_request](#schemateams-devices_exclude_split_tunnel_with_address_request)|false|none|none|
-|*oneOf*|[teams-devices_exclude_split_tunnel_with_host_request](#schemateams-devices_exclude_split_tunnel_with_host_request)|false|none|none|
+|address|[teams-devices_split_tunnel_address](#schemateams-devices_split_tunnel_address)|false|none|The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.|
+|description|[teams-devices_split_tunnel_description_request](#schemateams-devices_split_tunnel_description_request)|false|none|A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.|
+|host|[teams-devices_split_tunnel_host](#schemateams-devices_split_tunnel_host)|false|none|The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.|
 
 <h2 id="tocS_teams-devices_split_tunnel_response_collection">teams-devices_split_tunnel_response_collection</h2>
 <!-- backwards compatibility -->
@@ -781993,6 +783665,31 @@ Virtual network access settings for the device.
 |---|---|---|---|---|
 |allowed|[string(uuid)]|true|none|List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.|
 |default|string(uuid)|true|none|The default virtual network ID. Must be included in the `allowed` list.|
+
+<h2 id="tocS_teams-devices_virtual_networks_update_request">teams-devices_virtual_networks_update_request</h2>
+<!-- backwards compatibility -->
+<a id="schemateams-devices_virtual_networks_update_request"></a>
+<a id="schema_teams-devices_virtual_networks_update_request"></a>
+<a id="tocSteams-devices_virtual_networks_update_request"></a>
+<a id="tocsteams-devices_virtual_networks_update_request"></a>
+
+```json
+{
+  "allowed": [
+    "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
+  ],
+  "default": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
+}
+```
+
+Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|allowed|[string(uuid)]|false|none|List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.|
+|default|string(uuid)|false|none|The default virtual network ID. Must be included in the `allowed` list.|
 
 <h2 id="tocS_teams-devices_workspace_one_config_request">teams-devices_workspace_one_config_request</h2>
 <!-- backwards compatibility -->
@@ -807394,7 +809091,251 @@ When the script was last modified.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |files|[string(binary)]|false|none|An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.|
-|metadata|object|true|none|JSON-encoded metadata about the uploaded parts and Worker configuration.|
+|metadata|[workers_multipart-script-metadata](#schemaworkers_multipart-script-metadata)|true|none|JSON-encoded metadata about the uploaded parts and Worker configuration.|
+
+<h2 id="tocS_workers_multipart-script-metadata">workers_multipart-script-metadata</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkers_multipart-script-metadata"></a>
+<a id="schema_workers_multipart-script-metadata"></a>
+<a id="tocSworkers_multipart-script-metadata"></a>
+<a id="tocsworkers_multipart-script-metadata"></a>
+
+```json
+{
+  "assets": {
+    "config": {
+      "_headers": "/dashboard/*\nX-Frame-Options: DENY\n\n/static/*\nAccess-Control-Allow-Origin: *",
+      "_redirects": "/foo /bar 301\n/news/* /blog/:splat",
+      "base_path": "/docs/",
+      "html_handling": "auto-trailing-slash",
+      "not_found_handling": "404-page",
+      "run_worker_first": "[\"/api/*\", \"/oauth/callback\", \"!/api/assets/*\"]",
+      "serve_directly": true
+    },
+    "jwt": "string"
+  },
+  "bindings": [
+    {
+      "name": "MY_ENV_VAR",
+      "text": "my_data",
+      "type": "plain_text"
+    }
+  ],
+  "body_part": "worker.js",
+  "cache_options": {
+    "cross_version_cache": true,
+    "enabled": true
+  },
+  "code_update_strategy": {
+    "mode": "immediate"
+  },
+  "compatibility_date": "2021-01-01T00:00:00Z",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "exports": {
+    "Admin": {
+      "cache": {
+        "enabled": true
+      },
+      "type": "worker"
+    },
+    "Counter": {
+      "storage": "sqlite",
+      "type": "durable-object"
+    },
+    "OldCounter": {
+      "renamed_to": "Counter",
+      "state": "renamed",
+      "type": "durable-object"
+    },
+    "default": {
+      "cache": {
+        "enabled": false
+      },
+      "type": "worker"
+    }
+  },
+  "exports_reconciliation": {
+    "created": [
+      "string"
+    ],
+    "deleted": [
+      "string"
+    ],
+    "info": [
+      {
+        "class": "string",
+        "message": "string",
+        "namespace_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "referencing_scripts": [
+          "string"
+        ],
+        "scenario": "code_class_not_in_exports"
+      }
+    ],
+    "removable_entries": [
+      "string"
+    ],
+    "renamed": [
+      {
+        "from": "string",
+        "to": "string"
+      }
+    ],
+    "transfer_pending": [
+      {
+        "class": "string",
+        "from": "string"
+      }
+    ],
+    "transferred": [
+      {
+        "class": "string",
+        "phase": "committed",
+        "to": "string"
+      }
+    ],
+    "updated": [
+      "string"
+    ],
+    "warnings": [
+      {
+        "class": "string",
+        "message": "string",
+        "namespace_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "scenario": "code_class_not_in_exports"
+      }
+    ]
+  },
+  "keep_assets": false,
+  "keep_bindings": [
+    "string"
+  ],
+  "limits": {
+    "cpu_ms": 50,
+    "subrequests": 1000
+  },
+  "logpush": false,
+  "main_module": "worker.js",
+  "migrations": {
+    "new_tag": "v2",
+    "old_tag": "v1",
+    "deleted_classes": [
+      "string"
+    ],
+    "new_classes": [
+      "string"
+    ],
+    "new_sqlite_classes": [
+      "string"
+    ],
+    "renamed_classes": [
+      {
+        "from": "string",
+        "to": "string"
+      }
+    ],
+    "transferred_classes": [
+      {
+        "from": "string",
+        "from_script": "string",
+        "to": "string"
+      }
+    ]
+  },
+  "observability": {
+    "agents": {
+      "enabled": true,
+      "head_sampling_rate": 0.1,
+      "persist": true
+    },
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "issues": {
+      "enabled": true
+    },
+    "logs": {
+      "destinations": [
+        "cloudflare"
+      ],
+      "enabled": true,
+      "head_sampling_rate": 0.1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "redact_query_string": false,
+    "traces": {
+      "destinations": [
+        "cloudflare"
+      ],
+      "enabled": true,
+      "head_sampling_rate": 0.1,
+      "persist": true,
+      "propagation_policy": "authenticated"
+    }
+  },
+  "package_dependencies": [
+    {
+      "installedVersion": "4.17.22",
+      "name": "lodash",
+      "packageJsonVersion": "^4.17.21"
+    }
+  ],
+  "placement": {
+    "mode": "smart",
+    "last_analyzed_at": "2025-01-01T00:00:00Z",
+    "status": "SUCCESS"
+  },
+  "tags": [
+    "string"
+  ],
+  "tail_consumers": [
+    {
+      "environment": "production",
+      "namespace": "my-namespace",
+      "service": "my-log-consumer"
+    }
+  ],
+  "usage_model": "standard"
+}
+```
+
+JSON-encoded metadata about the uploaded parts and Worker configuration.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|assets|[workers_assets-2](#schemaworkers_assets-2)|false|none|Configuration for assets within a Worker.|
+|bindings|[workers_bindings](#schemaworkers_bindings)|false|none|List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.|
+|body_part|string|false|none|Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.|
+|cache_options|[workers_cache_options](#schemaworkers_cache_options)|false|none|Global CacheW configuration for the Worker. When caching is on,<br>the platform provisions a `cloudflare.app` zone for the Worker.<br>A `type: worker` entry in the `exports` map can override this<br>value for a single entrypoint.<br>|
+|code_update_strategy|[workers_code_update_strategy](#schemaworkers_code_update_strategy) \| object \| null|false|none|Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.|
+|compatibility_date|[workers_compatibility_date](#schemaworkers_compatibility_date)|false|none|Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.|
+|compatibility_flags|[workers_compatibility_flags](#schemaworkers_compatibility_flags)|false|none|Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.|
+|exports|object|false|write-only|Declarative exports for the Worker. Worker entrypoint<br>entries (`type: worker`) carry cache configuration for<br>that entrypoint.<br>|
+|exports_reconciliation|object|false|none|Summary of the declarative exports reconciliation that ran<br>on this upload. Populated only when the uploaded metadata<br>included an `exports` block. Durable Object entries drive<br>reconciliation; `type: worker` entries do not contribute to<br>this summary.<br>|
+|keep_assets|boolean|false|none|Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.|
+|keep_bindings|[string]|false|none|List of binding types to keep from previous_upload.|
+|limits|[workers_limits](#schemaworkers_limits)|false|none|Limits to apply for this Worker.|
+|logpush|[workers_logpush](#schemaworkers_logpush)|false|none|Whether Logpush is turned on for the Worker.|
+|main_module|string|false|none|Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.|
+|migrations|[workers_single_step_migrations](#schemaworkers_single_step_migrations) \| [workers_multiple_step_migrations](#schemaworkers_multiple_step_migrations)|false|write-only|Migrations to apply for Durable Objects associated with this Worker.|
+|observability|[workers_observability-2](#schemaworkers_observability-2)|false|none|Observability settings for the Worker.|
+|package_dependencies|[object]|false|none|The list of npm packages that were installed and used when this Worker<br>version was built.<br>|
+|placement|[workers_placement_info](#schemaworkers_placement_info)|false|none|Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.|
+|tags|[string]|false|none|List of strings to use as tags for this Worker.|
+|tail_consumers|[workers_tail_consumers](#schemaworkers_tail_consumers)|false|none|List of Workers that will consume logs from the attached Worker.|
+|usage_model|[workers_usage_model](#schemaworkers_usage_model)|false|none|Usage model for the Worker invocations.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|usage_model|standard|
+|usage_model|bundled|
+|usage_model|unbound|
 
 <h2 id="tocS_workers_multiple_step_migrations">workers_multiple_step_migrations</h2>
 <!-- backwards compatibility -->

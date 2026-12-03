@@ -2075,6 +2075,78 @@ export function usePostSandboxesSandboxIDTimeout<TError = DefaultError, TOnMutat
   )
 }
 
+export function getPutSandboxesSandboxIDPausedRetentionMutationKey() {
+  return ['sandboxes', '/sandboxes/:sandboxID/paused-retention', 'PUT'] as const
+}
+
+export function getPutSandboxesSandboxIDPausedRetentionMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutSandboxesSandboxIDPausedRetentionMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>,
+    ) {
+      return parseResponse(client.sandboxes[':sandboxID']['paused-retention'].$put(args, options))
+    },
+  })
+}
+
+export function usePutSandboxesSandboxIDPausedRetention<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<(typeof client.sandboxes)[':sandboxID']['paused-retention']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutSandboxesSandboxIDPausedRetentionMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getPutSandboxesSandboxIDNetworkMutationKey() {
   return ['sandboxes', '/sandboxes/:sandboxID/network', 'PUT'] as const
 }
@@ -6568,78 +6640,6 @@ export function useSuspenseUnstableManagementTelemetryNames<
   )
 }
 
-export function getPutUnstableManagementClustersClusterIDMutationKey() {
-  return ['unstable', '/unstable/management/clusters/:clusterID', 'PUT'] as const
-}
-
-export function getPutUnstableManagementClustersClusterIDMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>>
-          >
-        >
-      >
-    | undefined,
-    TError,
-    InferRequestType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>,
-    TOnMutateResult
-  >({
-    mutationKey: getPutUnstableManagementClustersClusterIDMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>,
-    ) {
-      return parseResponse(client.unstable.management.clusters[':clusterID'].$put(args, options))
-    },
-  })
-}
-
-export function usePutUnstableManagementClustersClusterID<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        | Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<
-                  ReturnType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>
-                >
-              >
-            >
-          >
-        | undefined,
-        TError,
-        InferRequestType<(typeof client.unstable.management.clusters)[':clusterID']['$put']>,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPutUnstableManagementClustersClusterIDMutationOptions<
-    TError,
-    TOnMutateResult
-  >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
 export function getDeleteUnstableManagementClustersClusterIDMutationKey() {
   return ['unstable', '/unstable/management/clusters/:clusterID', 'DELETE'] as const
 }
@@ -6714,11 +6714,11 @@ export function useDeleteUnstableManagementClustersClusterID<
   )
 }
 
-export function getPutUnstableManagementClustersClusterIDTelemetryMutationKey() {
-  return ['unstable', '/unstable/management/clusters/:clusterID/telemetry', 'PUT'] as const
+export function getDeleteUnstableManagementClustersClusterIDRegistrationMutationKey() {
+  return ['unstable', '/unstable/management/clusters/:clusterID/registration', 'DELETE'] as const
 }
 
-export function getPutUnstableManagementClustersClusterIDTelemetryMutationOptions<
+export function getDeleteUnstableManagementClustersClusterIDRegistrationMutationOptions<
   TError = DefaultError,
   TOnMutateResult = unknown,
 >(options?: ClientRequestOptions) {
@@ -6728,7 +6728,7 @@ export function getPutUnstableManagementClustersClusterIDTelemetryMutationOption
           typeof parseResponse<
             Awaited<
               ReturnType<
-                (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+                (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
               >
             >
           >
@@ -6737,24 +6737,24 @@ export function getPutUnstableManagementClustersClusterIDTelemetryMutationOption
     | undefined,
     TError,
     InferRequestType<
-      (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+      (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
     >,
     TOnMutateResult
   >({
-    mutationKey: getPutUnstableManagementClustersClusterIDTelemetryMutationKey(),
+    mutationKey: getDeleteUnstableManagementClustersClusterIDRegistrationMutationKey(),
     async mutationFn(
       args: InferRequestType<
-        (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+        (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
       >,
     ) {
       return parseResponse(
-        client.unstable.management.clusters[':clusterID'].telemetry.$put(args, options),
+        client.unstable.management.clusters[':clusterID'].registration.$delete(args, options),
       )
     },
   })
 }
 
-export function usePutUnstableManagementClustersClusterIDTelemetry<
+export function useDeleteUnstableManagementClustersClusterIDRegistration<
   TError = DefaultError,
   TOnMutateResult = unknown,
 >(
@@ -6766,7 +6766,7 @@ export function usePutUnstableManagementClustersClusterIDTelemetry<
               typeof parseResponse<
                 Awaited<
                   ReturnType<
-                    (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+                    (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
                   >
                 >
               >
@@ -6775,7 +6775,7 @@ export function usePutUnstableManagementClustersClusterIDTelemetry<
         | undefined,
         TError,
         InferRequestType<
-          (typeof client.unstable.management.clusters)[':clusterID']['telemetry']['$put']
+          (typeof client.unstable.management.clusters)[':clusterID']['registration']['$delete']
         >,
         TOnMutateResult
       >,
@@ -6786,7 +6786,7 @@ export function usePutUnstableManagementClustersClusterIDTelemetry<
   queryClient?: QueryClient,
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPutUnstableManagementClustersClusterIDTelemetryMutationOptions<
+  const mutationDefaults = getDeleteUnstableManagementClustersClusterIDRegistrationMutationOptions<
     TError,
     TOnMutateResult
   >(clientOptions)
@@ -7201,186 +7201,6 @@ export function useSuspenseUnstableManagementClustersClusterIDDestroyReadiness<
         clientOptions,
       ),
       ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function getPutUnstableManagementProjectsProjectIDClusterClusterIDMutationKey() {
-  return ['unstable', '/unstable/management/projects/:projectID/cluster/:clusterID', 'PUT'] as const
-}
-
-export function getPutUnstableManagementProjectsProjectIDClusterClusterIDMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-              >
-            >
-          >
-        >
-      >
-    | undefined,
-    TError,
-    InferRequestType<
-      (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-    >,
-    TOnMutateResult
-  >({
-    mutationKey: getPutUnstableManagementProjectsProjectIDClusterClusterIDMutationKey(),
-    async mutationFn(
-      args: InferRequestType<
-        (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-      >,
-    ) {
-      return parseResponse(
-        client.unstable.management.projects[':projectID'].cluster[':clusterID'].$put(args, options),
-      )
-    },
-  })
-}
-
-export function usePutUnstableManagementProjectsProjectIDClusterClusterID<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        | Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<
-                  ReturnType<
-                    (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-                  >
-                >
-              >
-            >
-          >
-        | undefined,
-        TError,
-        InferRequestType<
-          (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$put']
-        >,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPutUnstableManagementProjectsProjectIDClusterClusterIDMutationOptions<
-    TError,
-    TOnMutateResult
-  >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getDeleteUnstableManagementProjectsProjectIDClusterClusterIDMutationKey() {
-  return [
-    'unstable',
-    '/unstable/management/projects/:projectID/cluster/:clusterID',
-    'DELETE',
-  ] as const
-}
-
-export function getDeleteUnstableManagementProjectsProjectIDClusterClusterIDMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-              >
-            >
-          >
-        >
-      >
-    | undefined,
-    TError,
-    InferRequestType<
-      (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-    >,
-    TOnMutateResult
-  >({
-    mutationKey: getDeleteUnstableManagementProjectsProjectIDClusterClusterIDMutationKey(),
-    async mutationFn(
-      args: InferRequestType<
-        (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-      >,
-    ) {
-      return parseResponse(
-        client.unstable.management.projects[':projectID'].cluster[':clusterID'].$delete(
-          args,
-          options,
-        ),
-      )
-    },
-  })
-}
-
-export function useDeleteUnstableManagementProjectsProjectIDClusterClusterID<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        | Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<
-                  ReturnType<
-                    (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-                  >
-                >
-              >
-            >
-          >
-        | undefined,
-        TError,
-        InferRequestType<
-          (typeof client.unstable.management.projects)[':projectID']['cluster'][':clusterID']['$delete']
-        >,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults =
-    getDeleteUnstableManagementProjectsProjectIDClusterClusterIDMutationOptions<
-      TError,
-      TOnMutateResult
-    >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
     },
     queryClient,
   )
@@ -8410,37 +8230,36 @@ export function useDeleteUnstableAdminTeamsTeamIDBan<
   )
 }
 
-export function getUnstableAdminClustersQueryKey(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
-) {
-  return ['unstable', '/unstable/admin/clusters', args] as const
+export function getUnstableAdminClustersTeamCountsQueryKey() {
+  return ['unstable', '/unstable/admin/clusters/team-counts'] as const
 }
 
-export function getUnstableAdminClustersQueryOptions<
+export function getUnstableAdminClustersTeamCountsQueryOptions<
   TData = Awaited<
     ReturnType<
-      typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
+      >
     >
   >,
   TError = DefaultError,
->(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
-  options?: ClientRequestOptions,
-) {
+>(options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<
       ReturnType<
-        typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
+        >
       >
     >,
     TError,
     TData,
-    ReturnType<typeof getUnstableAdminClustersQueryKey>
+    ReturnType<typeof getUnstableAdminClustersTeamCountsQueryKey>
   >({
-    queryKey: getUnstableAdminClustersQueryKey(args),
+    queryKey: getUnstableAdminClustersTeamCountsQueryKey(),
     queryFn({ signal }) {
       return parseResponse(
-        client.unstable.admin.clusters.$get(args, {
+        client.unstable.admin.clusters['team-counts'].$get(undefined, {
           ...options,
           init: { ...options?.init, signal },
         }),
@@ -8449,26 +8268,29 @@ export function getUnstableAdminClustersQueryOptions<
   })
 }
 
-export function useUnstableAdminClusters<
+export function useUnstableAdminClustersTeamCounts<
   TData = Awaited<
     ReturnType<
-      typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
+      >
     >
   >,
   TError = DefaultError,
 >(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
   options?: {
     query?: Omit<
       UseQueryOptions<
         Awaited<
           ReturnType<
-            typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
+            >
           >
         >,
         TError,
         TData,
-        ReturnType<typeof getUnstableAdminClustersQueryKey>
+        ReturnType<typeof getUnstableAdminClustersTeamCountsQueryKey>
       >,
       'queryKey' | 'queryFn'
     >
@@ -8479,33 +8301,36 @@ export function useUnstableAdminClusters<
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useQuery(
     {
-      ...getUnstableAdminClustersQueryOptions<TData, TError>(args, clientOptions),
+      ...getUnstableAdminClustersTeamCountsQueryOptions<TData, TError>(clientOptions),
       ...queryOptions,
     },
     queryClient,
   )
 }
 
-export function useSuspenseUnstableAdminClusters<
+export function useSuspenseUnstableAdminClustersTeamCounts<
   TData = Awaited<
     ReturnType<
-      typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
+      >
     >
   >,
   TError = DefaultError,
 >(
-  args: InferRequestType<typeof client.unstable.admin.clusters.$get>,
   options?: {
     query?: Omit<
       UseSuspenseQueryOptions<
         Awaited<
           ReturnType<
-            typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$get>>>
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.unstable.admin.clusters)['team-counts']['$get']>>
+            >
           >
         >,
         TError,
         TData,
-        ReturnType<typeof getUnstableAdminClustersQueryKey>
+        ReturnType<typeof getUnstableAdminClustersTeamCountsQueryKey>
       >,
       'queryKey' | 'queryFn'
     >
@@ -8516,471 +8341,7 @@ export function useSuspenseUnstableAdminClusters<
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useSuspenseQuery(
     {
-      ...getUnstableAdminClustersQueryOptions<TData, TError>(args, clientOptions),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function getPostUnstableAdminClustersMutationKey() {
-  return ['unstable', '/unstable/admin/clusters', 'POST'] as const
-}
-
-export function getPostUnstableAdminClustersMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$post>>>
-      >
-    >,
-    TError,
-    InferRequestType<typeof client.unstable.admin.clusters.$post>,
-    TOnMutateResult
-  >({
-    mutationKey: getPostUnstableAdminClustersMutationKey(),
-    async mutationFn(args: InferRequestType<typeof client.unstable.admin.clusters.$post>) {
-      return parseResponse(client.unstable.admin.clusters.$post(args, options))
-    },
-  })
-}
-
-export function usePostUnstableAdminClusters<TError = DefaultError, TOnMutateResult = unknown>(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<Awaited<ReturnType<typeof client.unstable.admin.clusters.$post>>>
-          >
-        >,
-        TError,
-        InferRequestType<typeof client.unstable.admin.clusters.$post>,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPostUnstableAdminClustersMutationOptions<TError, TOnMutateResult>(
-    clientOptions,
-  )
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getUnstableAdminClustersClusterIDQueryKey(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-) {
-  return ['unstable', '/unstable/admin/clusters/:clusterID', args] as const
-}
-
-export function getUnstableAdminClustersClusterIDQueryOptions<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return queryOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-        >
-      >
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getUnstableAdminClustersClusterIDQueryKey>
-  >({
-    queryKey: getUnstableAdminClustersClusterIDQueryKey(args),
-    queryFn({ signal }) {
-      return parseResponse(
-        client.unstable.admin.clusters[':clusterID'].$get(args, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
-      )
-    },
-  })
-}
-
-export function useUnstableAdminClustersClusterID<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-  options?: {
-    query?: Omit<
-      UseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getUnstableAdminClustersClusterIDQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useQuery(
-    {
-      ...getUnstableAdminClustersClusterIDQueryOptions<TData, TError>(args, clientOptions),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function useSuspenseUnstableAdminClustersClusterID<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>,
-  options?: {
-    query?: Omit<
-      UseSuspenseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$get']>>
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getUnstableAdminClustersClusterIDQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useSuspenseQuery(
-    {
-      ...getUnstableAdminClustersClusterIDQueryOptions<TData, TError>(args, clientOptions),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function getDeleteUnstableAdminClustersClusterIDMutationKey() {
-  return ['unstable', '/unstable/admin/clusters/:clusterID', 'DELETE'] as const
-}
-
-export function getDeleteUnstableAdminClustersClusterIDMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>>
-          >
-        >
-      >
-    | undefined,
-    TError,
-    InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>,
-    TOnMutateResult
-  >({
-    mutationKey: getDeleteUnstableAdminClustersClusterIDMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>,
-    ) {
-      return parseResponse(client.unstable.admin.clusters[':clusterID'].$delete(args, options))
-    },
-  })
-}
-
-export function useDeleteUnstableAdminClustersClusterID<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        | Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<
-                  ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>
-                >
-              >
-            >
-          >
-        | undefined,
-        TError,
-        InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$delete']>,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getDeleteUnstableAdminClustersClusterIDMutationOptions<
-    TError,
-    TOnMutateResult
-  >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPatchUnstableAdminClustersClusterIDMutationKey() {
-  return ['unstable', '/unstable/admin/clusters/:clusterID', 'PATCH'] as const
-}
-
-export function getPatchUnstableAdminClustersClusterIDMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>>
-        >
-      >
-    >,
-    TError,
-    InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>,
-    TOnMutateResult
-  >({
-    mutationKey: getPatchUnstableAdminClustersClusterIDMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>,
-    ) {
-      return parseResponse(client.unstable.admin.clusters[':clusterID'].$patch(args, options))
-    },
-  })
-}
-
-export function usePatchUnstableAdminClustersClusterID<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>>
-            >
-          >
-        >,
-        TError,
-        InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['$patch']>,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPatchUnstableAdminClustersClusterIDMutationOptions<
-    TError,
-    TOnMutateResult
-  >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getUnstableAdminClustersClusterIDMetadataQueryKey(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-) {
-  return ['unstable', '/unstable/admin/clusters/:clusterID/metadata', args] as const
-}
-
-export function getUnstableAdminClustersClusterIDMetadataQueryOptions<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return queryOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-          >
-        >
-      >
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getUnstableAdminClustersClusterIDMetadataQueryKey>
-  >({
-    queryKey: getUnstableAdminClustersClusterIDMetadataQueryKey(args),
-    queryFn({ signal }) {
-      return parseResponse(
-        client.unstable.admin.clusters[':clusterID'].metadata.$get(args, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
-      )
-    },
-  })
-}
-
-export function useUnstableAdminClustersClusterIDMetadata<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-  options?: {
-    query?: Omit<
-      UseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getUnstableAdminClustersClusterIDMetadataQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useQuery(
-    {
-      ...getUnstableAdminClustersClusterIDMetadataQueryOptions<TData, TError>(args, clientOptions),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function useSuspenseUnstableAdminClustersClusterIDMetadata<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']>,
-  options?: {
-    query?: Omit<
-      UseSuspenseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.unstable.admin.clusters)[':clusterID']['metadata']['$get']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getUnstableAdminClustersClusterIDMetadataQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useSuspenseQuery(
-    {
-      ...getUnstableAdminClustersClusterIDMetadataQueryOptions<TData, TError>(args, clientOptions),
+      ...getUnstableAdminClustersTeamCountsQueryOptions<TData, TError>(clientOptions),
       ...queryOptions,
     },
     queryClient,
@@ -9113,82 +8474,6 @@ export function useSuspenseUnstableAdminClustersClusterIDTeams<
     {
       ...getUnstableAdminClustersClusterIDTeamsQueryOptions<TData, TError>(args, clientOptions),
       ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function getPutUnstableAdminClustersClusterIDTokenMutationKey() {
-  return ['unstable', '/unstable/admin/clusters/:clusterID/token', 'PUT'] as const
-}
-
-export function getPutUnstableAdminClustersClusterIDTokenMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    | Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']>
-            >
-          >
-        >
-      >
-    | undefined,
-    TError,
-    InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']>,
-    TOnMutateResult
-  >({
-    mutationKey: getPutUnstableAdminClustersClusterIDTokenMutationKey(),
-    async mutationFn(
-      args: InferRequestType<
-        (typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']
-      >,
-    ) {
-      return parseResponse(client.unstable.admin.clusters[':clusterID'].token.$put(args, options))
-    },
-  })
-}
-
-export function usePutUnstableAdminClustersClusterIDToken<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        | Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<
-                  ReturnType<(typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']>
-                >
-              >
-            >
-          >
-        | undefined,
-        TError,
-        InferRequestType<(typeof client.unstable.admin.clusters)[':clusterID']['token']['$put']>,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPutUnstableAdminClustersClusterIDTokenMutationOptions<
-    TError,
-    TOnMutateResult
-  >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
     },
     queryClient,
   )
@@ -9366,6 +8651,74 @@ export function usePostUnstableAdminTemplatesAliases<
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getPostUnstableAdminTemplatesAliasesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostUnstableAdminTemplatesAliasesResolveMutationKey() {
+  return ['unstable', '/unstable/admin/templates/aliases/resolve', 'POST'] as const
+}
+
+export function getPostUnstableAdminTemplatesAliasesResolveMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.unstable.admin.templates.aliases.resolve.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.unstable.admin.templates.aliases.resolve.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostUnstableAdminTemplatesAliasesResolveMutationKey(),
+    async mutationFn(
+      args: InferRequestType<typeof client.unstable.admin.templates.aliases.resolve.$post>,
+    ) {
+      return parseResponse(client.unstable.admin.templates.aliases.resolve.$post(args, options))
+    },
+  })
+}
+
+export function usePostUnstableAdminTemplatesAliasesResolve<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<typeof client.unstable.admin.templates.aliases.resolve.$post>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.unstable.admin.templates.aliases.resolve.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostUnstableAdminTemplatesAliasesResolveMutationOptions<
     TError,
     TOnMutateResult
   >(clientOptions)

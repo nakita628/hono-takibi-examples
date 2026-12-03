@@ -306,6 +306,7 @@ type AssetClass =
   | 'crypto'
   | 'crypto_perp'
   | 'treasury'
+  | 'event_contract'
   | 'corporate'
   | 'global_equity'
   | 'us_index'
@@ -325,6 +326,7 @@ type Exchange =
   | 'CRXL'
   | 'ASCX'
   | 'INDEX'
+  | 'kalshi'
   | ''
 type Assets = {
   attributes?: AssetAttribute[]
@@ -417,11 +419,12 @@ type OptionContractsResponse = {
 }
 type Error = { code: number; message: string }
 type CanceledOrderResponse = { id?: string; status?: number }
+type EventOutcome = 'yes' | 'no'
 type OrderGroupRole = 'entry' | 'take_profit' | 'stop_loss'
 type OrderClass = 'simple' | 'bracket' | 'oco' | 'oto' | 'mleg' | ''
 type PositionIntent = 'buy_to_open' | 'buy_to_close' | 'sell_to_open' | 'sell_to_close'
 type OrderSide = 'buy' | 'sell'
-type TimeInForce = 'day' | 'gtc' | 'opg' | 'cls' | 'ioc' | 'fok'
+type TimeInForce = 'day' | 'gtc' | 'opg' | 'cls' | 'ioc' | 'fok' | 'gtd'
 type OrderType = 'market' | 'limit' | 'stop' | 'stop_limit' | 'trailing_stop'
 type OrderLeg = {
   asset_class?: AssetClass
@@ -466,6 +469,7 @@ type Order = {
   canceled_at?: string | null
   client_order_id?: string
   created_at?: string
+  event_outcome?: EventOutcome
   expired_at?: string | null
   expires_at?: string
   extended_hours?: boolean
@@ -516,6 +520,8 @@ type MLegOrderLeg = {
 type CreateOrderRequest = {
   advanced_instructions?: AdvancedInstructions
   client_order_id?: string
+  event_outcome?: EventOutcome
+  expires_at?: string
   extended_hours?: boolean
   legs?: MLegOrderLeg[]
   limit_price?: string
@@ -562,6 +568,7 @@ type ExchangeForPosition =
   | 'NYSEARCA'
   | 'OTC'
   | 'CRYPTO'
+  | 'kalshi'
   | 'TXSE'
   | 'ERSX'
   | 'CRXL'
@@ -589,6 +596,7 @@ type Position = {
   change_today: string
   cost_basis: string
   current_price: string
+  event_outcome?: EventOutcome
   exchange: ExchangeForPosition
   lastday_price: string
   market_value: string
@@ -1113,6 +1121,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistory
@@ -1130,6 +1140,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -1147,6 +1159,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -1164,6 +1178,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -1181,6 +1197,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -1198,6 +1216,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -1215,6 +1235,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -1232,6 +1254,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 end?: string
                 extended_hours?: string
                 cashflow_types?: string
+                date_start?: string
+                date_end?: string
               }
             }
             output: PortfolioHistoryError
@@ -1397,7 +1421,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $post:
         | { input: { json: CreateOrderRequest }; output: Order; outputFormat: 'json'; status: 200 }
-        | { input: { json: CreateOrderRequest }; output: {}; outputFormat: string; status: 403 }
+        | { input: { json: CreateOrderRequest }; output: Error; outputFormat: 'json'; status: 403 }
         | { input: { json: CreateOrderRequest }; output: {}; outputFormat: string; status: 422 }
     }
   } & {
