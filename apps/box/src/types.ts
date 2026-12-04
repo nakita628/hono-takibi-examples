@@ -94,7 +94,7 @@ type File2 = FileMini & {
     download_url?: string | null
     vanity_url?: string | null
     vanity_name?: string | null
-    access?: 'open' | 'company' | 'collaborators'
+    access: 'open' | 'company' | 'collaborators'
     effective_access: 'open' | 'company' | 'collaborators'
     effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
     unshared_at?: string | null
@@ -568,7 +568,7 @@ type WebLink = WebLinkMini & {
     download_url?: string | null
     vanity_url?: string | null
     vanity_name?: string | null
-    access?: 'open' | 'company' | 'collaborators'
+    access: 'open' | 'company' | 'collaborators'
     effective_access: 'open' | 'company' | 'collaborators'
     effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
     unshared_at?: string | null
@@ -607,7 +607,7 @@ type Folder = FolderMini & {
     download_url?: string | null
     vanity_url?: string | null
     vanity_name?: string | null
-    access?: 'open' | 'company' | 'collaborators'
+    access: 'open' | 'company' | 'collaborators'
     effective_access: 'open' | 'company' | 'collaborators'
     effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
     unshared_at?: string | null

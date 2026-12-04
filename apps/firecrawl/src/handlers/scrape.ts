@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postScrapeRoute,
+  postScrapeJobIdInteractRoute,
   deleteScrapeJobIdInteractRoute,
   getScrapeJobIdRoute,
-  postScrapeJobIdInteractRoute,
-  postScrapeRoute,
 } from '../routes'
 
 export const postScrapeRouteHandler: RouteHandler<typeof postScrapeRoute> = async (c) => {

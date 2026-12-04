@@ -116,6 +116,7 @@ import type {
   getApiV2DagsDagIdTasksTaskIdRoute,
   getApiV2TriggersRoute,
   getApiV2TriggersTriggerIdRoute,
+  getApiV2TriggersTriggerIdLogsRoute,
   deleteApiV2VariablesVariableKeyRoute,
   getApiV2VariablesVariableKeyRoute,
   patchApiV2VariablesVariableKeyRoute,
@@ -814,6 +815,12 @@ export const getApiV2TriggersRouteHandler: RouteHandler<typeof getApiV2TriggersR
 
 export const getApiV2TriggersTriggerIdRouteHandler: RouteHandler<
   typeof getApiV2TriggersTriggerIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getApiV2TriggersTriggerIdLogsRouteHandler: RouteHandler<
+  typeof getApiV2TriggersTriggerIdLogsRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

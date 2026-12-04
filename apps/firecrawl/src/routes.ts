@@ -1109,7 +1109,7 @@ type ScrapeResponseType = {
     actions?: {
       screenshots?: string[]
       scrapes?: { url?: string; html?: string }[]
-      javascriptReturns?: { type?: string; value?: unknown }[]
+      javascriptReturns?: { type?: string; value?: any }[]
       pdfs?: string[]
     } | null
     metadata?: {
@@ -1203,7 +1203,7 @@ type ScrapeResponseType = {
         values?: { [key: string]: string }
         price?: { amount: number; currency?: string; formatted?: string }
         sale?: { originalPrice: { amount: number; currency?: string; formatted?: string } }
-        availability: { inStock: boolean; text?: string }
+        availability: { inStock: boolean | null; text?: string }
         images?: { url: string; alt?: string }[]
       }[]
     } | null
@@ -3242,7 +3242,11 @@ const ScrapeResponseSchema: z.ZodType<ScrapeResponseType> = z
                       .object({
                         inStock: z
                           .boolean()
-                          .openapi({ description: 'Whether the variant is in stock.' }),
+                          .nullable()
+                          .openapi({
+                            description:
+                              'true when the page says the variant is in stock, false when it says it is out of stock, and null when the page does not state stock.',
+                          }),
                         text: z
                           .string()
                           .exactOptional()

@@ -8425,6 +8425,101 @@ export function useImmutableGetApiV2TriggersTriggerId<TError = unknown>(
   }
 }
 
+export function getGetApiV2TriggersTriggerIdLogsKey(
+  args: InferRequestType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['api', '/api/v2/triggers/:trigger_id/logs', keyArgs] as const
+}
+
+export function useGetApiV2TriggersTriggerIdLogs<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2TriggersTriggerIdLogsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.triggers[':trigger_id'].logs.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2TriggersTriggerIdLogs<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2TriggersTriggerIdLogsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.triggers[':trigger_id'].logs.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetApiV2VariablesVariableKeyKey(
   args: InferRequestType<(typeof client.api.v2.variables)[':variable_key']['$get']>,
 ) {

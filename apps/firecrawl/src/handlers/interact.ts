@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteInteractSessionIdRoute,
-  getInteractRoute,
   postInteractRoute,
+  getInteractRoute,
   postInteractSessionIdExecuteRoute,
+  deleteInteractSessionIdRoute,
 } from '../routes'
 
 export const postInteractRouteHandler: RouteHandler<typeof postInteractRoute> = async (c) => {

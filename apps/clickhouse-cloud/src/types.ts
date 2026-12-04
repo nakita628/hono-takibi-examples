@@ -372,6 +372,7 @@ type ServicePostRequest = {
   idleTimeoutMinutes?: number
   isReadonly?: boolean
   dataWarehouseId?: string
+  dataWarehouseName?: string
   backupId?: string
   backupEncryptionConfig?: BackupEncryptionConfig
   privateEndpointIds?: string[]
@@ -927,7 +928,6 @@ type CreditBalance = {
 type CreditBalances = { totalRemainingCredits?: number; balances?: CreditBalance[] }
 type ClickPipeScaling = {
   replicas?: number
-  concurrency?: number
   replicaCpuMillicores?: number
   replicaMemoryGb?: number
 }
@@ -1035,6 +1035,7 @@ type ClickPipePubSubSource = {
   filter?: string | null
   enableOrdering?: boolean | null
   ackDeadline?: number | null
+  exactlyOnce?: boolean
 }
 type ClickPipePostgresPipeSettings = {
   syncIntervalSeconds?: number
@@ -1383,6 +1384,7 @@ type ClickPipePostPubSubServiceAccountSource = {
   filter?: string | null
   enableOrdering?: boolean | null
   ackDeadline?: number | null
+  exactlyOnce?: boolean
   serviceAccountKey: ServiceAccount
 }
 type ClickPipePostPubSubWorkloadIdentitySource = {
@@ -1395,6 +1397,7 @@ type ClickPipePostPubSubWorkloadIdentitySource = {
   filter?: string | null
   enableOrdering?: boolean | null
   ackDeadline?: number | null
+  exactlyOnce?: boolean
 }
 type ClickPipePostPubSubSource =
   | ClickPipePostPubSubServiceAccountSource
@@ -1698,7 +1701,6 @@ type ClickPipeSchemaDiscoveryResponse = {
 }
 type ClickPipeScalingPatchRequest = {
   replicas?: number
-  concurrency?: number
   replicaCpuMillicores?: number
   replicaMemoryGb?: number
 }
@@ -1815,6 +1817,8 @@ type ClickStackLineBuilderChartConfig = {
   seriesLimit?: number
   formulas?: ClickStackFormula[]
   showOperandSeries?: boolean
+  enableExemplars?: boolean
+  exemplarTraceSourceId?: string
 }
 type ClickStackLineRawSqlChartConfig = {
   configType: 'sql'
@@ -1860,6 +1864,8 @@ type ClickStackBarBuilderChartConfig = {
   seriesLimit?: number
   formulas?: ClickStackFormula[]
   showOperandSeries?: boolean
+  enableExemplars?: boolean
+  exemplarTraceSourceId?: string
 }
 type ClickStackBarRawSqlChartConfig = {
   configType: 'sql'
@@ -1946,12 +1952,21 @@ type ClickStackOnClickSearch = {
   whereLanguage?: 'sql' | 'lucene'
   filters?: ClickStackOnClickFilterTemplate[]
 }
+type ClickStackOnClickVariableTemplate = {
+  kind: 'variableTemplate'
+  variableName: string
+  template: string
+}
+type ClickStackOnClickDashboardFiltersItem =
+  | ClickStackOnClickFilterTemplate
+  | ClickStackOnClickVariableTemplate
 type ClickStackOnClickDashboard = {
   type: 'dashboard'
   target: ClickStackOnClickTarget
   whereTemplate?: string
   whereLanguage?: 'sql' | 'lucene'
-  filters?: ClickStackOnClickFilterTemplate[]
+  filters?: ClickStackOnClickDashboardFiltersItem[]
+  includeCurrentFilters?: boolean
 }
 type ClickStackOnClickExternal = { type: 'external'; urlTemplate: string }
 type ClickStackOnClick =
@@ -2678,6 +2693,7 @@ type ClickStackAlertResponse = {
   message?: string | null
   note?: string | null
   numConsecutiveWindows?: number | null
+  renotifyIntervalMinutes?: number | null
   displayName: string
   tags: string[]
   id?: string
@@ -2717,6 +2733,7 @@ type ClickStackCreateAlertRequest = {
   message?: string | null
   note?: string | null
   numConsecutiveWindows?: number | null
+  renotifyIntervalMinutes?: number | null
 }
 type ClickStackSourceFrom = { databaseName: string; tableName: string }
 type ClickStackQuerySetting = { setting: string; value: string }
@@ -2921,6 +2938,7 @@ type ClickStackUpdateAlertRequest = {
   message?: string | null
   note?: string | null
   numConsecutiveWindows?: number | null
+  renotifyIntervalMinutes?: number | null
 }
 type ClickStackSilenceAlertRequest = { mutedUntil: string }
 type ClickStackSlackWebhook = {
@@ -2929,6 +2947,7 @@ type ClickStackSlackWebhook = {
   service: 'slack'
   url?: string
   description?: string
+  titleEmoji?: boolean
   updatedAt: string
   createdAt: string
 }
@@ -2938,6 +2957,7 @@ type ClickStackIncidentIOWebhook = {
   service: 'incidentio'
   url?: string
   description?: string
+  titleEmoji?: boolean
   updatedAt: string
   createdAt: string
 }
@@ -2947,6 +2967,7 @@ type ClickStackGenericWebhook = {
   service: 'generic'
   url?: string
   description?: string
+  titleEmoji?: boolean
   body?: string
   updatedAt: string
   createdAt: string
@@ -2957,6 +2978,7 @@ type ClickStackSlackAPIWebhook = {
   service: 'slack_api'
   url?: string
   description?: string
+  titleEmoji?: boolean
   updatedAt: string
   createdAt: string
 }
@@ -2966,6 +2988,7 @@ type ClickStackPagerDutyAPIWebhook = {
   service: 'pagerduty_api'
   url?: string
   description?: string
+  titleEmoji?: boolean
   updatedAt: string
   createdAt: string
 }
@@ -2982,6 +3005,7 @@ type ClickStackWebhookInput = {
   service: 'slack' | 'incidentio' | 'generic'
   url: string
   description?: string
+  titleEmoji?: boolean
   body?: string
   headers?: ClickStackWebhookInputHeaders
   queryParams?: ClickStackWebhookInputQueryParams
@@ -3137,199 +3161,7 @@ type PgNameProperty = string
 type PgProvider = 'aws' | 'gcp'
 type PgRegion = string
 type PgVersion = '19' | '18' | '17'
-type PgSize =
-  | 'c6gd.large'
-  | 'c6gd.xlarge'
-  | 'c6gd.2xlarge'
-  | 'c6gd.4xlarge'
-  | 'c6gd.8xlarge'
-  | 'c6gd.16xlarge'
-  | 'i7i.large'
-  | 'i7i.xlarge'
-  | 'i7i.2xlarge'
-  | 'i7i.4xlarge'
-  | 'i7i.8xlarge'
-  | 'i7i.12xlarge'
-  | 'i7i.16xlarge'
-  | 'i7i.24xlarge'
-  | 'i7ie.large'
-  | 'i7ie.xlarge'
-  | 'i7ie.2xlarge'
-  | 'i7ie.3xlarge'
-  | 'i7ie.6xlarge'
-  | 'i7ie.12xlarge'
-  | 'i7ie.18xlarge'
-  | 'i7ie.24xlarge'
-  | 'i8g.large'
-  | 'i8g.xlarge'
-  | 'i8g.2xlarge'
-  | 'i8g.4xlarge'
-  | 'i8g.8xlarge'
-  | 'i8g.16xlarge'
-  | 'i8g.24xlarge'
-  | 'i8ge.large'
-  | 'i8ge.xlarge'
-  | 'i8ge.2xlarge'
-  | 'i8ge.3xlarge'
-  | 'i8ge.6xlarge'
-  | 'i8ge.12xlarge'
-  | 'i8ge.18xlarge'
-  | 'i8ge.24xlarge'
-  | 'm6gd.large'
-  | 'm6gd.xlarge'
-  | 'm6gd.2xlarge'
-  | 'm6gd.4xlarge'
-  | 'm6gd.8xlarge'
-  | 'm6gd.16xlarge'
-  | 'm6id.large'
-  | 'm6id.xlarge'
-  | 'm6id.2xlarge'
-  | 'm6id.4xlarge'
-  | 'm6id.8xlarge'
-  | 'm6id.16xlarge'
-  | 'm8gd.large'
-  | 'm8gd.xlarge'
-  | 'm8gd.2xlarge'
-  | 'm8gd.4xlarge'
-  | 'm8gd.8xlarge'
-  | 'm8gd.16xlarge'
-  | 'r6gd.medium'
-  | 'r6gd.large'
-  | 'r6gd.xlarge'
-  | 'r6gd.2xlarge'
-  | 'r6gd.4xlarge'
-  | 'r6gd.8xlarge'
-  | 'r6gd.12xlarge'
-  | 'r6gd.16xlarge'
-  | 'r6id.large'
-  | 'r6id.xlarge'
-  | 'r6id.2xlarge'
-  | 'r6id.4xlarge'
-  | 'r6id.8xlarge'
-  | 'r6id.12xlarge'
-  | 'r6id.16xlarge'
-  | 'r6id.24xlarge'
-  | 'r6id.32xlarge'
-  | 'r8gd.medium'
-  | 'r8gd.large'
-  | 'r8gd.xlarge'
-  | 'r8gd.2xlarge'
-  | 'r8gd.4xlarge'
-  | 'r8gd.8xlarge'
-  | 'r8gd.12xlarge'
-  | 'r8gd.16xlarge'
-  | 'r8gd.24xlarge'
-  | 'r8gd.48xlarge'
-  | 'c4a-highmem-lssd-4'
-  | 'c4a-highmem-lssd-8'
-  | 'c4a-highmem-lssd-16'
-  | 'c4a-highmem-lssd-32'
-  | 'c4a-highmem-lssd-48'
-  | 'c4a-highmem-lssd-64'
-  | 'c4a-highmem-lssd-72'
-  | 'c4a-standard-lssd-4'
-  | 'c4a-standard-lssd-8'
-  | 'c4a-standard-lssd-16'
-  | 'c4a-standard-lssd-32'
-  | 'c4a-standard-lssd-48'
-  | 'c4a-standard-lssd-64'
-  | 'c4a-standard-lssd-72'
-  | 'c4-highmem-lssd-4'
-  | 'c4-highmem-lssd-8'
-  | 'c4-highmem-lssd-16'
-  | 'c4-highmem-lssd-24'
-  | 'c4-highmem-lssd-32'
-  | 'c4-highmem-lssd-48'
-  | 'c4-highmem-lssd-96'
-  | 'c4-highmem-lssd-144'
-  | 'c4-highmem-lssd-192'
-  | 'c4-highmem-lssd-288'
-  | 'c4-standard-lssd-4'
-  | 'c4-standard-lssd-8'
-  | 'c4-standard-lssd-16'
-  | 'c4-standard-lssd-24'
-  | 'c4-standard-lssd-32'
-  | 'c4-standard-lssd-48'
-  | 'c4-standard-lssd-96'
-  | 'c4-standard-lssd-144'
-  | 'c4-standard-lssd-192'
-  | 'c4-standard-lssd-288'
-  | 'c4d-highmem-lssd-8'
-  | 'c4d-highmem-lssd-16'
-  | 'c4d-highmem-lssd-32'
-  | 'c4d-highmem-lssd-48'
-  | 'c4d-highmem-lssd-64'
-  | 'c4d-highmem-lssd-96'
-  | 'c4d-highmem-lssd-192'
-  | 'c4d-highmem-lssd-384'
-  | 'c4d-standard-lssd-8'
-  | 'c4d-standard-lssd-16'
-  | 'c4d-standard-lssd-32'
-  | 'c4d-standard-lssd-48'
-  | 'c4d-standard-lssd-64'
-  | 'c4d-standard-lssd-96'
-  | 'c4d-standard-lssd-192'
-  | 'c4d-standard-lssd-384'
-  | 'c3-standard-lssd-4'
-  | 'c3-standard-lssd-8'
-  | 'c3-standard-lssd-22'
-  | 'c3-standard-lssd-44'
-  | 'c3-standard-lssd-88'
-  | 'c3-standard-lssd-176'
-  | 'c3d-highmem-lssd-8'
-  | 'c3d-highmem-lssd-16'
-  | 'c3d-highmem-lssd-30'
-  | 'c3d-highmem-lssd-60'
-  | 'c3d-highmem-lssd-90'
-  | 'c3d-highmem-lssd-180'
-  | 'c3d-highmem-lssd-360'
-  | 'c3d-standard-lssd-8'
-  | 'c3d-standard-lssd-16'
-  | 'c3d-standard-lssd-30'
-  | 'c3d-standard-lssd-60'
-  | 'c3d-standard-lssd-90'
-  | 'c3d-standard-lssd-180'
-  | 'c3d-standard-lssd-360'
-  | 'z3-highmem-highlssd-8'
-  | 'z3-highmem-highlssd-16'
-  | 'z3-highmem-highlssd-22'
-  | 'z3-highmem-highlssd-32'
-  | 'z3-highmem-highlssd-44'
-  | 'z3-highmem-highlssd-88'
-  | 'z3-highmem-standardlssd-14'
-  | 'z3-highmem-standardlssd-22'
-  | 'z3-highmem-standardlssd-44'
-  | 'z3-highmem-standardlssd-88'
-  | 'z3-highmem-standardlssd-176'
-  | 'n2-highmem-2xlssd-4'
-  | 'n2-highmem-2xlssd-8'
-  | 'n2-highmem-2xlssd-16'
-  | 'n2-highmem-2xlssd-32'
-  | 'n2-highmem-2xlssd-48'
-  | 'n2-highmem-2xlssd-64'
-  | 'n2-highmem-2xlssd-96'
-  | 'n2-standard-2xlssd-4'
-  | 'n2-standard-2xlssd-8'
-  | 'n2-standard-2xlssd-16'
-  | 'n2-standard-2xlssd-32'
-  | 'n2-standard-2xlssd-48'
-  | 'n2-standard-2xlssd-64'
-  | 'n2-standard-2xlssd-96'
-  | 'n2-highmem-4xlssd-2'
-  | 'n2-highmem-4xlssd-4'
-  | 'n2-highmem-4xlssd-8'
-  | 'n2-highmem-4xlssd-16'
-  | 'n2-highmem-4xlssd-32'
-  | 'n2-highmem-4xlssd-48'
-  | 'n2-highmem-8xlssd-2'
-  | 'n2-highmem-8xlssd-4'
-  | 'n2-highmem-8xlssd-8'
-  | 'n2-highmem-8xlssd-16'
-  | 'n2-highmem-8xlssd-32'
-  | 'n2-highmem-16xlssd-2'
-  | 'n2-highmem-16xlssd-4'
-  | 'n2-highmem-16xlssd-8'
-  | 'n2-highmem-16xlssd-16'
+type PgSize = string
 type PgHaType = 'none' | 'async' | 'sync'
 type PgStandbyCount = 0 | 1 | 2
 type PgTags = ResourceTagsV1[]

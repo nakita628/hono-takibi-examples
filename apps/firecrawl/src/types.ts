@@ -1,22 +1,12 @@
-type MonitorSchedule = {
-  cron?: string | undefined
-  text?: string | undefined
-  timezone?: string | undefined
-}
+type MonitorSchedule = { cron?: string; text?: string; timezone?: string }
 type MonitorWebhook = {
   url: string
-  headers?: { [x: string]: string } | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  events?: ('monitor.page' | 'monitor.check.completed')[] | undefined
+  headers?: { [key: string]: string }
+  metadata?: { [key: string]: unknown }
+  events?: ('monitor.page' | 'monitor.check.completed')[]
 }
 type MonitorNotification = {
-  email?:
-    | {
-        enabled?: boolean | undefined
-        recipients?: string[] | undefined
-        includeDiffs?: boolean | undefined
-      }
-    | undefined
+  email?: { enabled?: boolean; recipients?: string[]; includeDiffs?: boolean }
 }
 type Formats = (
   | { type: 'markdown' }
@@ -29,22 +19,22 @@ type Formats = (
   | { type: 'attributes'; selectors: { selector: string; attribute: string }[] }
   | {
       type: 'screenshot'
-      fullPage?: boolean | undefined
-      quality?: number | undefined
-      viewport?: { width: number; height: number } | undefined
+      fullPage?: boolean
+      quality?: number
+      viewport?: { width: number; height: number }
     }
   | {
       type: 'json'
-      schema?: { [x: string]: unknown } | undefined
-      prompt?: string | undefined
-      checkPromptInjection?: boolean | undefined
+      schema?: { [key: string]: unknown }
+      prompt?: string
+      checkPromptInjection?: boolean
     }
   | {
       type: 'changeTracking'
-      modes?: ('git-diff' | 'json')[] | undefined
-      schema?: { [x: string]: unknown } | undefined
-      prompt?: string | undefined
-      tag?: (string | null) | undefined
+      modes?: ('git-diff' | 'json')[]
+      schema?: { [key: string]: unknown }
+      prompt?: string
+      tag?: string | null
     }
   | { type: 'branding' }
   | { type: 'product' }
@@ -56,172 +46,161 @@ type Formats = (
 )[]
 type RedactPIIEntity = 'PERSON' | 'EMAIL' | 'PHONE' | 'LOCATION' | 'FINANCIAL' | 'SECRET'
 type RedactPIIOptions = {
-  mode?: 'accurate' | 'aggressive' | 'fast' | undefined
-  entities?: RedactPIIEntity[] | undefined
-  replaceStyle?: 'tag' | 'mask' | 'remove' | undefined
+  mode?: 'accurate' | 'aggressive' | 'fast'
+  entities?: RedactPIIEntity[]
+  replaceStyle?: 'tag' | 'mask' | 'remove'
 }
 type ThreatProtectionOverride = {
-  mode?: 'off' | 'normal' | undefined
-  riskScoreThreshold?: number | undefined
-  blacklist?: string[] | undefined
-  whitelist?: string[] | undefined
-  blockedTlds?: string[] | undefined
-  failurePolicy?: 'open' | 'closed' | undefined
+  mode?: 'off' | 'normal'
+  riskScoreThreshold?: number
+  blacklist?: string[]
+  whitelist?: string[]
+  blockedTlds?: string[]
+  failurePolicy?: 'open' | 'closed'
 }
 type AuditMetadata = { username: string }
 type ScrapeOptions = {
-  formats?: Formats | undefined
-  onlyMainContent?: boolean | undefined
-  onlyCleanContent?: boolean | undefined
-  includeTags?: string[] | undefined
-  excludeTags?: string[] | undefined
-  maxAge?: number | undefined
-  minAge?: number | undefined
-  headers?: { [x: string]: unknown } | undefined
-  waitFor?: number | undefined
-  mobile?: boolean | undefined
-  skipTlsVerification?: boolean | undefined
-  timeout?: number | undefined
-  parsers?:
-    | (
-        | 'pdf'
-        | 'image'
-        | {
-            type: 'pdf'
-            mode?: 'fast' | 'auto' | 'ocr' | undefined
-            maxPages?: number | undefined
-            pages?: boolean | undefined
-            blocks?: boolean | undefined
-            pageMarkers?: boolean | undefined
-          }
-        | { type: 'image' }
-      )[]
-    | undefined
-  actions?:
-    | (
-        | { type: 'wait'; milliseconds: number }
-        | { type: 'wait'; selector: string }
-        | {
-            type: 'screenshot'
-            fullPage?: boolean | undefined
-            quality?: number | undefined
-            viewport?: { width: number; height: number } | undefined
-          }
-        | { type: 'click'; selector: string; all?: boolean | undefined }
-        | { type: 'write'; text: string }
-        | { type: 'press'; key: string }
-        | { type: 'scroll'; direction?: 'up' | 'down' | undefined; selector?: string | undefined }
-        | { type: 'scrape' }
-        | { type: 'executeJavascript'; script: string }
-        | {
-            type: 'pdf'
-            format?:
-              | 'A0'
-              | 'A1'
-              | 'A2'
-              | 'A3'
-              | 'A4'
-              | 'A5'
-              | 'A6'
-              | 'Letter'
-              | 'Legal'
-              | 'Tabloid'
-              | 'Ledger'
-              | undefined
-            landscape?: boolean | undefined
-            scale?: number | undefined
-          }
-      )[]
-    | undefined
-  location?: { country?: string | undefined; languages?: string[] | undefined } | undefined
-  removeBase64Images?: boolean | undefined
-  blockAds?: boolean | undefined
-  proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-  storeInCache?: boolean | undefined
-  lockdown?: boolean | undefined
-  checkPromptInjection?: boolean | undefined
-  redactPII?: boolean | RedactPIIOptions | undefined
-  profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-  threatProtection?: ThreatProtectionOverride | undefined
-  auditMetadata?: AuditMetadata | undefined
+  formats?: Formats
+  onlyMainContent?: boolean
+  onlyCleanContent?: boolean
+  includeTags?: string[]
+  excludeTags?: string[]
+  maxAge?: number
+  minAge?: number
+  headers?: { [key: string]: unknown }
+  waitFor?: number
+  mobile?: boolean
+  skipTlsVerification?: boolean
+  timeout?: number
+  parsers?: (
+    | 'pdf'
+    | 'image'
+    | {
+        type: 'pdf'
+        mode?: 'fast' | 'auto' | 'ocr'
+        maxPages?: number
+        pages?: boolean
+        blocks?: boolean
+        pageMarkers?: boolean
+      }
+    | { type: 'image' }
+  )[]
+  actions?: (
+    | ({ type: 'wait'; milliseconds: number } | { type: 'wait'; selector: string })
+    | {
+        type: 'screenshot'
+        fullPage?: boolean
+        quality?: number
+        viewport?: { width: number; height: number }
+      }
+    | { type: 'click'; selector: string; all?: boolean }
+    | { type: 'write'; text: string }
+    | { type: 'press'; key: string }
+    | { type: 'scroll'; direction?: 'up' | 'down'; selector?: string }
+    | { type: 'scrape' }
+    | { type: 'executeJavascript'; script: string }
+    | {
+        type: 'pdf'
+        format?:
+          | 'A0'
+          | 'A1'
+          | 'A2'
+          | 'A3'
+          | 'A4'
+          | 'A5'
+          | 'A6'
+          | 'Letter'
+          | 'Legal'
+          | 'Tabloid'
+          | 'Ledger'
+        landscape?: boolean
+        scale?: number
+      }
+  )[]
+  location?: { country?: string; languages?: string[] }
+  removeBase64Images?: boolean
+  blockAds?: boolean
+  proxy?: 'basic' | 'enhanced' | 'auto'
+  storeInCache?: boolean
+  lockdown?: boolean
+  checkPromptInjection?: boolean
+  redactPII?: boolean | RedactPIIOptions
+  profile?: { name: string; saveChanges?: boolean }
+  threatProtection?: ThreatProtectionOverride
+  auditMetadata?: AuditMetadata
 }
 type MonitorTarget =
+  | { id?: string; type: 'scrape'; urls: string[]; scrapeOptions?: ScrapeOptions }
   | {
-      id?: string | undefined
-      type: 'scrape'
-      urls: string[]
-      scrapeOptions?: ScrapeOptions | undefined
-    }
-  | {
-      id?: string | undefined
+      id?: string
       type: 'crawl'
       url: string
-      crawlOptions?: { [x: string]: unknown } | undefined
-      scrapeOptions?: ScrapeOptions | undefined
+      crawlOptions?: { [key: string]: unknown }
+      scrapeOptions?: ScrapeOptions
     }
   | {
-      id?: string | undefined
+      id?: string
       type: 'search'
       queries: string[]
-      searchWindow?: '5m' | '15m' | '1h' | '6h' | '24h' | '7d' | undefined
-      maxResults?: number | undefined
-      includeDomains?: string[] | undefined
-      excludeDomains?: string[] | undefined
+      searchWindow?: '5m' | '15m' | '1h' | '6h' | '24h' | '7d'
+      maxResults?: number
+      includeDomains?: string[]
+      excludeDomains?: string[]
     }
 type MonitorCreateRequest = {
   name: string
   schedule: MonitorSchedule
-  webhook?: MonitorWebhook | undefined
-  notification?: MonitorNotification | undefined
+  webhook?: MonitorWebhook
+  notification?: MonitorNotification
   targets: MonitorTarget[]
-  retentionDays?: number | undefined
-  goal?: (string | null) | undefined
-  judgeEnabled?: boolean | undefined
+  retentionDays?: number
+  goal?: string | null
+  judgeEnabled?: boolean
 }
 type MonitorSummary = {
-  totalPages?: number | undefined
-  same?: number | undefined
-  changed?: number | undefined
-  new?: number | undefined
-  removed?: number | undefined
-  error?: number | undefined
+  totalPages?: number
+  same?: number
+  changed?: number
+  new?: number
+  removed?: number
+  error?: number
 }
 type Monitor = {
-  id?: string | undefined
-  name?: string | undefined
-  status?: 'active' | 'paused' | 'deleted' | undefined
-  schedule?: { cron?: string | undefined; timezone?: string | undefined } | undefined
-  nextRunAt?: (string | null) | undefined
-  lastRunAt?: (string | null) | undefined
-  currentCheckId?: (string | null) | undefined
-  targets?: MonitorTarget[] | undefined
-  webhook?: MonitorWebhook | undefined
-  notification?: MonitorNotification | undefined
-  retentionDays?: number | undefined
-  estimatedCreditsPerMonth?: (number | null) | undefined
-  lastCheckSummary?: MonitorSummary | undefined
-  goal?: (string | null) | undefined
-  judgeEnabled?: boolean | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  id?: string
+  name?: string
+  status?: 'active' | 'paused' | 'deleted'
+  schedule?: { cron?: string; timezone?: string }
+  nextRunAt?: string | null
+  lastRunAt?: string | null
+  currentCheckId?: string | null
+  targets?: MonitorTarget[]
+  webhook?: MonitorWebhook
+  notification?: MonitorNotification
+  retentionDays?: number
+  estimatedCreditsPerMonth?: number | null
+  lastCheckSummary?: MonitorSummary
+  goal?: string | null
+  judgeEnabled?: boolean
+  createdAt?: string
+  updatedAt?: string
 }
-type MonitorResponse = { success?: boolean | undefined; data?: Monitor | undefined }
-type MonitorListResponse = { success?: boolean | undefined; data?: Monitor[] | undefined }
+type MonitorResponse = { success?: boolean; data?: Monitor }
+type MonitorListResponse = { success?: boolean; data?: Monitor[] }
 type MonitorUpdateRequest = {
-  name?: string | undefined
-  schedule?: MonitorSchedule | undefined
-  webhook?: MonitorWebhook | undefined
-  notification?: MonitorNotification | undefined
-  targets?: MonitorTarget[] | undefined
-  retentionDays?: number | undefined
-  goal?: (string | null) | undefined
-  judgeEnabled?: boolean | undefined
-  status?: 'active' | 'paused' | undefined
+  name?: string
+  schedule?: MonitorSchedule
+  webhook?: MonitorWebhook
+  notification?: MonitorNotification
+  targets?: MonitorTarget[]
+  retentionDays?: number
+  goal?: string | null
+  judgeEnabled?: boolean
+  status?: 'active' | 'paused'
 }
-type SuccessResponse = { success?: boolean | undefined }
+type SuccessResponse = { success?: boolean }
 type MonitorCheck = {
-  id?: string | undefined
-  monitorId?: string | undefined
+  id?: string
+  monitorId?: string
   status?:
     | 'queued'
     | 'running'
@@ -230,435 +209,274 @@ type MonitorCheck = {
     | 'partial'
     | 'skipped_overlap'
     | 'skipped_no_credits'
-    | undefined
-  trigger?: 'scheduled' | 'manual' | undefined
-  scheduledFor?: (string | null) | undefined
-  startedAt?: (string | null) | undefined
-  finishedAt?: (string | null) | undefined
-  estimatedCredits?: (number | null) | undefined
-  reservedCredits?: (number | null) | undefined
-  actualCredits?: (number | null) | undefined
-  billingStatus?: string | undefined
-  summary?: MonitorSummary | undefined
-  targetResults?: (unknown[] | null) | undefined
-  notificationStatus?: ({ [x: string]: unknown } | null) | undefined
-  error?: (string | null) | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  trigger?: 'scheduled' | 'manual'
+  scheduledFor?: string | null
+  startedAt?: string | null
+  finishedAt?: string | null
+  estimatedCredits?: number | null
+  reservedCredits?: number | null
+  actualCredits?: number | null
+  billingStatus?: string
+  summary?: MonitorSummary
+  targetResults?: any[] | null
+  notificationStatus?: { [key: string]: unknown } | null
+  error?: string | null
+  createdAt?: string
+  updatedAt?: string
 }
-type MonitorRunResponse = {
-  success?: boolean | undefined
-  id?: string | undefined
-  data?: MonitorCheck | undefined
-}
-type MonitorCheckListResponse = { success?: boolean | undefined; data?: MonitorCheck[] | undefined }
+type MonitorRunResponse = { success?: boolean; id?: string; data?: MonitorCheck }
+type MonitorCheckListResponse = { success?: boolean; data?: MonitorCheck[] }
 type MonitorPageJudgment = {
-  meaningful?: boolean | undefined
-  confidence?: 'high' | 'medium' | 'low' | undefined
-  reason?: string | undefined
-  meaningfulChanges?:
-    | {
-        type?: 'added' | 'removed' | 'changed' | undefined
-        before?: (string | null) | undefined
-        after?: (string | null) | undefined
-        reason?: string | undefined
-      }[]
-    | undefined
+  meaningful?: boolean
+  confidence?: 'high' | 'medium' | 'low'
+  reason?: string
+  meaningfulChanges?: {
+    type?: 'added' | 'removed' | 'changed'
+    before?: string | null
+    after?: string | null
+    reason?: string
+  }[]
 } | null
 type MonitorCheckPage = {
-  id?: string | undefined
-  targetId?: string | undefined
-  url?: string | undefined
-  status?: 'same' | 'new' | 'changed' | 'removed' | 'error' | undefined
-  previousScrapeId?: (string | null) | undefined
-  currentScrapeId?: (string | null) | undefined
-  statusCode?: (number | null) | undefined
-  error?: (string | null) | undefined
-  metadata?: ({ [x: string]: unknown } | null) | undefined
-  judgment?: MonitorPageJudgment | undefined
-  diff?:
-    | ({ text?: string | undefined; json?: { [x: string]: unknown } | undefined } | null)
-    | undefined
-  snapshot?: ({ json?: { [x: string]: unknown } | undefined } | null) | undefined
-  createdAt?: string | undefined
+  id?: string
+  targetId?: string
+  url?: string
+  status?: 'same' | 'new' | 'changed' | 'removed' | 'error'
+  previousScrapeId?: string | null
+  currentScrapeId?: string | null
+  statusCode?: number | null
+  error?: string | null
+  metadata?: { [key: string]: unknown } | null
+  judgment?: MonitorPageJudgment
+  diff?: { text?: string; json?: { [key: string]: unknown } } | null
+  snapshot?: { json?: { [key: string]: unknown } } | null
+  createdAt?: string
 }
 type MonitorCheckDetailResponse = {
-  success?: boolean | undefined
-  next?: (string | null) | undefined
-  data?:
-    | {
-        id?: string | undefined
-        monitorId?: string | undefined
-        status?:
-          | 'queued'
-          | 'running'
-          | 'completed'
-          | 'failed'
-          | 'partial'
-          | 'skipped_overlap'
-          | 'skipped_no_credits'
-          | undefined
-        trigger?: 'scheduled' | 'manual' | undefined
-        scheduledFor?: (string | null) | undefined
-        startedAt?: (string | null) | undefined
-        finishedAt?: (string | null) | undefined
-        estimatedCredits?: (number | null) | undefined
-        reservedCredits?: (number | null) | undefined
-        actualCredits?: (number | null) | undefined
-        billingStatus?: string | undefined
-        summary?: MonitorSummary | undefined
-        targetResults?: (unknown[] | null) | undefined
-        notificationStatus?: ({ [x: string]: unknown } | null) | undefined
-        error?: (string | null) | undefined
-        createdAt?: string | undefined
-        updatedAt?: string | undefined
-        pages?: MonitorCheckPage[] | undefined
-        next?: (string | null) | undefined
-      }
-    | undefined
+  success?: boolean
+  next?: string | null
+  data?: MonitorCheck & { pages?: MonitorCheckPage[]; next?: string | null }
 }
 type FindToolsOptions = {
-  query?: string | undefined
-  urls?: string[] | undefined
-  providers?: string[] | undefined
-  categories?: string[] | undefined
-  groups?: string[] | undefined
-  capabilities?: string[] | undefined
-  level?: 'providers' | 'groups' | 'tools' | undefined
-  expand?: ('options' | 'response' | 'examples')[] | undefined
-  limit?: number | undefined
-  offset?: number | undefined
+  query?: string
+  urls?: string[]
+  providers?: string[]
+  categories?: string[]
+  groups?: string[]
+  capabilities?: string[]
+  level?: 'providers' | 'groups' | 'tools'
+  expand?: ('options' | 'response' | 'examples')[]
+  limit?: number
+  offset?: number
 }
 type AlexandriaCall = {
   provider: string
   capability: string
-  options?: FindToolsOptions | { [x: string]: unknown } | undefined
+  options?: FindToolsOptions | { [key: string]: unknown }
 }
 type DiscoveredTool = {
-  id?: string | undefined
+  id?: string
   provider: string
   capability: string
-  name?: string | undefined
+  name?: string
   description: string
-  creditsCost?: number | undefined
-  perRecord?: boolean | undefined
-  options?: { name?: string | undefined; type?: string | undefined }[] | undefined
-  response?:
-    | {
-        about?: string | undefined
-        key?: string | undefined
-        fields?: { [x: string]: unknown }[] | undefined
-      }
-    | undefined
-  matchedBy?: ('semantic' | 'domain')[] | undefined
-  matchedUrls?: string[] | undefined
+  creditsCost?: number
+  perRecord?: boolean
+  options?: { name?: string; type?: string }[]
+  response?: { about?: string; key?: string; fields?: { [key: string]: unknown }[] }
+  matchedBy?: ('semantic' | 'domain')[]
+  matchedUrls?: string[]
 }
 type ScrapeResponse = {
-  success?: boolean | undefined
-  data?:
-    | {
-        markdown?: string | undefined
-        pages?:
-          | ({ pageNumber?: number | undefined; markdown?: string | undefined }[] | null)
-          | undefined
-        blocks?:
-          | (
-              | {
-                  pageNumber?: number | undefined
-                  width?: (number | null) | undefined
-                  height?: (number | null) | undefined
-                  status?: string | undefined
-                  items?:
-                    | {
-                        id?: string | undefined
-                        type?: string | undefined
-                        label?: (string | null) | undefined
-                        bbox?: (number[] | null) | undefined
-                        content?: string | undefined
-                        markdownSpan?: (number[] | null) | undefined
-                        readingOrder?: number | undefined
-                        source?: (string | null) | undefined
-                        confidence?:
-                          | {
-                              layout?: (number | null) | undefined
-                              ocr?: (number | null) | undefined
-                            }
-                          | undefined
-                      }[]
-                    | undefined
-                }[]
-              | null
-            )
-          | undefined
-        summary?: (string | null) | undefined
-        html?: (string | null) | undefined
-        rawHtml?: (string | null) | undefined
-        rawBase64?: (string | null) | undefined
-        screenshot?: (string | null) | undefined
-        audio?: (string | null) | undefined
-        video?: (string | null) | undefined
-        answer?: (string | null) | undefined
-        highlights?: (string | null) | undefined
-        links?: string[] | undefined
-        attributes?:
-          | {
-              selector?: string | undefined
-              attribute?: string | undefined
-              values?: string[] | undefined
-            }[]
-          | undefined
-        actions?:
-          | ({
-              screenshots?: string[] | undefined
-              scrapes?: { url?: string | undefined; html?: string | undefined }[] | undefined
-              javascriptReturns?:
-                | { type?: string | undefined; value?: { [x: string]: unknown } | undefined }[]
-                | undefined
-              pdfs?: string[] | undefined
-            } | null)
-          | undefined
-        metadata?:
-          | {
-              title?: string | string[] | undefined
-              description?: string | string[] | undefined
-              language?: string | string[] | undefined
-              sourceURL?: string | undefined
-              url?: string | undefined
-              keywords?: string | string[] | undefined
-              ogLocaleAlternate?: string[] | undefined
-              '<any other metadata> '?: string | string[] | undefined
-              statusCode?: number | undefined
-              numPages?: number | undefined
-              totalPages?: number | undefined
-              contentType?: string | undefined
-              error?: (string | null) | undefined
-              concurrencyLimited?: boolean | undefined
-              concurrencyQueueDurationMs?: number | undefined
-              provider?:
-                | {
-                    id?: string | undefined
-                    creditsCost?: number | undefined
-                    steps?:
-                      | {
-                          provider?: string | undefined
-                          status?: 'matched' | 'not_found' | 'error' | undefined
-                          creditsCost?: number | undefined
-                        }[]
-                      | undefined
-                  }
-                | undefined
-            }
-          | undefined
-        warning?: (string | null) | undefined
-        changeTracking?:
-          | ({
-              previousScrapeAt?: (string | null) | undefined
-              changeStatus?: 'new' | 'same' | 'changed' | 'removed' | undefined
-              visibility?: 'visible' | 'hidden' | undefined
-              diff?: (string | null) | undefined
-              json?: ({ [x: string]: unknown } | null) | undefined
-            } | null)
-          | undefined
-        branding?:
-          | ({
-              colorScheme?: 'light' | 'dark' | undefined
-              logo?: (string | null) | undefined
-              colors?:
-                | ({
-                    primary?: string | undefined
-                    secondary?: string | undefined
-                    accent?: string | undefined
-                    background?: string | undefined
-                    textPrimary?: string | undefined
-                    textSecondary?: string | undefined
-                    link?: string | undefined
-                    success?: string | undefined
-                    warning?: string | undefined
-                    error?: string | undefined
-                  } | null)
-                | undefined
-              fonts?: ({ family?: string | undefined }[] | null) | undefined
-              typography?:
-                | ({
-                    fontFamilies?:
-                      | {
-                          primary?: string | undefined
-                          heading?: string | undefined
-                          code?: string | undefined
-                        }
-                      | undefined
-                    fontSizes?:
-                      | {
-                          h1?: string | undefined
-                          h2?: string | undefined
-                          h3?: string | undefined
-                          body?: string | undefined
-                        }
-                      | undefined
-                    fontWeights?:
-                      | {
-                          light?: number | undefined
-                          regular?: number | undefined
-                          medium?: number | undefined
-                          bold?: number | undefined
-                        }
-                      | undefined
-                    lineHeights?:
-                      | { heading?: string | undefined; body?: string | undefined }
-                      | undefined
-                  } | null)
-                | undefined
-              spacing?:
-                | ({
-                    baseUnit?: number | undefined
-                    borderRadius?: string | undefined
-                    padding?: { [x: string]: unknown } | undefined
-                    margins?: { [x: string]: unknown } | undefined
-                  } | null)
-                | undefined
-              components?:
-                | ({
-                    buttonPrimary?:
-                      | {
-                          background?: string | undefined
-                          textColor?: string | undefined
-                          borderRadius?: string | undefined
-                        }
-                      | undefined
-                    buttonSecondary?:
-                      | {
-                          background?: string | undefined
-                          textColor?: string | undefined
-                          borderColor?: string | undefined
-                          borderRadius?: string | undefined
-                        }
-                      | undefined
-                    input?: { [x: string]: unknown } | undefined
-                  } | null)
-                | undefined
-              icons?: ({ [x: string]: unknown } | null) | undefined
-              images?:
-                | ({
-                    logo?: string | undefined
-                    favicon?: string | undefined
-                    ogImage?: string | undefined
-                  } | null)
-                | undefined
-              animations?: ({ [x: string]: unknown } | null) | undefined
-              layout?: ({ [x: string]: unknown } | null) | undefined
-              personality?: ({ [x: string]: unknown } | null) | undefined
-            } | null)
-          | undefined
-        product?:
-          | ({
-              title: string
-              brand?: string | undefined
-              category?: string | undefined
-              url: string
-              description?: string | undefined
-              variants: {
-                id?: string | undefined
-                sku?: string | undefined
-                title?: string | undefined
-                values?: { [x: string]: string } | undefined
-                price?:
-                  | {
-                      amount: number
-                      currency?: string | undefined
-                      formatted?: string | undefined
-                    }
-                  | undefined
-                sale?:
-                  | {
-                      originalPrice: {
-                        amount: number
-                        currency?: string | undefined
-                        formatted?: string | undefined
-                      }
-                    }
-                  | undefined
-                availability: { inStock: boolean; text?: string | undefined }
-                images?: { url: string; alt?: string | undefined }[] | undefined
-              }[]
-            } | null)
-          | undefined
-        menu?:
-          | ({
-              isMenu: boolean
-              confidence?: number | undefined
-              merchant?: { name: string; type?: string | undefined } | undefined
-              currency?: string | undefined
-              sections: {
-                id?: string | undefined
-                name: string
-                description?: (string | null) | undefined
-                items: {
-                  id?: string | undefined
-                  name: string
-                  description?: (string | null) | undefined
-                  images?: { url: string; alt?: (string | null) | undefined }[] | undefined
-                  price?:
-                    | {
-                        amount: number
-                        currency?: string | undefined
-                        formatted?: string | undefined
-                      }
-                    | undefined
-                  availability?:
-                    | { inStock: boolean; text?: (string | null) | undefined }
-                    | undefined
-                  dietary?: string[] | undefined
-                  calories?: (number | null) | undefined
-                  optionGroups?: { [x: string]: unknown }[] | undefined
-                  identifiers?: { merchantItemId?: string | undefined } | undefined
-                  url?: (string | null) | undefined
-                  sourceUrl?: (string | null) | undefined
-                }[]
-              }[]
-              sourceUrl?: (string | null) | undefined
-            } | null)
-          | undefined
-        tools?: (DiscoveredTool[] | null) | undefined
+  success?: boolean
+  data?: {
+    markdown?: string
+    pages?: { pageNumber?: number; markdown?: string }[] | null
+    blocks?:
+      | {
+          pageNumber?: number
+          width?: number | null
+          height?: number | null
+          status?: string
+          items?: {
+            id?: string
+            type?: string
+            label?: string | null
+            bbox?: number[] | null
+            content?: string
+            markdownSpan?: number[] | null
+            readingOrder?: number
+            source?: string | null
+            confidence?: { layout?: number | null; ocr?: number | null }
+          }[]
+        }[]
+      | null
+    summary?: string | null
+    html?: string | null
+    rawHtml?: string | null
+    rawBase64?: string | null
+    screenshot?: string | null
+    audio?: string | null
+    video?: string | null
+    answer?: string | null
+    highlights?: string | null
+    links?: string[]
+    attributes?: { selector?: string; attribute?: string; values?: string[] }[]
+    actions?: {
+      screenshots?: string[]
+      scrapes?: { url?: string; html?: string }[]
+      javascriptReturns?: { type?: string; value?: any }[]
+      pdfs?: string[]
+    } | null
+    metadata?: {
+      title?: string | string[]
+      description?: string | string[]
+      language?: (string | string[]) | null
+      sourceURL?: string
+      url?: string
+      keywords?: string | string[]
+      ogLocaleAlternate?: string[]
+      '<any other metadata> '?: string | string[]
+      statusCode?: number
+      numPages?: number
+      totalPages?: number
+      contentType?: string
+      error?: string | null
+      concurrencyLimited?: boolean
+      concurrencyQueueDurationMs?: number
+      provider?: {
+        id?: string
+        creditsCost?: number
+        steps?: {
+          provider?: string
+          status?: 'matched' | 'not_found' | 'error'
+          creditsCost?: number
+        }[]
       }
-    | undefined
+    }
+    warning?: string | null
+    changeTracking?: {
+      previousScrapeAt?: string | null
+      changeStatus?: 'new' | 'same' | 'changed' | 'removed'
+      visibility?: 'visible' | 'hidden'
+      diff?: string | null
+      json?: { [key: string]: unknown } | null
+    } | null
+    branding?: {
+      colorScheme?: 'light' | 'dark'
+      logo?: string | null
+      colors?: {
+        primary?: string
+        secondary?: string
+        accent?: string
+        background?: string
+        textPrimary?: string
+        textSecondary?: string
+        link?: string
+        success?: string
+        warning?: string
+        error?: string
+      } | null
+      fonts?: { family?: string }[] | null
+      typography?: {
+        fontFamilies?: { primary?: string; heading?: string; code?: string }
+        fontSizes?: { h1?: string; h2?: string; h3?: string; body?: string }
+        fontWeights?: { light?: number; regular?: number; medium?: number; bold?: number }
+        lineHeights?: { heading?: string; body?: string }
+      } | null
+      spacing?: {
+        baseUnit?: number
+        borderRadius?: string
+        padding?: { [key: string]: unknown }
+        margins?: { [key: string]: unknown }
+      } | null
+      components?: {
+        buttonPrimary?: { background?: string; textColor?: string; borderRadius?: string }
+        buttonSecondary?: {
+          background?: string
+          textColor?: string
+          borderColor?: string
+          borderRadius?: string
+        }
+        input?: { [key: string]: unknown }
+      } | null
+      icons?: { [key: string]: unknown } | null
+      images?: { logo?: string; favicon?: string; ogImage?: string } | null
+      animations?: { [key: string]: unknown } | null
+      layout?: { [key: string]: unknown } | null
+      personality?: { [key: string]: unknown } | null
+    } | null
+    product?: {
+      title: string
+      brand?: string
+      category?: string
+      url: string
+      description?: string
+      variants: {
+        id?: string
+        sku?: string
+        title?: string
+        values?: { [key: string]: string }
+        price?: { amount: number; currency?: string; formatted?: string }
+        sale?: { originalPrice: { amount: number; currency?: string; formatted?: string } }
+        availability: { inStock: boolean | null; text?: string }
+        images?: { url: string; alt?: string }[]
+      }[]
+    } | null
+    menu?: {
+      isMenu: boolean
+      confidence?: number
+      merchant?: { name: string; type?: string }
+      currency?: string
+      sections: {
+        id?: string
+        name: string
+        description?: string | null
+        items: {
+          id?: string
+          name: string
+          description?: string | null
+          images?: { url: string; alt?: string | null }[]
+          price?: { amount: number; currency?: string; formatted?: string }
+          availability?: { inStock: boolean; text?: string | null }
+          dietary?: string[]
+          calories?: number | null
+          optionGroups?: { [key: string]: unknown }[]
+          identifiers?: { merchantItemId?: string }
+          url?: string | null
+          sourceUrl?: string | null
+        }[]
+      }[]
+      sourceUrl?: string | null
+    } | null
+    tools?: DiscoveredTool[] | null
+  }
 }
 type FindToolsData = {
   level: 'providers' | 'groups' | 'tools'
   items: {
     id: string
     name: string
-    next?:
-      | {
-          provider: string
-          capability: string
-          options?: FindToolsOptions | { [x: string]: unknown } | undefined
-        }
-      | undefined
-    execute?: { provider: string; capability: string } | undefined
+    next?: AlexandriaCall
+    execute?: { provider: string; capability: string }
   }[]
   total: number
-  next?:
-    | {
-        provider: string
-        capability: string
-        options?: FindToolsOptions | { [x: string]: unknown } | undefined
-      }
-    | undefined
+  next?: AlexandriaCall | null
 }
 type AlexandriaResult =
   | {
       provider: string
       capability: string
       creditsCost: number
-      data: FindToolsData | { [x: string]: unknown }
-      records?: number | undefined
-      upstreamStatus?: number | undefined
+      data: FindToolsData | any
+      records?: number
+      upstreamStatus?: number
     }
   | {
-      provider?: string | undefined
-      capability?: string | undefined
-      creditsCost?: number | undefined
-      error: { code: string; message: string; status?: number | undefined }
+      provider?: string
+      capability?: string
+      creditsCost?: number
+      error: { code: string; message: string; status?: number }
     }
 type AlexandriaScrapeResponse = {
   success: boolean
@@ -672,311 +490,243 @@ type ParseFormats = (
   | { type: 'rawHtml' }
   | { type: 'links' }
   | { type: 'images' }
-  | { type: 'json'; schema?: { [x: string]: unknown } | undefined; prompt?: string | undefined }
+  | { type: 'json'; schema?: { [key: string]: unknown }; prompt?: string }
 )[]
 type ParseOptions = {
-  formats?: ParseFormats | undefined
-  onlyMainContent?: boolean | undefined
-  includeTags?: string[] | undefined
-  excludeTags?: string[] | undefined
-  headers?: { [x: string]: unknown } | undefined
-  timeout?: number | undefined
-  parsers?:
-    | {
-        type: 'pdf'
-        mode?: 'fast' | 'auto' | 'ocr' | undefined
-        maxPages?: number | undefined
-        pages?: boolean | undefined
-        blocks?: boolean | undefined
-        pageMarkers?: boolean | undefined
-      }[]
-    | undefined
-  skipTlsVerification?: boolean | undefined
-  removeBase64Images?: boolean | undefined
-  blockAds?: boolean | undefined
-  checkPromptInjection?: boolean | undefined
-  redactPII?: boolean | RedactPIIOptions | undefined
-  proxy?: 'basic' | 'auto' | undefined
-  origin?: string | undefined
-  integration?: (string | null) | undefined
-  auditMetadata?: AuditMetadata | undefined
-  zeroDataRetention?: boolean | undefined
+  formats?: ParseFormats
+  onlyMainContent?: boolean
+  includeTags?: string[]
+  excludeTags?: string[]
+  headers?: { [key: string]: unknown }
+  timeout?: number
+  parsers?: {
+    type: 'pdf'
+    mode?: 'fast' | 'auto' | 'ocr'
+    maxPages?: number
+    pages?: boolean
+    blocks?: boolean
+    pageMarkers?: boolean
+  }[]
+  skipTlsVerification?: boolean
+  removeBase64Images?: boolean
+  blockAds?: boolean
+  checkPromptInjection?: boolean
+  redactPII?: boolean | RedactPIIOptions
+  proxy?: 'basic' | 'auto'
+  origin?: string
+  integration?: string | null
+  auditMetadata?: AuditMetadata
+  zeroDataRetention?: boolean
 }
 type BatchScrapeResponseObj = {
-  success?: boolean | undefined
-  id?: string | undefined
-  url?: string | undefined
-  invalidURLs?: (string[] | null) | undefined
+  success?: boolean
+  id?: string
+  url?: string
+  invalidURLs?: string[] | null
 }
 type BatchScrapeStatusResponseObj = {
-  status?: string | undefined
-  total?: number | undefined
-  completed?: number | undefined
-  creditsUsed?: number | undefined
-  expiresAt?: string | undefined
-  createdAt?: string | undefined
-  completedAt?: string | undefined
-  duration?: number | undefined
-  next?: (string | null) | undefined
-  data?:
-    | {
-        markdown?: string | undefined
-        pages?:
-          | ({ pageNumber?: number | undefined; markdown?: string | undefined }[] | null)
-          | undefined
-        blocks?:
-          | (
-              | {
-                  pageNumber?: number | undefined
-                  width?: (number | null) | undefined
-                  height?: (number | null) | undefined
-                  status?: string | undefined
-                  items?:
-                    | {
-                        id?: string | undefined
-                        type?: string | undefined
-                        label?: (string | null) | undefined
-                        bbox?: (number[] | null) | undefined
-                        content?: string | undefined
-                        markdownSpan?: (number[] | null) | undefined
-                        readingOrder?: number | undefined
-                        source?: (string | null) | undefined
-                        confidence?:
-                          | {
-                              layout?: (number | null) | undefined
-                              ocr?: (number | null) | undefined
-                            }
-                          | undefined
-                      }[]
-                    | undefined
-                }[]
-              | null
-            )
-          | undefined
-        html?: (string | null) | undefined
-        rawHtml?: (string | null) | undefined
-        rawBase64?: (string | null) | undefined
-        links?: string[] | undefined
-        screenshot?: (string | null) | undefined
-        metadata?:
-          | {
-              title?: string | string[] | undefined
-              description?: string | string[] | undefined
-              language?: string | string[] | undefined
-              sourceURL?: string | undefined
-              url?: string | undefined
-              keywords?: string | string[] | undefined
-              ogLocaleAlternate?: string[] | undefined
-              '<any other metadata> '?: string | undefined
-              statusCode?: number | undefined
-              numPages?: number | undefined
-              totalPages?: number | undefined
-              error?: (string | null) | undefined
-              concurrencyLimited?: boolean | undefined
-              concurrencyQueueDurationMs?: number | undefined
-            }
-          | undefined
-      }[]
-    | undefined
+  status?: string
+  total?: number
+  completed?: number
+  creditsUsed?: number
+  expiresAt?: string
+  createdAt?: string
+  completedAt?: string
+  duration?: number
+  next?: string | null
+  data?: {
+    markdown?: string
+    pages?: { pageNumber?: number; markdown?: string }[] | null
+    blocks?:
+      | {
+          pageNumber?: number
+          width?: number | null
+          height?: number | null
+          status?: string
+          items?: {
+            id?: string
+            type?: string
+            label?: string | null
+            bbox?: number[] | null
+            content?: string
+            markdownSpan?: number[] | null
+            readingOrder?: number
+            source?: string | null
+            confidence?: { layout?: number | null; ocr?: number | null }
+          }[]
+        }[]
+      | null
+    html?: string | null
+    rawHtml?: string | null
+    rawBase64?: string | null
+    links?: string[]
+    screenshot?: string | null
+    metadata?: {
+      title?: string | string[]
+      description?: string | string[]
+      language?: (string | string[]) | null
+      sourceURL?: string
+      url?: string
+      keywords?: string | string[]
+      ogLocaleAlternate?: string[]
+      '<any other metadata> '?: string
+      statusCode?: number
+      numPages?: number
+      totalPages?: number
+      error?: string | null
+      concurrencyLimited?: boolean
+      concurrencyQueueDurationMs?: number
+    }
+  }[]
 }
 type CrawlErrorsResponseObj = {
-  errors?:
-    | {
-        id?: string | undefined
-        timestamp?: (string | null) | undefined
-        url?: string | undefined
-        error?: string | undefined
-      }[]
-    | undefined
-  robotsBlocked?: string[] | undefined
+  errors?: { id?: string; timestamp?: string | null; url?: string; error?: string }[]
+  robotsBlocked?: string[]
 }
 type CrawlStatusResponseObj = {
-  status?: string | undefined
-  total?: number | undefined
-  completed?: number | undefined
-  creditsUsed?: number | undefined
-  expiresAt?: string | undefined
-  createdAt?: string | undefined
-  completedAt?: string | undefined
-  duration?: number | undefined
-  next?: (string | null) | undefined
-  data?:
-    | {
-        markdown?: string | undefined
-        pages?:
-          | ({ pageNumber?: number | undefined; markdown?: string | undefined }[] | null)
-          | undefined
-        blocks?:
-          | (
-              | {
-                  pageNumber?: number | undefined
-                  width?: (number | null) | undefined
-                  height?: (number | null) | undefined
-                  status?: string | undefined
-                  items?:
-                    | {
-                        id?: string | undefined
-                        type?: string | undefined
-                        label?: (string | null) | undefined
-                        bbox?: (number[] | null) | undefined
-                        content?: string | undefined
-                        markdownSpan?: (number[] | null) | undefined
-                        readingOrder?: number | undefined
-                        source?: (string | null) | undefined
-                        confidence?:
-                          | {
-                              layout?: (number | null) | undefined
-                              ocr?: (number | null) | undefined
-                            }
-                          | undefined
-                      }[]
-                    | undefined
-                }[]
-              | null
-            )
-          | undefined
-        html?: (string | null) | undefined
-        rawHtml?: (string | null) | undefined
-        rawBase64?: (string | null) | undefined
-        links?: string[] | undefined
-        screenshot?: (string | null) | undefined
-        metadata?:
-          | {
-              title?: string | string[] | undefined
-              description?: string | string[] | undefined
-              language?: string | string[] | undefined
-              sourceURL?: string | undefined
-              url?: string | undefined
-              keywords?: string | string[] | undefined
-              ogLocaleAlternate?: string[] | undefined
-              '<any other metadata> '?: string | undefined
-              statusCode?: number | undefined
-              numPages?: number | undefined
-              totalPages?: number | undefined
-              error?: (string | null) | undefined
-              concurrencyLimited?: boolean | undefined
-              concurrencyQueueDurationMs?: number | undefined
-            }
-          | undefined
-      }[]
-    | undefined
+  status?: string
+  total?: number
+  completed?: number
+  creditsUsed?: number
+  expiresAt?: string
+  createdAt?: string
+  completedAt?: string
+  duration?: number
+  next?: string | null
+  data?: {
+    markdown?: string
+    pages?: { pageNumber?: number; markdown?: string }[] | null
+    blocks?:
+      | {
+          pageNumber?: number
+          width?: number | null
+          height?: number | null
+          status?: string
+          items?: {
+            id?: string
+            type?: string
+            label?: string | null
+            bbox?: number[] | null
+            content?: string
+            markdownSpan?: number[] | null
+            readingOrder?: number
+            source?: string | null
+            confidence?: { layout?: number | null; ocr?: number | null }
+          }[]
+        }[]
+      | null
+    html?: string | null
+    rawHtml?: string | null
+    rawBase64?: string | null
+    links?: string[]
+    screenshot?: string | null
+    metadata?: {
+      title?: string | string[]
+      description?: string | string[]
+      language?: (string | string[]) | null
+      sourceURL?: string
+      url?: string
+      keywords?: string | string[]
+      ogLocaleAlternate?: string[]
+      '<any other metadata> '?: string
+      statusCode?: number
+      numPages?: number
+      totalPages?: number
+      error?: string | null
+      concurrencyLimited?: boolean
+      concurrencyQueueDurationMs?: number
+    }
+  }[]
 }
-type CrawlResponse = {
-  success?: boolean | undefined
-  id?: string | undefined
-  url?: string | undefined
-}
+type CrawlResponse = { success?: boolean; id?: string; url?: string }
 type MapResponse = {
-  success?: boolean | undefined
-  links?:
-    | { url: string; title?: string | undefined; description?: string | undefined }[]
-    | undefined
+  success?: boolean
+  links?: { url: string; title?: string; description?: string }[]
 }
-type ExtractResponse = {
-  success?: boolean | undefined
-  id?: string | undefined
-  invalidURLs?: (string[] | null) | undefined
-}
+type ExtractResponse = { success?: boolean; id?: string; invalidURLs?: string[] | null }
 type ExtractStatusResponse = {
-  success?: boolean | undefined
-  data?: { [x: string]: unknown } | undefined
-  status?: 'completed' | 'processing' | 'failed' | 'cancelled' | undefined
-  expiresAt?: string | undefined
-  tokensUsed?: number | undefined
+  success?: boolean
+  data?: { [key: string]: unknown }
+  status?: 'completed' | 'processing' | 'failed' | 'cancelled'
+  expiresAt?: string
+  tokensUsed?: number
 }
 type AgentPendingApproval = {
-  id?: string | undefined
-  kind?: 'calls' | 'terms' | undefined
-  reason?: string | undefined
-  calls?:
-    | {
-        id?: string | undefined
-        provider?: string | undefined
-        capability?: string | undefined
-        input?: { [x: string]: unknown } | undefined
-        more?: { [x: string]: unknown }[] | undefined
-        creditsEstimate?: (number | null) | undefined
-      }[]
-    | undefined
-  terms?:
-    | {
-        provider?: string | undefined
-        name?: string | undefined
-        capability?: string | undefined
-        adds?: string | undefined
-        version?: string | undefined
-        digest?: (string | null) | undefined
-        url?: string | undefined
-      }[]
-    | undefined
-  resolution?:
-    | ({
-        approved?: boolean | undefined
-        callIds?: string[] | undefined
-        always?: boolean | undefined
-        byRunId?: string | undefined
-      } | null)
-    | undefined
+  id?: string
+  kind?: 'calls' | 'terms'
+  reason?: string
+  calls?: {
+    id?: string
+    provider?: string
+    capability?: string
+    input?: { [key: string]: unknown }
+    more?: { [key: string]: unknown }[]
+    creditsEstimate?: number | null
+  }[]
+  terms?: {
+    provider?: string
+    name?: string
+    capability?: string
+    adds?: string
+    version?: string
+    digest?: string | null
+    url?: string
+  }[]
+  resolution?: { approved?: boolean; callIds?: string[]; always?: boolean; byRunId?: string } | null
 }
 type AgentExchangeSummary = {
-  enabled?: boolean | undefined
-  toolkits?: string[] | undefined
-  requireApproval?: boolean | undefined
-  onTermsRequired?: 'skip' | 'ask' | undefined
-  paidCalls?: number | undefined
-  creditsUsed?: (number | null) | undefined
-  skippedProviders?:
-    | {
-        provider?: string | undefined
-        name?: string | undefined
-        capability?: string | undefined
-        adds?: string | undefined
-        reason?: 'terms_required' | undefined
-        version?: string | undefined
-        termsUrl?: string | undefined
-      }[]
-    | undefined
-  requiresAction?:
-    | {
-        type?: 'accept_terms' | undefined
-        approvalId?: string | undefined
-        providers?:
-          | {
-              provider?: string | undefined
-              name?: string | undefined
-              capability?: string | undefined
-              adds?: string | undefined
-              version?: string | undefined
-              digest?: (string | null) | undefined
-              url?: string | undefined
-              show?: { [x: string]: unknown } | undefined
-              accept?: { [x: string]: unknown } | undefined
-            }[]
-          | undefined
-      }
-    | undefined
+  enabled?: boolean
+  toolkits?: string[]
+  requireApproval?: boolean
+  onTermsRequired?: 'skip' | 'ask'
+  paidCalls?: number
+  creditsUsed?: number | null
+  skippedProviders?: {
+    provider?: string
+    name?: string
+    capability?: string
+    adds?: string
+    reason?: 'terms_required'
+    version?: string
+    termsUrl?: string
+  }[]
+  requiresAction?: {
+    type?: 'accept_terms'
+    approvalId?: string
+    providers?: {
+      provider?: string
+      name?: string
+      capability?: string
+      adds?: string
+      version?: string
+      digest?: string | null
+      url?: string
+      show?: { [key: string]: unknown }
+      accept?: { [key: string]: unknown }
+    }[]
+  }
 }
 type AgentTraceAgent = {
   id: string
   role: 'orchestrator' | 'subagent' | 'system'
   name: string
-  parentId?: string | undefined
-}
-type AgentTraceArtifact = {
-  kind: 'json' | 'markdown' | 'html' | 'screenshot' | 'text'
-  artifactId: string
-  path?: string | undefined
-  snapshotId: string
-  change: 'init' | 'partial' | 'append' | 'modify' | 'update'
-  changedFields?: string[] | undefined
-  itemCount?: number | undefined
-  sourceToolCallId?: string | undefined
+  parentId?: string
 }
 type AgentTraceError = {
   code: 'cancelled' | 'credit_limit_reached' | 'parent_finished' | 'refused' | 'internal'
   source: 'agent' | 'tool' | 'billing' | 'system'
   retryable: boolean
   message: string
+}
+type AgentTraceArtifact = {
+  kind: 'json' | 'markdown' | 'html' | 'screenshot' | 'text'
+  artifactId: string
+  path?: string
+  snapshotId: string
+  change: 'init' | 'partial' | 'append' | 'modify' | 'update'
+  changedFields?: string[]
+  itemCount?: number
+  sourceToolCallId?: string
 }
 type AgentTraceEvent =
   | {
@@ -1007,12 +757,7 @@ type AgentTraceEvent =
       agent: AgentTraceAgent
       type: 'run.finished'
       outcome: 'succeeded' | 'failed' | 'cancelled' | 'refused' | 'credit_limit_reached'
-      error: {
-        code: 'cancelled' | 'credit_limit_reached' | 'parent_finished' | 'refused' | 'internal'
-        source: 'agent' | 'tool' | 'billing' | 'system'
-        retryable: boolean
-        message: string
-      }
+      error: AgentTraceError | null
     }
   | {
       schemaVersion: 1
@@ -1033,12 +778,7 @@ type AgentTraceEvent =
       type: 'agent.finished'
       outcome: 'succeeded' | 'failed' | 'cancelled' | 'refused'
       durationMs: number
-      error: {
-        code: 'cancelled' | 'credit_limit_reached' | 'parent_finished' | 'refused' | 'internal'
-        source: 'agent' | 'tool' | 'billing' | 'system'
-        retryable: boolean
-        message: string
-      }
+      error: AgentTraceError | null
     }
   | {
       schemaVersion: 1
@@ -1092,7 +832,7 @@ type AgentTraceEvent =
       type: 'tool_call.started'
       toolCallId: string
       toolName: string
-      parameters: { [x: string]: unknown }
+      parameters: any
     }
   | {
       schemaVersion: 1
@@ -1104,7 +844,7 @@ type AgentTraceEvent =
       type: 'tool_call.finished'
       toolCallId: string
       toolName: string
-      result: { [x: string]: unknown }
+      result: any
     }
   | {
       schemaVersion: 1
@@ -1128,39 +868,39 @@ type AgentTraceEvent =
     }
 type SearchFeedbackRequest = {
   rating: 'good' | 'partial' | 'bad'
-  valuableSources?: { url: string; reason?: string | undefined }[] | undefined
-  missingContent?: { topic: string; description?: string | undefined }[] | undefined
-  querySuggestions?: string | undefined
-  origin?: string | undefined
-  integration?: (string | null) | undefined
+  valuableSources?: { url: string; reason?: string }[]
+  missingContent?: { topic: string; description?: string }[]
+  querySuggestions?: string
+  origin?: string
+  integration?: string | null
 }
 type FeedbackResponse = {
   success: boolean
   feedbackId: string
   creditsRefunded: number
-  alreadySubmitted?: boolean | undefined
-  dailyCapReached?: boolean | undefined
-  creditsRefundedToday?: number | undefined
-  dailyRefundCap?: number | undefined
-  warning?: string | undefined
+  alreadySubmitted?: boolean
+  dailyCapReached?: boolean
+  creditsRefundedToday?: number
+  dailyRefundCap?: number
+  warning?: string
 }
 type FeedbackErrorResponse = {
   success: boolean
   error: string
-  feedbackErrorCode?: string | undefined
-  details?: { [x: string]: unknown }[] | undefined
+  feedbackErrorCode?: string
+  details?: { [key: string]: unknown }[]
 }
-type SupportAskRequest = { question: string; rationale?: string | undefined }
+type SupportAskRequest = { question: string; rationale?: string }
 type SupportAskResponse = {
-  answer?: string | undefined
-  confidence?: 'high' | 'medium' | 'low' | undefined
-  fixParameters?: ({ [x: string]: unknown } | null) | undefined
-  validation?: ({ [x: string]: unknown } | null) | undefined
-  feedback?: ({ [x: string]: unknown } | null) | undefined
-  durationMs?: number | undefined
+  answer?: string
+  confidence?: 'high' | 'medium' | 'low'
+  fixParameters?: { [key: string]: unknown } | null
+  validation?: { [key: string]: unknown } | null
+  feedback?: { [key: string]: unknown } | null
+  durationMs?: number
 }
-type SupportProxyErrorResponse = { error?: string | undefined }
-type ResearchIdMap = { [x: string]: string[] }
+type SupportProxyErrorResponse = { error?: string }
+type ResearchIdMap = { [key: string]: string[] }
 type ResearchPaperSignals = {
   structural: number
   semantic: number
@@ -1170,22 +910,22 @@ type ResearchPaperSignals = {
 type ResearchPaperResult = {
   paperId: string
   primaryId: string
-  ids?: ResearchIdMap | undefined
+  ids?: ResearchIdMap
   title: string
   abstract: string
   score: number
-  signals?: ResearchPaperSignals | undefined
+  signals?: ResearchPaperSignals
 }
 type ResearchSearchPapersResponse = { success: boolean; results: ResearchPaperResult[] }
 type ResearchPaperMetadata = {
   paperId: string
-  ids?: ResearchIdMap | undefined
+  ids?: ResearchIdMap
   title: string
   abstract: string
-  authors?: string | undefined
-  categories?: string[] | undefined
-  createdDate?: string | undefined
-  updateDate?: string | undefined
+  authors?: string
+  categories?: string[]
+  createdDate?: string
+  updateDate?: string
 }
 type ResearchPaperMetadataResponse = { success: boolean; paper: ResearchPaperMetadata }
 type ResearchPassage = { text: string; score: number }
@@ -1201,80 +941,52 @@ type ResearchSimilarPapersResponse = {
   results: ResearchPaperResult[]
   poolSize: number
   truncated: boolean
-  note?: (string | null) | undefined
+  note?: string | null
 }
 type DeveloperSearchResult = {
-  id?: string | undefined
-  url?: string | undefined
-  title?: string | undefined
-  passages?:
-    | {
-        text?: string | undefined
-        citation_url?: string | undefined
-        truncated?: boolean | undefined
-        served_span?: { start: number; end: number } | undefined
-        full_tokens_est?: number | undefined
-      }[]
-    | undefined
-  license?: string | undefined
+  id?: string
+  url?: string
+  title?: string
+  passages?: {
+    text?: string
+    citation_url?: string
+    truncated?: boolean
+    served_span?: { start: number; end: number }
+    full_tokens_est?: number
+  }[]
+  license?: string
 }
 type DeveloperSearchResponse = {
-  success?: boolean | undefined
-  results?: DeveloperSearchResult[] | undefined
-  coverage?:
-    | {
-        doc?: 'ok' | 'degraded' | 'unavailable' | 'skipped' | undefined
-        issue?: 'ok' | 'degraded' | 'unavailable' | 'skipped' | undefined
-        pull_request?: 'ok' | 'degraded' | 'unavailable' | 'skipped' | undefined
-        readme?: 'ok' | 'degraded' | 'unavailable' | 'skipped' | undefined
-      }
-    | undefined
-  reranked?: boolean | undefined
-  repos?:
-    | {
-        repo?: string | undefined
-        indexed?: boolean | undefined
-        types?:
-          | {
-              issue?: boolean | undefined
-              pullRequest?: boolean | undefined
-              readme?: boolean | undefined
-            }
-          | undefined
-      }[]
-    | undefined
-  sources?: { source?: string | undefined; indexed?: boolean | undefined }[] | undefined
+  success?: boolean
+  results?: DeveloperSearchResult[]
+  coverage?: {
+    doc?: 'ok' | 'degraded' | 'unavailable' | 'skipped'
+    issue?: 'ok' | 'degraded' | 'unavailable' | 'skipped'
+    pull_request?: 'ok' | 'degraded' | 'unavailable' | 'skipped'
+    readme?: 'ok' | 'degraded' | 'unavailable' | 'skipped'
+  }
+  reranked?: boolean
+  repos?: {
+    repo?: string
+    indexed?: boolean
+    types?: { issue?: boolean; pullRequest?: boolean; readme?: boolean }
+  }[]
+  sources?: { source?: string; indexed?: boolean }[]
 }
 type GovSearchResponse = {
-  success?: boolean | undefined
-  data?:
-    | {
-        web?:
-          | {
-              url?: string | undefined
-              title?: string | undefined
-              description?: string | undefined
-              position?: number | undefined
-            }[]
-          | undefined
-      }
-    | undefined
+  success?: boolean
+  data?: { web?: { url?: string; title?: string; description?: string; position?: number }[] }
 }
-type EndpointFeedbackRequest = {
-  rating: 'good' | 'partial' | 'bad'
-  valuableSources?: { url: string; reason?: string | undefined }[] | undefined
-  missingContent?: { topic: string; description?: string | undefined }[] | undefined
-  querySuggestions?: string | undefined
-  origin?: string | undefined
-  integration?: (string | null) | undefined
+type EndpointFeedbackRequest = SearchFeedbackRequest & {
   endpoint: 'search' | 'scrape' | 'parse' | 'map'
   jobId: string
-  issues?: string[] | undefined
-  tags?: string[] | undefined
-  note?: string | undefined
-  url?: string | undefined
-  pageNumbers?: number[] | undefined
-  metadata?: { [x: string]: unknown } | undefined
+  issues?: string[]
+  tags?: string[]
+  note?: string
+  url?: string
+  pageNumbers?: number[]
+  metadata?: { [key: string]: unknown }
+  missingContent?: { topic: string; description?: string }[]
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -1289,7 +1001,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | { input: { json: MonitorCreateRequest }; output: {}; outputFormat: string; status: 400 }
       $get: {
-        input: { query: { limit?: number | undefined; offset?: number | undefined } }
+        input: { query: { limit?: unknown; offset?: unknown } }
         output: MonitorListResponse
         outputFormat: 'json'
         status: 200
@@ -1343,8 +1055,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { monitorId: string } } & {
           query: {
-            limit?: number | undefined
-            offset?: number | undefined
+            limit?: unknown
+            offset?: unknown
             status?:
               | 'queued'
               | 'running'
@@ -1353,7 +1065,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'partial'
               | 'skipped_overlap'
               | 'skipped_no_credits'
-              | undefined
           }
         }
         output: MonitorCheckListResponse
@@ -1367,9 +1078,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { monitorId: string; checkId: string } } & {
               query: {
-                limit?: number | undefined
-                skip?: number | undefined
-                status?: 'same' | 'new' | 'changed' | 'removed' | 'error' | undefined
+                limit?: unknown
+                skip?: unknown
+                status?: 'same' | 'new' | 'changed' | 'removed' | 'error'
               }
             }
             output: MonitorCheckDetailResponse
@@ -1379,9 +1090,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { monitorId: string; checkId: string } } & {
               query: {
-                limit?: number | undefined
-                skip?: number | undefined
-                status?: 'same' | 'new' | 'changed' | 'removed' | 'error' | undefined
+                limit?: unknown
+                skip?: unknown
+                status?: 'same' | 'new' | 'changed' | 'removed' | 'error'
               }
             }
             output: {}
@@ -1394,93 +1105,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
             output: ScrapeResponse | AlexandriaScrapeResponse
             outputFormat: 'json'
@@ -1488,790 +1117,103 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
-            output: {
-              success?: boolean | undefined
-              error?: string | undefined
-              code?: string | undefined
-              chargeId?: string | undefined
-            }
+            output: { success?: boolean; error?: string; code?: string; chargeId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
-            output: {
-              success?: boolean | undefined
-              error?: string | undefined
-              code?: string | undefined
-              chargeId?: string | undefined
-            }
+            output: { success?: boolean; error?: string; code?: string; chargeId?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
             output: {
-              success?: boolean | undefined
-              error?: string | undefined
-              code?: string | undefined
-              requiresAction?:
-                | { type: 'accept_terms'; terms: string; version: string; url: string }
-                | undefined
-              chargeId?: string | undefined
+              success?: boolean
+              error?: string
+              code?: string
+              requiresAction?: { type: 'accept_terms'; terms: string; version: string; url: string }
+              chargeId?: string
             }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
-            output: {
-              success?: boolean | undefined
-              error?: string | undefined
-              code?: string | undefined
-              chargeId?: string | undefined
-            }
+            output: { success?: boolean; error?: string; code?: string; chargeId?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
-            output: {
-              success?: boolean | undefined
-              error?: string | undefined
-              code?: string | undefined
-              chargeId?: string | undefined
-            }
+            output: { success?: boolean; error?: string; code?: string; chargeId?: string }
             outputFormat: 'json'
             status: 409
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
-            output: {
-              success?: boolean | undefined
-              code?: string | undefined
-              error?: string | undefined
-            }
+            output: { success?: boolean; code?: string; error?: string }
             outputFormat: 'json'
             status: 500
           }
         | {
             input: {
-              json: {
-                url: string
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-                alexandria?: AlexandriaCall | AlexandriaCall[] | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-              }
+              json: { url: string } & ScrapeOptions & { zeroDataRetention?: boolean } & {
+                  alexandria?: AlexandriaCall | AlexandriaCall[]
+                  domainTools?: boolean
+                  toolDetail?: 'compact' | 'summary' | 'full'
+                }
             }
-            output: {
-              success?: boolean | undefined
-              error?: string | undefined
-              code?: string | undefined
-              chargeId?: string | undefined
-            }
+            output: { success?: boolean; error?: string; code?: string; chargeId?: string }
             outputFormat: 'json'
             status: 503
           }
@@ -2283,23 +1225,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
             output: {
-              success?: boolean | undefined
-              cdpUrl?: (string | null) | undefined
-              liveViewUrl?: (string | null) | undefined
-              interactiveLiveViewUrl?: (string | null) | undefined
-              output?: (string | null) | undefined
-              stdout?: (string | null) | undefined
-              result?: (string | null) | undefined
-              stderr?: (string | null) | undefined
-              exitCode?: (number | null) | undefined
-              killed?: boolean | undefined
-              error?: (string | null) | undefined
+              success?: boolean
+              cdpUrl?: string | null
+              liveViewUrl?: string | null
+              interactiveLiveViewUrl?: string | null
+              output?: string | null
+              stdout?: string | null
+              result?: string | null
+              stderr?: string | null
+              exitCode?: number | null
+              killed?: boolean
+              error?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -2308,12 +1250,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -2321,12 +1263,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 402
           }
@@ -2334,12 +1276,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 403
           }
@@ -2347,12 +1289,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -2360,12 +1302,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 409
           }
@@ -2373,12 +1315,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 410
           }
@@ -2386,12 +1328,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -2399,31 +1341,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { jobId: string } } & {
               json: {
                 code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-                origin?: string | undefined
+                language?: 'python' | 'node' | 'bash'
+                timeout?: number
+                origin?: string
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 502
           }
       $delete:
         | {
             input: { param: { jobId: string } }
-            output: { success?: boolean | undefined }
+            output: { success?: boolean }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { jobId: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { jobId: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -2432,40 +1374,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/parse': {
       $post:
         | {
-            input: { form: { file: File; options?: ParseOptions | undefined } }
+            input: { form: { file: File; options?: ParseOptions } }
             output: ScrapeResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { form: { file: File; options?: ParseOptions | undefined } }
-            output: {
-              success?: boolean | undefined
-              code?: string | undefined
-              error?: string | undefined
-            }
+            input: { form: { file: File; options?: ParseOptions } }
+            output: { success?: boolean; code?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { form: { file: File; options?: ParseOptions | undefined } }
-            output: { error?: string | undefined }
+            input: { form: { file: File; options?: ParseOptions } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { form: { file: File; options?: ParseOptions | undefined } }
-            output: { error?: string | undefined }
+            input: { form: { file: File; options?: ParseOptions } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { form: { file: File; options?: ParseOptions | undefined } }
-            output: {
-              success?: boolean | undefined
-              code?: string | undefined
-              error?: string | undefined
-            }
+            input: { form: { file: File; options?: ParseOptions } }
+            output: { success?: boolean; code?: string; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -2476,27 +1410,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              success?: boolean | undefined
-              data?:
-                | {
-                    formats?:
-                      | {
-                          format?: string | undefined
-                          kind?: 'document' | 'image' | undefined
-                          extensions?: string[] | undefined
-                          mimeTypes?: string[] | undefined
-                          available?: boolean | undefined
-                        }[]
-                      | undefined
-                  }
-                | undefined
+              success?: boolean
+              data?: {
+                formats?: {
+                  format?: string
+                  kind?: 'document' | 'image'
+                  extensions?: string[]
+                  mimeTypes?: string[]
+                  available?: boolean
+                }[]
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -2508,98 +1438,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 urls: string[]
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                maxConcurrency?: number | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-              }
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                maxConcurrency?: number
+                ignoreInvalidURLs?: boolean
+              } & ScrapeOptions & { zeroDataRetention?: boolean }
             }
             output: BatchScrapeResponseObj
             outputFormat: 'json'
@@ -2609,100 +1456,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 urls: string[]
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                maxConcurrency?: number | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-              }
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                maxConcurrency?: number
+                ignoreInvalidURLs?: boolean
+              } & ScrapeOptions & { zeroDataRetention?: boolean }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
@@ -2710,100 +1474,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 urls: string[]
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                maxConcurrency?: number | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-              }
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                maxConcurrency?: number
+                ignoreInvalidURLs?: boolean
+              } & ScrapeOptions & { zeroDataRetention?: boolean }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -2811,100 +1492,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 urls: string[]
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                maxConcurrency?: number | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                formats?: Formats | undefined
-                onlyMainContent?: boolean | undefined
-                onlyCleanContent?: boolean | undefined
-                includeTags?: string[] | undefined
-                excludeTags?: string[] | undefined
-                maxAge?: number | undefined
-                minAge?: number | undefined
-                headers?: { [x: string]: unknown } | undefined
-                waitFor?: number | undefined
-                mobile?: boolean | undefined
-                skipTlsVerification?: boolean | undefined
-                timeout?: number | undefined
-                parsers?:
-                  | (
-                      | 'pdf'
-                      | 'image'
-                      | {
-                          type: 'pdf'
-                          mode?: 'fast' | 'auto' | 'ocr' | undefined
-                          maxPages?: number | undefined
-                          pages?: boolean | undefined
-                          blocks?: boolean | undefined
-                          pageMarkers?: boolean | undefined
-                        }
-                      | { type: 'image' }
-                    )[]
-                  | undefined
-                actions?:
-                  | (
-                      | { type: 'wait'; milliseconds: number }
-                      | { type: 'wait'; selector: string }
-                      | {
-                          type: 'screenshot'
-                          fullPage?: boolean | undefined
-                          quality?: number | undefined
-                          viewport?: { width: number; height: number } | undefined
-                        }
-                      | { type: 'click'; selector: string; all?: boolean | undefined }
-                      | { type: 'write'; text: string }
-                      | { type: 'press'; key: string }
-                      | {
-                          type: 'scroll'
-                          direction?: 'up' | 'down' | undefined
-                          selector?: string | undefined
-                        }
-                      | { type: 'scrape' }
-                      | { type: 'executeJavascript'; script: string }
-                      | {
-                          type: 'pdf'
-                          format?:
-                            | 'A0'
-                            | 'A1'
-                            | 'A2'
-                            | 'A3'
-                            | 'A4'
-                            | 'A5'
-                            | 'A6'
-                            | 'Letter'
-                            | 'Legal'
-                            | 'Tabloid'
-                            | 'Ledger'
-                            | undefined
-                          landscape?: boolean | undefined
-                          scale?: number | undefined
-                        }
-                    )[]
-                  | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                removeBase64Images?: boolean | undefined
-                blockAds?: boolean | undefined
-                proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                storeInCache?: boolean | undefined
-                lockdown?: boolean | undefined
-                checkPromptInjection?: boolean | undefined
-                redactPII?: boolean | RedactPIIOptions | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                auditMetadata?: AuditMetadata | undefined
-                zeroDataRetention?: boolean | undefined
-              }
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                maxConcurrency?: number
+                ignoreInvalidURLs?: boolean
+              } & ScrapeOptions & { zeroDataRetention?: boolean }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -2920,38 +1518,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { id: string } }
-            output: { status?: 'cancelled' | undefined }
+            output: { status?: 'cancelled' }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -2967,19 +1565,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -2995,38 +1593,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { id: string } }
-            output: { status?: 'cancelled' | undefined }
+            output: { status?: 'cancelled' }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3042,19 +1640,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3066,31 +1664,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                prompt?: string | undefined
-                excludePaths?: string[] | undefined
-                includePaths?: string[] | undefined
-                maxDiscoveryDepth?: number | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                ignoreQueryParameters?: boolean | undefined
-                regexOnFullURL?: boolean | undefined
-                limit?: number | undefined
-                crawlEntireDomain?: boolean | undefined
-                allowExternalLinks?: boolean | undefined
-                allowSubdomains?: boolean | undefined
-                ignoreRobotsTxt?: boolean | undefined
-                robotsUserAgent?: string | undefined
-                delay?: number | undefined
-                maxConcurrency?: number | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                scrapeOptions?: ScrapeOptions | undefined
-                zeroDataRetention?: boolean | undefined
+                prompt?: string
+                excludePaths?: string[]
+                includePaths?: string[]
+                maxDiscoveryDepth?: number
+                sitemap?: 'skip' | 'include' | 'only'
+                ignoreQueryParameters?: boolean
+                regexOnFullURL?: boolean
+                limit?: number
+                crawlEntireDomain?: boolean
+                allowExternalLinks?: boolean
+                allowSubdomains?: boolean
+                ignoreRobotsTxt?: boolean
+                robotsUserAgent?: string
+                delay?: number
+                maxConcurrency?: number
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                scrapeOptions?: ScrapeOptions
+                zeroDataRetention?: boolean
               }
             }
             output: CrawlResponse
@@ -3101,34 +1697,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                prompt?: string | undefined
-                excludePaths?: string[] | undefined
-                includePaths?: string[] | undefined
-                maxDiscoveryDepth?: number | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                ignoreQueryParameters?: boolean | undefined
-                regexOnFullURL?: boolean | undefined
-                limit?: number | undefined
-                crawlEntireDomain?: boolean | undefined
-                allowExternalLinks?: boolean | undefined
-                allowSubdomains?: boolean | undefined
-                ignoreRobotsTxt?: boolean | undefined
-                robotsUserAgent?: string | undefined
-                delay?: number | undefined
-                maxConcurrency?: number | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                scrapeOptions?: ScrapeOptions | undefined
-                zeroDataRetention?: boolean | undefined
+                prompt?: string
+                excludePaths?: string[]
+                includePaths?: string[]
+                maxDiscoveryDepth?: number
+                sitemap?: 'skip' | 'include' | 'only'
+                ignoreQueryParameters?: boolean
+                regexOnFullURL?: boolean
+                limit?: number
+                crawlEntireDomain?: boolean
+                allowExternalLinks?: boolean
+                allowSubdomains?: boolean
+                ignoreRobotsTxt?: boolean
+                robotsUserAgent?: string
+                delay?: number
+                maxConcurrency?: number
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                scrapeOptions?: ScrapeOptions
+                zeroDataRetention?: boolean
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
@@ -3136,34 +1730,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                prompt?: string | undefined
-                excludePaths?: string[] | undefined
-                includePaths?: string[] | undefined
-                maxDiscoveryDepth?: number | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                ignoreQueryParameters?: boolean | undefined
-                regexOnFullURL?: boolean | undefined
-                limit?: number | undefined
-                crawlEntireDomain?: boolean | undefined
-                allowExternalLinks?: boolean | undefined
-                allowSubdomains?: boolean | undefined
-                ignoreRobotsTxt?: boolean | undefined
-                robotsUserAgent?: string | undefined
-                delay?: number | undefined
-                maxConcurrency?: number | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                scrapeOptions?: ScrapeOptions | undefined
-                zeroDataRetention?: boolean | undefined
+                prompt?: string
+                excludePaths?: string[]
+                includePaths?: string[]
+                maxDiscoveryDepth?: number
+                sitemap?: 'skip' | 'include' | 'only'
+                ignoreQueryParameters?: boolean
+                regexOnFullURL?: boolean
+                limit?: number
+                crawlEntireDomain?: boolean
+                allowExternalLinks?: boolean
+                allowSubdomains?: boolean
+                ignoreRobotsTxt?: boolean
+                robotsUserAgent?: string
+                delay?: number
+                maxConcurrency?: number
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                scrapeOptions?: ScrapeOptions
+                zeroDataRetention?: boolean
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -3171,34 +1763,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                prompt?: string | undefined
-                excludePaths?: string[] | undefined
-                includePaths?: string[] | undefined
-                maxDiscoveryDepth?: number | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                ignoreQueryParameters?: boolean | undefined
-                regexOnFullURL?: boolean | undefined
-                limit?: number | undefined
-                crawlEntireDomain?: boolean | undefined
-                allowExternalLinks?: boolean | undefined
-                allowSubdomains?: boolean | undefined
-                ignoreRobotsTxt?: boolean | undefined
-                robotsUserAgent?: string | undefined
-                delay?: number | undefined
-                maxConcurrency?: number | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: unknown } | undefined
-                      events?: ('completed' | 'page' | 'failed' | 'started')[] | undefined
-                    }
-                  | undefined
-                scrapeOptions?: ScrapeOptions | undefined
-                zeroDataRetention?: boolean | undefined
+                prompt?: string
+                excludePaths?: string[]
+                includePaths?: string[]
+                maxDiscoveryDepth?: number
+                sitemap?: 'skip' | 'include' | 'only'
+                ignoreQueryParameters?: boolean
+                regexOnFullURL?: boolean
+                limit?: number
+                crawlEntireDomain?: boolean
+                allowExternalLinks?: boolean
+                allowSubdomains?: boolean
+                ignoreRobotsTxt?: boolean
+                robotsUserAgent?: string
+                delay?: number
+                maxConcurrency?: number
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: unknown }
+                  events?: ('completed' | 'page' | 'failed' | 'started')[]
+                }
+                scrapeOptions?: ScrapeOptions
+                zeroDataRetention?: boolean
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3209,45 +1799,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { json: { url: string; prompt: string } }
             output: {
-              success?: boolean | undefined
-              data?:
-                | {
-                    url?: string | undefined
-                    includePaths?: string[] | undefined
-                    excludePaths?: string[] | undefined
-                    maxDepth?: number | undefined
-                    maxDiscoveryDepth?: number | undefined
-                    crawlEntireDomain?: boolean | undefined
-                    allowExternalLinks?: boolean | undefined
-                    allowSubdomains?: boolean | undefined
-                    sitemap?: 'skip' | 'include' | undefined
-                    ignoreQueryParameters?: boolean | undefined
-                    ignoreRobotsTxt?: boolean | undefined
-                    robotsUserAgent?: string | undefined
-                    deduplicateSimilarURLs?: boolean | undefined
-                    delay?: number | undefined
-                    limit?: number | undefined
-                  }
-                | undefined
+              success?: boolean
+              data?: {
+                url?: string
+                includePaths?: string[]
+                excludePaths?: string[]
+                maxDepth?: number
+                maxDiscoveryDepth?: number
+                crawlEntireDomain?: boolean
+                allowExternalLinks?: boolean
+                allowSubdomains?: boolean
+                sitemap?: 'skip' | 'include'
+                ignoreQueryParameters?: boolean
+                ignoreRobotsTxt?: boolean
+                robotsUserAgent?: string
+                deduplicateSimilarURLs?: boolean
+                delay?: number
+                limit?: number
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { json: { url: string; prompt: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { json: { url: string; prompt: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { json: { url: string; prompt: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3259,18 +1847,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                search?: string | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                includeSubdomains?: boolean | undefined
-                ignoreQueryParameters?: boolean | undefined
-                ignoreCache?: boolean | undefined
-                limit?: number | undefined
-                timeout?: number | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                search?: string
+                sitemap?: 'skip' | 'include' | 'only'
+                includeSubdomains?: boolean
+                ignoreQueryParameters?: boolean
+                ignoreCache?: boolean
+                limit?: number
+                timeout?: number
+                location?: { country?: string; languages?: string[] }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
               }
             }
             output: MapResponse
@@ -3281,21 +1867,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                search?: string | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                includeSubdomains?: boolean | undefined
-                ignoreQueryParameters?: boolean | undefined
-                ignoreCache?: boolean | undefined
-                limit?: number | undefined
-                timeout?: number | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                search?: string
+                sitemap?: 'skip' | 'include' | 'only'
+                includeSubdomains?: boolean
+                ignoreQueryParameters?: boolean
+                ignoreCache?: boolean
+                limit?: number
+                timeout?: number
+                location?: { country?: string; languages?: string[] }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
@@ -3303,21 +1887,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                search?: string | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                includeSubdomains?: boolean | undefined
-                ignoreQueryParameters?: boolean | undefined
-                ignoreCache?: boolean | undefined
-                limit?: number | undefined
-                timeout?: number | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                search?: string
+                sitemap?: 'skip' | 'include' | 'only'
+                includeSubdomains?: boolean
+                ignoreQueryParameters?: boolean
+                ignoreCache?: boolean
+                limit?: number
+                timeout?: number
+                location?: { country?: string; languages?: string[] }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -3325,21 +1907,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 url: string
-                search?: string | undefined
-                sitemap?: 'skip' | 'include' | 'only' | undefined
-                includeSubdomains?: boolean | undefined
-                ignoreQueryParameters?: boolean | undefined
-                ignoreCache?: boolean | undefined
-                limit?: number | undefined
-                timeout?: number | undefined
-                location?:
-                  | { country?: string | undefined; languages?: string[] | undefined }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                search?: string
+                sitemap?: 'skip' | 'include' | 'only'
+                includeSubdomains?: boolean
+                ignoreQueryParameters?: boolean
+                ignoreCache?: boolean
+                limit?: number
+                timeout?: number
+                location?: { country?: string; languages?: string[] }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3351,15 +1931,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 urls: string[]
-                prompt?: string | undefined
-                schema?: { [x: string]: unknown } | undefined
-                enableWebSearch?: boolean | undefined
-                ignoreSitemap?: boolean | undefined
-                includeSubdomains?: boolean | undefined
-                showSources?: boolean | undefined
-                scrapeOptions?: ScrapeOptions | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                prompt?: string
+                schema?: { [key: string]: unknown }
+                enableWebSearch?: boolean
+                ignoreSitemap?: boolean
+                includeSubdomains?: boolean
+                showSources?: boolean
+                scrapeOptions?: ScrapeOptions
+                ignoreInvalidURLs?: boolean
+                threatProtection?: ThreatProtectionOverride
               }
             }
             output: ExtractResponse
@@ -3370,18 +1950,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 urls: string[]
-                prompt?: string | undefined
-                schema?: { [x: string]: unknown } | undefined
-                enableWebSearch?: boolean | undefined
-                ignoreSitemap?: boolean | undefined
-                includeSubdomains?: boolean | undefined
-                showSources?: boolean | undefined
-                scrapeOptions?: ScrapeOptions | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                prompt?: string
+                schema?: { [key: string]: unknown }
+                enableWebSearch?: boolean
+                ignoreSitemap?: boolean
+                includeSubdomains?: boolean
+                showSources?: boolean
+                scrapeOptions?: ScrapeOptions
+                ignoreInvalidURLs?: boolean
+                threatProtection?: ThreatProtectionOverride
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -3389,18 +1969,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 urls: string[]
-                prompt?: string | undefined
-                schema?: { [x: string]: unknown } | undefined
-                enableWebSearch?: boolean | undefined
-                ignoreSitemap?: boolean | undefined
-                includeSubdomains?: boolean | undefined
-                showSources?: boolean | undefined
-                scrapeOptions?: ScrapeOptions | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                prompt?: string
+                schema?: { [key: string]: unknown }
+                enableWebSearch?: boolean
+                ignoreSitemap?: boolean
+                includeSubdomains?: boolean
+                showSources?: boolean
+                scrapeOptions?: ScrapeOptions
+                ignoreInvalidURLs?: boolean
+                threatProtection?: ThreatProtectionOverride
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3418,43 +1998,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/agent': {
       $get:
         | {
-            input: { query: { before?: number | undefined } }
+            input: { query: { before?: unknown } }
             output: {
-              success?: boolean | undefined
-              agents?:
-                | {
-                    id?: string | undefined
-                    createdAt?: string | undefined
-                    targetHint?: string | undefined
-                    origin?: string | undefined
-                    integration?: string | undefined
-                    settings?:
-                      | {
-                          hidden?: boolean | undefined
-                          starred?: boolean | undefined
-                          label?: string | undefined
-                        }
-                      | undefined
-                    status?: 'processing' | 'completed' | 'failed' | undefined
-                    options?:
-                      | {
-                          urls?: string[] | undefined
-                          prompt?: string | undefined
-                          schema?: { [x: string]: unknown } | undefined
-                          model?: 'spark-2' | 'spark-1-pro' | 'spark-1-mini' | undefined
-                          effort?: 'low' | 'medium' | 'high' | undefined
-                        }
-                      | undefined
-                  }[]
-                | undefined
-              next?: string | undefined
+              success?: boolean
+              agents?: {
+                id?: string
+                createdAt?: string
+                targetHint?: string
+                origin?: string
+                integration?: string
+                settings?: { hidden?: boolean; starred?: boolean; label?: string }
+                status?: 'processing' | 'completed' | 'failed'
+                options?: {
+                  urls?: string[]
+                  prompt?: string
+                  schema?: { [key: string]: unknown }
+                  model?: 'spark-2' | 'spark-1-pro' | 'spark-1-mini'
+                  effort?: 'low' | 'medium' | 'high'
+                }
+              }[]
+              next?: string
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { before?: number | undefined } }
-            output: { error?: string | undefined }
+            input: { query: { before?: unknown } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -3462,287 +2032,210 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                urls?: string[] | undefined
+                urls?: string[]
                 prompt: string
-                schema?: { [x: string]: unknown } | undefined
-                maxCredits?: number | undefined
-                strictConstrainToURLs?: boolean | undefined
-                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro' | undefined
-                effort?: 'low' | 'medium' | 'high' | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: string } | undefined
-                      events?:
-                        | ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
-                        | undefined
-                    }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                threadId?: string | undefined
-                mode?: 'extract' | 'chat' | undefined
-                exchange?:
-                  | {
-                      enabled?: boolean | undefined
-                      toolkits?: string[] | undefined
-                      maxCalls?: number | undefined
-                      requireApproval?: boolean | undefined
-                      approve?:
-                        | {
-                            approvalId: string
-                            callIds?: string[] | undefined
-                            always?: boolean | undefined
-                          }
-                        | undefined
-                      decline?: { approvalId: string } | undefined
-                      onTermsRequired?: 'skip' | 'ask' | undefined
-                    }
-                  | undefined
+                schema?: { [key: string]: unknown }
+                maxCredits?: number
+                strictConstrainToURLs?: boolean
+                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro'
+                effort?: 'low' | 'medium' | 'high'
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: string }
+                  events?: ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
+                }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
+                threadId?: string
+                mode?: 'extract' | 'chat'
+                exchange?: {
+                  enabled?: boolean
+                  toolkits?: string[]
+                  maxCalls?: number
+                  requireApproval?: boolean
+                  approve?: { approvalId: string; callIds?: string[]; always?: boolean }
+                  decline?: { approvalId: string }
+                  onTermsRequired?: 'skip' | 'ask'
+                }
               }
             }
-            output: {
-              success?: boolean | undefined
-              id?: string | undefined
-              threadId?: string | undefined
-              threadTurn?: number | undefined
-            }
+            output: { success?: boolean; id?: string; threadId?: string; threadTurn?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               json: {
-                urls?: string[] | undefined
+                urls?: string[]
                 prompt: string
-                schema?: { [x: string]: unknown } | undefined
-                maxCredits?: number | undefined
-                strictConstrainToURLs?: boolean | undefined
-                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro' | undefined
-                effort?: 'low' | 'medium' | 'high' | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: string } | undefined
-                      events?:
-                        | ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
-                        | undefined
-                    }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                threadId?: string | undefined
-                mode?: 'extract' | 'chat' | undefined
-                exchange?:
-                  | {
-                      enabled?: boolean | undefined
-                      toolkits?: string[] | undefined
-                      maxCalls?: number | undefined
-                      requireApproval?: boolean | undefined
-                      approve?:
-                        | {
-                            approvalId: string
-                            callIds?: string[] | undefined
-                            always?: boolean | undefined
-                          }
-                        | undefined
-                      decline?: { approvalId: string } | undefined
-                      onTermsRequired?: 'skip' | 'ask' | undefined
-                    }
-                  | undefined
+                schema?: { [key: string]: unknown }
+                maxCredits?: number
+                strictConstrainToURLs?: boolean
+                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro'
+                effort?: 'low' | 'medium' | 'high'
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: string }
+                  events?: ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
+                }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
+                threadId?: string
+                mode?: 'extract' | 'chat'
+                exchange?: {
+                  enabled?: boolean
+                  toolkits?: string[]
+                  maxCalls?: number
+                  requireApproval?: boolean
+                  approve?: { approvalId: string; callIds?: string[]; always?: boolean }
+                  decline?: { approvalId: string }
+                  onTermsRequired?: 'skip' | 'ask'
+                }
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: {
               json: {
-                urls?: string[] | undefined
+                urls?: string[]
                 prompt: string
-                schema?: { [x: string]: unknown } | undefined
-                maxCredits?: number | undefined
-                strictConstrainToURLs?: boolean | undefined
-                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro' | undefined
-                effort?: 'low' | 'medium' | 'high' | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: string } | undefined
-                      events?:
-                        | ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
-                        | undefined
-                    }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                threadId?: string | undefined
-                mode?: 'extract' | 'chat' | undefined
-                exchange?:
-                  | {
-                      enabled?: boolean | undefined
-                      toolkits?: string[] | undefined
-                      maxCalls?: number | undefined
-                      requireApproval?: boolean | undefined
-                      approve?:
-                        | {
-                            approvalId: string
-                            callIds?: string[] | undefined
-                            always?: boolean | undefined
-                          }
-                        | undefined
-                      decline?: { approvalId: string } | undefined
-                      onTermsRequired?: 'skip' | 'ask' | undefined
-                    }
-                  | undefined
+                schema?: { [key: string]: unknown }
+                maxCredits?: number
+                strictConstrainToURLs?: boolean
+                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro'
+                effort?: 'low' | 'medium' | 'high'
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: string }
+                  events?: ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
+                }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
+                threadId?: string
+                mode?: 'extract' | 'chat'
+                exchange?: {
+                  enabled?: boolean
+                  toolkits?: string[]
+                  maxCalls?: number
+                  requireApproval?: boolean
+                  approve?: { approvalId: string; callIds?: string[]; always?: boolean }
+                  decline?: { approvalId: string }
+                  onTermsRequired?: 'skip' | 'ask'
+                }
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: {
               json: {
-                urls?: string[] | undefined
+                urls?: string[]
                 prompt: string
-                schema?: { [x: string]: unknown } | undefined
-                maxCredits?: number | undefined
-                strictConstrainToURLs?: boolean | undefined
-                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro' | undefined
-                effort?: 'low' | 'medium' | 'high' | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: string } | undefined
-                      events?:
-                        | ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
-                        | undefined
-                    }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                threadId?: string | undefined
-                mode?: 'extract' | 'chat' | undefined
-                exchange?:
-                  | {
-                      enabled?: boolean | undefined
-                      toolkits?: string[] | undefined
-                      maxCalls?: number | undefined
-                      requireApproval?: boolean | undefined
-                      approve?:
-                        | {
-                            approvalId: string
-                            callIds?: string[] | undefined
-                            always?: boolean | undefined
-                          }
-                        | undefined
-                      decline?: { approvalId: string } | undefined
-                      onTermsRequired?: 'skip' | 'ask' | undefined
-                    }
-                  | undefined
+                schema?: { [key: string]: unknown }
+                maxCredits?: number
+                strictConstrainToURLs?: boolean
+                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro'
+                effort?: 'low' | 'medium' | 'high'
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: string }
+                  events?: ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
+                }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
+                threadId?: string
+                mode?: 'extract' | 'chat'
+                exchange?: {
+                  enabled?: boolean
+                  toolkits?: string[]
+                  maxCalls?: number
+                  requireApproval?: boolean
+                  approve?: { approvalId: string; callIds?: string[]; always?: boolean }
+                  decline?: { approvalId: string }
+                  onTermsRequired?: 'skip' | 'ask'
+                }
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: {
               json: {
-                urls?: string[] | undefined
+                urls?: string[]
                 prompt: string
-                schema?: { [x: string]: unknown } | undefined
-                maxCredits?: number | undefined
-                strictConstrainToURLs?: boolean | undefined
-                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro' | undefined
-                effort?: 'low' | 'medium' | 'high' | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: string } | undefined
-                      events?:
-                        | ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
-                        | undefined
-                    }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                threadId?: string | undefined
-                mode?: 'extract' | 'chat' | undefined
-                exchange?:
-                  | {
-                      enabled?: boolean | undefined
-                      toolkits?: string[] | undefined
-                      maxCalls?: number | undefined
-                      requireApproval?: boolean | undefined
-                      approve?:
-                        | {
-                            approvalId: string
-                            callIds?: string[] | undefined
-                            always?: boolean | undefined
-                          }
-                        | undefined
-                      decline?: { approvalId: string } | undefined
-                      onTermsRequired?: 'skip' | 'ask' | undefined
-                    }
-                  | undefined
+                schema?: { [key: string]: unknown }
+                maxCredits?: number
+                strictConstrainToURLs?: boolean
+                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro'
+                effort?: 'low' | 'medium' | 'high'
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: string }
+                  events?: ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
+                }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
+                threadId?: string
+                mode?: 'extract' | 'chat'
+                exchange?: {
+                  enabled?: boolean
+                  toolkits?: string[]
+                  maxCalls?: number
+                  requireApproval?: boolean
+                  approve?: { approvalId: string; callIds?: string[]; always?: boolean }
+                  decline?: { approvalId: string }
+                  onTermsRequired?: 'skip' | 'ask'
+                }
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: {
               json: {
-                urls?: string[] | undefined
+                urls?: string[]
                 prompt: string
-                schema?: { [x: string]: unknown } | undefined
-                maxCredits?: number | undefined
-                strictConstrainToURLs?: boolean | undefined
-                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro' | undefined
-                effort?: 'low' | 'medium' | 'high' | undefined
-                webhook?:
-                  | {
-                      url: string
-                      headers?: { [x: string]: string } | undefined
-                      metadata?: { [x: string]: string } | undefined
-                      events?:
-                        | ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
-                        | undefined
-                    }
-                  | undefined
-                auditMetadata?: AuditMetadata | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
-                threadId?: string | undefined
-                mode?: 'extract' | 'chat' | undefined
-                exchange?:
-                  | {
-                      enabled?: boolean | undefined
-                      toolkits?: string[] | undefined
-                      maxCalls?: number | undefined
-                      requireApproval?: boolean | undefined
-                      approve?:
-                        | {
-                            approvalId: string
-                            callIds?: string[] | undefined
-                            always?: boolean | undefined
-                          }
-                        | undefined
-                      decline?: { approvalId: string } | undefined
-                      onTermsRequired?: 'skip' | 'ask' | undefined
-                    }
-                  | undefined
+                schema?: { [key: string]: unknown }
+                maxCredits?: number
+                strictConstrainToURLs?: boolean
+                model?: 'spark-2' | 'spark-1-mini' | 'spark-1-pro'
+                effort?: 'low' | 'medium' | 'high'
+                webhook?: {
+                  url: string
+                  headers?: { [key: string]: string }
+                  metadata?: { [key: string]: string }
+                  events?: ('started' | 'action' | 'completed' | 'failed' | 'cancelled')[]
+                }
+                auditMetadata?: AuditMetadata
+                threatProtection?: ThreatProtectionOverride
+                threadId?: string
+                mode?: 'extract' | 'chat'
+                exchange?: {
+                  enabled?: boolean
+                  toolkits?: string[]
+                  maxCalls?: number
+                  requireApproval?: boolean
+                  approve?: { approvalId: string; callIds?: string[]; always?: boolean }
+                  decline?: { approvalId: string }
+                  onTermsRequired?: 'skip' | 'ask'
+                }
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3753,64 +2246,62 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { jobId: string } }
             output: {
-              success?: boolean | undefined
-              status?: 'processing' | 'completed' | 'failed' | undefined
-              data?: { [x: string]: unknown } | undefined
-              partial?: { [x: string]: unknown } | undefined
-              partialSchemaValid?: boolean | undefined
-              stopReason?: 'credit_limit_reached' | undefined
-              message?: string | undefined
-              model?: 'spark-2' | 'spark-1-pro' | 'spark-1-mini' | undefined
-              effort?: 'low' | 'medium' | 'high' | undefined
-              error?: string | undefined
-              expiresAt?: string | undefined
-              creditsUsed?: number | undefined
-              threadId?: string | undefined
-              threadTurn?: number | undefined
-              mode?: 'extract' | 'chat' | undefined
-              suggestions?:
-                | { label?: string | undefined; prompt?: string | undefined }[]
-                | undefined
-              pendingApproval?: AgentPendingApproval | undefined
-              exchange?: AgentExchangeSummary | undefined
+              success?: boolean
+              status?: 'processing' | 'completed' | 'failed'
+              data?: { [key: string]: unknown }
+              partial?: any
+              partialSchemaValid?: boolean
+              stopReason?: 'credit_limit_reached'
+              message?: string
+              model?: 'spark-2' | 'spark-1-pro' | 'spark-1-mini'
+              effort?: 'low' | 'medium' | 'high'
+              error?: string
+              expiresAt?: string
+              creditsUsed?: number
+              threadId?: string
+              threadTurn?: number
+              mode?: 'extract' | 'chat'
+              suggestions?: { label?: string; prompt?: string }[]
+              pendingApproval?: AgentPendingApproval
+              exchange?: AgentExchangeSummary
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { jobId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { jobId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
       $delete:
         | {
             input: { param: { jobId: string } }
-            output: { success?: boolean | undefined }
+            output: { success?: boolean }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { jobId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { jobId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { jobId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 409
           }
@@ -3819,40 +2310,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/agent/:jobId/trace': {
       $get:
         | {
-            input: { param: { jobId: string } } & {
-              query: { liveView?: 'true' | 'false' | undefined }
-            }
+            input: { param: { jobId: string } } & { query: { liveView?: 'true' | 'false' } }
             output: {
-              success?: boolean | undefined
-              id?: string | undefined
-              events?: AgentTraceEvent[] | undefined
-              creditsUsed?: number | undefined
-              activeBrowserSessions?:
-                | {
-                    id?: string | undefined
-                    liveViewUrl?: string | undefined
-                    viewport?:
-                      | { width?: number | undefined; height?: number | undefined }
-                      | undefined
-                  }[]
-                | undefined
+              success?: boolean
+              id?: string
+              events?: AgentTraceEvent[]
+              creditsUsed?: number
+              activeBrowserSessions?: {
+                id?: string
+                liveViewUrl?: string
+                viewport?: { width?: number; height?: number }
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { jobId: string } } & {
-              query: { liveView?: 'true' | 'false' | undefined }
-            }
-            output: { error?: string | undefined }
+            input: { param: { jobId: string } } & { query: { liveView?: 'true' | 'false' } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { jobId: string } } & {
-              query: { liveView?: 'true' | 'false' | undefined }
-            }
-            output: { error?: string | undefined }
+            input: { param: { jobId: string } } & { query: { liveView?: 'true' | 'false' } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -3862,24 +2343,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { jobId: string; snapshotId: string } }
-            output: {
-              success?: boolean | undefined
-              id?: string | undefined
-              snapshotId?: string | undefined
-              snapshot?: string | undefined
-            }
+            output: { success?: boolean; id?: string; snapshotId?: string; snapshot?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { jobId: string; snapshotId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { jobId: string; snapshotId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -3891,33 +2367,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {}
             output: {
               success: boolean
-              crawls?:
-                | {
-                    id: string
-                    teamId: string
-                    url: string
-                    options: { scrapeOptions?: ScrapeOptions | undefined }
-                  }[]
-                | undefined
+              crawls?: {
+                id: string
+                teamId: string
+                url: string
+                options: { scrapeOptions?: ScrapeOptions }
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3928,28 +2402,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              success?: boolean | undefined
-              data?:
-                | {
-                    remainingCredits?: number | undefined
-                    planCredits?: number | undefined
-                    billingPeriodStart?: (string | null) | undefined
-                    billingPeriodEnd?: (string | null) | undefined
-                  }
-                | undefined
+              success?: boolean
+              data?: {
+                remainingCredits?: number
+                planCredits?: number
+                billingPeriodStart?: string | null
+                billingPeriodEnd?: string | null
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3958,24 +2430,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/team/credit-usage/historical': {
       $get:
         | {
-            input: { query: { byApiKey?: boolean | undefined } }
+            input: { query: { byApiKey?: string } }
             output: {
-              success?: boolean | undefined
-              periods?:
-                | {
-                    startDate?: string | undefined
-                    endDate?: string | undefined
-                    apiKey?: (string | null) | undefined
-                    totalCredits?: number | undefined
-                  }[]
-                | undefined
+              success?: boolean
+              periods?: {
+                startDate?: string
+                endDate?: string
+                apiKey?: string | null
+                totalCredits?: number
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { byApiKey?: boolean | undefined } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            input: { query: { byApiKey?: string } }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3986,28 +2456,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              success?: boolean | undefined
-              data?:
-                | {
-                    remainingTokens?: number | undefined
-                    planTokens?: number | undefined
-                    billingPeriodStart?: (string | null) | undefined
-                    billingPeriodEnd?: (string | null) | undefined
-                  }
-                | undefined
+              success?: boolean
+              data?: {
+                remainingTokens?: number
+                planTokens?: number
+                billingPeriodStart?: string | null
+                billingPeriodEnd?: string | null
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: {}
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4016,24 +2484,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/team/token-usage/historical': {
       $get:
         | {
-            input: { query: { byApiKey?: boolean | undefined } }
+            input: { query: { byApiKey?: string } }
             output: {
-              success?: boolean | undefined
-              periods?:
-                | {
-                    startDate?: string | undefined
-                    endDate?: string | undefined
-                    apiKey?: (string | null) | undefined
-                    totalTokens?: number | undefined
-                  }[]
-                | undefined
+              success?: boolean
+              periods?: {
+                startDate?: string
+                endDate?: string
+                apiKey?: string | null
+                totalTokens?: number
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { byApiKey?: boolean | undefined } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            input: { query: { byApiKey?: string } }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4043,12 +2509,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {}
         output: {
-          success?: boolean | undefined
-          jobsInQueue?: number | undefined
-          activeJobsInQueue?: number | undefined
-          waitingJobsInQueue?: number | undefined
-          maxConcurrency?: number | undefined
-          mostRecentSuccess?: (string | null) | undefined
+          success?: boolean
+          jobsInQueue?: number
+          activeJobsInQueue?: number
+          waitingJobsInQueue?: number
+          maxConcurrency?: number
+          mostRecentSuccess?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -4071,36 +2537,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'agent'
               | 'browser'
               | 'interact'
-              | undefined
-            limit?: number | undefined
-            cursor?: string | undefined
+            limit?: unknown
+            cursor?: string
           }
         }
         output: {
-          success?: boolean | undefined
-          data?:
-            | {
-                id?: string | undefined
-                endpoint?:
-                  | 'scrape'
-                  | 'crawl'
-                  | 'batch_scrape'
-                  | 'search'
-                  | 'extract'
-                  | 'llmstxt'
-                  | 'deep_research'
-                  | 'map'
-                  | 'agent'
-                  | 'browser'
-                  | 'interact'
-                  | undefined
-                api_version?: string | undefined
-                created_at?: string | undefined
-                target?: (string | null) | undefined
-              }[]
-            | undefined
-          cursor?: (string | null) | undefined
-          has_more?: boolean | undefined
+          success?: boolean
+          data?: {
+            id?: string
+            endpoint?:
+              | 'scrape'
+              | 'crawl'
+              | 'batch_scrape'
+              | 'search'
+              | 'extract'
+              | 'llmstxt'
+              | 'deep_research'
+              | 'map'
+              | 'agent'
+              | 'browser'
+              | 'interact'
+            api_version?: string
+            created_at?: string
+            target?: string | null
+          }[]
+          cursor?: string | null
+          has_more?: boolean
         }
         outputFormat: 'json'
         status: 200
@@ -4113,197 +2575,98 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                limit?: number | undefined
-                sources?:
-                  | (
-                      | { type: 'web'; tbs?: string | undefined; location?: string | undefined }
-                      | { type: 'images' }
-                      | { type: 'news' }
-                      | { type: 'alexandria' }
-                    )[]
-                  | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-                categories?:
-                  | (
-                      | { type: 'developer' }
-                      | { type: 'gov' }
-                      | { type: 'research' }
-                      | { type: 'pdf' }
-                    )[]
-                  | undefined
-                includeDomains?: string[] | undefined
-                excludeDomains?: string[] | undefined
-                tbs?: string | undefined
-                location?: string | undefined
-                country?: string | undefined
-                safe?: boolean | undefined
-                timeout?: number | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                highlights?: boolean | undefined
-                enterprise?: ('anon' | 'zdr')[] | undefined
-                scrapeOptions?:
-                  | {
-                      formats?: Formats | undefined
-                      onlyMainContent?: boolean | undefined
-                      onlyCleanContent?: boolean | undefined
-                      includeTags?: string[] | undefined
-                      excludeTags?: string[] | undefined
-                      maxAge?: number | undefined
-                      minAge?: number | undefined
-                      headers?: { [x: string]: unknown } | undefined
-                      waitFor?: number | undefined
-                      mobile?: boolean | undefined
-                      skipTlsVerification?: boolean | undefined
-                      timeout?: number | undefined
-                      parsers?:
-                        | (
-                            | 'pdf'
-                            | 'image'
-                            | {
-                                type: 'pdf'
-                                mode?: 'fast' | 'auto' | 'ocr' | undefined
-                                maxPages?: number | undefined
-                                pages?: boolean | undefined
-                                blocks?: boolean | undefined
-                                pageMarkers?: boolean | undefined
-                              }
-                            | { type: 'image' }
-                          )[]
-                        | undefined
-                      actions?:
-                        | (
-                            | { type: 'wait'; milliseconds: number }
-                            | { type: 'wait'; selector: string }
-                            | {
-                                type: 'screenshot'
-                                fullPage?: boolean | undefined
-                                quality?: number | undefined
-                                viewport?: { width: number; height: number } | undefined
-                              }
-                            | { type: 'click'; selector: string; all?: boolean | undefined }
-                            | { type: 'write'; text: string }
-                            | { type: 'press'; key: string }
-                            | {
-                                type: 'scroll'
-                                direction?: 'up' | 'down' | undefined
-                                selector?: string | undefined
-                              }
-                            | { type: 'scrape' }
-                            | { type: 'executeJavascript'; script: string }
-                            | {
-                                type: 'pdf'
-                                format?:
-                                  | 'A0'
-                                  | 'A1'
-                                  | 'A2'
-                                  | 'A3'
-                                  | 'A4'
-                                  | 'A5'
-                                  | 'A6'
-                                  | 'Letter'
-                                  | 'Legal'
-                                  | 'Tabloid'
-                                  | 'Ledger'
-                                  | undefined
-                                landscape?: boolean | undefined
-                                scale?: number | undefined
-                              }
-                          )[]
-                        | undefined
-                      location?:
-                        | { country?: string | undefined; languages?: string[] | undefined }
-                        | undefined
-                      removeBase64Images?: boolean | undefined
-                      blockAds?: boolean | undefined
-                      proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                      storeInCache?: boolean | undefined
-                      lockdown?: boolean | undefined
-                      checkPromptInjection?: boolean | undefined
-                      redactPII?: boolean | RedactPIIOptions | undefined
-                      profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                      threatProtection?: ThreatProtectionOverride | undefined
-                      auditMetadata?: AuditMetadata | undefined
-                    }
-                  | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                limit?: number
+                sources?: (
+                  | { type: 'web'; tbs?: string; location?: string }
+                  | { type: 'images' }
+                  | { type: 'news' }
+                  | { type: 'alexandria' }
+                )[]
+                domainTools?: boolean
+                toolDetail?: 'compact' | 'summary' | 'full'
+                categories?: (
+                  | { type: 'developer' }
+                  | { type: 'gov' }
+                  | { type: 'research' }
+                  | { type: 'pdf' }
+                )[]
+                includeDomains?: string[]
+                excludeDomains?: string[]
+                tbs?: string
+                location?: string
+                country?: string
+                safe?: boolean
+                timeout?: number
+                ignoreInvalidURLs?: boolean
+                highlights?: boolean
+                enterprise?: ('anon' | 'zdr')[]
+                scrapeOptions?: ScrapeOptions
+                threatProtection?: ThreatProtectionOverride
               }
             }
             output: {
-              success?: boolean | undefined
-              data?:
-                | {
-                    web?:
-                      | {
-                          title?: string | undefined
-                          description?: string | undefined
-                          url?: string | undefined
-                          markdown?: (string | null) | undefined
-                          html?: (string | null) | undefined
-                          rawHtml?: (string | null) | undefined
-                          links?: string[] | undefined
-                          screenshot?: (string | null) | undefined
-                          audio?: (string | null) | undefined
-                          video?: (string | null) | undefined
-                          metadata?:
-                            | {
-                                title?: string | undefined
-                                description?: string | undefined
-                                sourceURL?: string | undefined
-                                url?: string | undefined
-                                statusCode?: number | undefined
-                                numPages?: number | undefined
-                                totalPages?: number | undefined
-                                error?: (string | null) | undefined
-                              }
-                            | undefined
-                        }[]
-                      | undefined
-                    images?:
-                      | {
-                          title?: string | undefined
-                          imageUrl?: string | undefined
-                          imageWidth?: number | undefined
-                          imageHeight?: number | undefined
-                          url?: string | undefined
-                          position?: number | undefined
-                        }[]
-                      | undefined
-                    news?:
-                      | {
-                          title?: string | undefined
-                          snippet?: string | undefined
-                          url?: string | undefined
-                          date?: string | undefined
-                          imageUrl?: string | undefined
-                          position?: number | undefined
-                          markdown?: (string | null) | undefined
-                          html?: (string | null) | undefined
-                          rawHtml?: (string | null) | undefined
-                          links?: string[] | undefined
-                          screenshot?: (string | null) | undefined
-                          audio?: (string | null) | undefined
-                          video?: (string | null) | undefined
-                          metadata?:
-                            | {
-                                title?: string | undefined
-                                description?: string | undefined
-                                sourceURL?: string | undefined
-                                url?: string | undefined
-                                statusCode?: number | undefined
-                                numPages?: number | undefined
-                                totalPages?: number | undefined
-                                error?: (string | null) | undefined
-                              }
-                            | undefined
-                        }[]
-                      | undefined
-                    tools?: DiscoveredTool[] | undefined
+              success?: boolean
+              data?: {
+                web?: {
+                  title?: string
+                  description?: string
+                  url?: string
+                  markdown?: string | null
+                  html?: string | null
+                  rawHtml?: string | null
+                  links?: string[]
+                  screenshot?: string | null
+                  audio?: string | null
+                  video?: string | null
+                  metadata?: {
+                    title?: string
+                    description?: string
+                    sourceURL?: string
+                    url?: string
+                    statusCode?: number
+                    numPages?: number
+                    totalPages?: number
+                    error?: string | null
                   }
-                | undefined
-              warning?: (string | null) | undefined
-              id?: string | undefined
-              creditsUsed?: number | undefined
+                }[]
+                images?: {
+                  title?: string
+                  imageUrl?: string
+                  imageWidth?: number
+                  imageHeight?: number
+                  url?: string
+                  position?: number
+                }[]
+                news?: {
+                  title?: string
+                  snippet?: string
+                  url?: string
+                  date?: string
+                  imageUrl?: string
+                  position?: number
+                  markdown?: string | null
+                  html?: string | null
+                  rawHtml?: string | null
+                  links?: string[]
+                  screenshot?: string | null
+                  audio?: string | null
+                  video?: string | null
+                  metadata?: {
+                    title?: string
+                    description?: string
+                    sourceURL?: string
+                    url?: string
+                    statusCode?: number
+                    numPages?: number
+                    totalPages?: number
+                    error?: string | null
+                  }
+                }[]
+                tools?: DiscoveredTool[]
+              }
+              warning?: string | null
+              id?: string
+              creditsUsed?: number
             }
             outputFormat: 'json'
             status: 200
@@ -4312,123 +2675,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                limit?: number | undefined
-                sources?:
-                  | (
-                      | { type: 'web'; tbs?: string | undefined; location?: string | undefined }
-                      | { type: 'images' }
-                      | { type: 'news' }
-                      | { type: 'alexandria' }
-                    )[]
-                  | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-                categories?:
-                  | (
-                      | { type: 'developer' }
-                      | { type: 'gov' }
-                      | { type: 'research' }
-                      | { type: 'pdf' }
-                    )[]
-                  | undefined
-                includeDomains?: string[] | undefined
-                excludeDomains?: string[] | undefined
-                tbs?: string | undefined
-                location?: string | undefined
-                country?: string | undefined
-                safe?: boolean | undefined
-                timeout?: number | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                highlights?: boolean | undefined
-                enterprise?: ('anon' | 'zdr')[] | undefined
-                scrapeOptions?:
-                  | {
-                      formats?: Formats | undefined
-                      onlyMainContent?: boolean | undefined
-                      onlyCleanContent?: boolean | undefined
-                      includeTags?: string[] | undefined
-                      excludeTags?: string[] | undefined
-                      maxAge?: number | undefined
-                      minAge?: number | undefined
-                      headers?: { [x: string]: unknown } | undefined
-                      waitFor?: number | undefined
-                      mobile?: boolean | undefined
-                      skipTlsVerification?: boolean | undefined
-                      timeout?: number | undefined
-                      parsers?:
-                        | (
-                            | 'pdf'
-                            | 'image'
-                            | {
-                                type: 'pdf'
-                                mode?: 'fast' | 'auto' | 'ocr' | undefined
-                                maxPages?: number | undefined
-                                pages?: boolean | undefined
-                                blocks?: boolean | undefined
-                                pageMarkers?: boolean | undefined
-                              }
-                            | { type: 'image' }
-                          )[]
-                        | undefined
-                      actions?:
-                        | (
-                            | { type: 'wait'; milliseconds: number }
-                            | { type: 'wait'; selector: string }
-                            | {
-                                type: 'screenshot'
-                                fullPage?: boolean | undefined
-                                quality?: number | undefined
-                                viewport?: { width: number; height: number } | undefined
-                              }
-                            | { type: 'click'; selector: string; all?: boolean | undefined }
-                            | { type: 'write'; text: string }
-                            | { type: 'press'; key: string }
-                            | {
-                                type: 'scroll'
-                                direction?: 'up' | 'down' | undefined
-                                selector?: string | undefined
-                              }
-                            | { type: 'scrape' }
-                            | { type: 'executeJavascript'; script: string }
-                            | {
-                                type: 'pdf'
-                                format?:
-                                  | 'A0'
-                                  | 'A1'
-                                  | 'A2'
-                                  | 'A3'
-                                  | 'A4'
-                                  | 'A5'
-                                  | 'A6'
-                                  | 'Letter'
-                                  | 'Legal'
-                                  | 'Tabloid'
-                                  | 'Ledger'
-                                  | undefined
-                                landscape?: boolean | undefined
-                                scale?: number | undefined
-                              }
-                          )[]
-                        | undefined
-                      location?:
-                        | { country?: string | undefined; languages?: string[] | undefined }
-                        | undefined
-                      removeBase64Images?: boolean | undefined
-                      blockAds?: boolean | undefined
-                      proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                      storeInCache?: boolean | undefined
-                      lockdown?: boolean | undefined
-                      checkPromptInjection?: boolean | undefined
-                      redactPII?: boolean | RedactPIIOptions | undefined
-                      profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                      threatProtection?: ThreatProtectionOverride | undefined
-                      auditMetadata?: AuditMetadata | undefined
-                    }
-                  | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                limit?: number
+                sources?: (
+                  | { type: 'web'; tbs?: string; location?: string }
+                  | { type: 'images' }
+                  | { type: 'news' }
+                  | { type: 'alexandria' }
+                )[]
+                domainTools?: boolean
+                toolDetail?: 'compact' | 'summary' | 'full'
+                categories?: (
+                  | { type: 'developer' }
+                  | { type: 'gov' }
+                  | { type: 'research' }
+                  | { type: 'pdf' }
+                )[]
+                includeDomains?: string[]
+                excludeDomains?: string[]
+                tbs?: string
+                location?: string
+                country?: string
+                safe?: boolean
+                timeout?: number
+                ignoreInvalidURLs?: boolean
+                highlights?: boolean
+                enterprise?: ('anon' | 'zdr')[]
+                scrapeOptions?: ScrapeOptions
+                threatProtection?: ThreatProtectionOverride
               }
             }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 408
           }
@@ -4436,127 +2712,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                limit?: number | undefined
-                sources?:
-                  | (
-                      | { type: 'web'; tbs?: string | undefined; location?: string | undefined }
-                      | { type: 'images' }
-                      | { type: 'news' }
-                      | { type: 'alexandria' }
-                    )[]
-                  | undefined
-                domainTools?: boolean | undefined
-                toolDetail?: 'compact' | 'summary' | 'full' | undefined
-                categories?:
-                  | (
-                      | { type: 'developer' }
-                      | { type: 'gov' }
-                      | { type: 'research' }
-                      | { type: 'pdf' }
-                    )[]
-                  | undefined
-                includeDomains?: string[] | undefined
-                excludeDomains?: string[] | undefined
-                tbs?: string | undefined
-                location?: string | undefined
-                country?: string | undefined
-                safe?: boolean | undefined
-                timeout?: number | undefined
-                ignoreInvalidURLs?: boolean | undefined
-                highlights?: boolean | undefined
-                enterprise?: ('anon' | 'zdr')[] | undefined
-                scrapeOptions?:
-                  | {
-                      formats?: Formats | undefined
-                      onlyMainContent?: boolean | undefined
-                      onlyCleanContent?: boolean | undefined
-                      includeTags?: string[] | undefined
-                      excludeTags?: string[] | undefined
-                      maxAge?: number | undefined
-                      minAge?: number | undefined
-                      headers?: { [x: string]: unknown } | undefined
-                      waitFor?: number | undefined
-                      mobile?: boolean | undefined
-                      skipTlsVerification?: boolean | undefined
-                      timeout?: number | undefined
-                      parsers?:
-                        | (
-                            | 'pdf'
-                            | 'image'
-                            | {
-                                type: 'pdf'
-                                mode?: 'fast' | 'auto' | 'ocr' | undefined
-                                maxPages?: number | undefined
-                                pages?: boolean | undefined
-                                blocks?: boolean | undefined
-                                pageMarkers?: boolean | undefined
-                              }
-                            | { type: 'image' }
-                          )[]
-                        | undefined
-                      actions?:
-                        | (
-                            | { type: 'wait'; milliseconds: number }
-                            | { type: 'wait'; selector: string }
-                            | {
-                                type: 'screenshot'
-                                fullPage?: boolean | undefined
-                                quality?: number | undefined
-                                viewport?: { width: number; height: number } | undefined
-                              }
-                            | { type: 'click'; selector: string; all?: boolean | undefined }
-                            | { type: 'write'; text: string }
-                            | { type: 'press'; key: string }
-                            | {
-                                type: 'scroll'
-                                direction?: 'up' | 'down' | undefined
-                                selector?: string | undefined
-                              }
-                            | { type: 'scrape' }
-                            | { type: 'executeJavascript'; script: string }
-                            | {
-                                type: 'pdf'
-                                format?:
-                                  | 'A0'
-                                  | 'A1'
-                                  | 'A2'
-                                  | 'A3'
-                                  | 'A4'
-                                  | 'A5'
-                                  | 'A6'
-                                  | 'Letter'
-                                  | 'Legal'
-                                  | 'Tabloid'
-                                  | 'Ledger'
-                                  | undefined
-                                landscape?: boolean | undefined
-                                scale?: number | undefined
-                              }
-                          )[]
-                        | undefined
-                      location?:
-                        | { country?: string | undefined; languages?: string[] | undefined }
-                        | undefined
-                      removeBase64Images?: boolean | undefined
-                      blockAds?: boolean | undefined
-                      proxy?: 'basic' | 'enhanced' | 'auto' | undefined
-                      storeInCache?: boolean | undefined
-                      lockdown?: boolean | undefined
-                      checkPromptInjection?: boolean | undefined
-                      redactPII?: boolean | RedactPIIOptions | undefined
-                      profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                      threatProtection?: ThreatProtectionOverride | undefined
-                      auditMetadata?: AuditMetadata | undefined
-                    }
-                  | undefined
-                threatProtection?: ThreatProtectionOverride | undefined
+                limit?: number
+                sources?: (
+                  | { type: 'web'; tbs?: string; location?: string }
+                  | { type: 'images' }
+                  | { type: 'news' }
+                  | { type: 'alexandria' }
+                )[]
+                domainTools?: boolean
+                toolDetail?: 'compact' | 'summary' | 'full'
+                categories?: (
+                  | { type: 'developer' }
+                  | { type: 'gov' }
+                  | { type: 'research' }
+                  | { type: 'pdf' }
+                )[]
+                includeDomains?: string[]
+                excludeDomains?: string[]
+                tbs?: string
+                location?: string
+                country?: string
+                safe?: boolean
+                timeout?: number
+                ignoreInvalidURLs?: boolean
+                highlights?: boolean
+                enterprise?: ('anon' | 'zdr')[]
+                scrapeOptions?: ScrapeOptions
+                threatProtection?: ThreatProtectionOverride
               }
             }
-            output: {
-              success?: boolean | undefined
-              code?: string | undefined
-              error?: string | undefined
-            }
+            output: { success?: boolean; code?: string; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4567,21 +2752,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                ttl?: number | undefined
-                activityTtl?: number | undefined
-                streamWebView?: boolean | undefined
-                blockAds?: boolean | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                location?: { country: string } | undefined
+                ttl?: number
+                activityTtl?: number
+                streamWebView?: boolean
+                blockAds?: boolean
+                profile?: { name: string; saveChanges?: boolean }
+                location?: { country: string }
               }
             }
             output: {
-              success?: boolean | undefined
-              id?: string | undefined
-              cdpUrl?: string | undefined
-              liveViewUrl?: string | undefined
-              interactiveLiveViewUrl?: string | undefined
-              expiresAt?: string | undefined
+              success?: boolean
+              id?: string
+              cdpUrl?: string
+              liveViewUrl?: string
+              interactiveLiveViewUrl?: string
+              expiresAt?: string
             }
             outputFormat: 'json'
             status: 200
@@ -4589,42 +2774,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                ttl?: number | undefined
-                activityTtl?: number | undefined
-                streamWebView?: boolean | undefined
-                blockAds?: boolean | undefined
-                profile?: { name: string; saveChanges?: boolean | undefined } | undefined
-                location?: { country: string } | undefined
+                ttl?: number
+                activityTtl?: number
+                streamWebView?: boolean
+                blockAds?: boolean
+                profile?: { name: string; saveChanges?: boolean }
+                location?: { country: string }
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
       $get:
         | {
-            input: { query: { status?: 'active' | 'destroyed' | undefined } }
+            input: { query: { status?: 'active' | 'destroyed' } }
             output: {
-              success?: boolean | undefined
-              sessions?:
-                | {
-                    id?: string | undefined
-                    status?: 'active' | 'destroyed' | undefined
-                    cdpUrl?: string | undefined
-                    liveViewUrl?: string | undefined
-                    interactiveLiveViewUrl?: string | undefined
-                    streamWebView?: boolean | undefined
-                    createdAt?: string | undefined
-                    lastActivity?: string | undefined
-                  }[]
-                | undefined
+              success?: boolean
+              sessions?: {
+                id?: string
+                status?: 'active' | 'destroyed'
+                cdpUrl?: string
+                liveViewUrl?: string
+                interactiveLiveViewUrl?: string
+                streamWebView?: boolean
+                createdAt?: string
+                lastActivity?: string
+              }[]
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { status?: 'active' | 'destroyed' | undefined } }
-            output: { error?: string | undefined }
+            input: { query: { status?: 'active' | 'destroyed' } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
@@ -4634,33 +2817,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { sessionId: string } } & {
-              json: {
-                code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-              }
+              json: { code: string; language?: 'python' | 'node' | 'bash'; timeout?: number }
             }
             output: {
-              success?: boolean | undefined
-              stdout?: (string | null) | undefined
-              result?: (string | null) | undefined
-              stderr?: (string | null) | undefined
-              exitCode?: (number | null) | undefined
-              killed?: boolean | undefined
-              error?: (string | null) | undefined
+              success?: boolean
+              stdout?: string | null
+              result?: string | null
+              stderr?: string | null
+              exitCode?: number | null
+              killed?: boolean
+              error?: string | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { sessionId: string } } & {
-              json: {
-                code: string
-                language?: 'python' | 'node' | 'bash' | undefined
-                timeout?: number | undefined
-              }
+              json: { code: string; language?: 'python' | 'node' | 'bash'; timeout?: number }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
@@ -4670,17 +2845,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { sessionId: string } }
-            output: {
-              success?: boolean | undefined
-              sessionDurationMs?: number | undefined
-              creditsBilled?: number | undefined
-            }
+            output: { success?: boolean; sessionDurationMs?: number; creditsBilled?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { sessionId: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 402
           }
@@ -4696,19 +2867,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { jobId: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { jobId: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { jobId: string } }
-            output: { success?: boolean | undefined; error?: string | undefined }
+            output: { success?: boolean; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4794,11 +2965,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                authors?: string | undefined
-                categories?: string | undefined
-                from?: string | undefined
-                to?: string | undefined
+                k?: unknown
+                authors?: string
+                categories?: string
+                from?: string
+                to?: string
               }
             }
             output: ResearchSearchPapersResponse
@@ -4809,11 +2980,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                authors?: string | undefined
-                categories?: string | undefined
-                from?: string | undefined
-                to?: string | undefined
+                k?: unknown
+                authors?: string
+                categories?: string
+                from?: string
+                to?: string
               }
             }
             output: {}
@@ -4824,11 +2995,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                authors?: string | undefined
-                categories?: string | undefined
-                from?: string | undefined
-                to?: string | undefined
+                k?: unknown
+                authors?: string
+                categories?: string
+                from?: string
+                to?: string
               }
             }
             output: {}
@@ -4839,11 +3010,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                authors?: string | undefined
-                categories?: string | undefined
-                from?: string | undefined
-                to?: string | undefined
+                k?: unknown
+                authors?: string
+                categories?: string
+                from?: string
+                to?: string
               }
             }
             output: {}
@@ -4854,11 +3025,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                authors?: string | undefined
-                categories?: string | undefined
-                from?: string | undefined
-                to?: string | undefined
+                k?: unknown
+                authors?: string
+                categories?: string
+                from?: string
+                to?: string
               }
             }
             output: {}
@@ -4870,49 +3041,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/search/research/papers/:id': {
       $get:
         | {
-            input: { param: { id: string } } & {
-              query: { query?: string | undefined; k?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { query?: string; k?: unknown } }
             output: ResearchPaperMetadataResponse | ResearchReadPaperResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: string } } & {
-              query: { query?: string | undefined; k?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { query?: string; k?: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { id: string } } & {
-              query: { query?: string | undefined; k?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { query?: string; k?: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { id: string } } & {
-              query: { query?: string | undefined; k?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { query?: string; k?: unknown } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { id: string } } & {
-              query: { query?: string | undefined; k?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { query?: string; k?: unknown } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { param: { id: string } } & {
-              query: { query?: string | undefined; k?: number | undefined }
-            }
+            input: { param: { id: string } } & { query: { query?: string; k?: unknown } }
             output: {}
             outputFormat: string
             status: 500
@@ -4925,10 +3084,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id: string } } & {
               query: {
                 intent: string
-                mode?: 'similar' | 'citers' | 'references' | undefined
-                k?: number | undefined
-                rerank?: boolean | undefined
-                anchor?: string | undefined
+                mode?: 'similar' | 'citers' | 'references'
+                k?: unknown
+                rerank?: string
+                anchor?: string
               }
             }
             output: ResearchSimilarPapersResponse
@@ -4939,10 +3098,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id: string } } & {
               query: {
                 intent: string
-                mode?: 'similar' | 'citers' | 'references' | undefined
-                k?: number | undefined
-                rerank?: boolean | undefined
-                anchor?: string | undefined
+                mode?: 'similar' | 'citers' | 'references'
+                k?: unknown
+                rerank?: string
+                anchor?: string
               }
             }
             output: {}
@@ -4953,10 +3112,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id: string } } & {
               query: {
                 intent: string
-                mode?: 'similar' | 'citers' | 'references' | undefined
-                k?: number | undefined
-                rerank?: boolean | undefined
-                anchor?: string | undefined
+                mode?: 'similar' | 'citers' | 'references'
+                k?: unknown
+                rerank?: string
+                anchor?: string
               }
             }
             output: {}
@@ -4967,10 +3126,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id: string } } & {
               query: {
                 intent: string
-                mode?: 'similar' | 'citers' | 'references' | undefined
-                k?: number | undefined
-                rerank?: boolean | undefined
-                anchor?: string | undefined
+                mode?: 'similar' | 'citers' | 'references'
+                k?: unknown
+                rerank?: string
+                anchor?: string
               }
             }
             output: {}
@@ -4981,10 +3140,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id: string } } & {
               query: {
                 intent: string
-                mode?: 'similar' | 'citers' | 'references' | undefined
-                k?: number | undefined
-                rerank?: boolean | undefined
-                anchor?: string | undefined
+                mode?: 'similar' | 'citers' | 'references'
+                k?: unknown
+                rerank?: string
+                anchor?: string
               }
             }
             output: {}
@@ -4999,19 +3158,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: unknown
+                types?: unknown
+                repos?: unknown
+                sources?: unknown
+                skills?: 'only'
+                passages?: unknown
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: unknown
+                max_stars?: unknown
+                archived?: string
+                fork?: string
               }
             }
             output: DeveloperSearchResponse
@@ -5022,19 +3181,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: unknown
+                types?: unknown
+                repos?: unknown
+                sources?: unknown
+                skills?: 'only'
+                passages?: unknown
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: unknown
+                max_stars?: unknown
+                archived?: string
+                fork?: string
               }
             }
             output: {}
@@ -5045,19 +3204,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: unknown
+                types?: unknown
+                repos?: unknown
+                sources?: unknown
+                skills?: 'only'
+                passages?: unknown
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: unknown
+                max_stars?: unknown
+                archived?: string
+                fork?: string
               }
             }
             output: {}
@@ -5068,19 +3227,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: unknown
+                types?: unknown
+                repos?: unknown
+                sources?: unknown
+                skills?: 'only'
+                passages?: unknown
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: unknown
+                max_stars?: unknown
+                archived?: string
+                fork?: string
               }
             }
             output: {}
@@ -5091,19 +3250,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: unknown
+                types?: unknown
+                repos?: unknown
+                sources?: unknown
+                skills?: 'only'
+                passages?: unknown
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: unknown
+                max_stars?: unknown
+                archived?: string
+                fork?: string
               }
             }
             output: {}
@@ -5115,19 +3274,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: number
+                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[]
+                repos?: string[]
+                sources?: string[]
+                skills?: 'only'
+                passages?: number
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: number
+                max_stars?: number
+                archived?: boolean
+                fork?: boolean
               }
             }
             output: DeveloperSearchResponse
@@ -5138,19 +3297,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: number
+                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[]
+                repos?: string[]
+                sources?: string[]
+                skills?: 'only'
+                passages?: number
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: number
+                max_stars?: number
+                archived?: boolean
+                fork?: boolean
               }
             }
             output: {}
@@ -5161,19 +3320,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: number
+                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[]
+                repos?: string[]
+                sources?: string[]
+                skills?: 'only'
+                passages?: number
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: number
+                max_stars?: number
+                archived?: boolean
+                fork?: boolean
               }
             }
             output: {}
@@ -5184,19 +3343,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: number
+                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[]
+                repos?: string[]
+                sources?: string[]
+                skills?: 'only'
+                passages?: number
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: number
+                max_stars?: number
+                archived?: boolean
+                fork?: boolean
               }
             }
             output: {}
@@ -5207,19 +3366,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[] | undefined
-                repos?: string[] | undefined
-                sources?: string[] | undefined
-                skills?: 'only' | undefined
-                passages?: number | undefined
-                language?: string | undefined
-                topic?: string | undefined
-                license?: string | undefined
-                min_stars?: number | undefined
-                max_stars?: number | undefined
-                archived?: boolean | undefined
-                fork?: boolean | undefined
+                k?: number
+                types?: ('doc' | 'issue' | 'pull_request' | 'readme')[]
+                repos?: string[]
+                sources?: string[]
+                skills?: 'only'
+                passages?: number
+                language?: string
+                topic?: string
+                license?: string
+                min_stars?: number
+                max_stars?: number
+                archived?: boolean
+                fork?: boolean
               }
             }
             output: {}
@@ -5234,9 +3393,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: unknown
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5249,9 +3408,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: GovSearchResponse
@@ -5262,9 +3420,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: unknown
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5277,9 +3435,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5290,9 +3447,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: unknown
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5305,9 +3462,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5318,9 +3474,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: unknown
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5333,9 +3489,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5346,9 +3501,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: unknown
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5361,9 +3516,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5374,9 +3528,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: unknown
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5389,9 +3543,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5403,9 +3556,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: number
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5418,9 +3571,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: GovSearchResponse
@@ -5431,9 +3583,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: number
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5446,9 +3598,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5459,9 +3610,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: number
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5474,9 +3625,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5487,9 +3637,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: number
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5502,9 +3652,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5515,9 +3664,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: number
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5530,9 +3679,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5543,9 +3691,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                k?: number | undefined
-                jurisdiction?: string | undefined
-                court?: string | undefined
+                k?: number
+                jurisdiction?: string
+                court?: string
                 courtType?:
                   | 'federal-supreme'
                   | 'federal-appellate'
@@ -5558,9 +3706,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'state-trial'
                   | 'state-special'
                   | 'state-attorney-general'
-                  | undefined
-                cites?: string | undefined
-                domain?: string | undefined
+                cites?: string
+                domain?: string
               }
             }
             output: {}
@@ -5614,20 +3761,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              success?: boolean | undefined
-              data?:
-                | {
-                    mode?: 'off' | 'normal' | undefined
-                    riskScoreThreshold?: number | undefined
-                    blacklist?: string[] | undefined
-                    whitelist?: string[] | undefined
-                    blockedTlds?: string[] | undefined
-                    failurePolicy?: 'open' | 'closed' | undefined
-                    allowRequestOverrides?: boolean | undefined
-                    configured?: boolean | undefined
-                    updatedAt?: (string | null) | undefined
-                  }
-                | undefined
+              success?: boolean
+              data?: {
+                mode?: 'off' | 'normal'
+                riskScoreThreshold?: number
+                blacklist?: string[]
+                whitelist?: string[]
+                blockedTlds?: string[]
+                failurePolicy?: 'open' | 'closed'
+                allowRequestOverrides?: boolean
+                configured?: boolean
+                updatedAt?: string | null
+              }
             }
             outputFormat: 'json'
             status: 200
@@ -5638,29 +3783,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 mode: 'off' | 'normal'
-                riskScoreThreshold?: number | undefined
-                blacklist?: string[] | undefined
-                whitelist?: string[] | undefined
-                blockedTlds?: string[] | undefined
-                failurePolicy?: 'open' | 'closed' | undefined
-                allowRequestOverrides?: boolean | undefined
+                riskScoreThreshold?: number
+                blacklist?: string[]
+                whitelist?: string[]
+                blockedTlds?: string[]
+                failurePolicy?: 'open' | 'closed'
+                allowRequestOverrides?: boolean
               }
             }
             output: {
-              success?: boolean | undefined
-              data?:
-                | {
-                    mode?: 'off' | 'normal' | undefined
-                    riskScoreThreshold?: number | undefined
-                    blacklist?: string[] | undefined
-                    whitelist?: string[] | undefined
-                    blockedTlds?: string[] | undefined
-                    failurePolicy?: 'open' | 'closed' | undefined
-                    allowRequestOverrides?: boolean | undefined
-                    configured?: boolean | undefined
-                    updatedAt?: (string | null) | undefined
-                  }
-                | undefined
+              success?: boolean
+              data?: {
+                mode?: 'off' | 'normal'
+                riskScoreThreshold?: number
+                blacklist?: string[]
+                whitelist?: string[]
+                blockedTlds?: string[]
+                failurePolicy?: 'open' | 'closed'
+                allowRequestOverrides?: boolean
+                configured?: boolean
+                updatedAt?: string | null
+              }
             }
             outputFormat: 'json'
             status: 200
@@ -5669,12 +3812,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 mode: 'off' | 'normal'
-                riskScoreThreshold?: number | undefined
-                blacklist?: string[] | undefined
-                whitelist?: string[] | undefined
-                blockedTlds?: string[] | undefined
-                failurePolicy?: 'open' | 'closed' | undefined
-                allowRequestOverrides?: boolean | undefined
+                riskScoreThreshold?: number
+                blacklist?: string[]
+                whitelist?: string[]
+                blockedTlds?: string[]
+                failurePolicy?: 'open' | 'closed'
+                allowRequestOverrides?: boolean
               }
             }
             output: {}
@@ -5685,12 +3828,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 mode: 'off' | 'normal'
-                riskScoreThreshold?: number | undefined
-                blacklist?: string[] | undefined
-                whitelist?: string[] | undefined
-                blockedTlds?: string[] | undefined
-                failurePolicy?: 'open' | 'closed' | undefined
-                allowRequestOverrides?: boolean | undefined
+                riskScoreThreshold?: number
+                blacklist?: string[]
+                whitelist?: string[]
+                blockedTlds?: string[]
+                failurePolicy?: 'open' | 'closed'
+                allowRequestOverrides?: boolean
               }
             }
             output: {}

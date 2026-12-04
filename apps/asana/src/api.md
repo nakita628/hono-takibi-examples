@@ -60,7 +60,7 @@ Asana supports the Authorization Code Grant flow.
 |tasks:read|View access to tasks|
 |tasks:write|Create and modify access to tasks|
 |tasks:delete|Delete access to tasks|
-|task_custom_types:read|View access to task custom types|
+|task_custom_types:read|Deprecated; available only to apps already using this scope|
 |task_templates:read|View access to task templates|
 |team_memberships:read|View access to team memberships|
 |portfolios:read|View access to portfolios|
@@ -96,6 +96,7 @@ Asana supports the Authorization Code Grant flow.
 |webhooks:write|Create and modify access to webhooks|
 |webhooks:delete|Delete access to webhooks|
 |workspaces:read|View access to workspaces|
+|workspaces.typeahead:read|Search workspace resources using typeahead|
 
 <h1 id="asana-access-requests">Access requests</h1>
 
@@ -16245,7 +16246,7 @@ curl https://app.asana.com/api/1.0/goals/12345 \
   </tr>
   <tr>
     <td><code>time_period</code></td>
-    <td><code>time_periods:read</code></td>
+    <td>Not available with standard granular scopes</td>
   </tr>
 </table>
 
@@ -46237,7 +46238,13 @@ curl https://app.asana.com/api/1.0/stories/35678 \
       "text": "This is a comment.",
       "html_text": "<body>This is a comment.</body>",
       "is_pinned": false,
-      "sticker_name": "dancing_unicorn"
+      "sticker_name": "dancing_unicorn",
+      "reactions": [
+        {
+          "emoji": "🎉",
+          "reacted": true
+        }
+      ]
     }
   }'
 ```
@@ -46246,7 +46253,7 @@ curl https://app.asana.com/api/1.0/stories/35678 \
 
 <b>Required scope: </b><code>stories:write</code>
 
-Updates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of `text` and `html_text` can be specified.
+Updates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of `text` and `html_text` can be specified. Use `reactions` to add or remove the authenticated user's emoji reactions on the story.
 
 > Body parameter
 
@@ -46256,7 +46263,13 @@ Updates the story and returns the full record for the updated story. Only commen
     "text": "This is a comment.",
     "html_text": "<body>This is a comment.</body>",
     "is_pinned": false,
-    "sticker_name": "dancing_unicorn"
+    "sticker_name": "dancing_unicorn",
+    "reactions": [
+      {
+        "emoji": "🎉",
+        "reacted": true
+      }
+    ]
   }
 }
 ```
@@ -46269,7 +46282,7 @@ Updates the story and returns the full record for the updated story. Only commen
 |story_gid|path|string|true|Globally unique identifier for the story.|
 |opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
 |body|body|object|true|The comment story to update.|
-|» data|body|[StoryBase](#schemastorybase)|false|A story represents an activity associated with an object in the Asana system.|
+|» data|body|[StoryUpdateRequest](#schemastoryupdaterequest)|false|none|
 
 #### Enumerated Values
 
@@ -54797,11 +54810,11 @@ curl https://app.asana.com/api/1.0/tasks/321654 \
   </tr>
   <tr>
     <td><code>memberships</code></td>
-    <td><code>projects:read</code>, <code>project_sections:read</code></td>
+    <td><code>projects:read</code></td>
   </tr>
   <tr>
     <td><code>effective_memberships</code></td>
-    <td><code>projects:read</code>, <code>project_sections:read</code></td>
+    <td><code>projects:read</code></td>
   </tr>
   <tr>
     <td><code>custom_type</code></td>
@@ -61888,11 +61901,11 @@ curl https://app.asana.com/api/1.0/workspaces/12345/tasks/custom_id/EX-1 \
   </tr>
   <tr>
     <td><code>memberships</code></td>
-    <td><code>projects:read</code>, <code>project_sections:read</code></td>
+    <td><code>projects:read</code></td>
   </tr>
   <tr>
     <td><code>effective_memberships</code></td>
-    <td><code>projects:read</code>, <code>project_sections:read</code></td>
+    <td><code>projects:read</code></td>
   </tr>
   <tr>
     <td><code>custom_type</code></td>
@@ -83168,6 +83181,63 @@ A story represents an activity associated with an object in the Asana system.
 |sticker_name|determined_climbers|
 |sticker_name|phoenix_spreading_love|
 
+<h2 id="tocS_StoryUpdateRequest">StoryUpdateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemastoryupdaterequest"></a>
+<a id="schema_StoryUpdateRequest"></a>
+<a id="tocSstoryupdaterequest"></a>
+<a id="tocsstoryupdaterequest"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "story",
+  "created_at": "2012-02-22T02:06:58.147Z",
+  "resource_subtype": "comment_added",
+  "text": "This is a comment.",
+  "html_text": "<body>This is a comment.</body>",
+  "is_pinned": false,
+  "sticker_name": "dancing_unicorn",
+  "reactions": [
+    {
+      "emoji": "🎉",
+      "reacted": true
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|created_at|string(date-time)|false|read-only|The time at which this resource was created.|
+|resource_subtype|string|false|read-only|The subtype of this resource. Different subtypes retain many of the same fields and behavior, but may render differently in Asana or represent resources with different semantic meaning.|
+|text|string|false|none|The plain text of the comment to add. Cannot be used with html_text.|
+|html_text|string|false|none|[Opt In](/docs/inputoutput-options). HTML formatted text for a comment. This will not include the name of the creator. See [rich text](/docs/rich-text).|
+|is_pinned|boolean|false|none|*Conditional*. Whether the story should be pinned on the resource.|
+|sticker_name|string|false|none|The name of the sticker in this story. `null` if there is no sticker.|
+|reactions|[[ReactionRequest](#schemareactionrequest)]|false|none|Emoji reactions to add or remove on the story, attributed to the authenticated user. Reactions from other users are not affected. Returns `400` if an emoji is invalid, or adding an emoji would exceed the maximum number of unique emojis on the story.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|sticker_name|green_checkmark|
+|sticker_name|people_dancing|
+|sticker_name|dancing_unicorn|
+|sticker_name|heart|
+|sticker_name|party_popper|
+|sticker_name|people_waving_flags|
+|sticker_name|splashing_narwhal|
+|sticker_name|trophy|
+|sticker_name|yeti_riding_unicorn|
+|sticker_name|celebrating_people|
+|sticker_name|determined_climbers|
+|sticker_name|phoenix_spreading_love|
+
 <h2 id="tocS_StoryResponse">StoryResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemastoryresponse"></a>
@@ -84719,7 +84789,7 @@ A *tag* is a label that can be attached to any task in Asana. It exists in a sin
 |is_rendered_as_separator|boolean|false|read-only|[Opt In](/docs/inputoutput-options). In some contexts tasks can be rendered as a visual separator; for instance, subtasks can appear similar to [sections](/reference/sections) without being true `section` objects. If a `task` object is rendered this way in any context it will have the property `is_rendered_as_separator` set to `true`. This parameter only applies to regular tasks with `resource_subtype` of `default_task`. Tasks with `resource_subtype` of `milestone`, `approval`, or custom task types will not have this property and cannot be rendered as separators.|
 |liked|boolean|false|none|True if the task is liked by the authorized user, false if not.|
 |likes|[[Like](#schemalike)]|false|read-only|Array of likes for users who have liked this task.|
-|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
+|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
 |modified_at|string(date-time)|false|read-only|The time at which this task was last modified.<br><br>The following conditions will change `modified_at`:<br><br>- story is created on a task<br>- story is trashed on a task<br>- attachment is trashed on a task<br>- task is assigned or unassigned<br>- custom field value is changed<br>- the task itself is trashed<br>- Or if any of the following fields are updated:<br>  - completed<br>  - name<br>  - due_date<br>  - description<br>  - attachments<br>  - items<br>  - schedule_status<br><br>The following conditions will _not_ change `modified_at`:<br><br>- moving to a new container (project, portfolio, etc)<br>- comments being added to the task (but the stories they generate<br>  _will_ affect `modified_at`)|
 |name|string|false|none|Name of the task. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.|
 |notes|string|false|none|Free-form textual information associated with the task (i.e. its description).|
@@ -85444,7 +85514,7 @@ A response object returned from the task count endpoint.
 |is_rendered_as_separator|boolean|false|read-only|[Opt In](/docs/inputoutput-options). In some contexts tasks can be rendered as a visual separator; for instance, subtasks can appear similar to [sections](/reference/sections) without being true `section` objects. If a `task` object is rendered this way in any context it will have the property `is_rendered_as_separator` set to `true`. This parameter only applies to regular tasks with `resource_subtype` of `default_task`. Tasks with `resource_subtype` of `milestone`, `approval`, or custom task types will not have this property and cannot be rendered as separators.|
 |liked|boolean|false|none|True if the task is liked by the authorized user, false if not.|
 |likes|[[Like](#schemalike)]|false|read-only|Array of likes for users who have liked this task.|
-|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
+|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
 |modified_at|string(date-time)|false|read-only|The time at which this task was last modified.<br><br>The following conditions will change `modified_at`:<br><br>- story is created on a task<br>- story is trashed on a task<br>- attachment is trashed on a task<br>- task is assigned or unassigned<br>- custom field value is changed<br>- the task itself is trashed<br>- Or if any of the following fields are updated:<br>  - completed<br>  - name<br>  - due_date<br>  - description<br>  - attachments<br>  - items<br>  - schedule_status<br><br>The following conditions will _not_ change `modified_at`:<br><br>- moving to a new container (project, portfolio, etc)<br>- comments being added to the task (but the stories they generate<br>  _will_ affect `modified_at`)|
 |name|string|false|none|Name of the task. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.|
 |notes|string|false|none|Free-form textual information associated with the task (i.e. its description).|
@@ -85632,7 +85702,7 @@ A response object returned from the task count endpoint.
 |is_rendered_as_separator|boolean|false|read-only|[Opt In](/docs/inputoutput-options). In some contexts tasks can be rendered as a visual separator; for instance, subtasks can appear similar to [sections](/reference/sections) without being true `section` objects. If a `task` object is rendered this way in any context it will have the property `is_rendered_as_separator` set to `true`. This parameter only applies to regular tasks with `resource_subtype` of `default_task`. Tasks with `resource_subtype` of `milestone`, `approval`, or custom task types will not have this property and cannot be rendered as separators.|
 |liked|boolean|false|none|True if the task is liked by the authorized user, false if not.|
 |likes|[[Like](#schemalike)]|false|read-only|Array of likes for users who have liked this task.|
-|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
+|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
 |modified_at|string(date-time)|false|read-only|The time at which this task was last modified.<br><br>The following conditions will change `modified_at`:<br><br>- story is created on a task<br>- story is trashed on a task<br>- attachment is trashed on a task<br>- task is assigned or unassigned<br>- custom field value is changed<br>- the task itself is trashed<br>- Or if any of the following fields are updated:<br>  - completed<br>  - name<br>  - due_date<br>  - description<br>  - attachments<br>  - items<br>  - schedule_status<br><br>The following conditions will _not_ change `modified_at`:<br><br>- moving to a new container (project, portfolio, etc)<br>- comments being added to the task (but the stories they generate<br>  _will_ affect `modified_at`)|
 |name|string|false|none|Name of the task. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.|
 |notes|string|false|none|Free-form textual information associated with the task (i.e. its description).|
@@ -85814,7 +85884,7 @@ A response object returned from the task count endpoint.
 |is_rendered_as_separator|boolean|false|read-only|[Opt In](/docs/inputoutput-options). In some contexts tasks can be rendered as a visual separator; for instance, subtasks can appear similar to [sections](/reference/sections) without being true `section` objects. If a `task` object is rendered this way in any context it will have the property `is_rendered_as_separator` set to `true`. This parameter only applies to regular tasks with `resource_subtype` of `default_task`. Tasks with `resource_subtype` of `milestone`, `approval`, or custom task types will not have this property and cannot be rendered as separators.|
 |liked|boolean|false|none|True if the task is liked by the authorized user, false if not.|
 |likes|[[Like](#schemalike)]|false|read-only|Array of likes for users who have liked this task.|
-|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
+|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
 |modified_at|string(date-time)|false|read-only|The time at which this task was last modified.<br><br>The following conditions will change `modified_at`:<br><br>- story is created on a task<br>- story is trashed on a task<br>- attachment is trashed on a task<br>- task is assigned or unassigned<br>- custom field value is changed<br>- the task itself is trashed<br>- Or if any of the following fields are updated:<br>  - completed<br>  - name<br>  - due_date<br>  - description<br>  - attachments<br>  - items<br>  - schedule_status<br><br>The following conditions will _not_ change `modified_at`:<br><br>- moving to a new container (project, portfolio, etc)<br>- comments being added to the task (but the stories they generate<br>  _will_ affect `modified_at`)|
 |name|string|false|none|Name of the task. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.|
 |notes|string|false|none|Free-form textual information associated with the task (i.e. its description).|
@@ -86134,7 +86204,7 @@ A response object returned from the task count endpoint.
 |is_rendered_as_separator|boolean|false|read-only|[Opt In](/docs/inputoutput-options). In some contexts tasks can be rendered as a visual separator; for instance, subtasks can appear similar to [sections](/reference/sections) without being true `section` objects. If a `task` object is rendered this way in any context it will have the property `is_rendered_as_separator` set to `true`. This parameter only applies to regular tasks with `resource_subtype` of `default_task`. Tasks with `resource_subtype` of `milestone`, `approval`, or custom task types will not have this property and cannot be rendered as separators.|
 |liked|boolean|false|none|True if the task is liked by the authorized user, false if not.|
 |likes|[[Like](#schemalike)]|false|read-only|Array of likes for users who have liked this task.|
-|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
+|memberships|[[TaskMembership](#schemataskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p><br><br>*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.|
 |modified_at|string(date-time)|false|read-only|The time at which this task was last modified.<br><br>The following conditions will change `modified_at`:<br><br>- story is created on a task<br>- story is trashed on a task<br>- attachment is trashed on a task<br>- task is assigned or unassigned<br>- custom field value is changed<br>- the task itself is trashed<br>- Or if any of the following fields are updated:<br>  - completed<br>  - name<br>  - due_date<br>  - description<br>  - attachments<br>  - items<br>  - schedule_status<br><br>The following conditions will _not_ change `modified_at`:<br><br>- moving to a new container (project, portfolio, etc)<br>- comments being added to the task (but the stories they generate<br>  _will_ affect `modified_at`)|
 |name|string|false|none|Name of the task. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.|
 |notes|string|false|none|Free-form textual information associated with the task (i.e. its description).|
@@ -86152,7 +86222,7 @@ A response object returned from the task count endpoint.
 |followers|[[UserCompact](#schemausercompact)]|false|read-only|Array of users following this task.|
 |parent|object|false|none|none|
 |projects|[[ProjectCompact](#schemaprojectcompact)]|false|read-only|*Create-only.* Array of projects this task is directly associated with. At task creation time, this array can be used to add the task to many projects at once. After task creation, these associations can be modified using the addProject and removeProject endpoints.|
-|effective_memberships|[[EffectiveTaskMembership](#schemaeffectivetaskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p><br><br>Opt-in, read-only. The union of direct and inherited memberships for this task. If the task is both directly associated with and inherits the same project, the direct membership takes precedence.|
+|effective_memberships|[[EffectiveTaskMembership](#schemaeffectivetaskmembership)]|false|read-only|<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p><br><br>Opt-in, read-only. The union of direct and inherited memberships for this task. If the task is both directly associated with and inherits the same project, the direct membership takes precedence.|
 |tags|[[TagCompact](#schematagcompact)]|false|read-only|Array of tags associated with this task. In order to change tags on an existing task use `addTag` and `removeTag`.|
 |workspace|object|false|none|none|
 |permalink_url|string|false|read-only|A url that points directly to the object within Asana.|
@@ -86753,7 +86823,7 @@ A generic Asana Resource, containing a globally unique identifier.
 }
 ```
 
-<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>time_periods:read</code></p>
+<p><strong style={{ color: "#4573D2" }}>Full object is not available with standard granular scopes</strong></p>
 
 A generic Asana Resource, containing a globally unique identifier.
 
@@ -88825,6 +88895,29 @@ An emoji reaction on an object.
 |gid|string|false|none|The ID of the reaction object.|
 |emoji|string|false|none|The emoji string used in the reaction.|
 |user|[UserCompact](#schemausercompact)|false|none|A *user* object represents an account in Asana that can be given access to various workspaces, projects, and tasks.|
+
+<h2 id="tocS_ReactionRequest">ReactionRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemareactionrequest"></a>
+<a id="schema_ReactionRequest"></a>
+<a id="tocSreactionrequest"></a>
+<a id="tocsreactionrequest"></a>
+
+```json
+{
+  "emoji": "🎉",
+  "reacted": true
+}
+```
+
+An emoji reaction to add or remove for the authenticated user.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|emoji|string|true|none|The emoji to react with, including any skin tone modifier. Must be a valid emoji from the currently supported emoji version.|
+|reacted|boolean|true|none|`true` adds the reaction; `false` removes it. Only the authenticated user's own reaction is removed.|
 
 <h2 id="tocS_ReactionSummaryItemCompact">ReactionSummaryItemCompact</h2>
 <!-- backwards compatibility -->

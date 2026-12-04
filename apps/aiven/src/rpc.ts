@@ -609,11 +609,8 @@ export async function getBillingGroup(options?: ClientRequestOptions) {
   return await parseResponse(client['billing-group'].$get(undefined, options))
 }
 
-export async function postBillingGroup(
-  args: InferRequestType<(typeof client)['billing-group']['$post']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client['billing-group'].$post(args, options))
+export async function postBillingGroup(options?: ClientRequestOptions) {
+  return await parseResponse(client['billing-group'].$post(undefined, options))
 }
 
 export async function getBillingGroupBillingGroupIdCredits(

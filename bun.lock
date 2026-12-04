@@ -486,6 +486,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/apicurio-registry": {
+      "name": "@apps/apicurio-registry",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/apideck": {
       "name": "@apps/apideck",
       "dependencies": {
@@ -2593,7 +2623,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -3525,6 +3555,36 @@
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
+    "apps/hts-refget": {
+      "name": "@apps/hts-refget",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -5897,6 +5957,36 @@
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
+    "apps/ogcapi-edr": {
+      "name": "@apps/ogcapi-edr",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -9209,6 +9299,8 @@
 
     "@apps/apache-polaris-management": ["@apps/apache-polaris-management@workspace:apps/apache-polaris-management"],
 
+    "@apps/apicurio-registry": ["@apps/apicurio-registry@workspace:apps/apicurio-registry"],
+
     "@apps/apideck": ["@apps/apideck@workspace:apps/apideck"],
 
     "@apps/apify": ["@apps/apify@workspace:apps/apify"],
@@ -9413,6 +9505,8 @@
 
     "@apps/hookdeck": ["@apps/hookdeck@workspace:apps/hookdeck"],
 
+    "@apps/hts-refget": ["@apps/hts-refget@workspace:apps/hts-refget"],
+
     "@apps/hubspot": ["@apps/hubspot@workspace:apps/hubspot"],
 
     "@apps/huggingface": ["@apps/huggingface@workspace:apps/huggingface"],
@@ -9570,6 +9664,8 @@
     "@apps/obsidian-local-rest-api": ["@apps/obsidian-local-rest-api@workspace:apps/obsidian-local-rest-api"],
 
     "@apps/octobox": ["@apps/octobox@workspace:apps/octobox"],
+
+    "@apps/ogcapi-edr": ["@apps/ogcapi-edr@workspace:apps/ogcapi-edr"],
 
     "@apps/okta": ["@apps/okta@workspace:apps/okta"],
 

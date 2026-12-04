@@ -279,11 +279,13 @@ type ServiceListResponseType = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -5265,71 +5267,6 @@ const OrganizationAuthDomainListResponseSchema = z
   .openapi({ description: 'OrganizationAuthDomainListResponse', required: ['domains'] })
   .openapi('OrganizationAuthDomainListResponse')
 
-const BillingGroupCreateRequestBodySchema = z
-  .object({
-    account_id: z.string().max(36).exactOptional().openapi({ description: 'Account ID' }),
-    address_lines: z
-      .array(z.string())
-      .max(3)
-      .exactOptional()
-      .openapi({ description: 'Address lines' }),
-    billing_address_id: z.string().max(36).exactOptional().openapi({ description: 'Address ID' }),
-    billing_contact_emails: z
-      .array(
-        z
-          .object({ email: z.string().max(254).openapi({ description: 'User email address' }) })
-          .openapi({ required: ['email'] }),
-      )
-      .max(10)
-      .exactOptional()
-      .openapi({ description: 'List of billing groups contact email addresses' }),
-    billing_currency: z
-      .enum(['AUD', 'CAD', 'CHF', 'DKK', 'EUR', 'GBP', 'JPY', 'NOK', 'NZD', 'SEK', 'SGD', 'USD'])
-      .exactOptional()
-      .openapi({ description: 'Billing currency' }),
-    billing_emails: z
-      .array(
-        z
-          .object({ email: z.string().max(254).openapi({ description: 'User email address' }) })
-          .openapi({ required: ['email'] }),
-      )
-      .max(10)
-      .exactOptional()
-      .openapi({ description: 'List of project billing email addresses' }),
-    billing_extra_text: z
-      .string()
-      .max(1000)
-      .exactOptional()
-      .openapi({
-        description:
-          'Extra text to be included in all project invoices, e.g. purchase order or cost center number',
-      }),
-    billing_group_name: z.string().max(128).openapi({ description: 'Billing group name' }),
-    card_id: z.string().max(64).exactOptional().openapi({ description: 'Credit card ID' }),
-    city: z.string().max(50).exactOptional().openapi({ description: 'Address city' }),
-    company: z.string().max(83).exactOptional().openapi({ description: 'Name of a company' }),
-    copy_from_billing_group: z
-      .string()
-      .length(36)
-      .exactOptional()
-      .openapi({ description: 'Billing group ID' }),
-    country_code: z
-      .string()
-      .max(2)
-      .exactOptional()
-      .openapi({ description: 'Two letter country code for billing country' }),
-    shipping_address_id: z.string().max(36).exactOptional().openapi({ description: 'Address ID' }),
-    state: z.string().max(30).exactOptional().openapi({ description: 'Address state or province' }),
-    vat_id: z
-      .string()
-      .max(64)
-      .exactOptional()
-      .openapi({ description: 'EU VAT Identification Number' }),
-    zip_code: z.string().max(36).exactOptional().openapi({ description: 'Address zip code' }),
-  })
-  .openapi({ description: 'BillingGroupCreateRequestBody', required: ['billing_group_name'] })
-  .openapi('BillingGroupCreateRequestBody')
-
 const BillingGroupCreateResponseSchema = z
   .object({
     billing_group: z
@@ -5711,6 +5648,7 @@ const BillingGroupFeeBreakdownAggregateResponseSchema = z
                 'btar_byoc_fee',
                 'ccr_replication_transfer',
                 'ccr_byoc_fee',
+                'network_transfer',
               ])
               .openapi({
                 description:
@@ -5741,11 +5679,11 @@ const BillingGroupFeeBreakdownAggregateResponseSchema = z
                 title: 'Unit price in USD',
               }),
             units: z
-              .int()
+              .number()
               .min(0)
               .openapi({
                 description:
-                  'Number of units charged for, summed over all charges aggregated into this entry.',
+                  'Number of units charged for, summed over all charges aggregated into this entry. Whole numbers for most charges, fractional for usage billed per GiB such as network transfer.',
                 title: 'Amount of charged units',
               }),
           })
@@ -5819,6 +5757,7 @@ const BillingGroupFeeBreakdownAggregateResponseSchema = z
                         'btar_byoc_fee',
                         'ccr_replication_transfer',
                         'ccr_byoc_fee',
+                        'network_transfer',
                       ])
                       .openapi({
                         description:
@@ -5873,11 +5812,11 @@ const BillingGroupFeeBreakdownAggregateResponseSchema = z
                         title: 'Unit price in USD',
                       }),
                     units: z
-                      .int()
+                      .number()
                       .min(0)
                       .openapi({
                         description:
-                          'Number of units charged for, summed over all charges aggregated into this entry.',
+                          'Number of units charged for, summed over all charges aggregated into this entry. Whole numbers for most charges, fractional for usage billed per GiB such as network transfer.',
                         title: 'Amount of charged units',
                       }),
                   })
@@ -6645,70 +6584,6 @@ const BillingGroupProjectsAssignResponseSchema = z
   })
   .openapi({ description: 'BillingGroupProjectsAssignResponse', required: [] })
   .openapi('BillingGroupProjectsAssignResponse')
-
-const BillingGroupUpdateRequestBodySchema = z
-  .object({
-    account_id: z.string().max(36).exactOptional().openapi({ description: 'Account ID' }),
-    address_lines: z
-      .array(z.string())
-      .max(3)
-      .exactOptional()
-      .openapi({ description: 'Address lines' }),
-    billing_address_id: z.string().max(36).exactOptional().openapi({ description: 'Address ID' }),
-    billing_contact_emails: z
-      .array(
-        z
-          .object({ email: z.string().max(254).openapi({ description: 'User email address' }) })
-          .openapi({ required: ['email'] }),
-      )
-      .max(10)
-      .exactOptional()
-      .openapi({ description: 'List of billing groups contact email addresses' }),
-    billing_currency: z
-      .enum(['AUD', 'CAD', 'CHF', 'DKK', 'EUR', 'GBP', 'JPY', 'NOK', 'NZD', 'SEK', 'SGD', 'USD'])
-      .exactOptional()
-      .openapi({ description: 'Billing currency' }),
-    billing_emails: z
-      .array(
-        z
-          .object({ email: z.string().max(254).openapi({ description: 'User email address' }) })
-          .openapi({ required: ['email'] }),
-      )
-      .max(10)
-      .exactOptional()
-      .openapi({ description: 'List of project billing email addresses' }),
-    billing_extra_text: z
-      .string()
-      .max(1000)
-      .exactOptional()
-      .openapi({
-        description:
-          'Extra text to be included in all project invoices, e.g. purchase order or cost center number',
-      }),
-    billing_group_name: z
-      .string()
-      .max(128)
-      .exactOptional()
-      .openapi({ description: 'Billing group name' }),
-    card_id: z.string().max(64).exactOptional().openapi({ description: 'Credit card ID' }),
-    city: z.string().max(50).exactOptional().openapi({ description: 'Address city' }),
-    company: z.string().max(83).exactOptional().openapi({ description: 'Name of a company' }),
-    country_code: z
-      .string()
-      .max(2)
-      .exactOptional()
-      .openapi({ description: 'Two letter country code for billing country' }),
-    shipping_address_id: z.string().max(36).exactOptional().openapi({ description: 'Address ID' }),
-    state: z.string().max(30).exactOptional().openapi({ description: 'Address state or province' }),
-    vat_id: z
-      .string()
-      .max(64)
-      .exactOptional()
-      .openapi({ description: 'EU VAT Identification Number' }),
-    zip_code: z.string().max(36).exactOptional().openapi({ description: 'Address zip code' }),
-  })
-  .openapi({ description: 'BillingGroupUpdateRequestBody', required: [] })
-  .openapi('BillingGroupUpdateRequestBody')
 
 const BillingGroupUpdateResponseSchema = z
   .object({
@@ -41212,6 +41087,14 @@ const ServiceCreateResponseSchema = z
                       .string()
                       .exactOptional()
                       .openapi({ description: 'Link to the help article' }),
+                    expiring_cert_not_valid_after_time: z
+                      .string()
+                      .max(36)
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          "Validity end time (ISO8601) of the earliest expiring certificate of the service's users",
+                      }),
                     service_end_of_life_time: z
                       .string()
                       .max(36)
@@ -41233,10 +41116,18 @@ const ServiceCreateResponseSchema = z
                         description:
                           'The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action',
                       }),
+                    usernames: z
+                      .array(z.string())
+                      .exactOptional()
+                      .openapi({ description: 'Service users with an expiring certificate' }),
                   })
                   .openapi({ description: 'Notification metadata', required: [] }),
                 type: z
-                  .enum(['service_end_of_life', 'service_powered_off_removal'])
+                  .enum([
+                    'service_end_of_life',
+                    'service_powered_off_removal',
+                    'service_user_cert_expiring',
+                  ])
                   .openapi({ description: 'Notification type' }),
               })
               .openapi({ required: ['level', 'message', 'metadata', 'type'] }),
@@ -42447,6 +42338,14 @@ const ServiceGetResponseSchema = z
                       .string()
                       .exactOptional()
                       .openapi({ description: 'Link to the help article' }),
+                    expiring_cert_not_valid_after_time: z
+                      .string()
+                      .max(36)
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          "Validity end time (ISO8601) of the earliest expiring certificate of the service's users",
+                      }),
                     service_end_of_life_time: z
                       .string()
                       .max(36)
@@ -42468,10 +42367,18 @@ const ServiceGetResponseSchema = z
                         description:
                           'The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action',
                       }),
+                    usernames: z
+                      .array(z.string())
+                      .exactOptional()
+                      .openapi({ description: 'Service users with an expiring certificate' }),
                   })
                   .openapi({ description: 'Notification metadata', required: [] }),
                 type: z
-                  .enum(['service_end_of_life', 'service_powered_off_removal'])
+                  .enum([
+                    'service_end_of_life',
+                    'service_powered_off_removal',
+                    'service_user_cert_expiring',
+                  ])
                   .openapi({ description: 'Notification type' }),
               })
               .openapi({ required: ['level', 'message', 'metadata', 'type'] }),
@@ -43587,6 +43494,14 @@ const ServiceListResponseSchema: z.ZodType<ServiceListResponseType> = z
                           .string()
                           .exactOptional()
                           .openapi({ description: 'Link to the help article' }),
+                        expiring_cert_not_valid_after_time: z
+                          .string()
+                          .max(36)
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              "Validity end time (ISO8601) of the earliest expiring certificate of the service's users",
+                          }),
                         service_end_of_life_time: z
                           .string()
                           .max(36)
@@ -43608,10 +43523,18 @@ const ServiceListResponseSchema: z.ZodType<ServiceListResponseType> = z
                             description:
                               'The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action',
                           }),
+                        usernames: z
+                          .array(z.string())
+                          .exactOptional()
+                          .openapi({ description: 'Service users with an expiring certificate' }),
                       })
                       .openapi({ description: 'Notification metadata', required: [] }),
                     type: z
-                      .enum(['service_end_of_life', 'service_powered_off_removal'])
+                      .enum([
+                        'service_end_of_life',
+                        'service_powered_off_removal',
+                        'service_user_cert_expiring',
+                      ])
                       .openapi({ description: 'Notification type' }),
                   })
                   .openapi({ required: ['level', 'message', 'metadata', 'type'] }),
@@ -45794,6 +45717,14 @@ const ServiceServiceTypeUpdateResponseSchema = z
                       .string()
                       .exactOptional()
                       .openapi({ description: 'Link to the help article' }),
+                    expiring_cert_not_valid_after_time: z
+                      .string()
+                      .max(36)
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          "Validity end time (ISO8601) of the earliest expiring certificate of the service's users",
+                      }),
                     service_end_of_life_time: z
                       .string()
                       .max(36)
@@ -45815,10 +45746,18 @@ const ServiceServiceTypeUpdateResponseSchema = z
                         description:
                           'The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action',
                       }),
+                    usernames: z
+                      .array(z.string())
+                      .exactOptional()
+                      .openapi({ description: 'Service users with an expiring certificate' }),
                   })
                   .openapi({ description: 'Notification metadata', required: [] }),
                 type: z
-                  .enum(['service_end_of_life', 'service_powered_off_removal'])
+                  .enum([
+                    'service_end_of_life',
+                    'service_powered_off_removal',
+                    'service_user_cert_expiring',
+                  ])
                   .openapi({ description: 'Notification type' }),
               })
               .openapi({ required: ['level', 'message', 'metadata', 'type'] }),
@@ -46075,18 +46014,6 @@ const ServiceServiceTypeUpdateResponseSchema = z
 
 const ServiceTaskCreateRequestBodySchema = z
   .object({
-    create_searchable_snapshot: z
-      .object({
-        indices: z
-          .string()
-          .max(1000)
-          .openapi({
-            description:
-              'The indices to move to a searchable snapshot. Use , to create a list of indexes, * to specify an index pattern, and - to exclude certain indexes.',
-          }),
-      })
-      .exactOptional()
-      .openapi({ description: 'Move indices to a searchable snaphshot', required: ['indices'] }),
     create_user_backup: z
       .object({
         backup_name: z.string().max(256).openapi({ description: 'The output file name.' }),
@@ -46166,13 +46093,7 @@ const ServiceTaskCreateRequestBodySchema = z
         title: 'Target version used with upgrade_check',
       }),
     task_type: z
-      .enum([
-        'upgrade_check',
-        'migration_check',
-        'dataset_import',
-        'create_user_backup',
-        'create_searchable_snapshot',
-      ])
+      .enum(['upgrade_check', 'migration_check', 'dataset_import', 'create_user_backup'])
       .openapi({ description: 'Service task type' }),
     upgrade_check: z
       .object({
@@ -47109,6 +47030,14 @@ const ServiceUpdateResponseSchema = z
                       .string()
                       .exactOptional()
                       .openapi({ description: 'Link to the help article' }),
+                    expiring_cert_not_valid_after_time: z
+                      .string()
+                      .max(36)
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          "Validity end time (ISO8601) of the earliest expiring certificate of the service's users",
+                      }),
                     service_end_of_life_time: z
                       .string()
                       .max(36)
@@ -47130,10 +47059,18 @@ const ServiceUpdateResponseSchema = z
                         description:
                           'The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action',
                       }),
+                    usernames: z
+                      .array(z.string())
+                      .exactOptional()
+                      .openapi({ description: 'Service users with an expiring certificate' }),
                   })
                   .openapi({ description: 'Notification metadata', required: [] }),
                 type: z
-                  .enum(['service_end_of_life', 'service_powered_off_removal'])
+                  .enum([
+                    'service_end_of_life',
+                    'service_powered_off_removal',
+                    'service_user_cert_expiring',
+                  ])
                   .openapi({ description: 'Notification type' }),
               })
               .openapi({ required: ['level', 'message', 'metadata', 'type'] }),
@@ -48448,6 +48385,14 @@ const ServiceUserCredentialsModifyResponseSchema = z
                       .string()
                       .exactOptional()
                       .openapi({ description: 'Link to the help article' }),
+                    expiring_cert_not_valid_after_time: z
+                      .string()
+                      .max(36)
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          "Validity end time (ISO8601) of the earliest expiring certificate of the service's users",
+                      }),
                     service_end_of_life_time: z
                       .string()
                       .max(36)
@@ -48469,10 +48414,18 @@ const ServiceUserCredentialsModifyResponseSchema = z
                         description:
                           'The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action',
                       }),
+                    usernames: z
+                      .array(z.string())
+                      .exactOptional()
+                      .openapi({ description: 'Service users with an expiring certificate' }),
                   })
                   .openapi({ description: 'Notification metadata', required: [] }),
                 type: z
-                  .enum(['service_end_of_life', 'service_powered_off_removal'])
+                  .enum([
+                    'service_end_of_life',
+                    'service_powered_off_removal',
+                    'service_user_cert_expiring',
+                  ])
                   .openapi({ description: 'Notification type' }),
               })
               .openapi({ required: ['level', 'message', 'metadata', 'type'] }),
@@ -49456,6 +49409,14 @@ const ServiceUserCredentialsResetResponseSchema = z
                       .string()
                       .exactOptional()
                       .openapi({ description: 'Link to the help article' }),
+                    expiring_cert_not_valid_after_time: z
+                      .string()
+                      .max(36)
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          "Validity end time (ISO8601) of the earliest expiring certificate of the service's users",
+                      }),
                     service_end_of_life_time: z
                       .string()
                       .max(36)
@@ -49477,10 +49438,18 @@ const ServiceUserCredentialsResetResponseSchema = z
                         description:
                           'The version to which the service will be updated at the end of life on the Aiven platform if the user does not take any action',
                       }),
+                    usernames: z
+                      .array(z.string())
+                      .exactOptional()
+                      .openapi({ description: 'Service users with an expiring certificate' }),
                   })
                   .openapi({ description: 'Notification metadata', required: [] }),
                 type: z
-                  .enum(['service_end_of_life', 'service_powered_off_removal'])
+                  .enum([
+                    'service_end_of_life',
+                    'service_powered_off_removal',
+                    'service_user_cert_expiring',
+                  ])
                   .openapi({ description: 'Notification type' }),
               })
               .openapi({ required: ['level', 'message', 'metadata', 'type'] }),
@@ -55053,6 +55022,21 @@ const ServicelistIncludeSecretsParamsSchema = z
     },
   })
 
+const ServicelistViewParamsSchema = z
+  .enum(['full', 'basic'])
+  .default('full')
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'view',
+      description:
+        "How much of each service to return. full (default) returns every field. basic returns what a list of services shows, without secrets. It leaves out acl, backups, cloud_references, components, connection_info, connection_pools, databases, kafka_acl, schema_registry_acl, service_type_description, service_uri_params, tech_emails, topics, users and the user config fields that hold secrets. Integrations have no user config or status. service_uri has its password redacted. Both views warn about Kafka users with expiring certificates in service_notifications. basic can't be combined with include_secrets=true.",
+      schema: { type: 'string', default: 'full', enum: ['full', 'basic'] },
+      required: false,
+    },
+  })
+
 const PrivatelinkConnectionIdParamsSchema = z
   .string()
   .openapi({
@@ -57784,6 +57768,42 @@ export const getAccountAccountIdBillingGroupRoute = createRoute({
       description: 'Response',
       content: { 'application/json': { schema: AccountBillingGroupListResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['accounts:read', 'billing:read'] }],
@@ -59285,6 +59305,42 @@ export const getBillingGroupRoute = createRoute({
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupListResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['billing:read'] }],
@@ -59298,38 +59354,46 @@ export const postBillingGroupRoute = createRoute({
   description:
     '<p>The API endpoint /v1/billing-group is deprecated. Use https://api.aiven.io/v1/organization/{organization_id}/billing-groups instead. It will be removed on 2026-09-22.</p>',
   operationId: 'BillingGroupCreate',
-  request: {
-    body: {
-      content: {
-        'application/json': {
-          schema: BillingGroupCreateRequestBodySchema,
-          example: {
-            account_id: 'a22ba494e096',
-            address_lines: ['Main Street 1'],
-            billing_address_id: 'addr4b1ff1asdfasdf',
-            billing_contact_emails: [{ email: 'jane@example.com' }],
-            billing_currency: 'USD',
-            billing_emails: [{ email: 'jane@example.com' }],
-            billing_extra_text: 'Purchase order: PO100018',
-            billing_group_name: 'my billing group',
-            card_id: '9330c086-8781-11e5-89ff-5404a64abfef',
-            city: 'Helsinki',
-            company: 'My Company',
-            copy_from_billing_group: 'ffb3f0cd-5532-4eb9-8867-f2cac5823492',
-            country_code: 'FI',
-            shipping_address_id: 'addr4b1ff1asdfasdf',
-            state: '',
-            vat_id: 'FI27957435',
-            zip_code: '01234',
-          },
-        },
-      },
-    },
-  },
   responses: {
     200: {
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupCreateResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -59392,6 +59456,42 @@ export const getBillingGroupBillingGroupIdRoute = createRoute({
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupGetResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['billing:read'] }],
@@ -59405,38 +59505,47 @@ export const putBillingGroupBillingGroupIdRoute = createRoute({
   description:
     '<p>The API endpoint /v1/billing-group/{billing_group_id} is deprecated. Use https://api.aiven.io/v1/organization/{organization_id}/billing-group/{billing_group_id} instead. It will be removed on 2026-09-22.</p>',
   operationId: 'BillingGroupUpdate',
-  request: {
-    params: z.object({ billing_group_id: BillingGroupIdParamsSchema }),
-    body: {
-      content: {
-        'application/json': {
-          schema: BillingGroupUpdateRequestBodySchema,
-          example: {
-            account_id: 'a22ba494e096',
-            address_lines: ['Main Street 1'],
-            billing_address_id: 'addr4b1ff1asdfasdf',
-            billing_contact_emails: [{ email: 'jane@example.com' }],
-            billing_currency: 'USD',
-            billing_emails: [{ email: 'jane@example.com' }],
-            billing_extra_text: 'Purchase order: PO100018',
-            billing_group_name: 'my billing group',
-            card_id: '9330c086-8781-11e5-89ff-5404a64abfef',
-            city: 'Helsinki',
-            company: 'My Company',
-            country_code: 'FI',
-            shipping_address_id: 'addr4b1ff1asdfasdf',
-            state: '',
-            vat_id: 'FI27957435',
-            zip_code: '01234',
-          },
-        },
-      },
-    },
-  },
+  request: { params: z.object({ billing_group_id: BillingGroupIdParamsSchema }) },
   responses: {
     200: {
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupUpdateResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -59456,6 +59565,42 @@ export const deleteBillingGroupBillingGroupIdRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupDeleteResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -60033,6 +60178,42 @@ export const postBillingGroupBillingGroupIdProjectAssignProjectRoute = createRou
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupProjectAssignResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['billing:write'] }],
@@ -60051,6 +60232,42 @@ export const getBillingGroupBillingGroupIdProjectsRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupProjectListResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -60071,6 +60288,42 @@ export const postBillingGroupBillingGroupIdProjectsAssignRoute = createRoute({
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupProjectsAssignResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['billing:write'] }],
@@ -60089,6 +60342,42 @@ export const getInvoicesInvoiceNumberRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: InvoiceGetResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -69861,6 +70150,42 @@ export const postProjectProjectCreditsRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: ProjectCreditsClaimResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -79900,7 +80225,10 @@ export const getProjectProjectServiceRoute = createRoute({
   operationId: 'ServiceList',
   request: {
     params: z.object({ project: ProjectParamsSchema }),
-    query: z.object({ include_secrets: ServicelistIncludeSecretsParamsSchema }),
+    query: z.object({
+      include_secrets: ServicelistIncludeSecretsParamsSchema,
+      view: ServicelistViewParamsSchema,
+    }),
   },
   responses: {
     200: {
@@ -81126,7 +81454,6 @@ export const postProjectProjectServiceServiceNameTaskRoute = createRoute({
         'application/json': {
           schema: ServiceTaskCreateRequestBodySchema,
           example: {
-            create_searchable_snapshot: { indices: 'my-index' },
             create_user_backup: { backup_name: 'influxdb-backup' },
             dataset_import: { dataset_name: 'pagila' },
             migration_check: {

@@ -22464,6 +22464,575 @@ export function useDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliases
   }
 }
 
+export function getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies',
+    args,
+  ] as const
+}
+
+export function useGetAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies',
+    'POST',
+  ] as const
+}
+
+export function usePostAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id',
+    args,
+  ] as const
+}
+
+export function useGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[
+            ':id'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id',
+    'PATCH',
+  ] as const
+}
+
+export function usePatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[
+            ':id'
+          ].$patch(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id/usage',
+    args,
+  ] as const
+}
+
+export function useGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsage<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[
+            ':id'
+          ].usage.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsage<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[
+            ':id'
+          ].usage.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsKey(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['provider_configs']['$get']
@@ -204463,426 +205032,6 @@ export function useImmutableGetAccountsAccountIdTunnels<TError = unknown>(
   }
 }
 
-export function getGetAccountsAccountIdTunnelsTunnelIdHostnamesKey(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-) {
-  return ['accounts', '/accounts/:account_id/tunnels/:tunnel_id/hostnames', args] as const
-}
-
-export function useGetAccountsAccountIdTunnelsTunnelIdHostnames<TError = unknown>(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetAccountsAccountIdTunnelsTunnelIdHostnamesKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWR<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(
-          client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames.$get(args, clientOptions),
-        ),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function useImmutableGetAccountsAccountIdTunnelsTunnelIdHostnames<TError = unknown>(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetAccountsAccountIdTunnelsTunnelIdHostnamesKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWRImmutable<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(
-          client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames.$get(args, clientOptions),
-        ),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function getPostAccountsAccountIdTunnelsTunnelIdHostnamesKey() {
-  return ['accounts', '/accounts/:account_id/tunnels/:tunnel_id/hostnames', 'POST'] as const
-}
-
-export function usePostAccountsAccountIdTunnelsTunnelIdHostnames<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    Key,
-    InferRequestType<
-      (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-    >
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPostAccountsAccountIdTunnelsTunnelIdHostnamesKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-          >
-        },
-      ) =>
-        parseResponse(
-          client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames.$post(arg, clientOptions),
-        ),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getGetAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdKey(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-) {
-  return [
-    'accounts',
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames/:hostname_id',
-    args,
-  ] as const
-}
-
-export function useGetAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<TError = unknown>(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWR<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(
-          client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$get(
-            args,
-            clientOptions,
-          ),
-        ),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function useImmutableGetAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<
-  TError = unknown,
->(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWRImmutable<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(
-          client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$get(
-            args,
-            clientOptions,
-          ),
-        ),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function getDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdKey() {
-  return [
-    'accounts',
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames/:hostname_id',
-    'DELETE',
-  ] as const
-}
-
-export function useDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<
-  TError = unknown,
->(options?: {
-  mutation?: SWRMutationConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    Key,
-    InferRequestType<
-      (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-    >
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-          >
-        },
-      ) =>
-        parseResponse(
-          client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$delete(
-            arg,
-            clientOptions,
-          ),
-        ),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getPatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdKey() {
-  return [
-    'accounts',
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames/:hostname_id',
-    'PATCH',
-  ] as const
-}
-
-export function usePatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<
-  TError = unknown,
->(options?: {
-  mutation?: SWRMutationConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    Key,
-    InferRequestType<
-      (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-    >
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: {
-          arg: InferRequestType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-          >
-        },
-      ) =>
-        parseResponse(
-          client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$patch(
-            arg,
-            clientOptions,
-          ),
-        ),
-      restMutationOptions,
-    ),
-  }
-}
-
 export function getGetAccountsAccountIdUrlscannerResponseResponseIdKey(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['urlscanner']['response'][':response_id']['$get']
@@ -210010,6 +210159,420 @@ export function useImmutableGetAccountsAccountIdWaitingRooms<TError = unknown>(
   }
 }
 
+export function getGetAccountsAccountIdWarpTunnelIdHostnamesKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/warp/:tunnel_id/hostnames', args] as const
+}
+
+export function useGetAccountsAccountIdWarpTunnelIdHostnames<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpTunnelIdHostnamesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp[':tunnel_id'].hostnames.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdWarpTunnelIdHostnames<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpTunnelIdHostnamesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp[':tunnel_id'].hostnames.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostAccountsAccountIdWarpTunnelIdHostnamesKey() {
+  return ['accounts', '/accounts/:account_id/warp/:tunnel_id/hostnames', 'POST'] as const
+}
+
+export function usePostAccountsAccountIdWarpTunnelIdHostnames<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostAccountsAccountIdWarpTunnelIdHostnamesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id'].warp[':tunnel_id'].hostnames.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAccountsAccountIdWarpTunnelIdHostnamesHostnameIdKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/warp/:tunnel_id/hostnames/:hostname_id', args] as const
+}
+
+export function useGetAccountsAccountIdWarpTunnelIdHostnamesHostnameId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpTunnelIdHostnamesHostnameIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdWarpTunnelIdHostnamesHostnameId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpTunnelIdHostnamesHostnameIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp/:tunnel_id/hostnames/:hostname_id',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp/:tunnel_id/hostnames/:hostname_id',
+    'PATCH',
+  ] as const
+}
+
+export function usePatchAccountsAccountIdWarpTunnelIdHostnamesHostnameId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$patch(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetAccountsAccountIdWarpConnectorKey(
   args: InferRequestType<(typeof client.accounts)[':account_id']['warp_connector']['$get']>,
 ) {
@@ -210857,6 +211420,432 @@ export function usePutAccountsAccountIdWarpConnectorTunnelIdFailover<TError = un
             arg,
             clientOptions,
           ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAccountsAccountIdWarpConnectorTunnelIdHostnamesKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/warp_connector/:tunnel_id/hostnames', args] as const
+}
+
+export function useGetAccountsAccountIdWarpConnectorTunnelIdHostnames<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpConnectorTunnelIdHostnamesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdWarpConnectorTunnelIdHostnames<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpConnectorTunnelIdHostnamesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostAccountsAccountIdWarpConnectorTunnelIdHostnamesKey() {
+  return ['accounts', '/accounts/:account_id/warp_connector/:tunnel_id/hostnames', 'POST'] as const
+}
+
+export function usePostAccountsAccountIdWarpConnectorTunnelIdHostnames<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostAccountsAccountIdWarpConnectorTunnelIdHostnamesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames/:hostname_id',
+    args,
+  ] as const
+}
+
+export function useGetAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[
+            ':hostname_id'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[
+            ':hostname_id'
+          ].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames/:hostname_id',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[
+            ':hostname_id'
+          ].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames/:hostname_id',
+    'PATCH',
+  ] as const
+}
+
+export function usePatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[
+            ':hostname_id'
+          ].$patch(arg, clientOptions),
         ),
       restMutationOptions,
     ),
@@ -262134,23 +263123,32 @@ export function useImmutableGetUserSpectrumAnalyticsZonesReport<TError = unknown
   }
 }
 
-export function getGetUserSubscriptionsKey() {
-  return ['user', '/user/subscriptions'] as const
+export function getGetUserSubscriptionsKey(
+  args: InferRequestType<typeof client.user.subscriptions.$get>,
+) {
+  return ['user', '/user/subscriptions', args] as const
 }
 
-export function useGetUserSubscriptions<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.user.subscriptions.$get>>>>
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useGetUserSubscriptions<TError = unknown>(
+  args: InferRequestType<typeof client.user.subscriptions.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.user.subscriptions.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetUserSubscriptionsKey() : customKey) : null
+    enabled !== false
+      ? customKey === undefined
+        ? getGetUserSubscriptionsKey(args)
+        : customKey
+      : null
   return {
     swrKey,
     ...useSWR<
@@ -262160,25 +263158,32 @@ export function useGetUserSubscriptions<TError = unknown>(options?: {
       TError
     >(
       swrKey,
-      async () => parseResponse(client.user.subscriptions.$get(undefined, clientOptions)),
+      async () => parseResponse(client.user.subscriptions.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetUserSubscriptions<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.user.subscriptions.$get>>>>
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useImmutableGetUserSubscriptions<TError = unknown>(
+  args: InferRequestType<typeof client.user.subscriptions.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.user.subscriptions.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetUserSubscriptionsKey() : customKey) : null
+    enabled !== false
+      ? customKey === undefined
+        ? getGetUserSubscriptionsKey(args)
+        : customKey
+      : null
   return {
     swrKey,
     ...useSWRImmutable<
@@ -262188,7 +263193,7 @@ export function useImmutableGetUserSubscriptions<TError = unknown>(options?: {
       TError
     >(
       swrKey,
-      async () => parseResponse(client.user.subscriptions.$get(undefined, clientOptions)),
+      async () => parseResponse(client.user.subscriptions.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }

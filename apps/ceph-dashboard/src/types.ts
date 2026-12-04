@@ -17736,6 +17736,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 access_key?: string
                 default?: boolean
                 master?: boolean
+                realm_name?: string
                 secret_key?: string
                 sync_from?: string
                 sync_from_all?: string
@@ -17755,6 +17756,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 access_key?: string
                 default?: boolean
                 master?: boolean
+                realm_name?: string
                 secret_key?: string
                 sync_from?: string
                 sync_from_all?: string
@@ -17774,6 +17776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 access_key?: string
                 default?: boolean
                 master?: boolean
+                realm_name?: string
                 secret_key?: string
                 sync_from?: string
                 sync_from_all?: string
@@ -17793,6 +17796,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 access_key?: string
                 default?: boolean
                 master?: boolean
+                realm_name?: string
                 secret_key?: string
                 sync_from?: string
                 sync_from_all?: string
@@ -17812,6 +17816,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 access_key?: string
                 default?: boolean
                 master?: boolean
+                realm_name?: string
                 secret_key?: string
                 sync_from?: string
                 sync_from_all?: string
@@ -17831,6 +17836,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 access_key?: string
                 default?: boolean
                 master?: boolean
+                realm_name?: string
                 secret_key?: string
                 sync_from?: string
                 sync_from_all?: string
@@ -17948,6 +17954,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: { [key: string]: unknown }
@@ -17962,6 +17969,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: { [key: string]: unknown }
@@ -17976,6 +17984,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -17990,6 +17999,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -18004,6 +18014,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -18018,6 +18029,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -18033,6 +18045,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: { [key: string]: unknown }
@@ -18047,6 +18060,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: { [key: string]: unknown }
@@ -18061,6 +18075,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -18075,6 +18090,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -18089,6 +18105,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -18103,6 +18120,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 placement_target: string
                 storage_class: string
                 zone_name: string
+                zonegroup_name?: string
               }
             }
             output: {}
@@ -18216,6 +18234,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zone_name: string
                 placement_target?: string
+                realm_name?: string
                 secret_key?: string
                 storage_class?: string
                 sync_from?: string
@@ -18243,6 +18262,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zone_name: string
                 placement_target?: string
+                realm_name?: string
                 secret_key?: string
                 storage_class?: string
                 sync_from?: string
@@ -18270,6 +18290,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zone_name: string
                 placement_target?: string
+                realm_name?: string
                 secret_key?: string
                 storage_class?: string
                 sync_from?: string
@@ -18297,6 +18318,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zone_name: string
                 placement_target?: string
+                realm_name?: string
                 secret_key?: string
                 storage_class?: string
                 sync_from?: string
@@ -18324,6 +18346,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zone_name: string
                 placement_target?: string
+                realm_name?: string
                 secret_key?: string
                 storage_class?: string
                 sync_from?: string
@@ -18351,6 +18374,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zone_name: string
                 placement_target?: string
+                realm_name?: string
                 secret_key?: string
                 storage_class?: string
                 sync_from?: string
@@ -18473,31 +18497,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/rgw/zonegroup/get_placement_target_by_placement_id/:placement_id': {
       $get:
         | {
-            input: { param: { placement_id: string } }
+            input: { param: { placement_id: string } } & { query: { zonegroup_name?: string } }
             output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { placement_id: string } }
+            input: { param: { placement_id: string } } & { query: { zonegroup_name?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { placement_id: string } }
+            input: { param: { placement_id: string } } & { query: { zonegroup_name?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { placement_id: string } }
+            input: { param: { placement_id: string } } & { query: { zonegroup_name?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { placement_id: string } }
+            input: { param: { placement_id: string } } & { query: { zonegroup_name?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -18507,74 +18531,74 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/rgw/zonegroup/storage-class': {
       $post:
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 500
           }
       $put:
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { json: { placement_targets?: string; zone_group: string } }
+            input: { json: { placement_targets?: string; realm_name?: string; zone_group: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -18585,7 +18609,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { placement_id: string; storage_class: string } } & {
-              query: { zone_name?: string }
+              query: { zone_name?: string; zonegroup_name?: string; realm_name?: string }
             }
             output: { [key: string]: unknown }
             outputFormat: 'json'
@@ -18593,7 +18617,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { placement_id: string; storage_class: string } } & {
-              query: { zone_name?: string }
+              query: { zone_name?: string; zonegroup_name?: string; realm_name?: string }
             }
             output: { [key: string]: unknown }
             outputFormat: 'json'
@@ -18601,7 +18625,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { placement_id: string; storage_class: string } } & {
-              query: { zone_name?: string }
+              query: { zone_name?: string; zonegroup_name?: string; realm_name?: string }
             }
             output: {}
             outputFormat: string
@@ -18609,7 +18633,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { placement_id: string; storage_class: string } } & {
-              query: { zone_name?: string }
+              query: { zone_name?: string; zonegroup_name?: string; realm_name?: string }
             }
             output: {}
             outputFormat: string
@@ -18617,7 +18641,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { placement_id: string; storage_class: string } } & {
-              query: { zone_name?: string }
+              query: { zone_name?: string; zonegroup_name?: string; realm_name?: string }
             }
             output: {}
             outputFormat: string
@@ -18625,7 +18649,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { placement_id: string; storage_class: string } } & {
-              query: { zone_name?: string }
+              query: { zone_name?: string; zonegroup_name?: string; realm_name?: string }
             }
             output: {}
             outputFormat: string
@@ -18685,31 +18709,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { zonegroup_name: string } }
+            input: { param: { zonegroup_name: string } } & { query: { realm_name?: string } }
             output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { zonegroup_name: string } }
+            input: { param: { zonegroup_name: string } } & { query: { realm_name?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { zonegroup_name: string } }
+            input: { param: { zonegroup_name: string } } & { query: { realm_name?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { zonegroup_name: string } }
+            input: { param: { zonegroup_name: string } } & { query: { realm_name?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { zonegroup_name: string } }
+            input: { param: { zonegroup_name: string } } & { query: { realm_name?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -18723,7 +18747,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zonegroup_name: string
                 placement_targets?: string
-                realm_name: string
+                realm_name?: string
                 remove_zones?: string
                 zonegroup_endpoints?: string
               }
@@ -18740,7 +18764,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zonegroup_name: string
                 placement_targets?: string
-                realm_name: string
+                realm_name?: string
                 remove_zones?: string
                 zonegroup_endpoints?: string
               }
@@ -18757,7 +18781,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zonegroup_name: string
                 placement_targets?: string
-                realm_name: string
+                realm_name?: string
                 remove_zones?: string
                 zonegroup_endpoints?: string
               }
@@ -18774,7 +18798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zonegroup_name: string
                 placement_targets?: string
-                realm_name: string
+                realm_name?: string
                 remove_zones?: string
                 zonegroup_endpoints?: string
               }
@@ -18791,7 +18815,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zonegroup_name: string
                 placement_targets?: string
-                realm_name: string
+                realm_name?: string
                 remove_zones?: string
                 zonegroup_endpoints?: string
               }
@@ -18808,7 +18832,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 master?: string
                 new_zonegroup_name: string
                 placement_targets?: string
-                realm_name: string
+                realm_name?: string
                 remove_zones?: string
                 zonegroup_endpoints?: string
               }

@@ -1527,7 +1527,7 @@ const GloasExecutionPayloadEnvelopeSchema = z
 const GloasSignedExecutionPayloadEnvelopeContentsKzgProofsSchema = z
   .array(GloasSignedExecutionPayloadEnvelopeContentsKzgProofsItemsSchema)
   .min(0)
-  .max(33554432)
+  .max(524288)
   .openapi('GloasSignedExecutionPayloadEnvelopeContentsKzgProofs')
 
 type GloasBlockContentsType = {
@@ -5378,7 +5378,8 @@ export const postEthV1BeaconStatesStateIdValidatorIdentitiesRoute = createRoute(
           schema: z
             .any()
             .openapi({
-              description: 'SSZ serialized results. Use Accept header to choose this response type',
+              description:
+                'SSZ serialized `List[Container{index: uint64, pubkey: BLSPubkey, activation_epoch: uint64}, VALIDATOR_REGISTRY_LIMIT]` bytes. Use Accept header to choose this response type',
             }),
         },
       },
@@ -5586,7 +5587,7 @@ export const getEthV1BeaconStatesStateIdSyncCommitteesRoute = createRoute({
   tags: ['Beacon'],
   summary: 'Get sync committees for a state.',
   description:
-    'Retrieves the current sync committee for the given state. Also returns the subcommittee assignments.',
+    'Retrieves the sync committee of the requested epoch for the given state, which is the current or the next sync committee of the state. Also returns the subcommittee assignments.',
   operationId: 'getEpochSyncCommittees',
   request: {
     params: z.object({ state_id: StateIdParamsSchema }),
@@ -9789,7 +9790,7 @@ export const postEthV1ValidatorSyncCommitteeSelectionsRoute = createRoute({
   summary:
     'Determine if a distributed validator has been selected to make a sync committee contribution',
   description:
-    'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. Consensus\nclients need not support this endpoint and may return a 501.\n',
+    'Submit sync committee selections to a DVT middleware client. It returns the threshold aggregated sync \ncommittee selection. This endpoint should be used by a validator client running as part of a distributed \nvalidator cluster, and is implemented by a distributed validator middleware client. This endpoint is \nused to exchange partial selection proofs (slot signatures) for combined/aggregated selection proofs to \nallow a validator client to correctly determine if any of its validators has been selected to perform a \nsync committee contribution (sync aggregation) duty in a slot. Validator clients running in a distributed validator cluster must query this endpoint\nat the start of each slot for all validators that are included in the current sync committee. The request\nmust only contain selections for the current slot. Consensus clients need not support this endpoint and\nmay return a 501.\n',
   operationId: 'submitSyncCommitteeSelections',
   request: {
     body: {
@@ -9805,7 +9806,8 @@ export const postEthV1ValidatorSyncCommitteeSelectionsRoute = createRoute({
   },
   responses: {
     200: {
-      description: 'Returns the threshold aggregated sync committee selection proofs.\n',
+      description:
+        'Returns the threshold aggregated sync committee selection proofs. The response contains one aggregated\nselection for each selection in the request, in the same order.\n',
       content: {
         'application/json': {
           schema: z
@@ -10380,7 +10382,7 @@ export const getEthV1EventsRoute = createRoute({
             },
             payload_attestation_message: {
               description:
-                'The node has received a `PayloadAttestationMessage` that passes validation rules of the `payload_attestation_message` topic',
+                'The node has received a `PayloadAttestationMessage` (from P2P or API) that passes validation rules of the `payload_attestation_message` topic',
               value:
                 'event: payload_attestation_message\ndata: {"version":"gloas", "data":{"validator_index": "123", "data": {"beacon_block_root": "0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "slot": "10", "payload_present": true, "blob_data_available": true}, "signature": "0x1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505cc411d61252fb6cb3fa0017b679f8bb2305b26a285fa2737f175668d0dff91cc1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505"}}\n',
             },

@@ -719,6 +719,7 @@ account.
           "account_deletion": "string",
           "account_migration": "string",
           "account_mobility": "string",
+          "enterprise_account_creation": "string",
           "enterprise_capability": "string",
           "member_management": "string",
           "sub_org_creation": "string"
@@ -2034,6 +2035,7 @@ List mitigations done to remediate the abuse report.
 |entity_type|account|
 |entity_type|zone|
 |entity_type|domain|
+|entity_type|workers_script|
 |entity_type|custom_expression|
 
 > Example responses
@@ -45419,6 +45421,1097 @@ Status Code **400**
 |errors|[object]|true|none|none|
 |» message|string|true|none|none|
 |result|object|true|none|none|
+|success|boolean|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+<h1 id="cloudflare-api-ai-gateway-policies">AI Gateway Policies</h1>
+
+## List policies
+
+<a id="opIdaig-config-list-policies"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/3ebbcb006d4d46d7bb6a8c7f14676cb0/ai-gateway/gateways/my-gateway/policies \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies`
+
+Lists the policies on a gateway, oldest first.
+
+<h3 id="list-policies-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|The account ID.|
+|gateway_id|path|string|true|The gateway ID.|
+|page|query|integer|false|The page to return, from 1.|
+|per_page|query|integer|false|How many policies to return per page.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "result": [
+    {
+      "action": {
+        "type": "no-limit"
+      },
+      "actor": "string",
+      "condition": "string",
+      "created_at": "1970-01-01T00:00:00Z",
+      "enabled": true,
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "modified_at": "1970-01-01T00:00:00Z",
+      "name": "string",
+      "resource": {
+        "models": [
+          "string"
+        ],
+        "providers": [
+          "string"
+        ]
+      }
+    }
+  ],
+  "result_info": {
+    "count": 0,
+    "page": 0,
+    "per_page": 0,
+    "total_count": 0,
+    "total_pages": 0
+  },
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7001,
+      "message": "Input Validation Error",
+      "path": [
+        "body"
+      ]
+    }
+  ],
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7002,
+      "message": "Not Found"
+    }
+  ],
+  "success": true
+}
+```
+
+<h3 id="list-policies-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|List of policies|Inline|
+|400|Bad Request|Input Validation Error|Inline|
+|404|Not Found|Not Found|Inline|
+
+<h3 id="list-policies-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|[object]|true|none|The policies.|
+|» action|object|true|none|What the policy does to matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » type|string|true|none|Allow matching requests with no limit.|
+|» » *oneOf*|object|false|none|none|
+|» » except|boolean|false|none|When true, block requests that do not match `resource` instead.|
+|» » type|string|true|none|Block matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » alerts|[object]|false|none|Up to 5 alerts. Only for `named-interval`.|
+|» » » percentage|integer|true|none|The share of the limit, in whole percent, at which to alert.|
+|» » amount|number|true|none|The spend limit in USD.|
+|» » period|string|false|none|A UTC calendar period. Required for `named-interval`, and only for it.|
+|» » technique|string|true|none|How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.|
+|» » type|string|true|none|Limit spend over a time window or a calendar period.|
+|» » window|integer|false|none|The window length in seconds. Required for `fixed` and `sliding`, and only for them.|
+|» actor|string|true|none|Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.|
+|» condition|string|true|none|A CEL expression over `cf` and `metadata`; the policy applies when it is true.|
+|» created_at|string(date-time)|true|read-only|When the policy was created.|
+|» enabled|boolean|true|none|Whether the policy applies to requests.|
+|» id|string(uuid)|true|none|The policy ID.|
+|» modified_at|string(date-time)|true|read-only|When the policy was last changed.|
+|» name|string|true|none|A label for the policy.|
+|» resource|object|true|none|The requests the policy applies to. Omit both fields to match every request.|
+|» » models|[string]|false|none|The models to match. Omit to match every model.|
+|» » providers|[string]|false|none|The providers to match. Omit to match every provider. With `models`, list exactly one.|
+|result_info|object|true|none|Pagination details.|
+|» count|integer|true|none|How many policies this page has.|
+|» page|integer|true|none|The current page.|
+|» per_page|integer|true|none|The most policies a page can hold.|
+|» total_count|integer|true|none|How many policies the gateway has.|
+|» total_pages|integer|true|none|How many pages there are.|
+|success|boolean|true|none|Whether the request succeeded.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » type|no-limit|
+|» » type|block|
+|» » period|monthly|
+|» » period|weekly|
+|» » period|daily|
+|» » period|hourly|
+|» » technique|fixed|
+|» » technique|sliding|
+|» » technique|named-interval|
+|» » type|limit|
+|success|true|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|» path|[string]|true|none|none|
+|success|boolean|true|none|none|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Create a policy
+
+<a id="opIdaig-config-create-policy"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/3ebbcb006d4d46d7bb6a8c7f14676cb0/ai-gateway/gateways/my-gateway/policies \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "action": {
+      "type": "no-limit"
+    },
+    "actor": "string",
+    "condition": "string",
+    "enabled": true,
+    "name": "string",
+    "resource": {
+      "models": [
+        "string"
+      ],
+      "providers": [
+        "string"
+      ]
+    }
+  }'
+```
+
+`POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies`
+
+Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.
+
+> Body parameter
+
+```json
+{
+  "action": {
+    "type": "no-limit"
+  },
+  "actor": "string",
+  "condition": "string",
+  "enabled": true,
+  "name": "string",
+  "resource": {
+    "models": [
+      "string"
+    ],
+    "providers": [
+      "string"
+    ]
+  }
+}
+```
+
+<h3 id="create-a-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|The account ID.|
+|gateway_id|path|string|true|The gateway ID.|
+|body|body|object|false|none|
+|» action|body|object|true|What the policy does to matching requests.|
+|» » *oneOf*|body|object|false|none|
+|» » type|body|string|true|Allow matching requests with no limit.|
+|» » *oneOf*|body|object|false|none|
+|» » except|body|boolean|false|When true, block requests that do not match `resource` instead.|
+|» » type|body|string|true|Block matching requests.|
+|» » *oneOf*|body|object|false|none|
+|» » alerts|body|[object]|false|Up to 5 alerts. Only for `named-interval`.|
+|» » » percentage|body|integer|true|The share of the limit, in whole percent, at which to alert.|
+|» » amount|body|number|true|The spend limit in USD.|
+|» » period|body|string|false|A UTC calendar period. Required for `named-interval`, and only for it.|
+|» » technique|body|string|true|How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.|
+|» » type|body|string|true|Limit spend over a time window or a calendar period.|
+|» » window|body|integer|false|The window length in seconds. Required for `fixed` and `sliding`, and only for them.|
+|» actor|body|string|true|Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.|
+|» condition|body|string|true|A CEL expression over `cf` and `metadata`; the policy applies when it is true.|
+|» enabled|body|boolean|false|Whether the policy applies to requests. Defaults to true.|
+|» name|body|string|true|A label for the policy.|
+|» resource|body|object|true|The requests the policy applies to. Omit both fields to match every request.|
+|» » models|body|[string]|false|The models to match. Omit to match every model.|
+|» » providers|body|[string]|false|The providers to match. Omit to match every provider. With `models`, list exactly one.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » type|no-limit|
+|» » type|block|
+|» » period|monthly|
+|» » period|weekly|
+|» » period|daily|
+|» » period|hourly|
+|» » technique|fixed|
+|» » technique|sliding|
+|» » technique|named-interval|
+|» » type|limit|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "result": {
+    "action": {
+      "type": "no-limit"
+    },
+    "actor": "string",
+    "condition": "string",
+    "created_at": "1970-01-01T00:00:00Z",
+    "enabled": true,
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "modified_at": "1970-01-01T00:00:00Z",
+    "name": "string",
+    "resource": {
+      "models": [
+        "string"
+      ],
+      "providers": [
+        "string"
+      ]
+    }
+  },
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7001,
+      "message": "Input Validation Error",
+      "path": [
+        "body"
+      ]
+    }
+  ],
+  "success": true
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7025,
+      "message": "Maximum of 100 policies per gateway reached"
+    }
+  ],
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7002,
+      "message": "Not Found"
+    }
+  ],
+  "success": true
+}
+```
+
+<h3 id="create-a-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Returns the created policy|Inline|
+|400|Bad Request|Input Validation Error|Inline|
+|403|Forbidden|Maximum of 100 policies per gateway reached|Inline|
+|404|Not Found|Not Found|Inline|
+
+<h3 id="create-a-policy-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|object|true|none|The policy.|
+|» action|object|true|none|What the policy does to matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » type|string|true|none|Allow matching requests with no limit.|
+|» » *oneOf*|object|false|none|none|
+|» » except|boolean|false|none|When true, block requests that do not match `resource` instead.|
+|» » type|string|true|none|Block matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » alerts|[object]|false|none|Up to 5 alerts. Only for `named-interval`.|
+|» » » percentage|integer|true|none|The share of the limit, in whole percent, at which to alert.|
+|» » amount|number|true|none|The spend limit in USD.|
+|» » period|string|false|none|A UTC calendar period. Required for `named-interval`, and only for it.|
+|» » technique|string|true|none|How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.|
+|» » type|string|true|none|Limit spend over a time window or a calendar period.|
+|» » window|integer|false|none|The window length in seconds. Required for `fixed` and `sliding`, and only for them.|
+|» actor|string|true|none|Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.|
+|» condition|string|true|none|A CEL expression over `cf` and `metadata`; the policy applies when it is true.|
+|» created_at|string(date-time)|true|read-only|When the policy was created.|
+|» enabled|boolean|true|none|Whether the policy applies to requests.|
+|» id|string(uuid)|true|none|The policy ID.|
+|» modified_at|string(date-time)|true|read-only|When the policy was last changed.|
+|» name|string|true|none|A label for the policy.|
+|» resource|object|true|none|The requests the policy applies to. Omit both fields to match every request.|
+|» » models|[string]|false|none|The models to match. Omit to match every model.|
+|» » providers|[string]|false|none|The providers to match. Omit to match every provider. With `models`, list exactly one.|
+|success|boolean|true|none|Whether the request succeeded.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » type|no-limit|
+|» » type|block|
+|» » period|monthly|
+|» » period|weekly|
+|» » period|daily|
+|» » period|hourly|
+|» » technique|fixed|
+|» » technique|sliding|
+|» » technique|named-interval|
+|» » type|limit|
+|success|true|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|» path|[string]|true|none|none|
+|success|boolean|true|none|none|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get a policy
+
+<a id="opIdaig-config-get-policy"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/3ebbcb006d4d46d7bb6a8c7f14676cb0/ai-gateway/gateways/my-gateway/policies/c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}`
+
+Retrieves a policy on a gateway.
+
+<h3 id="get-a-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|The account ID.|
+|gateway_id|path|string|true|The gateway ID.|
+|id|path|string|true|The policy ID.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "result": {
+    "action": {
+      "type": "no-limit"
+    },
+    "actor": "string",
+    "condition": "string",
+    "created_at": "1970-01-01T00:00:00Z",
+    "enabled": true,
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "modified_at": "1970-01-01T00:00:00Z",
+    "name": "string",
+    "resource": {
+      "models": [
+        "string"
+      ],
+      "providers": [
+        "string"
+      ]
+    }
+  },
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7002,
+      "message": "Not Found"
+    }
+  ],
+  "success": true
+}
+```
+
+<h3 id="get-a-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Returns the policy|Inline|
+|404|Not Found|Not Found|Inline|
+
+<h3 id="get-a-policy-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|object|true|none|The policy.|
+|» action|object|true|none|What the policy does to matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » type|string|true|none|Allow matching requests with no limit.|
+|» » *oneOf*|object|false|none|none|
+|» » except|boolean|false|none|When true, block requests that do not match `resource` instead.|
+|» » type|string|true|none|Block matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » alerts|[object]|false|none|Up to 5 alerts. Only for `named-interval`.|
+|» » » percentage|integer|true|none|The share of the limit, in whole percent, at which to alert.|
+|» » amount|number|true|none|The spend limit in USD.|
+|» » period|string|false|none|A UTC calendar period. Required for `named-interval`, and only for it.|
+|» » technique|string|true|none|How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.|
+|» » type|string|true|none|Limit spend over a time window or a calendar period.|
+|» » window|integer|false|none|The window length in seconds. Required for `fixed` and `sliding`, and only for them.|
+|» actor|string|true|none|Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.|
+|» condition|string|true|none|A CEL expression over `cf` and `metadata`; the policy applies when it is true.|
+|» created_at|string(date-time)|true|read-only|When the policy was created.|
+|» enabled|boolean|true|none|Whether the policy applies to requests.|
+|» id|string(uuid)|true|none|The policy ID.|
+|» modified_at|string(date-time)|true|read-only|When the policy was last changed.|
+|» name|string|true|none|A label for the policy.|
+|» resource|object|true|none|The requests the policy applies to. Omit both fields to match every request.|
+|» » models|[string]|false|none|The models to match. Omit to match every model.|
+|» » providers|[string]|false|none|The providers to match. Omit to match every provider. With `models`, list exactly one.|
+|success|boolean|true|none|Whether the request succeeded.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » type|no-limit|
+|» » type|block|
+|» » period|monthly|
+|» » period|weekly|
+|» » period|daily|
+|» » period|hourly|
+|» » technique|fixed|
+|» » technique|sliding|
+|» » technique|named-interval|
+|» » type|limit|
+|success|true|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Delete a policy
+
+<a id="opIdaig-config-delete-policy"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/3ebbcb006d4d46d7bb6a8c7f14676cb0/ai-gateway/gateways/my-gateway/policies/c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}`
+
+Deletes a policy from a gateway.
+
+<h3 id="delete-a-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|The account ID.|
+|gateway_id|path|string|true|The gateway ID.|
+|id|path|string|true|The policy ID.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "result": {
+    "id": "string"
+  },
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7002,
+      "message": "Not Found"
+    }
+  ],
+  "success": true
+}
+```
+
+<h3 id="delete-a-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Returns the id of the deleted policy|Inline|
+|404|Not Found|Not Found|Inline|
+
+<h3 id="delete-a-policy-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|object|true|none|The deleted policy.|
+|» id|string|true|none|The ID of the deleted policy.|
+|success|boolean|true|none|Whether the request succeeded.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Edit a policy
+
+<a id="opIdaig-config-edit-policy"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/3ebbcb006d4d46d7bb6a8c7f14676cb0/ai-gateway/gateways/my-gateway/policies/c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90 \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "action": {
+      "type": "no-limit"
+    },
+    "actor": "string",
+    "condition": "string",
+    "enabled": true,
+    "name": "string",
+    "resource": {
+      "models": [
+        "string"
+      ],
+      "providers": [
+        "string"
+      ]
+    }
+  }'
+```
+
+`PATCH /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}`
+
+Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.
+
+> Body parameter
+
+```json
+{
+  "action": {
+    "type": "no-limit"
+  },
+  "actor": "string",
+  "condition": "string",
+  "enabled": true,
+  "name": "string",
+  "resource": {
+    "models": [
+      "string"
+    ],
+    "providers": [
+      "string"
+    ]
+  }
+}
+```
+
+<h3 id="edit-a-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|The account ID.|
+|gateway_id|path|string|true|The gateway ID.|
+|id|path|string|true|The policy ID.|
+|body|body|object|false|none|
+|» action|body|object|false|What the policy does to matching requests.|
+|» » *oneOf*|body|object|false|none|
+|» » type|body|string|true|Allow matching requests with no limit.|
+|» » *oneOf*|body|object|false|none|
+|» » except|body|boolean|false|When true, block requests that do not match `resource` instead.|
+|» » type|body|string|true|Block matching requests.|
+|» » *oneOf*|body|object|false|none|
+|» » alerts|body|[object]|false|Up to 5 alerts. Only for `named-interval`.|
+|» » » percentage|body|integer|true|The share of the limit, in whole percent, at which to alert.|
+|» » amount|body|number|true|The spend limit in USD.|
+|» » period|body|string|false|A UTC calendar period. Required for `named-interval`, and only for it.|
+|» » technique|body|string|true|How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.|
+|» » type|body|string|true|Limit spend over a time window or a calendar period.|
+|» » window|body|integer|false|The window length in seconds. Required for `fixed` and `sliding`, and only for them.|
+|» actor|body|string|false|Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.|
+|» condition|body|string|false|A CEL expression over `cf` and `metadata`; the policy applies when it is true.|
+|» enabled|body|boolean|false|Whether the policy applies to requests.|
+|» name|body|string|false|A label for the policy.|
+|» resource|body|object|false|The requests the policy applies to. Omit both fields to match every request.|
+|» » models|body|[string]|false|The models to match. Omit to match every model.|
+|» » providers|body|[string]|false|The providers to match. Omit to match every provider. With `models`, list exactly one.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » type|no-limit|
+|» » type|block|
+|» » period|monthly|
+|» » period|weekly|
+|» » period|daily|
+|» » period|hourly|
+|» » technique|fixed|
+|» » technique|sliding|
+|» » technique|named-interval|
+|» » type|limit|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "result": {
+    "action": {
+      "type": "no-limit"
+    },
+    "actor": "string",
+    "condition": "string",
+    "created_at": "1970-01-01T00:00:00Z",
+    "enabled": true,
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "modified_at": "1970-01-01T00:00:00Z",
+    "name": "string",
+    "resource": {
+      "models": [
+        "string"
+      ],
+      "providers": [
+        "string"
+      ]
+    }
+  },
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7001,
+      "message": "Input Validation Error",
+      "path": [
+        "body"
+      ]
+    }
+  ],
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7002,
+      "message": "Not Found"
+    }
+  ],
+  "success": true
+}
+```
+
+<h3 id="edit-a-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Returns the edited policy|Inline|
+|400|Bad Request|Input Validation Error|Inline|
+|404|Not Found|Not Found|Inline|
+
+<h3 id="edit-a-policy-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|object|true|none|The policy.|
+|» action|object|true|none|What the policy does to matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » type|string|true|none|Allow matching requests with no limit.|
+|» » *oneOf*|object|false|none|none|
+|» » except|boolean|false|none|When true, block requests that do not match `resource` instead.|
+|» » type|string|true|none|Block matching requests.|
+|» » *oneOf*|object|false|none|none|
+|» » alerts|[object]|false|none|Up to 5 alerts. Only for `named-interval`.|
+|» » » percentage|integer|true|none|The share of the limit, in whole percent, at which to alert.|
+|» » amount|number|true|none|The spend limit in USD.|
+|» » period|string|false|none|A UTC calendar period. Required for `named-interval`, and only for it.|
+|» » technique|string|true|none|How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.|
+|» » type|string|true|none|Limit spend over a time window or a calendar period.|
+|» » window|integer|false|none|The window length in seconds. Required for `fixed` and `sliding`, and only for them.|
+|» actor|string|true|none|Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.|
+|» condition|string|true|none|A CEL expression over `cf` and `metadata`; the policy applies when it is true.|
+|» created_at|string(date-time)|true|read-only|When the policy was created.|
+|» enabled|boolean|true|none|Whether the policy applies to requests.|
+|» id|string(uuid)|true|none|The policy ID.|
+|» modified_at|string(date-time)|true|read-only|When the policy was last changed.|
+|» name|string|true|none|A label for the policy.|
+|» resource|object|true|none|The requests the policy applies to. Omit both fields to match every request.|
+|» » models|[string]|false|none|The models to match. Omit to match every model.|
+|» » providers|[string]|false|none|The providers to match. Omit to match every provider. With `models`, list exactly one.|
+|success|boolean|true|none|Whether the request succeeded.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » type|no-limit|
+|» » type|block|
+|» » period|monthly|
+|» » period|weekly|
+|» » period|daily|
+|» » period|hourly|
+|» » technique|fixed|
+|» » technique|sliding|
+|» » technique|named-interval|
+|» » type|limit|
+|success|true|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|» path|[string]|true|none|none|
+|success|boolean|true|none|none|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get policy usage
+
+<a id="opIdaig-config-get-policy-usage"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/3ebbcb006d4d46d7bb6a8c7f14676cb0/ai-gateway/gateways/my-gateway/policies/c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90/usage \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage`
+
+Returns the spend and request count a policy matched in a time range, broken down by each value of the policy's actor dimensions. Costs are in USD. Without `end`, the range ends now. Without `start`, it starts at the beginning of the last `period` that starts before `end` for a `named-interval` limit, `window` seconds before `end` for a `fixed` or `sliding` limit, or 7 days before `end` for any other policy, and never more than 90 days before `end`. The range can't exceed 90 days.
+
+<h3 id="get-policy-usage-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|The account ID.|
+|gateway_id|path|string|true|The gateway ID.|
+|id|path|string|true|The policy ID.|
+|start|query|string(date-time)|false|The start of the range. The operation describes the default.|
+|end|query|string(date-time)|false|The end of the range. Defaults to now.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "result": {
+    "end": "1970-01-01T00:00:00Z",
+    "start": "1970-01-01T00:00:00Z",
+    "total_cost": 0,
+    "total_requests": 0,
+    "usage_by_dimension": {
+      "property1": [
+        {
+          "cost": 0,
+          "requests": 0,
+          "value": "string"
+        }
+      ],
+      "property2": [
+        {
+          "cost": 0,
+          "requests": 0,
+          "value": "string"
+        }
+      ]
+    }
+  },
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7001,
+      "message": "Input Validation Error",
+      "path": [
+        "body"
+      ]
+    }
+  ],
+  "success": true
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7026,
+      "message": "Policy usage is not available in this environment."
+    }
+  ],
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7002,
+      "message": "Not Found"
+    }
+  ],
+  "success": true
+}
+```
+
+<h3 id="get-policy-usage-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Returns the policy's usage|Inline|
+|400|Bad Request|Input Validation Error|Inline|
+|403|Forbidden|Policy usage is not available in this environment.|Inline|
+|404|Not Found|Not Found|Inline|
+
+<h3 id="get-policy-usage-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|object|true|none|The policy's usage.|
+|» end|string(date-time)|true|none|The end of the range used.|
+|» start|string(date-time)|true|none|The start of the range used.|
+|» total_cost|number|true|none|The total spend in USD.|
+|» total_requests|integer|true|none|The total requests matched.|
+|» usage_by_dimension|object|true|none|Usage per value, keyed by each dimension in the policy's actor.|
+|» » **additionalProperties**|[object]|false|none|none|
+|» » » cost|number|true|none|The spend in USD for this value.|
+|» » » requests|integer|true|none|The requests matched for this value.|
+|» » » value|string|true|none|A value of the actor's dimension.|
+|success|boolean|true|none|Whether the request succeeded.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|» path|[string]|true|none|none|
+|success|boolean|true|none|none|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|true|none|none|
+|» message|string|true|none|none|
 |success|boolean|true|none|none|
 
 <aside class="warning">
@@ -115522,6 +116615,8 @@ Lists all of an account's subscriptions.
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|[bill-subs_identifier](#schemabill-subs_identifier)|true|none|
+|page|query|integer|false|none|
+|per_page|query|integer|false|none|
 
 > Example responses
 
@@ -116621,6 +117716,8 @@ Lists all of an account or zone's subscriptions.
 |---|---|---|---|---|
 |account_or_zone|path|string|true|Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).|
 |account_or_zone_id|path|[bill-subs_identifier](#schemabill-subs_identifier)|true|The account ID or zone ID, as selected by ${account_or_zone}.|
+|page|query|integer|false|none|
+|per_page|query|integer|false|none|
 
 #### Enumerated Values
 
@@ -120274,7 +121371,7 @@ Retrieves the configuration for a remotely managed Cloudflare Tunnel.
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|[tunnel_identifier](#schematunnel_identifier)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
 
 > Example responses
 
@@ -120524,7 +121621,7 @@ Replaces the configuration for a remotely managed Cloudflare Tunnel, including i
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|[tunnel_identifier](#schematunnel_identifier)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
 |body|body|object|true|none|
 |» config|body|object|false|none|
 |» » ingress|body|[[tunnel_ingressRule](#schematunnel_ingressrule)]|false|List of public hostname definitions. At least one ingress rule needs to be defined for the tunnel.|
@@ -120658,7 +121755,7 @@ Resets a remotely managed Cloudflare Tunnel to an empty configuration, removing 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|[tunnel_identifier](#schematunnel_identifier)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
 
 > Example responses
 
@@ -120807,7 +121904,7 @@ Gets the high-availability configuration for a Mesh node.
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|[tunnel_identifier](#schematunnel_identifier)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
 
 > Example responses
 
@@ -120900,7 +121997,7 @@ Adds or updates the high-availability configuration for a Mesh node.
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|[tunnel_identifier](#schematunnel_identifier)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
 |body|body|[tunnel_mesh_configuration_request_body](#schematunnel_mesh_configuration_request_body)|true|none|
 |» config|body|object \| null|false|Provider-specific configuration. Required shape depends on ha_mode. For `aws`, must contain `fnr_id`. For `local`, must contain `vips`. For `none` and `disabled`, must be empty or omitted.|
 |» » *oneOf*|body|[tunnel_mesh_aws_config](#schematunnel_mesh_aws_config)|false|none|
@@ -157340,6 +158437,10 @@ Lists the account's Threat Signals feed subscriptions.
     "custom_feed_limit": 0,
     "feeds": [
       {
+        "articles": {
+          "last_fetched_at": "1970-01-01T00:00:00Z",
+          "total": 0
+        },
         "category_id": "string",
         "category_name": "string",
         "created_at": "string",
@@ -157347,7 +158448,17 @@ Lists the account's Threat Signals feed subscriptions.
         "display_name": "string",
         "enabled": true,
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "issues": [
+          {
+            "code": "feed_forbidden",
+            "message": "string"
+          }
+        ],
         "last_polled_at": "string",
+        "poll": {
+          "consecutive_failures": 0,
+          "last_success_at": "1970-01-01T00:00:00Z"
+        },
         "poll_interval_s": 0,
         "source_type": "custom",
         "status": "active",
@@ -157421,6 +158532,9 @@ Status Code **200**
 |» custom_feed_count|integer|true|none|The current count of custom feeds for the account.|
 |» custom_feed_limit|integer|true|none|The resolved custom feed limit for the account.|
 |» feeds|[object]|true|none|none|
+|» » articles|object|true|none|Beta. Article stats of the feed, counted when the feed is read.|
+|» » » last_fetched_at|string(date-time) \| null|true|read-only|When the feed's newest stored article was fetched. Null when it has none.|
+|» » » total|integer|true|none|Number of the feed's stored articles.|
 |» » category_id|string \| null|true|none|Feed category identifier. Null when unset.|
 |» » category_name|string \| null|true|none|Display name of the feed category. Null when unset or unresolvable.|
 |» » created_at|string|true|none|none|
@@ -157428,7 +158542,13 @@ Status Code **200**
 |» » display_name|string \| null|true|none|none|
 |» » enabled|boolean|true|none|none|
 |» » id|string(uuid)|true|none|none|
+|» » issues|[object]|true|none|Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.|
+|» » » code|string|true|none|Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.|
+|» » » message|string|true|none|A general, human-readable description of the issue.|
 |» » last_polled_at|string \| null|true|none|none|
+|» » poll|object|true|none|Beta. Polling health of the feed.|
+|» » » consecutive_failures|integer|true|none|Failed polls since the last success. 0 after a successful poll.|
+|» » » last_success_at|string(date-time) \| null|true|read-only|When a poll of the feed last succeeded. Null when none has.|
 |» » poll_interval_s|integer|true|none|none|
 |» » source_type|string|true|none|`custom` for a feed added by URL, `curated` for a curated catalog feed.|
 |» » status|string|true|none|Polling health: `active`, or `error` after a failed poll.|
@@ -157569,6 +158689,10 @@ Subscribes the account to a custom or curated Threat Signals feed. Adding a cust
     }
   ],
   "result": {
+    "articles": {
+      "last_fetched_at": "1970-01-01T00:00:00Z",
+      "total": 0
+    },
     "category_id": "string",
     "category_name": "string",
     "created_at": "string",
@@ -157576,7 +158700,17 @@ Subscribes the account to a custom or curated Threat Signals feed. Adding a cust
     "display_name": "string",
     "enabled": true,
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "issues": [
+      {
+        "code": "feed_forbidden",
+        "message": "string"
+      }
+    ],
     "last_polled_at": "string",
+    "poll": {
+      "consecutive_failures": 0,
+      "last_success_at": "1970-01-01T00:00:00Z"
+    },
     "poll_interval_s": 0,
     "source_type": "custom",
     "status": "active",
@@ -157703,6 +158837,9 @@ Status Code **201**
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
 |result|object|true|none|none|
+|» articles|object|true|none|Beta. Article stats of the feed, counted when the feed is read.|
+|» » last_fetched_at|string(date-time) \| null|true|read-only|When the feed's newest stored article was fetched. Null when it has none.|
+|» » total|integer|true|none|Number of the feed's stored articles.|
 |» category_id|string \| null|true|none|Feed category identifier. Null when unset.|
 |» category_name|string \| null|true|none|Display name of the feed category. Null when unset or unresolvable.|
 |» created_at|string|true|none|none|
@@ -157710,7 +158847,13 @@ Status Code **201**
 |» display_name|string \| null|true|none|none|
 |» enabled|boolean|true|none|none|
 |» id|string(uuid)|true|none|none|
+|» issues|[object]|true|none|Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.|
+|» » code|string|true|none|Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.|
+|» » message|string|true|none|A general, human-readable description of the issue.|
 |» last_polled_at|string \| null|true|none|none|
+|» poll|object|true|none|Beta. Polling health of the feed.|
+|» » consecutive_failures|integer|true|none|Failed polls since the last success. 0 after a successful poll.|
+|» » last_success_at|string(date-time) \| null|true|read-only|When a poll of the feed last succeeded. Null when none has.|
 |» poll_interval_s|integer|true|none|none|
 |» source_type|string|true|none|`custom` for a feed added by URL, `curated` for a curated catalog feed.|
 |» status|string|true|none|Polling health: `active`, or `error` after a failed poll.|
@@ -158099,6 +159242,10 @@ Updates a Threat Signals feed subscription.
     }
   ],
   "result": {
+    "articles": {
+      "last_fetched_at": "1970-01-01T00:00:00Z",
+      "total": 0
+    },
     "category_id": "string",
     "category_name": "string",
     "created_at": "string",
@@ -158106,7 +159253,17 @@ Updates a Threat Signals feed subscription.
     "display_name": "string",
     "enabled": true,
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "issues": [
+      {
+        "code": "feed_forbidden",
+        "message": "string"
+      }
+    ],
     "last_polled_at": "string",
+    "poll": {
+      "consecutive_failures": 0,
+      "last_success_at": "1970-01-01T00:00:00Z"
+    },
     "poll_interval_s": 0,
     "source_type": "custom",
     "status": "active",
@@ -158141,6 +159298,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
 |result|object|true|none|none|
+|» articles|object|true|none|Beta. Article stats of the feed, counted when the feed is read.|
+|» » last_fetched_at|string(date-time) \| null|true|read-only|When the feed's newest stored article was fetched. Null when it has none.|
+|» » total|integer|true|none|Number of the feed's stored articles.|
 |» category_id|string \| null|true|none|Feed category identifier. Null when unset.|
 |» category_name|string \| null|true|none|Display name of the feed category. Null when unset or unresolvable.|
 |» created_at|string|true|none|none|
@@ -158148,7 +159308,13 @@ Status Code **200**
 |» display_name|string \| null|true|none|none|
 |» enabled|boolean|true|none|none|
 |» id|string(uuid)|true|none|none|
+|» issues|[object]|true|none|Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.|
+|» » code|string|true|none|Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.|
+|» » message|string|true|none|A general, human-readable description of the issue.|
 |» last_polled_at|string \| null|true|none|none|
+|» poll|object|true|none|Beta. Polling health of the feed.|
+|» » consecutive_failures|integer|true|none|Failed polls since the last success. 0 after a successful poll.|
+|» » last_success_at|string(date-time) \| null|true|read-only|When a poll of the feed last succeeded. Null when none has.|
 |» poll_interval_s|integer|true|none|none|
 |» source_type|string|true|none|`custom` for a feed added by URL, `curated` for a curated catalog feed.|
 |» status|string|true|none|Polling health: `active`, or `error` after a failed poll.|
@@ -166395,8 +167561,12 @@ curl https://api.cloudflare.com/client/v4/accounts/account-123/containers/snapsh
 `DELETE /accounts/{account_id}/containers/snapshots/{snapshot_id}`
 
 Deletes a snapshot and its data from the managed registry it was saved in.
-A snapshot can't be deleted while other snapshots are built on it, or while
-a container lazy loads it.
+Some snapshots can't be deleted while other snapshots are built on them,
+and no snapshot can be deleted while a container lazy loads it.
+A large snapshot may take longer than one request to delete. The request
+then answers 202 and the deletion continues on its own; repeating the
+request reports its progress and can speed it up. A 404 after a 202
+means the deletion finished.
 
 
 <h3 id="delete-a-snapshot-parameters">Parameters</h3>
@@ -166418,6 +167588,20 @@ a container lazy loads it.
 > Example responses
 
 > 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "bytes_reclaimed": 0,
+    "id": "string"
+  }
+}
+```
+
+> 202 Response
 
 ```json
 {
@@ -166532,6 +167716,7 @@ a container lazy loads it.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The snapshot was deleted.|Inline|
+|202|Accepted|The deletion is still running and continues on its own.|Inline|
 |400|Bad Request|Bad Request that contains a specific constant code and details object about the error.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
 |401|Unauthorized|Unauthorized.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
 |403|Forbidden|The account does not have the required capability for this operation.|[cc_V4BaseErrorResponse](#schemacc_v4baseerrorresponse)|
@@ -166549,6 +167734,15 @@ Status Code **200**
 |messages|[cc_Messages](#schemacc_messages)|true|none|none|
 |success|boolean|true|none|Whether the API call was successful.|
 |result|[cc_DeletedSnapshot](#schemacc_deletedsnapshot)|true|none|none|
+
+Status Code **202**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[cc_Messages](#schemacc_messages)|true|none|none|
+|messages|[cc_Messages](#schemacc_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[cc_SnapshotDeletionInProgress](#schemacc_snapshotdeletioninprogress)|true|none|The deletion is still running and continues on its own.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -173566,7 +174760,7 @@ curl https://api.cloudflare.com/client/v4/accounts/stringstringstringstringstrin
 
 Returns a paginated list of policies in the account.
 
-<h3 id="list-policies-parameters">Parameters</h3>
+<h3 id="list-policies-1-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -173748,7 +174942,7 @@ Returns a paginated list of policies in the account.
 }
 ```
 
-<h3 id="list-policies-responses">Responses</h3>
+<h3 id="list-policies-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -174516,7 +175710,7 @@ curl https://api.cloudflare.com/client/v4/accounts/stringstringstringstringstrin
 
 Deletes the policy when no policy set references it. If referenced, the request is rejected with the policy set IDs and names; detach the policy first.
 
-<h3 id="delete-a-policy-parameters">Parameters</h3>
+<h3 id="delete-a-policy-1-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -174662,7 +175856,7 @@ Deletes the policy when no policy set references it. If referenced, the request 
 }
 ```
 
-<h3 id="delete-a-policy-responses">Responses</h3>
+<h3 id="delete-a-policy-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -297556,8 +298750,8 @@ Modifies the BGP settings for an account, including the default ASN and redistri
 |---|---|---|---|---|
 |account_id|path|[magic_identifier](#schemamagic_identifier)|true|none|
 |body|body|[magic_update_bgp_settings_request](#schemamagic_update_bgp_settings_request)|true|none|
-|» cloudflare_asn|body|integer(uint32)|false|Route advertisements from Cloudflare to ramps in this account will use this ASN.|
-|» redistribute|body|[magic_update_bgp_settings_redistribute_sources](#schemamagic_update_bgp_settings_redistribute_sources)|false|Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.|
+|» cloudflare_asn|body|integer(uint32)|false|The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.|
+|» redistribute|body|[magic_update_bgp_settings_redistribute_sources](#schemamagic_update_bgp_settings_redistribute_sources)|false|Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.|
 
 > Example responses
 
@@ -366069,6 +367263,7 @@ Lists account stores from an eventually consistent projection. Returns retryable
 |page|query|integer|false|Page number.|
 |per_page|query|integer|false|Number of objects to return per page.|
 |order|query|string|false|Order stores by values in the given field.|
+|search|query|string|false|Search stores using a filter string, filtering across name.|
 
 #### Enumerated Values
 
@@ -385679,6 +386874,7 @@ Lists the account-scoped concurrency keys.
   "result": [
     {
       "created_on": "1970-01-01T00:00:00Z",
+      "grouped": true,
       "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "limit": 1,
       "name": "string"
@@ -385754,8 +386950,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |result|[object]|true|none|none|
 |» created_on|string(date-time)|true|none|none|
+|» grouped|boolean|true|none|Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.|
 |» id|string(uuid)|true|none|Stable identifier of the concurrency key.|
-|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key.|
+|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.|
 |» name|string|true|none|Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.|
 |result_info|object|false|none|none|
 |» count|number|true|none|none|
@@ -385828,6 +387025,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/workflows/concurrency 
   -H "X-Auth-Key: ${API_KEY}" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
+    "grouped": true,
     "limit": 1,
     "name": "string"
   }'
@@ -385841,6 +387039,7 @@ Creates an account-scoped concurrency key. Limits count steps still in flight fr
 
 ```json
 {
+  "grouped": true,
   "limit": 1,
   "name": "string"
 }
@@ -385852,7 +387051,8 @@ Creates an account-scoped concurrency key. Limits count steps still in flight fr
 |---|---|---|---|---|
 |account_id|path|string|true|none|
 |body|body|object|true|none|
-|» limit|body|integer|true|Maximum number of steps that may concurrently hold this key.|
+|» grouped|body|boolean|false|Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.|
+|» limit|body|integer|true|Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.|
 |» name|body|string|true|Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.|
 
 > Example responses
@@ -385870,6 +387070,7 @@ Creates an account-scoped concurrency key. Limits count steps still in flight fr
   ],
   "result": {
     "created_on": "1970-01-01T00:00:00Z",
+    "grouped": true,
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "limit": 1,
     "name": "string"
@@ -385947,7 +387148,7 @@ Creates an account-scoped concurrency key. Limits count steps still in flight fr
 |200|OK|The created concurrency key.|Inline|
 |400|Bad Request|Bad Request.|Inline|
 |403|Forbidden|Concurrency keys are not enabled for this account.|Inline|
-|409|Conflict|A concurrency key with this name already exists.|Inline|
+|409|Conflict|A deleted key of this name is still held by running steps and was of the other kind.|Inline|
 
 <h3 id="create-a-concurrency-key-responseschema">Response Schema</h3>
 
@@ -385963,8 +387164,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |result|object|true|none|none|
 |» created_on|string(date-time)|true|none|none|
+|» grouped|boolean|true|none|Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.|
 |» id|string(uuid)|true|none|Stable identifier of the concurrency key.|
-|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key.|
+|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.|
 |» name|string|true|none|Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.|
 |result_info|object|false|none|none|
 |» count|number|true|none|none|
@@ -386080,6 +387282,7 @@ Retrieves a concurrency key and the workflows whose latest version references it
   ],
   "result": {
     "created_on": "1970-01-01T00:00:00Z",
+    "grouped": true,
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "limit": 1,
     "name": "string",
@@ -386179,8 +387382,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |result|object|true|none|none|
 |» created_on|string(date-time)|true|none|none|
+|» grouped|boolean|true|none|Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.|
 |» id|string(uuid)|true|none|Stable identifier of the concurrency key.|
-|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key.|
+|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.|
 |» name|string|true|none|Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.|
 |» referencing_workflows|[object]|true|none|Workflows whose latest deployed version references this key. Blocks deletion while non-empty.|
 |» » version_id|string(uuid)|true|none|none|
@@ -386542,7 +387746,7 @@ Updates the limit of a concurrency key. Applies to instances that start after th
 |key_id|path|string(uuid)|true|Identifier of the concurrency key.|
 |account_id|path|string|true|none|
 |body|body|object|true|none|
-|» limit|body|integer|true|Maximum number of steps that may concurrently hold this key.|
+|» limit|body|integer|true|Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.|
 
 > Example responses
 
@@ -386559,6 +387763,7 @@ Updates the limit of a concurrency key. Applies to instances that start after th
   ],
   "result": {
     "created_on": "1970-01-01T00:00:00Z",
+    "grouped": true,
     "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "limit": 1,
     "name": "string"
@@ -386652,8 +387857,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |result|object|true|none|none|
 |» created_on|string(date-time)|true|none|none|
+|» grouped|boolean|true|none|Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.|
 |» id|string(uuid)|true|none|Stable identifier of the concurrency key.|
-|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key.|
+|» limit|integer|true|none|Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.|
 |» name|string|true|none|Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.|
 |result_info|object|false|none|none|
 |» count|number|true|none|none|
@@ -391211,633 +392417,6 @@ Status Code **404**
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 api_email & api_key & api_token
-</aside>
-
-<h1 id="cloudflare-api-cloudflare-tunnel-hostname">Cloudflare Tunnel Hostname</h1>
-
-## List tunnel hostnames
-
-<a id="opIdcloudflare-tunnel-hostname-list"></a>
-
-> Code samples
-
-```bash
-curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/tunnels/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames \
-  -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}"
-```
-
-`GET /accounts/{account_id}/tunnels/{tunnel_id}/hostnames`
-
-Lists and filters the hostnames assigned to a tunnel.
-
-<h3 id="list-tunnel-hostnames-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|hostname|query|string|false|If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.|
-|canonical|query|boolean|false|If set, only list tunnel hostnames with the specified canonical status.|
-|is_deleted|query|boolean|false|If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.|
-|per_page|query|[tunnel_per_page](#schematunnel_per_page)|false|Number of results to display, up to 1000. The server caps larger values at 1000.|
-|page|query|[tunnel_page_number](#schematunnel_page_number)|false|Page number to return.|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "result": [
-    {
-      "canonical": true,
-      "created_at": "2021-01-25T18:22:34.317854Z",
-      "hostname": "branch-office-1",
-      "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-      "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-    }
-  ],
-  "success": true,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000
-  }
-}
-```
-
-> 4XX Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000
-  }
-}
-```
-
-<h3 id="list-tunnel-hostnames-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|List tunnel hostnames response|[tunnel_hostname_record_response_collection](#schematunnel_hostname_record_response_collection)|
-|4XX|Client Error|List tunnel hostnames response failure|Inline|
-
-<h3 id="list-tunnel-hostnames-responseschema">Response Schema</h3>
-
-Status Code **4XX**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|result|object \| [object] \| string|true|none|none|
-|» *anyOf*|object|false|none|none|
-|» *anyOf*|[object]|false|none|none|
-|*anonymous*|[object]|false|none|none|
-|» *anyOf*|string|false|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-|result|[[tunnel_hostname_record](#schematunnel_hostname_record)]|true|none|Tunnel hostnames on the requested page.|
-|result_info|object|false|none|Pagination metadata for the requested page of tunnel hostnames.|
-|» count|number|false|none|Total number of results for the requested service|
-|» page|number|false|none|Current page within paginated list of results|
-|» per_page|number|false|none|Number of results per page of results|
-|» total_count|number|false|none|Total results available without any search parameters|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
-|result|null|
-|success|false|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key, api_token, user_service_key
-</aside>
-
-## Create a tunnel hostname
-
-<a id="opIdcloudflare-tunnel-hostname-create"></a>
-
-> Code samples
-
-```bash
-curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/tunnels/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames \
-  -X POST \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}" \
-  -d '{
-    "canonical": true,
-    "hostname": "branch-office-1"
-  }'
-```
-
-`POST /accounts/{account_id}/tunnels/{tunnel_id}/hostnames`
-
-Assigns a hostname to a tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.
-
-> Body parameter
-
-```json
-{
-  "canonical": true,
-  "hostname": "branch-office-1"
-}
-```
-
-<h3 id="create-a-tunnel-hostname-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|body|body|[tunnel_post_hostname_record_body](#schematunnel_post_hostname_record_body)|true|none|
-|» canonical|body|boolean|false|Set to `true` to make the new hostname canonical, replacing any existing canonical hostname.<br>If `false` or omitted, the new hostname is canonical only if the tunnel has no active hostnames.<br>|
-|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "result": {
-    "canonical": true,
-    "created_at": "2021-01-25T18:22:34.317854Z",
-    "hostname": "branch-office-1",
-    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-  },
-  "success": true
-}
-```
-
-> 4XX Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-<h3 id="create-a-tunnel-hostname-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Create tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
-|4XX|Client Error|Create tunnel hostname response failure|Inline|
-
-<h3 id="create-a-tunnel-hostname-responseschema">Response Schema</h3>
-
-Status Code **4XX**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|result|object \| [object] \| string|true|none|none|
-|» *anyOf*|object|false|none|none|
-|» *anyOf*|[object]|false|none|none|
-|*anonymous*|[object]|false|none|none|
-|» *anyOf*|string|false|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
-|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
-|» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
-|result|null|
-|success|false|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key, api_token, user_service_key
-</aside>
-
-## Get a tunnel hostname
-
-<a id="opIdcloudflare-tunnel-hostname-get"></a>
-
-> Code samples
-
-```bash
-curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/tunnels/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
-  -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}"
-```
-
-`GET /accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}`
-
-Fetches a hostname assigned to a tunnel.
-
-<h3 id="get-a-tunnel-hostname-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "result": {
-    "canonical": true,
-    "created_at": "2021-01-25T18:22:34.317854Z",
-    "hostname": "branch-office-1",
-    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-  },
-  "success": true
-}
-```
-
-> 4XX Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-<h3 id="get-a-tunnel-hostname-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Get tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
-|4XX|Client Error|Get tunnel hostname response failure|Inline|
-
-<h3 id="get-a-tunnel-hostname-responseschema">Response Schema</h3>
-
-Status Code **4XX**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|result|object \| [object] \| string|true|none|none|
-|» *anyOf*|object|false|none|none|
-|» *anyOf*|[object]|false|none|none|
-|*anonymous*|[object]|false|none|none|
-|» *anyOf*|string|false|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
-|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
-|» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
-|result|null|
-|success|false|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key, api_token, user_service_key
-</aside>
-
-## Delete a tunnel hostname
-
-<a id="opIdcloudflare-tunnel-hostname-delete"></a>
-
-> Code samples
-
-```bash
-curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/tunnels/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
-  -X DELETE \
-  -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}"
-```
-
-`DELETE /accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}`
-
-Deletes a hostname assigned to a tunnel.
-
-<h3 id="delete-a-tunnel-hostname-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "result": {
-    "canonical": true,
-    "created_at": "2021-01-25T18:22:34.317854Z",
-    "hostname": "branch-office-1",
-    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-  },
-  "success": true
-}
-```
-
-> 4XX Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-<h3 id="delete-a-tunnel-hostname-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Delete tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
-|4XX|Client Error|Delete tunnel hostname response failure|Inline|
-
-<h3 id="delete-a-tunnel-hostname-responseschema">Response Schema</h3>
-
-Status Code **4XX**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|result|object \| [object] \| string|true|none|none|
-|» *anyOf*|object|false|none|none|
-|» *anyOf*|[object]|false|none|none|
-|*anonymous*|[object]|false|none|none|
-|» *anyOf*|string|false|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
-|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
-|» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
-|result|null|
-|success|false|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key, api_token, user_service_key
-</aside>
-
-## Update a tunnel hostname
-
-<a id="opIdcloudflare-tunnel-hostname-update"></a>
-
-> Code samples
-
-```bash
-curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/tunnels/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
-  -X PATCH \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}" \
-  -d '{
-    "canonical": true,
-    "hostname": "branch-office-1"
-  }'
-```
-
-`PATCH /accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}`
-
-Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.
-
-> Body parameter
-
-```json
-{
-  "canonical": true,
-  "hostname": "branch-office-1"
-}
-```
-
-<h3 id="update-a-tunnel-hostname-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
-|tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
-|body|body|[tunnel_patch_hostname_record_body](#schematunnel_patch_hostname_record_body)|true|none|
-|» canonical|body|boolean|false|Makes this hostname canonical. `false` is not accepted; make a different hostname canonical to unset this one.|
-|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|false|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-
-#### Enumerated Values
-
-|Parameter|Value|
-|---|---|
-|» canonical|true|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "result": {
-    "canonical": true,
-    "created_at": "2021-01-25T18:22:34.317854Z",
-    "hostname": "branch-office-1",
-    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-  },
-  "success": true
-}
-```
-
-> 4XX Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-<h3 id="update-a-tunnel-hostname-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Update tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
-|4XX|Client Error|Update tunnel hostname response failure|Inline|
-
-<h3 id="update-a-tunnel-hostname-responseschema">Response Schema</h3>
-
-Status Code **4XX**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|result|object \| [object] \| string|true|none|none|
-|» *anyOf*|object|false|none|none|
-|» *anyOf*|[object]|false|none|none|
-|*anonymous*|[object]|false|none|none|
-|» *anyOf*|string|false|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
-|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
-|» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» context|object|false|none|Optional error-specific context.|
-|» message|string|true|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
-|result|null|
-|success|false|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key, api_token, user_service_key
 </aside>
 
 <h1 id="cloudflare-api-url-scanner-deprecated">URL Scanner (Deprecated)</h1>
@@ -405829,6 +406408,1258 @@ Status Code **4XX**
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 api_token, api_email & api_key
+</aside>
+
+<h1 id="cloudflare-api-cloudflare-tunnel-hostname">Cloudflare Tunnel Hostname</h1>
+
+## List device hostnames
+
+<a id="opIdcloudflare-tunnel-warp-device-hostname-list"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}"
+```
+
+`GET /accounts/{account_id}/warp/{tunnel_id}/hostnames`
+
+Lists and filters the hostnames assigned to a device tunnel.
+
+<h3 id="list-device-hostnames-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname|query|string|false|If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.|
+|canonical|query|boolean|false|If set, only list tunnel hostnames with the specified canonical status.|
+|is_deleted|query|boolean|false|If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.|
+|per_page|query|[tunnel_per_page](#schematunnel_per_page)|false|Number of results to display, up to 1000. The server caps larger values at 1000.|
+|page|query|[tunnel_page_number](#schematunnel_page_number)|false|Page number to return.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "canonical": true,
+      "created_at": "2021-01-25T18:22:34.317854Z",
+      "hostname": "branch-office-1",
+      "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+      "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+    }
+  ],
+  "success": true,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000
+  }
+}
+```
+
+<h3 id="list-device-hostnames-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|List tunnel hostnames response|[tunnel_hostname_record_response_collection](#schematunnel_hostname_record_response_collection)|
+|4XX|Client Error|List tunnel hostnames response failure|Inline|
+
+<h3 id="list-device-hostnames-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|[[tunnel_hostname_record](#schematunnel_hostname_record)]|true|none|Tunnel hostnames on the requested page.|
+|result_info|object|false|none|Pagination metadata for the requested page of tunnel hostnames.|
+|» count|number|false|none|Total number of results for the requested service|
+|» page|number|false|none|Current page within paginated list of results|
+|» per_page|number|false|none|Number of results per page of results|
+|» total_count|number|false|none|Total results available without any search parameters|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Create a device hostname
+
+<a id="opIdcloudflare-tunnel-warp-device-hostname-create"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}" \
+  -d '{
+    "canonical": true,
+    "hostname": "branch-office-1"
+  }'
+```
+
+`POST /accounts/{account_id}/warp/{tunnel_id}/hostnames`
+
+Assigns a hostname to a device tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.
+
+> Body parameter
+
+```json
+{
+  "canonical": true,
+  "hostname": "branch-office-1"
+}
+```
+
+<h3 id="create-a-device-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|body|body|[tunnel_post_hostname_record_body](#schematunnel_post_hostname_record_body)|true|none|
+|» canonical|body|boolean|false|Set to `true` to make the new hostname canonical, replacing any existing canonical hostname.<br>If `false` or omitted, the new hostname is canonical only if the tunnel has no active hostnames.<br>|
+|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="create-a-device-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Create tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Create tunnel hostname response failure|Inline|
+
+<h3 id="create-a-device-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Get a device hostname
+
+<a id="opIdcloudflare-tunnel-warp-device-hostname-get"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}"
+```
+
+`GET /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}`
+
+Fetches a hostname assigned to a device tunnel.
+
+<h3 id="get-a-device-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-a-device-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Get tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Get tunnel hostname response failure|Inline|
+
+<h3 id="get-a-device-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Delete a device hostname
+
+<a id="opIdcloudflare-tunnel-warp-device-hostname-delete"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}"
+```
+
+`DELETE /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}`
+
+Deletes a hostname assigned to a device tunnel.
+
+<h3 id="delete-a-device-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="delete-a-device-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Delete tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Delete tunnel hostname response failure|Inline|
+
+<h3 id="delete-a-device-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Update a device hostname
+
+<a id="opIdcloudflare-tunnel-warp-device-hostname-update"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}" \
+  -d '{
+    "canonical": true,
+    "hostname": "branch-office-1"
+  }'
+```
+
+`PATCH /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}`
+
+Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.
+
+> Body parameter
+
+```json
+{
+  "canonical": true,
+  "hostname": "branch-office-1"
+}
+```
+
+<h3 id="update-a-device-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
+|body|body|[tunnel_patch_hostname_record_body](#schematunnel_patch_hostname_record_body)|true|none|
+|» canonical|body|boolean|false|Makes this hostname canonical. `false` is not accepted; make a different hostname canonical to unset this one.|
+|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|false|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» canonical|true|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="update-a-device-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Update tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Update tunnel hostname response failure|Inline|
+
+<h3 id="update-a-device-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## List Mesh node hostnames
+
+<a id="opIdcloudflare-tunnel-warp-connector-hostname-list"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp_connector/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}"
+```
+
+`GET /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames`
+
+Lists and filters the hostnames assigned to a Mesh node tunnel.
+
+<h3 id="list-mesh-node-hostnames-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname|query|string|false|If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.|
+|canonical|query|boolean|false|If set, only list tunnel hostnames with the specified canonical status.|
+|is_deleted|query|boolean|false|If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.|
+|per_page|query|[tunnel_per_page](#schematunnel_per_page)|false|Number of results to display, up to 1000. The server caps larger values at 1000.|
+|page|query|[tunnel_page_number](#schematunnel_page_number)|false|Page number to return.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "canonical": true,
+      "created_at": "2021-01-25T18:22:34.317854Z",
+      "hostname": "branch-office-1",
+      "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+      "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+    }
+  ],
+  "success": true,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000
+  }
+}
+```
+
+<h3 id="list-mesh-node-hostnames-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|List tunnel hostnames response|[tunnel_hostname_record_response_collection](#schematunnel_hostname_record_response_collection)|
+|4XX|Client Error|List tunnel hostnames response failure|Inline|
+
+<h3 id="list-mesh-node-hostnames-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|[[tunnel_hostname_record](#schematunnel_hostname_record)]|true|none|Tunnel hostnames on the requested page.|
+|result_info|object|false|none|Pagination metadata for the requested page of tunnel hostnames.|
+|» count|number|false|none|Total number of results for the requested service|
+|» page|number|false|none|Current page within paginated list of results|
+|» per_page|number|false|none|Number of results per page of results|
+|» total_count|number|false|none|Total results available without any search parameters|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Create a Mesh node hostname
+
+<a id="opIdcloudflare-tunnel-warp-connector-hostname-create"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp_connector/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}" \
+  -d '{
+    "canonical": true,
+    "hostname": "branch-office-1"
+  }'
+```
+
+`POST /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames`
+
+Assigns a hostname to a Mesh node tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.
+
+> Body parameter
+
+```json
+{
+  "canonical": true,
+  "hostname": "branch-office-1"
+}
+```
+
+<h3 id="create-a-mesh-node-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|body|body|[tunnel_post_hostname_record_body](#schematunnel_post_hostname_record_body)|true|none|
+|» canonical|body|boolean|false|Set to `true` to make the new hostname canonical, replacing any existing canonical hostname.<br>If `false` or omitted, the new hostname is canonical only if the tunnel has no active hostnames.<br>|
+|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="create-a-mesh-node-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Create tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Create tunnel hostname response failure|Inline|
+
+<h3 id="create-a-mesh-node-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Get a Mesh node hostname
+
+<a id="opIdcloudflare-tunnel-warp-connector-hostname-get"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp_connector/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}"
+```
+
+`GET /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}`
+
+Fetches a hostname assigned to a Mesh node tunnel.
+
+<h3 id="get-a-mesh-node-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-a-mesh-node-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Get tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Get tunnel hostname response failure|Inline|
+
+<h3 id="get-a-mesh-node-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Delete a Mesh node hostname
+
+<a id="opIdcloudflare-tunnel-warp-connector-hostname-delete"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp_connector/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}"
+```
+
+`DELETE /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}`
+
+Deletes a hostname assigned to a Mesh node tunnel.
+
+<h3 id="delete-a-mesh-node-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="delete-a-mesh-node-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Delete tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Delete tunnel hostname response failure|Inline|
+
+<h3 id="delete-a-mesh-node-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Update a Mesh node hostname
+
+<a id="opIdcloudflare-tunnel-warp-connector-hostname-update"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/699d98642c564d2e855e9661899b7252/warp_connector/f70ff985-a4ef-4643-bbbc-4a0ed4fc8415/hostnames/6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8 \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}" \
+  -d '{
+    "canonical": true,
+    "hostname": "branch-office-1"
+  }'
+```
+
+`PATCH /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}`
+
+Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.
+
+> Body parameter
+
+```json
+{
+  "canonical": true,
+  "hostname": "branch-office-1"
+}
+```
+
+<h3 id="update-a-mesh-node-hostname-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
+|tunnel_id|path|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
+|body|body|[tunnel_patch_hostname_record_body](#schematunnel_patch_hostname_record_body)|true|none|
+|» canonical|body|boolean|false|Makes this hostname canonical. `false` is not accepted; make a different hostname canonical to unset this one.|
+|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|false|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» canonical|true|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="update-a-mesh-node-hostname-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Update tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
+|4XX|Client Error|Update tunnel hostname response failure|Inline|
+
+<h3 id="update-a-mesh-node-hostname-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|» *anyOf*|object|false|none|none|
+|» *anyOf*|[object]|false|none|none|
+|*anonymous*|[object]|false|none|none|
+|» *anyOf*|string|false|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|» tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» context|object|false|none|Optional error-specific context.|
+|» message|string|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
 </aside>
 
 <h1 id="cloudflare-api-workers-account-settings">Workers Account Settings</h1>
@@ -434030,7 +435861,7 @@ Lists and filters hostname routes in an account.
 |account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
 |id|query|[tunnel_hostname_route_id](#schematunnel_hostname_route_id)|false|none|
 |hostname|query|[tunnel_hostname](#schematunnel_hostname)|false|If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.|
-|tunnel_id|query|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|false|If set, only list hostname routes that point to a specific tunnel.|
+|tunnel_id|query|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|false|If set, only list hostname routes that point to a specific tunnel.|
 |comment|query|[tunnel_hostname_query_comment](#schematunnel_hostname_query_comment)|false|none|
 |existed_at|query|[tunnel_existed_at](#schematunnel_existed_at)|false|none|
 |is_deleted|query|boolean|false|none|
@@ -434181,7 +436012,7 @@ Create a hostname route.
 |body|body|object|true|none|
 |» comment|body|[tunnel_hostname_comment](#schematunnel_hostname_comment)|false|An optional description of the hostname route.|
 |» hostname|body|[tunnel_hostname](#schematunnel_hostname)|false|The hostname of the route.|
-|» tunnel_id|body|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|false|UUID of the tunnel.|
+|» tunnel_id|body|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|false|UUID of the tunnel.|
 
 > Example responses
 
@@ -434533,7 +436364,7 @@ Updates a hostname route.
 |body|body|object|true|none|
 |» comment|body|[tunnel_hostname_comment](#schematunnel_hostname_comment)|false|An optional description of the hostname route.|
 |» hostname|body|[tunnel_hostname](#schematunnel_hostname)|false|The hostname of the route.|
-|» tunnel_id|body|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|false|UUID of the tunnel.|
+|» tunnel_id|body|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|false|UUID of the tunnel.|
 
 > Example responses
 
@@ -436455,7 +438286,7 @@ curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d79
 
 `GET /accounts/{account_id}/zt_risk_scoring/summary`
 
-Gets the users in an account that have risk events, with the highest risk level, the event
+Gets the users in an account that have risk events, with the highest recorded risk level, the event
 count, and the time of the last event for each user. The server reads risk events from at most
 180 days before the current time, and after the last reset of each user.
 Returns 404 when the request reaches a server outside of the configured region of the account.
@@ -436553,8 +438384,8 @@ curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d79
 
 `GET /accounts/{account_id}/zt_risk_scoring/{user_id}`
 
-Gets the risk level, the last reset time, and the risk events of one user. The server reads
-risk events from at most 180 days before the current time, and after the last reset of the user.
+Gets the highest recorded risk level after the user's last reset, the reset time, and the
+user's event history. History can include events before the reset, up to 180 days ago.
 Returns 404 when the request reaches a server outside of the configured region of the account.
 
 
@@ -441158,6 +442989,7 @@ Retrieve a list of organizations a particular user has access to. At most one of
           "account_deletion": "string",
           "account_migration": "string",
           "account_mobility": "string",
+          "enterprise_account_creation": "string",
           "enterprise_capability": "string",
           "member_management": "string",
           "sub_org_creation": "string"
@@ -441353,6 +443185,7 @@ non-empty to persist a profile.
         "account_deletion": "string",
         "account_migration": "string",
         "account_mobility": "string",
+        "enterprise_account_creation": "string",
         "enterprise_capability": "string",
         "member_management": "string",
         "sub_org_creation": "string"
@@ -441501,6 +443334,7 @@ Retrieve the details of a certain organization.
         "account_deletion": "string",
         "account_migration": "string",
         "account_mobility": "string",
+        "enterprise_account_creation": "string",
         "enterprise_capability": "string",
         "member_management": "string",
         "sub_org_creation": "string"
@@ -441668,6 +443502,7 @@ endpoint cannot move an organization. Organization names are limited to 65 UTF-8
         "account_deletion": "string",
         "account_migration": "string",
         "account_mobility": "string",
+        "enterprise_account_creation": "string",
         "enterprise_capability": "string",
         "member_management": "string",
         "sub_org_creation": "string"
@@ -512461,6 +514296,13 @@ curl https://api.cloudflare.com/client/v4/user/subscriptions \
 
 Lists all of a user's subscriptions.
 
+<h3 id="get-user-subscriptions-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page|query|integer|false|none|
+|per_page|query|integer|false|none|
+
 > Example responses
 
 > 200 Response
@@ -528671,7 +530513,6 @@ Retrieve a zone's Bot Management Config
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
-    "site_insights_sharing_enabled": true,
     "using_latest_model": true,
     "fight_mode": true,
     "stale_zone_configuration": {
@@ -528746,7 +530587,6 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
-    "site_insights_sharing_enabled": true,
     "fight_mode": true
   }'
 ```
@@ -528825,7 +530665,6 @@ It is strongly recommended that you ensure you have [custom rules](https://devel
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
-  "site_insights_sharing_enabled": true,
   "fight_mode": true
 }
 ```
@@ -528870,7 +530709,6 @@ It is strongly recommended that you ensure you have [custom rules](https://devel
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
-    "site_insights_sharing_enabled": true,
     "using_latest_model": true,
     "fight_mode": true,
     "stale_zone_configuration": {
@@ -575518,6 +577356,7 @@ Gets the Google Tag Gateway configuration for a zone.
   "result": {
     "enabled": true,
     "endpoint": "/metrics",
+    "forwardClientIpHeaders": true,
     "hideOriginalIp": true,
     "measurementId": "GTM-P2F3N47Q",
     "setUpTag": true
@@ -575585,6 +577424,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
   -d '{
     "enabled": true,
     "endpoint": "/metrics",
+    "forwardClientIpHeaders": true,
     "hideOriginalIp": true,
     "measurementId": "GTM-P2F3N47Q",
     "setUpTag": true
@@ -575601,6 +577441,7 @@ Updates the Google Tag Gateway configuration for a zone.
 {
   "enabled": true,
   "endpoint": "/metrics",
+  "forwardClientIpHeaders": true,
   "hideOriginalIp": true,
   "measurementId": "GTM-P2F3N47Q",
   "setUpTag": true
@@ -575615,7 +577456,8 @@ Updates the Google Tag Gateway configuration for a zone.
 |body|body|[google-tag-gateway_google-tag-gateway-config](#schemagoogle-tag-gateway_google-tag-gateway-config)|true|none|
 |» enabled|body|boolean|true|Enables or disables Google Tag Gateway for this zone.|
 |» endpoint|body|string|true|Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).|
-|» hideOriginalIp|body|boolean|false|**Deprecated.** Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.|
+|» forwardClientIpHeaders|body|boolean|false|Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.|
+|» hideOriginalIp|body|boolean|false|**Deprecated.** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.|
 |» measurementId|body|string|true|Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).|
 |» setUpTag|body|boolean \| null|false|Set up the associated Google Tag on the zone automatically when enabled.|
 
@@ -575631,6 +577473,7 @@ Updates the Google Tag Gateway configuration for a zone.
   "result": {
     "enabled": true,
     "endpoint": "/metrics",
+    "forwardClientIpHeaders": true,
     "hideOriginalIp": true,
     "measurementId": "GTM-P2F3N47Q",
     "setUpTag": true
@@ -592928,6 +594771,7 @@ Submit an appeal for a report. Provide either a list of mitigations to appeal, o
 |entity_type|account|
 |entity_type|zone|
 |entity_type|domain|
+|entity_type|workers_script|
 |entity_type|custom_expression|
 |status|pending|
 |status|active|
@@ -620392,7 +622236,7 @@ Response structure when FORMAT JSON is specified in the query. Contains the quer
 |meta|[object]|true|none|none|
 |rows|integer(int64)|true|none|none|
 |rows_before_limit_at_least|integer(int64)|true|none|ClickHouse pre-limit count, or rows when unavailable.|
-|statistics|[analytics-sql_SqlQueryStatistics](#schemaanalytics-sql_sqlquerystatistics)|true|none|none|
+|statistics|[analytics-sql_SqlQueryStatistics](#schemaanalytics-sql_sqlquerystatistics)|true|none|Execution statistics. All counters are zero for queries authorized through Worker script grants.|
 
 <h2 id="tocS_analytics-sql_CustomAttribute">analytics-sql_CustomAttribute</h2>
 <!-- backwards compatibility -->
@@ -620811,7 +622655,7 @@ Whether the dataset is sampled. `unsampled` means every row is recorded. `adapti
 |---|---|---|---|---|
 |data|[object]|true|none|Query result rows keyed by the selected column names.|
 |rows|integer(int64)|true|none|Number of rows in `data`.|
-|statistics|[analytics-sql_SqlQueryStatistics](#schemaanalytics-sql_sqlquerystatistics)|true|none|none|
+|statistics|[analytics-sql_SqlQueryStatistics](#schemaanalytics-sql_sqlquerystatistics)|true|none|Execution statistics. All counters are zero for queries authorized through Worker script grants.|
 
 <h2 id="tocS_analytics-sql_SqlQueryScope">analytics-sql_SqlQueryScope</h2>
 <!-- backwards compatibility -->
@@ -620849,6 +622693,8 @@ Account or zone scope applied to the query. Include exactly one scope tag. Do no
   "rows_read": 0
 }
 ```
+
+Execution statistics. All counters are zero for queries authorized through Worker script grants.
 
 ### Properties
 
@@ -630340,7 +632186,6 @@ Automatically update to the newest bot detection models created by Cloudflare as
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
-  "site_insights_sharing_enabled": true,
   "using_latest_model": true
 }
 ```
@@ -630362,7 +632207,6 @@ Automatically update to the newest bot detection models created by Cloudflare as
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
-|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 
 #### Enumerated Values
@@ -630430,7 +632274,6 @@ Indicates that the bot management cookie can be placed on end user devices acces
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
-  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "auto_update_model": true,
   "bm_cookie_enabled": true,
@@ -630463,7 +632306,6 @@ Indicates that the bot management cookie can be placed on end user devices acces
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
-|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |auto_update_model|[bot-management_auto_update_model](#schemabot-management_auto_update_model)|false|none|Automatically update to the newest bot detection models created by Cloudflare as they are released. [Learn more.](https://developers.cloudflare.com/bots/reference/machine-learning-models#model-versions-and-release-notes)|
 |bm_cookie_enabled|[bot-management_bm_cookie_enabled](#schemabot-management_bm_cookie_enabled)|false|none|Indicates that the bot management cookie can be placed on end user devices accessing the site. Defaults to true|
@@ -630522,7 +632364,6 @@ Indicates that the bot management cookie can be placed on end user devices acces
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
-  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "fight_mode": true,
   "stale_zone_configuration": {
@@ -630553,7 +632394,6 @@ Indicates that the bot management cookie can be placed on end user devices acces
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
-|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |fight_mode|[bot-management_fight_mode](#schemabot-management_fight_mode)|false|none|Whether to enable Bot Fight Mode.|
 |stale_zone_configuration|object|false|read-only|A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades.|
@@ -630614,7 +632454,6 @@ Indicates that the bot management cookie can be placed on end user devices acces
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
-    "site_insights_sharing_enabled": true,
     "using_latest_model": true,
     "fight_mode": true,
     "stale_zone_configuration": {
@@ -630698,7 +632537,6 @@ Specifies the Robots Access Control License variant to use.
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
-  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "fight_mode": true,
   "stale_zone_configuration": {
@@ -631091,7 +632929,6 @@ Indicates that the zone's definitely automated requests are being blocked or cha
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
-  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "optimize_wordpress": true,
   "sbfm_definitely_automated": "allow",
@@ -631121,7 +632958,6 @@ Indicates that the zone's definitely automated requests are being blocked or cha
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
-|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |optimize_wordpress|[bot-management_optimize_wordpress](#schemabot-management_optimize_wordpress)|false|none|Whether to optimize Super Bot Fight Mode protections for Wordpress.|
 |sbfm_definitely_automated|[bot-management_sbfm_definitely_automated](#schemabot-management_sbfm_definitely_automated)|false|none|Super Bot Fight Mode (SBFM) action to take on definitely automated requests.|
@@ -631212,7 +633048,6 @@ Indicates that the zone's likely automated requests are being blocked or challen
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
-  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "optimize_wordpress": true,
   "sbfm_definitely_automated": "allow",
@@ -631242,7 +633077,6 @@ Indicates that the zone's likely automated requests are being blocked or challen
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
-|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |optimize_wordpress|[bot-management_optimize_wordpress](#schemabot-management_optimize_wordpress)|false|none|Whether to optimize Super Bot Fight Mode protections for Wordpress.|
 |sbfm_definitely_automated|[bot-management_sbfm_definitely_automated](#schemabot-management_sbfm_definitely_automated)|false|none|Super Bot Fight Mode (SBFM) action to take on definitely automated requests.|
@@ -631336,19 +633170,6 @@ Super Bot Fight Mode (SBFM) action to take on verified bots requests.
 ```
 
 Indicates that the zone's verified bot requests are being blocked.
-
-<h2 id="tocS_bot-management_site_insights_sharing_enabled">bot-management_site_insights_sharing_enabled</h2>
-<!-- backwards compatibility -->
-<a id="schemabot-management_site_insights_sharing_enabled"></a>
-<a id="schema_bot-management_site_insights_sharing_enabled"></a>
-<a id="tocSbot-management_site_insights_sharing_enabled"></a>
-<a id="tocsbot-management_site_insights_sharing_enabled"></a>
-
-```json
-true
-```
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
 
 <h2 id="tocS_bot-management_suppress_session_score">bot-management_suppress_session_score</h2>
 <!-- backwards compatibility -->
@@ -640002,7 +641823,7 @@ An image registry added in a customer account.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|bytes_reclaimed|integer|true|none|The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.|
+|bytes_reclaimed|integer|true|none|The bytes of snapshot data this deletion removed from the registry. Data still used by another snapshot or image is kept and not counted.|
 |id|[cc_SnapshotID](#schemacc_snapshotid)|true|none|The ID of a snapshot.|
 
 <h2 id="tocS_cc_DeploymentObservability">cc_DeploymentObservability</h2>
@@ -641143,6 +642964,29 @@ This reference does not contain or upload the secret value.
 |---|---|
 |snapshot_type|rootfs|
 |snapshot_type|directory|
+
+<h2 id="tocS_cc_SnapshotDeletionInProgress">cc_SnapshotDeletionInProgress</h2>
+<!-- backwards compatibility -->
+<a id="schemacc_snapshotdeletioninprogress"></a>
+<a id="schema_cc_SnapshotDeletionInProgress"></a>
+<a id="tocScc_snapshotdeletioninprogress"></a>
+<a id="tocscc_snapshotdeletioninprogress"></a>
+
+```json
+{
+  "bytes_reclaimed": 0,
+  "id": "string"
+}
+```
+
+The deletion is still running and continues on its own.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|bytes_reclaimed|integer|true|none|The bytes of snapshot data this deletion has removed from the registry so far.|
+|id|[cc_SnapshotID](#schemacc_snapshotid)|true|none|The ID of a snapshot.|
 
 <h2 id="tocS_cc_SnapshotID">cc_SnapshotID</h2>
 <!-- backwards compatibility -->
@@ -685778,6 +687622,7 @@ List of expressions to detect usernames in write HTTP requests.
 {
   "enabled": true,
   "endpoint": "/metrics",
+  "forwardClientIpHeaders": true,
   "hideOriginalIp": true,
   "measurementId": "GTM-P2F3N47Q",
   "setUpTag": true
@@ -685792,7 +687637,8 @@ Google Tag Gateway configuration for a zone.
 |---|---|---|---|---|
 |enabled|boolean|true|none|Enables or disables Google Tag Gateway for this zone.|
 |endpoint|string|true|none|Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).|
-|hideOriginalIp|boolean|false|none|**Deprecated.** Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.|
+|forwardClientIpHeaders|boolean|false|none|Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.|
+|hideOriginalIp|boolean|false|none|**Deprecated.** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.|
 |measurementId|string|true|none|Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).|
 |setUpTag|boolean \| null|false|none|Set up the associated Google Tag on the zone automatically when enabled.|
 
@@ -685807,6 +687653,7 @@ Google Tag Gateway configuration for a zone.
 {
   "enabled": true,
   "endpoint": "/metrics",
+  "forwardClientIpHeaders": true,
   "hideOriginalIp": true,
   "measurementId": "GTM-P2F3N47Q",
   "setUpTag": true
@@ -685819,7 +687666,8 @@ Google Tag Gateway configuration for a zone.
 |---|---|---|---|---|
 |enabled|boolean|true|none|Enables or disables Google Tag Gateway for this zone.|
 |endpoint|string|true|none|Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).|
-|hideOriginalIp|boolean|true|none|**Deprecated.** Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.|
+|forwardClientIpHeaders|boolean|false|none|Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.|
+|hideOriginalIp|boolean|true|none|**Deprecated.** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.|
 |measurementId|string|true|none|Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).|
 |setUpTag|boolean \| null|false|none|Set up the associated Google Tag on the zone automatically when enabled.|
 
@@ -711859,7 +713707,7 @@ Per-source toggles controlling which route sources are redistributed into BGP. E
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|static:wan|boolean|true|none|Redistribute static WAN routes into BGP|
+|static:wan|boolean|true|none|Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.|
 
 <h2 id="tocS_magic_bgp_settings">magic_bgp_settings</h2>
 <!-- backwards compatibility -->
@@ -711882,8 +713730,8 @@ Per-source toggles controlling which route sources are redistributed into BGP. E
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|cloudflare_asn|integer(uint32)|true|none|Route advertisements from Cloudflare to ramps in this account will use this ASN.|
-|modified_on|string(date-time)|false|none|none|
+|cloudflare_asn|integer(uint32)|true|none|The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.|
+|modified_on|string(date-time)|false|none|When the BGP settings were last modified. Absent if the account's BGP settings have never been updated.|
 |redistribute|[magic_bgp_redistribute_sources](#schemamagic_bgp_redistribute_sources)|true|none|Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.|
 
 <h2 id="tocS_magic_bgp_status_with_state">magic_bgp_status_with_state</h2>
@@ -717612,13 +719460,13 @@ Partial update for a BGP filter profile. At least one property must be provided;
 }
 ```
 
-Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.
+Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|static:wan|boolean|false|none|Redistribute static WAN routes into BGP|
+|static:wan|boolean|false|none|Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.|
 
 <h2 id="tocS_magic_update_bgp_settings_request">magic_update_bgp_settings_request</h2>
 <!-- backwards compatibility -->
@@ -717636,12 +719484,14 @@ Per-source toggles controlling which route sources are redistributed into BGP. E
 }
 ```
 
+Fields that are omitted or null keep their current values.
+
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|cloudflare_asn|integer(uint32)|false|none|Route advertisements from Cloudflare to ramps in this account will use this ASN.|
-|redistribute|[magic_update_bgp_settings_redistribute_sources](#schemamagic_update_bgp_settings_redistribute_sources)|false|none|Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.|
+|cloudflare_asn|integer(uint32)|false|none|The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.|
+|redistribute|[magic_update_bgp_settings_redistribute_sources](#schemamagic_update_bgp_settings_redistribute_sources)|false|none|Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.|
 
 <h2 id="tocS_magic_vlan_tag">magic_vlan_tag</h2>
 <!-- backwards compatibility -->
@@ -730554,14 +732404,16 @@ Instructions for obtaining credentials.
       {
         "display_name": "string",
         "id": "string",
-        "path": "string"
+        "path": "string",
+        "uri": "http://example.com"
       }
     ],
     "projects": [
       {
         "display_name": "string",
         "id": "string",
-        "path": "string"
+        "path": "string",
+        "uri": "http://example.com"
       }
     ]
   }
@@ -730606,14 +732458,16 @@ Vendor-specific integration configuration returned by the API.
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ],
         "projects": [
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ]
       }
@@ -730679,14 +732533,16 @@ Vendor-specific integration configuration returned by the API.
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ],
         "projects": [
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ]
       }
@@ -730752,14 +732608,16 @@ Vendor-specific integration configuration returned by the API.
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ],
         "projects": [
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ]
       }
@@ -730825,14 +732683,16 @@ Vendor-specific integration configuration returned by the API.
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ],
         "projects": [
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ]
       }
@@ -730898,14 +732758,16 @@ Vendor-specific integration configuration returned by the API.
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ],
         "projects": [
           {
             "display_name": "string",
             "id": "string",
-            "path": "string"
+            "path": "string",
+            "uri": "http://example.com"
           }
         ]
       }
@@ -731031,14 +732893,16 @@ Serializer for v2 integration create requests.
         {
           "display_name": "string",
           "id": "string",
-          "path": "string"
+          "path": "string",
+          "uri": "http://example.com"
         }
       ],
       "projects": [
         {
           "display_name": "string",
           "id": "string",
-          "path": "string"
+          "path": "string",
+          "uri": "http://example.com"
         }
       ]
     }
@@ -731108,14 +732972,16 @@ Serializer for v2 integration detail response with use cases.
         {
           "display_name": "string",
           "id": "string",
-          "path": "string"
+          "path": "string",
+          "uri": "http://example.com"
         }
       ],
       "projects": [
         {
           "display_name": "string",
           "id": "string",
-          "path": "string"
+          "path": "string",
+          "uri": "http://example.com"
         }
       ]
     }
@@ -731287,14 +733153,16 @@ Serializer for v2 integration list responses.
             {
               "display_name": "string",
               "id": "string",
-              "path": "string"
+              "path": "string",
+              "uri": "http://example.com"
             }
           ],
           "projects": [
             {
               "display_name": "string",
               "id": "string",
-              "path": "string"
+              "path": "string",
+              "uri": "http://example.com"
             }
           ]
         }
@@ -731535,14 +733403,16 @@ Permission/scope with severity for display.
     {
       "display_name": "string",
       "id": "string",
-      "path": "string"
+      "path": "string",
+      "uri": "http://example.com"
     }
   ],
   "projects": [
     {
       "display_name": "string",
       "id": "string",
-      "path": "string"
+      "path": "string",
+      "uri": "http://example.com"
     }
   ]
 }
@@ -731568,7 +733438,8 @@ Selected GitLab groups and projects returned by the API.
 {
   "display_name": "string",
   "id": "string",
-  "path": "string"
+  "path": "string",
+  "uri": "http://example.com"
 }
 ```
 
@@ -731579,6 +733450,7 @@ Selected GitLab groups and projects returned by the API.
 |display_name|string|true|none|Human-readable GitLab resource name.|
 |id|string|true|none|GitLab resource ID as a string-encoded positive integer.|
 |path|string|true|none|Full GitLab resource path.|
+|uri|string(uri)|true|none|URI of the GitLab resource page.|
 
 <h2 id="tocS_one_SetupFlow">one_SetupFlow</h2>
 <!-- backwards compatibility -->
@@ -732558,6 +734430,7 @@ one of business name, address, phone, or email must be non-empty.
       "account_deletion": "string",
       "account_migration": "string",
       "account_mobility": "string",
+      "enterprise_account_creation": "string",
       "enterprise_capability": "string",
       "member_management": "string",
       "sub_org_creation": "string"
@@ -732608,6 +734481,7 @@ References an Organization in the Cloudflare data model.
   "account_deletion": "string",
   "account_migration": "string",
   "account_mobility": "string",
+  "enterprise_account_creation": "string",
   "enterprise_capability": "string",
   "member_management": "string",
   "sub_org_creation": "string"
@@ -732625,6 +734499,7 @@ Enable features for Organizations.
 |account_deletion|string|true|none|none|
 |account_migration|string|true|none|none|
 |account_mobility|string|true|none|none|
+|enterprise_account_creation|string|true|none|none|
 |enterprise_capability|string|true|none|none|
 |member_management|string|true|none|none|
 |sub_org_creation|string|true|none|none|
@@ -760619,7 +762494,7 @@ The high_dlp risk behavior and its DLP configuration.
 "unset"
 ```
 
-Highest risk level. The value is unset when no event maps to a configured behavior.
+Highest recorded risk level. The value is unset when no event has a recognized level.
 
 <h2 id="tocS_risk-scoring_Points">risk-scoring_Points</h2>
 <!-- backwards compatibility -->
@@ -760740,7 +762615,7 @@ The risk events of one user on one calendar day.
 |event_count|integer|true|none|Number of events in the cluster.|
 |events|[[risk-scoring_RiskEvent](#schemarisk-scoring_riskevent)]|true|none|At most 25 events of the cluster, oldest first.|
 |first_event_time|string(date-time)|true|none|Time of the first event in the cluster.|
-|highest_risk_level|[risk-scoring_MaxRiskLevel](#schemarisk-scoring_maxrisklevel)|true|none|Highest risk level. The value is unset when no event maps to a configured behavior.|
+|highest_risk_level|[risk-scoring_MaxRiskLevel](#schemarisk-scoring_maxrisklevel)|true|none|Highest recorded risk level. The value is unset when no event has a recognized level.|
 |last_event_time|string(date-time)|true|none|Time of the last event in the cluster.|
 |points|integer|true|none|Sum of the points of all events in the cluster.|
 |start_time|string(date-time)|true|none|Start of the calendar day of the cluster, in the requested time zone.|
@@ -760793,7 +762668,7 @@ The risk events of one user on one calendar day.
 }
 ```
 
-Risk level, last reset time, and daily risk event clusters of one user.
+Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level.
 
 ### Properties
 
@@ -760871,7 +762746,7 @@ Risk level, last reset time, and daily risk event clusters of one user.
 |errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
 |messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
 |success|boolean|true|none|Whether the API call was successful.|
-|result|[risk-scoring_RiskEventClusters](#schemarisk-scoring_riskeventclusters)|false|none|Risk level, last reset time, and daily risk event clusters of one user.|
+|result|[risk-scoring_RiskEventClusters](#schemarisk-scoring_riskeventclusters)|false|none|Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level.|
 |result_info|[risk-scoring_ResultInfo](#schemarisk-scoring_resultinfo)|false|none|Pagination information. The server always returns every field.|
 
 #### Enumerated Values
@@ -760906,7 +762781,7 @@ Risk level, last reset time, and daily risk event clusters of one user.
 }
 ```
 
-Risk level, last reset time, and risk events of one user.
+Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.
 
 ### Properties
 
@@ -760971,7 +762846,7 @@ Risk level, last reset time, and risk events of one user.
 |errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
 |messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
 |success|boolean|true|none|Whether the API call was successful.|
-|result|[risk-scoring_RiskEvents](#schemarisk-scoring_riskevents)|false|none|Risk level, last reset time, and risk events of one user.|
+|result|[risk-scoring_RiskEvents](#schemarisk-scoring_riskevents)|false|none|Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.|
 |result_info|[risk-scoring_ResultInfo](#schemarisk-scoring_resultinfo)|false|none|Pagination information. The server always returns every field.|
 
 #### Enumerated Values
@@ -761208,7 +763083,7 @@ Risk summary of one user.
 |email|string|true|none|Email address of the user.|
 |event_count|integer|true|none|Number of risk events of the user.|
 |last_event|string(date-time)|true|none|Time of the most recent risk event of the user.|
-|max_risk_level|[risk-scoring_MaxRiskLevel](#schemarisk-scoring_maxrisklevel)|true|none|Highest risk level. The value is unset when no event maps to a configured behavior.|
+|max_risk_level|[risk-scoring_MaxRiskLevel](#schemarisk-scoring_maxrisklevel)|true|none|Highest recorded risk level. The value is unset when no event has a recognized level.|
 |name|string|true|none|Name of the user.|
 |user_id|string(uuid)|true|none|User ID (UUID v4).|
 
@@ -765342,6 +767217,7 @@ Which file extensions to minify automatically.
     "bic": true,
     "content_converter": true,
     "disable_apps": true,
+    "disable_google_tag_gateway": true,
     "disable_pay_per_crawl": true,
     "disable_rum": true,
     "disable_zaraz": true,
@@ -791847,7 +793723,7 @@ Cloudflare Tunnel configuration
 |config|[tunnel_config](#schematunnel_config)|false|none|The tunnel configuration and ingress rules.|
 |created_at|[tunnel_timestamp](#schematunnel_timestamp)|false|none|none|
 |source|[tunnel_config_src-2](#schematunnel_config_src-2)|false|none|Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel's configuration on the Zero Trust dashboard.|
-|tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|false|read-only|UUID of the tunnel.|
+|tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|false|read-only|UUID of the tunnel.|
 |version|[tunnel_config_version-2](#schematunnel_config_version-2)|false|none|The version of the Tunnel Configuration.|
 
 #### Enumerated Values
@@ -792203,7 +794079,7 @@ If set, only list hostname routes with the given comment.
 |created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
 |hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
 |id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
-|tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
+|tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|none|UUID of the tunnel.|
 
 <h2 id="tocS_tunnel_hostname_record_canonical">tunnel_hostname_record_canonical</h2>
 <!-- backwards compatibility -->
@@ -792359,7 +794235,7 @@ A single DNS label assigned to the tunnel. The value is normalized to lowercase 
 |hostname|[tunnel_hostname](#schematunnel_hostname)|false|none|The hostname of the route.|
 |id|[tunnel_hostname_route_id](#schematunnel_hostname_route_id)|false|none|The hostname route ID.|
 |tun_type|object|false|none|none|
-|tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|false|none|UUID of the tunnel.|
+|tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|false|none|UUID of the tunnel.|
 |tunnel_name|[tunnel_tunnel_name-2](#schematunnel_tunnel_name-2)|false|none|A user-friendly name for a tunnel.|
 
 <h2 id="tocS_tunnel_hostname_route_id">tunnel_hostname_route_id</h2>
@@ -792710,7 +794586,7 @@ Management resources the token will have access to.
 |configuration_version|integer|true|none|Monotonically increasing configuration version, incremented on each PUT.|
 |created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
 |ha_mode|[tunnel_mesh_ha_mode](#schematunnel_mesh_ha_mode)|true|none|High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface.|
-|tunnel_id|[tunnel_tunnel_id-3](#schematunnel_tunnel_id-3)|true|read-only|UUID of the tunnel.|
+|tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|read-only|UUID of the tunnel.|
 |updated_at|[tunnel_updated_at](#schematunnel_updated_at)|false|read-only|Timestamp of the last update. Null if never updated.|
 
 #### Enumerated Values

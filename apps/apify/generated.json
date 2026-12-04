@@ -1,7 +1,7 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "generated": true,
     "config": "91861e723019c962cc449298708172ebdeed15ea3cc5ab783d92eef1e5cbbb23",
     "sources": {
@@ -190,8 +190,8 @@
         "sha256": "7f1328d07b4bc5bcd6a9d6d53ee429a5d4ba14d01cb26d42e1b8eb74bcb2f9fa"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/responses/Unauthorized.yaml": {
-        "etag": "W/\"8c2293688da7aafa295d4a2ae17bb26a57c3be83717109bf93f1f5aa324031c2\"",
-        "sha256": "bcea4a98f5e7c73b8c16c62e3775874f2f234ec8fe58b2cf64c16b2a79d6904b"
+        "etag": "W/\"b94604e57a2a8a9da18c522516e2b4544ad382abf96a7a57a312e0661b2d417d\"",
+        "sha256": "989fc6ef2b00e7512931f2ddf1334bc28568c6bd4b27ea6a7b96e77847d0edaa"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/responses/UnsupportedMediaType.yaml": {
         "etag": "W/\"c28c6155fa9ccc9047d41ab223565de4483050673e3c106f1d46e78f38f8faf0\"",
@@ -1246,8 +1246,8 @@
         "sha256": "ab9fdbc2e4957d8e9dd243851a3e9fb32dce3d178c6f69f4193d06e92960f205"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/version.yaml": {
-        "etag": "W/\"370a11444b721e54690db1e34eb109f9a67aeb5d8de96c90b5a3295d64177a0a\"",
-        "sha256": "3b5e8fbd7668a4963cc111bb876eb27c362a3469ffbb629ff52aab617307e044"
+        "etag": "W/\"cce3ed9dc1e7355de296679523bd8aa73230933218aeb23d4c913073bec0fd9e\"",
+        "sha256": "72e43a499365776478ea780150515c1e43f1213f58ae80e04882c3653959165a"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/x-tag-groups.yaml": {
         "etag": "W/\"6a8ea8954dd13c72457bec419acb17a34592b194dc2ebbf456da1066f996f847\"",

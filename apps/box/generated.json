@@ -1,14 +1,14 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "generated": true,
     "config": "ef494611a2053b881744af3791d017bc31c053571851fca071beeb01773f2c60",
     "sources": {
       "https://raw.githubusercontent.com/box/box-openapi/main/openapi.json": {
-        "etag": "W/\"494daf6b87e5aa9ee6a4fcb7c74dced297bddfa51099dd91632effbb0cc2dedb\"",
-        "sha256": "16aa296a6f9acd61980e0f0506d49469bf59a73d1f9214acd7efc3658b79e020",
-        "canonical": "be16e0def467cb1062ed61a7d1eb856dbf3f8a4183a5043c5b25bad8e12c2b34"
+        "etag": "W/\"fec1f876d8a1fe6d8d38644253ace9d44ed8f9237f3cc730b311e28f9d752b80\"",
+        "sha256": "2051af8a69f90800dd047c062e5e5881ee9a8f87695b27be9d2a7ca627d73d26",
+        "canonical": "c54d6bc1d701767ed4a48adf1394083fa2c7834f75c224d5e4d31e68fad19659"
       }
     },
     "typecheck": {

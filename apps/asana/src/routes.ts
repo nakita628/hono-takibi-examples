@@ -2852,7 +2852,7 @@ const TimePeriodCompactSchema = z
   })
   .openapi({
     description:
-      '<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>time_periods:read</code></p>\n\nA generic Asana Resource, containing a globally unique identifier.',
+      '<p><strong style={{ color: "#4573D2" }}>Full object is not available with standard granular scopes</strong></p>\n\nA generic Asana Resource, containing a globally unique identifier.',
     required: [],
   })
   .openapi('TimePeriodCompact')
@@ -6522,6 +6522,43 @@ const TaskStoryCreateRequestSchema = StoryBaseSchema.and(
     .openapi({ required: [] }),
 ).openapi('TaskStoryCreateRequest')
 
+const ReactionRequestSchema = z
+  .object({
+    emoji: z
+      .string()
+      .openapi({
+        description:
+          'The emoji to react with, including any skin tone modifier. Must be a valid emoji from the currently supported emoji version.',
+        example: '🎉',
+      }),
+    reacted: z
+      .boolean()
+      .openapi({
+        description:
+          "`true` adds the reaction; `false` removes it. Only the authenticated user's own reaction is removed.",
+        example: true,
+      }),
+  })
+  .openapi({
+    description: 'An emoji reaction to add or remove for the authenticated user.',
+    required: ['emoji', 'reacted'],
+  })
+  .openapi('ReactionRequest')
+
+const StoryUpdateRequestSchema = StoryBaseSchema.and(
+  z
+    .object({
+      reactions: z
+        .array(ReactionRequestSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            'Emoji reactions to add or remove on the story, attributed to the authenticated user. Reactions from other users are not affected. Returns `400` if an emoji is invalid, or adding an emoji would exceed the maximum number of unique emojis on the story.',
+        }),
+    })
+    .openapi({ required: [] }),
+).openapi('StoryUpdateRequest')
+
 const StoryResponseDatesSchema = z
   .object({
     start_on: z.iso
@@ -7507,7 +7544,7 @@ const TaskBaseSchema = TaskCompactSchema.and(
         .exactOptional()
         .openapi({
           description:
-            '<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p>\n\n*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.',
+            '<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p>\n\n*Create-only*. Array of projects this task is associated with and the section it is in. At task creation time, this array can be used to add the task to specific sections. After task creation, these associations can be modified using the `addProject` and `removeProject` endpoints. Note that over time, more types of memberships may be added to this property.',
           readOnly: true,
         }),
       modified_at: z.iso
@@ -8065,7 +8102,7 @@ const TaskResponseSchema = TaskBaseSchema.and(
         .exactOptional()
         .openapi({
           description:
-            '<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code>, <code>project_sections:read</code></p>\n\nOpt-in, read-only. The union of direct and inherited memberships for this task. If the task is both directly associated with and inherits the same project, the direct membership takes precedence.',
+            '<p><strong style={{ color: "#4573D2" }}>Full object requires scope: </strong><code>projects:read</code></p>\n\nOpt-in, read-only. The union of direct and inherited memberships for this task. If the task is both directly associated with and inherits the same project, the direct membership takes precedence.',
           readOnly: true,
         }),
       tags: z
@@ -12982,7 +13019,7 @@ const Oauth2SecurityScheme = {
         'tasks:read': 'View access to tasks',
         'tasks:write': 'Create and modify access to tasks',
         'tasks:delete': 'Delete access to tasks',
-        'task_custom_types:read': 'View access to task custom types',
+        'task_custom_types:read': 'Deprecated; available only to apps already using this scope',
         'task_templates:read': 'View access to task templates',
         'team_memberships:read': 'View access to team memberships',
         'portfolios:read': 'View access to portfolios',
@@ -13020,6 +13057,7 @@ const Oauth2SecurityScheme = {
         'webhooks:write': 'Create and modify access to webhooks',
         'webhooks:delete': 'Delete access to webhooks',
         'workspaces:read': 'View access to workspaces',
+        'workspaces.typeahead:read': 'Search workspace resources using typeahead',
       },
     },
   },
@@ -22383,7 +22421,7 @@ export const getGoalsGoalGidRoute = createRoute({
   tags: ['Goals'],
   summary: 'Get a goal',
   description:
-    '<b>Required scope: </b><code>goals:read</code>\n\n<table>\n  <tr>\n    <th>Field</th>\n    <th>Required Scope</th>\n  </tr>\n  <tr>\n    <td><code>time_period</code></td>\n    <td><code>time_periods:read</code></td>\n  </tr>\n</table>\n\nReturns the complete goal record for a single goal.',
+    '<b>Required scope: </b><code>goals:read</code>\n\n<table>\n  <tr>\n    <th>Field</th>\n    <th>Required Scope</th>\n  </tr>\n  <tr>\n    <td><code>time_period</code></td>\n    <td>Not available with standard granular scopes</td>\n  </tr>\n</table>\n\nReturns the complete goal record for a single goal.',
   operationId: 'getGoal',
   request: {
     params: z.object({ goal_gid: GoalPathGidParamsSchema }),
@@ -45227,7 +45265,7 @@ export const putStoriesStoryGidRoute = createRoute({
   tags: ['Stories'],
   summary: 'Update a story',
   description:
-    '<b>Required scope: </b><code>stories:write</code>\n\nUpdates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of `text` and `html_text` can be specified.',
+    "<b>Required scope: </b><code>stories:write</code>\n\nUpdates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of `text` and `html_text` can be specified. Use `reactions` to add or remove the authenticated user's emoji reactions on the story.",
   operationId: 'updateStory',
   request: {
     params: z.object({ story_gid: StoryPathGidParamsSchema }),
@@ -45711,7 +45749,9 @@ export const putStoriesStoryGidRoute = createRoute({
       description: 'The comment story to update.',
       content: {
         'application/json': {
-          schema: z.object({ data: StoryBaseSchema.exactOptional() }).openapi({ required: [] }),
+          schema: z
+            .object({ data: StoryUpdateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
         },
       },
       required: true,
@@ -52254,7 +52294,7 @@ export const getTasksTaskGidRoute = createRoute({
   tags: ['Tasks'],
   summary: 'Get a task',
   description:
-    '<b>Required scope: </b><code>tasks:read</code>\n\n<table>\n  <tr>\n    <th>Field</th>\n    <th>Required Scope</th>\n  </tr>\n  <tr>\n    <td><code>memberships</code></td>\n    <td><code>projects:read</code>, <code>project_sections:read</code></td>\n  </tr>\n  <tr>\n    <td><code>effective_memberships</code></td>\n    <td><code>projects:read</code>, <code>project_sections:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type_status_option</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>actual_time_minutes</code></td>\n    <td><code>time_tracking_entries:read</code></td>\n  </tr>\n</table>\n\nReturns the complete task record for a single task.',
+    '<b>Required scope: </b><code>tasks:read</code>\n\n<table>\n  <tr>\n    <th>Field</th>\n    <th>Required Scope</th>\n  </tr>\n  <tr>\n    <td><code>memberships</code></td>\n    <td><code>projects:read</code></td>\n  </tr>\n  <tr>\n    <td><code>effective_memberships</code></td>\n    <td><code>projects:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type_status_option</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>actual_time_minutes</code></td>\n    <td><code>time_tracking_entries:read</code></td>\n  </tr>\n</table>\n\nReturns the complete task record for a single task.',
   operationId: 'getTask',
   request: {
     params: z.object({ task_gid: TaskPathGidParamsSchema }),
@@ -58431,7 +58471,7 @@ export const getWorkspacesWorkspaceGidTasksCustomIdCustomIdRoute = createRoute({
   tags: ['Tasks'],
   summary: 'Get a task for a given custom ID',
   description:
-    '<b>Required scope: </b><code>tasks:read</code>\n\n<table>\n  <tr>\n    <th>Field</th>\n    <th>Required Scope</th>\n  </tr>\n  <tr>\n    <td><code>memberships</code></td>\n    <td><code>projects:read</code>, <code>project_sections:read</code></td>\n  </tr>\n  <tr>\n    <td><code>effective_memberships</code></td>\n    <td><code>projects:read</code>, <code>project_sections:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type_status_option</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>actual_time_minutes</code></td>\n    <td><code>time_tracking_entries:read</code></td>\n  </tr>\n</table>\n\nReturns a task given a custom ID shortcode.',
+    '<b>Required scope: </b><code>tasks:read</code>\n\n<table>\n  <tr>\n    <th>Field</th>\n    <th>Required Scope</th>\n  </tr>\n  <tr>\n    <td><code>memberships</code></td>\n    <td><code>projects:read</code></td>\n  </tr>\n  <tr>\n    <td><code>effective_memberships</code></td>\n    <td><code>projects:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>custom_type_status_option</code></td>\n    <td><code>custom_types:read</code></td>\n  </tr>\n  <tr>\n    <td><code>actual_time_minutes</code></td>\n    <td><code>time_tracking_entries:read</code></td>\n  </tr>\n</table>\n\nReturns a task given a custom ID shortcode.',
   operationId: 'getTaskForCustomID',
   request: {
     params: z.object({

@@ -116,6 +116,7 @@ import {
   getApiV2DagsDagIdTasksTaskIdRoute,
   getApiV2TriggersRoute,
   getApiV2TriggersTriggerIdRoute,
+  getApiV2TriggersTriggerIdLogsRoute,
   deleteApiV2VariablesVariableKeyRoute,
   getApiV2VariablesVariableKeyRoute,
   patchApiV2VariablesVariableKeyRoute,
@@ -256,6 +257,7 @@ import {
   getApiV2DagsDagIdTasksTaskIdRouteHandler,
   getApiV2TriggersRouteHandler,
   getApiV2TriggersTriggerIdRouteHandler,
+  getApiV2TriggersTriggerIdLogsRouteHandler,
   deleteApiV2VariablesVariableKeyRouteHandler,
   getApiV2VariablesVariableKeyRouteHandler,
   patchApiV2VariablesVariableKeyRouteHandler,
@@ -528,6 +530,7 @@ export const api = app
   .openapi(getApiV2DagsDagIdTasksTaskIdRoute, getApiV2DagsDagIdTasksTaskIdRouteHandler)
   .openapi(getApiV2TriggersRoute, getApiV2TriggersRouteHandler)
   .openapi(getApiV2TriggersTriggerIdRoute, getApiV2TriggersTriggerIdRouteHandler)
+  .openapi(getApiV2TriggersTriggerIdLogsRoute, getApiV2TriggersTriggerIdLogsRouteHandler)
   .openapi(deleteApiV2VariablesVariableKeyRoute, deleteApiV2VariablesVariableKeyRouteHandler)
   .openapi(getApiV2VariablesVariableKeyRoute, getApiV2VariablesVariableKeyRouteHandler)
   .openapi(patchApiV2VariablesVariableKeyRoute, patchApiV2VariablesVariableKeyRouteHandler)

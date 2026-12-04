@@ -1299,9 +1299,24 @@ const SearchParamsAllowReRankingSchema = z
   .openapi({ required: [] })
   .openapi('SearchParamsAllowReRanking')
 
+const DisableNeuralSearchSchema = z
+  .boolean()
+  .default(false)
+  .openapi({
+    description: 'Whether to disable NeuralSearch for this search.',
+    'x-categories': ['Query strategy'],
+  })
+  .openapi('DisableNeuralSearch')
+
+const SearchParamsDisableNeuralSearchSchema = z
+  .strictObject({ disableNeuralSearch: DisableNeuralSearchSchema.exactOptional() })
+  .openapi({ required: [] })
+  .openapi('SearchParamsDisableNeuralSearch')
+
 type SearchParamsObjectType = z.infer<typeof BaseSearchParamsSchema> &
   z.infer<typeof IndexSettingsAsSearchParamsSchema> &
-  z.infer<typeof SearchParamsAllowReRankingSchema>
+  z.infer<typeof SearchParamsAllowReRankingSchema> &
+  z.infer<typeof SearchParamsDisableNeuralSearchSchema>
 
 const ParamsAsStringSchema = z
   .string()
@@ -1323,9 +1338,9 @@ const SearchParamsStringSchema = z
   .openapi('SearchParamsString')
 
 const SearchParamsObjectSchema: z.ZodType<SearchParamsObjectType> = (() => {
-  const Schema = BaseSearchParamsSchema.and(IndexSettingsAsSearchParamsSchema).and(
-    SearchParamsAllowReRankingSchema,
-  )
+  const Schema = BaseSearchParamsSchema.and(IndexSettingsAsSearchParamsSchema)
+    .and(SearchParamsAllowReRankingSchema)
+    .and(SearchParamsDisableNeuralSearchSchema)
   return z.preprocess((val: z.input<typeof Schema>, ctx) => {
     ;((ctx) => {
       const o = ctx.value
@@ -1382,6 +1397,11 @@ const SearchParamsObjectSchema: z.ZodType<SearchParamsObjectType> = (() => {
       }
       for (const k of Object.keys(o)) {
         if (!['allowReRankingOnPersonalization'].includes(k)) {
+          ctx.issues.push({ code: 'custom', path: [k], input: o })
+        }
+      }
+      for (const k of Object.keys(o)) {
+        if (!['disableNeuralSearch'].includes(k)) {
           ctx.issues.push({ code: 'custom', path: [k], input: o })
         }
       }
@@ -2782,12 +2802,14 @@ const ParamsSchema: z.ZodType<ParamsType> = z
 type ConsequenceParamsType = z.infer<typeof BaseSearchParamsWithoutQuerySchema> &
   z.infer<typeof IndexSettingsAsSearchParamsSchema> &
   z.infer<typeof ParamsSchema> &
-  z.infer<typeof SearchParamsAllowReRankingSchema>
+  z.infer<typeof SearchParamsAllowReRankingSchema> &
+  z.infer<typeof SearchParamsDisableNeuralSearchSchema>
 
 const ConsequenceParamsSchema: z.ZodType<ConsequenceParamsType> = (() => {
   const Schema = BaseSearchParamsWithoutQuerySchema.and(IndexSettingsAsSearchParamsSchema)
     .and(ParamsSchema)
     .and(SearchParamsAllowReRankingSchema)
+    .and(SearchParamsDisableNeuralSearchSchema)
   return z.preprocess((val: z.input<typeof Schema>, ctx) => {
     ;((ctx) => {
       const o = ctx.value
@@ -2895,6 +2917,11 @@ const ConsequenceParamsSchema: z.ZodType<ConsequenceParamsType> = (() => {
       }
       for (const k of Object.keys(o)) {
         if (!['allowReRankingOnPersonalization'].includes(k)) {
+          ctx.issues.push({ code: 'custom', path: [k], input: o })
+        }
+      }
+      for (const k of Object.keys(o)) {
+        if (!['disableNeuralSearch'].includes(k)) {
           ctx.issues.push({ code: 'custom', path: [k], input: o })
         }
       }
@@ -8155,6 +8182,21 @@ export const getBrowseObjectsRoute = createRoute({
                 })
                 .openapi({ required: [] }),
             )
+            .and(
+              z
+                .strictObject({
+                  disableNeuralSearch: z
+                    .preprocess(
+                      ((read) => (val: unknown) => {
+                        const result = read.safeParse(val)
+                        return result.success ? result.data : val
+                      })(z.stringbool()),
+                      DisableNeuralSearchSchema,
+                    )
+                    .exactOptional(),
+                })
+                .openapi({ required: [] }),
+            )
           return z.preprocess((val: z.input<typeof Schema>, ctx) => {
             ;((ctx) => {
               const o = ctx.value
@@ -8211,6 +8253,11 @@ export const getBrowseObjectsRoute = createRoute({
               }
               for (const k of Object.keys(o)) {
                 if (!['allowReRankingOnPersonalization'].includes(k)) {
+                  ctx.issues.push({ code: 'custom', path: [k], input: o })
+                }
+              }
+              for (const k of Object.keys(o)) {
+                if (!['disableNeuralSearch'].includes(k)) {
                   ctx.issues.push({ code: 'custom', path: [k], input: o })
                 }
               }
@@ -8554,6 +8601,13 @@ export const getBrowseObjectsRoute = createRoute({
                       allowReRankingOnPersonalization: {
                         $ref: '#/components/schemas/allowReRankingOnPersonalization',
                       },
+                    },
+                  },
+                  {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                      disableNeuralSearch: { $ref: '#/components/schemas/disableNeuralSearch' },
                     },
                   },
                 ],
@@ -9374,6 +9428,21 @@ export const getGenerateSecuredApiKeyRoute = createRoute({
                       })
                       .openapi({ required: [] }),
                   )
+                  .and(
+                    z
+                      .strictObject({
+                        disableNeuralSearch: z
+                          .preprocess(
+                            ((read) => (val: unknown) => {
+                              const result = read.safeParse(val)
+                              return result.success ? result.data : val
+                            })(z.stringbool()),
+                            DisableNeuralSearchSchema,
+                          )
+                          .exactOptional(),
+                      })
+                      .openapi({ required: [] }),
+                  )
                 return z.preprocess((val: z.input<typeof Schema>, ctx) => {
                   ;((ctx) => {
                     const o = ctx.value
@@ -9430,6 +9499,11 @@ export const getGenerateSecuredApiKeyRoute = createRoute({
                     }
                     for (const k of Object.keys(o)) {
                       if (!['allowReRankingOnPersonalization'].includes(k)) {
+                        ctx.issues.push({ code: 'custom', path: [k], input: o })
+                      }
+                    }
+                    for (const k of Object.keys(o)) {
+                      if (!['disableNeuralSearch'].includes(k)) {
                         ctx.issues.push({ code: 'custom', path: [k], input: o })
                       }
                     }
@@ -9835,6 +9909,15 @@ export const getGenerateSecuredApiKeyRoute = createRoute({
                           properties: {
                             allowReRankingOnPersonalization: {
                               $ref: '#/components/schemas/allowReRankingOnPersonalization',
+                            },
+                          },
+                        },
+                        {
+                          type: 'object',
+                          additionalProperties: false,
+                          properties: {
+                            disableNeuralSearch: {
+                              $ref: '#/components/schemas/disableNeuralSearch',
                             },
                           },
                         },

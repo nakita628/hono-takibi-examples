@@ -568,7 +568,14 @@ const UpdateCatalogRequestSchema = z
         description:
           'The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.',
       }),
-    properties: z.record(z.string(), z.string()).exactOptional(),
+    properties: z
+      .record(z.string(), z.string())
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.',
+      }),
     storageConfigInfo: StorageConfigInfoSchema.exactOptional(),
   })
   .openapi({
@@ -648,7 +655,7 @@ const PrincipalWithCredentialsSchema = z
 
 const CreatePrincipalRequestSchema = z
   .object({
-    principal: PrincipalSchema.exactOptional(),
+    principal: PrincipalSchema,
     credentialRotationRequired: z
       .boolean()
       .exactOptional()
@@ -656,7 +663,7 @@ const CreatePrincipalRequestSchema = z
         description: 'If true, the initial credentials can only be used to call rotateCredentials',
       }),
   })
-  .openapi({ required: [] })
+  .openapi({ required: ['principal'] })
   .openapi('CreatePrincipalRequest')
 
 const UpdatePrincipalRequestSchema = z
@@ -753,13 +760,13 @@ const PrincipalRolesSchema = z
   .openapi('PrincipalRoles')
 
 const GrantPrincipalRoleRequestSchema = z
-  .object({ principalRole: PrincipalRoleSchema.exactOptional() })
-  .openapi({ required: [] })
+  .object({ principalRole: PrincipalRoleSchema })
+  .openapi({ required: ['principalRole'] })
   .openapi('GrantPrincipalRoleRequest')
 
 const CreatePrincipalRoleRequestSchema = z
-  .object({ principalRole: PrincipalRoleSchema.exactOptional() })
-  .openapi({ required: [] })
+  .object({ principalRole: PrincipalRoleSchema })
+  .openapi({ required: ['principalRole'] })
   .openapi('CreatePrincipalRoleRequest')
 
 const UpdatePrincipalRoleRequestSchema = z
@@ -830,13 +837,13 @@ const CatalogRolesSchema = z
   .openapi('CatalogRoles')
 
 const GrantCatalogRoleRequestSchema = z
-  .object({ catalogRole: CatalogRoleSchema.exactOptional() })
-  .openapi({ required: [] })
+  .object({ catalogRole: CatalogRoleSchema })
+  .openapi({ required: ['catalogRole'] })
   .openapi('GrantCatalogRoleRequest')
 
 const CreateCatalogRoleRequestSchema = z
-  .object({ catalogRole: CatalogRoleSchema.exactOptional() })
-  .openapi({ required: [] })
+  .object({ catalogRole: CatalogRoleSchema })
+  .openapi({ required: ['catalogRole'] })
   .openapi('CreateCatalogRoleRequest')
 
 const UpdateCatalogRoleRequestSchema = z
@@ -1082,13 +1089,13 @@ const GrantResourceSchema = z
   .openapi('GrantResource')
 
 const AddGrantRequestSchema = z
-  .object({ grant: GrantResourceSchema.exactOptional() })
-  .openapi({ required: [] })
+  .object({ grant: GrantResourceSchema })
+  .openapi({ required: ['grant'] })
   .openapi('AddGrantRequest')
 
 const RevokeGrantRequestSchema = z
-  .object({ grant: GrantResourceSchema.exactOptional() })
-  .openapi({ required: [] })
+  .object({ grant: GrantResourceSchema })
+  .openapi({ required: ['grant'] })
   .openapi('RevokeGrantRequest')
 
 const ViewGrantSchema = GrantResourceSchema.and(

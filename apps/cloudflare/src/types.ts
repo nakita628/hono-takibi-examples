@@ -223,6 +223,7 @@ type AbuseReportsMitigatedEntityType =
   | 'account'
   | 'zone'
   | 'domain'
+  | 'workers_script'
   | 'custom_expression'
 type AbuseReportsMitigationListItem = {
   effective_date: string
@@ -4271,7 +4272,7 @@ type TunnelApiResponseCommonFailure = {
 type TunnelTunnelSecret = string
 type TunnelCfdTunnelResponseSingle = TunnelApiResponseCommon & { result?: TunnelCfdTunnel }
 type TunnelIdentifier = string
-type TunnelTunnelId_3 = string
+type TunnelTunnelId_2 = string
 type TunnelMessages_2 = {
   code: number
   documentation_url?: string
@@ -4320,7 +4321,7 @@ type TunnelConfiguration = {
   config?: TunnelConfig
   created_at?: TunnelTimestamp
   source?: TunnelConfigSrc_2
-  tunnel_id?: TunnelTunnelId_3
+  tunnel_id?: TunnelTunnelId_2
   version?: TunnelConfigVersion_2
 }
 type TunnelApiResponseCommonFailure_2 = {
@@ -5703,6 +5704,7 @@ type CcSnapshot = {
 }
 type CcListSnapshots = CcSnapshot[]
 type CcDeletedSnapshot = { bytes_reclaimed: number; id: CcSnapshotID }
+type CcSnapshotDeletionInProgress = { bytes_reclaimed: number; id: CcSnapshotID }
 type CcAccountUsageMaximum = { disk_mb: number; memory_mib: number; vcpus: number }
 type CcAccountUsageResources = {
   disk_mb: number
@@ -15404,7 +15406,7 @@ type OnePaginatedSetupFlowList = {
   }
   success: boolean
 }
-type OneSelectedGitLabResource = { display_name: string; id: string; path: string }
+type OneSelectedGitLabResource = { display_name: string; id: string; path: string; uri: string }
 type OneSelectedGitLabIntegrationConfiguration = {
   groups: OneSelectedGitLabResource[]
   projects: OneSelectedGitLabResource[]
@@ -15525,6 +15527,7 @@ type OrganizationsOrganizationFlags = {
   account_deletion: string
   account_migration: string
   account_mobility: string
+  enterprise_account_creation: string
   enterprise_capability: string
   member_management: string
   sub_org_creation: string
@@ -18917,6 +18920,7 @@ type RulesetsSetConfigRule = RulesetsRule & {
     bic?: boolean
     content_converter?: boolean
     disable_apps?: true
+    disable_google_tag_gateway?: true
     disable_pay_per_crawl?: true
     disable_rum?: true
     disable_zaraz?: true
@@ -20956,26 +20960,6 @@ type TunnelWarpConnectorTunnel = {
 type TunnelTunnelResponseCollection = TunnelApiResponseCollection & {
   result?: (TunnelCfdTunnel | TunnelWarpConnectorTunnel)[]
 }
-type TunnelTunnelId_2 = string
-type TunnelHostnameRecordCanonical = boolean
-type TunnelHostnameRecordValue = string
-type TunnelHostnameRecordId = string
-type TunnelHostnameRecord = {
-  canonical: TunnelHostnameRecordCanonical
-  created_at: TunnelCreatedAt
-  hostname: TunnelHostnameRecordValue
-  id: TunnelHostnameRecordId
-  tunnel_id: TunnelTunnelId_2
-}
-type TunnelHostnameRecordResponseCollection = TunnelApiResponseCommon & {
-  result?: TunnelHostnameRecord[]
-  result_info?: TunnelResultInfo
-}
-type TunnelPostHostnameRecordBody = { canonical?: boolean; hostname: TunnelHostnameRecordValue }
-type TunnelHostnameRecordResponseSingle = TunnelApiResponseCommon & {
-  result?: TunnelHostnameRecord
-}
-type TunnelPatchHostnameRecordBody = { canonical?: true; hostname?: TunnelHostnameRecordValue }
 type VectorizeIdentifier = string
 type VectorizeMessages = { code: number; message: string }[]
 type VectorizeApiResponseCommon = {
@@ -21381,6 +21365,26 @@ type WaitingroomApiResponseCommonFailure = {
   result: null
   success: false
 }
+type TunnelTunnelId_3 = string
+type TunnelHostnameRecordCanonical = boolean
+type TunnelHostnameRecordValue = string
+type TunnelHostnameRecordId = string
+type TunnelHostnameRecord = {
+  canonical: TunnelHostnameRecordCanonical
+  created_at: TunnelCreatedAt
+  hostname: TunnelHostnameRecordValue
+  id: TunnelHostnameRecordId
+  tunnel_id: TunnelTunnelId_3
+}
+type TunnelHostnameRecordResponseCollection = TunnelApiResponseCommon & {
+  result?: TunnelHostnameRecord[]
+  result_info?: TunnelResultInfo
+}
+type TunnelPostHostnameRecordBody = { canonical?: boolean; hostname: TunnelHostnameRecordValue }
+type TunnelHostnameRecordResponseSingle = TunnelApiResponseCommon & {
+  result?: TunnelHostnameRecord
+}
+type TunnelPatchHostnameRecordBody = { canonical?: true; hostname?: TunnelHostnameRecordValue }
 type TunnelWarpConnectorResponseCollection = TunnelApiResponseCollection & {
   result?: TunnelWarpConnectorTunnel[]
 }
@@ -21397,7 +21401,7 @@ type TunnelMeshConfigurationResponse = {
   configuration_version: number
   created_at: TunnelCreatedAt
   ha_mode: TunnelMeshHaMode
-  tunnel_id: TunnelTunnelId_3
+  tunnel_id: TunnelTunnelId_2
   updated_at?: TunnelUpdatedAt
 }
 type TunnelMeshConfigurationResponseSingle = TunnelApiResponseSingle_2 & {
@@ -22872,7 +22876,7 @@ type TunnelHostnameRoute = {
   hostname?: TunnelHostname
   id?: TunnelHostnameRouteId
   tun_type?: (TunnelTunnelType & 'cfd_tunnel') | 'warp_connector'
-  tunnel_id?: TunnelTunnelId_2
+  tunnel_id?: TunnelTunnelId_3
   tunnel_name?: TunnelTunnelName_2
 }
 type TunnelHostnameRouteResponseCollection = TunnelApiResponseCollection & {
@@ -25041,7 +25045,6 @@ type BotManagementCrawlerProtection = 'enabled' | 'disabled'
 type BotManagementEnableJs = boolean
 type BotManagementIsRobotsTxtManaged = boolean
 type BotManagementJsdApiResultsEnabled = boolean
-type BotManagementSiteInsightsSharingEnabled = boolean
 type BotManagementUsingLatestModel = boolean
 type BotManagementBaseConfig = {
   ai_agents?: BotManagementAiAgents
@@ -25057,7 +25060,6 @@ type BotManagementBaseConfig = {
   enable_js?: BotManagementEnableJs
   is_robots_txt_managed?: BotManagementIsRobotsTxtManaged
   jsd_api_results_enabled?: BotManagementJsdApiResultsEnabled
-  site_insights_sharing_enabled?: BotManagementSiteInsightsSharingEnabled
   using_latest_model?: BotManagementUsingLatestModel
 }
 type BotManagementFightMode = boolean
@@ -28287,6 +28289,7 @@ type GoogleTagGatewayApiResponseCommon = {
 type GoogleTagGatewayGoogleTagGatewayConfig = {
   enabled: boolean
   endpoint: string
+  forwardClientIpHeaders?: boolean
   hideOriginalIp?: boolean
   measurementId: string
   setUpTag?: boolean | null
@@ -39216,6 +39219,398 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             outputFormat: 'json'
             status: 400
+          }
+    }
+  } & {
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies': {
+      $get:
+        | {
+            input: { param: { account_id: string; gateway_id: string } } & {
+              query: { page?: unknown; per_page?: unknown }
+            }
+            output: {
+              result: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                created_at: string
+                enabled: boolean
+                id: string
+                modified_at: string
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }[]
+              result_info: {
+                count: number
+                page: number
+                per_page: number
+                total_count: number
+                total_pages: number
+              }
+              success: true
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string } } & {
+              query: { page?: unknown; per_page?: unknown }
+            }
+            output: {
+              errors: { code: number; message: string; path: string[] }[]
+              success: boolean
+            }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string } } & {
+              query: { page?: unknown; per_page?: unknown }
+            }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 404
+          }
+      $post:
+        | {
+            input: { param: { account_id: string; gateway_id: string } } & {
+              json: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                enabled?: boolean
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }
+            }
+            output: {
+              result: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                created_at: string
+                enabled: boolean
+                id: string
+                modified_at: string
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }
+              success: true
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string } } & {
+              json: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                enabled?: boolean
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }
+            }
+            output: {
+              errors: { code: number; message: string; path: string[] }[]
+              success: boolean
+            }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string } } & {
+              json: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                enabled?: boolean
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }
+            }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string } } & {
+              json: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                enabled?: boolean
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }
+            }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id': {
+      $delete:
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } }
+            output: { result: { id: string }; success: true }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 404
+          }
+      $get:
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } }
+            output: {
+              result: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                created_at: string
+                enabled: boolean
+                id: string
+                modified_at: string
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }
+              success: true
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 404
+          }
+      $patch:
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } } & {
+              json: {
+                action?:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor?: string
+                condition?: string
+                enabled?: boolean
+                name?: string
+                resource?: { models?: string[]; providers?: string[] }
+              }
+            }
+            output: {
+              result: {
+                action:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor: string
+                condition: string
+                created_at: string
+                enabled: boolean
+                id: string
+                modified_at: string
+                name: string
+                resource: { models?: string[]; providers?: string[] }
+              }
+              success: true
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } } & {
+              json: {
+                action?:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor?: string
+                condition?: string
+                enabled?: boolean
+                name?: string
+                resource?: { models?: string[]; providers?: string[] }
+              }
+            }
+            output: {
+              errors: { code: number; message: string; path: string[] }[]
+              success: boolean
+            }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } } & {
+              json: {
+                action?:
+                  | { type: 'no-limit' }
+                  | { except?: boolean; type: 'block' }
+                  | {
+                      alerts?: { percentage: number }[]
+                      amount: number
+                      period?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+                      technique: 'fixed' | 'sliding' | 'named-interval'
+                      type: 'limit'
+                      window?: number
+                    }
+                actor?: string
+                condition?: string
+                enabled?: boolean
+                name?: string
+                resource?: { models?: string[]; providers?: string[] }
+              }
+            }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id/usage': {
+      $get:
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } } & {
+              query: { start?: string; end?: string }
+            }
+            output: {
+              result: {
+                end: string
+                start: string
+                total_cost: number
+                total_requests: number
+                usage_by_dimension: {
+                  [key: string]: { cost: number; requests: number; value: string }[]
+                }
+              }
+              success: true
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } } & {
+              query: { start?: string; end?: string }
+            }
+            output: {
+              errors: { code: number; message: string; path: string[] }[]
+              success: boolean
+            }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } } & {
+              query: { start?: string; end?: string }
+            }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { account_id: string; gateway_id: string; id: string } } & {
+              query: { start?: string; end?: string }
+            }
+            output: { errors: { code: number; message: string }[]; success: boolean }
+            outputFormat: 'json'
+            status: 404
           }
     }
   } & {
@@ -61845,33 +62240,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/accounts/:account_id/cfd_tunnel/:tunnel_id/configurations': {
       $delete:
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } }
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } }
             output: TunnelApiResponseSingle_2 & { result?: TunnelConfiguration | null }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } }
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } }
             output: TunnelApiResponseCommonFailure_2
             outputFormat: 'json'
             status: 400
           }
       $get:
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } }
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } }
             output: TunnelConfigurationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } }
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } }
             output: TunnelApiResponseCommonFailure_2
             outputFormat: 'json'
             status: 400
           }
       $put:
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } } & {
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } } & {
               json: { config?: TunnelConfig }
             }
             output: TunnelConfigurationResponse
@@ -61879,7 +62274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } } & {
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } } & {
               json: { config?: TunnelConfig }
             }
             output: TunnelApiResponseCommonFailure_2
@@ -77678,6 +78073,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 custom_feed_count: number
                 custom_feed_limit: number
                 feeds: {
+                  articles: { last_fetched_at: string | null; total: number }
                   category_id: string | null
                   category_name: string | null
                   created_at: string
@@ -77685,7 +78081,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   display_name: string | null
                   enabled: boolean
                   id: string
+                  issues: { code: string; message: string }[]
                   last_polled_at: string | null
+                  poll: { consecutive_failures: number; last_success_at: string | null }
                   poll_interval_s: number
                   source_type: string
                   status: string
@@ -77770,6 +78168,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               errors: { message: string }[]
               messages: { code?: number; expected?: string; message: string; path?: string[] }[]
               result: {
+                articles: { last_fetched_at: string | null; total: number }
                 category_id: string | null
                 category_name: string | null
                 created_at: string
@@ -77777,7 +78176,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 display_name: string | null
                 enabled: boolean
                 id: string
+                issues: { code: string; message: string }[]
                 last_polled_at: string | null
+                poll: { consecutive_failures: number; last_success_at: string | null }
                 poll_interval_s: number
                 source_type: string
                 status: string
@@ -77985,6 +78386,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               errors: { message: string }[]
               messages: { code?: number; expected?: string; message: string; path?: string[] }[]
               result: {
+                articles: { last_fetched_at: string | null; total: number }
                 category_id: string | null
                 category_name: string | null
                 created_at: string
@@ -77992,7 +78394,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 display_name: string | null
                 enabled: boolean
                 id: string
+                issues: { code: string; message: string }[]
                 last_polled_at: string | null
+                poll: { consecutive_failures: number; last_success_at: string | null }
                 poll_interval_s: number
                 source_type: string
                 status: string
@@ -79908,6 +80312,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: CcV4BaseResponse & { result: CcDeletedSnapshot }
             outputFormat: 'json'
             status: 200
+          }
+        | {
+            input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
+              query: { jurisdiction?: CcSnapshotRegistryJurisdiction }
+            }
+            output: CcV4BaseResponse & { result: CcSnapshotDeletionInProgress }
+            outputFormat: 'json'
+            status: 202
           }
         | {
             input: { param: { snapshot_id: CcSnapshotID; account_id: string } } & {
@@ -116084,6 +116496,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 page?: unknown
                 per_page?: unknown
                 order?: 'name' | 'created' | 'modified'
+                search?: string
               }
             }
             output: SecretsStoreStoresResponseCollection
@@ -116097,6 +116510,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 page?: unknown
                 per_page?: unknown
                 order?: 'name' | 'created' | 'modified'
+                search?: string
               }
             }
             output: SecretsStoreApiResponseCommonFailure
@@ -116110,6 +116524,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 page?: unknown
                 per_page?: unknown
                 order?: 'name' | 'created' | 'modified'
+                search?: string
               }
             }
             output: SecretsStoreApiResponseCommonFailure
@@ -119367,13 +119782,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/accounts/:account_id/subscriptions': {
       $get:
         | {
-            input: { param: { account_id: BillSubsIdentifier } }
+            input: { param: { account_id: BillSubsIdentifier } } & {
+              query: { page?: unknown; per_page?: unknown }
+            }
             output: BillSubsAccountSubscriptionResponseCollection
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: BillSubsIdentifier } }
+            input: { param: { account_id: BillSubsIdentifier } } & {
+              query: { page?: unknown; per_page?: unknown }
+            }
             output: BillSubsApiResponseCommonFailure
             outputFormat: 'json'
             status: 400
@@ -120609,133 +121028,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             }
             output: TunnelTunnelResponseCollection & TunnelApiResponseCommonFailure
-            outputFormat: 'json'
-            status: 400
-          }
-    }
-  } & {
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames': {
-      $get:
-        | {
-            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_2 } } & {
-              query: {
-                hostname?: string
-                canonical?: string
-                is_deleted?: string
-                per_page?: unknown
-                page?: unknown
-              }
-            }
-            output: TunnelHostnameRecordResponseCollection
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_2 } } & {
-              query: {
-                hostname?: string
-                canonical?: string
-                is_deleted?: string
-                per_page?: unknown
-                page?: unknown
-              }
-            }
-            output: TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
-            outputFormat: 'json'
-            status: 400
-          }
-      $post:
-        | {
-            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_2 } } & {
-              json: TunnelPostHostnameRecordBody
-            }
-            output: TunnelHostnameRecordResponseSingle
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_2 } } & {
-              json: TunnelPostHostnameRecordBody
-            }
-            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
-            outputFormat: 'json'
-            status: 400
-          }
-    }
-  } & {
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames/:hostname_id': {
-      $delete:
-        | {
-            input: {
-              param: {
-                account_id: TunnelAccountId
-                tunnel_id: TunnelTunnelId_2
-                hostname_id: TunnelHostnameRecordId
-              }
-            }
-            output: TunnelHostnameRecordResponseSingle
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: {
-              param: {
-                account_id: TunnelAccountId
-                tunnel_id: TunnelTunnelId_2
-                hostname_id: TunnelHostnameRecordId
-              }
-            }
-            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
-            outputFormat: 'json'
-            status: 400
-          }
-      $get:
-        | {
-            input: {
-              param: {
-                account_id: TunnelAccountId
-                tunnel_id: TunnelTunnelId_2
-                hostname_id: TunnelHostnameRecordId
-              }
-            }
-            output: TunnelHostnameRecordResponseSingle
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: {
-              param: {
-                account_id: TunnelAccountId
-                tunnel_id: TunnelTunnelId_2
-                hostname_id: TunnelHostnameRecordId
-              }
-            }
-            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
-            outputFormat: 'json'
-            status: 400
-          }
-      $patch:
-        | {
-            input: {
-              param: {
-                account_id: TunnelAccountId
-                tunnel_id: TunnelTunnelId_2
-                hostname_id: TunnelHostnameRecordId
-              }
-            } & { json: TunnelPatchHostnameRecordBody }
-            output: TunnelHostnameRecordResponseSingle
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: {
-              param: {
-                account_id: TunnelAccountId
-                tunnel_id: TunnelTunnelId_2
-                hostname_id: TunnelHostnameRecordId
-              }
-            } & { json: TunnelPatchHostnameRecordBody }
-            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
             outputFormat: 'json'
             status: 400
           }
@@ -124639,6 +124931,133 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/accounts/:account_id/warp/:tunnel_id/hostnames': {
+      $get:
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              query: {
+                hostname?: string
+                canonical?: string
+                is_deleted?: string
+                per_page?: unknown
+                page?: unknown
+              }
+            }
+            output: TunnelHostnameRecordResponseCollection
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              query: {
+                hostname?: string
+                canonical?: string
+                is_deleted?: string
+                per_page?: unknown
+                page?: unknown
+              }
+            }
+            output: TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+      $post:
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              json: TunnelPostHostnameRecordBody
+            }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              json: TunnelPostHostnameRecordBody
+            }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
+    '/accounts/:account_id/warp/:tunnel_id/hostnames/:hostname_id': {
+      $delete:
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+      $get:
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+      $patch:
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            } & { json: TunnelPatchHostnameRecordBody }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            } & { json: TunnelPatchHostnameRecordBody }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
     '/accounts/:account_id/warp_connector': {
       $get:
         | {
@@ -124749,20 +125168,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/accounts/:account_id/warp_connector/:tunnel_id/configurations': {
       $get:
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } }
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } }
             output: TunnelMeshConfigurationResponseSingle
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } }
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } }
             output: TunnelApiResponseCommonFailure_2
             outputFormat: 'json'
             status: 400
           }
       $put:
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } } & {
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } } & {
               json: TunnelMeshConfigurationRequestBody
             }
             output: TunnelMeshConfigurationResponseSingle
@@ -124770,7 +125189,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_3 } } & {
+            input: { param: { account_id: TunnelIdentifier; tunnel_id: TunnelTunnelId_2 } } & {
               json: TunnelMeshConfigurationRequestBody
             }
             output: TunnelApiResponseCommonFailure_2
@@ -124838,6 +125257,133 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: { client_id: TunnelClientIdInput }
             }
             output: TunnelEmptyResponse & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames': {
+      $get:
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              query: {
+                hostname?: string
+                canonical?: string
+                is_deleted?: string
+                per_page?: unknown
+                page?: unknown
+              }
+            }
+            output: TunnelHostnameRecordResponseCollection
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              query: {
+                hostname?: string
+                canonical?: string
+                is_deleted?: string
+                per_page?: unknown
+                page?: unknown
+              }
+            }
+            output: TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+      $post:
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              json: TunnelPostHostnameRecordBody
+            }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: TunnelAccountId; tunnel_id: TunnelTunnelId_3 } } & {
+              json: TunnelPostHostnameRecordBody
+            }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames/:hostname_id': {
+      $delete:
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+      $get:
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
+      $patch:
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            } & { json: TunnelPatchHostnameRecordBody }
+            output: TunnelHostnameRecordResponseSingle
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              param: {
+                account_id: TunnelAccountId
+                tunnel_id: TunnelTunnelId_3
+                hostname_id: TunnelHostnameRecordId
+              }
+            } & { json: TunnelPatchHostnameRecordBody }
+            output: TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
             outputFormat: 'json'
             status: 400
           }
@@ -133081,7 +133627,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               errors: { code: number; message: string }[]
               messages: { code: number; message: string }[]
-              result: { created_on: string; id: string; limit: number; name: string }[]
+              result: {
+                created_on: string
+                grouped: boolean
+                id: string
+                limit: number
+                name: string
+              }[]
               result_info?: {
                 count: number
                 cursor?: string
@@ -133123,11 +133675,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { account_id: string } } & { json: { limit: number; name: string } }
+            input: { param: { account_id: string } } & {
+              json: { grouped?: boolean; limit: number; name: string }
+            }
             output: {
               errors: { code: number; message: string }[]
               messages: { code: number; message: string }[]
-              result: { created_on: string; id: string; limit: number; name: string }
+              result: {
+                created_on: string
+                grouped: boolean
+                id: string
+                limit: number
+                name: string
+              }
               result_info?: {
                 count: number
                 cursor?: string
@@ -133142,7 +133702,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { account_id: string } } & { json: { limit: number; name: string } }
+            input: { param: { account_id: string } } & {
+              json: { grouped?: boolean; limit: number; name: string }
+            }
             output: {
               errors: { code: number; message: string }[]
               messages: string[]
@@ -133153,7 +133715,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { account_id: string } } & { json: { limit: number; name: string } }
+            input: { param: { account_id: string } } & {
+              json: { grouped?: boolean; limit: number; name: string }
+            }
             output: {
               errors: { code: number; message: string }[]
               messages: string[]
@@ -133164,7 +133728,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { account_id: string } } & { json: { limit: number; name: string } }
+            input: { param: { account_id: string } } & {
+              json: { grouped?: boolean; limit: number; name: string }
+            }
             output: {
               errors: { code: number; message: string }[]
               messages: string[]
@@ -133249,6 +133815,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               messages: { code: number; message: string }[]
               result: {
                 created_on: string
+                grouped: boolean
                 id: string
                 limit: number
                 name: string
@@ -133306,7 +133873,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               errors: { code: number; message: string }[]
               messages: { code: number; message: string }[]
-              result: { created_on: string; id: string; limit: number; name: string }
+              result: {
+                created_on: string
+                grouped: boolean
+                id: string
+                limit: number
+                name: string
+              }
               result_info?: {
                 count: number
                 cursor?: string
@@ -135060,7 +135633,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 id?: TunnelHostnameRouteId
                 hostname?: TunnelHostname
-                tunnel_id?: TunnelTunnelId_2
+                tunnel_id?: TunnelTunnelId_3
                 comment?: TunnelHostnameQueryComment
                 existed_at?: TunnelExistedAt
                 is_deleted?: string
@@ -135077,7 +135650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 id?: TunnelHostnameRouteId
                 hostname?: TunnelHostname
-                tunnel_id?: TunnelTunnelId_2
+                tunnel_id?: TunnelTunnelId_3
                 comment?: TunnelHostnameQueryComment
                 existed_at?: TunnelExistedAt
                 is_deleted?: string
@@ -135095,7 +135668,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 comment?: TunnelHostnameComment
                 hostname?: TunnelHostname
-                tunnel_id?: TunnelTunnelId_2
+                tunnel_id?: TunnelTunnelId_3
               }
             }
             output: TunnelHostnameRouteResponseSingle
@@ -135107,7 +135680,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 comment?: TunnelHostnameComment
                 hostname?: TunnelHostname
-                tunnel_id?: TunnelTunnelId_2
+                tunnel_id?: TunnelTunnelId_3
               }
             }
             output: TunnelHostnameRouteResponseSingle & TunnelApiResponseCommonFailure
@@ -135159,7 +135732,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 comment?: TunnelHostnameComment
                 hostname?: TunnelHostname
-                tunnel_id?: TunnelTunnelId_2
+                tunnel_id?: TunnelTunnelId_3
               }
             }
             output: TunnelHostnameRouteResponseSingle
@@ -135173,7 +135746,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 comment?: TunnelHostnameComment
                 hostname?: TunnelHostname
-                tunnel_id?: TunnelTunnelId_2
+                tunnel_id?: TunnelTunnelId_3
               }
             }
             output: TunnelHostnameRouteResponseSingle & TunnelApiResponseCommonFailure
@@ -167796,12 +168369,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/user/subscriptions': {
       $get:
         | {
-            input: {}
+            input: { query: { page?: unknown; per_page?: unknown } }
             output: BillSubsUserSubscriptionResponseCollection
             outputFormat: 'json'
             status: 200
           }
-        | { input: {}; output: BillSubsApiResponseCommonFailure; outputFormat: 'json'; status: 400 }
+        | {
+            input: { query: { page?: unknown; per_page?: unknown } }
+            output: BillSubsApiResponseCommonFailure
+            outputFormat: 'json'
+            status: 400
+          }
       $post:
         | {
             input: { json: BillSubsSubscriptionV2 }
@@ -188436,7 +189014,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 account_or_zone: 'accounts' | 'zones'
                 account_or_zone_id: BillSubsIdentifier
               }
-            }
+            } & { query: { page?: unknown; per_page?: unknown } }
             output: BillSubsAccountSubscriptionResponseCollection
             outputFormat: 'json'
             status: 200
@@ -188447,7 +189025,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 account_or_zone: 'accounts' | 'zones'
                 account_or_zone_id: BillSubsIdentifier
               }
-            }
+            } & { query: { page?: unknown; per_page?: unknown } }
             output: BillSubsApiResponseCommonFailure
             outputFormat: 'json'
             status: 400

@@ -1,14 +1,14 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-01",
+    "date": "2026-12-04",
     "generated": true,
     "config": "97c3d965af4e30bd7010d261e76f16426814c0ec1eab2dec607cd27711556084",
     "sources": {
       "https://api.aiven.io/doc/openapi.json": {
-        "etag": "W/\"6b0cbc80-2155dd\"",
-        "sha256": "5dcb61bb9246a7f98c84c0126239bbd2a46fb2e81a6bc03e0556caec71bae985",
-        "canonical": "bcf499aa5b8d34b9ada289ff6785c51e3a2fc68ecf9173b86224d02a55f97415"
+        "etag": "W/\"6b10b100-216816\"",
+        "sha256": "62a51b36ba81b3538df33bd87c12eab850867d0b0185f3c9bf5a0c7212df264e",
+        "canonical": "7196908a041b84719f795acc36cefc12403800b9cb57d942752e6b2db3d4346d"
       }
     },
     "typecheck": {

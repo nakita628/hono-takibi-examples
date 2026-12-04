@@ -604,7 +604,6 @@ const FileSchema = FileMiniSchema.and(
             }),
           access: z
             .enum(['open', 'company', 'collaborators'])
-            .exactOptional()
             .openapi({
               description:
                 'The access level for this shared link.\n\n* `open` - provides access to this item to anyone with this link\n* `company` - only provides access to this item to people the same company\n* `collaborators` - only provides access to this item to people who are\n   collaborators on this item\n\nIf this field is omitted when creating the shared link, the access level\nwill be set to the default access level specified by the enterprise admin.',
@@ -637,7 +636,7 @@ const FileSchema = FileMiniSchema.and(
             .boolean()
             .openapi({
               description: 'Defines if the shared link requires a password to access the item.',
-              example: true,
+              example: false,
             }),
           permissions: z
             .object({
@@ -721,7 +720,7 @@ const FileSchema = FileMiniSchema.and(
             })
             .openapi({
               description:
-                'The one-time-passcode (OTP) settings for this shared link.\n\nThis field is always present. For links where OTP does not\napply (for example, shared links whose `access` is not `open`),\nthe object is returned with `mode` set to `none`.',
+                "The one-time-passcode (OTP) settings for this shared link.\n\nThis field is always present. The `mode` reflects the stored OTP\nsettings and isn't reset when the shared link's `access` or\n`effective_access` changes. For example, a link with `access` set\nto `company` can still return `mode` set to `allowlist`.",
             }),
         })
         .openapi({
@@ -730,7 +729,7 @@ const FileSchema = FileMiniSchema.and(
             'Shared links provide direct, read-only access to files or folder on Box.\n\nShared links with open access level allow anyone with the URL\nto access the item, while shared links with company or collaborators access\nlevels can only be accessed by appropriately authenticated Box users.',
           required: [
             'url',
-            'accessed',
+            'access',
             'effective_access',
             'effective_permission',
             'is_password_enabled',
@@ -1800,7 +1799,6 @@ const WebLinkSchema = WebLinkMiniSchema.and(
             }),
           access: z
             .enum(['open', 'company', 'collaborators'])
-            .exactOptional()
             .openapi({
               description:
                 'The access level for this shared link.\n\n* `open` - provides access to this item to anyone with this link\n* `company` - only provides access to this item to people the same company\n* `collaborators` - only provides access to this item to people who are\n   collaborators on this item\n\nIf this field is omitted when creating the shared link, the access level\nwill be set to the default access level specified by the enterprise admin.',
@@ -1833,7 +1831,7 @@ const WebLinkSchema = WebLinkMiniSchema.and(
             .boolean()
             .openapi({
               description: 'Defines if the shared link requires a password to access the item.',
-              example: true,
+              example: false,
             }),
           permissions: z
             .object({
@@ -1917,7 +1915,7 @@ const WebLinkSchema = WebLinkMiniSchema.and(
             })
             .openapi({
               description:
-                'The one-time-passcode (OTP) settings for this shared link.\n\nThis field is always present. For links where OTP does not\napply (for example, shared links whose `access` is not `open`),\nthe object is returned with `mode` set to `none`.',
+                "The one-time-passcode (OTP) settings for this shared link.\n\nThis field is always present. The `mode` reflects the stored OTP\nsettings and isn't reset when the shared link's `access` or\n`effective_access` changes. For example, a link with `access` set\nto `company` can still return `mode` set to `allowlist`.",
             }),
         })
         .openapi({
@@ -1926,7 +1924,7 @@ const WebLinkSchema = WebLinkMiniSchema.and(
             'Shared links provide direct, read-only access to files or folder on Box.\n\nShared links with open access level allow anyone with the URL\nto access the item, while shared links with company or collaborators access\nlevels can only be accessed by appropriately authenticated Box users.',
           required: [
             'url',
-            'accessed',
+            'access',
             'effective_access',
             'effective_permission',
             'is_password_enabled',
@@ -2163,7 +2161,7 @@ type FolderType = z.infer<typeof FolderMiniSchema> & {
     download_url?: string | null
     vanity_url?: string | null
     vanity_name?: string | null
-    access?: 'open' | 'company' | 'collaborators'
+    access: 'open' | 'company' | 'collaborators'
     effective_access: 'open' | 'company' | 'collaborators'
     effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
     unshared_at?: string | null
@@ -2340,7 +2338,6 @@ const FolderSchema: z.ZodType<FolderType> = FolderMiniSchema.and(
             }),
           access: z
             .enum(['open', 'company', 'collaborators'])
-            .exactOptional()
             .openapi({
               description:
                 'The access level for this shared link.\n\n* `open` - provides access to this item to anyone with this link\n* `company` - only provides access to this item to people the same company\n* `collaborators` - only provides access to this item to people who are\n   collaborators on this item\n\nIf this field is omitted when creating the shared link, the access level\nwill be set to the default access level specified by the enterprise admin.',
@@ -2373,7 +2370,7 @@ const FolderSchema: z.ZodType<FolderType> = FolderMiniSchema.and(
             .boolean()
             .openapi({
               description: 'Defines if the shared link requires a password to access the item.',
-              example: true,
+              example: false,
             }),
           permissions: z
             .object({
@@ -2457,7 +2454,7 @@ const FolderSchema: z.ZodType<FolderType> = FolderMiniSchema.and(
             })
             .openapi({
               description:
-                'The one-time-passcode (OTP) settings for this shared link.\n\nThis field is always present. For links where OTP does not\napply (for example, shared links whose `access` is not `open`),\nthe object is returned with `mode` set to `none`.',
+                "The one-time-passcode (OTP) settings for this shared link.\n\nThis field is always present. The `mode` reflects the stored OTP\nsettings and isn't reset when the shared link's `access` or\n`effective_access` changes. For example, a link with `access` set\nto `company` can still return `mode` set to `allowlist`.",
             }),
         })
         .openapi({
@@ -2466,7 +2463,7 @@ const FolderSchema: z.ZodType<FolderType> = FolderMiniSchema.and(
             'Shared links provide direct, read-only access to files or folder on Box.\n\nShared links with open access level allow anyone with the URL\nto access the item, while shared links with company or collaborators access\nlevels can only be accessed by appropriately authenticated Box users.',
           required: [
             'url',
-            'accessed',
+            'access',
             'effective_access',
             'effective_permission',
             'is_password_enabled',
@@ -32787,7 +32784,7 @@ export const postInvitesRoute = createRoute({
   tags: ['Invites'],
   summary: 'Create user invite',
   description:
-    'Invites an existing external user to join an enterprise.\n\nThe user must already have a Box account and cannot be\npart of another enterprise. Once invited, the user receives\nan email and is prompted to accept the invitation in\nthe Box web application.\n\nIf `is_auto_roll_in_enabled` is set to `true`, the user does not have to\naccept the invitation and is added to the enterprise automatically after\n14 days. Only unmanaged users can be invited this way. An unmanaged user\nis a free user whose email domain matches one of the enterprise\'s\ndomains. Availability depends on the enterprise\'s plan.\n\nThis method requires the "Manage An Enterprise" scope enabled for\nthe application, which can be enabled within the developer console.',
+    "Invites an existing external user to join an enterprise.\n\nThe user must already have a Box account and cannot be\npart of another enterprise. Once invited, the user receives\nan email and is prompted to accept the invitation in\nthe Box web application.\n\nIf `is_auto_roll_in_enabled` is set to `true`, the user does not have to\naccept the invitation and is added to the enterprise automatically after\n14 days. Only unmanaged users can be invited this way. An unmanaged user\nis a free user whose email domain matches one of the enterprise's\ndomains. Availability depends on the enterprise's plan.",
   operationId: 'post_invites',
   request: {
     query: z.object({

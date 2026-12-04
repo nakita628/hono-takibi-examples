@@ -13079,6 +13079,20 @@ const CalendarDaySchema = z
       .datetime({ offset: true })
       .exactOptional()
       .openapi({ description: 'The start time of the lunch session.' }),
+    overnight_end: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description: 'The end time of the overnight session.',
+        example: '2025-01-02T04:00:00-05:00',
+      }),
+    overnight_start: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description: 'The start time of the overnight session, on the previous calendar day.',
+        example: '2025-01-01T21:00:00-05:00',
+      }),
     post_end: z.iso
       .datetime({ offset: true })
       .exactOptional()
@@ -13156,7 +13170,7 @@ const PublicMarketSchema = z
   .openapi({ description: 'A market.', required: ['acronym', 'name', 'timezone'] })
   .openapi('PublicMarket')
 
-const PhaseSchema = z.enum(['closed', 'pre', 'core', 'lunch', 'post']).openapi('Phase')
+const PhaseSchema = z.enum(['closed', 'overnight', 'pre', 'core', 'lunch', 'post']).openapi('Phase')
 
 const ClockSchema = z
   .object({
@@ -13285,12 +13299,17 @@ const MarketSchema = z
     'BMO',
     'BNYM',
     'BOATS',
+    'BOSS',
+    'BRUCE',
     'CEUX',
     'CHIX',
+    'FX',
     'HKEX',
     'IEX',
     'IEXG',
     'ISE',
+    'JPX',
+    'KRX',
     'LSE',
     'MTA',
     'MTAA',
@@ -13302,20 +13321,29 @@ const MarketSchema = z
     'OTCM',
     'SIFMA',
     'TADAWUL',
+    'XADS',
     'XAMS',
     'XBRU',
+    'XCSE',
     'XDUB',
+    'XDFM',
     'XETR',
     'XETRA',
+    'XHEL',
     'XHKG',
+    'XKRX',
     'XLIS',
     'XLON',
+    'XMIL',
     'XNAS',
     'XNYS',
+    'XOSL',
     'XPAR',
     'XSAU',
+    'XSTO',
+    'XTKS',
   ])
-  .openapi({ description: 'The market identifier (MIC, BIC, or acronym).' })
+  .openapi({ description: 'The market identifier. MIC, BIC or acronym.' })
   .openapi('Market')
 
 const PublicCalendarRespSchema = z
@@ -14091,7 +14119,7 @@ const LegacyStartParamsSchema = z.iso
 const MarketParamsSchema = MarketSchema.openapi({
   param: {
     description:
-      'The market identifier. MIC, BIC, or acronym.\n\nAvailable market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities.\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XPAR`: Euronext Paris. French equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n',
+      'The market identifier. MIC, BIC, or acronym.\n\nAvailable market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `BOSS`: Bruce ATS. US overnight and weekend trading.\n- `BRUCE`: Bruce ATS. US overnight and weekend trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XCSE`: Nasdaq Copenhagen. Danish equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XHEL`: Nasdaq Helsinki. Finnish equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).\n- `XOSL`: Oslo Børs. Norwegian equities.\n- `XPAR`: Euronext Paris. French equities.\n- `XSTO`: Nasdaq Stockholm. Swedish equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `KRX`: Korea Exchange. South Korean equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XADS`: Abu Dhabi Securities Exchange. UAE equities.\n- `XDFM`: Dubai Financial Market. UAE equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XKRX`: Korea Exchange. South Korean equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n\n**Global**\n- `FX`: Foreign exchange. 24/5 interbank FX (Sun 17:00 - Fri 17:00 New York).\n',
     in: 'path',
     name: 'market',
     required: true,
@@ -14105,7 +14133,7 @@ const MarketsParamsSchema = z
   .openapi({
     param: {
       description:
-        'Comma-separated list of markets. Available market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities.\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XPAR`: Euronext Paris. French equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n',
+        'Comma-separated list of markets. Available market codes by region:\n\n**United States**\n- `BMO`: Bank of Montreal. US banking calendar (US operations).\n- `BNYM`: The Bank of New York Mellon. US banking calendar.\n- `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.\n- `BOSS`: Bruce ATS. US overnight and weekend trading.\n- `BRUCE`: Bruce ATS. US overnight and weekend trading.\n- `IEX`: Investors Exchange. US equities.\n- `IEXG`: Investors Exchange. US equities.\n- `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.\n- `NYSE`: New York Stock Exchange. US equities.\n- `OCEA`: BlueOcean ATS. US overnight trading.\n- `OPRA`: Options Price Reporting Authority. US options.\n- `OTC`: Over-The-Counter. US OTC equities.\n- `OTCM`: OTC Markets. US OTC equities.\n- `SIFMA`: Securities Industry and Financial Markets Association. US bonds.\n- `XNAS`: NASDAQ. US equities.\n- `XNYS`: New York Stock Exchange. US equities.\n\n**Europe**\n- `CEUX`: Cboe CEUX Europe. European equities (Cboe Netherlands).\n- `CHIX`: Cboe CHIX Europe. European equities (Cboe UK).\n- `ISE`: Euronext Dublin. Irish equities.\n- `LSE`: London Stock Exchange. UK equities.\n- `MTA`: Euronext Milan. Italian equities.\n- `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).\n- `XAMS`: Euronext Amsterdam. Dutch equities.\n- `XBRU`: Euronext Brussels. Belgian equities.\n- `XCSE`: Nasdaq Copenhagen. Danish equities.\n- `XDUB`: Euronext Dublin. Irish equities.\n- `XETR`: Frankfurt Stock Exchange. German equities.\n- `XETRA`: Frankfurt Stock Exchange. German equities.\n- `XHEL`: Nasdaq Helsinki. Finnish equities.\n- `XLIS`: Euronext Lisbon. Portuguese equities.\n- `XLON`: London Stock Exchange. UK equities.\n- `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).\n- `XOSL`: Oslo Børs. Norwegian equities.\n- `XPAR`: Euronext Paris. French equities.\n- `XSTO`: Nasdaq Stockholm. Swedish equities.\n\n**Asia & Middle East**\n- `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.\n- `JPX`: Japan Exchange Group. Japanese equities.\n- `KRX`: Korea Exchange. South Korean equities.\n- `TADAWUL`: Saudi Stock Exchange. Saudi equities.\n- `XADS`: Abu Dhabi Securities Exchange. UAE equities.\n- `XDFM`: Dubai Financial Market. UAE equities.\n- `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.\n- `XKRX`: Korea Exchange. South Korean equities.\n- `XSAU`: Saudi Stock Exchange. Saudi equities.\n- `XTKS`: Japan Exchange Group. Japanese equities.\n\n**Global**\n- `FX`: Foreign exchange. 24/5 interbank FX (Sun 17:00 - Fri 17:00 New York).\n',
       example: 'NYSE,LSE',
       in: 'query',
       name: 'markets',

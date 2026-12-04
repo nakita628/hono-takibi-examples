@@ -1,0 +1,532 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-04",
+    "generated": true,
+    "config": "8ecba3997d2fa8c5f3727afaa4d119aef9158d258cd1c742b7fd520d64db92c9",
+    "sources": {
+      "https://beta.schemas.opengis.net/ogcapi/common/part2/0.1/collections/openapi/parameters/datetime.yaml": {
+        "etag": "\"2ef-61aa316237eff\"",
+        "sha256": "c89a0f147db586aed280474478cbcbfa21573e587314d5d34312e353ec196c1c"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/collections/collectionId.yaml": {
+        "etag": "W/\"505f536e26f0cd994a7020b686893306fa2939d7a67aee8f44dc17a935516959\"",
+        "sha256": "2714253226299c62961f95d5f44b9f1c82f402ff72b4fb7f2e5af99bba69ec43"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/areaCoords.yaml": {
+        "etag": "W/\"2c3e04bf335e3990342fc22313e166ae7702cea80e846f442ff956de3d005e0d\"",
+        "sha256": "6d0c34696d99adc223c46592273d88b2dc6e13372caa5ef7141d38c65d93dd1b"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/bbox.yaml": {
+        "etag": "W/\"91d6e3dce36200cf76ba266d8265eb733b28a13057920b3b5f1b6f079928a2da\"",
+        "sha256": "bd0da63a9d45358c6cabdc9e4a263c16729e7cbf0452f3f4a32d013437d3a46a"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/corridor-height.yaml": {
+        "etag": "W/\"9e456a85bf33a7154521464fb4fba155d7a8ff1b2986a8a84f036fbbb4ba3f92\"",
+        "sha256": "2669a6fd7571201903f164b7dc4977a60f9afe879318799ae2e95b35c129c97d"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/corridor-width.yaml": {
+        "etag": "W/\"36c1f5ab164e5be1bf7cea097fb2ad03bcdba549c8fe4eee5a69bd691854ac1f\"",
+        "sha256": "ee2c3b9979436f1861d75b94a2dd5439c41969e04ccf78e573995baa86bddaf6"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/crs.yaml": {
+        "etag": "W/\"1f60d690cb771fe33116abcd1ab64f55a0945ac2a9face106ad2ad9ebdb84e6c\"",
+        "sha256": "d7f25570213df26fc1d63d76d29140078c698312452f51bf32c6daa598675e95"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/cube-bbox.yaml": {
+        "etag": "W/\"8e33dd82658bbd0358bbfcd632263fd8d6b1242dbb5dc6cf904693abd7dfa411\"",
+        "sha256": "5c37310082e7249c450e1ccfceb33d45f27252ec1fe8acd1fa6caa848c926827"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/cube-z.yaml": {
+        "etag": "W/\"4f166faee2775c753f15ada86cb2755c780d9315e17b88fdef89fef317037970\"",
+        "sha256": "9ac541dd0434473873d7d53825bb99e9df3599cc1333a0427137ab6b6dad01b3"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/f.yaml": {
+        "etag": "W/\"b6e6406c72de9ef767f1058f7c347e23a694f15f7181f4d658b06661894463ec\"",
+        "sha256": "596aa94dc5e9d29171979be24acadf6245e87c3ffd80436bed5a195a21b49715"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/height-units.yaml": {
+        "etag": "W/\"c802fefbe309d6fb52a05f2b70726dd4b45ef1e10d08a0e4fde9620f4661d14d\"",
+        "sha256": "c451d9e01cfdd0532c51d1f9e8e4cd3b4632a77095d9cb493c17dde08e31ca64"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/limit.yaml": {
+        "etag": "W/\"b2982ed9cb5699ded6f278e46e1a4520c31e1dfea4b3cb887357301db61b6954\"",
+        "sha256": "6eb473411634589fd9f41717bebd656eee733d96e2b850807a9596d000e84b78"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/parameter-name.yaml": {
+        "etag": "W/\"fb419519a0eb5a8e81c633e0e1fc1b29dc52f55d8c5efa15ccd9380d70e98bf9\"",
+        "sha256": "d25a3cfce68456c628e2c564a6a1c61b065371c6ff3de885608f19e92b7e5864"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/positionCoords.yaml": {
+        "etag": "W/\"194b5dee617e79eb65ab3deb2fafd77c81c9656be192eaef929e62959229d909\"",
+        "sha256": "99be1898d915d2003a7fb6ff96527544b8fd4f6658c7548355594f581586fb53"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/radiusCoords.yaml": {
+        "etag": "W/\"574fa3f830fd8317eab400d4a93621439a930b98d590260394998047f34f0148\"",
+        "sha256": "874fd745598250910f1d3d747a322b3d247595d1ceccf1b32c6525aa1ba1b5e3"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/resolution-x.yaml": {
+        "etag": "W/\"f5d579b98c7a55c7db4cba43ec78eeb09ad656eead5151bcbdf3f6caca0fc83b\"",
+        "sha256": "6a446d283b80414bcd8eda49d81ba62b008362dec7645df58611421e772f99d7"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/resolution-y.yaml": {
+        "etag": "W/\"0b5fe4d42b773307b219ac2d5e3f639eecdefdf12edc517b9fc11cadfe67c6d7\"",
+        "sha256": "8666bb8e2c56f7047b9c9823927bac82cec8cf876a9e77f13399d4b5ca2cf487"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/resolution-z.yaml": {
+        "etag": "W/\"7fc02e2bcaeaa549b6ae1a94a263651491ecfc609ce3699dfa75b0b4f3c2a62d\"",
+        "sha256": "8c6afce77fade0ceeb7a79cf38d57bae256f8e0a232c9b7bfc952c193935c9ad"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/trajectoryCoords.yaml": {
+        "etag": "W/\"8717e8db40397ea61b421d247797d37a0e52d0af5a02cd4a67446063f6cae489\"",
+        "sha256": "ff0cdb530f3717f463a7a01d536e37875df69420dc6d0d329e3b1a6f0fb83011"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/width-units.yaml": {
+        "etag": "W/\"d257e429e1e947c2212fccdd1e63327836614c220513eccddc4e65b503ed9bca\"",
+        "sha256": "9bb5e830f5f913a860573a1189b3ee9b240b73a61db4af4326838a876d98011e"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/within-units.yaml": {
+        "etag": "W/\"60f18a76673b557e16c5dbf3be9e701baadba4ea6a09b9a7315d22de1e7ac54c\"",
+        "sha256": "23afd29bb4b920505d8c62afa347766cb742c5395edb28ec5c7e85e50e90bcf9"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/within.yaml": {
+        "etag": "W/\"2c3e1db4ec566d92f5ccbd853157b8a57174afc7818f6b0710a017ddd05c4278\"",
+        "sha256": "b35938406fba75123d3365c50c9ce88f131fb982e9dbb1a11270d06dc75cbcdd"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/core/z.yaml": {
+        "etag": "W/\"c8bcceebf8b52c05f0d146600dbfe59f5a95ecac7b1394c3961beb1b47198dbb\"",
+        "sha256": "e69ab630e9f54eb0c3fd6f2c56dcb0b346392cf80686927deb94967c25071d0d"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/queries/instanceId.yaml": {
+        "etag": "W/\"8187f8664321f08468ca1538430322d830c74c8aedbdd493d0dad085ba2ea6ae\"",
+        "sha256": "78509e72bb5d6e2f9f40009c0a08abc63588ae6feb97f2d96f3df38a4e3ce534"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/queries/itemId.yaml": {
+        "etag": "W/\"4c8714b3e6edc7516d810158fdc5eacfffdbce5e5c8a81792ff72a3ac91eb816\"",
+        "sha256": "ab3372ed127f0a5b2df47da7035f6d046e5689c511d176942d4632288361014e"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/parameters/queries/locationId.yaml": {
+        "etag": "W/\"bf81f98bd9792188f8d9028c2e21848187d8fbe55925effd1afa228a118f0f48\"",
+        "sha256": "8f78dbff31ce202070e2507775c69136e0e28ad98108ab956f24eb262bfd07c7"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/collections/collection.yaml": {
+        "etag": "W/\"354088a0558d00b3560964f1bb8e432477c30193152531e346fcc62f97a6b859\"",
+        "sha256": "9e7672d2c96988198be81990a4fb6e35b2bf607eb6ae7d6a31f3514808f5bde2"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/collections/collections.yaml": {
+        "etag": "W/\"6e0b537bcc742171f684d2b203612f27d15ef28717c87eb4264fd813f68a6ad0\"",
+        "sha256": "0a5e4faa10c1881440f2291a783784479bd6ee75ad97a0beb255a093273077a1"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/core/conformance.yaml": {
+        "etag": "W/\"1b85fde4817ce47133c535e0108c9bafde0f994b99bba8eae26028517c0c696e\"",
+        "sha256": "6865e9319fc385e4785e92ee6c63824e8e8cbe761c8d4ff4fe8c3c8f95362826"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/core/landingPage.yaml": {
+        "etag": "W/\"811753ee5d0e47df752d2fccf7a98f675f44ca2a72e8dfcd71b0872244daa687\"",
+        "sha256": "bca66e1bb2273d9716df019c843ccd84bad9a0abace22d8e308e8e1e5ace47f3"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/area.yaml": {
+        "etag": "W/\"497b19ad66f78fc6bdd077303e1b7b2960f010f67ce67c2f090a0bd04d9aee1d\"",
+        "sha256": "44aaef9bb4811cbfb37faa07949a1e2b0a194ff33013525d3985a39e71a60bfe"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/corridor.yaml": {
+        "etag": "W/\"b5a4722236f3c0a3c516b378295f6b4c7f134cd8bc85239e193a7db632a04e0b\"",
+        "sha256": "52a5829d51b08c5a5bfaa7815485825902afb06d5a1fdde2a32c2be29ade146b"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/cube.yaml": {
+        "etag": "W/\"69ac77d35c73f3a84c109da5b4a35dc36c4238dd285c946712a6e2720889473e\"",
+        "sha256": "674e77b32353afcc0f4df57a753051b8f68d5e4922ce24bf0f56d2d0a68d3c2b"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-area.yaml": {
+        "etag": "W/\"5d756604fe724def1f518bc7ad38b254403f54a2f7a749662e74e6b05f86ae96\"",
+        "sha256": "b8beeba86eacc30bf75b1f20c2f02b3cb1cca90bc73b81f6aed8e00fb481d460"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-corridor.yaml": {
+        "etag": "W/\"f920aac4c52ecb45cf3536edea98e9031b9104a3f18d4f47f550dab01c60e98e\"",
+        "sha256": "cd64e451c6bb634b8bed89ed366c08e977165cecb7603b4b8c8e875bf6568b62"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-cube.yaml": {
+        "etag": "W/\"966b77b5bb9d80cc8cb6a778f90a8e290a0d6d2ba3d5c632f469e545321ebe28\"",
+        "sha256": "533f4d0400bf3b7cac384d009ebdbca666af7fe22f51b298ddd3e2d3611efe0a"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-location.yaml": {
+        "etag": "W/\"6ca76d0dbc248cecdc6dedf20987215552bd989c4c159c98b00990e943725f32\"",
+        "sha256": "9727a85c62a63a6dd04eab38bf3b55bf01d45d9eadf5863ec1a3b8272fb2fb3a"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-locations.yaml": {
+        "etag": "W/\"86823ed28bb0ae0ca6429c821761364641f0ea62d4a58bd4fa62ac7292be6ac9\"",
+        "sha256": "f29d252fb34e698c86635894ff5c4c3a37ad50c284313b3ba6f6a3d7efb8b6af"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-position.yaml": {
+        "etag": "W/\"ef83bd01d85f784975816f3349609aebd126ced317434d81fbd9196c280d05d4\"",
+        "sha256": "7c17a3e5459f65902bbb2a38e26011cabd88098a419869443b1f6127ab8d463a"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-radius.yaml": {
+        "etag": "W/\"a2e0d02424f85d90b3e2cc34db25eb1e57c9f8a85de3f63cc9d824f32ae10737\"",
+        "sha256": "fd1585d8e0f05aeecf34322520ba1f9cdcd7fc1d1dfc24e16e8eb4a4e50309f6"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instance-trajectory.yaml": {
+        "etag": "W/\"be2a2d53c18455f16d80e017a914275c40810fc2d4859c307d48118c3a242d37\"",
+        "sha256": "72b0a05c7fb64e9049804ccb6d14f784144288e7132a216b87961db5adad5540"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/instances.yaml": {
+        "etag": "W/\"5e92b59d073335f3e2b78701e91da8f36b3c2d5bea0350f38b14e1a04b2e02de\"",
+        "sha256": "276c325f237f6a0f4ea582ab98bb6823c473b52c24869139a441f668f48eb60d"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/item.yaml": {
+        "etag": "W/\"a0b7b471af3eb6f5692e47dd6beef8fe86ab4d5c957089bddad0b533a6ba6e9b\"",
+        "sha256": "ca0cb1dbc05ef55516dddc0cda9a8ce28cafdc355d3fc6d5e7bbc78761e0643c"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/items.yaml": {
+        "etag": "W/\"c8914d90656d2638119f82ca8a295e46cf7d2cbc9b3cf0bd92030e7459d63dca\"",
+        "sha256": "5c2d1674d321314973b7e7ffc50dba285c9677b9682434a7204910c09010b909"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/location.yaml": {
+        "etag": "W/\"f098df0946e8052b65a5960d17107f209c955b6caf86bce157e08808c59d004e\"",
+        "sha256": "be08e13a8b5e41b4f03f5c13e54bb4c67c67bb381595660d5260098c639f4468"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/locations.yaml": {
+        "etag": "W/\"2a6804661cdaa0726edd376f4e154ac132af53f467549b7dc96c473c44c659a4\"",
+        "sha256": "8434e7f0514734a9a986793a2f6dc62e7037a0131327bc4c0e7fb2311de90cd9"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/position.yaml": {
+        "etag": "W/\"3b9fba60188b511d84165e9f9ac234b48f5154e18c5d639ae97258deed01c822\"",
+        "sha256": "6f7dcbe66209f2c976ad61987a114108473186e29e9347ec6eaf466c677bf575"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/radius.yaml": {
+        "etag": "W/\"51d28c2e55b9e962644aaa21733ce8280ff9195d2624ce48a92b3f2ab893dec4\"",
+        "sha256": "61d2cc3f832350726edacea613c28d89b8f6bfd5a3ba1086bb454472483fb2c5"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/paths/queries/trajectory.yaml": {
+        "etag": "W/\"9ac18afd105898a716fbd8385e8024eb47867283e1f0ba670a31f13b5e3c164d\"",
+        "sha256": "3ac9bec4515b5be19cc7f6d89f3e20cb02ad25b94d1da7dae701a6dc3fb12c23"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/area.yaml": {
+        "etag": "W/\"b2aa0369e1b30e684d164614c9e4fe7d95ddb77eb3b714c4c600c89ec1117ca3\"",
+        "sha256": "f484b10fa3f1fda351c7c4695125aa4d09c8bf8ea213e22fc9a977b6562a339e"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/corridor.yaml": {
+        "etag": "W/\"bc73c5962a0c1d13ac400bcfe0dfde15c3ab88371ccdfeed61ab1de78a19391f\"",
+        "sha256": "b0791e6cc124ae428c249a963cea19eb58758b325a45f2f120586efa335fcd1c"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/cube.yaml": {
+        "etag": "W/\"461c8c7158a21ce1c12231e52c3b59cdb3d90d44e9764c0eec278f4a5566a69f\"",
+        "sha256": "9fbee05eadae827192a94db81f68ef76b8c3d8518208151127e9630b56bbcf69"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/location.yaml": {
+        "etag": "W/\"d89ba0647ba5bc39fc004b432727511f8ba34be62ce23b24e2af69c232aa1619\"",
+        "sha256": "04329bddcd736e1998c88cf7133bc7ff5c9308bf7e921e7b6c26bd1369cd60e6"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/locations.yaml": {
+        "etag": "W/\"1abdb88b803cc4020364a6e5235f0abacf2dfb2ed54f2b4ccabbb7a69e7617b3\"",
+        "sha256": "518d41788fe52c03df21c33cffe41e1bec3f2cb31414de9698b29c2b39dc2970"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/position.yaml": {
+        "etag": "W/\"a6eaeec49a7e5bc8d4af2fa2f106c2b7393323f8118731a3975debee08897022\"",
+        "sha256": "063aefa970fa9981e20a11bf16a29ace4ae0176c639de553b03bcd5d51ed24f1"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/radius.yaml": {
+        "etag": "W/\"845a669b5254ac83108d8f632f7f2b5f5dead5e8999be606bfbe1ccc730b54bc\"",
+        "sha256": "9c99ba3d7559445f5d1b00fa5265920d6c91dd76357bad5208af7d30ecc4fa58"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/request-bodies/trajectory.yaml": {
+        "etag": "W/\"4f4448eb7faea9eaffce39ce9cbc7872ff7881505c6ad8922974e07b4883e374\"",
+        "sha256": "01081476730e8f3dff2f467b2e4ebcf212896d669e1f28030d9369a7a0cb0cb0"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/collections/collection.yaml": {
+        "etag": "W/\"dd0bd2063313e2c5bd7b7367eda95c9ad8a6519216cab444bb2e8336c0e45a22\"",
+        "sha256": "74d498806f2341f843d47bb95354ad266d5a4803553d4222840d4f39d5577112"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/collections/collections.yaml": {
+        "etag": "W/\"0ac0db33752258b166b400dceb01b14f65a3fd1bd2856b3f88dda53d4d2fea5b\"",
+        "sha256": "80581f80c6fade432fb5d481ac97e72266358f153057ebbe288b5d99cc04e3b9"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/core/conformance.yaml": {
+        "etag": "W/\"3aa5b3dbe31a5aabd388263a63d1b17fd32047e1cf0efab1d4e86f0f59c6b806\"",
+        "sha256": "4fa7254f85dbb261f23285ef221d079b19bd3fbc426a982897f4ef11a8bd9229"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/core/exception.yaml": {
+        "etag": "W/\"82b8a4b8ad97788b93466fbe6421fdeb0a484026c79ef8b2bf3db951a3323825\"",
+        "sha256": "30c47818a178c8415ecf5bfc7f3a99d35fac5b583b30435df132a1ad3b7d9c14"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/core/landingPage.yaml": {
+        "etag": "W/\"53b40f7925062e484a866e7c08c0f1dbcd7e0bee437adeadf872d8c12b2d2a42\"",
+        "sha256": "3190cb3e053797ec664993dd51b5722560e5df460a454cfa137fab76977c2c1c"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/200.yaml": {
+        "etag": "W/\"537699921f3cb9a4f05aeed8885c55f71cc2e34290809128ca955c90c18fb224\"",
+        "sha256": "9b8412d339761873fd0c91cf504cd1b1236f05b084b6101cfc24add3028b0421"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/202.yaml": {
+        "etag": "W/\"14fa6b073efd5c514f57c3776c3b1a96d53840e272fb84c145cccb27456cfa4c\"",
+        "sha256": "8d1b966c3bc124d7723ed47249bc8029ba204541bbb53a10c5e263b3625a4711"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/308.yaml": {
+        "etag": "W/\"e26e2bf57cd0d8ff150165da2105dd38147323d5cd46f6ea38a4f6863dc7571c\"",
+        "sha256": "ddf8ff60c7953128b9bad38f9fe308287246d58d51658ef4e5fe008e4fc608b9"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/400.yaml": {
+        "etag": "W/\"08c564407f997adfffaa2f6b1944f11b52690c75b77f9d86fa823cee8ed63880\"",
+        "sha256": "025f66ee7821268b52f5b60ac9925516959194cc0272f7540e9ad07252ffa26c"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/404.yaml": {
+        "etag": "W/\"b193dbdee112ed3dafc70d5b451132cbb6dd98defaecc145120897030c2a097c\"",
+        "sha256": "13a6b2bd8eb247c05e53c6e8e3c570d6719fcdea1f41e22124ac7018841af49f"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/413.yaml": {
+        "etag": "W/\"e5861af42ea55cd2e3d14f144ae4de2a15aac2bb31bb67147996edfb7f4f0a26\"",
+        "sha256": "fe7940fd2e051f64b4385be3db96f57c6b6d2010f16c0aa55f5b8aead75da320"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/instances.yaml": {
+        "etag": "W/\"25537af8449466c211582ab438bd39b5c7c873f78e9046f80c01b5a263b85f8a\"",
+        "sha256": "2aeea4afd3b29a24c264cc0f9d6af5e8b155e9f82696954e5681591056f3b3e8"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/responses/queries/items.yaml": {
+        "etag": "W/\"53eae1ee3fab44104a313078131d5f17469a176e0a8cd5329dca8dcd4fc7f7ae\"",
+        "sha256": "2e41b7cc3bd2fee1f74dd6ebfdabc6431e2b80df3cd3d34998d4d87eddea5b2f"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/areaDataQuery.yaml": {
+        "etag": "W/\"a4c9e41281edca95878e9969850e1af567d1aca2966b6cacb403141910f4fbcd\"",
+        "sha256": "02e6c2dcf8b6f13ed0b7ba7eabaf70e20b5da3d0f4c6bccd8b4afe9cad337758"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/areaLink.yaml": {
+        "etag": "W/\"19137ba5535ca98814bf06520375319cb6c1b0b3e8bd8767633f4a90093df86d\"",
+        "sha256": "7ff00f0c28df3ddd6e410ba744cc6fef0b2f529133147709ae44d954df8dc5da"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/collection.yaml": {
+        "etag": "W/\"6198cbd725164609df06e58876a48ffe22674491191f22e5db382c7528578480\"",
+        "sha256": "faa244f4780243b89d62f6b0eb7854521b18d0b789854b54f843ed783fec56ce"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/collections.yaml": {
+        "etag": "W/\"aca1abd64f20d7b5a3aabcfeb2fb84a99e5f93e96e9952f2d628c16afa890624\"",
+        "sha256": "0c3af18027dce8cb3597bc272ef1e165ebb3b3fc5bec1d172193365f2a528376"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/corridorDataQuery.yaml": {
+        "etag": "W/\"e3532a85594b279a85eeb6dc2bacbeabf99d3139472254309f475530164b1b8a\"",
+        "sha256": "5739f2cf654b0f2ae51dc348d2f3d9955562a426ae0b5475ae59e3466043b9a6"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/corridorLink.yaml": {
+        "etag": "W/\"f5ee8728966ffd27c689cc5f74ec5e11dd5a91cf4558c742636e96c4315e98a8\"",
+        "sha256": "54c3ca06e0d018d00c450d2d305cb81cc2f3058f2489e1267d5468b372e3babd"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/crsObject.yaml": {
+        "etag": "W/\"bee7e2007c7b87f9ac23273645b2df1e345528de4053eec45f63bf4e0073fa58\"",
+        "sha256": "4bb9eb33f041205f3d43d4e0d7b77c3fe50dd98a6e4a2fe607d0585c9fd7698f"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/cubeDataQuery.yaml": {
+        "etag": "W/\"1a758408737882389b80ae2af1954067bdbffb90a7e6a39512e484306c4fd2f3\"",
+        "sha256": "802d0b1fd823bc1df34b114aace47c1d8f41d853172dd286799c0c00be77a8c3"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/cubeLink.yaml": {
+        "etag": "W/\"3a65a3141c6f3c49b175fc80899d392622101d4007da6b6c29445f2e0f5da62a\"",
+        "sha256": "cab0f06c69b0a2c8ac03804515e626960e7f10baf089b771e5ea7680094d9039"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/DataQuery.yaml": {
+        "etag": "W/\"971ce46d9e18834268e2b833fc45847a8b0ecd51dbee513b0e87fc2f7dc2377d\"",
+        "sha256": "9731b5b1163d62b5399f525e8a4746bd699092b1718ef5aa720c5836ba862918"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/extent.yaml": {
+        "etag": "W/\"66f8b8197b83506faf30ff0e548858733b9460b288906e1711c56f671976b522\"",
+        "sha256": "ce7980f0abfa4634168dc82ee78c651e552b06e37e54917748e509628645cb5e"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/instancesDataQuery.yaml": {
+        "etag": "W/\"5fc382c0ff48dd36461577e689d90fc6291ed1241393386218008c8b54b680bf\"",
+        "sha256": "d235e436dd8d1c3ff5fae8e0aa24c7e534589fb20fe469797e3ac2f35e99aff7"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/instancesLink.yaml": {
+        "etag": "W/\"2cc6136f047143c4f2cb61b9e4b3eed439980d6c0b1ee65c6560c34486317649\"",
+        "sha256": "501860a5757fe1e695fc4b511e0ce53ab4b874037b97f5b8d5c843af88903cd5"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/itemsDataQuery.yaml": {
+        "etag": "W/\"25f14c3853653699dbd06134366116ca9053cadfcfadfc16e98d717091752f70\"",
+        "sha256": "0b10d54cd005b20ed8619c289decc5f92123c83b4621327891be0538ae0c23b5"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/itemsLink.yaml": {
+        "etag": "W/\"d771abd3f82e181ac7504cab911b50be2036215aae8d298c2e1923771fc70d31\"",
+        "sha256": "c74ca5c8a406250b85e5c7640bc5721395a7edc718c7d0bc8480753254c0ed55"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/locationsDataQuery.yaml": {
+        "etag": "W/\"40a498717365f732e3faf99a9cd469b3270717b3b69d3c65576398dafb6af710\"",
+        "sha256": "c4f9d4cb2d193183a9cecd4e097d6aecfc58a44b8afa14874775180980f500d0"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/locationsLink.yaml": {
+        "etag": "W/\"8ad423e9073f5a60a5a537915170ded1520acc793765712378deed3a7b9a28ba\"",
+        "sha256": "1b6d22734285176cec9793357df0da739399f5339231a4877b866db50eb95af4"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/observedPropertyCollection.yaml": {
+        "etag": "W/\"b5df7f471e854bfd128e5e358e03c19c28e3495854ad03249f41b365a62ef69d\"",
+        "sha256": "8ed9b504984c73a924f5323e3288532d0920e287ddce3a82ae0b1d5c6b9fa8be"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/parameterNames.yaml": {
+        "etag": "W/\"c7e1985cfdfc09762a9dc7d3bddf816a456a000acee3362fa4244337fd8783ac\"",
+        "sha256": "64b1e70ee6ec4fd4e430cfd304796a361f043a55760954778d8f0f093f425f26"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/positionDataQuery.yaml": {
+        "etag": "W/\"5fe5ed3418e525a6e8c3b1d838e13fee3632eec46d842b58a4b244930702e0cf\"",
+        "sha256": "320a5a74ae64636add2163d570dfe49c0c72822a681674a24d90c309950e5aeb"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/positionLink.yaml": {
+        "etag": "W/\"3552f058e681a69c468abaf247231f471d3ce76daa49e61d20a9ac1e4d0b4da2\"",
+        "sha256": "4e6a48be9159e1051f37932d5c3095647fd120338824b07ac260c2835e296971"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/radiusDataQuery.yaml": {
+        "etag": "W/\"c43a869c1adea2ebff65b7c0edfecbb5674661d9f48d6e04f921eda9a7a828c4\"",
+        "sha256": "07b5d6ecab73bf01353efdace8aeba3d6e9a6d9a3bc22919db8ed6dd9b763f00"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/radiusLink.yaml": {
+        "etag": "W/\"b0ca1eef9112560241ed71c5bd70514c3e4d84b05fe732e55be66d7af4f51c93\"",
+        "sha256": "7521758dd3d5d9c41062979223ecb477c3a73d93fc9c617281405c15f0e09616"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/trajectoryDataQuery.yaml": {
+        "etag": "W/\"ffdccc5fd7aefdd36ce105ffe8dbf6c6b4f591f20abb01095768bcdf27ac5fbe\"",
+        "sha256": "ee5144722077442be926a6351013b70dc05147a214a92b7d0fb8697d8de5f642"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/trajectoryLink.yaml": {
+        "etag": "W/\"1c55f6a7a7cf101a93ae0f76979932207dbb196f3acc03d06d87fd3858d12bd8\"",
+        "sha256": "256e27e40dd75646bf3659dc5ee0a34e69ae87d11b40f33f16f1edf3a1275cc8"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/collections/units.yaml": {
+        "etag": "W/\"4d624a785ccd49adcbd7b5506cde777314a66a8336f24b752a17183f2e497070\"",
+        "sha256": "c3cee325b6ccb8daac66c48e77bd3e1fd99007f43de3cc20efb5d8fabaa8a019"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/core/confClasses.yaml": {
+        "etag": "W/\"d4ae44725c5d73a0b23845c946aadfdb1555ecf5b4bfaece0e429a81235d8884\"",
+        "sha256": "e89e6229af1bde9d77954368f6ff006bffd19f071cea30aa4965634b55e5161e"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/core/exception.yaml": {
+        "etag": "W/\"8e6889fda696ebe0606b3669512ac79dfe2c03ca87f2ddabe9096a67862146c1\"",
+        "sha256": "e447187847e0de3e0bb75a6bbea16ea86c72bb5cf69f08c72a8f133fa7fefd3c"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/core/landingPage.yaml": {
+        "etag": "W/\"5a9ffc3b1159ce527b6c96de86edad025a5d157aa8141aa3c6e1ea873b846cd0\"",
+        "sha256": "14427720e3008d860a60b655c510a7e207b9b3d2901639f2f3b50d70789dee63"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/core/link.yaml": {
+        "etag": "W/\"e439b4e7e6bec1bd9fecaf413ab422b258732e8cdaf9382b0a19aede62bbf603\"",
+        "sha256": "025368741e078e1bd6dcb5f0ca40c092532e5cb3189c4defb4b61b014d0c8969"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/coverageJSON.yaml": {
+        "etag": "W/\"9303f7e68dccb08ff7e377deb0fd676800bd742ed1024d5a550fc916b607d2fe\"",
+        "sha256": "b895debae121ec9f08457c485240d33ba505dd09be335ee0030d258415b1d599"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/domain.yaml": {
+        "etag": "W/\"5bb97a3bc6cbc1f74339fb6b04c6e17eb7e9237a4d32dbc094313941d635a85f\"",
+        "sha256": "89009acd4fbf9b11377ce353f5d20f40fcbca77508de008f498f37085d90c248"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/ndArray.yaml": {
+        "etag": "W/\"131f73d9f9ac84098fad12713ab30c9d8edb023e14cc1ee0e8cc1e162a9bf2cd\"",
+        "sha256": "70b42f16039dddacad80757760cf3623365f90207ca41572273d3b7232e09ae5"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/numericAxis.yaml": {
+        "etag": "W/\"1139b002435ae4db974310598701cc3ac9a9462d12236ac425dbeeb6651c516f\"",
+        "sha256": "bb01b79fd6bd3ff7a61a70cce4a32857640454d905179fadacdd31bd7e374956"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/numericRegularlySpacedAxis.yaml": {
+        "etag": "W/\"a7938bd8739be186eec62378760a2513d80b46ab290c6f6cce423626068c9d0e\"",
+        "sha256": "5a2193223d71a3445d681c98f1b3432896b0c4ff1b61e66e370d2656714ba853"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/numericValuesAxis.yaml": {
+        "etag": "W/\"42b1622101016517aedfe9ae85ea15fb2d26e6a6eec9fc1682141b1f243b8307\"",
+        "sha256": "165140efb42da376b02ebf450061a0d351d254317d57f8f7fb5fdf2f162e645b"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/referenceSystem.yaml": {
+        "etag": "W/\"648658e2cc4dc6b43c3feb2bd13a3c4faa0886c3ba221bcc0b74bde8afd99e6e\"",
+        "sha256": "a605183dae64e68fc851b293e127a123aa5759b70916df10c762f64e94ef063c"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/referenceSystemConnection.yaml": {
+        "etag": "W/\"596cc77f2af685fa3c87bd6f2c5ab88cc19fc12b4c46d7b94b314a66b658674c\"",
+        "sha256": "5f3c66b5ba3f55e887894f6849fcd92831a09691e8225a21aafc93f09c24e73e"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/stringValuesAxis.yaml": {
+        "etag": "W/\"c32f4d6ba26dee45554ff83820e764e0e933871e001f52518c71e53d7a6e8faf\"",
+        "sha256": "ec61cae92c2eb98dc9804b78ee820df2305c9fdeb0452f1b5e3bcff43cab3f05"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/tupleValuesAxis.yaml": {
+        "etag": "W/\"103f0bbd279bdf1a138a59aa3e715d101401aedc1b327b593fba5d15b5c6c72b\"",
+        "sha256": "e494fbaf2b0f9a9daa2b9d4e828e485daec254cb49418e3174ed3173bebc3c87"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/covjson/valuesAxisBase.yaml": {
+        "etag": "W/\"1a4dc0a0672a8bfdd3989978b99c2689ac07fb331c1a04bccd22facb420a364f\"",
+        "sha256": "34e8a6fd6c09cedd9e3051bd1c23c6fa6e81dd6b0d30a878916d20ec2c3311aa"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/edr-geojson/edrFeatureCollectionGeoJSON.yaml": {
+        "etag": "W/\"f82c276a378d18f55fb31574365159ae325f16cb7f09ac43016e3380702dc0e9\"",
+        "sha256": "807dfc6f11503d2b06d463acddef0ceb7f442f618b7932ef321b7ca40274a8a9"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/edr-geojson/edrProperties.yaml": {
+        "etag": "W/\"8e311380fc93f5a062e6bc5b10b204317efcd48bff92919c6b4f4527082a68e8\"",
+        "sha256": "ac39df3cfccc287b56ff0ea6fcf4e334be333fce69df76f3362336f7eea2d6bf"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/edr-geojson/observedProperty.yaml": {
+        "etag": "W/\"ec99a75e9b2bb41b52977cdda9ca97789587d0346ccb26fb88f0da250416669f\"",
+        "sha256": "8b6ebda478d1ad0fea630a1d43373ce93c9b190bcdfe21dec447bb95c8a3a9b0"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/edr-geojson/parameter.yaml": {
+        "etag": "W/\"7d4cbd0f584d23e192c7aba05320ddef8b33369bb232d6253fba8ac8a3969427\"",
+        "sha256": "55295d4bb0ff1069311e73380d4cd76a83c8c4692a6aab9e67847f6fc145b727"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/edr-geojson/unit.yaml": {
+        "etag": "W/\"795504594f82f804710862273de934544e808f9b61bab91f095e28689ac8b1c6\"",
+        "sha256": "6726c3b75e4f0a40aa217f7ec6580f70187716f6d796bbcc4b878b1f167d43e8"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/featureGeoJSON.yaml": {
+        "etag": "W/\"c41d26f5df196b8c3bff210575abef10329cad6696b05283773aec00b1f594d8\"",
+        "sha256": "90d828258b0570ad5238fe75963605af341b771576ce8774295d9625c5a90e25"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/geometrycollectionGeoJSON.yaml": {
+        "etag": "W/\"0d7b33da11b5c34ab2a76892b5011134883bd060580caaf1ceb18787e5b4c1be\"",
+        "sha256": "21a6502e61d7a6d6f5ed1d7361ef298bcee700e72ee092d5d9f509877fb25f08"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/linestringGeoJSON.yaml": {
+        "etag": "W/\"54eccc47b3807461f4fecbe76be97fc05b284efe32accc360b95cc2040b54e09\"",
+        "sha256": "cc81e4a8e84f0770641873672bb3e3b7c0c8cfb71a60463a11ff7bc5ace1a881"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/multilinestringGeoJSON.yaml": {
+        "etag": "W/\"1343968d38498419fc2f638a535807063fd7b3d4c9e369fff62383fce334865a\"",
+        "sha256": "99c6cf08a3fcf7ae1800abbe7e0b42083924bfb82542a40fe3f7bd8e4746117b"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/multipointGeoJSON.yaml": {
+        "etag": "W/\"8ef8f26eba61b7ac69e8bea3de1aa4af4a7e30363da3d9ee72cf64677e5723a7\"",
+        "sha256": "794845389fc4c34b772e5df8286e9cf041011767055d4ca0a6ad815a16880b65"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/multipolygonGeoJSON.yaml": {
+        "etag": "W/\"45e12cd474add2cf1c328ea56b7463036aa69c2d4c18fbe0087fea69229d28ac\"",
+        "sha256": "4144a31af6a2d61786ba4708d28048eccb81f35e0b6460dd51ea2a87845acf03"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/pointGeoJSON.yaml": {
+        "etag": "W/\"4fbe453d658fe78ce340fece8eb235bf9886bed49a90b00953424a855c26f231\"",
+        "sha256": "f2dab6107fe2cd7c92bb9df08254ed7b037daa7ad2a1dfa1191008324a694ed2"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/geojson/polygonGeoJSON.yaml": {
+        "etag": "W/\"8f7f6883147a39eb01e5604b4904ac4ecc29a15299e991a87d014c1aa336da4c\"",
+        "sha256": "87fcfca4e33d574c972b85dba5bac99f575749b672ef0eeb3aef9ac7359095ae"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/i18n.yaml": {
+        "etag": "W/\"53885cdbaa5d16d18b09af4fc61fcc74ba50f48bb44800968c1a79ac486c8881\"",
+        "sha256": "667d4d47bc17a3cf2f03aee5c531e6e97dd6ce5dbd375842011150b8bb1971de"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/numberMatched.yaml": {
+        "etag": "W/\"54df4ef558a5d8ec4110c36874164451471f3f4db15c9bbf47deda844f59502b\"",
+        "sha256": "9a7097f37a6c7a194b5abf7e38ea821c57ac087401e76389f8c559d00bffbc0f"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/numberReturned.yaml": {
+        "etag": "W/\"cf4406bd1a477ca08fb2589d5943f09c6547039c6c5a78cc44cdd50eb0e2ef44\"",
+        "sha256": "f0223eea8ed5de423c5a9758b5ea0053fae6bc5721dfe64a33aa92b9fa4d6649"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/oas30/schemas/queries/instances.yaml": {
+        "etag": "W/\"52c4310efc2750a0cdfc8345c7f84ce66c8c57352e69a757a6668583dc984b2f\"",
+        "sha256": "2bd27d53b86f7ca569214852757c145c9ca8d52796a3e87a0d5e57349ce6b551"
+      },
+      "https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/ogcapi-environmental-data-retrieval-1-oas30.yaml": {
+        "etag": "W/\"e2bcf72b52509bf15711ae66c2b517efac7514aba47529d222994572a1975de8\"",
+        "sha256": "52ff71b57d954a11bf9cd8a1cf175e500ad00f599ac03b5d32431df6fa371840"
+      }
+    },
+    "typecheck": {
+      "errors": 10,
+      "where": "`hooks/*`, `rpc.ts`",
+      "codes": "TS2345 ×10",
+      "issue": "[#697](https://github.com/nakita628/hono-takibi/issues/697)"
+    }
+  }
+}

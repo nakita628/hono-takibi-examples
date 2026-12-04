@@ -1,14 +1,14 @@
 {
   "configs/v2025.0.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "generated": true,
     "config": "f51bd8ba39ad26055ac6eb1510d8946724efd5a6b6869a67a3e7a9a35ada7cec",
     "sources": {
       "https://raw.githubusercontent.com/box/box-openapi/main/openapi/openapi-v2025.0.json": {
-        "etag": "W/\"a007be901c57b7eabae2af9c7fd96b98a8354dff45ee420a4ac8976f2ba99257\"",
-        "sha256": "f072f6161cb67f1a1b7d5ff595b0d11beb137e9daddbe9a44beca08f70ee5cda",
-        "canonical": "4ac05ffd0d76d50b2e528c179b72b11b29739e93672e95f7c7db6483d264fb96"
+        "etag": "W/\"4322f2f5e5e82c4040684defc6ac73d0b4c09150e7e8c6d0ff219b438c4bfcd6\"",
+        "sha256": "7c6de079430510a0869b89ad5e14e7fa338153d68d0665aad420606e45dde360",
+        "canonical": "2373cada7e86c980614f1e8f076c9f4e7881905111df4d887326dee755551de0"
       }
     },
     "typecheck": {
@@ -17,14 +17,14 @@
   },
   "configs/v2026.0.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "generated": true,
     "config": "04841983084d675b3b0787bd0dbb7bf24eba00acd838a806510546cb3849d5a2",
     "sources": {
       "https://raw.githubusercontent.com/box/box-openapi/main/openapi/openapi-v2026.0.json": {
-        "etag": "W/\"b1cb3ad60bb7392ce0a9e4e72588ae3fbee796de63f9d61bd84ca67eaf970e4d\"",
-        "sha256": "ed772e3585296b784290bab8175779fa5db99db32c84e016a937913c51b4f63e",
-        "canonical": "a06fab1db0e07d0423998ff33a5f16c45799388426d769680d9d4844a30e8051"
+        "etag": "W/\"1c274c494c965fd73ddc1605b828c457218d0b9035c800bc616817f34b7bdf05\"",
+        "sha256": "a4f73ffe86d0741fe288d9d22d201dcc552e4d04e43678d722443bced56705a8",
+        "canonical": "83897b31a4ca0a468348130af1f9417fc4b0fdbeb59cacd9da78de2cd2e63614"
       }
     },
     "typecheck": {

@@ -4814,7 +4814,7 @@ export function usePostBillingGroup<TError = unknown>(options?: {
     >,
     TError,
     Key,
-    InferRequestType<(typeof client)['billing-group']['$post']>
+    undefined
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
@@ -4825,10 +4825,7 @@ export function usePostBillingGroup<TError = unknown>(options?: {
     swrKey,
     ...useSWRMutation(
       swrKey,
-      async (
-        _: Key,
-        { arg }: { arg: InferRequestType<(typeof client)['billing-group']['$post']> },
-      ) => parseResponse(client['billing-group'].$post(arg, clientOptions)),
+      async () => parseResponse(client['billing-group'].$post(undefined, clientOptions)),
       restMutationOptions,
     ),
   }

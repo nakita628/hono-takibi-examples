@@ -22169,6 +22169,155 @@ export const getApiV2TriggersTriggerIdRoute = createRoute({
   security: [{ OAuth2PasswordBearer: [] }, { HTTPBearer: [] }],
 })
 
+export const getApiV2TriggersTriggerIdLogsRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/triggers/{trigger_id}/logs',
+  tags: ['Trigger'],
+  summary: 'Get Trigger Logs',
+  description:
+    "Get the most recent lines a trigger logged, whatever its kind.\n\nFor a deferred task's trigger, the trigger part of that task try's log; for a callback's trigger, the\ncallback's log; for an asset watcher, its own log files. Lines come from the triggerer running it now,\nfrom remote logging, and from the API server's own log folder, merged in time order. The trigger must be\nvisible to the caller, as in GET /triggers/{trigger_id}, and the logs of the task, callback or Dag that uses\nit readable.\n\nA response has a continuation token while the trigger's triggerer is live. Passed back, it gets only the\nlines that triggerer logged since, from it alone. An answer with no token means they can't be read that\nway any more, as when the trigger moved to another triggerer: ask again without one.\n\nAn API server reads a few trigger logs at once; past that it answers 429 at once: ask again shortly, with the\nsame token.",
+  operationId: 'get_trigger_logs',
+  request: {
+    params: z.object({
+      trigger_id: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            name: 'trigger_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'integer', title: 'Trigger Id' },
+          },
+          title: 'Trigger Id',
+        }),
+    }),
+    query: z.object({
+      tail_lines: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(10000),
+        )
+        .default(200)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'tail_lines',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 10000,
+              minimum: 1,
+              description: 'Number of most recent log lines to return.',
+              default: 200,
+              title: 'Tail Lines',
+            },
+            description: 'Number of most recent log lines to return.',
+          },
+          description: 'Number of most recent log lines to return.',
+          title: 'Tail Lines',
+        }),
+      token: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'token',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                'The continuation token of an earlier response, to get only the lines logged since.',
+              title: 'Token',
+            },
+            description:
+              'The continuation token of an earlier response, to get only the lines logged since.',
+          },
+          description:
+            'The continuation token of an earlier response, to get only the lines logged since.',
+          title: 'Token',
+        }),
+    }),
+    headers: z.object({
+      accept: z
+        .enum(['application/json', 'application/x-ndjson', '*/*'])
+        .default('*/*')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'accept',
+            in: 'header',
+            required: false,
+            schema: {
+              type: 'string',
+              enum: ['application/json', 'application/x-ndjson', '*/*'],
+              default: '*/*',
+              title: 'Accept',
+            },
+          },
+          title: 'Accept',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: {
+        'application/json': { schema: TaskInstancesLogResponseSchema },
+        'application/x-ndjson': {
+          schema: z
+            .string()
+            .openapi({ example: '{"content": "content"}\n{"content": "content"}\n' }),
+        },
+      },
+    },
+    400: {
+      description: 'Bad Request',
+      content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
+    },
+    401: {
+      description: 'Unauthorized',
+      content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
+    },
+    403: {
+      description: 'Forbidden',
+      content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
+    },
+    404: {
+      description: 'Not Found',
+      content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+    429: {
+      description: 'Too Many Requests',
+      content: { 'application/json': { schema: HTTPExceptionResponseSchema } },
+    },
+  },
+  security: [{ OAuth2PasswordBearer: [] }, { HTTPBearer: [] }],
+})
+
 export const getApiV2VariablesVariableKeyRoute = createRoute({
   method: 'get',
   path: '/api/v2/variables/{variable_key}',

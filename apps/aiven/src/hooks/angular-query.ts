@@ -5392,12 +5392,12 @@ export function getPostBillingGroupMutationOptions<
       >
     >,
     TError,
-    InferRequestType<(typeof client)['billing-group']['$post']>,
+    void,
     TOnMutateResult
   >({
     mutationKey: getPostBillingGroupMutationKey(),
-    async mutationFn(args: InferRequestType<(typeof client)['billing-group']['$post']>) {
-      return parseResponse(client['billing-group'].$post(args, options))
+    async mutationFn() {
+      return parseResponse(client['billing-group'].$post(undefined, options))
     },
   })
 }
@@ -5412,7 +5412,7 @@ export function injectPostBillingGroup<TError = DefaultError, TOnMutateResult = 
           >
         >,
         TError,
-        InferRequestType<(typeof client)['billing-group']['$post']>,
+        void,
         TOnMutateResult
       >,
       'mutationFn'

@@ -6,13 +6,13 @@
     "config": "23310df08595cc03d0bda120b2ac49b2fb7aba5f5b9a16ed8e813390325bcc64",
     "sources": {
       "https://raw.githubusercontent.com/coollabsio/coolify/v4.x/openapi.yaml": {
-        "etag": "W/\"0a6378752498556a9517d8cb1bbb0178f9ce2ff737a43c01b91173717f0cb625\"",
-        "sha256": "49cbb352527cfcc73b6719ec7a311b04e4b71e7571637d2fe1af47c1e21acf38"
+        "etag": "W/\"3d0083d05b94d73475f188e3784ffddca18913aba52126e481fb08612f15af29\"",
+        "sha256": "93a070d83d252a030f5d3d777d5d89daa4431962bce1e6cd001ff4f49784bfb9"
       }
     },
     "failed": {
       "hono-takibi": "0.35.24",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "error": "Missing $ref pointer \"#/components/responses/403\". Token \"403\" does not exist."
     }
   }

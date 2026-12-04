@@ -1484,6 +1484,8 @@ type StoryResponse = StoryBase & {
   source?: 'web' | 'email' | 'mobile' | 'api' | 'unknown'
   target?: TaskCompact & { [key: string]: unknown }
 }
+type ReactionRequest = { emoji: string; reacted: boolean }
+type StoryUpdateRequest = StoryBase & { reactions?: ReactionRequest[] }
 type TaskStoryCreateRequest = StoryBase & { parent_comment?: string }
 type TableRequest = TableCompact & { workspace: string }
 type CustomFieldTableSettingCompact = { gid?: string; resource_type?: string }
@@ -13680,7 +13682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBase } }
+            } & { json: { data?: StoryUpdateRequest } }
             output: { data?: StoryResponse }
             outputFormat: 'json'
             status: 200
@@ -13688,7 +13690,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBase } }
+            } & { json: { data?: StoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -13696,7 +13698,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBase } }
+            } & { json: { data?: StoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -13704,7 +13706,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBase } }
+            } & { json: { data?: StoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -13712,7 +13714,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBase } }
+            } & { json: { data?: StoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -13720,7 +13722,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBase } }
+            } & { json: { data?: StoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500

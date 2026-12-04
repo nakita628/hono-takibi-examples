@@ -1,4 +1,4 @@
-<h1 id="apify-api">Apify API v2-2026-12-02T102104Z</h1>
+<h1 id="apify-api">Apify API v2-2026-12-03T122505Z</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -658,8 +658,8 @@ In this case, descending order means the most recently run Actor appears first.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -703,7 +703,7 @@ In this case, descending order means the most recently run Actor appears first.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -3034,8 +3034,8 @@ use the [Update Actor](/api/v2/actor-put) endpoint.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -3112,7 +3112,7 @@ use the [Update Actor](/api/v2/actor-put) endpoint.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |409|Conflict|Conflict - the request could not be completed due to a conflict with the current state of the resource.|Inline|
@@ -6676,8 +6676,8 @@ Gets an object that contains all the details about the Actor with the specified 
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -6732,7 +6732,7 @@ Gets an object that contains all the details about the Actor with the specified 
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -9775,8 +9775,8 @@ and removes `beta`, while preserving other existing tags:
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -9853,7 +9853,7 @@ and removes `beta`, while preserving other existing tags:
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -13338,8 +13338,8 @@ Deletes an Actor with the specified ID.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -13394,7 +13394,7 @@ Deletes an Actor with the specified ID.
 |---|---|---|---|
 |204|No Content||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -15891,8 +15891,8 @@ You need read access to the Actor.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -15947,7 +15947,7 @@ You need read access to the Actor.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -18462,8 +18462,8 @@ If the specified build has no input schema, any input is considered valid.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -18540,7 +18540,7 @@ If the specified build has no input schema, any input is considered valid.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -21843,8 +21843,8 @@ There are at most 5 accounts per user and connection, so the list is not paginat
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -21899,7 +21899,7 @@ There are at most 5 accounts per user and connection, so the list is not paginat
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -24402,8 +24402,8 @@ belong to the user the run's token acts for. Any other token gets a `403` error.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -24458,7 +24458,7 @@ belong to the user the run's token acts for. Any other token gets a `403` error.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -27004,8 +27004,8 @@ contains basic information about a single version.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -27060,7 +27060,7 @@ contains basic information about a single version.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -29692,8 +29692,8 @@ returned by the [Get Actor version](/api/v2/actor-version-get) endpoint.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -29770,7 +29770,7 @@ returned by the [Get Actor version](/api/v2/actor-version-get) endpoint.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -33132,8 +33132,8 @@ Gets a `Version` object that contains all the details about a specific version o
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -33188,7 +33188,7 @@ Gets a `Version` object that contains all the details about a specific version o
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -35711,8 +35711,8 @@ Deletes a specific version of Actor's source code.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -35767,7 +35767,7 @@ Deletes a specific version of Actor's source code.
 |---|---|---|---|
 |204|No Content||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -38261,8 +38261,8 @@ connected account must have permission to manage the repository's webhooks.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -38339,7 +38339,7 @@ connected account must have permission to manage the repository's webhooks.
 |---|---|---|---|
 |204|No Content|No content|None|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -41633,8 +41633,8 @@ The response is a JSON object with the list of `EnvVar` objects, where each cont
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -41689,7 +41689,7 @@ The response is a JSON object with the list of `EnvVar` objects, where each cont
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -44217,8 +44217,8 @@ endpoint.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -44295,7 +44295,7 @@ endpoint.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -47602,8 +47602,8 @@ If `isSecret` is set to `true`, then `value` will never be returned.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -47658,7 +47658,7 @@ If `isSecret` is set to `true`, then `value` will never be returned.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -50144,8 +50144,8 @@ Deletes a specific environment variable.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -50200,7 +50200,7 @@ Deletes a specific environment variable.
 |---|---|---|---|
 |204|No Content||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -52718,8 +52718,8 @@ the `desc=1` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -52774,7 +52774,7 @@ the `desc=1` parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -55392,8 +55392,8 @@ The response is the build object as returned by the
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -55470,7 +55470,7 @@ The response is the build object as returned by the
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -58975,8 +58975,8 @@ However, if you access the endpoint without a token, certain attributes (e.g., `
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -59042,7 +59042,7 @@ However, if you access the endpoint without a token, certain attributes (e.g., `
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -62067,8 +62067,8 @@ You can also use the [Get OpenAPI definition of Actor build](/api/v2/actor-build
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -62123,7 +62123,7 @@ You can also use the [Get OpenAPI definition of Actor build](/api/v2/actor-build
 |---|---|---|---|
 |200|OK|The OpenAPI specification document for the Actor build.|Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -64692,8 +64692,8 @@ if you access the endpoint without the token, certain attributes, such as `usage
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -64748,7 +64748,7 @@ if you access the endpoint without the token, certain attributes, such as `usage
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |408|Request Timeout|The HTTP request exceeded the timeout limit|Inline|
@@ -67394,8 +67394,8 @@ Only builds that are starting or running are aborted. For builds with status
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -67450,7 +67450,7 @@ Only builds that are starting or running are aborted. For builds with status
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -70124,8 +70124,8 @@ statuses](https://docs.apify.com/platform/actors/running/runs-and-builds#lifecyc
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -70180,7 +70180,7 @@ statuses](https://docs.apify.com/platform/actors/running/runs-and-builds#lifecyc
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -72974,8 +72974,8 @@ API endpoint.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -73074,7 +73074,7 @@ API endpoint.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -77436,8 +77436,8 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -77503,7 +77503,7 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -80434,8 +80434,8 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -80512,7 +80512,7 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -83848,8 +83848,8 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -83926,7 +83926,7 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -87289,8 +87289,8 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -87356,7 +87356,7 @@ To run the Actor asynchronously, use the [Run Actor](/api/v2/actors-runs-post) A
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -90526,8 +90526,8 @@ parameters are the same as in the [Get Actor run](/api/v2/actor-run-get) endpoin
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -90582,7 +90582,7 @@ parameters are the same as in the [Get Actor run](/api/v2/actor-run-get) endpoin
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -93513,8 +93513,8 @@ if you access the endpoint without the token, certain attributes, such as `usage
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -93569,7 +93569,7 @@ if you access the endpoint without the token, certain attributes, such as `usage
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -96469,8 +96469,8 @@ order, to sort the records in descending order, use the `desc=1` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -96525,7 +96525,7 @@ order, to sort the records in descending order, use the `desc=1` parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -99133,8 +99133,8 @@ the `desc=1` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -99178,7 +99178,7 @@ the `desc=1` parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -101392,8 +101392,8 @@ if you access the endpoint without the token, certain attributes, such as `usage
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -101459,7 +101459,7 @@ if you access the endpoint without the token, certain attributes, such as `usage
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -104462,8 +104462,8 @@ Only users with build permissions for the Actor can delete builds.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -104518,7 +104518,7 @@ Only users with build permissions for the Actor can delete builds.
 |---|---|---|---|
 |204|No Content|No content|None|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -107080,8 +107080,8 @@ Only builds that are starting or running are aborted. For builds with status
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -107136,7 +107136,7 @@ Only builds that are starting or running are aborted. For builds with status
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -109785,8 +109785,8 @@ You can also use the [Get OpenAPI definition of Actor build](/api/v2/actor-opena
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -109841,7 +109841,7 @@ You can also use the [Get OpenAPI definition of Actor build](/api/v2/actor-opena
 |---|---|---|---|
 |200|OK|The OpenAPI specification document for the Actor build.|Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -112384,8 +112384,8 @@ statuses](https://docs.apify.com/platform/actors/running/runs-and-builds#lifecyc
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -112429,7 +112429,7 @@ statuses](https://docs.apify.com/platform/actors/running/runs-and-builds#lifecyc
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -114791,8 +114791,8 @@ if you access the endpoint without the token, certain attributes, such as `usage
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -114858,7 +114858,7 @@ if you access the endpoint without the token, certain attributes, such as `usage
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -118227,8 +118227,8 @@ When a run is accessible anonymously, all of the run's default storages and logs
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -118305,7 +118305,7 @@ When a run is accessible anonymously, all of the run's default storages and logs
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -121816,8 +121816,8 @@ organization that initiated the run can delete it.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -121872,7 +121872,7 @@ organization that initiated the run can delete it.
 |---|---|---|---|
 |204|No Content|No content|None|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -124522,8 +124522,8 @@ See [Charge for a request](/actors/monetize/server-actors#charge-for-a-request).
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -124600,7 +124600,7 @@ See [Charge for a request](/actors/monetize/server-actors#charge-for-a-request).
 |---|---|---|---|
 |201|Created|The charge was successful. Note that you still have to make sure in your Actor that the total charge for the run respects the maximum value set by the user, as the API does not check this. Above the limit, the charges reported as successful in API will not be added to your payouts, but you will still bear the associated costs. Use the Apify charge manager or SDK to avoid having to deal with this manually.|Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -127982,8 +127982,8 @@ the `desc=1` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -128027,7 +128027,7 @@ the `desc=1` parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -130236,8 +130236,8 @@ request's `Authorization` header, rather than the URL.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -130325,7 +130325,7 @@ request's `Authorization` header, rather than the URL.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -134162,8 +134162,8 @@ Get an object that contains all the details about a task.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -134218,7 +134218,7 @@ Get an object that contains all the details about a task.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -136955,8 +136955,8 @@ request's `Authorization` header, rather than the URL.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -137044,7 +137044,7 @@ request's `Authorization` header, rather than the URL.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -140806,8 +140806,8 @@ Delete the task specified through the `actorTaskId` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -140862,7 +140862,7 @@ Delete the task specified through the `actorTaskId` parameter.
 |---|---|---|---|
 |204|No Content||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -143338,8 +143338,8 @@ Returns the input of a given task.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -143394,7 +143394,7 @@ Returns the input of a given task.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -145898,8 +145898,8 @@ For details, see [Authentication](/api/v2#authentication).
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -145976,7 +145976,7 @@ For details, see [Authentication](/api/v2#authentication).
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -149332,8 +149332,8 @@ order, to sort the records in descending order, use the `desc=1` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -149388,7 +149388,7 @@ order, to sort the records in descending order, use the `desc=1` parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -152000,8 +152000,8 @@ statuses](https://docs.apify.com/platform/actors/running/runs-and-builds#lifecyc
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -152056,7 +152056,7 @@ statuses](https://docs.apify.com/platform/actors/running/runs-and-builds#lifecyc
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -154843,8 +154843,8 @@ received in the response JSON to the
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -154932,7 +154932,7 @@ received in the response JSON to the
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -158888,8 +158888,8 @@ endpoint instead.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -158955,7 +158955,7 @@ endpoint instead.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -161888,8 +161888,8 @@ To run the task asynchronously, use the [Run Actor task](/api/v2/actor-task-runs
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -161988,7 +161988,7 @@ To run the task asynchronously, use the [Run Actor task](/api/v2/actor-task-runs
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -166118,8 +166118,8 @@ instead.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -166196,7 +166196,7 @@ instead.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -169547,8 +169547,8 @@ To run the task asynchronously, use the [Run Actor task](/api/v2/actor-task-runs
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -169647,7 +169647,7 @@ To run the task asynchronously, use the [Run Actor task](/api/v2/actor-task-runs
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |402|Payment Required|Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
@@ -173976,8 +173976,8 @@ parameters are the same as in the [Get Actor run](/api/v2/actor-run-get) endpoin
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -174032,7 +174032,7 @@ parameters are the same as in the [Get Actor run](/api/v2/actor-run-get) endpoin
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -176811,8 +176811,8 @@ parameters and it will not return more than 1000 array elements.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -176856,7 +176856,7 @@ parameters and it will not return more than 1000 array elements.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -179077,8 +179077,8 @@ If a dataset with the given name already exists then returns its object.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -179123,7 +179123,7 @@ If a dataset with the given name already exists then returns its object.
 |200|OK|Returns the existing dataset object if a dataset with the given name already exists.|Inline|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -181606,8 +181606,8 @@ the `desc=1` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -181651,7 +181651,7 @@ the `desc=1` parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -183832,8 +183832,8 @@ new one and returns the existing object instead.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -183878,7 +183878,7 @@ new one and returns the existing object instead.
 |200|OK|Returns the existing key-value store object if a store with the given name already exists.|Inline|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -186108,8 +186108,8 @@ array elements.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -186153,7 +186153,7 @@ array elements.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -188332,8 +188332,8 @@ its object.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -188378,7 +188378,7 @@ its object.
 |200|OK|Returns the existing request queue object if a queue with the given name already exists.|Inline|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -190808,8 +190808,8 @@ parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -190853,7 +190853,7 @@ parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -193202,8 +193202,8 @@ HTTP header.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -193280,7 +193280,7 @@ HTTP header.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -196713,8 +196713,8 @@ Gets webhook object with all details.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -196769,7 +196769,7 @@ Gets webhook object with all details.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -199481,8 +199481,8 @@ For details, see [Authentication](/api/v2#authentication).
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -199559,7 +199559,7 @@ For details, see [Authentication](/api/v2#authentication).
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -202918,8 +202918,8 @@ Deletes a webhook.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -202974,7 +202974,7 @@ Deletes a webhook.
 |---|---|---|---|
 |204|No Content||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -205519,8 +205519,8 @@ Tests a webhook. Creates a webhook dispatch with a dummy payload.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -205575,7 +205575,7 @@ Tests a webhook. Creates a webhook dispatch with a dummy payload.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -208209,8 +208209,8 @@ Gets a given webhook's list of dispatches.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -208265,7 +208265,7 @@ Gets a given webhook's list of dispatches.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -210914,8 +210914,8 @@ parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -210959,7 +210959,7 @@ parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -213184,8 +213184,8 @@ Gets webhook dispatch object with all details.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -213240,7 +213240,7 @@ Gets webhook dispatch object with all details.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -215853,8 +215853,8 @@ order. To sort the records in descending order, use the `desc=1` parameter.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -215898,7 +215898,7 @@ order. To sort the records in descending order, use the `desc=1` parameter.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -218180,8 +218180,8 @@ For details, see [Authentication](/api/v2#authentication).
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -218269,7 +218269,7 @@ For details, see [Authentication](/api/v2#authentication).
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -222074,8 +222074,8 @@ Gets the schedule object with all details.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -222130,7 +222130,7 @@ Gets the schedule object with all details.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -224850,8 +224850,8 @@ For details, see [Authentication](/api/v2#authentication).
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -224939,7 +224939,7 @@ For details, see [Authentication](/api/v2#authentication).
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -228688,8 +228688,8 @@ Deletes a schedule.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -228744,7 +228744,7 @@ Deletes a schedule.
 |---|---|---|---|
 |204|No Content||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -231221,8 +231221,8 @@ The invocation is recorded in the [schedule log](/api/v2/schedule-log-get). It d
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -231277,7 +231277,7 @@ The invocation is recorded in the [schedule log](/api/v2/schedule-log-get). It d
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -233764,8 +233764,8 @@ Gets the schedule log as a JSON array containing information about up to a
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -233820,7 +233820,7 @@ Gets the schedule log as a JSON array containing information about up to a
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -236409,8 +236409,8 @@ the results, use `category`, `username` or `pricingModel`.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -236443,7 +236443,7 @@ the results, use `category`, `username` or `pricingModel`.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
 
@@ -238261,8 +238261,8 @@ that impersonates it, the response also contains the private information, the sa
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -238306,7 +238306,7 @@ that impersonates it, the response also contains the private information, the sa
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -240735,8 +240735,8 @@ The fields `plan`, `email` and `profile` are omitted when this endpoint is acces
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -240780,7 +240780,7 @@ The fields `plan`, `email` and `profile` are omitted when this endpoint is acces
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -243064,8 +243064,8 @@ Use the `id` of an integration as the `providerId` in the
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -243109,7 +243109,7 @@ Use the `id` of an integration as the `providerId` in the
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -245254,8 +245254,8 @@ Creates a repository through a connected git account and commits the initial fil
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -245332,7 +245332,7 @@ Creates a repository through a connected git account and commits the initial fil
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -248646,8 +248646,8 @@ repository removes it from the previously linked one.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -248724,7 +248724,7 @@ repository removes it from the previously linked one.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -252079,8 +252079,8 @@ includes that date.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -252124,7 +252124,7 @@ includes that date.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -254263,8 +254263,8 @@ includes the current usage cycle, a summary of your limits, and your current usa
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -254308,7 +254308,7 @@ includes the current usage cycle, a summary of your limits, and your current usa
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |429|Too Many Requests|Too many requests - rate limit exceeded.|Inline|
@@ -256431,8 +256431,8 @@ Specifically the: `maxMonthlyUsageUsd` and `dataRetentionDays` limits (see reque
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -256498,7 +256498,7 @@ Specifically the: `maxMonthlyUsageUsd` and `dataRetentionDays` limits (see reque
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |413|Payload Too Large|Payload too large - the request body exceeds the size limit.|Inline|
@@ -259437,8 +259437,8 @@ includes that date.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -259493,7 +259493,7 @@ includes that date.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -262043,8 +262043,8 @@ limited permissions can't use this endpoint.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -262099,7 +262099,7 @@ limited permissions can't use this endpoint.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -264630,8 +264630,8 @@ For an organization, you also need the permission to manage the organization.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -264708,7 +264708,7 @@ For an organization, you also need the permission to manage the organization.
 |---|---|---|---|
 |201|Created||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |404|Not Found|Not found - the requested resource does not exist.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
@@ -268013,8 +268013,8 @@ HTTP header.
 ```json
 {
   "error": {
-    "type": "invalid-token",
-    "message": "Authentication token is not valid."
+    "type": "token-not-provided",
+    "message": "Authentication token was not provided"
   }
 }
 ```
@@ -268080,7 +268080,7 @@ HTTP header.
 |---|---|---|---|
 |200|OK||Inline|
 |400|Bad Request|Bad request - invalid input parameters or request body.|Inline|
-|401|Unauthorized|Unauthorized - authentication required or invalid token.|Inline|
+|401|Unauthorized|Unauthorized - the authentication token is missing or not valid.|Inline|
 |403|Forbidden|Forbidden - insufficient permissions to perform this action.|Inline|
 |405|Method Not Allowed|Method not allowed.|Inline|
 |413|Payload Too Large|Payload too large - the request body exceeds the size limit.|Inline|

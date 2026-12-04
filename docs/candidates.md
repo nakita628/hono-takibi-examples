@@ -8,9 +8,6 @@ been added. This file only holds what is still to do and what has been ruled out
 One line per document: `name | raw URL | note`. Take them from the top, at most three a day.
 The first three were checked with `node scripts/probe-spec.mjs` on 2026-11-25. Later lines name the day they were checked.
 
-- hts-refget | https://raw.githubusercontent.com/samtools/hts-specs/master/pub/refget-openapi.yaml | OpenAPI 3.0.0, 3 operations, 2 files. Checked 2026-12-01
-- ogcapi-edr | https://raw.githubusercontent.com/opengeospatial/ogcapi-environmental-data-retrieval/master/core/standard/openapi/ogcapi-environmental-data-retrieval-1-oas30.yaml | OpenAPI 3.0.4, 41 operations, 129 files. `WARN`: 59 deep `$ref`s. Checked 2026-12-01
-- apicurio-registry | https://raw.githubusercontent.com/Apicurio/apicurio-registry/master/app/src/main/resources-unfiltered/META-INF/resources/api-specifications/registry/v2/openapi.json | OpenAPI 3.0.2, 65 operations, 1 file. Checked 2026-12-02
 - conjur | https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/openapi.yml | OpenAPI 3.1.0, 41 operations, 10 files. `WARN`: 13 deep `$ref`s. Checked 2026-12-02
 - forem | https://raw.githubusercontent.com/forem/forem/main/swagger/v1/api_v1.json | OpenAPI 3.0.3, 164 operations, 1 file (Forem / DEV). Checked 2026-12-02
 - apigee-registry | https://raw.githubusercontent.com/apigee/registry/main/openapi.yaml | OpenAPI 3.0.3, 35 operations, 1 file. Checked 2026-12-02

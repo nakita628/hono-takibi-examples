@@ -1,14 +1,14 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "generated": true,
     "config": "baf216a1d06bf1eb0ebd210f4a35e5da8469a1dd4e6c538fe47673d39533068a",
     "sources": {
       "https://raw.githubusercontent.com/chatwoot/chatwoot/develop/swagger/swagger.json": {
-        "etag": "W/\"f33a9d16a8d17a340679ec719b0670b778321b6e414457f644b1b5974a75a879\"",
-        "sha256": "eaed01bb0a67e7cbb517e978a18a60f40a9931833017e3c2ce924593cbe9a624",
-        "canonical": "20fb7199d592c6983161c1d78e4a62f13f0deea1628dcac0a0aac0870b5a6252"
+        "etag": "W/\"87cb213889ac2280663d6b740be8ccff89176c3cbaab41d98dc722ab58de6a67\"",
+        "sha256": "b00b3a3c8540e817ae3111983422797cbea496826fb35ec23c556b399b1e4e25",
+        "canonical": "4c941536502f61165767ca664c7af1eb319c5ba1ee3b31cfaa7e602f5e7201ed"
       }
     },
     "typecheck": {

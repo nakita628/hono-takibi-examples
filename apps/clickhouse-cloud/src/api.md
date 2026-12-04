@@ -7,7 +7,7 @@ Base URLs:
 * <a href="https://api.clickhouse.cloud">https://api.clickhouse.cloud</a>
 
 Email: <a href="mailto:support@clickhouse.com">ClickHouse Support</a> 
-Web: <a href="https://clickhouse.com/docs/en/cloud/manage/openapi?referrer=openapi-1538741">ClickHouse Support</a> 
+Web: <a href="https://clickhouse.com/docs/en/cloud/manage/openapi?referrer=openapi-1544451">ClickHouse Support</a> 
 
 # Authentication
 
@@ -4364,7 +4364,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 basicAuth
 </aside>
 
-## Get organization observability (ClickStack) usage costs
+## Get organization ClickHouse Observability usage costs
 
 <a id="opIdobservabilityUsageCostGet"></a>
 
@@ -4378,9 +4378,9 @@ curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cb
 
 `GET /v1/organizations/{organizationId}/observabilityUsageCost`
 
-**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service observability (ClickStack) usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone.
+**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service ClickHouse Observability usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone.
 
-<h3 id="get-organization-observability-clickstack-usage-costs-parameters">Parameters</h3>
+<h3 id="get-organization-clickhouse-observability-usage-costs-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -4441,7 +4441,7 @@ curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cb
 }
 ```
 
-<h3 id="get-organization-observability-clickstack-usage-costs-responses">Responses</h3>
+<h3 id="get-organization-clickhouse-observability-usage-costs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -4449,7 +4449,7 @@ curl 'https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cb
 |400|Bad Request|The request cannot be processed due to a client error. Please verify your request parameters and try again.|Inline|
 |500|Internal Server Error|An internal server error has occurred. If this issue persists, please contact ClickHouse Cloud support for assistance.|Inline|
 
-<h3 id="get-organization-observability-clickstack-usage-costs-responseschema">Response Schema</h3>
+<h3 id="get-organization-clickhouse-observability-usage-costs-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -5863,6 +5863,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "idleTimeoutMinutes": 0,
     "isReadonly": true,
     "dataWarehouseId": "string",
+    "dataWarehouseName": "string",
     "backupId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "backupEncryptionConfig": {
       "schema_version": 1,
@@ -5931,6 +5932,7 @@ Creates a new service in the organization, and returns the current service state
   "idleTimeoutMinutes": 0,
   "isReadonly": true,
   "dataWarehouseId": "string",
+  "dataWarehouseName": "string",
   "backupId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "backupEncryptionConfig": {
     "schema_version": 1,
@@ -5992,6 +5994,7 @@ Creates a new service in the organization, and returns the current service state
 |» idleTimeoutMinutes|body|number|false|Set minimum idling timeout (in minutes). Must be >= 5 minutes.|
 |» isReadonly|body|boolean|false|True if this service is read-only. It can only be read-only if a dataWarehouseId is provided.|
 |» dataWarehouseId|body|string|false|Data warehouse containing this service|
+|» dataWarehouseName|body|string|false|Name of the new data warehouse, with this service as its primary. Alphanumerical string with whitespaces up to 50 characters. Defaults to "<service name> warehouse". Must be unique in the organization (case-insensitive). Cannot be used with dataWarehouseId.|
 |» backupId|body|string(uuid)|false|Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance. If the backup is stored in your organization's own bucket, `backupEncryptionConfig` is required; it must be omitted otherwise.|
 |» backupEncryptionConfig|body|[BackupEncryptionConfig](#schemabackupencryptionconfig)|false|The `encryption_config.json` stored alongside this backup in your bucket, passed through unchanged. Supply the file contents verbatim rather than constructing this object — its shape is versioned and depends on your cloud provider. See [Export backups to your own cloud account](https://clickhouse.com/docs/cloud/manage/backups/export-backups-to-own-cloud-account) for what it contains.<br><br>Accepted only for organizations enrolled in the private preview, and only when the backup is of a service that has transparent data encryption enabled. Such a restore always produces a service with transparent data encryption enabled, inherited from the source service.|
 |» privateEndpointIds|body|[string]|false|**Deprecated.** DEPRECATED. To associate the service with private endpoints, first create the service, then use the `Update Service Basic Details` endpoint with the `privateEndpointIds` field to modify private endpoints.|
@@ -10155,7 +10158,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `PATCH /v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting`
 
-Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.
+Updates replica aware routing (sticky routing) for the service. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.
 
 > Body parameter
 
@@ -12769,7 +12772,6 @@ Returns the ClickPipes in the specified service. If neither `limit` nor `cursor`
       "state": "Running",
       "scaling": {
         "replicas": 1,
-        "concurrency": 0,
         "replicaCpuMillicores": 125,
         "replicaMemoryGb": 0.5
       },
@@ -12844,7 +12846,8 @@ Returns the ClickPipes in the specified service. If neither `limit` nor `cursor`
           "seekTimestamp": "2026-04-10T12:00:00Z",
           "filter": "string",
           "enableOrdering": true,
-          "ackDeadline": 10
+          "ackDeadline": 10,
+          "exactlyOnce": true
         },
         "postgres": {
           "type": "postgres",
@@ -13243,6 +13246,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         "filter": "string",
         "enableOrdering": true,
         "ackDeadline": 10,
+        "exactlyOnce": true,
         "serviceAccountKey": {
           "serviceAccountFile": "string"
         }
@@ -13472,7 +13476,6 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     ],
     "scaling": {
       "replicas": 1,
-      "concurrency": 0,
       "replicaCpuMillicores": 125,
       "replicaMemoryGb": 0.5
     },
@@ -13596,6 +13599,7 @@ Create a new ClickPipe.
       "filter": "string",
       "enableOrdering": true,
       "ackDeadline": 10,
+      "exactlyOnce": true,
       "serviceAccountKey": {
         "serviceAccountFile": "string"
       }
@@ -13825,7 +13829,6 @@ Create a new ClickPipe.
   ],
   "scaling": {
     "replicas": 1,
-    "concurrency": 0,
     "replicaCpuMillicores": 125,
     "replicaMemoryGb": 0.5
   },
@@ -13879,7 +13882,6 @@ Create a new ClickPipe.
     "state": "Running",
     "scaling": {
       "replicas": 1,
-      "concurrency": 0,
       "replicaCpuMillicores": 125,
       "replicaMemoryGb": 0.5
     },
@@ -13954,7 +13956,8 @@ Create a new ClickPipe.
         "seekTimestamp": "2026-04-10T12:00:00Z",
         "filter": "string",
         "enableOrdering": true,
-        "ackDeadline": 10
+        "ackDeadline": 10,
+        "exactlyOnce": true
       },
       "postgres": {
         "type": "postgres",
@@ -14380,7 +14383,6 @@ Returns the specified ClickPipe.
     "state": "Running",
     "scaling": {
       "replicas": 1,
-      "concurrency": 0,
       "replicaCpuMillicores": 125,
       "replicaMemoryGb": 0.5
     },
@@ -14455,7 +14457,8 @@ Returns the specified ClickPipe.
         "seekTimestamp": "2026-04-10T12:00:00Z",
         "filter": "string",
         "enableOrdering": true,
-        "ackDeadline": 10
+        "ackDeadline": 10,
+        "exactlyOnce": true
       },
       "postgres": {
         "type": "postgres",
@@ -15478,7 +15481,6 @@ Update the specified ClickPipe. Source fields not present in the per-source upda
     "state": "Running",
     "scaling": {
       "replicas": 1,
-      "concurrency": 0,
       "replicaCpuMillicores": 125,
       "replicaMemoryGb": 0.5
     },
@@ -15553,7 +15555,8 @@ Update the specified ClickPipe. Source fields not present in the per-source upda
         "seekTimestamp": "2026-04-10T12:00:00Z",
         "filter": "string",
         "enableOrdering": true,
-        "ackDeadline": 10
+        "ackDeadline": 10,
+        "exactlyOnce": true
       },
       "postgres": {
         "type": "postgres",
@@ -16196,6 +16199,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         "filter": "string",
         "enableOrdering": true,
         "ackDeadline": 10,
+        "exactlyOnce": true,
         "serviceAccountKey": {
           "serviceAccountFile": "string"
         }
@@ -16303,6 +16307,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       "filter": "string",
       "enableOrdering": true,
       "ackDeadline": 10,
+      "exactlyOnce": true,
       "serviceAccountKey": {
         "serviceAccountFile": "string"
       }
@@ -16441,7 +16446,6 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "replicas": 1,
-    "concurrency": 0,
     "replicaCpuMillicores": 125,
     "replicaMemoryGb": 0.5
   }'
@@ -16458,7 +16462,6 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
 ```json
 {
   "replicas": 1,
-  "concurrency": 0,
   "replicaCpuMillicores": 125,
   "replicaMemoryGb": 0.5
 }
@@ -16473,7 +16476,6 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
 |clickPipeId|path|string(uuid)|true|ID of the ClickPipe to update scaling settings.|
 |body|body|[ClickPipeScalingPatchRequest](#schemaclickpipescalingpatchrequest)|false|none|
 |» replicas|body|integer|false|Number of replicas to scale to. Use to scale Kafka pipes.|
-|» concurrency|body|integer|false|**Deprecated.** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Number of concurrency to scale to. Only for S3 pipes.|
 |» replicaCpuMillicores|body|integer|false|CPU in millicores for each replica. Use to scale streaming pipes.|
 |» replicaMemoryGb|body|number|false|Memory in GB for each replica. Use to scale streaming pipes.|
 
@@ -16492,7 +16494,6 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
     "state": "Running",
     "scaling": {
       "replicas": 1,
-      "concurrency": 0,
       "replicaCpuMillicores": 125,
       "replicaMemoryGb": 0.5
     },
@@ -16567,7 +16568,8 @@ Change scaling settings for the specified ClickPipe. This endpoint supports Kafk
         "seekTimestamp": "2026-04-10T12:00:00Z",
         "filter": "string",
         "enableOrdering": true,
-        "ackDeadline": 10
+        "ackDeadline": 10,
+        "exactlyOnce": true
       },
       "postgres": {
         "type": "postgres",
@@ -16916,7 +16918,6 @@ Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion pr
     "state": "Running",
     "scaling": {
       "replicas": 1,
-      "concurrency": 0,
       "replicaCpuMillicores": 125,
       "replicaMemoryGb": 0.5
     },
@@ -16991,7 +16992,8 @@ Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion pr
         "seekTimestamp": "2026-04-10T12:00:00Z",
         "filter": "string",
         "enableOrdering": true,
-        "ackDeadline": 10
+        "ackDeadline": 10,
+        "exactlyOnce": true
       },
       "postgres": {
         "type": "postgres",
@@ -18338,7 +18340,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
                 }
               }
             ],
-            "showOperandSeries": true
+            "showOperandSeries": true,
+            "enableExemplars": true,
+            "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
           },
           "containerId": "service-health",
           "tabId": "errors",
@@ -18542,7 +18546,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
               }
             }
           ],
-          "showOperandSeries": true
+          "showOperandSeries": true,
+          "enableExemplars": true,
+          "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
         },
         "containerId": "service-health",
         "tabId": "errors",
@@ -18708,7 +18714,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
             }
           }
         ],
-        "showOperandSeries": true
+        "showOperandSeries": true,
+        "enableExemplars": true,
+        "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
       },
       "containerId": "service-health",
       "tabId": "errors",
@@ -18899,7 +18907,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
               }
             }
           ],
-          "showOperandSeries": true
+          "showOperandSeries": true,
+          "enableExemplars": true,
+          "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
         },
         "containerId": "service-health",
         "tabId": "errors",
@@ -19123,7 +19133,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
               }
             }
           ],
-          "showOperandSeries": true
+          "showOperandSeries": true,
+          "enableExemplars": true,
+          "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
         },
         "containerId": "service-health",
         "tabId": "errors",
@@ -19326,7 +19338,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
               }
             }
           ],
-          "showOperandSeries": true
+          "showOperandSeries": true,
+          "enableExemplars": true,
+          "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
         },
         "containerId": "service-health",
         "tabId": "errors",
@@ -19494,7 +19508,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
             }
           }
         ],
-        "showOperandSeries": true
+        "showOperandSeries": true,
+        "enableExemplars": true,
+        "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
       },
       "containerId": "service-health",
       "tabId": "errors",
@@ -19688,7 +19704,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
               }
             }
           ],
-          "showOperandSeries": true
+          "showOperandSeries": true,
+          "enableExemplars": true,
+          "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
         },
         "containerId": "service-health",
         "tabId": "errors",
@@ -19985,7 +20003,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
               }
             }
           ],
-          "showOperandSeries": true
+          "showOperandSeries": true,
+          "enableExemplars": true,
+          "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
         },
         "containerId": "service-health",
         "tabId": "errors",
@@ -20151,7 +20171,9 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
             }
           }
         ],
-        "showOperandSeries": true
+        "showOperandSeries": true,
+        "enableExemplars": true,
+        "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
       },
       "containerId": "service-health",
       "tabId": "errors",
@@ -20461,6 +20483,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
           }
         ],
         "showOperandSeries": true,
+        "enableExemplars": true,
+        "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
         "name": "Error Rate Query",
         "where": "ServiceName:api",
         "whereLanguage": "sql"
@@ -20490,6 +20514,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       "message": "Test Alert Message",
       "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
       "numConsecutiveWindows": 3,
+      "renotifyIntervalMinutes": 60,
       "displayName": "Checkout error spike",
       "tags": [
         "checkout",
@@ -20657,6 +20682,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         }
       ],
       "showOperandSeries": true,
+      "enableExemplars": true,
+      "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
       "name": "Error Rate Query",
       "where": "ServiceName:api",
       "whereLanguage": "sql"
@@ -20690,7 +20717,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     ],
     "message": "Test Alert Message",
     "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
-    "numConsecutiveWindows": 3
+    "numConsecutiveWindows": 3,
+    "renotifyIntervalMinutes": 60
   }'
 ```
 
@@ -20770,6 +20798,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       }
     ],
     "showOperandSeries": true,
+    "enableExemplars": true,
+    "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
     "name": "Error Rate Query",
     "where": "ServiceName:api",
     "whereLanguage": "sql"
@@ -20803,7 +20833,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   ],
   "message": "Test Alert Message",
   "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
-  "numConsecutiveWindows": 3
+  "numConsecutiveWindows": 3,
+  "renotifyIntervalMinutes": 60
 }
 ```
 
@@ -20834,6 +20865,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |» message|body|string \| null|false|Alert message template.|
 |» note|body|string \| null|false|Freeform note for the alert. Supports markdown formatting.|
 |» numConsecutiveWindows|body|integer \| null|false|Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.|
+|» renotifyIntervalMinutes|body|integer \| null|false|While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.|
 
 #### Enumerated Values
 
@@ -20937,6 +20969,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         }
       ],
       "showOperandSeries": true,
+      "enableExemplars": true,
+      "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
       "name": "Error Rate Query",
       "where": "ServiceName:api",
       "whereLanguage": "sql"
@@ -20966,6 +21000,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "message": "Test Alert Message",
     "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
     "numConsecutiveWindows": 3,
+    "renotifyIntervalMinutes": 60,
     "displayName": "Checkout error spike",
     "tags": [
       "checkout",
@@ -22352,6 +22387,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         }
       ],
       "showOperandSeries": true,
+      "enableExemplars": true,
+      "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
       "name": "Error Rate Query",
       "where": "ServiceName:api",
       "whereLanguage": "sql"
@@ -22381,6 +22418,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "message": "Test Alert Message",
     "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
     "numConsecutiveWindows": 3,
+    "renotifyIntervalMinutes": 60,
     "displayName": "Checkout error spike",
     "tags": [
       "checkout",
@@ -22547,6 +22585,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         }
       ],
       "showOperandSeries": true,
+      "enableExemplars": true,
+      "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
       "name": "Error Rate Query",
       "where": "ServiceName:api",
       "whereLanguage": "sql"
@@ -22580,7 +22620,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     ],
     "message": "Test Alert Message",
     "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
-    "numConsecutiveWindows": 3
+    "numConsecutiveWindows": 3,
+    "renotifyIntervalMinutes": 60
   }'
 ```
 
@@ -22660,6 +22701,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       }
     ],
     "showOperandSeries": true,
+    "enableExemplars": true,
+    "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
     "name": "Error Rate Query",
     "where": "ServiceName:api",
     "whereLanguage": "sql"
@@ -22693,7 +22736,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   ],
   "message": "Test Alert Message",
   "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
-  "numConsecutiveWindows": 3
+  "numConsecutiveWindows": 3,
+  "renotifyIntervalMinutes": 60
 }
 ```
 
@@ -22725,6 +22769,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |» message|body|string \| null|false|Alert message template.|
 |» note|body|string \| null|false|Freeform note for the alert. Supports markdown formatting.|
 |» numConsecutiveWindows|body|integer \| null|false|Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.|
+|» renotifyIntervalMinutes|body|integer \| null|false|While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.|
 
 #### Enumerated Values
 
@@ -22828,6 +22873,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         }
       ],
       "showOperandSeries": true,
+      "enableExemplars": true,
+      "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
       "name": "Error Rate Query",
       "where": "ServiceName:api",
       "whereLanguage": "sql"
@@ -22857,6 +22904,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "message": "Test Alert Message",
     "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
     "numConsecutiveWindows": 3,
+    "renotifyIntervalMinutes": 60,
     "displayName": "Checkout error spike",
     "tags": [
       "checkout",
@@ -23152,6 +23200,8 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
         }
       ],
       "showOperandSeries": true,
+      "enableExemplars": true,
+      "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
       "name": "Error Rate Query",
       "where": "ServiceName:api",
       "whereLanguage": "sql"
@@ -23181,6 +23231,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "message": "Test Alert Message",
     "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
     "numConsecutiveWindows": 3,
+    "renotifyIntervalMinutes": 60,
     "displayName": "Checkout error spike",
     "tags": [
       "checkout",
@@ -23400,6 +23451,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       "service": "slack",
       "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
       "description": "Sends critical alerts to the #incidents channel",
+      "titleEmoji": false,
       "updatedAt": "2025-06-15T10:30:00.000Z",
       "createdAt": "2025-01-01T00:00:00.000Z"
     }
@@ -23483,6 +23535,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "service": "slack",
     "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
     "description": "Sends critical alerts to the #incidents channel",
+    "titleEmoji": false,
     "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
     "headers": {
       "property1": "string",
@@ -23507,6 +23560,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "service": "slack",
   "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
   "description": "Sends critical alerts to the #incidents channel",
+  "titleEmoji": false,
   "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
   "headers": {
     "property1": "string",
@@ -23530,6 +23584,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |» service|body|string|true|Webhook service type.|
 |» url|body|string|true|Webhook destination URL.|
 |» description|body|string|false|Webhook description, shown in the UI.|
+|» titleEmoji|body|boolean|false|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |» body|body|string|false|Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than `eq` and the Handlebars built-ins.|
 |» headers|body|[ClickStackWebhookInputHeaders](#schemaclickstackwebhookinputheaders)|false|none|
 |» queryParams|body|[ClickStackWebhookInputQueryParams](#schemaclickstackwebhookinputqueryparams)|false|none|
@@ -23556,6 +23611,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "service": "slack",
     "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
     "description": "Sends critical alerts to the #incidents channel",
+    "titleEmoji": false,
     "updatedAt": "2025-06-15T10:30:00.000Z",
     "createdAt": "2025-01-01T00:00:00.000Z"
   }
@@ -23638,6 +23694,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "service": "slack",
     "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
     "description": "Sends critical alerts to the #incidents channel",
+    "titleEmoji": false,
     "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
     "headers": {
       "property1": "string",
@@ -23662,6 +23719,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "service": "slack",
   "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
   "description": "Sends critical alerts to the #incidents channel",
+  "titleEmoji": false,
   "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
   "headers": {
     "property1": "string",
@@ -23685,6 +23743,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |» service|body|string|true|Webhook service type.|
 |» url|body|string|true|Webhook destination URL.|
 |» description|body|string|false|Webhook description, shown in the UI.|
+|» titleEmoji|body|boolean|false|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |» body|body|string|false|Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than `eq` and the Handlebars built-ins.|
 |» headers|body|[ClickStackWebhookInputHeaders](#schemaclickstackwebhookinputheaders)|false|none|
 |» queryParams|body|[ClickStackWebhookInputQueryParams](#schemaclickstackwebhookinputqueryparams)|false|none|
@@ -23794,6 +23853,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "service": "slack",
     "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
     "description": "Sends critical alerts to the #incidents channel",
+    "titleEmoji": false,
     "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
     "headers": {
       "property1": "string",
@@ -23808,7 +23868,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `PUT /v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId}`
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`{}`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `titleEmoji`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`{}`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.
 
 > Body parameter
 
@@ -23818,6 +23878,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "service": "slack",
   "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
   "description": "Sends critical alerts to the #incidents channel",
+  "titleEmoji": false,
   "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
   "headers": {
     "property1": "string",
@@ -23842,6 +23903,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |» service|body|string|true|Webhook service type.|
 |» url|body|string|true|Webhook destination URL.|
 |» description|body|string|false|Webhook description, shown in the UI.|
+|» titleEmoji|body|boolean|false|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |» body|body|string|false|Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than `eq` and the Handlebars built-ins.|
 |» headers|body|[ClickStackWebhookInputHeaders](#schemaclickstackwebhookinputheaders)|false|none|
 |» queryParams|body|[ClickStackWebhookInputQueryParams](#schemaclickstackwebhookinputqueryparams)|false|none|
@@ -23868,6 +23930,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "service": "slack",
     "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
     "description": "Sends critical alerts to the #incidents channel",
+    "titleEmoji": false,
     "updatedAt": "2025-06-15T10:30:00.000Z",
     "createdAt": "2025-01-01T00:00:00.000Z"
   }
@@ -26126,7 +26189,7 @@ Returns a list of all Postgres services in the organization.
       "provider": "aws",
       "region": "string",
       "postgresVersion": "19",
-      "size": "c6gd.large",
+      "size": "m8gd.large",
       "haType": "none",
       "standbyCount": 0,
       "tags": [
@@ -26221,7 +26284,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "provider": "aws",
     "region": "string",
     "postgresVersion": "19",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -26259,7 +26322,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
   "provider": "aws",
   "region": "string",
   "postgresVersion": "19",
-  "size": "c6gd.large",
+  "size": "m8gd.large",
   "haType": "none",
   "standbyCount": 0,
   "tags": [
@@ -26295,7 +26358,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |» provider|body|[pgProvider](#schemapgprovider)|true|The cloud provider for a Postgres service.|
 |» region|body|[pgRegion](#schemapgregion)|true|The cloud region for a Postgres service.|
 |» postgresVersion|body|[pgVersion](#schemapgversion)|false|none|
-|» size|body|[pgSize](#schemapgsize)|true|The VM size for a Postgres service.|
+|» size|body|[pgSize](#schemapgsize)|true|The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.|
 |» haType|body|[pgHaType](#schemapghatype)|false|Type of high availability: “none” for no replication, “async” for asynchronous replication to a single standby, and “sync” for synchronous replication to the number of standbys in `standbyCount` (two by default).|
 |» standbyCount|body|[pgStandbyCount](#schemapgstandbycount)|false|Number of hot standby instances. Accepted values and defaults depend on `haType`:<br>- “none”: 0 (default)<br>- “async”: 1 (default)<br>- “sync”: 1, or 2 (default)<br><br>When `haType` is updated without `standbyCount`, the default for the new `haType` applies.|
 |» tags|body|[pgTags](#schemapgtags)|false|Tags associated with the Postgres service. Tag keys starting with “chc_” are reserved for internal use.|
@@ -26312,198 +26375,6 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 |» postgresVersion|19|
 |» postgresVersion|18|
 |» postgresVersion|17|
-|» size|c6gd.large|
-|» size|c6gd.xlarge|
-|» size|c6gd.2xlarge|
-|» size|c6gd.4xlarge|
-|» size|c6gd.8xlarge|
-|» size|c6gd.16xlarge|
-|» size|i7i.large|
-|» size|i7i.xlarge|
-|» size|i7i.2xlarge|
-|» size|i7i.4xlarge|
-|» size|i7i.8xlarge|
-|» size|i7i.12xlarge|
-|» size|i7i.16xlarge|
-|» size|i7i.24xlarge|
-|» size|i7ie.large|
-|» size|i7ie.xlarge|
-|» size|i7ie.2xlarge|
-|» size|i7ie.3xlarge|
-|» size|i7ie.6xlarge|
-|» size|i7ie.12xlarge|
-|» size|i7ie.18xlarge|
-|» size|i7ie.24xlarge|
-|» size|i8g.large|
-|» size|i8g.xlarge|
-|» size|i8g.2xlarge|
-|» size|i8g.4xlarge|
-|» size|i8g.8xlarge|
-|» size|i8g.16xlarge|
-|» size|i8g.24xlarge|
-|» size|i8ge.large|
-|» size|i8ge.xlarge|
-|» size|i8ge.2xlarge|
-|» size|i8ge.3xlarge|
-|» size|i8ge.6xlarge|
-|» size|i8ge.12xlarge|
-|» size|i8ge.18xlarge|
-|» size|i8ge.24xlarge|
-|» size|m6gd.large|
-|» size|m6gd.xlarge|
-|» size|m6gd.2xlarge|
-|» size|m6gd.4xlarge|
-|» size|m6gd.8xlarge|
-|» size|m6gd.16xlarge|
-|» size|m6id.large|
-|» size|m6id.xlarge|
-|» size|m6id.2xlarge|
-|» size|m6id.4xlarge|
-|» size|m6id.8xlarge|
-|» size|m6id.16xlarge|
-|» size|m8gd.large|
-|» size|m8gd.xlarge|
-|» size|m8gd.2xlarge|
-|» size|m8gd.4xlarge|
-|» size|m8gd.8xlarge|
-|» size|m8gd.16xlarge|
-|» size|r6gd.medium|
-|» size|r6gd.large|
-|» size|r6gd.xlarge|
-|» size|r6gd.2xlarge|
-|» size|r6gd.4xlarge|
-|» size|r6gd.8xlarge|
-|» size|r6gd.12xlarge|
-|» size|r6gd.16xlarge|
-|» size|r6id.large|
-|» size|r6id.xlarge|
-|» size|r6id.2xlarge|
-|» size|r6id.4xlarge|
-|» size|r6id.8xlarge|
-|» size|r6id.12xlarge|
-|» size|r6id.16xlarge|
-|» size|r6id.24xlarge|
-|» size|r6id.32xlarge|
-|» size|r8gd.medium|
-|» size|r8gd.large|
-|» size|r8gd.xlarge|
-|» size|r8gd.2xlarge|
-|» size|r8gd.4xlarge|
-|» size|r8gd.8xlarge|
-|» size|r8gd.12xlarge|
-|» size|r8gd.16xlarge|
-|» size|r8gd.24xlarge|
-|» size|r8gd.48xlarge|
-|» size|c4a-highmem-lssd-4|
-|» size|c4a-highmem-lssd-8|
-|» size|c4a-highmem-lssd-16|
-|» size|c4a-highmem-lssd-32|
-|» size|c4a-highmem-lssd-48|
-|» size|c4a-highmem-lssd-64|
-|» size|c4a-highmem-lssd-72|
-|» size|c4a-standard-lssd-4|
-|» size|c4a-standard-lssd-8|
-|» size|c4a-standard-lssd-16|
-|» size|c4a-standard-lssd-32|
-|» size|c4a-standard-lssd-48|
-|» size|c4a-standard-lssd-64|
-|» size|c4a-standard-lssd-72|
-|» size|c4-highmem-lssd-4|
-|» size|c4-highmem-lssd-8|
-|» size|c4-highmem-lssd-16|
-|» size|c4-highmem-lssd-24|
-|» size|c4-highmem-lssd-32|
-|» size|c4-highmem-lssd-48|
-|» size|c4-highmem-lssd-96|
-|» size|c4-highmem-lssd-144|
-|» size|c4-highmem-lssd-192|
-|» size|c4-highmem-lssd-288|
-|» size|c4-standard-lssd-4|
-|» size|c4-standard-lssd-8|
-|» size|c4-standard-lssd-16|
-|» size|c4-standard-lssd-24|
-|» size|c4-standard-lssd-32|
-|» size|c4-standard-lssd-48|
-|» size|c4-standard-lssd-96|
-|» size|c4-standard-lssd-144|
-|» size|c4-standard-lssd-192|
-|» size|c4-standard-lssd-288|
-|» size|c4d-highmem-lssd-8|
-|» size|c4d-highmem-lssd-16|
-|» size|c4d-highmem-lssd-32|
-|» size|c4d-highmem-lssd-48|
-|» size|c4d-highmem-lssd-64|
-|» size|c4d-highmem-lssd-96|
-|» size|c4d-highmem-lssd-192|
-|» size|c4d-highmem-lssd-384|
-|» size|c4d-standard-lssd-8|
-|» size|c4d-standard-lssd-16|
-|» size|c4d-standard-lssd-32|
-|» size|c4d-standard-lssd-48|
-|» size|c4d-standard-lssd-64|
-|» size|c4d-standard-lssd-96|
-|» size|c4d-standard-lssd-192|
-|» size|c4d-standard-lssd-384|
-|» size|c3-standard-lssd-4|
-|» size|c3-standard-lssd-8|
-|» size|c3-standard-lssd-22|
-|» size|c3-standard-lssd-44|
-|» size|c3-standard-lssd-88|
-|» size|c3-standard-lssd-176|
-|» size|c3d-highmem-lssd-8|
-|» size|c3d-highmem-lssd-16|
-|» size|c3d-highmem-lssd-30|
-|» size|c3d-highmem-lssd-60|
-|» size|c3d-highmem-lssd-90|
-|» size|c3d-highmem-lssd-180|
-|» size|c3d-highmem-lssd-360|
-|» size|c3d-standard-lssd-8|
-|» size|c3d-standard-lssd-16|
-|» size|c3d-standard-lssd-30|
-|» size|c3d-standard-lssd-60|
-|» size|c3d-standard-lssd-90|
-|» size|c3d-standard-lssd-180|
-|» size|c3d-standard-lssd-360|
-|» size|z3-highmem-highlssd-8|
-|» size|z3-highmem-highlssd-16|
-|» size|z3-highmem-highlssd-22|
-|» size|z3-highmem-highlssd-32|
-|» size|z3-highmem-highlssd-44|
-|» size|z3-highmem-highlssd-88|
-|» size|z3-highmem-standardlssd-14|
-|» size|z3-highmem-standardlssd-22|
-|» size|z3-highmem-standardlssd-44|
-|» size|z3-highmem-standardlssd-88|
-|» size|z3-highmem-standardlssd-176|
-|» size|n2-highmem-2xlssd-4|
-|» size|n2-highmem-2xlssd-8|
-|» size|n2-highmem-2xlssd-16|
-|» size|n2-highmem-2xlssd-32|
-|» size|n2-highmem-2xlssd-48|
-|» size|n2-highmem-2xlssd-64|
-|» size|n2-highmem-2xlssd-96|
-|» size|n2-standard-2xlssd-4|
-|» size|n2-standard-2xlssd-8|
-|» size|n2-standard-2xlssd-16|
-|» size|n2-standard-2xlssd-32|
-|» size|n2-standard-2xlssd-48|
-|» size|n2-standard-2xlssd-64|
-|» size|n2-standard-2xlssd-96|
-|» size|n2-highmem-4xlssd-2|
-|» size|n2-highmem-4xlssd-4|
-|» size|n2-highmem-4xlssd-8|
-|» size|n2-highmem-4xlssd-16|
-|» size|n2-highmem-4xlssd-32|
-|» size|n2-highmem-4xlssd-48|
-|» size|n2-highmem-8xlssd-2|
-|» size|n2-highmem-8xlssd-4|
-|» size|n2-highmem-8xlssd-8|
-|» size|n2-highmem-8xlssd-16|
-|» size|n2-highmem-8xlssd-32|
-|» size|n2-highmem-16xlssd-2|
-|» size|n2-highmem-16xlssd-4|
-|» size|n2-highmem-16xlssd-8|
-|» size|n2-highmem-16xlssd-16|
 |» haType|none|
 |» haType|async|
 |» haType|sync|
@@ -26524,7 +26395,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
     "provider": "aws",
     "region": "string",
     "postgresVersion": "19",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -26651,7 +26522,7 @@ Returns a Postgres service that belongs to the organization
     "provider": "aws",
     "region": "string",
     "postgresVersion": "19",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -26864,7 +26735,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
       ]
     },
     "name": "string",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -26901,7 +26772,7 @@ Update a Postgres service that belongs to the organization. **WARNING:** Changin
     ]
   },
   "name": "string",
-  "size": "c6gd.large",
+  "size": "m8gd.large",
   "haType": "none",
   "standbyCount": 0,
   "tags": [
@@ -26923,7 +26794,7 @@ Update a Postgres service that belongs to the organization. **WARNING:** Changin
 |body|body|[PostgresServicePatchRequest](#schemapostgresservicepatchrequest)|false|none|
 |» ipAccessList|body|[PostgresIpAccessListPatch](#schemapostgresipaccesslistpatch)|false|none|
 |» name|body|[pgNameProperty](#schemapgnameproperty)|false|Name of the Postgres service. Alphanumerical string with whitespaces up to 50 characters.|
-|» size|body|[pgSize](#schemapgsize)|false|The VM size for a Postgres service.|
+|» size|body|[pgSize](#schemapgsize)|false|The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.|
 |» haType|body|[pgHaType](#schemapghatype)|false|Type of high availability: “none” for no replication, “async” for asynchronous replication to a single standby, and “sync” for synchronous replication to the number of standbys in `standbyCount` (two by default).|
 |» standbyCount|body|[pgStandbyCount](#schemapgstandbycount)|false|Number of hot standby instances. Accepted values and defaults depend on `haType`:<br>- “none”: 0 (default)<br>- “async”: 1 (default)<br>- “sync”: 1, or 2 (default)<br><br>When `haType` is updated without `standbyCount`, the default for the new `haType` applies.|
 |» tags|body|[pgTags](#schemapgtags)|false|Tags associated with the Postgres service. Tag keys starting with “chc_” are reserved for internal use.|
@@ -26933,198 +26804,6 @@ Update a Postgres service that belongs to the organization. **WARNING:** Changin
 
 |Parameter|Value|
 |---|---|
-|» size|c6gd.large|
-|» size|c6gd.xlarge|
-|» size|c6gd.2xlarge|
-|» size|c6gd.4xlarge|
-|» size|c6gd.8xlarge|
-|» size|c6gd.16xlarge|
-|» size|i7i.large|
-|» size|i7i.xlarge|
-|» size|i7i.2xlarge|
-|» size|i7i.4xlarge|
-|» size|i7i.8xlarge|
-|» size|i7i.12xlarge|
-|» size|i7i.16xlarge|
-|» size|i7i.24xlarge|
-|» size|i7ie.large|
-|» size|i7ie.xlarge|
-|» size|i7ie.2xlarge|
-|» size|i7ie.3xlarge|
-|» size|i7ie.6xlarge|
-|» size|i7ie.12xlarge|
-|» size|i7ie.18xlarge|
-|» size|i7ie.24xlarge|
-|» size|i8g.large|
-|» size|i8g.xlarge|
-|» size|i8g.2xlarge|
-|» size|i8g.4xlarge|
-|» size|i8g.8xlarge|
-|» size|i8g.16xlarge|
-|» size|i8g.24xlarge|
-|» size|i8ge.large|
-|» size|i8ge.xlarge|
-|» size|i8ge.2xlarge|
-|» size|i8ge.3xlarge|
-|» size|i8ge.6xlarge|
-|» size|i8ge.12xlarge|
-|» size|i8ge.18xlarge|
-|» size|i8ge.24xlarge|
-|» size|m6gd.large|
-|» size|m6gd.xlarge|
-|» size|m6gd.2xlarge|
-|» size|m6gd.4xlarge|
-|» size|m6gd.8xlarge|
-|» size|m6gd.16xlarge|
-|» size|m6id.large|
-|» size|m6id.xlarge|
-|» size|m6id.2xlarge|
-|» size|m6id.4xlarge|
-|» size|m6id.8xlarge|
-|» size|m6id.16xlarge|
-|» size|m8gd.large|
-|» size|m8gd.xlarge|
-|» size|m8gd.2xlarge|
-|» size|m8gd.4xlarge|
-|» size|m8gd.8xlarge|
-|» size|m8gd.16xlarge|
-|» size|r6gd.medium|
-|» size|r6gd.large|
-|» size|r6gd.xlarge|
-|» size|r6gd.2xlarge|
-|» size|r6gd.4xlarge|
-|» size|r6gd.8xlarge|
-|» size|r6gd.12xlarge|
-|» size|r6gd.16xlarge|
-|» size|r6id.large|
-|» size|r6id.xlarge|
-|» size|r6id.2xlarge|
-|» size|r6id.4xlarge|
-|» size|r6id.8xlarge|
-|» size|r6id.12xlarge|
-|» size|r6id.16xlarge|
-|» size|r6id.24xlarge|
-|» size|r6id.32xlarge|
-|» size|r8gd.medium|
-|» size|r8gd.large|
-|» size|r8gd.xlarge|
-|» size|r8gd.2xlarge|
-|» size|r8gd.4xlarge|
-|» size|r8gd.8xlarge|
-|» size|r8gd.12xlarge|
-|» size|r8gd.16xlarge|
-|» size|r8gd.24xlarge|
-|» size|r8gd.48xlarge|
-|» size|c4a-highmem-lssd-4|
-|» size|c4a-highmem-lssd-8|
-|» size|c4a-highmem-lssd-16|
-|» size|c4a-highmem-lssd-32|
-|» size|c4a-highmem-lssd-48|
-|» size|c4a-highmem-lssd-64|
-|» size|c4a-highmem-lssd-72|
-|» size|c4a-standard-lssd-4|
-|» size|c4a-standard-lssd-8|
-|» size|c4a-standard-lssd-16|
-|» size|c4a-standard-lssd-32|
-|» size|c4a-standard-lssd-48|
-|» size|c4a-standard-lssd-64|
-|» size|c4a-standard-lssd-72|
-|» size|c4-highmem-lssd-4|
-|» size|c4-highmem-lssd-8|
-|» size|c4-highmem-lssd-16|
-|» size|c4-highmem-lssd-24|
-|» size|c4-highmem-lssd-32|
-|» size|c4-highmem-lssd-48|
-|» size|c4-highmem-lssd-96|
-|» size|c4-highmem-lssd-144|
-|» size|c4-highmem-lssd-192|
-|» size|c4-highmem-lssd-288|
-|» size|c4-standard-lssd-4|
-|» size|c4-standard-lssd-8|
-|» size|c4-standard-lssd-16|
-|» size|c4-standard-lssd-24|
-|» size|c4-standard-lssd-32|
-|» size|c4-standard-lssd-48|
-|» size|c4-standard-lssd-96|
-|» size|c4-standard-lssd-144|
-|» size|c4-standard-lssd-192|
-|» size|c4-standard-lssd-288|
-|» size|c4d-highmem-lssd-8|
-|» size|c4d-highmem-lssd-16|
-|» size|c4d-highmem-lssd-32|
-|» size|c4d-highmem-lssd-48|
-|» size|c4d-highmem-lssd-64|
-|» size|c4d-highmem-lssd-96|
-|» size|c4d-highmem-lssd-192|
-|» size|c4d-highmem-lssd-384|
-|» size|c4d-standard-lssd-8|
-|» size|c4d-standard-lssd-16|
-|» size|c4d-standard-lssd-32|
-|» size|c4d-standard-lssd-48|
-|» size|c4d-standard-lssd-64|
-|» size|c4d-standard-lssd-96|
-|» size|c4d-standard-lssd-192|
-|» size|c4d-standard-lssd-384|
-|» size|c3-standard-lssd-4|
-|» size|c3-standard-lssd-8|
-|» size|c3-standard-lssd-22|
-|» size|c3-standard-lssd-44|
-|» size|c3-standard-lssd-88|
-|» size|c3-standard-lssd-176|
-|» size|c3d-highmem-lssd-8|
-|» size|c3d-highmem-lssd-16|
-|» size|c3d-highmem-lssd-30|
-|» size|c3d-highmem-lssd-60|
-|» size|c3d-highmem-lssd-90|
-|» size|c3d-highmem-lssd-180|
-|» size|c3d-highmem-lssd-360|
-|» size|c3d-standard-lssd-8|
-|» size|c3d-standard-lssd-16|
-|» size|c3d-standard-lssd-30|
-|» size|c3d-standard-lssd-60|
-|» size|c3d-standard-lssd-90|
-|» size|c3d-standard-lssd-180|
-|» size|c3d-standard-lssd-360|
-|» size|z3-highmem-highlssd-8|
-|» size|z3-highmem-highlssd-16|
-|» size|z3-highmem-highlssd-22|
-|» size|z3-highmem-highlssd-32|
-|» size|z3-highmem-highlssd-44|
-|» size|z3-highmem-highlssd-88|
-|» size|z3-highmem-standardlssd-14|
-|» size|z3-highmem-standardlssd-22|
-|» size|z3-highmem-standardlssd-44|
-|» size|z3-highmem-standardlssd-88|
-|» size|z3-highmem-standardlssd-176|
-|» size|n2-highmem-2xlssd-4|
-|» size|n2-highmem-2xlssd-8|
-|» size|n2-highmem-2xlssd-16|
-|» size|n2-highmem-2xlssd-32|
-|» size|n2-highmem-2xlssd-48|
-|» size|n2-highmem-2xlssd-64|
-|» size|n2-highmem-2xlssd-96|
-|» size|n2-standard-2xlssd-4|
-|» size|n2-standard-2xlssd-8|
-|» size|n2-standard-2xlssd-16|
-|» size|n2-standard-2xlssd-32|
-|» size|n2-standard-2xlssd-48|
-|» size|n2-standard-2xlssd-64|
-|» size|n2-standard-2xlssd-96|
-|» size|n2-highmem-4xlssd-2|
-|» size|n2-highmem-4xlssd-4|
-|» size|n2-highmem-4xlssd-8|
-|» size|n2-highmem-4xlssd-16|
-|» size|n2-highmem-4xlssd-32|
-|» size|n2-highmem-4xlssd-48|
-|» size|n2-highmem-8xlssd-2|
-|» size|n2-highmem-8xlssd-4|
-|» size|n2-highmem-8xlssd-8|
-|» size|n2-highmem-8xlssd-16|
-|» size|n2-highmem-8xlssd-32|
-|» size|n2-highmem-16xlssd-2|
-|» size|n2-highmem-16xlssd-4|
-|» size|n2-highmem-16xlssd-8|
-|» size|n2-highmem-16xlssd-16|
 |» haType|none|
 |» haType|async|
 |» haType|sync|
@@ -27145,7 +26824,7 @@ Update a Postgres service that belongs to the organization. **WARNING:** Changin
     "provider": "aws",
     "region": "string",
     "postgresVersion": "19",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -27399,7 +27078,7 @@ Restore a Postgres database from continuous backup, optionally at a specific poi
     "provider": "aws",
     "region": "string",
     "postgresVersion": "19",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -27664,7 +27343,7 @@ Initiate a process for a Postgres service:
     "provider": "aws",
     "region": "string",
     "postgresVersion": "19",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -27833,7 +27512,7 @@ Initiate the process to create a new read replica for a Postgres service.
     "provider": "aws",
     "region": "string",
     "postgresVersion": "19",
-    "size": "c6gd.large",
+    "size": "m8gd.large",
     "haType": "none",
     "standbyCount": 0,
     "tags": [
@@ -39026,7 +38705,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "seekTimestamp": "2026-04-10T12:00:00Z",
   "filter": "string",
   "enableOrdering": true,
-  "ackDeadline": 10
+  "ackDeadline": 10,
+  "exactlyOnce": true
 }
 ```
 
@@ -39043,6 +38723,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |filter|string \| null|false|none|Optional Pub/Sub subscription filter expression (CEL). Maximum 256 characters.|
 |enableOrdering|boolean \| null|false|none|Whether to enable ordered delivery of messages (requires messages to be published with ordering keys).|
 |ackDeadline|integer \| null|false|none|Acknowledgement deadline for messages, in seconds. Must be between 10 and 600.|
+|exactlyOnce|boolean|false|none|Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview — contact support to enable this feature for your organization.|
 
 #### Enumerated Values
 
@@ -39075,6 +38756,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "filter": "string",
   "enableOrdering": true,
   "ackDeadline": 10,
+  "exactlyOnce": true,
   "serviceAccountKey": {
     "serviceAccountFile": "string"
   }
@@ -39094,6 +38776,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |filter|string \| null|false|none|Optional Pub/Sub subscription filter expression (CEL). Maximum 256 characters.|
 |enableOrdering|boolean \| null|false|none|Whether to enable ordered delivery of messages (requires messages to be published with ordering keys).|
 |ackDeadline|integer \| null|false|none|Acknowledgement deadline for messages, in seconds. Must be between 10 and 600.|
+|exactlyOnce|boolean|false|none|Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview — contact support to enable this feature for your organization.|
 |serviceAccountKey|[ServiceAccount](#schemaserviceaccount)|true|none|none|
 
 #### Enumerated Values
@@ -39125,7 +38808,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "seekTimestamp": "2026-04-10T12:00:00Z",
   "filter": "string",
   "enableOrdering": true,
-  "ackDeadline": 10
+  "ackDeadline": 10,
+  "exactlyOnce": true
 }
 ```
 
@@ -39142,6 +38826,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |filter|string \| null|false|none|Optional Pub/Sub subscription filter expression (CEL). Maximum 256 characters.|
 |enableOrdering|boolean \| null|false|none|Whether to enable ordered delivery of messages (requires messages to be published with ordering keys).|
 |ackDeadline|integer \| null|false|none|Acknowledgement deadline for messages, in seconds. Must be between 10 and 600.|
+|exactlyOnce|boolean|false|none|Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview — contact support to enable this feature for your organization.|
 
 #### Enumerated Values
 
@@ -39173,6 +38858,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "filter": "string",
   "enableOrdering": true,
   "ackDeadline": 10,
+  "exactlyOnce": true,
   "serviceAccountKey": {
     "serviceAccountFile": "string"
   }
@@ -39274,7 +38960,6 @@ Accepted only for organizations enrolled in the private preview, and only when t
 ```json
 {
   "replicas": 1,
-  "concurrency": 0,
   "replicaCpuMillicores": 125,
   "replicaMemoryGb": 0.5
 }
@@ -39285,7 +38970,6 @@ Accepted only for organizations enrolled in the private preview, and only when t
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |replicas|integer|false|none|Desired number of replicas. Only for scalable pipes.|
-|concurrency|integer|false|none|**Deprecated.** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory.|
 |replicaCpuMillicores|integer|false|none|CPU in millicores for each replica. Only for streaming pipes.|
 |replicaMemoryGb|number|false|none|Memory in GB for each replica. Only for streaming pipes.|
 
@@ -39368,7 +39052,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
     "seekTimestamp": "2026-04-10T12:00:00Z",
     "filter": "string",
     "enableOrdering": true,
-    "ackDeadline": 10
+    "ackDeadline": 10,
+    "exactlyOnce": true
   },
   "postgres": {
     "type": "postgres",
@@ -39774,7 +39459,6 @@ Accepted only for organizations enrolled in the private preview, and only when t
   "state": "Running",
   "scaling": {
     "replicas": 1,
-    "concurrency": 0,
     "replicaCpuMillicores": 125,
     "replicaMemoryGb": 0.5
   },
@@ -39849,7 +39533,8 @@ Accepted only for organizations enrolled in the private preview, and only when t
       "seekTimestamp": "2026-04-10T12:00:00Z",
       "filter": "string",
       "enableOrdering": true,
-      "ackDeadline": 10
+      "ackDeadline": 10,
+      "exactlyOnce": true
     },
     "postgres": {
       "type": "postgres",
@@ -40211,6 +39896,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
     "filter": "string",
     "enableOrdering": true,
     "ackDeadline": 10,
+    "exactlyOnce": true,
     "serviceAccountKey": {
       "serviceAccountFile": "string"
     }
@@ -40921,6 +40607,7 @@ Accepted only for organizations enrolled in the private preview, and only when t
     "filter": "string",
     "enableOrdering": true,
     "ackDeadline": 10,
+    "exactlyOnce": true,
     "serviceAccountKey": {
       "serviceAccountFile": "string"
     }
@@ -42095,7 +41782,9 @@ Source-specific schema discovery metadata.
       }
     }
   ],
-  "showOperandSeries": true
+  "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
 }
 ```
 
@@ -42117,6 +41806,8 @@ Source-specific schema discovery metadata.
 |seriesLimit|integer|false|none|Maximum number of series rendered (top-N by value). Omit to use the default render cap, set 0 for unlimited, or a positive N to keep the top N series.|
 |formulas|[[ClickStackFormula](#schemaclickstackformula)]|false|none|Derived series computed from the select items via letter-ref arithmetic ("A" = select[0], "B" = select[1], ...). Metric, log, and trace sources only. Cannot be combined with asRatio.|
 |showOperandSeries|boolean|false|none|Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden.|
+|enableExemplars|boolean|false|none|Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible — a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert.|
+|exemplarTraceSourceId|string|false|none|ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted.|
 
 #### Enumerated Values
 
@@ -42344,7 +42035,9 @@ Source-specific schema discovery metadata.
       }
     }
   ],
-  "showOperandSeries": true
+  "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
 }
 ```
 
@@ -42428,6 +42121,8 @@ Source-specific schema discovery metadata.
     }
   ],
   "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
   "name": "Error Rate Query",
   "where": "ServiceName:api",
   "whereLanguage": "sql"
@@ -42452,6 +42147,8 @@ Source-specific schema discovery metadata.
 |seriesLimit|integer|false|none|Maximum number of series rendered (top-N by value). Omit to use the default render cap, set 0 for unlimited, or a positive N to keep the top N series.|
 |formulas|[[ClickStackFormula](#schemaclickstackformula)]|false|none|Derived series computed from the select items via letter-ref arithmetic ("A" = select[0], "B" = select[1], ...). Metric, log, and trace sources only. Cannot be combined with asRatio.|
 |showOperandSeries|boolean|false|none|Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden.|
+|enableExemplars|boolean|false|none|Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible — a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert.|
+|exemplarTraceSourceId|string|false|none|ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted.|
 |name|string|false|none|Display name for the alert query. Used in notification titles and as an alert-name fallback when the alert itself has no name.|
 |where|string|false|none|Chart-level filter applied on top of every select item's own "where" (combined via AND). Builder variants only; rejected on Raw SQL variants (filter inside the sqlTemplate instead).|
 |whereLanguage|string|false|none|Language of the chart-level "where" filter.|
@@ -42680,6 +42377,8 @@ Source-specific schema discovery metadata.
     }
   ],
   "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
   "name": "Error Rate Query",
   "where": "ServiceName:api",
   "whereLanguage": "sql"
@@ -42762,7 +42461,9 @@ Source-specific schema discovery metadata.
       }
     }
   ],
-  "showOperandSeries": true
+  "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
 }
 ```
 
@@ -42781,6 +42482,8 @@ Source-specific schema discovery metadata.
 |seriesLimit|integer|false|none|Maximum number of series rendered (top-N by value). Omit to use the default render cap, set 0 for unlimited, or a positive N to keep the top N series.|
 |formulas|[[ClickStackFormula](#schemaclickstackformula)]|false|none|Derived series computed from the select items via letter-ref arithmetic ("A" = select[0], "B" = select[1], ...). Metric, log, and trace sources only. Cannot be combined with asRatio.|
 |showOperandSeries|boolean|false|none|Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden.|
+|enableExemplars|boolean|false|none|Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible — a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert.|
+|exemplarTraceSourceId|string|false|none|ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted.|
 
 #### Enumerated Values
 
@@ -42965,7 +42668,9 @@ Source-specific schema discovery metadata.
       }
     }
   ],
-  "showOperandSeries": true
+  "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
 }
 ```
 
@@ -43046,6 +42751,8 @@ Source-specific schema discovery metadata.
     }
   ],
   "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
   "name": "Error Rate Query",
   "where": "ServiceName:api",
   "whereLanguage": "sql"
@@ -43067,6 +42774,8 @@ Source-specific schema discovery metadata.
 |seriesLimit|integer|false|none|Maximum number of series rendered (top-N by value). Omit to use the default render cap, set 0 for unlimited, or a positive N to keep the top N series.|
 |formulas|[[ClickStackFormula](#schemaclickstackformula)]|false|none|Derived series computed from the select items via letter-ref arithmetic ("A" = select[0], "B" = select[1], ...). Metric, log, and trace sources only. Cannot be combined with asRatio.|
 |showOperandSeries|boolean|false|none|Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden.|
+|enableExemplars|boolean|false|none|Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible — a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert.|
+|exemplarTraceSourceId|string|false|none|ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted.|
 |name|string|false|none|Display name for the alert query. Used in notification titles and as an alert-name fallback when the alert itself has no name.|
 |where|string|false|none|Chart-level filter applied on top of every select item's own "where" (combined via AND). Builder variants only; rejected on Raw SQL variants (filter inside the sqlTemplate instead).|
 |whereLanguage|string|false|none|Language of the chart-level "where" filter.|
@@ -43273,6 +42982,8 @@ Source-specific schema discovery metadata.
     }
   ],
   "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
   "name": "Error Rate Query",
   "where": "ServiceName:api",
   "whereLanguage": "sql"
@@ -44983,6 +44694,8 @@ Source-specific schema discovery metadata.
     }
   ],
   "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
   "name": "Error Rate Query",
   "where": "ServiceName:api",
   "whereLanguage": "sql"
@@ -45242,6 +44955,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
       }
     ],
     "showOperandSeries": true,
+    "enableExemplars": true,
+    "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
     "name": "Error Rate Query",
     "where": "ServiceName:api",
     "whereLanguage": "sql"
@@ -45271,6 +44986,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "message": "Test Alert Message",
   "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
   "numConsecutiveWindows": 3,
+  "renotifyIntervalMinutes": 60,
   "displayName": "Checkout error spike",
   "tags": [
     "checkout",
@@ -45318,6 +45034,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |message|string \| null|false|none|Alert message template.|
 |note|string \| null|false|none|Freeform note for the alert. Supports markdown formatting.|
 |numConsecutiveWindows|integer \| null|false|none|Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.|
+|renotifyIntervalMinutes|integer \| null|false|none|While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.|
 |displayName|string|true|none|The display name for the alert in the UI. Derived from the saved search name, dashboard tile name, or inline chartConfig name when not explicitly set.|
 |tags|[string]|true|none|The tags for the alert. Derived from the tags of the referenced saved search or dashboard when not explicitly set; inline alerts default to an empty list.|
 |id|string|false|none|Unique alert identifier.|
@@ -45435,6 +45152,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
       }
     ],
     "showOperandSeries": true,
+    "enableExemplars": true,
+    "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
     "name": "Error Rate Query",
     "where": "ServiceName:api",
     "whereLanguage": "sql"
@@ -45468,7 +45187,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   ],
   "message": "Test Alert Message",
   "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
-  "numConsecutiveWindows": 3
+  "numConsecutiveWindows": 3,
+  "renotifyIntervalMinutes": 60
 }
 ```
 
@@ -45496,6 +45216,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |message|string \| null|false|none|Alert message template.|
 |note|string \| null|false|none|Freeform note for the alert. Supports markdown formatting.|
 |numConsecutiveWindows|integer \| null|false|none|Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.|
+|renotifyIntervalMinutes|integer \| null|false|none|While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.|
 
 #### Enumerated Values
 
@@ -45599,6 +45320,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
       }
     ],
     "showOperandSeries": true,
+    "enableExemplars": true,
+    "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222",
     "name": "Error Rate Query",
     "where": "ServiceName:api",
     "whereLanguage": "sql"
@@ -45632,7 +45355,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   ],
   "message": "Test Alert Message",
   "note": "Threshold raised from 50 to 100 on 2026-01-15. See [runbook](https://wiki.example.com/runbook).",
-  "numConsecutiveWindows": 3
+  "numConsecutiveWindows": 3,
+  "renotifyIntervalMinutes": 60
 }
 ```
 
@@ -45660,6 +45384,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |message|string \| null|false|none|Alert message template.|
 |note|string \| null|false|none|Freeform note for the alert. Supports markdown formatting.|
 |numConsecutiveWindows|integer \| null|false|none|Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.|
+|renotifyIntervalMinutes|integer \| null|false|none|While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.|
 
 #### Enumerated Values
 
@@ -46574,6 +46299,57 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |whereLanguage|sql|
 |whereLanguage|lucene|
 
+<h2 id="tocS_ClickStackOnClickVariableTemplate">ClickStackOnClickVariableTemplate</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackonclickvariabletemplate"></a>
+<a id="schema_ClickStackOnClickVariableTemplate"></a>
+<a id="tocSclickstackonclickvariabletemplate"></a>
+<a id="tocsclickstackonclickvariabletemplate"></a>
+
+```json
+{
+  "kind": "variableTemplate",
+  "variableName": "tier",
+  "template": "{{Tier}}"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|kind|string|true|none|Filter template kind.|
+|variableName|string|true|none|The destination dashboard filter's variable name, without the `$`.|
+|template|string|true|none|Value template rendered against the clicked row; supports row column variables in `{{column}}` form.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|kind|variableTemplate|
+
+<h2 id="tocS_ClickStackOnClickDashboardFiltersItem">ClickStackOnClickDashboardFiltersItem</h2>
+<!-- backwards compatibility -->
+<a id="schemaclickstackonclickdashboardfiltersitem"></a>
+<a id="schema_ClickStackOnClickDashboardFiltersItem"></a>
+<a id="tocSclickstackonclickdashboardfiltersitem"></a>
+<a id="tocsclickstackonclickdashboardfiltersitem"></a>
+
+```json
+{
+  "kind": "expressionTemplate",
+  "expression": "ServiceName",
+  "template": "{{ServiceName}}"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|[ClickStackOnClickFilterTemplate](#schemaclickstackonclickfiltertemplate)|false|none|none|
+|*oneOf*|[ClickStackOnClickVariableTemplate](#schemaclickstackonclickvariabletemplate)|false|none|none|
+
 <h2 id="tocS_ClickStackOnClickDashboard">ClickStackOnClickDashboard</h2>
 <!-- backwards compatibility -->
 <a id="schemaclickstackonclickdashboard"></a>
@@ -46596,7 +46372,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
       "expression": "ServiceName",
       "template": "{{ServiceName}}"
     }
-  ]
+  ],
+  "includeCurrentFilters": true
 }
 ```
 
@@ -46608,7 +46385,8 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |target|[ClickStackOnClickTarget](#schemaclickstackonclicktarget)|true|none|none|
 |whereTemplate|string|false|none|Optional WHERE clause template applied to the destination dashboard.|
 |whereLanguage|string|false|none|Language of the rendered whereTemplate.|
-|filters|[[ClickStackOnClickFilterTemplate](#schemaclickstackonclickfiltertemplate)]|false|none|Optional dashboard filter templates rendered against the clicked row.|
+|filters|[[ClickStackOnClickDashboardFiltersItem](#schemaclickstackonclickdashboardfiltersitem)]|false|none|Optional dashboard filter templates rendered against the clicked row.|
+|includeCurrentFilters|boolean|false|none|Carry the current dashboard's filter selections over to the destination. A filter set by `filters` replaces the carried-over selection for the same expression or variable.|
 
 #### Enumerated Values
 
@@ -46637,7 +46415,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|true|none|OnClick variant discriminator. Must be "external" for external link-outs.|
-|urlTemplate|string|true|none|Handlebars template rendered against the clicked row; supports `{{column}}` variables. The rendered value must be an absolute http(s) URL.|
+|urlTemplate|string|true|none|Handlebars template rendered against the clicked row; supports `{{column}}` variables, plus the globals `{{__from}}` and `{{__to}}` (epoch ms), `{{__timezone}}`, `{{__url_time_range}}`, `{{__all_variables}}`, and the `{{formatDate <value> "iso"}}` helper. The rendered value must be an absolute http(s) URL.|
 
 #### Enumerated Values
 
@@ -47895,7 +47673,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
       }
     }
   ],
-  "showOperandSeries": true
+  "showOperandSeries": true,
+  "enableExemplars": true,
+  "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
 }
 ```
 
@@ -48047,7 +47827,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
         }
       }
     ],
-    "showOperandSeries": true
+    "showOperandSeries": true,
+    "enableExemplars": true,
+    "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
   },
   "containerId": "service-health",
   "tabId": "errors",
@@ -48148,7 +47930,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
         }
       }
     ],
-    "showOperandSeries": true
+    "showOperandSeries": true,
+    "enableExemplars": true,
+    "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
   },
   "containerId": "service-health",
   "tabId": "errors",
@@ -49167,7 +48951,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
             }
           }
         ],
-        "showOperandSeries": true
+        "showOperandSeries": true,
+        "enableExemplars": true,
+        "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
       },
       "containerId": "service-health",
       "tabId": "errors",
@@ -49414,7 +49200,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
             }
           }
         ],
-        "showOperandSeries": true
+        "showOperandSeries": true,
+        "enableExemplars": true,
+        "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
       },
       "containerId": "service-health",
       "tabId": "errors",
@@ -49604,7 +49392,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
             }
           }
         ],
-        "showOperandSeries": true
+        "showOperandSeries": true,
+        "enableExemplars": true,
+        "exemplarTraceSourceId": "65f5e4a3b9e77c001a222222"
       },
       "containerId": "service-health",
       "tabId": "errors",
@@ -51031,6 +50821,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "service": "slack",
   "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
   "description": "Sends critical alerts to the #incidents channel",
+  "titleEmoji": false,
   "updatedAt": "2025-06-15T10:30:00.000Z",
   "createdAt": "2025-01-01T00:00:00.000Z"
 }
@@ -51045,6 +50836,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |service|string|true|none|Webhook service type|
 |url|string|false|none|Slack incoming webhook URL|
 |description|string|false|none|Webhook description, shown in the UI|
+|titleEmoji|boolean|false|none|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |updatedAt|string(date-time)|true|none|Last update timestamp|
 |createdAt|string(date-time)|true|none|Creation timestamp|
 
@@ -51068,6 +50860,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "service": "incidentio",
   "url": "https://api.incident.io/v2/alert_events/http/abc123",
   "description": "Routes alerts to incident.io for on-call escalation",
+  "titleEmoji": false,
   "updatedAt": "2025-06-15T10:30:00.000Z",
   "createdAt": "2025-01-01T00:00:00.000Z"
 }
@@ -51082,6 +50875,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |service|string|true|none|Webhook service type|
 |url|string|false|none|incident.io alert event HTTP source URL|
 |description|string|false|none|Webhook description, shown in the UI|
+|titleEmoji|boolean|false|none|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |updatedAt|string(date-time)|true|none|Last update timestamp|
 |createdAt|string(date-time)|true|none|Creation timestamp|
 
@@ -51105,6 +50899,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "service": "generic",
   "url": "https://example.com/webhooks/alerts",
   "description": "Forwards alert payloads to an external monitoring service",
+  "titleEmoji": false,
   "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
   "updatedAt": "2025-06-15T10:30:00.000Z",
   "createdAt": "2025-01-01T00:00:00.000Z"
@@ -51120,6 +50915,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |service|string|true|none|Webhook service type|
 |url|string|false|none|Webhook destination URL|
 |description|string|false|none|Webhook description, shown in the UI|
+|titleEmoji|boolean|false|none|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |body|string|false|none|Optional request body template|
 |updatedAt|string(date-time)|true|none|Last update timestamp|
 |createdAt|string(date-time)|true|none|Creation timestamp|
@@ -51144,6 +50940,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "service": "slack_api",
   "url": "https://hooks.slack.com/services/T00/B00/xxxx",
   "description": "Sends alerts to #engineering channel",
+  "titleEmoji": false,
   "updatedAt": "2025-01-15T12:00:00.000Z",
   "createdAt": "2025-01-01T00:00:00.000Z"
 }
@@ -51158,6 +50955,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |service|string|true|none|Webhook service type|
 |url|string|false|none|Slack API endpoint URL|
 |description|string|false|none|Webhook description, shown in the UI|
+|titleEmoji|boolean|false|none|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |updatedAt|string(date-time)|true|none|Last update timestamp|
 |createdAt|string(date-time)|true|none|Creation timestamp|
 
@@ -51181,6 +50979,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "service": "pagerduty_api",
   "url": "https://events.pagerduty.com/v2/enqueue",
   "description": "Sends critical alerts to PagerDuty",
+  "titleEmoji": false,
   "updatedAt": "2025-01-15T12:00:00.000Z",
   "createdAt": "2025-01-01T00:00:00.000Z"
 }
@@ -51195,6 +50994,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |service|string|true|none|Webhook service type|
 |url|string|false|none|PagerDuty Events API endpoint URL|
 |description|string|false|none|Webhook description, shown in the UI|
+|titleEmoji|boolean|false|none|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |updatedAt|string(date-time)|true|none|Last update timestamp|
 |createdAt|string(date-time)|true|none|Creation timestamp|
 
@@ -51218,6 +51018,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "service": "slack",
   "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
   "description": "Sends critical alerts to the #incidents channel",
+  "titleEmoji": false,
   "updatedAt": "2025-06-15T10:30:00.000Z",
   "createdAt": "2025-01-01T00:00:00.000Z"
 }
@@ -51286,6 +51087,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
   "service": "slack",
   "url": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX",
   "description": "Sends critical alerts to the #incidents channel",
+  "titleEmoji": false,
   "body": "{\"alert\": \"{{title}}\", \"severity\": \"{{level}}\"}",
   "headers": {
     "property1": "string",
@@ -51306,6 +51108,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |service|string|true|none|Webhook service type.|
 |url|string|true|none|Webhook destination URL.|
 |description|string|false|none|Webhook description, shown in the UI.|
+|titleEmoji|boolean|false|none|Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.|
 |body|string|false|none|Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than `eq` and the Handlebars built-ins.|
 |headers|[ClickStackWebhookInputHeaders](#schemaclickstackwebhookinputheaders)|false|none|none|
 |queryParams|[ClickStackWebhookInputQueryParams](#schemaclickstackwebhookinputqueryparams)|false|none|none|
@@ -52260,9 +52063,9 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |date|string(date)|false|none|Date of the usage. ISO-8601 date, based on the UTC timezone.|
-|entityId|string|false|none|Unique ID of the ClickStack service.|
-|entityName|string|false|none|Name of the ClickStack service.|
-|cloudProvider|string|false|none|Cloud provider in which the ClickStack service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values.|
+|entityId|string|false|none|Unique ID of the ClickHouse Observability service.|
+|entityName|string|false|none|Name of the ClickHouse Observability service.|
+|cloudProvider|string|false|none|Cloud provider in which the ClickHouse Observability service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values.|
 |metrics|[[ObservabilityUsageCostMetric](#schemaobservabilityusagecostmetric)]|false|none|Usage and cost for each signal that has usage. The costs add up to `totalCHC`.|
 |totalCHC|number|false|none|Total cost of usage in ClickHouse Credits (CHCs) for this service.|
 |locked|boolean|false|none|When true, the record is immutable. Unlocked records are subject to change until locked.|
@@ -52304,7 +52107,7 @@ Notification channels to trigger when the alert fires or resolves. Between 1 and
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |grandTotalCHC|number|false|none|Grand total cost of usage in ClickHouse Credits (CHCs).|
-|costs|[[ObservabilityUsageCostRecord](#schemaobservabilityusagecostrecord)]|false|none|List of daily, per-service observability (ClickStack) usage cost records.|
+|costs|[[ObservabilityUsageCostRecord](#schemaobservabilityusagecostrecord)]|false|none|List of daily, per-service ClickHouse Observability usage cost records.|
 
 <h2 id="tocS_ServiceClickhouseSettingValue">ServiceClickhouseSettingValue</h2>
 <!-- backwards compatibility -->
@@ -52760,10 +52563,10 @@ The storage size, in GiB, which must be supported by the specified `size`.
 <a id="tocspgsize"></a>
 
 ```json
-"c6gd.large"
+"m8gd.large"
 ```
 
-The VM size for a Postgres service.
+The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.
 
 <h2 id="tocS_pgHaType">pgHaType</h2>
 <!-- backwards compatibility -->
@@ -52938,7 +52741,7 @@ True if this service is the primary service in the data warehouse
   "provider": "aws",
   "region": "string",
   "postgresVersion": "19",
-  "size": "c6gd.large",
+  "size": "m8gd.large",
   "haType": "none",
   "standbyCount": 0,
   "tags": [
@@ -52977,7 +52780,7 @@ True if this service is the primary service in the data warehouse
 |provider|[pgProvider](#schemapgprovider)|false|none|The cloud provider for a Postgres service.|
 |region|[pgRegion](#schemapgregion)|false|none|The cloud region for a Postgres service.|
 |postgresVersion|[pgVersion](#schemapgversion)|false|none|none|
-|size|[pgSize](#schemapgsize)|false|none|The VM size for a Postgres service.|
+|size|[pgSize](#schemapgsize)|false|none|The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.|
 |haType|[pgHaType](#schemapghatype)|false|none|Type of high availability: “none” for no replication, “async” for asynchronous replication to a single standby, and “sync” for synchronous replication to the number of standbys in `standbyCount` (two by default).|
 |standbyCount|[pgStandbyCount](#schemapgstandbycount)|false|none|Number of hot standby instances. Accepted values and defaults depend on `haType`:<br>- “none”: 0 (default)<br>- “async”: 1 (default)<br>- “sync”: 1, or 2 (default)<br><br>When `haType` is updated without `standbyCount`, the default for the new `haType` applies.|
 |tags|[pgTags](#schemapgtags)|false|none|Tags associated with the Postgres service. Tag keys starting with “chc_” are reserved for internal use.|
@@ -53003,198 +52806,6 @@ True if this service is the primary service in the data warehouse
 |postgresVersion|19|
 |postgresVersion|18|
 |postgresVersion|17|
-|size|c6gd.large|
-|size|c6gd.xlarge|
-|size|c6gd.2xlarge|
-|size|c6gd.4xlarge|
-|size|c6gd.8xlarge|
-|size|c6gd.16xlarge|
-|size|i7i.large|
-|size|i7i.xlarge|
-|size|i7i.2xlarge|
-|size|i7i.4xlarge|
-|size|i7i.8xlarge|
-|size|i7i.12xlarge|
-|size|i7i.16xlarge|
-|size|i7i.24xlarge|
-|size|i7ie.large|
-|size|i7ie.xlarge|
-|size|i7ie.2xlarge|
-|size|i7ie.3xlarge|
-|size|i7ie.6xlarge|
-|size|i7ie.12xlarge|
-|size|i7ie.18xlarge|
-|size|i7ie.24xlarge|
-|size|i8g.large|
-|size|i8g.xlarge|
-|size|i8g.2xlarge|
-|size|i8g.4xlarge|
-|size|i8g.8xlarge|
-|size|i8g.16xlarge|
-|size|i8g.24xlarge|
-|size|i8ge.large|
-|size|i8ge.xlarge|
-|size|i8ge.2xlarge|
-|size|i8ge.3xlarge|
-|size|i8ge.6xlarge|
-|size|i8ge.12xlarge|
-|size|i8ge.18xlarge|
-|size|i8ge.24xlarge|
-|size|m6gd.large|
-|size|m6gd.xlarge|
-|size|m6gd.2xlarge|
-|size|m6gd.4xlarge|
-|size|m6gd.8xlarge|
-|size|m6gd.16xlarge|
-|size|m6id.large|
-|size|m6id.xlarge|
-|size|m6id.2xlarge|
-|size|m6id.4xlarge|
-|size|m6id.8xlarge|
-|size|m6id.16xlarge|
-|size|m8gd.large|
-|size|m8gd.xlarge|
-|size|m8gd.2xlarge|
-|size|m8gd.4xlarge|
-|size|m8gd.8xlarge|
-|size|m8gd.16xlarge|
-|size|r6gd.medium|
-|size|r6gd.large|
-|size|r6gd.xlarge|
-|size|r6gd.2xlarge|
-|size|r6gd.4xlarge|
-|size|r6gd.8xlarge|
-|size|r6gd.12xlarge|
-|size|r6gd.16xlarge|
-|size|r6id.large|
-|size|r6id.xlarge|
-|size|r6id.2xlarge|
-|size|r6id.4xlarge|
-|size|r6id.8xlarge|
-|size|r6id.12xlarge|
-|size|r6id.16xlarge|
-|size|r6id.24xlarge|
-|size|r6id.32xlarge|
-|size|r8gd.medium|
-|size|r8gd.large|
-|size|r8gd.xlarge|
-|size|r8gd.2xlarge|
-|size|r8gd.4xlarge|
-|size|r8gd.8xlarge|
-|size|r8gd.12xlarge|
-|size|r8gd.16xlarge|
-|size|r8gd.24xlarge|
-|size|r8gd.48xlarge|
-|size|c4a-highmem-lssd-4|
-|size|c4a-highmem-lssd-8|
-|size|c4a-highmem-lssd-16|
-|size|c4a-highmem-lssd-32|
-|size|c4a-highmem-lssd-48|
-|size|c4a-highmem-lssd-64|
-|size|c4a-highmem-lssd-72|
-|size|c4a-standard-lssd-4|
-|size|c4a-standard-lssd-8|
-|size|c4a-standard-lssd-16|
-|size|c4a-standard-lssd-32|
-|size|c4a-standard-lssd-48|
-|size|c4a-standard-lssd-64|
-|size|c4a-standard-lssd-72|
-|size|c4-highmem-lssd-4|
-|size|c4-highmem-lssd-8|
-|size|c4-highmem-lssd-16|
-|size|c4-highmem-lssd-24|
-|size|c4-highmem-lssd-32|
-|size|c4-highmem-lssd-48|
-|size|c4-highmem-lssd-96|
-|size|c4-highmem-lssd-144|
-|size|c4-highmem-lssd-192|
-|size|c4-highmem-lssd-288|
-|size|c4-standard-lssd-4|
-|size|c4-standard-lssd-8|
-|size|c4-standard-lssd-16|
-|size|c4-standard-lssd-24|
-|size|c4-standard-lssd-32|
-|size|c4-standard-lssd-48|
-|size|c4-standard-lssd-96|
-|size|c4-standard-lssd-144|
-|size|c4-standard-lssd-192|
-|size|c4-standard-lssd-288|
-|size|c4d-highmem-lssd-8|
-|size|c4d-highmem-lssd-16|
-|size|c4d-highmem-lssd-32|
-|size|c4d-highmem-lssd-48|
-|size|c4d-highmem-lssd-64|
-|size|c4d-highmem-lssd-96|
-|size|c4d-highmem-lssd-192|
-|size|c4d-highmem-lssd-384|
-|size|c4d-standard-lssd-8|
-|size|c4d-standard-lssd-16|
-|size|c4d-standard-lssd-32|
-|size|c4d-standard-lssd-48|
-|size|c4d-standard-lssd-64|
-|size|c4d-standard-lssd-96|
-|size|c4d-standard-lssd-192|
-|size|c4d-standard-lssd-384|
-|size|c3-standard-lssd-4|
-|size|c3-standard-lssd-8|
-|size|c3-standard-lssd-22|
-|size|c3-standard-lssd-44|
-|size|c3-standard-lssd-88|
-|size|c3-standard-lssd-176|
-|size|c3d-highmem-lssd-8|
-|size|c3d-highmem-lssd-16|
-|size|c3d-highmem-lssd-30|
-|size|c3d-highmem-lssd-60|
-|size|c3d-highmem-lssd-90|
-|size|c3d-highmem-lssd-180|
-|size|c3d-highmem-lssd-360|
-|size|c3d-standard-lssd-8|
-|size|c3d-standard-lssd-16|
-|size|c3d-standard-lssd-30|
-|size|c3d-standard-lssd-60|
-|size|c3d-standard-lssd-90|
-|size|c3d-standard-lssd-180|
-|size|c3d-standard-lssd-360|
-|size|z3-highmem-highlssd-8|
-|size|z3-highmem-highlssd-16|
-|size|z3-highmem-highlssd-22|
-|size|z3-highmem-highlssd-32|
-|size|z3-highmem-highlssd-44|
-|size|z3-highmem-highlssd-88|
-|size|z3-highmem-standardlssd-14|
-|size|z3-highmem-standardlssd-22|
-|size|z3-highmem-standardlssd-44|
-|size|z3-highmem-standardlssd-88|
-|size|z3-highmem-standardlssd-176|
-|size|n2-highmem-2xlssd-4|
-|size|n2-highmem-2xlssd-8|
-|size|n2-highmem-2xlssd-16|
-|size|n2-highmem-2xlssd-32|
-|size|n2-highmem-2xlssd-48|
-|size|n2-highmem-2xlssd-64|
-|size|n2-highmem-2xlssd-96|
-|size|n2-standard-2xlssd-4|
-|size|n2-standard-2xlssd-8|
-|size|n2-standard-2xlssd-16|
-|size|n2-standard-2xlssd-32|
-|size|n2-standard-2xlssd-48|
-|size|n2-standard-2xlssd-64|
-|size|n2-standard-2xlssd-96|
-|size|n2-highmem-4xlssd-2|
-|size|n2-highmem-4xlssd-4|
-|size|n2-highmem-4xlssd-8|
-|size|n2-highmem-4xlssd-16|
-|size|n2-highmem-4xlssd-32|
-|size|n2-highmem-4xlssd-48|
-|size|n2-highmem-8xlssd-2|
-|size|n2-highmem-8xlssd-4|
-|size|n2-highmem-8xlssd-8|
-|size|n2-highmem-8xlssd-16|
-|size|n2-highmem-8xlssd-32|
-|size|n2-highmem-16xlssd-2|
-|size|n2-highmem-16xlssd-4|
-|size|n2-highmem-16xlssd-8|
-|size|n2-highmem-16xlssd-16|
 |haType|none|
 |haType|async|
 |haType|sync|
@@ -53224,7 +52835,7 @@ True if this service is the primary service in the data warehouse
   "provider": "aws",
   "region": "string",
   "postgresVersion": "19",
-  "size": "c6gd.large",
+  "size": "m8gd.large",
   "haType": "none",
   "standbyCount": 0,
   "tags": [
@@ -53258,7 +52869,7 @@ True if this service is the primary service in the data warehouse
 |provider|[pgProvider](#schemapgprovider)|true|none|The cloud provider for a Postgres service.|
 |region|[pgRegion](#schemapgregion)|true|none|The cloud region for a Postgres service.|
 |postgresVersion|[pgVersion](#schemapgversion)|false|none|none|
-|size|[pgSize](#schemapgsize)|true|none|The VM size for a Postgres service.|
+|size|[pgSize](#schemapgsize)|true|none|The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.|
 |haType|[pgHaType](#schemapghatype)|false|none|Type of high availability: “none” for no replication, “async” for asynchronous replication to a single standby, and “sync” for synchronous replication to the number of standbys in `standbyCount` (two by default).|
 |standbyCount|[pgStandbyCount](#schemapgstandbycount)|false|none|Number of hot standby instances. Accepted values and defaults depend on `haType`:<br>- “none”: 0 (default)<br>- “async”: 1 (default)<br>- “sync”: 1, or 2 (default)<br><br>When `haType` is updated without `standbyCount`, the default for the new `haType` applies.|
 |tags|[pgTags](#schemapgtags)|false|none|Tags associated with the Postgres service. Tag keys starting with “chc_” are reserved for internal use.|
@@ -53275,198 +52886,6 @@ True if this service is the primary service in the data warehouse
 |postgresVersion|19|
 |postgresVersion|18|
 |postgresVersion|17|
-|size|c6gd.large|
-|size|c6gd.xlarge|
-|size|c6gd.2xlarge|
-|size|c6gd.4xlarge|
-|size|c6gd.8xlarge|
-|size|c6gd.16xlarge|
-|size|i7i.large|
-|size|i7i.xlarge|
-|size|i7i.2xlarge|
-|size|i7i.4xlarge|
-|size|i7i.8xlarge|
-|size|i7i.12xlarge|
-|size|i7i.16xlarge|
-|size|i7i.24xlarge|
-|size|i7ie.large|
-|size|i7ie.xlarge|
-|size|i7ie.2xlarge|
-|size|i7ie.3xlarge|
-|size|i7ie.6xlarge|
-|size|i7ie.12xlarge|
-|size|i7ie.18xlarge|
-|size|i7ie.24xlarge|
-|size|i8g.large|
-|size|i8g.xlarge|
-|size|i8g.2xlarge|
-|size|i8g.4xlarge|
-|size|i8g.8xlarge|
-|size|i8g.16xlarge|
-|size|i8g.24xlarge|
-|size|i8ge.large|
-|size|i8ge.xlarge|
-|size|i8ge.2xlarge|
-|size|i8ge.3xlarge|
-|size|i8ge.6xlarge|
-|size|i8ge.12xlarge|
-|size|i8ge.18xlarge|
-|size|i8ge.24xlarge|
-|size|m6gd.large|
-|size|m6gd.xlarge|
-|size|m6gd.2xlarge|
-|size|m6gd.4xlarge|
-|size|m6gd.8xlarge|
-|size|m6gd.16xlarge|
-|size|m6id.large|
-|size|m6id.xlarge|
-|size|m6id.2xlarge|
-|size|m6id.4xlarge|
-|size|m6id.8xlarge|
-|size|m6id.16xlarge|
-|size|m8gd.large|
-|size|m8gd.xlarge|
-|size|m8gd.2xlarge|
-|size|m8gd.4xlarge|
-|size|m8gd.8xlarge|
-|size|m8gd.16xlarge|
-|size|r6gd.medium|
-|size|r6gd.large|
-|size|r6gd.xlarge|
-|size|r6gd.2xlarge|
-|size|r6gd.4xlarge|
-|size|r6gd.8xlarge|
-|size|r6gd.12xlarge|
-|size|r6gd.16xlarge|
-|size|r6id.large|
-|size|r6id.xlarge|
-|size|r6id.2xlarge|
-|size|r6id.4xlarge|
-|size|r6id.8xlarge|
-|size|r6id.12xlarge|
-|size|r6id.16xlarge|
-|size|r6id.24xlarge|
-|size|r6id.32xlarge|
-|size|r8gd.medium|
-|size|r8gd.large|
-|size|r8gd.xlarge|
-|size|r8gd.2xlarge|
-|size|r8gd.4xlarge|
-|size|r8gd.8xlarge|
-|size|r8gd.12xlarge|
-|size|r8gd.16xlarge|
-|size|r8gd.24xlarge|
-|size|r8gd.48xlarge|
-|size|c4a-highmem-lssd-4|
-|size|c4a-highmem-lssd-8|
-|size|c4a-highmem-lssd-16|
-|size|c4a-highmem-lssd-32|
-|size|c4a-highmem-lssd-48|
-|size|c4a-highmem-lssd-64|
-|size|c4a-highmem-lssd-72|
-|size|c4a-standard-lssd-4|
-|size|c4a-standard-lssd-8|
-|size|c4a-standard-lssd-16|
-|size|c4a-standard-lssd-32|
-|size|c4a-standard-lssd-48|
-|size|c4a-standard-lssd-64|
-|size|c4a-standard-lssd-72|
-|size|c4-highmem-lssd-4|
-|size|c4-highmem-lssd-8|
-|size|c4-highmem-lssd-16|
-|size|c4-highmem-lssd-24|
-|size|c4-highmem-lssd-32|
-|size|c4-highmem-lssd-48|
-|size|c4-highmem-lssd-96|
-|size|c4-highmem-lssd-144|
-|size|c4-highmem-lssd-192|
-|size|c4-highmem-lssd-288|
-|size|c4-standard-lssd-4|
-|size|c4-standard-lssd-8|
-|size|c4-standard-lssd-16|
-|size|c4-standard-lssd-24|
-|size|c4-standard-lssd-32|
-|size|c4-standard-lssd-48|
-|size|c4-standard-lssd-96|
-|size|c4-standard-lssd-144|
-|size|c4-standard-lssd-192|
-|size|c4-standard-lssd-288|
-|size|c4d-highmem-lssd-8|
-|size|c4d-highmem-lssd-16|
-|size|c4d-highmem-lssd-32|
-|size|c4d-highmem-lssd-48|
-|size|c4d-highmem-lssd-64|
-|size|c4d-highmem-lssd-96|
-|size|c4d-highmem-lssd-192|
-|size|c4d-highmem-lssd-384|
-|size|c4d-standard-lssd-8|
-|size|c4d-standard-lssd-16|
-|size|c4d-standard-lssd-32|
-|size|c4d-standard-lssd-48|
-|size|c4d-standard-lssd-64|
-|size|c4d-standard-lssd-96|
-|size|c4d-standard-lssd-192|
-|size|c4d-standard-lssd-384|
-|size|c3-standard-lssd-4|
-|size|c3-standard-lssd-8|
-|size|c3-standard-lssd-22|
-|size|c3-standard-lssd-44|
-|size|c3-standard-lssd-88|
-|size|c3-standard-lssd-176|
-|size|c3d-highmem-lssd-8|
-|size|c3d-highmem-lssd-16|
-|size|c3d-highmem-lssd-30|
-|size|c3d-highmem-lssd-60|
-|size|c3d-highmem-lssd-90|
-|size|c3d-highmem-lssd-180|
-|size|c3d-highmem-lssd-360|
-|size|c3d-standard-lssd-8|
-|size|c3d-standard-lssd-16|
-|size|c3d-standard-lssd-30|
-|size|c3d-standard-lssd-60|
-|size|c3d-standard-lssd-90|
-|size|c3d-standard-lssd-180|
-|size|c3d-standard-lssd-360|
-|size|z3-highmem-highlssd-8|
-|size|z3-highmem-highlssd-16|
-|size|z3-highmem-highlssd-22|
-|size|z3-highmem-highlssd-32|
-|size|z3-highmem-highlssd-44|
-|size|z3-highmem-highlssd-88|
-|size|z3-highmem-standardlssd-14|
-|size|z3-highmem-standardlssd-22|
-|size|z3-highmem-standardlssd-44|
-|size|z3-highmem-standardlssd-88|
-|size|z3-highmem-standardlssd-176|
-|size|n2-highmem-2xlssd-4|
-|size|n2-highmem-2xlssd-8|
-|size|n2-highmem-2xlssd-16|
-|size|n2-highmem-2xlssd-32|
-|size|n2-highmem-2xlssd-48|
-|size|n2-highmem-2xlssd-64|
-|size|n2-highmem-2xlssd-96|
-|size|n2-standard-2xlssd-4|
-|size|n2-standard-2xlssd-8|
-|size|n2-standard-2xlssd-16|
-|size|n2-standard-2xlssd-32|
-|size|n2-standard-2xlssd-48|
-|size|n2-standard-2xlssd-64|
-|size|n2-standard-2xlssd-96|
-|size|n2-highmem-4xlssd-2|
-|size|n2-highmem-4xlssd-4|
-|size|n2-highmem-4xlssd-8|
-|size|n2-highmem-4xlssd-16|
-|size|n2-highmem-4xlssd-32|
-|size|n2-highmem-4xlssd-48|
-|size|n2-highmem-8xlssd-2|
-|size|n2-highmem-8xlssd-4|
-|size|n2-highmem-8xlssd-8|
-|size|n2-highmem-8xlssd-16|
-|size|n2-highmem-8xlssd-32|
-|size|n2-highmem-16xlssd-2|
-|size|n2-highmem-16xlssd-4|
-|size|n2-highmem-16xlssd-8|
-|size|n2-highmem-16xlssd-16|
 |haType|none|
 |haType|async|
 |haType|sync|
@@ -53499,7 +52918,7 @@ True if this service is the primary service in the data warehouse
     ]
   },
   "name": "string",
-  "size": "c6gd.large",
+  "size": "m8gd.large",
   "haType": "none",
   "standbyCount": 0,
   "tags": [
@@ -53518,7 +52937,7 @@ True if this service is the primary service in the data warehouse
 |---|---|---|---|---|
 |ipAccessList|[PostgresIpAccessListPatch](#schemapostgresipaccesslistpatch)|false|none|none|
 |name|[pgNameProperty](#schemapgnameproperty)|false|none|Name of the Postgres service. Alphanumerical string with whitespaces up to 50 characters.|
-|size|[pgSize](#schemapgsize)|false|none|The VM size for a Postgres service.|
+|size|[pgSize](#schemapgsize)|false|none|The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.|
 |haType|[pgHaType](#schemapghatype)|false|none|Type of high availability: “none” for no replication, “async” for asynchronous replication to a single standby, and “sync” for synchronous replication to the number of standbys in `standbyCount` (two by default).|
 |standbyCount|[pgStandbyCount](#schemapgstandbycount)|false|none|Number of hot standby instances. Accepted values and defaults depend on `haType`:<br>- “none”: 0 (default)<br>- “async”: 1 (default)<br>- “sync”: 1, or 2 (default)<br><br>When `haType` is updated without `standbyCount`, the default for the new `haType` applies.|
 |tags|[pgTags](#schemapgtags)|false|none|Tags associated with the Postgres service. Tag keys starting with “chc_” are reserved for internal use.|
@@ -53528,198 +52947,6 @@ True if this service is the primary service in the data warehouse
 
 |Property|Value|
 |---|---|
-|size|c6gd.large|
-|size|c6gd.xlarge|
-|size|c6gd.2xlarge|
-|size|c6gd.4xlarge|
-|size|c6gd.8xlarge|
-|size|c6gd.16xlarge|
-|size|i7i.large|
-|size|i7i.xlarge|
-|size|i7i.2xlarge|
-|size|i7i.4xlarge|
-|size|i7i.8xlarge|
-|size|i7i.12xlarge|
-|size|i7i.16xlarge|
-|size|i7i.24xlarge|
-|size|i7ie.large|
-|size|i7ie.xlarge|
-|size|i7ie.2xlarge|
-|size|i7ie.3xlarge|
-|size|i7ie.6xlarge|
-|size|i7ie.12xlarge|
-|size|i7ie.18xlarge|
-|size|i7ie.24xlarge|
-|size|i8g.large|
-|size|i8g.xlarge|
-|size|i8g.2xlarge|
-|size|i8g.4xlarge|
-|size|i8g.8xlarge|
-|size|i8g.16xlarge|
-|size|i8g.24xlarge|
-|size|i8ge.large|
-|size|i8ge.xlarge|
-|size|i8ge.2xlarge|
-|size|i8ge.3xlarge|
-|size|i8ge.6xlarge|
-|size|i8ge.12xlarge|
-|size|i8ge.18xlarge|
-|size|i8ge.24xlarge|
-|size|m6gd.large|
-|size|m6gd.xlarge|
-|size|m6gd.2xlarge|
-|size|m6gd.4xlarge|
-|size|m6gd.8xlarge|
-|size|m6gd.16xlarge|
-|size|m6id.large|
-|size|m6id.xlarge|
-|size|m6id.2xlarge|
-|size|m6id.4xlarge|
-|size|m6id.8xlarge|
-|size|m6id.16xlarge|
-|size|m8gd.large|
-|size|m8gd.xlarge|
-|size|m8gd.2xlarge|
-|size|m8gd.4xlarge|
-|size|m8gd.8xlarge|
-|size|m8gd.16xlarge|
-|size|r6gd.medium|
-|size|r6gd.large|
-|size|r6gd.xlarge|
-|size|r6gd.2xlarge|
-|size|r6gd.4xlarge|
-|size|r6gd.8xlarge|
-|size|r6gd.12xlarge|
-|size|r6gd.16xlarge|
-|size|r6id.large|
-|size|r6id.xlarge|
-|size|r6id.2xlarge|
-|size|r6id.4xlarge|
-|size|r6id.8xlarge|
-|size|r6id.12xlarge|
-|size|r6id.16xlarge|
-|size|r6id.24xlarge|
-|size|r6id.32xlarge|
-|size|r8gd.medium|
-|size|r8gd.large|
-|size|r8gd.xlarge|
-|size|r8gd.2xlarge|
-|size|r8gd.4xlarge|
-|size|r8gd.8xlarge|
-|size|r8gd.12xlarge|
-|size|r8gd.16xlarge|
-|size|r8gd.24xlarge|
-|size|r8gd.48xlarge|
-|size|c4a-highmem-lssd-4|
-|size|c4a-highmem-lssd-8|
-|size|c4a-highmem-lssd-16|
-|size|c4a-highmem-lssd-32|
-|size|c4a-highmem-lssd-48|
-|size|c4a-highmem-lssd-64|
-|size|c4a-highmem-lssd-72|
-|size|c4a-standard-lssd-4|
-|size|c4a-standard-lssd-8|
-|size|c4a-standard-lssd-16|
-|size|c4a-standard-lssd-32|
-|size|c4a-standard-lssd-48|
-|size|c4a-standard-lssd-64|
-|size|c4a-standard-lssd-72|
-|size|c4-highmem-lssd-4|
-|size|c4-highmem-lssd-8|
-|size|c4-highmem-lssd-16|
-|size|c4-highmem-lssd-24|
-|size|c4-highmem-lssd-32|
-|size|c4-highmem-lssd-48|
-|size|c4-highmem-lssd-96|
-|size|c4-highmem-lssd-144|
-|size|c4-highmem-lssd-192|
-|size|c4-highmem-lssd-288|
-|size|c4-standard-lssd-4|
-|size|c4-standard-lssd-8|
-|size|c4-standard-lssd-16|
-|size|c4-standard-lssd-24|
-|size|c4-standard-lssd-32|
-|size|c4-standard-lssd-48|
-|size|c4-standard-lssd-96|
-|size|c4-standard-lssd-144|
-|size|c4-standard-lssd-192|
-|size|c4-standard-lssd-288|
-|size|c4d-highmem-lssd-8|
-|size|c4d-highmem-lssd-16|
-|size|c4d-highmem-lssd-32|
-|size|c4d-highmem-lssd-48|
-|size|c4d-highmem-lssd-64|
-|size|c4d-highmem-lssd-96|
-|size|c4d-highmem-lssd-192|
-|size|c4d-highmem-lssd-384|
-|size|c4d-standard-lssd-8|
-|size|c4d-standard-lssd-16|
-|size|c4d-standard-lssd-32|
-|size|c4d-standard-lssd-48|
-|size|c4d-standard-lssd-64|
-|size|c4d-standard-lssd-96|
-|size|c4d-standard-lssd-192|
-|size|c4d-standard-lssd-384|
-|size|c3-standard-lssd-4|
-|size|c3-standard-lssd-8|
-|size|c3-standard-lssd-22|
-|size|c3-standard-lssd-44|
-|size|c3-standard-lssd-88|
-|size|c3-standard-lssd-176|
-|size|c3d-highmem-lssd-8|
-|size|c3d-highmem-lssd-16|
-|size|c3d-highmem-lssd-30|
-|size|c3d-highmem-lssd-60|
-|size|c3d-highmem-lssd-90|
-|size|c3d-highmem-lssd-180|
-|size|c3d-highmem-lssd-360|
-|size|c3d-standard-lssd-8|
-|size|c3d-standard-lssd-16|
-|size|c3d-standard-lssd-30|
-|size|c3d-standard-lssd-60|
-|size|c3d-standard-lssd-90|
-|size|c3d-standard-lssd-180|
-|size|c3d-standard-lssd-360|
-|size|z3-highmem-highlssd-8|
-|size|z3-highmem-highlssd-16|
-|size|z3-highmem-highlssd-22|
-|size|z3-highmem-highlssd-32|
-|size|z3-highmem-highlssd-44|
-|size|z3-highmem-highlssd-88|
-|size|z3-highmem-standardlssd-14|
-|size|z3-highmem-standardlssd-22|
-|size|z3-highmem-standardlssd-44|
-|size|z3-highmem-standardlssd-88|
-|size|z3-highmem-standardlssd-176|
-|size|n2-highmem-2xlssd-4|
-|size|n2-highmem-2xlssd-8|
-|size|n2-highmem-2xlssd-16|
-|size|n2-highmem-2xlssd-32|
-|size|n2-highmem-2xlssd-48|
-|size|n2-highmem-2xlssd-64|
-|size|n2-highmem-2xlssd-96|
-|size|n2-standard-2xlssd-4|
-|size|n2-standard-2xlssd-8|
-|size|n2-standard-2xlssd-16|
-|size|n2-standard-2xlssd-32|
-|size|n2-standard-2xlssd-48|
-|size|n2-standard-2xlssd-64|
-|size|n2-standard-2xlssd-96|
-|size|n2-highmem-4xlssd-2|
-|size|n2-highmem-4xlssd-4|
-|size|n2-highmem-4xlssd-8|
-|size|n2-highmem-4xlssd-16|
-|size|n2-highmem-4xlssd-32|
-|size|n2-highmem-4xlssd-48|
-|size|n2-highmem-8xlssd-2|
-|size|n2-highmem-8xlssd-4|
-|size|n2-highmem-8xlssd-8|
-|size|n2-highmem-8xlssd-16|
-|size|n2-highmem-8xlssd-32|
-|size|n2-highmem-16xlssd-2|
-|size|n2-highmem-16xlssd-4|
-|size|n2-highmem-16xlssd-8|
-|size|n2-highmem-16xlssd-16|
 |haType|none|
 |haType|async|
 |haType|sync|
@@ -53844,7 +53071,7 @@ Optional password. If not provided a new password is generated and provided in t
   "provider": "aws",
   "region": "string",
   "postgresVersion": "19",
-  "size": "c6gd.large",
+  "size": "m8gd.large",
   "haType": "none",
   "standbyCount": 0,
   "tags": [
@@ -53869,7 +53096,7 @@ Optional password. If not provided a new password is generated and provided in t
 |provider|[pgProvider](#schemapgprovider)|false|none|The cloud provider for a Postgres service.|
 |region|[pgRegion](#schemapgregion)|false|none|The cloud region for a Postgres service.|
 |postgresVersion|[pgVersion](#schemapgversion)|false|none|none|
-|size|[pgSize](#schemapgsize)|false|none|The VM size for a Postgres service.|
+|size|[pgSize](#schemapgsize)|false|none|The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.|
 |haType|[pgHaType](#schemapghatype)|false|none|Type of high availability: “none” for no replication, “async” for asynchronous replication to a single standby, and “sync” for synchronous replication to the number of standbys in `standbyCount` (two by default).|
 |standbyCount|[pgStandbyCount](#schemapgstandbycount)|false|none|Number of hot standby instances. Accepted values and defaults depend on `haType`:<br>- “none”: 0 (default)<br>- “async”: 1 (default)<br>- “sync”: 1, or 2 (default)<br><br>When `haType` is updated without `standbyCount`, the default for the new `haType` applies.|
 |tags|[pgTags](#schemapgtags)|false|none|Tags associated with the Postgres service. Tag keys starting with “chc_” are reserved for internal use.|
@@ -53888,198 +53115,6 @@ Optional password. If not provided a new password is generated and provided in t
 |postgresVersion|19|
 |postgresVersion|18|
 |postgresVersion|17|
-|size|c6gd.large|
-|size|c6gd.xlarge|
-|size|c6gd.2xlarge|
-|size|c6gd.4xlarge|
-|size|c6gd.8xlarge|
-|size|c6gd.16xlarge|
-|size|i7i.large|
-|size|i7i.xlarge|
-|size|i7i.2xlarge|
-|size|i7i.4xlarge|
-|size|i7i.8xlarge|
-|size|i7i.12xlarge|
-|size|i7i.16xlarge|
-|size|i7i.24xlarge|
-|size|i7ie.large|
-|size|i7ie.xlarge|
-|size|i7ie.2xlarge|
-|size|i7ie.3xlarge|
-|size|i7ie.6xlarge|
-|size|i7ie.12xlarge|
-|size|i7ie.18xlarge|
-|size|i7ie.24xlarge|
-|size|i8g.large|
-|size|i8g.xlarge|
-|size|i8g.2xlarge|
-|size|i8g.4xlarge|
-|size|i8g.8xlarge|
-|size|i8g.16xlarge|
-|size|i8g.24xlarge|
-|size|i8ge.large|
-|size|i8ge.xlarge|
-|size|i8ge.2xlarge|
-|size|i8ge.3xlarge|
-|size|i8ge.6xlarge|
-|size|i8ge.12xlarge|
-|size|i8ge.18xlarge|
-|size|i8ge.24xlarge|
-|size|m6gd.large|
-|size|m6gd.xlarge|
-|size|m6gd.2xlarge|
-|size|m6gd.4xlarge|
-|size|m6gd.8xlarge|
-|size|m6gd.16xlarge|
-|size|m6id.large|
-|size|m6id.xlarge|
-|size|m6id.2xlarge|
-|size|m6id.4xlarge|
-|size|m6id.8xlarge|
-|size|m6id.16xlarge|
-|size|m8gd.large|
-|size|m8gd.xlarge|
-|size|m8gd.2xlarge|
-|size|m8gd.4xlarge|
-|size|m8gd.8xlarge|
-|size|m8gd.16xlarge|
-|size|r6gd.medium|
-|size|r6gd.large|
-|size|r6gd.xlarge|
-|size|r6gd.2xlarge|
-|size|r6gd.4xlarge|
-|size|r6gd.8xlarge|
-|size|r6gd.12xlarge|
-|size|r6gd.16xlarge|
-|size|r6id.large|
-|size|r6id.xlarge|
-|size|r6id.2xlarge|
-|size|r6id.4xlarge|
-|size|r6id.8xlarge|
-|size|r6id.12xlarge|
-|size|r6id.16xlarge|
-|size|r6id.24xlarge|
-|size|r6id.32xlarge|
-|size|r8gd.medium|
-|size|r8gd.large|
-|size|r8gd.xlarge|
-|size|r8gd.2xlarge|
-|size|r8gd.4xlarge|
-|size|r8gd.8xlarge|
-|size|r8gd.12xlarge|
-|size|r8gd.16xlarge|
-|size|r8gd.24xlarge|
-|size|r8gd.48xlarge|
-|size|c4a-highmem-lssd-4|
-|size|c4a-highmem-lssd-8|
-|size|c4a-highmem-lssd-16|
-|size|c4a-highmem-lssd-32|
-|size|c4a-highmem-lssd-48|
-|size|c4a-highmem-lssd-64|
-|size|c4a-highmem-lssd-72|
-|size|c4a-standard-lssd-4|
-|size|c4a-standard-lssd-8|
-|size|c4a-standard-lssd-16|
-|size|c4a-standard-lssd-32|
-|size|c4a-standard-lssd-48|
-|size|c4a-standard-lssd-64|
-|size|c4a-standard-lssd-72|
-|size|c4-highmem-lssd-4|
-|size|c4-highmem-lssd-8|
-|size|c4-highmem-lssd-16|
-|size|c4-highmem-lssd-24|
-|size|c4-highmem-lssd-32|
-|size|c4-highmem-lssd-48|
-|size|c4-highmem-lssd-96|
-|size|c4-highmem-lssd-144|
-|size|c4-highmem-lssd-192|
-|size|c4-highmem-lssd-288|
-|size|c4-standard-lssd-4|
-|size|c4-standard-lssd-8|
-|size|c4-standard-lssd-16|
-|size|c4-standard-lssd-24|
-|size|c4-standard-lssd-32|
-|size|c4-standard-lssd-48|
-|size|c4-standard-lssd-96|
-|size|c4-standard-lssd-144|
-|size|c4-standard-lssd-192|
-|size|c4-standard-lssd-288|
-|size|c4d-highmem-lssd-8|
-|size|c4d-highmem-lssd-16|
-|size|c4d-highmem-lssd-32|
-|size|c4d-highmem-lssd-48|
-|size|c4d-highmem-lssd-64|
-|size|c4d-highmem-lssd-96|
-|size|c4d-highmem-lssd-192|
-|size|c4d-highmem-lssd-384|
-|size|c4d-standard-lssd-8|
-|size|c4d-standard-lssd-16|
-|size|c4d-standard-lssd-32|
-|size|c4d-standard-lssd-48|
-|size|c4d-standard-lssd-64|
-|size|c4d-standard-lssd-96|
-|size|c4d-standard-lssd-192|
-|size|c4d-standard-lssd-384|
-|size|c3-standard-lssd-4|
-|size|c3-standard-lssd-8|
-|size|c3-standard-lssd-22|
-|size|c3-standard-lssd-44|
-|size|c3-standard-lssd-88|
-|size|c3-standard-lssd-176|
-|size|c3d-highmem-lssd-8|
-|size|c3d-highmem-lssd-16|
-|size|c3d-highmem-lssd-30|
-|size|c3d-highmem-lssd-60|
-|size|c3d-highmem-lssd-90|
-|size|c3d-highmem-lssd-180|
-|size|c3d-highmem-lssd-360|
-|size|c3d-standard-lssd-8|
-|size|c3d-standard-lssd-16|
-|size|c3d-standard-lssd-30|
-|size|c3d-standard-lssd-60|
-|size|c3d-standard-lssd-90|
-|size|c3d-standard-lssd-180|
-|size|c3d-standard-lssd-360|
-|size|z3-highmem-highlssd-8|
-|size|z3-highmem-highlssd-16|
-|size|z3-highmem-highlssd-22|
-|size|z3-highmem-highlssd-32|
-|size|z3-highmem-highlssd-44|
-|size|z3-highmem-highlssd-88|
-|size|z3-highmem-standardlssd-14|
-|size|z3-highmem-standardlssd-22|
-|size|z3-highmem-standardlssd-44|
-|size|z3-highmem-standardlssd-88|
-|size|z3-highmem-standardlssd-176|
-|size|n2-highmem-2xlssd-4|
-|size|n2-highmem-2xlssd-8|
-|size|n2-highmem-2xlssd-16|
-|size|n2-highmem-2xlssd-32|
-|size|n2-highmem-2xlssd-48|
-|size|n2-highmem-2xlssd-64|
-|size|n2-highmem-2xlssd-96|
-|size|n2-standard-2xlssd-4|
-|size|n2-standard-2xlssd-8|
-|size|n2-standard-2xlssd-16|
-|size|n2-standard-2xlssd-32|
-|size|n2-standard-2xlssd-48|
-|size|n2-standard-2xlssd-64|
-|size|n2-standard-2xlssd-96|
-|size|n2-highmem-4xlssd-2|
-|size|n2-highmem-4xlssd-4|
-|size|n2-highmem-4xlssd-8|
-|size|n2-highmem-4xlssd-16|
-|size|n2-highmem-4xlssd-32|
-|size|n2-highmem-4xlssd-48|
-|size|n2-highmem-8xlssd-2|
-|size|n2-highmem-8xlssd-4|
-|size|n2-highmem-8xlssd-8|
-|size|n2-highmem-8xlssd-16|
-|size|n2-highmem-8xlssd-32|
-|size|n2-highmem-16xlssd-2|
-|size|n2-highmem-16xlssd-4|
-|size|n2-highmem-16xlssd-8|
-|size|n2-highmem-16xlssd-16|
 |haType|none|
 |haType|async|
 |haType|sync|
@@ -55229,6 +54264,7 @@ Optional password. If not provided a new password is generated and provided in t
   "idleTimeoutMinutes": 0,
   "isReadonly": true,
   "dataWarehouseId": "string",
+  "dataWarehouseName": "string",
   "backupId": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "backupEncryptionConfig": {
     "schema_version": 1,
@@ -55288,6 +54324,7 @@ Optional password. If not provided a new password is generated and provided in t
 |idleTimeoutMinutes|number|false|none|Set minimum idling timeout (in minutes). Must be >= 5 minutes.|
 |isReadonly|boolean|false|none|True if this service is read-only. It can only be read-only if a dataWarehouseId is provided.|
 |dataWarehouseId|string|false|none|Data warehouse containing this service|
+|dataWarehouseName|string|false|none|Name of the new data warehouse, with this service as its primary. Alphanumerical string with whitespaces up to 50 characters. Defaults to "<service name> warehouse". Must be unique in the organization (case-insensitive). Cannot be used with dataWarehouseId.|
 |backupId|string(uuid)|false|none|Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance. If the backup is stored in your organization's own bucket, `backupEncryptionConfig` is required; it must be omitted otherwise.|
 |backupEncryptionConfig|[BackupEncryptionConfig](#schemabackupencryptionconfig)|false|none|The `encryption_config.json` stored alongside this backup in your bucket, passed through unchanged. Supply the file contents verbatim rather than constructing this object — its shape is versioned and depends on your cloud provider. See [Export backups to your own cloud account](https://clickhouse.com/docs/cloud/manage/backups/export-backups-to-own-cloud-account) for what it contains.<br><br>Accepted only for organizations enrolled in the private preview, and only when the backup is of a service that has transparent data encryption enabled. Such a restore always produces a service with transparent data encryption enabled, inherited from the source service.|
 |privateEndpointIds|[string]|false|none|**Deprecated.** DEPRECATED. To associate the service with private endpoints, first create the service, then use the `Update Service Basic Details` endpoint with the `privateEndpointIds` field to modify private endpoints.|
@@ -56222,6 +55259,7 @@ Optional password. If not provided a new password is generated and provided in t
       "filter": "string",
       "enableOrdering": true,
       "ackDeadline": 10,
+      "exactlyOnce": true,
       "serviceAccountKey": {
         "serviceAccountFile": "string"
       }
@@ -56451,7 +55489,6 @@ Optional password. If not provided a new password is generated and provided in t
   ],
   "scaling": {
     "replicas": 1,
-    "concurrency": 0,
     "replicaCpuMillicores": 125,
     "replicaMemoryGb": 0.5
   },
@@ -56565,6 +55602,7 @@ Optional password. If not provided a new password is generated and provided in t
       "filter": "string",
       "enableOrdering": true,
       "ackDeadline": 10,
+      "exactlyOnce": true,
       "serviceAccountKey": {
         "serviceAccountFile": "string"
       }
@@ -56926,7 +55964,6 @@ Optional password. If not provided a new password is generated and provided in t
 ```json
 {
   "replicas": 1,
-  "concurrency": 0,
   "replicaCpuMillicores": 125,
   "replicaMemoryGb": 0.5
 }
@@ -56937,7 +55974,6 @@ Optional password. If not provided a new password is generated and provided in t
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |replicas|integer|false|none|Number of replicas to scale to. Use to scale Kafka pipes.|
-|concurrency|integer|false|none|**Deprecated.** DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Number of concurrency to scale to. Only for S3 pipes.|
 |replicaCpuMillicores|integer|false|none|CPU in millicores for each replica. Use to scale streaming pipes.|
 |replicaMemoryGb|number|false|none|Memory in GB for each replica. Use to scale streaming pipes.|
 

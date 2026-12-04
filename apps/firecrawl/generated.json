@@ -1,13 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-04",
     "generated": true,
     "config": "1d68a113967c5e4683f39a9581d0e9be83b15afa596ce02ec61181905cbf15e8",
     "sources": {
       "https://raw.githubusercontent.com/firecrawl/firecrawl/main/apps/elixir-sdk/openapi.json": {
-        "etag": "W/\"069abca74f63db814afb54c157fbdae1a8acb8ec5610ad2c7b3501064bcf355b\"",
-        "sha256": "bb5c5f0db2474b0a5cdb6724f44fb3f3a2b51c7302b7e5d9e1daba5c5e037481"
+        "etag": "W/\"989024b131956141fb20ac30b5050fa30c28fbabb009be947056e991564fd296\"",
+        "sha256": "4981e3184c98d55ccb7af8d436261c5301d7b3f9e328f79f1cc8a187565d0c55",
+        "canonical": "5a89afafc18c4324f6fc2b1de00d0c592cd0d00ad409b67084d36d6828cce2ed"
       }
     },
     "typecheck": {

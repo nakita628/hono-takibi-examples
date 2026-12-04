@@ -17730,6 +17730,143 @@ To perform this operation, you must be authenticated by means of one of the foll
 OAuth2PasswordBearer, HTTPBearer
 </aside>
 
+## Get Trigger Logs
+
+<a id="opIdget_trigger_logs"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:8080/api/v2/triggers/0/logs \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/triggers/{trigger_id}/logs`
+
+Get the most recent lines a trigger logged, whatever its kind.
+
+For a deferred task's trigger, the trigger part of that task try's log; for a callback's trigger, the
+callback's log; for an asset watcher, its own log files. Lines come from the triggerer running it now,
+from remote logging, and from the API server's own log folder, merged in time order. The trigger must be
+visible to the caller, as in GET /triggers/{trigger_id}, and the logs of the task, callback or Dag that uses
+it readable.
+
+A response has a continuation token while the trigger's triggerer is live. Passed back, it gets only the
+lines that triggerer logged since, from it alone. An answer with no token means they can't be read that
+way any more, as when the trigger moved to another triggerer: ask again without one.
+
+An API server reads a few trigger logs at once; past that it answers 429 at once: ask again shortly, with the
+same token.
+
+<h3 id="get-trigger-logs-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|trigger_id|path|integer|true|none|
+|tail_lines|query|integer|false|Number of most recent log lines to return.|
+|token|query|string \| null|false|The continuation token of an earlier response, to get only the lines logged since.|
+|accept|header|string|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|accept|application/json|
+|accept|application/x-ndjson|
+|accept|*/*|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "content": [
+    {
+      "timestamp": "1970-01-01T00:00:00Z",
+      "event": "string"
+    }
+  ],
+  "continuation_token": "string"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "detail": "string"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "detail": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "detail": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "detail": "string"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string",
+      "input": null,
+      "ctx": {}
+    }
+  ]
+}
+```
+
+> 429 Response
+
+```json
+{
+  "detail": "string"
+}
+```
+
+<h3 id="get-trigger-logs-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[TaskInstancesLogResponse](#schemataskinstanceslogresponse)|
+|400|Bad Request|Bad Request|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
+|401|Unauthorized|Unauthorized|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
+|403|Forbidden|Forbidden|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
+|404|Not Found|Not Found|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+|429|Too Many Requests|Too Many Requests|[HTTPExceptionResponse](#schemahttpexceptionresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+OAuth2PasswordBearer, HTTPBearer
+</aside>
+
 <h1 id="airflow-api-variable">Variable</h1>
 
 ## Get Variable

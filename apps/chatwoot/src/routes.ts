@@ -359,26 +359,37 @@ const BadRequestErrorSchema = z
 
 const CannedResponseSchema = z
   .object({
-    id: z.int().exactOptional().openapi({ description: 'ID of the canned response' }),
-    account_id: z.int().exactOptional().openapi({ description: 'Account Id' }),
+    id: z.int().openapi({ description: 'ID of the canned response' }),
+    account_id: z.int().openapi({ description: 'Account Id' }),
     short_code: z
       .string()
-      .exactOptional()
       .openapi({ description: 'Short Code for quick access of the canned response' }),
-    content: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Message content for canned response' }),
+    content: z.string().openapi({ description: 'Message content for canned response' }),
     created_at: z
       .string()
-      .exactOptional()
       .openapi({ description: 'The date and time when the canned response was created' }),
     updated_at: z
       .string()
-      .exactOptional()
       .openapi({ description: 'The date and time when the canned response was updated' }),
+    files: z
+      .array(
+        z
+          .object({
+            signed_id: z.string().openapi({ description: 'Signed id of the file' }),
+            filename: z.string().openapi({ description: 'Name of the file' }),
+            content_type: z.string().openapi({ description: 'MIME type of the file' }),
+            byte_size: z.int().openapi({ description: 'Size of the file in bytes' }),
+            file_url: z.string().openapi({ description: 'URL to access the file' }),
+          })
+          .openapi({
+            required: ['signed_id', 'filename', 'content_type', 'byte_size', 'file_url'],
+          }),
+      )
+      .openapi({ description: 'Files attached to the canned response' }),
   })
-  .openapi({ required: [] })
+  .openapi({
+    required: ['id', 'account_id', 'short_code', 'content', 'created_at', 'updated_at', 'files'],
+  })
   .openapi('CannedResponse')
 
 const CustomAttributeSchema = z
@@ -2158,6 +2169,14 @@ const CannedResponseCreateUpdatePayloadSchema = z
       .openapi({
         description: 'Short Code for quick access of the canned response',
         example: 'welcome',
+      }),
+    files: z
+      .array(z.string())
+      .max(15)
+      .exactOptional()
+      .openapi({
+        description:
+          'Signed ids of the uploaded files to attach, up to 15. The list replaces the files already attached; send an empty list to remove them all, or leave it out to keep them.',
       }),
   })
   .openapi({ required: [] })
@@ -7667,6 +7686,30 @@ export const postApiV1AccountsAccountIdCannedResponsesRoute = createRoute({
       description: 'Access denied',
       content: { 'application/json': { schema: BadRequestErrorSchema } },
     },
+    422: {
+      description: 'The request was not saved',
+      content: {
+        'application/json': {
+          schema: z.xor([
+            z
+              .object({ error: z.string().openapi({ example: 'Invalid attachment' }) })
+              .openapi({
+                description: 'A file id that matches no upload, or a missing canned response field',
+                required: ['error'],
+              }),
+            z
+              .object({
+                message: z.string().openapi({ example: 'Files cannot be more than 15' }),
+                attributes: z.array(z.string()).openapi({ example: ['files'] }),
+              })
+              .openapi({
+                description: 'A validation error, such as more than 15 files',
+                required: ['message', 'attributes'],
+              }),
+          ]),
+        },
+      },
+    },
   },
   security: [{ userBearerAuth: [] }, { userApiKey: [] }],
 })
@@ -7763,6 +7806,30 @@ export const patchApiV1AccountsAccountIdCannedResponsesIdRoute = createRoute({
     404: {
       description: 'Agent not found',
       content: { 'application/json': { schema: BadRequestErrorSchema } },
+    },
+    422: {
+      description: 'The request was not saved',
+      content: {
+        'application/json': {
+          schema: z.xor([
+            z
+              .object({ error: z.string().openapi({ example: 'Invalid attachment' }) })
+              .openapi({
+                description: 'A file id that matches no upload, or a missing canned response field',
+                required: ['error'],
+              }),
+            z
+              .object({
+                message: z.string().openapi({ example: 'Files cannot be more than 15' }),
+                attributes: z.array(z.string()).openapi({ example: ['files'] }),
+              })
+              .openapi({
+                description: 'A validation error, such as more than 15 files',
+                required: ['message', 'attributes'],
+              }),
+          ]),
+        },
+      },
     },
   },
   security: [{ userBearerAuth: [] }, { userApiKey: [] }],

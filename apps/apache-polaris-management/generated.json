@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-01",
+    "date": "2026-12-04",
     "generated": true,
     "config": "211e5de7af6217c7ffd837fe8760d00f094652cfa0bb970c8aa8bdb9cfaec529",
     "sources": {
       "https://raw.githubusercontent.com/apache/polaris/main/spec/polaris-management-service.yml": {
-        "etag": "W/\"ab74fe033cbd76b4385fd4b2ee5ad356d8a301dde01f6d0b9e651370cfbe5928\"",
-        "sha256": "fcd67764e690e7a7ee6c9acfeff2d4158e6130f097e4ae000ea4e102a306b54d"
+        "etag": "W/\"5f50d37bcc8925d37d80c8e1afa7d4e4b989a78ddf1fd761bea59941b395fdbb\"",
+        "sha256": "eb95e4b7b8f80991895ab156ce73c0cc763137f7be4bf30e58b636dd43af8479"
       }
     },
     "typecheck": {

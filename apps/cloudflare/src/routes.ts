@@ -12483,6 +12483,13 @@ const RulesetsSetConfigRuleSchema = RulesetsRuleSchema.and(
               title: 'Disable Apps',
               'x-stainless-deprecation-message': 'Cloudflare Apps are deprected.',
             }),
+          disable_google_tag_gateway: z
+            .literal(true)
+            .exactOptional()
+            .openapi({
+              description: 'Whether to disable Google tag gateway for advertisers.',
+              title: 'Disable Google tag gateway',
+            }),
           disable_pay_per_crawl: z
             .literal(true)
             .exactOptional()
@@ -13189,7 +13196,7 @@ const TunnelConfigSrc_2Schema = z
   })
   .openapi('TunnelConfigSrc_2')
 
-const TunnelTunnelId_3Schema = z
+const TunnelTunnelId_2Schema = z
   .uuid()
   .max(36)
   .openapi({
@@ -13197,7 +13204,7 @@ const TunnelTunnelId_3Schema = z
     example: 'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',
     readOnly: true,
   })
-  .openapi('TunnelTunnelId_3')
+  .openapi('TunnelTunnelId_2')
 
 const TunnelConfigVersion_2Schema = z
   .int()
@@ -13210,7 +13217,7 @@ const TunnelConfigurationSchema = z
     config: TunnelConfigSchema.exactOptional(),
     created_at: TunnelTimestampSchema.exactOptional(),
     source: TunnelConfigSrc_2Schema.exactOptional(),
-    tunnel_id: TunnelTunnelId_3Schema.exactOptional(),
+    tunnel_id: TunnelTunnelId_2Schema.exactOptional(),
     version: TunnelConfigVersion_2Schema.exactOptional(),
   })
   .openapi({ description: 'Cloudflare Tunnel configuration', required: [] })
@@ -20774,7 +20781,7 @@ const AbuseReportsGeneralReportSchema = AbuseReportsBaseReportFieldsSchema.and(
 ).openapi('AbuseReportsGeneralReport')
 
 const AbuseReportsMitigatedEntityTypeSchema = z
-  .enum(['url_pattern', 'account', 'zone', 'domain', 'custom_expression'])
+  .enum(['url_pattern', 'account', 'zone', 'domain', 'workers_script', 'custom_expression'])
   .openapi({ description: 'The type of entity targeted by a mitigation.' })
   .openapi('AbuseReportsMitigatedEntityType')
 
@@ -30261,7 +30268,11 @@ const AnalyticsSqlSqlQueryStatisticsSchema = z
         description: 'Number of source rows read while executing the query.',
       }),
   })
-  .openapi({ required: ['elapsed_ms', 'rows_read', 'bytes_read'] })
+  .openapi({
+    description:
+      'Execution statistics. All counters are zero for queries authorized through Worker script grants.',
+    required: ['elapsed_ms', 'rows_read', 'bytes_read'],
+  })
   .openapi('AnalyticsSqlSqlQueryStatistics')
 
 const AnalyticsSqlClickHouseJsonQueryResponseSchema = z
@@ -35570,17 +35581,6 @@ const BotManagementJsdApiResultsEnabledSchema = z
   })
   .openapi('BotManagementJsdApiResultsEnabled')
 
-const BotManagementSiteInsightsSharingEnabledSchema = z
-  .boolean()
-  .openapi({
-    description:
-      'Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.',
-    example: true,
-    'x-auditable': true,
-    'x-stainless-terraform-configurability': 'computed_optional',
-  })
-  .openapi('BotManagementSiteInsightsSharingEnabled')
-
 const BotManagementUsingLatestModelSchema = z
   .boolean()
   .openapi({
@@ -35608,7 +35608,6 @@ const BotManagementBaseConfigSchema = z
     enable_js: BotManagementEnableJsSchema.exactOptional(),
     is_robots_txt_managed: BotManagementIsRobotsTxtManagedSchema.exactOptional(),
     jsd_api_results_enabled: BotManagementJsdApiResultsEnabledSchema.exactOptional(),
-    site_insights_sharing_enabled: BotManagementSiteInsightsSharingEnabledSchema.exactOptional(),
     using_latest_model: BotManagementUsingLatestModelSchema.exactOptional(),
   })
   .openapi({ required: [] })
@@ -40822,7 +40821,7 @@ const CcDeletedSnapshotSchema = z
       .min(0)
       .openapi({
         description:
-          'The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.',
+          'The bytes of snapshot data this deletion removed from the registry. Data still used by another snapshot or image is kept and not counted.',
       }),
     id: CcSnapshotIDSchema,
   })
@@ -40946,6 +40945,23 @@ const CcPrepareContainerImageRequestBodySchema = z
     required: ['image'],
   })
   .openapi('CcPrepareContainerImageRequestBody')
+
+const CcSnapshotDeletionInProgressSchema = z
+  .object({
+    bytes_reclaimed: z
+      .int()
+      .min(0)
+      .openapi({
+        description:
+          'The bytes of snapshot data this deletion has removed from the registry so far.',
+      }),
+    id: CcSnapshotIDSchema,
+  })
+  .openapi({
+    description: 'The deletion is still running and continues on its own.',
+    required: ['id', 'bytes_reclaimed'],
+  })
+  .openapi('CcSnapshotDeletionInProgress')
 
 const CcSnapshotRegistryJurisdictionSchema = z
   .enum(['eu', 'fedramp', 'us'])
@@ -64853,12 +64869,21 @@ const GoogleTagGatewayGoogleTagGatewayConfigSchema = z
         example: '/metrics',
         'x-auditable': true,
       }),
+    forwardClientIpHeaders: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.',
+        example: true,
+        'x-auditable': true,
+      }),
     hideOriginalIp: z
       .boolean()
       .exactOptional()
       .openapi({
         description:
-          'Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.',
+          'Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.',
         example: true,
         deprecated: true,
         'x-auditable': true,
@@ -76229,6 +76254,7 @@ const MagicBgpConfigSchema = z
       .openapi({
         description:
           'MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `\'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.',
+        'x-auditable': false,
       }),
   })
   .openapi({ required: ['customer_asn'] })
@@ -76295,7 +76321,13 @@ const MagicBgpFilterProfileSchema = z
 
 const MagicBgpRedistributeSourcesSchema = z
   .object({
-    'static:wan': z.boolean().openapi({ description: 'Redistribute static WAN routes into BGP' }),
+    'static:wan': z
+      .boolean()
+      .default(true)
+      .openapi({
+        description:
+          "Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.",
+      }),
   })
   .openapi({
     description:
@@ -76309,12 +76341,19 @@ const MagicBgpSettingsSchema = z
     cloudflare_asn: z
       .uint32()
       .min(1)
+      .default(13335)
       .openapi({
         description:
-          'Route advertisements from Cloudflare to ramps in this account will use this ASN.',
+          "The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.",
         example: 13335,
       }),
-    modified_on: z.iso.datetime({ offset: true }).exactOptional(),
+    modified_on: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          "When the BGP settings were last modified. Absent if the account's BGP settings have never been updated.",
+      }),
     redistribute: MagicBgpRedistributeSourcesSchema,
   })
   .openapi({ required: ['cloudflare_asn', 'redistribute'] })
@@ -76590,6 +76629,7 @@ const MagicInterconnectBgpConfigSchema = z
       .openapi({
         description:
           'MD5 key to use for session authentication.\n\nNote that *this is not a security measure*. MD5 is not a valid security mechanism, and the\nkey is not treated as a secret value. This is *only* supported for preventing\nmisconfiguration, not for defending against malicious attacks.\n\nThe MD5 key, if set, must be of non-zero length and consist only of the following types of\ncharacter:\n\n* ASCII alphanumerics: `[a-zA-Z0-9]`\n* Special characters in the set `\'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`\n\nIn other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),\nquotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed\n(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of\nthese disallowed characters will be rejected.',
+        'x-auditable': false,
       }),
   })
   .openapi({ required: [] })
@@ -77355,6 +77395,7 @@ const MagicPskSchema = z
   .openapi({
     description: 'A randomly generated or provided string for use in the IPsec tunnel.',
     example: 'O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -78180,11 +78221,16 @@ const MagicUpdateBgpSettingsRedistributeSourcesSchema = z
     'static:wan': z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Redistribute static WAN routes into BGP' }),
+      .openapi({
+        description:
+          "Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.",
+        'x-stainless-terraform-configurability': 'computed_optional',
+      }),
   })
   .openapi({
     description:
-      'Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.',
+      'Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.',
+    'x-stainless-terraform-configurability': 'computed_optional',
     required: [],
   })
   .openapi('MagicUpdateBgpSettingsRedistributeSources')
@@ -78197,12 +78243,16 @@ const MagicUpdateBgpSettingsRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Route advertisements from Cloudflare to ramps in this account will use this ASN.',
+          "The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.",
         example: 13335,
+        'x-stainless-terraform-configurability': 'computed_optional',
       }),
     redistribute: MagicUpdateBgpSettingsRedistributeSourcesSchema.exactOptional(),
   })
-  .openapi({ required: [] })
+  .openapi({
+    description: 'Fields that are omitted or null keep their current values.',
+    required: [],
+  })
   .openapi('MagicUpdateBgpSettingsRequest')
 
 const MagicWanStaticAddressingSchema = z
@@ -81882,8 +81932,9 @@ const OneSelectedGitLabResourceSchema = z
       .regex(/^[1-9][0-9]*$/)
       .openapi({ description: 'GitLab resource ID as a string-encoded positive integer.' }),
     path: z.string().openapi({ description: 'Full GitLab resource path.' }),
+    uri: z.url().openapi({ description: 'URI of the GitLab resource page.' }),
   })
-  .openapi({ required: ['display_name', 'id', 'path'] })
+  .openapi({ required: ['display_name', 'id', 'path', 'uri'] })
   .openapi('OneSelectedGitLabResource')
 
 const OneSelectedGitLabIntegrationConfigurationSchema = z
@@ -82776,6 +82827,7 @@ const OrganizationsOrganizationFlagsSchema = z
     account_deletion: z.string(),
     account_migration: z.string(),
     account_mobility: z.string(),
+    enterprise_account_creation: z.string(),
     enterprise_capability: z.string(),
     member_management: z.string(),
     sub_org_creation: z.string(),
@@ -82789,6 +82841,7 @@ const OrganizationsOrganizationFlagsSchema = z
       'account_migration',
       'account_mobility',
       'enterprise_capability',
+      'enterprise_account_creation',
       'member_management',
       'sub_org_creation',
     ],
@@ -101033,7 +101086,7 @@ const RiskScoringMaxRiskLevelSchema = z
   .enum(['unset', 'info', 'low', 'medium', 'high'])
   .openapi({
     description:
-      'Highest risk level. The value is unset when no event maps to a configured behavior.',
+      'Highest recorded risk level. The value is unset when no event has a recognized level.',
   })
   .openapi('RiskScoringMaxRiskLevel')
 
@@ -101150,7 +101203,8 @@ const RiskScoringRiskEventClustersSchema = z
     risk_level: RiskScoringRiskLevelSchema.exactOptional(),
   })
   .openapi({
-    description: 'Risk level, last reset time, and daily risk event clusters of one user.',
+    description:
+      'Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level.',
     required: ['name', 'email', 'last_reset_time', 'range_event_count', 'clusters'],
   })
   .openapi('RiskScoringRiskEventClusters')
@@ -101183,7 +101237,8 @@ const RiskScoringRiskEventsSchema = z
     risk_level: RiskScoringRiskLevelSchema.exactOptional(),
   })
   .openapi({
-    description: 'Risk level, last reset time, and risk events of one user.',
+    description:
+      'Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.',
     required: ['name', 'email', 'last_reset_time', 'events'],
   })
   .openapi('RiskScoringRiskEvents')
@@ -102548,6 +102603,7 @@ const SecretsStoreAccountIdentifierSchema = z
     description: 'Account Identifier.',
     example: '985e105f4ecef8ad9ca31a8372d0c353',
     readOnly: true,
+    'x-auditable': true,
   })
   .openapi('SecretsStoreAccountIdentifier')
 
@@ -102662,11 +102718,15 @@ const SecretsStoreCommentSchema = z
 
 const SecretsStoreSecretNameSchema = z
   .string()
-  .openapi({ description: 'The name of the secret.', example: 'MY_API_KEY' })
+  .openapi({ description: 'The name of the secret.', example: 'MY_API_KEY', 'x-auditable': true })
   .openapi('SecretsStoreSecretName')
 
 const SecretsStoreScopesSchema = z
-  .array(z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents']))
+  .array(
+    z
+      .enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents'])
+      .openapi({ 'x-auditable': true }),
+  )
   .openapi({
     description:
       "The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret.",
@@ -102700,7 +102760,11 @@ const SecretsStoreCreateSecretObjectSchema = z
 
 const SecretsStoreStoreNameSchema = z
   .string()
-  .openapi({ description: 'The name of the store.', example: 'service_x_keys' })
+  .openapi({
+    description: 'The name of the store.',
+    example: 'service_x_keys',
+    'x-auditable': true,
+  })
   .openapi('SecretsStoreStoreName')
 
 const SecretsStoreCreateStoreObjectSchema = z
@@ -102763,7 +102827,11 @@ const SecretsStoreDuplicateSecretObjectSchema = z
   .openapi('SecretsStoreDuplicateSecretObject')
 
 const SecretsStoreInheritableScopesSchema = z
-  .array(z.enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents']))
+  .array(
+    z
+      .enum(['workers', 'ai_gateway', 'dex', 'access', 'containers', 'websearch', 'agents'])
+      .openapi({ 'x-auditable': true }),
+  )
   .nullable()
   .openapi({
     description:
@@ -116309,7 +116377,7 @@ const TunnelHostnameRecordIdSchema = z
   })
   .openapi('TunnelHostnameRecordId')
 
-const TunnelTunnelId_2Schema = z
+const TunnelTunnelId_3Schema = z
   .uuid()
   .max(36)
   .openapi({
@@ -116317,7 +116385,7 @@ const TunnelTunnelId_2Schema = z
     example: 'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',
     'x-auditable': true,
   })
-  .openapi('TunnelTunnelId_2')
+  .openapi('TunnelTunnelId_3')
 
 const TunnelHostnameRecordSchema = z
   .object({
@@ -116325,7 +116393,7 @@ const TunnelHostnameRecordSchema = z
     created_at: TunnelCreatedAtSchema,
     hostname: TunnelHostnameRecordValueSchema,
     id: TunnelHostnameRecordIdSchema,
-    tunnel_id: TunnelTunnelId_2Schema,
+    tunnel_id: TunnelTunnelId_3Schema,
   })
   .openapi({ required: ['id', 'tunnel_id', 'hostname', 'canonical', 'created_at'] })
   .openapi('TunnelHostnameRecord')
@@ -116377,7 +116445,7 @@ const TunnelHostnameRouteSchema = z
     hostname: TunnelHostnameSchema.exactOptional(),
     id: TunnelHostnameRouteIdSchema.exactOptional(),
     tun_type: TunnelTunnelTypeSchema.and(z.enum(['cfd_tunnel', 'warp_connector'])).exactOptional(),
-    tunnel_id: TunnelTunnelId_2Schema.exactOptional(),
+    tunnel_id: TunnelTunnelId_3Schema.exactOptional(),
     tunnel_name: TunnelTunnelName_2Schema.exactOptional(),
   })
   .openapi({ required: [] })
@@ -116538,7 +116606,7 @@ const TunnelMeshConfigurationResponseSchema = z
       }),
     created_at: TunnelCreatedAtSchema,
     ha_mode: TunnelMeshHaModeSchema,
-    tunnel_id: TunnelTunnelId_3Schema,
+    tunnel_id: TunnelTunnelId_2Schema,
     updated_at: TunnelUpdatedAtSchema.exactOptional(),
   })
   .openapi({ required: ['tunnel_id', 'configuration_version', 'ha_mode', 'created_at'] })
@@ -141074,6 +141142,7 @@ const SecretsStoreDirectionParamsSchema = z
       in: 'query',
       name: 'direction',
       schema: { type: 'string', default: 'desc', enum: ['asc', 'desc'] },
+      'x-auditable': true,
       required: false,
     },
   })
@@ -141089,6 +141158,7 @@ const SecretsStoreForceParamsSchema = z
       in: 'query',
       name: 'force',
       schema: { type: 'boolean', default: false },
+      'x-auditable': true,
       'x-fern-parameter-name': 'cascade',
       'x-forge-parameter-name': 'cascade',
       required: false,
@@ -141109,6 +141179,7 @@ const SecretsStoreOrderParamsSchema = z
         default: 'created',
         enum: ['name', 'comment', 'created', 'modified', 'status'],
       },
+      'x-auditable': true,
       required: false,
     },
   })
@@ -141130,6 +141201,7 @@ const SecretsStorePageParamsSchema = z
       in: 'query',
       name: 'page',
       schema: { type: 'integer', example: 2, minimum: 0, multipleOf: 1 },
+      'x-auditable': true,
       required: false,
     },
     example: 2,
@@ -141152,6 +141224,7 @@ const SecretsStorePerPageParamsSchema = z
       in: 'query',
       name: 'per_page',
       schema: { type: 'integer', example: 20, maximum: 100, minimum: 0, multipleOf: 1 },
+      'x-auditable': true,
       required: false,
     },
     example: 20,
@@ -141184,6 +141257,7 @@ const SecretsStoreScopesQueryParamsSchema = z
         },
       },
       style: 'form',
+      'x-auditable': true,
       required: false,
     },
   })
@@ -141239,6 +141313,20 @@ const SecretsStoreStoreOrderParamsSchema = z
       in: 'query',
       name: 'order',
       schema: { type: 'string', default: 'created', enum: ['name', 'created', 'modified'] },
+      'x-auditable': true,
+      required: false,
+    },
+  })
+
+const SecretsStoreStoreSearchParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      description: 'Search stores using a filter string, filtering across name.',
+      in: 'query',
+      name: 'search',
+      schema: { type: 'string' },
       required: false,
     },
   })
@@ -174218,6 +174306,1725 @@ export const deleteAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRout
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
+export const getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies',
+  tags: ['AI Gateway Policies'],
+  summary: 'List policies',
+  description: 'Lists the policies on a gateway, oldest first.',
+  operationId: 'aig-config-list-policies',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'The account ID.',
+            required: true,
+            schema: {
+              description: 'The account ID.',
+              type: 'string',
+              example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+            },
+          },
+          description: 'The account ID.',
+          example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+        }),
+      gateway_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'gateway_id',
+            in: 'path',
+            description: 'The gateway ID.',
+            required: true,
+            schema: { description: 'The gateway ID.', type: 'string', example: 'my-gateway' },
+          },
+          description: 'The gateway ID.',
+          example: 'my-gateway',
+        }),
+    }),
+    query: z.object({
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1),
+        )
+        .default(1)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page',
+            in: 'query',
+            description: 'The page to return, from 1.',
+            schema: {
+              description: 'The page to return, from 1.',
+              type: 'integer',
+              default: 1,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'The page to return, from 1.',
+        }),
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(100)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'per_page',
+            in: 'query',
+            description: 'How many policies to return per page.',
+            schema: {
+              description: 'How many policies to return per page.',
+              type: 'integer',
+              default: 100,
+              maximum: 100,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'How many policies to return per page.',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'List of policies',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              result: z
+                .array(
+                  z
+                    .object({
+                      action: z
+                        .xor([
+                          z
+                            .strictObject({
+                              type: z
+                                .literal('no-limit')
+                                .openapi({ description: 'Allow matching requests with no limit.' }),
+                            })
+                            .openapi({ required: ['type'] }),
+                          z
+                            .strictObject({
+                              except: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'When true, block requests that do not match `resource` instead.',
+                                }),
+                              type: z
+                                .literal('block')
+                                .openapi({ description: 'Block matching requests.' }),
+                            })
+                            .openapi({ required: ['type'] }),
+                          z
+                            .strictObject({
+                              alerts: z
+                                .array(
+                                  z
+                                    .strictObject({
+                                      percentage: z
+                                        .int()
+                                        .min(1)
+                                        .max(100)
+                                        .openapi({
+                                          description:
+                                            'The share of the limit, in whole percent, at which to alert.',
+                                        }),
+                                    })
+                                    .openapi({ required: ['percentage'] }),
+                                )
+                                .max(5)
+                                .exactOptional()
+                                .openapi({
+                                  description: 'Up to 5 alerts. Only for `named-interval`.',
+                                }),
+                              amount: z
+                                .number()
+                                .positive()
+                                .openapi({ description: 'The spend limit in USD.' }),
+                              period: z
+                                .enum(['monthly', 'weekly', 'daily', 'hourly'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'A UTC calendar period. Required for `named-interval`, and only for it.',
+                                }),
+                              technique: z
+                                .enum(['fixed', 'sliding', 'named-interval'])
+                                .openapi({
+                                  description:
+                                    'How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.',
+                                }),
+                              type: z
+                                .literal('limit')
+                                .openapi({
+                                  description:
+                                    'Limit spend over a time window or a calendar period.',
+                                }),
+                              window: z
+                                .int()
+                                .positive()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'The window length in seconds. Required for `fixed` and `sliding`, and only for them.',
+                                }),
+                            })
+                            .openapi({ required: ['type', 'amount', 'technique'] }),
+                        ])
+                        .openapi({ description: 'What the policy does to matching requests.' }),
+                      actor: z
+                        .string()
+                        .openapi({
+                          description:
+                            'Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.',
+                        }),
+                      condition: z
+                        .string()
+                        .openapi({
+                          description:
+                            'A CEL expression over `cf` and `metadata`; the policy applies when it is true.',
+                        }),
+                      created_at: z.iso
+                        .datetime({ offset: true })
+                        .openapi({ description: 'When the policy was created.', readOnly: true }),
+                      enabled: z
+                        .boolean()
+                        .openapi({ description: 'Whether the policy applies to requests.' }),
+                      id: z.uuid().openapi({ description: 'The policy ID.' }),
+                      modified_at: z.iso
+                        .datetime({ offset: true })
+                        .openapi({
+                          description: 'When the policy was last changed.',
+                          readOnly: true,
+                        }),
+                      name: z.string().openapi({ description: 'A label for the policy.' }),
+                      resource: z
+                        .strictObject({
+                          models: z
+                            .array(
+                              z
+                                .string()
+                                .openapi({
+                                  description:
+                                    'A model. `*` and `?` match within one path segment.',
+                                }),
+                            )
+                            .min(1)
+                            .exactOptional()
+                            .openapi({
+                              description: 'The models to match. Omit to match every model.',
+                            }),
+                          providers: z
+                            .array(
+                              z
+                                .string()
+                                .openapi({
+                                  description:
+                                    'A provider name, such as `openai`. Wildcards are not allowed.',
+                                }),
+                            )
+                            .min(1)
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'The providers to match. Omit to match every provider. With `models`, list exactly one.',
+                            }),
+                        })
+                        .openapi({
+                          description:
+                            'The requests the policy applies to. Omit both fields to match every request.',
+                          required: [],
+                        }),
+                    })
+                    .openapi({
+                      required: [
+                        'id',
+                        'name',
+                        'actor',
+                        'resource',
+                        'condition',
+                        'action',
+                        'enabled',
+                        'created_at',
+                        'modified_at',
+                      ],
+                    }),
+                )
+                .openapi({ description: 'The policies.' }),
+              result_info: z
+                .object({
+                  count: z.int().openapi({ description: 'How many policies this page has.' }),
+                  page: z.int().openapi({ description: 'The current page.' }),
+                  per_page: z.int().openapi({ description: 'The most policies a page can hold.' }),
+                  total_count: z
+                    .int()
+                    .openapi({ description: 'How many policies the gateway has.' }),
+                  total_pages: z.int().openapi({ description: 'How many pages there are.' }),
+                })
+                .openapi({
+                  description: 'Pagination details.',
+                  required: ['page', 'per_page', 'count', 'total_count', 'total_pages'],
+                }),
+              success: z.literal(true).openapi({ description: 'Whether the request succeeded.' }),
+            })
+            .openapi({ required: ['success', 'result', 'result_info'] }),
+        },
+      },
+    },
+    400: {
+      description: 'Input Validation Error',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7001 }),
+                    message: z.string().openapi({ example: 'Input Validation Error' }),
+                    path: z.array(z.string().openapi({ example: 'body' })),
+                  })
+                  .openapi({ required: ['code', 'message', 'path'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7002 }),
+                    message: z.string().openapi({ example: 'Not Found' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute = createRoute({
+  method: 'post',
+  path: '/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies',
+  tags: ['AI Gateway Policies'],
+  summary: 'Create a policy',
+  description:
+    "Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.",
+  operationId: 'aig-config-create-policy',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'The account ID.',
+            required: true,
+            schema: {
+              description: 'The account ID.',
+              type: 'string',
+              example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+            },
+          },
+          description: 'The account ID.',
+          example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+        }),
+      gateway_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'gateway_id',
+            in: 'path',
+            description: 'The gateway ID.',
+            required: true,
+            schema: { description: 'The gateway ID.', type: 'string', example: 'my-gateway' },
+          },
+          description: 'The gateway ID.',
+          example: 'my-gateway',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              action: z
+                .xor([
+                  z
+                    .strictObject({
+                      type: z
+                        .literal('no-limit')
+                        .openapi({ description: 'Allow matching requests with no limit.' }),
+                    })
+                    .openapi({ required: ['type'] }),
+                  z
+                    .strictObject({
+                      except: z
+                        .boolean()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'When true, block requests that do not match `resource` instead.',
+                        }),
+                      type: z.literal('block').openapi({ description: 'Block matching requests.' }),
+                    })
+                    .openapi({ required: ['type'] }),
+                  z
+                    .strictObject({
+                      alerts: z
+                        .array(
+                          z
+                            .strictObject({
+                              percentage: z
+                                .int()
+                                .min(1)
+                                .max(100)
+                                .openapi({
+                                  description:
+                                    'The share of the limit, in whole percent, at which to alert.',
+                                }),
+                            })
+                            .openapi({ required: ['percentage'] }),
+                        )
+                        .max(5)
+                        .exactOptional()
+                        .openapi({ description: 'Up to 5 alerts. Only for `named-interval`.' }),
+                      amount: z
+                        .number()
+                        .positive()
+                        .openapi({ description: 'The spend limit in USD.' }),
+                      period: z
+                        .enum(['monthly', 'weekly', 'daily', 'hourly'])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'A UTC calendar period. Required for `named-interval`, and only for it.',
+                        }),
+                      technique: z
+                        .enum(['fixed', 'sliding', 'named-interval'])
+                        .openapi({
+                          description:
+                            'How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.',
+                        }),
+                      type: z
+                        .literal('limit')
+                        .openapi({
+                          description: 'Limit spend over a time window or a calendar period.',
+                        }),
+                      window: z
+                        .int()
+                        .positive()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'The window length in seconds. Required for `fixed` and `sliding`, and only for them.',
+                        }),
+                    })
+                    .openapi({ required: ['type', 'amount', 'technique'] }),
+                ])
+                .openapi({ description: 'What the policy does to matching requests.' }),
+              actor: z
+                .string()
+                .openapi({
+                  description:
+                    'Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.',
+                }),
+              condition: z
+                .string()
+                .openapi({
+                  description:
+                    'A CEL expression over `cf` and `metadata`; the policy applies when it is true.',
+                }),
+              enabled: z
+                .boolean()
+                .default(true)
+                .exactOptional()
+                .openapi({
+                  description: 'Whether the policy applies to requests. Defaults to true.',
+                }),
+              name: z.string().openapi({ description: 'A label for the policy.' }),
+              resource: z
+                .strictObject({
+                  models: z
+                    .array(
+                      z
+                        .string()
+                        .openapi({
+                          description: 'A model. `*` and `?` match within one path segment.',
+                        }),
+                    )
+                    .min(1)
+                    .exactOptional()
+                    .openapi({ description: 'The models to match. Omit to match every model.' }),
+                  providers: z
+                    .array(
+                      z
+                        .string()
+                        .openapi({
+                          description:
+                            'A provider name, such as `openai`. Wildcards are not allowed.',
+                        }),
+                    )
+                    .min(1)
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'The providers to match. Omit to match every provider. With `models`, list exactly one.',
+                    }),
+                })
+                .openapi({
+                  description:
+                    'The requests the policy applies to. Omit both fields to match every request.',
+                  required: [],
+                }),
+            })
+            .openapi({ required: ['name', 'actor', 'resource', 'condition', 'action'] }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: 'Returns the created policy',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              result: z
+                .object({
+                  action: z
+                    .xor([
+                      z
+                        .strictObject({
+                          type: z
+                            .literal('no-limit')
+                            .openapi({ description: 'Allow matching requests with no limit.' }),
+                        })
+                        .openapi({ required: ['type'] }),
+                      z
+                        .strictObject({
+                          except: z
+                            .boolean()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'When true, block requests that do not match `resource` instead.',
+                            }),
+                          type: z
+                            .literal('block')
+                            .openapi({ description: 'Block matching requests.' }),
+                        })
+                        .openapi({ required: ['type'] }),
+                      z
+                        .strictObject({
+                          alerts: z
+                            .array(
+                              z
+                                .strictObject({
+                                  percentage: z
+                                    .int()
+                                    .min(1)
+                                    .max(100)
+                                    .openapi({
+                                      description:
+                                        'The share of the limit, in whole percent, at which to alert.',
+                                    }),
+                                })
+                                .openapi({ required: ['percentage'] }),
+                            )
+                            .max(5)
+                            .exactOptional()
+                            .openapi({ description: 'Up to 5 alerts. Only for `named-interval`.' }),
+                          amount: z
+                            .number()
+                            .positive()
+                            .openapi({ description: 'The spend limit in USD.' }),
+                          period: z
+                            .enum(['monthly', 'weekly', 'daily', 'hourly'])
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'A UTC calendar period. Required for `named-interval`, and only for it.',
+                            }),
+                          technique: z
+                            .enum(['fixed', 'sliding', 'named-interval'])
+                            .openapi({
+                              description:
+                                'How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.',
+                            }),
+                          type: z
+                            .literal('limit')
+                            .openapi({
+                              description: 'Limit spend over a time window or a calendar period.',
+                            }),
+                          window: z
+                            .int()
+                            .positive()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'The window length in seconds. Required for `fixed` and `sliding`, and only for them.',
+                            }),
+                        })
+                        .openapi({ required: ['type', 'amount', 'technique'] }),
+                    ])
+                    .openapi({ description: 'What the policy does to matching requests.' }),
+                  actor: z
+                    .string()
+                    .openapi({
+                      description:
+                        'Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.',
+                    }),
+                  condition: z
+                    .string()
+                    .openapi({
+                      description:
+                        'A CEL expression over `cf` and `metadata`; the policy applies when it is true.',
+                    }),
+                  created_at: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'When the policy was created.', readOnly: true }),
+                  enabled: z
+                    .boolean()
+                    .openapi({ description: 'Whether the policy applies to requests.' }),
+                  id: z.uuid().openapi({ description: 'The policy ID.' }),
+                  modified_at: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'When the policy was last changed.', readOnly: true }),
+                  name: z.string().openapi({ description: 'A label for the policy.' }),
+                  resource: z
+                    .strictObject({
+                      models: z
+                        .array(
+                          z
+                            .string()
+                            .openapi({
+                              description: 'A model. `*` and `?` match within one path segment.',
+                            }),
+                        )
+                        .min(1)
+                        .exactOptional()
+                        .openapi({
+                          description: 'The models to match. Omit to match every model.',
+                        }),
+                      providers: z
+                        .array(
+                          z
+                            .string()
+                            .openapi({
+                              description:
+                                'A provider name, such as `openai`. Wildcards are not allowed.',
+                            }),
+                        )
+                        .min(1)
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'The providers to match. Omit to match every provider. With `models`, list exactly one.',
+                        }),
+                    })
+                    .openapi({
+                      description:
+                        'The requests the policy applies to. Omit both fields to match every request.',
+                      required: [],
+                    }),
+                })
+                .openapi({
+                  description: 'The policy.',
+                  required: [
+                    'id',
+                    'name',
+                    'actor',
+                    'resource',
+                    'condition',
+                    'action',
+                    'enabled',
+                    'created_at',
+                    'modified_at',
+                  ],
+                }),
+              success: z.literal(true).openapi({ description: 'Whether the request succeeded.' }),
+            })
+            .openapi({ required: ['success', 'result'] }),
+        },
+      },
+    },
+    400: {
+      description: 'Input Validation Error',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7001 }),
+                    message: z.string().openapi({ example: 'Input Validation Error' }),
+                    path: z.array(z.string().openapi({ example: 'body' })),
+                  })
+                  .openapi({ required: ['code', 'message', 'path'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+    403: {
+      description: 'Maximum of 100 policies per gateway reached',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7025 }),
+                    message: z
+                      .string()
+                      .openapi({ example: 'Maximum of 100 policies per gateway reached' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7002 }),
+                    message: z.string().openapi({ example: 'Not Found' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}',
+  tags: ['AI Gateway Policies'],
+  summary: 'Get a policy',
+  description: 'Retrieves a policy on a gateway.',
+  operationId: 'aig-config-get-policy',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'The account ID.',
+            required: true,
+            schema: {
+              description: 'The account ID.',
+              type: 'string',
+              example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+            },
+          },
+          description: 'The account ID.',
+          example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+        }),
+      gateway_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'gateway_id',
+            in: 'path',
+            description: 'The gateway ID.',
+            required: true,
+            schema: { description: 'The gateway ID.', type: 'string', example: 'my-gateway' },
+          },
+          description: 'The gateway ID.',
+          example: 'my-gateway',
+        }),
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            description: 'The policy ID.',
+            required: true,
+            schema: {
+              description: 'The policy ID.',
+              type: 'string',
+              example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+            },
+          },
+          description: 'The policy ID.',
+          example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Returns the policy',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              result: z
+                .object({
+                  action: z
+                    .xor([
+                      z
+                        .strictObject({
+                          type: z
+                            .literal('no-limit')
+                            .openapi({ description: 'Allow matching requests with no limit.' }),
+                        })
+                        .openapi({ required: ['type'] }),
+                      z
+                        .strictObject({
+                          except: z
+                            .boolean()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'When true, block requests that do not match `resource` instead.',
+                            }),
+                          type: z
+                            .literal('block')
+                            .openapi({ description: 'Block matching requests.' }),
+                        })
+                        .openapi({ required: ['type'] }),
+                      z
+                        .strictObject({
+                          alerts: z
+                            .array(
+                              z
+                                .strictObject({
+                                  percentage: z
+                                    .int()
+                                    .min(1)
+                                    .max(100)
+                                    .openapi({
+                                      description:
+                                        'The share of the limit, in whole percent, at which to alert.',
+                                    }),
+                                })
+                                .openapi({ required: ['percentage'] }),
+                            )
+                            .max(5)
+                            .exactOptional()
+                            .openapi({ description: 'Up to 5 alerts. Only for `named-interval`.' }),
+                          amount: z
+                            .number()
+                            .positive()
+                            .openapi({ description: 'The spend limit in USD.' }),
+                          period: z
+                            .enum(['monthly', 'weekly', 'daily', 'hourly'])
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'A UTC calendar period. Required for `named-interval`, and only for it.',
+                            }),
+                          technique: z
+                            .enum(['fixed', 'sliding', 'named-interval'])
+                            .openapi({
+                              description:
+                                'How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.',
+                            }),
+                          type: z
+                            .literal('limit')
+                            .openapi({
+                              description: 'Limit spend over a time window or a calendar period.',
+                            }),
+                          window: z
+                            .int()
+                            .positive()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'The window length in seconds. Required for `fixed` and `sliding`, and only for them.',
+                            }),
+                        })
+                        .openapi({ required: ['type', 'amount', 'technique'] }),
+                    ])
+                    .openapi({ description: 'What the policy does to matching requests.' }),
+                  actor: z
+                    .string()
+                    .openapi({
+                      description:
+                        'Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.',
+                    }),
+                  condition: z
+                    .string()
+                    .openapi({
+                      description:
+                        'A CEL expression over `cf` and `metadata`; the policy applies when it is true.',
+                    }),
+                  created_at: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'When the policy was created.', readOnly: true }),
+                  enabled: z
+                    .boolean()
+                    .openapi({ description: 'Whether the policy applies to requests.' }),
+                  id: z.uuid().openapi({ description: 'The policy ID.' }),
+                  modified_at: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'When the policy was last changed.', readOnly: true }),
+                  name: z.string().openapi({ description: 'A label for the policy.' }),
+                  resource: z
+                    .strictObject({
+                      models: z
+                        .array(
+                          z
+                            .string()
+                            .openapi({
+                              description: 'A model. `*` and `?` match within one path segment.',
+                            }),
+                        )
+                        .min(1)
+                        .exactOptional()
+                        .openapi({
+                          description: 'The models to match. Omit to match every model.',
+                        }),
+                      providers: z
+                        .array(
+                          z
+                            .string()
+                            .openapi({
+                              description:
+                                'A provider name, such as `openai`. Wildcards are not allowed.',
+                            }),
+                        )
+                        .min(1)
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'The providers to match. Omit to match every provider. With `models`, list exactly one.',
+                        }),
+                    })
+                    .openapi({
+                      description:
+                        'The requests the policy applies to. Omit both fields to match every request.',
+                      required: [],
+                    }),
+                })
+                .openapi({
+                  description: 'The policy.',
+                  required: [
+                    'id',
+                    'name',
+                    'actor',
+                    'resource',
+                    'condition',
+                    'action',
+                    'enabled',
+                    'created_at',
+                    'modified_at',
+                  ],
+                }),
+              success: z.literal(true).openapi({ description: 'Whether the request succeeded.' }),
+            })
+            .openapi({ required: ['success', 'result'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7002 }),
+                    message: z.string().openapi({ example: 'Not Found' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute = createRoute({
+  method: 'delete',
+  path: '/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}',
+  tags: ['AI Gateway Policies'],
+  summary: 'Delete a policy',
+  description: 'Deletes a policy from a gateway.',
+  operationId: 'aig-config-delete-policy',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'The account ID.',
+            required: true,
+            schema: {
+              description: 'The account ID.',
+              type: 'string',
+              example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+            },
+          },
+          description: 'The account ID.',
+          example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+        }),
+      gateway_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'gateway_id',
+            in: 'path',
+            description: 'The gateway ID.',
+            required: true,
+            schema: { description: 'The gateway ID.', type: 'string', example: 'my-gateway' },
+          },
+          description: 'The gateway ID.',
+          example: 'my-gateway',
+        }),
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            description: 'The policy ID.',
+            required: true,
+            schema: {
+              description: 'The policy ID.',
+              type: 'string',
+              example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+            },
+          },
+          description: 'The policy ID.',
+          example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Returns the id of the deleted policy',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              result: z
+                .object({
+                  id: z.string().openapi({ description: 'The ID of the deleted policy.' }),
+                })
+                .openapi({ description: 'The deleted policy.', required: ['id'] }),
+              success: z.literal(true).openapi({ description: 'Whether the request succeeded.' }),
+            })
+            .openapi({ required: ['success', 'result'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7002 }),
+                    message: z.string().openapi({ example: 'Not Found' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute = createRoute({
+  method: 'patch',
+  path: '/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}',
+  tags: ['AI Gateway Policies'],
+  summary: 'Edit a policy',
+  description:
+    'Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.',
+  operationId: 'aig-config-edit-policy',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'The account ID.',
+            required: true,
+            schema: {
+              description: 'The account ID.',
+              type: 'string',
+              example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+            },
+          },
+          description: 'The account ID.',
+          example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+        }),
+      gateway_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'gateway_id',
+            in: 'path',
+            description: 'The gateway ID.',
+            required: true,
+            schema: { description: 'The gateway ID.', type: 'string', example: 'my-gateway' },
+          },
+          description: 'The gateway ID.',
+          example: 'my-gateway',
+        }),
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            description: 'The policy ID.',
+            required: true,
+            schema: {
+              description: 'The policy ID.',
+              type: 'string',
+              example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+            },
+          },
+          description: 'The policy ID.',
+          example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              action: z
+                .xor([
+                  z
+                    .strictObject({
+                      type: z
+                        .literal('no-limit')
+                        .openapi({ description: 'Allow matching requests with no limit.' }),
+                    })
+                    .openapi({ required: ['type'] }),
+                  z
+                    .strictObject({
+                      except: z
+                        .boolean()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'When true, block requests that do not match `resource` instead.',
+                        }),
+                      type: z.literal('block').openapi({ description: 'Block matching requests.' }),
+                    })
+                    .openapi({ required: ['type'] }),
+                  z
+                    .strictObject({
+                      alerts: z
+                        .array(
+                          z
+                            .strictObject({
+                              percentage: z
+                                .int()
+                                .min(1)
+                                .max(100)
+                                .openapi({
+                                  description:
+                                    'The share of the limit, in whole percent, at which to alert.',
+                                }),
+                            })
+                            .openapi({ required: ['percentage'] }),
+                        )
+                        .max(5)
+                        .exactOptional()
+                        .openapi({ description: 'Up to 5 alerts. Only for `named-interval`.' }),
+                      amount: z
+                        .number()
+                        .positive()
+                        .openapi({ description: 'The spend limit in USD.' }),
+                      period: z
+                        .enum(['monthly', 'weekly', 'daily', 'hourly'])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'A UTC calendar period. Required for `named-interval`, and only for it.',
+                        }),
+                      technique: z
+                        .enum(['fixed', 'sliding', 'named-interval'])
+                        .openapi({
+                          description:
+                            'How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.',
+                        }),
+                      type: z
+                        .literal('limit')
+                        .openapi({
+                          description: 'Limit spend over a time window or a calendar period.',
+                        }),
+                      window: z
+                        .int()
+                        .positive()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'The window length in seconds. Required for `fixed` and `sliding`, and only for them.',
+                        }),
+                    })
+                    .openapi({ required: ['type', 'amount', 'technique'] }),
+                ])
+                .exactOptional()
+                .openapi({ description: 'What the policy does to matching requests.' }),
+              actor: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.',
+                }),
+              condition: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'A CEL expression over `cf` and `metadata`; the policy applies when it is true.',
+                }),
+              enabled: z
+                .boolean()
+                .exactOptional()
+                .openapi({ description: 'Whether the policy applies to requests.' }),
+              name: z.string().exactOptional().openapi({ description: 'A label for the policy.' }),
+              resource: z
+                .strictObject({
+                  models: z
+                    .array(
+                      z
+                        .string()
+                        .openapi({
+                          description: 'A model. `*` and `?` match within one path segment.',
+                        }),
+                    )
+                    .min(1)
+                    .exactOptional()
+                    .openapi({ description: 'The models to match. Omit to match every model.' }),
+                  providers: z
+                    .array(
+                      z
+                        .string()
+                        .openapi({
+                          description:
+                            'A provider name, such as `openai`. Wildcards are not allowed.',
+                        }),
+                    )
+                    .min(1)
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'The providers to match. Omit to match every provider. With `models`, list exactly one.',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'The requests the policy applies to. Omit both fields to match every request.',
+                  required: [],
+                }),
+            })
+            .refine((val) => Object.keys(val).length >= 1)
+            .openapi({ required: [] }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: 'Returns the edited policy',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              result: z
+                .object({
+                  action: z
+                    .xor([
+                      z
+                        .strictObject({
+                          type: z
+                            .literal('no-limit')
+                            .openapi({ description: 'Allow matching requests with no limit.' }),
+                        })
+                        .openapi({ required: ['type'] }),
+                      z
+                        .strictObject({
+                          except: z
+                            .boolean()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'When true, block requests that do not match `resource` instead.',
+                            }),
+                          type: z
+                            .literal('block')
+                            .openapi({ description: 'Block matching requests.' }),
+                        })
+                        .openapi({ required: ['type'] }),
+                      z
+                        .strictObject({
+                          alerts: z
+                            .array(
+                              z
+                                .strictObject({
+                                  percentage: z
+                                    .int()
+                                    .min(1)
+                                    .max(100)
+                                    .openapi({
+                                      description:
+                                        'The share of the limit, in whole percent, at which to alert.',
+                                    }),
+                                })
+                                .openapi({ required: ['percentage'] }),
+                            )
+                            .max(5)
+                            .exactOptional()
+                            .openapi({ description: 'Up to 5 alerts. Only for `named-interval`.' }),
+                          amount: z
+                            .number()
+                            .positive()
+                            .openapi({ description: 'The spend limit in USD.' }),
+                          period: z
+                            .enum(['monthly', 'weekly', 'daily', 'hourly'])
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'A UTC calendar period. Required for `named-interval`, and only for it.',
+                            }),
+                          technique: z
+                            .enum(['fixed', 'sliding', 'named-interval'])
+                            .openapi({
+                              description:
+                                'How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.',
+                            }),
+                          type: z
+                            .literal('limit')
+                            .openapi({
+                              description: 'Limit spend over a time window or a calendar period.',
+                            }),
+                          window: z
+                            .int()
+                            .positive()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'The window length in seconds. Required for `fixed` and `sliding`, and only for them.',
+                            }),
+                        })
+                        .openapi({ required: ['type', 'amount', 'technique'] }),
+                    ])
+                    .openapi({ description: 'What the policy does to matching requests.' }),
+                  actor: z
+                    .string()
+                    .openapi({
+                      description:
+                        'Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.',
+                    }),
+                  condition: z
+                    .string()
+                    .openapi({
+                      description:
+                        'A CEL expression over `cf` and `metadata`; the policy applies when it is true.',
+                    }),
+                  created_at: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'When the policy was created.', readOnly: true }),
+                  enabled: z
+                    .boolean()
+                    .openapi({ description: 'Whether the policy applies to requests.' }),
+                  id: z.uuid().openapi({ description: 'The policy ID.' }),
+                  modified_at: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'When the policy was last changed.', readOnly: true }),
+                  name: z.string().openapi({ description: 'A label for the policy.' }),
+                  resource: z
+                    .strictObject({
+                      models: z
+                        .array(
+                          z
+                            .string()
+                            .openapi({
+                              description: 'A model. `*` and `?` match within one path segment.',
+                            }),
+                        )
+                        .min(1)
+                        .exactOptional()
+                        .openapi({
+                          description: 'The models to match. Omit to match every model.',
+                        }),
+                      providers: z
+                        .array(
+                          z
+                            .string()
+                            .openapi({
+                              description:
+                                'A provider name, such as `openai`. Wildcards are not allowed.',
+                            }),
+                        )
+                        .min(1)
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'The providers to match. Omit to match every provider. With `models`, list exactly one.',
+                        }),
+                    })
+                    .openapi({
+                      description:
+                        'The requests the policy applies to. Omit both fields to match every request.',
+                      required: [],
+                    }),
+                })
+                .openapi({
+                  description: 'The policy.',
+                  required: [
+                    'id',
+                    'name',
+                    'actor',
+                    'resource',
+                    'condition',
+                    'action',
+                    'enabled',
+                    'created_at',
+                    'modified_at',
+                  ],
+                }),
+              success: z.literal(true).openapi({ description: 'Whether the request succeeded.' }),
+            })
+            .openapi({ required: ['success', 'result'] }),
+        },
+      },
+    },
+    400: {
+      description: 'Input Validation Error',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7001 }),
+                    message: z.string().openapi({ example: 'Input Validation Error' }),
+                    path: z.array(z.string().openapi({ example: 'body' })),
+                  })
+                  .openapi({ required: ['code', 'message', 'path'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7002 }),
+                    message: z.string().openapi({ example: 'Not Found' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage',
+  tags: ['AI Gateway Policies'],
+  summary: 'Get policy usage',
+  description:
+    "Returns the spend and request count a policy matched in a time range, broken down by each value of the policy's actor dimensions. Costs are in USD. Without `end`, the range ends now. Without `start`, it starts at the beginning of the last `period` that starts before `end` for a `named-interval` limit, `window` seconds before `end` for a `fixed` or `sliding` limit, or 7 days before `end` for any other policy, and never more than 90 days before `end`. The range can't exceed 90 days.",
+  operationId: 'aig-config-get-policy-usage',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'The account ID.',
+            required: true,
+            schema: {
+              description: 'The account ID.',
+              type: 'string',
+              example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+            },
+          },
+          description: 'The account ID.',
+          example: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+        }),
+      gateway_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'gateway_id',
+            in: 'path',
+            description: 'The gateway ID.',
+            required: true,
+            schema: { description: 'The gateway ID.', type: 'string', example: 'my-gateway' },
+          },
+          description: 'The gateway ID.',
+          example: 'my-gateway',
+        }),
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            description: 'The policy ID.',
+            required: true,
+            schema: {
+              description: 'The policy ID.',
+              type: 'string',
+              example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+            },
+          },
+          description: 'The policy ID.',
+          example: 'c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90',
+        }),
+    }),
+    query: z.object({
+      start: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'start',
+            in: 'query',
+            description: 'The start of the range. The operation describes the default.',
+            schema: {
+              description: 'The start of the range. The operation describes the default.',
+              type: 'string',
+              format: 'date-time',
+            },
+            required: false,
+          },
+          description: 'The start of the range. The operation describes the default.',
+        }),
+      end: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'end',
+            in: 'query',
+            description: 'The end of the range. Defaults to now.',
+            schema: {
+              description: 'The end of the range. Defaults to now.',
+              type: 'string',
+              format: 'date-time',
+            },
+            required: false,
+          },
+          description: 'The end of the range. Defaults to now.',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: "Returns the policy's usage",
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              result: z
+                .object({
+                  end: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'The end of the range used.' }),
+                  start: z.iso
+                    .datetime({ offset: true })
+                    .openapi({ description: 'The start of the range used.' }),
+                  total_cost: z.number().openapi({ description: 'The total spend in USD.' }),
+                  total_requests: z.int().openapi({ description: 'The total requests matched.' }),
+                  usage_by_dimension: z
+                    .record(
+                      z.string(),
+                      z.array(
+                        z
+                          .object({
+                            cost: z
+                              .number()
+                              .openapi({ description: 'The spend in USD for this value.' }),
+                            requests: z
+                              .int()
+                              .openapi({ description: 'The requests matched for this value.' }),
+                            value: z
+                              .string()
+                              .openapi({ description: "A value of the actor's dimension." }),
+                          })
+                          .openapi({ required: ['value', 'cost', 'requests'] }),
+                      ),
+                    )
+                    .openapi({
+                      description:
+                        "Usage per value, keyed by each dimension in the policy's actor.",
+                    }),
+                })
+                .openapi({
+                  description: "The policy's usage.",
+                  required: ['usage_by_dimension', 'total_cost', 'total_requests', 'start', 'end'],
+                }),
+              success: z.literal(true).openapi({ description: 'Whether the request succeeded.' }),
+            })
+            .openapi({ required: ['success', 'result'] }),
+        },
+      },
+    },
+    400: {
+      description: 'Input Validation Error',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7001 }),
+                    message: z.string().openapi({ example: 'Input Validation Error' }),
+                    path: z.array(z.string().openapi({ example: 'body' })),
+                  })
+                  .openapi({ required: ['code', 'message', 'path'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+    403: {
+      description: 'Policy usage is not available in this environment.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7026 }),
+                    message: z
+                      .string()
+                      .openapi({ example: 'Policy usage is not available in this environment.' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Not Found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().openapi({ example: 7002 }),
+                    message: z.string().openapi({ example: 'Not Found' }),
+                  })
+                  .openapi({ required: ['code', 'message'] }),
+              ),
+              success: z.boolean(),
+            })
+            .openapi({ required: ['success', 'errors'] }),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
 export const getAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRoute = createRoute({
   method: 'get',
   path: '/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs',
@@ -199198,7 +201005,7 @@ export const getAccountsAccountIdAiModelsSearchRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int(),
+          z.int().min(1),
         )
         .default(100)
         .exactOptional()
@@ -199206,7 +201013,7 @@ export const getAccountsAccountIdAiModelsSearchRoute = createRoute({
           param: {
             name: 'per_page',
             in: 'query',
-            schema: { type: 'integer', default: 100 },
+            schema: { type: 'integer', default: 100, minimum: 1 },
             required: false,
           },
         }),
@@ -199218,7 +201025,7 @@ export const getAccountsAccountIdAiModelsSearchRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int(),
+          z.int().min(1),
         )
         .default(1)
         .exactOptional()
@@ -199226,7 +201033,7 @@ export const getAccountsAccountIdAiModelsSearchRoute = createRoute({
           param: {
             name: 'page',
             in: 'query',
-            schema: { type: 'integer', default: 1 },
+            schema: { type: 'integer', default: 1, minimum: 1 },
             required: false,
           },
         }),
@@ -213712,21 +215519,21 @@ export const getAccountsAccountIdBillingHistoryRoute = createRoute({
               : val,
           z.int().min(1),
         )
-        .default(20)
+        .default(50)
         .exactOptional()
         .openapi({
           param: {
             name: 'per_page',
             in: 'query',
             schema: {
-              description: 'Number of items per page.',
+              description: 'Number of items per page. Values above 50 are capped at 50.',
               type: 'integer',
-              default: 20,
+              default: 50,
               minimum: 1,
             },
             required: false,
           },
-          description: 'Number of items per page.',
+          description: 'Number of items per page. Values above 50 are capped at 50.',
         }),
       status: z
         .string()
@@ -216916,13 +218723,15 @@ export const getAccountsAccountIdBrowserExtensionConfigInventoriesRoute = create
     query: z.object({
       cursor: z
         .string()
+        .min(1)
+        .max(256)
         .exactOptional()
         .openapi({
           param: {
             name: 'cursor',
             in: 'query',
             description: 'Opaque cursor from a previous response to fetch the next page.',
-            schema: { type: 'string' },
+            schema: { type: 'string', maxLength: 256, minLength: 1 },
             required: false,
           },
         }),
@@ -216977,13 +218786,14 @@ export const getAccountsAccountIdBrowserExtensionConfigInventoriesRegistrationId
         registration_id: z
           .string()
           .min(1)
+          .max(256)
           .openapi({
             param: {
               name: 'registration_id',
               in: 'path',
               description: 'Browser extension registration ID.',
               required: true,
-              schema: { type: 'string', minLength: 1 },
+              schema: { type: 'string', maxLength: 256, minLength: 1 },
             },
           }),
       }),
@@ -229776,12 +231586,12 @@ export const getAccountsAccountIdCfdTunnelTunnelIdConfigurationsRoute = createRo
           schema: { $ref: '#/components/schemas/tunnel_identifier' },
         },
       }),
-      tunnel_id: TunnelTunnelId_3Schema.openapi({
+      tunnel_id: TunnelTunnelId_2Schema.openapi({
         param: {
           name: 'tunnel_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
     }),
@@ -229817,12 +231627,12 @@ export const putAccountsAccountIdCfdTunnelTunnelIdConfigurationsRoute = createRo
           schema: { $ref: '#/components/schemas/tunnel_identifier' },
         },
       }),
-      tunnel_id: TunnelTunnelId_3Schema.openapi({
+      tunnel_id: TunnelTunnelId_2Schema.openapi({
         param: {
           name: 'tunnel_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
     }),
@@ -229873,12 +231683,12 @@ export const deleteAccountsAccountIdCfdTunnelTunnelIdConfigurationsRoute = creat
           schema: { $ref: '#/components/schemas/tunnel_identifier' },
         },
       }),
-      tunnel_id: TunnelTunnelId_3Schema.openapi({
+      tunnel_id: TunnelTunnelId_2Schema.openapi({
         param: {
           name: 'tunnel_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
     }),
@@ -265705,13 +267515,13 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesRoute = cre
             in: 'query',
             schema: {
               description:
-                "Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.",
+                "Exact match, after trimming, on a feed's `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id.",
               type: 'string',
             },
             required: false,
           },
           description:
-            "Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.",
+            "Exact match, after trimming, on a feed's `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id.",
         }),
       feed_category_id: z
         .preprocess(
@@ -268527,7 +270337,7 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
             in: 'query',
             schema: {
               description:
-                'Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at.',
+                "Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at.",
               type: 'string',
               default: '-created_at',
               pattern: '^-?(created_at|title|category|url)$',
@@ -268535,7 +270345,7 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
             required: false,
           },
           description:
-            'Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at.',
+            "Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at.",
         }),
       category: z
         .string()
@@ -268547,14 +270357,14 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
             in: 'query',
             schema: {
               description:
-                'Exact feed-category filter, up to 100 characters. Omit to include all categories.',
+                "Exact feed-category filter, up to 100 characters: a feed's `category_id` from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories.",
               type: 'string',
               maxLength: 100,
             },
             required: false,
           },
           description:
-            'Exact feed-category filter, up to 100 characters. Omit to include all categories.',
+            "Exact feed-category filter, up to 100 characters: a feed's `category_id` from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories.",
         }),
       source_type: z
         .enum(['curated', 'custom'])
@@ -268642,6 +270452,26 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
                   feeds: z.array(
                     z
                       .object({
+                        articles: z
+                          .object({
+                            last_fetched_at: z.iso
+                              .datetime({ offset: true })
+                              .nullable()
+                              .openapi({
+                                description:
+                                  "When the feed's newest stored article was fetched. Null when it has none.",
+                                readOnly: true,
+                              }),
+                            total: z
+                              .int()
+                              .min(0)
+                              .openapi({ description: "Number of the feed's stored articles." }),
+                          })
+                          .openapi({
+                            description:
+                              'Beta. Article stats of the feed, counted when the feed is read.',
+                            required: ['total', 'last_fetched_at'],
+                          }),
                         category_id: z
                           .string()
                           .nullable()
@@ -268664,7 +270494,53 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
                         display_name: z.string().nullable(),
                         enabled: z.boolean(),
                         id: z.uuid(),
+                        issues: z
+                          .array(
+                            z
+                              .object({
+                                code: z
+                                  .string()
+                                  .openapi({
+                                    description:
+                                      "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+                                    example: 'feed_forbidden',
+                                  }),
+                                message: z
+                                  .string()
+                                  .openapi({
+                                    description:
+                                      'A general, human-readable description of the issue.',
+                                  }),
+                              })
+                              .openapi({ required: ['code', 'message'] }),
+                          )
+                          .openapi({
+                            description:
+                              'Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.',
+                          }),
                         last_polled_at: z.string().nullable(),
+                        poll: z
+                          .object({
+                            consecutive_failures: z
+                              .int()
+                              .min(0)
+                              .openapi({
+                                description:
+                                  'Failed polls since the last success. 0 after a successful poll.',
+                              }),
+                            last_success_at: z.iso
+                              .datetime({ offset: true })
+                              .nullable()
+                              .openapi({
+                                description:
+                                  'When a poll of the feed last succeeded. Null when none has.',
+                                readOnly: true,
+                              }),
+                          })
+                          .openapi({
+                            description: 'Beta. Polling health of the feed.',
+                            required: ['last_success_at', 'consecutive_failures'],
+                          }),
                         poll_interval_s: z.int(),
                         source_type: z
                           .string()
@@ -268709,6 +270585,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
                           'status',
                           'subscribed_at',
                           'tagging_enabled',
+                          'articles',
+                          'poll',
+                          'issues',
                         ],
                       }),
                   ),
@@ -268891,6 +270770,26 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
               ),
               result: z
                 .object({
+                  articles: z
+                    .object({
+                      last_fetched_at: z.iso
+                        .datetime({ offset: true })
+                        .nullable()
+                        .openapi({
+                          description:
+                            "When the feed's newest stored article was fetched. Null when it has none.",
+                          readOnly: true,
+                        }),
+                      total: z
+                        .int()
+                        .min(0)
+                        .openapi({ description: "Number of the feed's stored articles." }),
+                    })
+                    .openapi({
+                      description:
+                        'Beta. Article stats of the feed, counted when the feed is read.',
+                      required: ['total', 'last_fetched_at'],
+                    }),
                   category_id: z
                     .string()
                     .nullable()
@@ -268913,7 +270812,52 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                   display_name: z.string().nullable(),
                   enabled: z.boolean(),
                   id: z.uuid(),
+                  issues: z
+                    .array(
+                      z
+                        .object({
+                          code: z
+                            .string()
+                            .openapi({
+                              description:
+                                "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+                              example: 'feed_forbidden',
+                            }),
+                          message: z
+                            .string()
+                            .openapi({
+                              description: 'A general, human-readable description of the issue.',
+                            }),
+                        })
+                        .openapi({ required: ['code', 'message'] }),
+                    )
+                    .openapi({
+                      description:
+                        'Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.',
+                    }),
                   last_polled_at: z.string().nullable(),
+                  poll: z
+                    .object({
+                      consecutive_failures: z
+                        .int()
+                        .min(0)
+                        .openapi({
+                          description:
+                            'Failed polls since the last success. 0 after a successful poll.',
+                        }),
+                      last_success_at: z.iso
+                        .datetime({ offset: true })
+                        .nullable()
+                        .openapi({
+                          description:
+                            'When a poll of the feed last succeeded. Null when none has.',
+                          readOnly: true,
+                        }),
+                    })
+                    .openapi({
+                      description: 'Beta. Polling health of the feed.',
+                      required: ['last_success_at', 'consecutive_failures'],
+                    }),
                   poll_interval_s: z.int(),
                   source_type: z
                     .string()
@@ -268957,6 +270901,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                     'status',
                     'subscribed_at',
                     'tagging_enabled',
+                    'articles',
+                    'poll',
+                    'issues',
                   ],
                 }),
               success: z.literal(true),
@@ -269403,6 +271350,26 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdRoute 
               ),
               result: z
                 .object({
+                  articles: z
+                    .object({
+                      last_fetched_at: z.iso
+                        .datetime({ offset: true })
+                        .nullable()
+                        .openapi({
+                          description:
+                            "When the feed's newest stored article was fetched. Null when it has none.",
+                          readOnly: true,
+                        }),
+                      total: z
+                        .int()
+                        .min(0)
+                        .openapi({ description: "Number of the feed's stored articles." }),
+                    })
+                    .openapi({
+                      description:
+                        'Beta. Article stats of the feed, counted when the feed is read.',
+                      required: ['total', 'last_fetched_at'],
+                    }),
                   category_id: z
                     .string()
                     .nullable()
@@ -269425,7 +271392,52 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdRoute 
                   display_name: z.string().nullable(),
                   enabled: z.boolean(),
                   id: z.uuid(),
+                  issues: z
+                    .array(
+                      z
+                        .object({
+                          code: z
+                            .string()
+                            .openapi({
+                              description:
+                                "Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.",
+                              example: 'feed_forbidden',
+                            }),
+                          message: z
+                            .string()
+                            .openapi({
+                              description: 'A general, human-readable description of the issue.',
+                            }),
+                        })
+                        .openapi({ required: ['code', 'message'] }),
+                    )
+                    .openapi({
+                      description:
+                        'Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.',
+                    }),
                   last_polled_at: z.string().nullable(),
+                  poll: z
+                    .object({
+                      consecutive_failures: z
+                        .int()
+                        .min(0)
+                        .openapi({
+                          description:
+                            'Failed polls since the last success. 0 after a successful poll.',
+                        }),
+                      last_success_at: z.iso
+                        .datetime({ offset: true })
+                        .nullable()
+                        .openapi({
+                          description:
+                            'When a poll of the feed last succeeded. Null when none has.',
+                          readOnly: true,
+                        }),
+                    })
+                    .openapi({
+                      description: 'Beta. Polling health of the feed.',
+                      required: ['last_success_at', 'consecutive_failures'],
+                    }),
                   poll_interval_s: z.int(),
                   source_type: z
                     .string()
@@ -269469,6 +271481,9 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdRoute 
                     'status',
                     'subscribed_at',
                     'tagging_enabled',
+                    'articles',
+                    'poll',
+                    'issues',
                   ],
                 }),
               success: z.literal(true),
@@ -273625,7 +275640,7 @@ export const deleteAccountsAccountIdContainersSnapshotsSnapshotIdRoute = createR
   tags: ['Snapshots'],
   summary: 'Delete a snapshot',
   description:
-    "Deletes a snapshot and its data from the managed registry it was saved in.\nA snapshot can't be deleted while other snapshots are built on it, or while\na container lazy loads it.\n",
+    "Deletes a snapshot and its data from the managed registry it was saved in.\nSome snapshots can't be deleted while other snapshots are built on them,\nand no snapshot can be deleted while a container lazy loads it.\nA large snapshot may take longer than one request to delete. The request\nthen answers 202 and the deletion continues on its own; repeating the\nrequest reports its progress and can speed it up. A 404 after a 202\nmeans the deletion finished.\n",
   operationId: 'deleteSnapshot',
   request: {
     params: z.object({
@@ -273659,6 +275674,18 @@ export const deleteAccountsAccountIdContainersSnapshotsSnapshotIdRoute = createR
         'application/json': {
           schema: CcV4BaseResponseSchema.and(
             z.object({ result: CcDeletedSnapshotSchema }).openapi({ required: ['result'] }),
+          ),
+        },
+      },
+    },
+    202: {
+      description: 'The deletion is still running and continues on its own.',
+      content: {
+        'application/json': {
+          schema: CcV4BaseResponseSchema.and(
+            z
+              .object({ result: CcSnapshotDeletionInProgressSchema })
+              .openapi({ required: ['result'] }),
           ),
         },
       },
@@ -360224,6 +362251,7 @@ export const getAccountsAccountIdSecretsStoreStoresRoute = createRoute({
       page: SecretsStorePageParamsSchema,
       per_page: SecretsStorePerPageParamsSchema,
       order: SecretsStoreStoreOrderParamsSchema,
+      search: SecretsStoreStoreSearchParamsSchema,
     }),
   },
   responses: {
@@ -367351,6 +369379,61 @@ export const getAccountsAccountIdSubscriptionsRoute = createRoute({
         },
       }),
     }),
+    query: z.object({
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1),
+        )
+        .default(1)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page',
+            in: 'query',
+            schema: {
+              description: 'Page number of paginated results.',
+              type: 'integer',
+              default: 1,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'Page number of paginated results.',
+        }),
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(50),
+        )
+        .default(25)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'per_page',
+            in: 'query',
+            schema: {
+              description: 'Number of items per page.',
+              type: 'integer',
+              default: 25,
+              maximum: 50,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'Number of items per page.',
+        }),
+    }),
   },
   responses: {
     200: {
@@ -370301,350 +372384,6 @@ export const getAccountsAccountIdTunnelsRoute = createRoute({
       content: {
         'application/json': {
           schema: TunnelTunnelResponseCollectionSchema.and(TunnelApiResponseCommonFailureSchema),
-        },
-      },
-    },
-  },
-  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
-})
-
-export const getAccountsAccountIdTunnelsTunnelIdHostnamesRoute = createRoute({
-  method: 'get',
-  path: '/accounts/{account_id}/tunnels/{tunnel_id}/hostnames',
-  tags: ['Cloudflare Tunnel Hostname'],
-  summary: 'List tunnel hostnames',
-  description: 'Lists and filters the hostnames assigned to a tunnel.',
-  operationId: 'cloudflare-tunnel-hostname-list',
-  request: {
-    params: z.object({
-      account_id: TunnelAccountIdSchema.openapi({
-        param: {
-          name: 'account_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_account_id' },
-        },
-      }),
-      tunnel_id: TunnelTunnelId_2Schema.openapi({
-        param: {
-          name: 'tunnel_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
-        },
-      }),
-    }),
-    query: z.object({
-      hostname: z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'hostname',
-            in: 'query',
-            description:
-              'If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.',
-            schema: { type: 'string' },
-            required: false,
-          },
-        }),
-      canonical: z
-        .stringbool()
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'canonical',
-            in: 'query',
-            description: 'If set, only list tunnel hostnames with the specified canonical status.',
-            schema: { type: 'boolean' },
-            required: false,
-          },
-        }),
-      is_deleted: z
-        .stringbool()
-        .default(false)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'is_deleted',
-            in: 'query',
-            description:
-              'If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.',
-            schema: { type: 'boolean', default: false },
-            required: false,
-          },
-        }),
-      per_page: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          TunnelPerPageSchema.openapi({
-            param: {
-              name: 'per_page',
-              in: 'query',
-              description:
-                'Number of results to display, up to 1000. The server caps larger values at 1000.',
-              schema: { $ref: '#/components/schemas/tunnel_per_page' },
-              required: false,
-            },
-          }),
-        )
-        .exactOptional(),
-      page: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          TunnelPageNumberSchema.openapi({
-            param: {
-              name: 'page',
-              in: 'query',
-              description: 'Page number to return.',
-              schema: { $ref: '#/components/schemas/tunnel_page_number' },
-              required: false,
-            },
-          }),
-        )
-        .exactOptional(),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'List tunnel hostnames response',
-      content: { 'application/json': { schema: TunnelHostnameRecordResponseCollectionSchema } },
-    },
-    '4XX': {
-      description: 'List tunnel hostnames response failure',
-      content: {
-        'application/json': {
-          schema: TunnelHostnameRecordResponseCollectionSchema.and(
-            TunnelApiResponseCommonFailureSchema,
-          ),
-        },
-      },
-    },
-  },
-  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
-})
-
-export const postAccountsAccountIdTunnelsTunnelIdHostnamesRoute = createRoute({
-  method: 'post',
-  path: '/accounts/{account_id}/tunnels/{tunnel_id}/hostnames',
-  tags: ['Cloudflare Tunnel Hostname'],
-  summary: 'Create a tunnel hostname',
-  description:
-    'Assigns a hostname to a tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.',
-  operationId: 'cloudflare-tunnel-hostname-create',
-  request: {
-    params: z.object({
-      account_id: TunnelAccountIdSchema.openapi({
-        param: {
-          name: 'account_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_account_id' },
-        },
-      }),
-      tunnel_id: TunnelTunnelId_2Schema.openapi({
-        param: {
-          name: 'tunnel_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
-        },
-      }),
-    }),
-    body: {
-      content: { 'application/json': { schema: TunnelPostHostnameRecordBodySchema } },
-      required: true,
-    },
-  },
-  responses: {
-    200: {
-      description: 'Create tunnel hostname response',
-      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
-    },
-    '4XX': {
-      description: 'Create tunnel hostname response failure',
-      content: {
-        'application/json': {
-          schema: TunnelHostnameRecordResponseSingleSchema.and(
-            TunnelApiResponseCommonFailureSchema,
-          ),
-        },
-      },
-    },
-  },
-  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
-})
-
-export const getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = createRoute({
-  method: 'get',
-  path: '/accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}',
-  tags: ['Cloudflare Tunnel Hostname'],
-  summary: 'Get a tunnel hostname',
-  description: 'Fetches a hostname assigned to a tunnel.',
-  operationId: 'cloudflare-tunnel-hostname-get',
-  request: {
-    params: z.object({
-      account_id: TunnelAccountIdSchema.openapi({
-        param: {
-          name: 'account_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_account_id' },
-        },
-      }),
-      tunnel_id: TunnelTunnelId_2Schema.openapi({
-        param: {
-          name: 'tunnel_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
-        },
-      }),
-      hostname_id: TunnelHostnameRecordIdSchema.openapi({
-        param: {
-          name: 'hostname_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
-        },
-      }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Get tunnel hostname response',
-      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
-    },
-    '4XX': {
-      description: 'Get tunnel hostname response failure',
-      content: {
-        'application/json': {
-          schema: TunnelHostnameRecordResponseSingleSchema.and(
-            TunnelApiResponseCommonFailureSchema,
-          ),
-        },
-      },
-    },
-  },
-  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
-})
-
-export const deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = createRoute({
-  method: 'delete',
-  path: '/accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}',
-  tags: ['Cloudflare Tunnel Hostname'],
-  summary: 'Delete a tunnel hostname',
-  description: 'Deletes a hostname assigned to a tunnel.',
-  operationId: 'cloudflare-tunnel-hostname-delete',
-  request: {
-    params: z.object({
-      account_id: TunnelAccountIdSchema.openapi({
-        param: {
-          name: 'account_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_account_id' },
-        },
-      }),
-      tunnel_id: TunnelTunnelId_2Schema.openapi({
-        param: {
-          name: 'tunnel_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
-        },
-      }),
-      hostname_id: TunnelHostnameRecordIdSchema.openapi({
-        param: {
-          name: 'hostname_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
-        },
-      }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Delete tunnel hostname response',
-      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
-    },
-    '4XX': {
-      description: 'Delete tunnel hostname response failure',
-      content: {
-        'application/json': {
-          schema: TunnelHostnameRecordResponseSingleSchema.and(
-            TunnelApiResponseCommonFailureSchema,
-          ),
-        },
-      },
-    },
-  },
-  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
-})
-
-export const patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = createRoute({
-  method: 'patch',
-  path: '/accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}',
-  tags: ['Cloudflare Tunnel Hostname'],
-  summary: 'Update a tunnel hostname',
-  description:
-    'Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.',
-  operationId: 'cloudflare-tunnel-hostname-update',
-  request: {
-    params: z.object({
-      account_id: TunnelAccountIdSchema.openapi({
-        param: {
-          name: 'account_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_account_id' },
-        },
-      }),
-      tunnel_id: TunnelTunnelId_2Schema.openapi({
-        param: {
-          name: 'tunnel_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
-        },
-      }),
-      hostname_id: TunnelHostnameRecordIdSchema.openapi({
-        param: {
-          name: 'hostname_id',
-          in: 'path',
-          required: true,
-          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
-        },
-      }),
-    }),
-    body: {
-      content: { 'application/json': { schema: TunnelPatchHostnameRecordBodySchema } },
-      required: true,
-    },
-  },
-  responses: {
-    200: {
-      description: 'Update tunnel hostname response',
-      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
-    },
-    '4XX': {
-      description: 'Update tunnel hostname response failure',
-      content: {
-        'application/json': {
-          schema: TunnelHostnameRecordResponseSingleSchema.and(
-            TunnelApiResponseCommonFailureSchema,
-          ),
         },
       },
     },
@@ -378757,6 +380496,350 @@ export const getAccountsAccountIdWaitingRoomsRoute = createRoute({
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
+export const getAccountsAccountIdWarpTunnelIdHostnamesRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/warp/{tunnel_id}/hostnames',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'List device hostnames',
+  description: 'Lists and filters the hostnames assigned to a device tunnel.',
+  operationId: 'cloudflare-tunnel-warp-device-hostname-list',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+    }),
+    query: z.object({
+      hostname: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'hostname',
+            in: 'query',
+            description:
+              'If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      canonical: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'canonical',
+            in: 'query',
+            description: 'If set, only list tunnel hostnames with the specified canonical status.',
+            schema: { type: 'boolean' },
+            required: false,
+          },
+        }),
+      is_deleted: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'is_deleted',
+            in: 'query',
+            description:
+              'If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.',
+            schema: { type: 'boolean', default: false },
+            required: false,
+          },
+        }),
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          TunnelPerPageSchema.openapi({
+            param: {
+              name: 'per_page',
+              in: 'query',
+              description:
+                'Number of results to display, up to 1000. The server caps larger values at 1000.',
+              schema: { $ref: '#/components/schemas/tunnel_per_page' },
+              required: false,
+            },
+          }),
+        )
+        .exactOptional(),
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          TunnelPageNumberSchema.openapi({
+            param: {
+              name: 'page',
+              in: 'query',
+              description: 'Page number to return.',
+              schema: { $ref: '#/components/schemas/tunnel_page_number' },
+              required: false,
+            },
+          }),
+        )
+        .exactOptional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'List tunnel hostnames response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseCollectionSchema } },
+    },
+    '4XX': {
+      description: 'List tunnel hostnames response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseCollectionSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const postAccountsAccountIdWarpTunnelIdHostnamesRoute = createRoute({
+  method: 'post',
+  path: '/accounts/{account_id}/warp/{tunnel_id}/hostnames',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Create a device hostname',
+  description:
+    'Assigns a hostname to a device tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.',
+  operationId: 'cloudflare-tunnel-warp-device-hostname-create',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+    }),
+    body: {
+      content: { 'application/json': { schema: TunnelPostHostnameRecordBodySchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Create tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Create tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Get a device hostname',
+  description: 'Fetches a hostname assigned to a device tunnel.',
+  operationId: 'cloudflare-tunnel-warp-device-hostname-get',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
+        param: {
+          name: 'hostname_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Get tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Get tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute = createRoute({
+  method: 'delete',
+  path: '/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Delete a device hostname',
+  description: 'Deletes a hostname assigned to a device tunnel.',
+  operationId: 'cloudflare-tunnel-warp-device-hostname-delete',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
+        param: {
+          name: 'hostname_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Delete tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Delete tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute = createRoute({
+  method: 'patch',
+  path: '/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Update a device hostname',
+  description:
+    'Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.',
+  operationId: 'cloudflare-tunnel-warp-device-hostname-update',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
+        param: {
+          name: 'hostname_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
+        },
+      }),
+    }),
+    body: {
+      content: { 'application/json': { schema: TunnelPatchHostnameRecordBodySchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Update tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Update tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
 export const getAccountsAccountIdWarpConnectorRoute = createRoute({
   method: 'get',
   path: '/accounts/{account_id}/warp_connector',
@@ -379165,12 +381248,12 @@ export const getAccountsAccountIdWarpConnectorTunnelIdConfigurationsRoute = crea
           schema: { $ref: '#/components/schemas/tunnel_identifier' },
         },
       }),
-      tunnel_id: TunnelTunnelId_3Schema.openapi({
+      tunnel_id: TunnelTunnelId_2Schema.openapi({
         param: {
           name: 'tunnel_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
     }),
@@ -379205,12 +381288,12 @@ export const putAccountsAccountIdWarpConnectorTunnelIdConfigurationsRoute = crea
           schema: { $ref: '#/components/schemas/tunnel_identifier' },
         },
       }),
-      tunnel_id: TunnelTunnelId_3Schema.openapi({
+      tunnel_id: TunnelTunnelId_2Schema.openapi({
         param: {
           name: 'tunnel_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
     }),
@@ -379393,6 +381476,350 @@ export const putAccountsAccountIdWarpConnectorTunnelIdFailoverRoute = createRout
       content: {
         'application/json': {
           schema: TunnelEmptyResponseSchema.and(TunnelApiResponseCommonFailureSchema),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const getAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'List Mesh node hostnames',
+  description: 'Lists and filters the hostnames assigned to a Mesh node tunnel.',
+  operationId: 'cloudflare-tunnel-warp-connector-hostname-list',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+    }),
+    query: z.object({
+      hostname: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'hostname',
+            in: 'query',
+            description:
+              'If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      canonical: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'canonical',
+            in: 'query',
+            description: 'If set, only list tunnel hostnames with the specified canonical status.',
+            schema: { type: 'boolean' },
+            required: false,
+          },
+        }),
+      is_deleted: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'is_deleted',
+            in: 'query',
+            description:
+              'If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.',
+            schema: { type: 'boolean', default: false },
+            required: false,
+          },
+        }),
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          TunnelPerPageSchema.openapi({
+            param: {
+              name: 'per_page',
+              in: 'query',
+              description:
+                'Number of results to display, up to 1000. The server caps larger values at 1000.',
+              schema: { $ref: '#/components/schemas/tunnel_per_page' },
+              required: false,
+            },
+          }),
+        )
+        .exactOptional(),
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          TunnelPageNumberSchema.openapi({
+            param: {
+              name: 'page',
+              in: 'query',
+              description: 'Page number to return.',
+              schema: { $ref: '#/components/schemas/tunnel_page_number' },
+              required: false,
+            },
+          }),
+        )
+        .exactOptional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'List tunnel hostnames response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseCollectionSchema } },
+    },
+    '4XX': {
+      description: 'List tunnel hostnames response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseCollectionSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const postAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute = createRoute({
+  method: 'post',
+  path: '/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Create a Mesh node hostname',
+  description:
+    'Assigns a hostname to a Mesh node tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.',
+  operationId: 'cloudflare-tunnel-warp-connector-hostname-create',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+    }),
+    body: {
+      content: { 'application/json': { schema: TunnelPostHostnameRecordBodySchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Create tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Create tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Get a Mesh node hostname',
+  description: 'Fetches a hostname assigned to a Mesh node tunnel.',
+  operationId: 'cloudflare-tunnel-warp-connector-hostname-get',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
+        param: {
+          name: 'hostname_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Get tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Get tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute = createRoute({
+  method: 'delete',
+  path: '/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Delete a Mesh node hostname',
+  description: 'Deletes a hostname assigned to a Mesh node tunnel.',
+  operationId: 'cloudflare-tunnel-warp-connector-hostname-delete',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
+        param: {
+          name: 'hostname_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Delete tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Delete tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_email: [], api_key: [] }, { api_token: [] }, { user_service_key: [] }],
+})
+
+export const patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute = createRoute({
+  method: 'patch',
+  path: '/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}',
+  tags: ['Cloudflare Tunnel Hostname'],
+  summary: 'Update a Mesh node hostname',
+  description:
+    'Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.',
+  operationId: 'cloudflare-tunnel-warp-connector-hostname-update',
+  request: {
+    params: z.object({
+      account_id: TunnelAccountIdSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_account_id' },
+        },
+      }),
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
+        param: {
+          name: 'tunnel_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
+        },
+      }),
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
+        param: {
+          name: 'hostname_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
+        },
+      }),
+    }),
+    body: {
+      content: { 'application/json': { schema: TunnelPatchHostnameRecordBodySchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Update tunnel hostname response',
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
+    },
+    '4XX': {
+      description: 'Update tunnel hostname response failure',
+      content: {
+        'application/json': {
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
+            TunnelApiResponseCommonFailureSchema,
+          ),
         },
       },
     },
@@ -398655,6 +401082,12 @@ export const getAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
                 z
                   .object({
                     created_on: z.iso.datetime({ offset: true }),
+                    grouped: z
+                      .boolean()
+                      .openapi({
+                        description:
+                          'Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.',
+                      }),
                     id: z
                       .uuid()
                       .openapi({ description: 'Stable identifier of the concurrency key.' }),
@@ -398663,7 +401096,8 @@ export const getAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
                       .positive()
                       .max(9007199254740991)
                       .openapi({
-                        description: 'Maximum number of steps that may concurrently hold this key.',
+                        description:
+                          'Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.',
                       }),
                     name: z
                       .string()
@@ -398674,7 +401108,7 @@ export const getAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
                           'Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.',
                       }),
                   })
-                  .openapi({ required: ['id', 'name', 'limit', 'created_on'] }),
+                  .openapi({ required: ['id', 'name', 'limit', 'grouped', 'created_on'] }),
               ),
               result_info: z
                 .object({
@@ -398756,12 +401190,20 @@ export const postAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
         'application/json': {
           schema: z
             .object({
+              grouped: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.',
+                }),
               limit: z
                 .int()
                 .positive()
                 .max(9007199254740991)
                 .openapi({
-                  description: 'Maximum number of steps that may concurrently hold this key.',
+                  description:
+                    'Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.',
                 }),
               name: z
                 .string()
@@ -398800,6 +401242,12 @@ export const postAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
               result: z
                 .object({
                   created_on: z.iso.datetime({ offset: true }),
+                  grouped: z
+                    .boolean()
+                    .openapi({
+                      description:
+                        'Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.',
+                    }),
                   id: z
                     .uuid()
                     .openapi({ description: 'Stable identifier of the concurrency key.' }),
@@ -398808,7 +401256,8 @@ export const postAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
                     .positive()
                     .max(9007199254740991)
                     .openapi({
-                      description: 'Maximum number of steps that may concurrently hold this key.',
+                      description:
+                        'Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.',
                     }),
                   name: z
                     .string()
@@ -398819,7 +401268,7 @@ export const postAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
                         'Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.',
                     }),
                 })
-                .openapi({ required: ['id', 'name', 'limit', 'created_on'] }),
+                .openapi({ required: ['id', 'name', 'limit', 'grouped', 'created_on'] }),
               result_info: z
                 .object({
                   count: z.number(),
@@ -398876,7 +401325,8 @@ export const postAccountsAccountIdWorkflowsConcurrencyRoute = createRoute({
       },
     },
     409: {
-      description: 'A concurrency key with this name already exists.',
+      description:
+        'A deleted key of this name is still held by running steps and was of the other kind.',
       content: {
         'application/json': {
           schema: z
@@ -398947,6 +401397,12 @@ export const getAccountsAccountIdWorkflowsConcurrencyKeyIdRoute = createRoute({
               result: z
                 .object({
                   created_on: z.iso.datetime({ offset: true }),
+                  grouped: z
+                    .boolean()
+                    .openapi({
+                      description:
+                        'Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.',
+                    }),
                   id: z
                     .uuid()
                     .openapi({ description: 'Stable identifier of the concurrency key.' }),
@@ -398955,7 +401411,8 @@ export const getAccountsAccountIdWorkflowsConcurrencyKeyIdRoute = createRoute({
                     .positive()
                     .max(9007199254740991)
                     .openapi({
-                      description: 'Maximum number of steps that may concurrently hold this key.',
+                      description:
+                        'Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.',
                     }),
                   name: z
                     .string()
@@ -398977,7 +401434,14 @@ export const getAccountsAccountIdWorkflowsConcurrencyKeyIdRoute = createRoute({
                     }),
                 })
                 .openapi({
-                  required: ['id', 'name', 'limit', 'created_on', 'referencing_workflows'],
+                  required: [
+                    'id',
+                    'name',
+                    'limit',
+                    'grouped',
+                    'created_on',
+                    'referencing_workflows',
+                  ],
                 }),
               result_info: z
                 .object({
@@ -399241,7 +401705,8 @@ export const patchAccountsAccountIdWorkflowsConcurrencyKeyIdRoute = createRoute(
                 .positive()
                 .max(9007199254740991)
                 .openapi({
-                  description: 'Maximum number of steps that may concurrently hold this key.',
+                  description:
+                    'Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.',
                 }),
             })
             .openapi({ required: ['limit'] }),
@@ -399272,6 +401737,12 @@ export const patchAccountsAccountIdWorkflowsConcurrencyKeyIdRoute = createRoute(
               result: z
                 .object({
                   created_on: z.iso.datetime({ offset: true }),
+                  grouped: z
+                    .boolean()
+                    .openapi({
+                      description:
+                        'Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.',
+                    }),
                   id: z
                     .uuid()
                     .openapi({ description: 'Stable identifier of the concurrency key.' }),
@@ -399280,7 +401751,8 @@ export const patchAccountsAccountIdWorkflowsConcurrencyKeyIdRoute = createRoute(
                     .positive()
                     .max(9007199254740991)
                     .openapi({
-                      description: 'Maximum number of steps that may concurrently hold this key.',
+                      description:
+                        'Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.',
                     }),
                   name: z
                     .string()
@@ -399291,7 +401763,7 @@ export const patchAccountsAccountIdWorkflowsConcurrencyKeyIdRoute = createRoute(
                         'Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.',
                     }),
                 })
-                .openapi({ required: ['id', 'name', 'limit', 'created_on'] }),
+                .openapi({ required: ['id', 'name', 'limit', 'grouped', 'created_on'] }),
               result_info: z
                 .object({
                   count: z.number(),
@@ -403756,12 +406228,12 @@ export const getAccountsAccountIdZerotrustRoutesHostnameRoute = createRoute({
           required: false,
         },
       }).exactOptional(),
-      tunnel_id: TunnelTunnelId_2Schema.openapi({
+      tunnel_id: TunnelTunnelId_3Schema.openapi({
         param: {
           name: 'tunnel_id',
           in: 'query',
           description: 'If set, only list hostname routes that point to a specific tunnel.',
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
+          schema: { $ref: '#/components/schemas/tunnel_tunnel_id-3' },
           required: false,
         },
       }).exactOptional(),
@@ -403884,7 +406356,7 @@ export const postAccountsAccountIdZerotrustRoutesHostnameRoute = createRoute({
             .object({
               comment: TunnelHostnameCommentSchema.exactOptional(),
               hostname: TunnelHostnameSchema.exactOptional(),
-              tunnel_id: TunnelTunnelId_2Schema.exactOptional(),
+              tunnel_id: TunnelTunnelId_3Schema.exactOptional(),
             })
             .openapi({ required: [] }),
         },
@@ -404030,7 +406502,7 @@ export const patchAccountsAccountIdZerotrustRoutesHostnameHostnameRouteIdRoute =
             .object({
               comment: TunnelHostnameCommentSchema.exactOptional(),
               hostname: TunnelHostnameSchema.exactOptional(),
-              tunnel_id: TunnelTunnelId_2Schema.exactOptional(),
+              tunnel_id: TunnelTunnelId_3Schema.exactOptional(),
             })
             .openapi({ required: [] }),
         },
@@ -405087,7 +407559,7 @@ export const getAccountsAccountIdZtRiskScoringSummaryRoute = createRoute({
   tags: ['Zero Trust Risk Scoring'],
   summary: 'Get risk score info for all users in the account',
   description:
-    'Gets the users in an account that have risk events, with the highest risk level, the event\ncount, and the time of the last event for each user. The server reads risk events from at most\n180 days before the current time, and after the last reset of each user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n',
+    'Gets the users in an account that have risk events, with the highest recorded risk level, the event\ncount, and the time of the last event for each user. The server reads risk events from at most\n180 days before the current time, and after the last reset of each user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n',
   operationId: 'dlp-risk-score-summary-get',
   request: {
     params: z.object({ account_id: RiskScoringAccountIdParamsSchema }),
@@ -405133,7 +407605,7 @@ export const getAccountsAccountIdZtRiskScoringUserIdRoute = createRoute({
   tags: ['Zero Trust Risk Scoring'],
   summary: 'Get risk event/score information for a specific user',
   description:
-    'Gets the risk level, the last reset time, and the risk events of one user. The server reads\nrisk events from at most 180 days before the current time, and after the last reset of the user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n',
+    "Gets the highest recorded risk level after the user's last reset, the reset time, and the\nuser's event history. History can include events before the reset, up to 180 days ago.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n",
   operationId: 'dlp-risk-score-summary-get-for-user',
   request: {
     params: z.object({
@@ -553304,6 +555776,63 @@ export const getUserSubscriptionsRoute = createRoute({
   summary: 'Get User Subscriptions',
   description: "Lists all of a user's subscriptions.",
   operationId: 'user-subscription-get-user-subscriptions',
+  request: {
+    query: z.object({
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1),
+        )
+        .default(1)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page',
+            in: 'query',
+            schema: {
+              description: 'Page number of paginated results.',
+              type: 'integer',
+              default: 1,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'Page number of paginated results.',
+        }),
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(50),
+        )
+        .default(25)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'per_page',
+            in: 'query',
+            schema: {
+              description: 'Number of items per page.',
+              type: 'integer',
+              default: 25,
+              maximum: 50,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'Number of items per page.',
+        }),
+    }),
+  },
   responses: {
     200: {
       description: 'Get User Subscriptions response',
@@ -600285,6 +602814,61 @@ export const getAccountOrZoneAccountOrZoneIdSubscriptionsRoute = createRoute({
           schema: { $ref: '#/components/schemas/bill-subs_identifier' },
         },
       }),
+    }),
+    query: z.object({
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1),
+        )
+        .default(1)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page',
+            in: 'query',
+            schema: {
+              description: 'Page number of paginated results.',
+              type: 'integer',
+              default: 1,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'Page number of paginated results.',
+        }),
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(50),
+        )
+        .default(25)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'per_page',
+            in: 'query',
+            schema: {
+              description: 'Number of items per page.',
+              type: 'integer',
+              default: 25,
+              maximum: 50,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'Number of items per page.',
+        }),
     }),
   },
   responses: {

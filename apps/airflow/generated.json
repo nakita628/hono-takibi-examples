@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "generated": true,
     "config": "7d1d94a20a4885162cf9237ce386c74495e5cb58d41ba6876a54252dffa86fe9",
     "sources": {
       "https://raw.githubusercontent.com/apache/airflow/main/airflow-core/src/airflow/api_fastapi/core_api/openapi/v2-rest-api-generated.yaml": {
-        "etag": "W/\"dfde4adb4496565a49a1d416f68f120e9d2cbc8f4b22ff2d93f8997d1a552192\"",
-        "sha256": "948c8a3f7d7cd67dfad88bb22d6a6a01c030f9583f2da2e8464f9d1b60fa9897"
+        "etag": "W/\"2f26ef83b2ef528743a416e150d860bd934f9835881ae37cb88d0ed865257a33\"",
+        "sha256": "f62d2b6438d06753df06bbbebd53ce5140488210120462368453f5a2a01a5831"
       }
     },
     "typecheck": {

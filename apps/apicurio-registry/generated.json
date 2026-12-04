@@ -1,0 +1,18 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-04",
+    "generated": true,
+    "config": "9bc5391b5f73627c0a5958d12c46b1f32d201b33324e26d95ceea3cc45dfc993",
+    "sources": {
+      "https://raw.githubusercontent.com/Apicurio/apicurio-registry/main/app/src/main/resources-unfiltered/META-INF/resources/api-specifications/registry/v2/openapi.json": {
+        "etag": "W/\"69ee01bdea19d9222c2e94ebb3a05815fd199161483625929580a7a9bfb5fb63\"",
+        "sha256": "a70a9f626f97d5db5ee1a8e6cefaf4bb64f00b2b58b4c518e56a3ea7d171276a",
+        "canonical": "f3f0b13c866d1ba372f2a6736c294af849c5cc36cda5754df6a56559c91c2fbe"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

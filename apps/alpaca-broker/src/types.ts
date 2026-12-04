@@ -2460,12 +2460,17 @@ type Market =
   | 'BMO'
   | 'BNYM'
   | 'BOATS'
+  | 'BOSS'
+  | 'BRUCE'
   | 'CEUX'
   | 'CHIX'
+  | 'FX'
   | 'HKEX'
   | 'IEX'
   | 'IEXG'
   | 'ISE'
+  | 'JPX'
+  | 'KRX'
   | 'LSE'
   | 'MTA'
   | 'MTAA'
@@ -2477,24 +2482,35 @@ type Market =
   | 'OTCM'
   | 'SIFMA'
   | 'TADAWUL'
+  | 'XADS'
   | 'XAMS'
   | 'XBRU'
+  | 'XCSE'
   | 'XDUB'
+  | 'XDFM'
   | 'XETR'
   | 'XETRA'
+  | 'XHEL'
   | 'XHKG'
+  | 'XKRX'
   | 'XLIS'
   | 'XLON'
+  | 'XMIL'
   | 'XNAS'
   | 'XNYS'
+  | 'XOSL'
   | 'XPAR'
   | 'XSAU'
+  | 'XSTO'
+  | 'XTKS'
 type CalendarDay = {
   core_end: string
   core_start: string
   date: string
   lunch_end?: string
   lunch_start?: string
+  overnight_end?: string
+  overnight_start?: string
   post_end?: string
   post_start?: string
   pre_end?: string
@@ -2514,7 +2530,7 @@ type PublicMarket = {
   timezone: MarketTimezone
 }
 type PublicCalendarResp = { calendar: CalendarDay[]; market: PublicMarket }
-type Phase = 'closed' | 'pre' | 'core' | 'lunch' | 'post'
+type Phase = 'closed' | 'overnight' | 'pre' | 'core' | 'lunch' | 'post'
 type Clock = {
   is_market_day: boolean
   market: PublicMarket

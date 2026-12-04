@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getParseFormatsRoute, postParseRoute } from '../routes'
+import type { postParseRoute, getParseFormatsRoute } from '../routes'
 
 export const postParseRouteHandler: RouteHandler<typeof postParseRoute> = async (c) => {
   throw new Error('Not implemented')

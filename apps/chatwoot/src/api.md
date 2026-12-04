@@ -3155,7 +3155,16 @@ Get Details of Canned Responses in an Account
     "short_code": "string",
     "content": "string",
     "created_at": "string",
-    "updated_at": "string"
+    "updated_at": "string",
+    "files": [
+      {
+        "signed_id": "string",
+        "filename": "string",
+        "content_type": "string",
+        "byte_size": 0,
+        "file_url": "string"
+      }
+    ]
   }
 ]
 ```
@@ -3209,7 +3218,10 @@ curl https://app.chatwoot.com/api/v1/accounts/0/canned_responses \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "content": "Hello, {{contact.name}}! Welcome to our service.",
-    "short_code": "welcome"
+    "short_code": "welcome",
+    "files": [
+      "string"
+    ]
   }'
 ```
 
@@ -3222,7 +3234,10 @@ Add a new Canned Response to Account
 ```json
 {
   "content": "Hello, {{contact.name}}! Welcome to our service.",
-  "short_code": "welcome"
+  "short_code": "welcome",
+  "files": [
+    "string"
+  ]
 }
 ```
 
@@ -3234,6 +3249,7 @@ Add a new Canned Response to Account
 |body|body|[canned_response_create_update_payload](#schemacanned_response_create_update_payload)|true|none|
 |» content|body|string|false|Message content for canned response|
 |» short_code|body|string|false|Short Code for quick access of the canned response|
+|» files|body|[string]|false|Signed ids of the uploaded files to attach, up to 15. The list replaces the files already attached; send an empty list to remove them all, or leave it out to keep them.|
 
 > Example responses
 
@@ -3246,7 +3262,16 @@ Add a new Canned Response to Account
   "short_code": "string",
   "content": "string",
   "created_at": "string",
-  "updated_at": "string"
+  "updated_at": "string",
+  "files": [
+    {
+      "signed_id": "string",
+      "filename": "string",
+      "content_type": "string",
+      "byte_size": 0,
+      "file_url": "string"
+    }
+  ]
 }
 ```
 
@@ -3265,12 +3290,33 @@ Add a new Canned Response to Account
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "error": "Invalid attachment"
+}
+```
+
 <h3 id="add-a-new-canned-response-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Success|[canned_response](#schemacanned_response)|
 |403|Forbidden|Access denied|[bad_request_error](#schemabad_request_error)|
+|422|Unprocessable Entity|The request was not saved|Inline|
+
+<h3 id="add-a-new-canned-response-responseschema">Response Schema</h3>
+
+Status Code **422**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|A file id that matches no upload, or a missing canned response field|
+|error|string|true|none|none|
+|*oneOf*|object|false|none|A validation error, such as more than 15 files|
+|message|string|true|none|none|
+|attributes|[string]|true|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3360,7 +3406,10 @@ curl https://app.chatwoot.com/api/v1/accounts/0/canned_responses/0 \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "content": "Hello, {{contact.name}}! Welcome to our service.",
-    "short_code": "welcome"
+    "short_code": "welcome",
+    "files": [
+      "string"
+    ]
   }'
 ```
 
@@ -3373,7 +3422,10 @@ Update a Canned Response in Account
 ```json
 {
   "content": "Hello, {{contact.name}}! Welcome to our service.",
-  "short_code": "welcome"
+  "short_code": "welcome",
+  "files": [
+    "string"
+  ]
 }
 ```
 
@@ -3386,6 +3438,7 @@ Update a Canned Response in Account
 |body|body|[canned_response_create_update_payload](#schemacanned_response_create_update_payload)|true|none|
 |» content|body|string|false|Message content for canned response|
 |» short_code|body|string|false|Short Code for quick access of the canned response|
+|» files|body|[string]|false|Signed ids of the uploaded files to attach, up to 15. The list replaces the files already attached; send an empty list to remove them all, or leave it out to keep them.|
 
 > Example responses
 
@@ -3398,7 +3451,16 @@ Update a Canned Response in Account
   "short_code": "string",
   "content": "string",
   "created_at": "string",
-  "updated_at": "string"
+  "updated_at": "string",
+  "files": [
+    {
+      "signed_id": "string",
+      "filename": "string",
+      "content_type": "string",
+      "byte_size": 0,
+      "file_url": "string"
+    }
+  ]
 }
 ```
 
@@ -3432,6 +3494,14 @@ Update a Canned Response in Account
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "error": "Invalid attachment"
+}
+```
+
 <h3 id="update-canned-response-in-account-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -3439,6 +3509,19 @@ Update a Canned Response in Account
 |200|OK|Success|[canned_response](#schemacanned_response)|
 |403|Forbidden|Access denied|[bad_request_error](#schemabad_request_error)|
 |404|Not Found|Agent not found|[bad_request_error](#schemabad_request_error)|
+|422|Unprocessable Entity|The request was not saved|Inline|
+
+<h3 id="update-canned-response-in-account-responseschema">Response Schema</h3>
+
+Status Code **422**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|A file id that matches no upload, or a missing canned response field|
+|error|string|true|none|none|
+|*oneOf*|object|false|none|A validation error, such as more than 15 files|
+|message|string|true|none|none|
+|attributes|[string]|true|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17916,7 +17999,16 @@ This operation does not require authentication
   "short_code": "string",
   "content": "string",
   "created_at": "string",
-  "updated_at": "string"
+  "updated_at": "string",
+  "files": [
+    {
+      "signed_id": "string",
+      "filename": "string",
+      "content_type": "string",
+      "byte_size": 0,
+      "file_url": "string"
+    }
+  ]
 }
 ```
 
@@ -17924,12 +18016,13 @@ This operation does not require authentication
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer|false|none|ID of the canned response|
-|account_id|integer|false|none|Account Id|
-|short_code|string|false|none|Short Code for quick access of the canned response|
-|content|string|false|none|Message content for canned response|
-|created_at|string|false|none|The date and time when the canned response was created|
-|updated_at|string|false|none|The date and time when the canned response was updated|
+|id|integer|true|none|ID of the canned response|
+|account_id|integer|true|none|Account Id|
+|short_code|string|true|none|Short Code for quick access of the canned response|
+|content|string|true|none|Message content for canned response|
+|created_at|string|true|none|The date and time when the canned response was created|
+|updated_at|string|true|none|The date and time when the canned response was updated|
+|files|[object]|true|none|Files attached to the canned response|
 
 <h2 id="tocS_custom_attribute">custom_attribute</h2>
 <!-- backwards compatibility -->
@@ -20403,7 +20496,10 @@ Polymorphic sender payload returned by push_event_data. Available fields vary by
 ```json
 {
   "content": "Hello, {{contact.name}}! Welcome to our service.",
-  "short_code": "welcome"
+  "short_code": "welcome",
+  "files": [
+    "string"
+  ]
 }
 ```
 
@@ -20413,6 +20509,7 @@ Polymorphic sender payload returned by push_event_data. Available fields vary by
 |---|---|---|---|---|
 |content|string|false|none|Message content for canned response|
 |short_code|string|false|none|Short Code for quick access of the canned response|
+|files|[string]|false|none|Signed ids of the uploaded files to attach, up to 15. The list replaces the files already attached; send an empty list to remove them all, or leave it out to keep them.|
 
 <h2 id="tocS_custom_attribute_create_update_payload">custom_attribute_create_update_payload</h2>
 <!-- backwards compatibility -->

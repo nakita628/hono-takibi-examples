@@ -24327,6 +24327,7 @@ export const postApiRgwZoneRoute = createRoute({
               access_key: z.string().exactOptional(),
               default: z.boolean().default(false).exactOptional(),
               master: z.boolean().default(false).exactOptional(),
+              realm_name: z.string().exactOptional(),
               secret_key: z.string().exactOptional(),
               sync_from: z.string().default('').exactOptional(),
               sync_from_all: z.string().default('').exactOptional(),
@@ -24504,6 +24505,7 @@ export const putApiRgwZoneStorageClassRoute = createRoute({
               placement_target: z.string(),
               storage_class: z.string(),
               zone_name: z.string(),
+              zonegroup_name: z.string().default('').exactOptional(),
             })
             .openapi({ required: ['zone_name', 'placement_target', 'storage_class', 'data_pool'] }),
         },
@@ -24548,6 +24550,7 @@ export const postApiRgwZoneStorageClassRoute = createRoute({
               placement_target: z.string(),
               storage_class: z.string(),
               zone_name: z.string(),
+              zonegroup_name: z.string().default('').exactOptional(),
             })
             .openapi({ required: ['zone_name', 'placement_target', 'storage_class', 'data_pool'] }),
         },
@@ -24633,6 +24636,7 @@ export const putApiRgwZoneZoneNameRoute = createRoute({
               master: z.string().default('').exactOptional(),
               new_zone_name: z.string(),
               placement_target: z.string().default('').exactOptional(),
+              realm_name: z.string().exactOptional(),
               secret_key: z.string().default('').exactOptional(),
               storage_class: z.string().default('').exactOptional(),
               sync_from: z.string().default('').exactOptional(),
@@ -24845,6 +24849,19 @@ export const getApiRgwZonegroupGetPlacementTargetByPlacementIdPlacementIdRoute =
           param: { in: 'path', name: 'placement_id', required: true, schema: { type: 'string' } },
         }),
     }),
+    query: z.object({
+      zonegroup_name: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'zonegroup_name',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
   },
   responses: {
     200: {
@@ -24873,6 +24890,7 @@ export const putApiRgwZonegroupStorageClassRoute = createRoute({
           schema: z
             .object({
               placement_targets: z.string().exactOptional().openapi({ default: [] }),
+              realm_name: z.string().exactOptional(),
               zone_group: z.string(),
             })
             .openapi({ required: ['zone_group'] }),
@@ -24914,6 +24932,7 @@ export const postApiRgwZonegroupStorageClassRoute = createRoute({
           schema: z
             .object({
               placement_targets: z.string().exactOptional().openapi({ default: [] }),
+              realm_name: z.string().exactOptional(),
               zone_group: z.string(),
             })
             .openapi({ required: ['zone_group'] }),
@@ -24968,6 +24987,23 @@ export const deleteApiRgwZonegroupStorageClassPlacementIdStorageClassRoute = cre
         .openapi({
           param: { in: 'query', name: 'zone_name', schema: { type: 'string' }, required: false },
         }),
+      zonegroup_name: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            in: 'query',
+            name: 'zonegroup_name',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      realm_name: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: { in: 'query', name: 'realm_name', schema: { type: 'string' }, required: false },
+        }),
     }),
   },
   responses: {
@@ -25003,6 +25039,20 @@ export const getApiRgwZonegroupZonegroupNameRoute = createRoute({
         .string()
         .openapi({
           param: { in: 'path', name: 'zonegroup_name', required: true, schema: { type: 'string' } },
+        }),
+    }),
+    query: z.object({
+      realm_name: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            allowEmptyValue: true,
+            in: 'query',
+            name: 'realm_name',
+            schema: { type: 'string' },
+            required: false,
+          },
         }),
     }),
   },
@@ -25044,11 +25094,11 @@ export const putApiRgwZonegroupZonegroupNameRoute = createRoute({
               master: z.string().default('').exactOptional(),
               new_zonegroup_name: z.string(),
               placement_targets: z.string().exactOptional().openapi({ default: [] }),
-              realm_name: z.string(),
+              realm_name: z.string().exactOptional(),
               remove_zones: z.string().exactOptional().openapi({ default: [] }),
               zonegroup_endpoints: z.string().default('').exactOptional(),
             })
-            .openapi({ required: ['realm_name', 'new_zonegroup_name'] }),
+            .openapi({ required: ['new_zonegroup_name'] }),
         },
       },
     },

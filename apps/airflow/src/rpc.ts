@@ -1045,6 +1045,13 @@ export async function getApiV2TriggersTriggerId(
   return await parseResponse(client.api.v2.triggers[':trigger_id'].$get(args, options))
 }
 
+export async function getApiV2TriggersTriggerIdLogs(
+  args: InferRequestType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.triggers[':trigger_id'].logs.$get(args, options))
+}
+
 export async function getApiV2VariablesVariableKey(
   args: InferRequestType<(typeof client.api.v2.variables)[':variable_key']['$get']>,
   options?: ClientRequestOptions,

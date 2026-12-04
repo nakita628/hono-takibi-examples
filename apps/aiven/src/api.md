@@ -441,6 +441,7 @@ Machine-readable ``error_code`` fields are progressively added to Aiven endpoint
 - `project_limitation_not_found`
 - `project_move_invalid`
 - `project_move_organizations_internal_config_not_match`
+- `project_name_conflict`
 - `project_not_found`
 - `project_without_billing_group_must_be_assigned_from_account`
 - `query_validation_failed`
@@ -4134,11 +4135,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="list-account-billing-groups-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[AccountBillingGroupListResponse](#schemaaccountbillinggrouplistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="list-account-billing-groups-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7316,11 +7349,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="list-billing-groups-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupListResponse](#schemabillinggrouplistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="list-billing-groups-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7336,38 +7401,8 @@ tokenAuth & oauth2 ( Scopes: billing:read )
 ```bash
 curl https://api.aiven.io/billing-group \
   -X POST \
-  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  -d '{
-    "account_id": "a22ba494e096",
-    "address_lines": [
-      "Main Street 1"
-    ],
-    "billing_address_id": "addr4b1ff1asdfasdf",
-    "billing_contact_emails": [
-      {
-        "email": "jane@example.com"
-      }
-    ],
-    "billing_currency": "USD",
-    "billing_emails": [
-      {
-        "email": "jane@example.com"
-      }
-    ],
-    "billing_extra_text": "Purchase order: PO100018",
-    "billing_group_name": "my billing group",
-    "card_id": "9330c086-8781-11e5-89ff-5404a64abfef",
-    "city": "Helsinki",
-    "company": "My Company",
-    "copy_from_billing_group": "ffb3f0cd-5532-4eb9-8867-f2cac5823492",
-    "country_code": "FI",
-    "shipping_address_id": "addr4b1ff1asdfasdf",
-    "state": "",
-    "vat_id": "FI27957435",
-    "zip_code": "01234"
-  }'
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
 `POST /billing-group`
@@ -7377,82 +7412,6 @@ This operation is deprecated
 </aside>
 
 <p>The API endpoint /v1/billing-group is deprecated. Use https://api.aiven.io/v1/organization/{organization_id}/billing-groups instead. It will be removed on 2026-09-22.</p>
-
-> Body parameter
-
-```json
-{
-  "account_id": "a22ba494e096",
-  "address_lines": [
-    "Main Street 1"
-  ],
-  "billing_address_id": "addr4b1ff1asdfasdf",
-  "billing_contact_emails": [
-    {
-      "email": "jane@example.com"
-    }
-  ],
-  "billing_currency": "USD",
-  "billing_emails": [
-    {
-      "email": "jane@example.com"
-    }
-  ],
-  "billing_extra_text": "Purchase order: PO100018",
-  "billing_group_name": "my billing group",
-  "card_id": "9330c086-8781-11e5-89ff-5404a64abfef",
-  "city": "Helsinki",
-  "company": "My Company",
-  "copy_from_billing_group": "ffb3f0cd-5532-4eb9-8867-f2cac5823492",
-  "country_code": "FI",
-  "shipping_address_id": "addr4b1ff1asdfasdf",
-  "state": "",
-  "vat_id": "FI27957435",
-  "zip_code": "01234"
-}
-```
-
-<h3 id="create-a-billing-group-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|body|body|[BillingGroupCreateRequestBody](#schemabillinggroupcreaterequestbody)|false|none|
-|» account_id|body|string|false|Account ID|
-|» address_lines|body|[string]|false|Address lines|
-|» billing_address_id|body|string|false|Address ID|
-|» billing_contact_emails|body|[object]|false|List of billing groups contact email addresses|
-|» » email|body|string|true|User email address|
-|» billing_currency|body|string|false|Billing currency|
-|» billing_emails|body|[object]|false|List of project billing email addresses|
-|» » email|body|string|true|User email address|
-|» billing_extra_text|body|string|false|Extra text to be included in all project invoices, e.g. purchase order or cost center number|
-|» billing_group_name|body|string|true|Billing group name|
-|» card_id|body|string|false|Credit card ID|
-|» city|body|string|false|Address city|
-|» company|body|string|false|Name of a company|
-|» copy_from_billing_group|body|string|false|Billing group ID|
-|» country_code|body|string|false|Two letter country code for billing country|
-|» shipping_address_id|body|string|false|Address ID|
-|» state|body|string|false|Address state or province|
-|» vat_id|body|string|false|EU VAT Identification Number|
-|» zip_code|body|string|false|Address zip code|
-
-#### Enumerated Values
-
-|Parameter|Value|
-|---|---|
-|» billing_currency|AUD|
-|» billing_currency|CAD|
-|» billing_currency|CHF|
-|» billing_currency|DKK|
-|» billing_currency|EUR|
-|» billing_currency|GBP|
-|» billing_currency|JPY|
-|» billing_currency|NOK|
-|» billing_currency|NZD|
-|» billing_currency|SEK|
-|» billing_currency|SGD|
-|» billing_currency|USD|
 
 > Example responses
 
@@ -7518,11 +7477,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="create-a-billing-group-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupCreateResponse](#schemabillinggroupcreateresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="create-a-billing-group-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7732,11 +7723,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="get-billing-group-details-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupGetResponse](#schemabillinggroupgetresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="get-billing-group-details-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7752,37 +7775,8 @@ tokenAuth & oauth2 ( Scopes: billing:read )
 ```bash
 curl https://api.aiven.io/billing-group/string \
   -X PUT \
-  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  -d '{
-    "account_id": "a22ba494e096",
-    "address_lines": [
-      "Main Street 1"
-    ],
-    "billing_address_id": "addr4b1ff1asdfasdf",
-    "billing_contact_emails": [
-      {
-        "email": "jane@example.com"
-      }
-    ],
-    "billing_currency": "USD",
-    "billing_emails": [
-      {
-        "email": "jane@example.com"
-      }
-    ],
-    "billing_extra_text": "Purchase order: PO100018",
-    "billing_group_name": "my billing group",
-    "card_id": "9330c086-8781-11e5-89ff-5404a64abfef",
-    "city": "Helsinki",
-    "company": "My Company",
-    "country_code": "FI",
-    "shipping_address_id": "addr4b1ff1asdfasdf",
-    "state": "",
-    "vat_id": "FI27957435",
-    "zip_code": "01234"
-  }'
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
 `PUT /billing-group/{billing_group_id}`
@@ -7793,80 +7787,11 @@ This operation is deprecated
 
 <p>The API endpoint /v1/billing-group/{billing_group_id} is deprecated. Use https://api.aiven.io/v1/organization/{organization_id}/billing-group/{billing_group_id} instead. It will be removed on 2026-09-22.</p>
 
-> Body parameter
-
-```json
-{
-  "account_id": "a22ba494e096",
-  "address_lines": [
-    "Main Street 1"
-  ],
-  "billing_address_id": "addr4b1ff1asdfasdf",
-  "billing_contact_emails": [
-    {
-      "email": "jane@example.com"
-    }
-  ],
-  "billing_currency": "USD",
-  "billing_emails": [
-    {
-      "email": "jane@example.com"
-    }
-  ],
-  "billing_extra_text": "Purchase order: PO100018",
-  "billing_group_name": "my billing group",
-  "card_id": "9330c086-8781-11e5-89ff-5404a64abfef",
-  "city": "Helsinki",
-  "company": "My Company",
-  "country_code": "FI",
-  "shipping_address_id": "addr4b1ff1asdfasdf",
-  "state": "",
-  "vat_id": "FI27957435",
-  "zip_code": "01234"
-}
-```
-
 <h3 id="update-billing-group-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |billing_group_id|path|string|true|Billing group id|
-|body|body|[BillingGroupUpdateRequestBody](#schemabillinggroupupdaterequestbody)|false|none|
-|» account_id|body|string|false|Account ID|
-|» address_lines|body|[string]|false|Address lines|
-|» billing_address_id|body|string|false|Address ID|
-|» billing_contact_emails|body|[object]|false|List of billing groups contact email addresses|
-|» » email|body|string|true|User email address|
-|» billing_currency|body|string|false|Billing currency|
-|» billing_emails|body|[object]|false|List of project billing email addresses|
-|» » email|body|string|true|User email address|
-|» billing_extra_text|body|string|false|Extra text to be included in all project invoices, e.g. purchase order or cost center number|
-|» billing_group_name|body|string|false|Billing group name|
-|» card_id|body|string|false|Credit card ID|
-|» city|body|string|false|Address city|
-|» company|body|string|false|Name of a company|
-|» country_code|body|string|false|Two letter country code for billing country|
-|» shipping_address_id|body|string|false|Address ID|
-|» state|body|string|false|Address state or province|
-|» vat_id|body|string|false|EU VAT Identification Number|
-|» zip_code|body|string|false|Address zip code|
-
-#### Enumerated Values
-
-|Parameter|Value|
-|---|---|
-|» billing_currency|AUD|
-|» billing_currency|CAD|
-|» billing_currency|CHF|
-|» billing_currency|DKK|
-|» billing_currency|EUR|
-|» billing_currency|GBP|
-|» billing_currency|JPY|
-|» billing_currency|NOK|
-|» billing_currency|NZD|
-|» billing_currency|SEK|
-|» billing_currency|SGD|
-|» billing_currency|USD|
 
 > Example responses
 
@@ -7932,11 +7857,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="update-billing-group-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupUpdateResponse](#schemabillinggroupupdateresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="update-billing-group-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7987,11 +7944,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="delete-billing-group-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupDeleteResponse](#schemabillinggroupdeleteresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="delete-billing-group-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8822,11 +8811,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="assign-project-to-billing-group-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupProjectAssignResponse](#schemabillinggroupprojectassignresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="assign-project-to-billing-group-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8883,11 +8904,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="get-projects-assigned-to-billing-group-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupProjectListResponse](#schemabillinggroupprojectlistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="get-projects-assigned-to-billing-group-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8938,11 +8991,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="assign-projects-to-billing-group-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupProjectsAssignResponse](#schemabillinggroupprojectsassignresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="assign-projects-to-billing-group-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9002,11 +9087,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="get-a-single-invoice-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[InvoiceGetResponse](#schemainvoicegetresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="get-a-single-invoice-1-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -25626,11 +25743,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="claim-a-credit-code-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[ProjectCreditsClaimResponse](#schemaprojectcreditsclaimresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="claim-a-credit-code-1-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44522,6 +44671,14 @@ curl https://api.aiven.io/project/string/service \
 |---|---|---|---|---|
 |project|path|string|true|Project name|
 |include_secrets|query|boolean|false|Explicitly indicates that the client wants to read secrets that might be returned by this endpoint.|
+|view|query|string|false|How much of each service to return. full (default) returns every field. basic returns what a list of services shows, without secrets. It leaves out acl, backups, cloud_references, components, connection_info, connection_pools, databases, kafka_acl, schema_registry_acl, service_type_description, service_uri_params, tech_emails, topics, users and the user config fields that hold secrets. Integrations have no user config or status. service_uri has its password redacted. Both views warn about Kafka users with expiring certificates in service_notifications. basic can't be combined with include_secrets=true.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|view|full|
+|view|basic|
 
 > Example responses
 
@@ -44731,9 +44888,13 @@ curl https://api.aiven.io/project/string/service \
           "metadata": {
             "end_of_life_help_article_url": "string",
             "end_of_life_policy_url": "string",
+            "expiring_cert_not_valid_after_time": "string",
             "service_end_of_life_time": "string",
             "upgrade_to_service_type": "string",
-            "upgrade_to_version": "string"
+            "upgrade_to_version": "string",
+            "usernames": [
+              "string"
+            ]
           },
           "type": "service_end_of_life"
         }
@@ -45215,9 +45376,13 @@ curl https://api.aiven.io/project/string/service \
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -46065,9 +46230,13 @@ curl https://api.aiven.io/project/string/service/string \
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -46466,9 +46635,13 @@ curl https://api.aiven.io/project/string/service/string \
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -48434,9 +48607,13 @@ This operation is deprecated
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -48661,9 +48838,6 @@ curl https://api.aiven.io/project/string/service/string/task \
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
-    "create_searchable_snapshot": {
-      "indices": "my-index"
-    },
     "create_user_backup": {
       "backup_name": "influxdb-backup"
     },
@@ -48693,9 +48867,6 @@ curl https://api.aiven.io/project/string/service/string/task \
 
 ```json
 {
-  "create_searchable_snapshot": {
-    "indices": "my-index"
-  },
   "create_user_backup": {
     "backup_name": "influxdb-backup"
   },
@@ -48726,8 +48897,6 @@ curl https://api.aiven.io/project/string/service/string/task \
 |project|path|string|true|Project name|
 |service_name|path|string|true|Service name|
 |body|body|[ServiceTaskCreateRequestBody](#schemaservicetaskcreaterequestbody)|false|none|
-|» create_searchable_snapshot|body|object|false|Move indices to a searchable snaphshot|
-|» » indices|body|string|true|The indices to move to a searchable snapshot. Use , to create a list of indexes, * to specify an index pattern, and - to exclude certain indexes.|
 |» create_user_backup|body|object|false|Payload to be used with create_user_backup|
 |» » backup_name|body|string|true|The output file name.|
 |» dataset_import|body|object|false|Payload to be used with dataset_import|
@@ -48756,7 +48925,6 @@ curl https://api.aiven.io/project/string/service/string/task \
 |» task_type|migration_check|
 |» task_type|dataset_import|
 |» task_type|create_user_backup|
-|» task_type|create_searchable_snapshot|
 
 > Example responses
 
@@ -49484,9 +49652,13 @@ curl https://api.aiven.io/project/string/service/string/user/string \
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -49857,9 +50029,13 @@ curl https://api.aiven.io/project/string/service/string/user/string/credentials/
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -57423,86 +57599,6 @@ OrganizationAuthDomainListResponse
 |---|---|---|---|---|
 |domains|[object]|true|none|List of domains for the organization|
 
-<h2 id="tocS_BillingGroupCreateRequestBody">BillingGroupCreateRequestBody</h2>
-<!-- backwards compatibility -->
-<a id="schemabillinggroupcreaterequestbody"></a>
-<a id="schema_BillingGroupCreateRequestBody"></a>
-<a id="tocSbillinggroupcreaterequestbody"></a>
-<a id="tocsbillinggroupcreaterequestbody"></a>
-
-```json
-{
-  "account_id": "string",
-  "address_lines": [
-    "string"
-  ],
-  "billing_address_id": "string",
-  "billing_contact_emails": [
-    {
-      "email": "string"
-    }
-  ],
-  "billing_currency": "AUD",
-  "billing_emails": [
-    {
-      "email": "string"
-    }
-  ],
-  "billing_extra_text": "string",
-  "billing_group_name": "string",
-  "card_id": "string",
-  "city": "string",
-  "company": "string",
-  "copy_from_billing_group": "stringstringstringstringstringstring",
-  "country_code": "st",
-  "shipping_address_id": "string",
-  "state": "string",
-  "vat_id": "string",
-  "zip_code": "string"
-}
-```
-
-BillingGroupCreateRequestBody
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|account_id|string|false|none|Account ID|
-|address_lines|[string]|false|none|Address lines|
-|billing_address_id|string|false|none|Address ID|
-|billing_contact_emails|[object]|false|none|List of billing groups contact email addresses|
-|billing_currency|string|false|none|Billing currency|
-|billing_emails|[object]|false|none|List of project billing email addresses|
-|billing_extra_text|string|false|none|Extra text to be included in all project invoices, e.g. purchase order or cost center number|
-|billing_group_name|string|true|none|Billing group name|
-|card_id|string|false|none|Credit card ID|
-|city|string|false|none|Address city|
-|company|string|false|none|Name of a company|
-|copy_from_billing_group|string|false|none|Billing group ID|
-|country_code|string|false|none|Two letter country code for billing country|
-|shipping_address_id|string|false|none|Address ID|
-|state|string|false|none|Address state or province|
-|vat_id|string|false|none|EU VAT Identification Number|
-|zip_code|string|false|none|Address zip code|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|billing_currency|AUD|
-|billing_currency|CAD|
-|billing_currency|CHF|
-|billing_currency|DKK|
-|billing_currency|EUR|
-|billing_currency|GBP|
-|billing_currency|JPY|
-|billing_currency|NOK|
-|billing_currency|NZD|
-|billing_currency|SEK|
-|billing_currency|SGD|
-|billing_currency|USD|
-
 <h2 id="tocS_BillingGroupCreateResponse">BillingGroupCreateResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemabillinggroupcreateresponse"></a>
@@ -58174,84 +58270,6 @@ BillingGroupProjectsAssignResponse
 |---|---|---|---|---|
 |errors|[object]|false|none|List of errors occurred during request processing|
 |message|string|false|none|Printable result of the request|
-
-<h2 id="tocS_BillingGroupUpdateRequestBody">BillingGroupUpdateRequestBody</h2>
-<!-- backwards compatibility -->
-<a id="schemabillinggroupupdaterequestbody"></a>
-<a id="schema_BillingGroupUpdateRequestBody"></a>
-<a id="tocSbillinggroupupdaterequestbody"></a>
-<a id="tocsbillinggroupupdaterequestbody"></a>
-
-```json
-{
-  "account_id": "string",
-  "address_lines": [
-    "string"
-  ],
-  "billing_address_id": "string",
-  "billing_contact_emails": [
-    {
-      "email": "string"
-    }
-  ],
-  "billing_currency": "AUD",
-  "billing_emails": [
-    {
-      "email": "string"
-    }
-  ],
-  "billing_extra_text": "string",
-  "billing_group_name": "string",
-  "card_id": "string",
-  "city": "string",
-  "company": "string",
-  "country_code": "st",
-  "shipping_address_id": "string",
-  "state": "string",
-  "vat_id": "string",
-  "zip_code": "string"
-}
-```
-
-BillingGroupUpdateRequestBody
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|account_id|string|false|none|Account ID|
-|address_lines|[string]|false|none|Address lines|
-|billing_address_id|string|false|none|Address ID|
-|billing_contact_emails|[object]|false|none|List of billing groups contact email addresses|
-|billing_currency|string|false|none|Billing currency|
-|billing_emails|[object]|false|none|List of project billing email addresses|
-|billing_extra_text|string|false|none|Extra text to be included in all project invoices, e.g. purchase order or cost center number|
-|billing_group_name|string|false|none|Billing group name|
-|card_id|string|false|none|Credit card ID|
-|city|string|false|none|Address city|
-|company|string|false|none|Name of a company|
-|country_code|string|false|none|Two letter country code for billing country|
-|shipping_address_id|string|false|none|Address ID|
-|state|string|false|none|Address state or province|
-|vat_id|string|false|none|EU VAT Identification Number|
-|zip_code|string|false|none|Address zip code|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|billing_currency|AUD|
-|billing_currency|CAD|
-|billing_currency|CHF|
-|billing_currency|DKK|
-|billing_currency|EUR|
-|billing_currency|GBP|
-|billing_currency|JPY|
-|billing_currency|NOK|
-|billing_currency|NZD|
-|billing_currency|SEK|
-|billing_currency|SGD|
-|billing_currency|USD|
 
 <h2 id="tocS_BillingGroupUpdateResponse">BillingGroupUpdateResponse</h2>
 <!-- backwards compatibility -->
@@ -78113,9 +78131,13 @@ ServiceCreateRequestBody
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -78693,9 +78715,13 @@ ServiceEnableWritesResponse
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -79042,9 +79068,13 @@ ServiceGetMigrationStatusResponse
           "metadata": {
             "end_of_life_help_article_url": "string",
             "end_of_life_policy_url": "string",
+            "expiring_cert_not_valid_after_time": "string",
             "service_end_of_life_time": "string",
             "upgrade_to_service_type": "string",
-            "upgrade_to_version": "string"
+            "upgrade_to_version": "string",
+            "usernames": [
+              "string"
+            ]
           },
           "type": "service_end_of_life"
         }
@@ -80558,9 +80588,13 @@ ServiceServiceTypeUpdateRequestBody
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -80658,9 +80692,6 @@ ServiceServiceTypeUpdateResponse
 
 ```json
 {
-  "create_searchable_snapshot": {
-    "indices": "string"
-  },
   "create_user_backup": {
     "backup_name": "string"
   },
@@ -80690,7 +80721,6 @@ ServiceTaskCreateRequestBody
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|create_searchable_snapshot|object|false|none|Move indices to a searchable snaphshot|
 |create_user_backup|object|false|none|Payload to be used with create_user_backup|
 |dataset_import|object|false|none|Payload to be used with dataset_import|
 |migration_check|object|false|none|Payload to be used with migration_check|
@@ -80706,7 +80736,6 @@ ServiceTaskCreateRequestBody
 |task_type|migration_check|
 |task_type|dataset_import|
 |task_type|create_user_backup|
-|task_type|create_searchable_snapshot|
 
 <h2 id="tocS_ServiceTaskCreateResponse">ServiceTaskCreateResponse</h2>
 <!-- backwards compatibility -->
@@ -81056,9 +81085,13 @@ ServiceUpdateRequestBody
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -81562,9 +81595,13 @@ ServiceUserCredentialsModifyRequestBody
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }
@@ -81863,9 +81900,13 @@ ServiceUserCredentialsModifyResponse
         "metadata": {
           "end_of_life_help_article_url": "string",
           "end_of_life_policy_url": "string",
+          "expiring_cert_not_valid_after_time": "string",
           "service_end_of_life_time": "string",
           "upgrade_to_service_type": "string",
-          "upgrade_to_version": "string"
+          "upgrade_to_version": "string",
+          "usernames": [
+            "string"
+          ]
         },
         "type": "service_end_of_life"
       }

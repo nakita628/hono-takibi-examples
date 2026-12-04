@@ -1,7 +1,7 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.12",
-    "date": "2026-11-25",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-04",
     "generated": true,
     "config": "1fb03cc87b3e87623ac93eb893f26e85c9d2fbac60f1f05ec2f0dc1068afa24f",
     "sources": {
@@ -170,16 +170,16 @@
         "sha256": "7b23aef22baf1a1e9ccd0a51a1c7ca0067477256fd0a030138b4ad3ff5fd8591"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/beacon/states/sync_committees.yaml": {
-        "etag": "W/\"35d46e09ea99624f1b8206f780517db48732b4b342da9becc7aa563580966b22\"",
-        "sha256": "1097fced79dd2d153e95ce1e6a788f9d117bba801d9e3e44eca3b1d3c8042b36"
+        "etag": "W/\"0981522c3aa6a9359a4fe5d047a3960aab13778597c5db02a82c6cfc32b8d3a0\"",
+        "sha256": "dbdb59e9c95d4f6793d2e15c22c4ca89163dc2244dc4800183c09ded740dd381"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/beacon/states/validator_balances.yaml": {
         "etag": "W/\"45c7fa40e2c909cdc50d3260dc6c0acd78653cf5a7be75e28eb026ebb5365755\"",
         "sha256": "4b48f78c2ce3f23387641f99c46f888725b0943c442bf92dc4024fea75fb3ce0"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/beacon/states/validator_identities.yaml": {
-        "etag": "W/\"fd0b344eda791694586a6a88bed93df9c8cf3b637e3ada85290e39933ce1f46c\"",
-        "sha256": "2dc722827b1e4a06112312f76751734538ab2d7225e1b14abc85c405bde92739"
+        "etag": "W/\"5c5b0e806ca562ed4e88b8dca7f5048773909a922b18953d3b91006bd12b7fc8\"",
+        "sha256": "24de12176d6ee4748dc805e402dc3279e54ebdd9bdc52b2a38cc595b83b18c5f"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/beacon/states/validator.yaml": {
         "etag": "W/\"c593d55aae0e27ea4cf2f4924d1e9bc8c1942c481873ac731c480db81f50998c\"",
@@ -222,8 +222,8 @@
         "sha256": "51ca99d94c57072cfaffca66351129e61c733eb648d32f7f5f537ad331b5e216"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/eventstream/index.yaml": {
-        "etag": "W/\"c5f5c702ad2b8e699dbd2eb5f41e990ab7fee306b5c5ac33599cff6caba9fb68\"",
-        "sha256": "68f7dd07a96ea0eccf99369f06021d6755a2ad503c691cbb6f78d16c9a7dd2e7"
+        "etag": "W/\"321c65389fc2e36f62ed5974006570afc70dabc0c14e2ed06a5782025146b438\"",
+        "sha256": "b2588e5088ab19a73485256b3c4fec82c4b62302efd2995c6c80aa435a32582f"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/node/health.yaml": {
         "etag": "W/\"9b6fcbd28c946c6e3df644544e2eb53e41887348ae6e4a5ec7a58ba1e7bc28d8\"",
@@ -342,8 +342,8 @@
         "sha256": "57a4d84b2a4f1639c6f362648402c8c81bd7c0313b9168fb24febe3ac9b102b2"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/validator/sync_committee_selections.yaml": {
-        "etag": "W/\"838d2b3b1da205d53328f0f3e1cd4469aba940266c606c503c409664a0fa6864\"",
-        "sha256": "bcb6a6b8cea7c32c72b10f9d9e06746636bfd4730169ac37a779ea46cdd49076"
+        "etag": "W/\"41b5fbcc8b0d621875e1cf6bf631c3678c0a48c97191811e128e27d2d163f77f\"",
+        "sha256": "a11f4962d7b3490087b7a61a6d51e07182ca284a24bd585bba14572d3f15b21e"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/apis/validator/sync_committee_subscriptions.yaml": {
         "etag": "W/\"c1748a6c1ac80e24bf34a410ef1424cf4e5178969febc5869d85a57182fd93eb\"",
@@ -506,8 +506,8 @@
         "sha256": "d813f0002d2334344ee3e9a2e6650d8ca173d6bc4dd7ac507dce849788434fa2"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/types/fulu/block_contents.yaml": {
-        "etag": "W/\"8e5f08dfe4bcfdaecb88c8ab636d0162b8a767e368957a8d49344cb9ca02566e\"",
-        "sha256": "094aa5fade551a920744c65883266f64c056dbba6d6096b6e077c72295f3d383"
+        "etag": "W/\"73e4cbdccf837022e9dbe466338f07bb3c32af68cf413b96791f492e9b0a3211\"",
+        "sha256": "0e482769c12fd6dc1618f1868d024e7e404211d2bed723218f5a19b1e38c3135"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/types/fulu/data_column_sidecar.yaml": {
         "etag": "W/\"132e60bcbb4f9ec082721341dd1a40e8df0f7ab3f7ea2957964fd04152b67c86\"",

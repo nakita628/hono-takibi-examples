@@ -264,6 +264,12 @@ import {
   deleteAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute,
   getAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute,
   putAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute,
+  postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute,
+  deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+  patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRoute,
   getAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRoute,
   postAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRoute,
   deleteAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsIdRoute,
@@ -2436,11 +2442,6 @@ import {
   patchAccountsAccountIdTriggersScriptNameRoute,
   putAccountsAccountIdTriggersScriptNameRoute,
   getAccountsAccountIdTunnelsRoute,
-  getAccountsAccountIdTunnelsTunnelIdHostnamesRoute,
-  postAccountsAccountIdTunnelsTunnelIdHostnamesRoute,
-  deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
-  getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
-  patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
   getAccountsAccountIdUrlscannerResponseResponseIdRoute,
   getAccountsAccountIdUrlscannerScanRoute,
   postAccountsAccountIdUrlscannerScanRoute,
@@ -2502,6 +2503,11 @@ import {
   patchAccountsAccountIdVulnScannerTargetEnvironmentsTargetEnvironmentIdRoute,
   putAccountsAccountIdVulnScannerTargetEnvironmentsTargetEnvironmentIdRoute,
   getAccountsAccountIdWaitingRoomsRoute,
+  getAccountsAccountIdWarpTunnelIdHostnamesRoute,
+  postAccountsAccountIdWarpTunnelIdHostnamesRoute,
+  deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
+  getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
+  patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
   getAccountsAccountIdWarpConnectorRoute,
   postAccountsAccountIdWarpConnectorRoute,
   deleteAccountsAccountIdWarpConnectorTunnelIdRoute,
@@ -2512,6 +2518,11 @@ import {
   getAccountsAccountIdWarpConnectorTunnelIdConnectionsRoute,
   getAccountsAccountIdWarpConnectorTunnelIdConnectorsConnectorIdRoute,
   putAccountsAccountIdWarpConnectorTunnelIdFailoverRoute,
+  getAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute,
+  postAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute,
+  deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
+  getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
+  patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
   getAccountsAccountIdWarpConnectorTunnelIdTokenRoute,
   getAccountsAccountIdWorkersAccountSettingsRoute,
   putAccountsAccountIdWorkersAccountSettingsRoute,
@@ -4222,6 +4233,12 @@ import {
   deleteAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRouteHandler,
   getAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRouteHandler,
   putAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRouteHandler,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRouteHandler,
+  postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRouteHandler,
+  deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler,
+  patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRouteHandler,
   getAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRouteHandler,
   postAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRouteHandler,
   deleteAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsIdRouteHandler,
@@ -6394,11 +6411,6 @@ import {
   patchAccountsAccountIdTriggersScriptNameRouteHandler,
   putAccountsAccountIdTriggersScriptNameRouteHandler,
   getAccountsAccountIdTunnelsRouteHandler,
-  getAccountsAccountIdTunnelsTunnelIdHostnamesRouteHandler,
-  postAccountsAccountIdTunnelsTunnelIdHostnamesRouteHandler,
-  deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler,
-  getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler,
-  patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler,
   getAccountsAccountIdUrlscannerResponseResponseIdRouteHandler,
   getAccountsAccountIdUrlscannerScanRouteHandler,
   postAccountsAccountIdUrlscannerScanRouteHandler,
@@ -6460,6 +6472,11 @@ import {
   patchAccountsAccountIdVulnScannerTargetEnvironmentsTargetEnvironmentIdRouteHandler,
   putAccountsAccountIdVulnScannerTargetEnvironmentsTargetEnvironmentIdRouteHandler,
   getAccountsAccountIdWaitingRoomsRouteHandler,
+  getAccountsAccountIdWarpTunnelIdHostnamesRouteHandler,
+  postAccountsAccountIdWarpTunnelIdHostnamesRouteHandler,
+  deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler,
+  getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler,
+  patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler,
   getAccountsAccountIdWarpConnectorRouteHandler,
   postAccountsAccountIdWarpConnectorRouteHandler,
   deleteAccountsAccountIdWarpConnectorTunnelIdRouteHandler,
@@ -6470,6 +6487,11 @@ import {
   getAccountsAccountIdWarpConnectorTunnelIdConnectionsRouteHandler,
   getAccountsAccountIdWarpConnectorTunnelIdConnectorsConnectorIdRouteHandler,
   putAccountsAccountIdWarpConnectorTunnelIdFailoverRouteHandler,
+  getAccountsAccountIdWarpConnectorTunnelIdHostnamesRouteHandler,
+  postAccountsAccountIdWarpConnectorTunnelIdHostnamesRouteHandler,
+  deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler,
+  getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler,
+  patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler,
   getAccountsAccountIdWarpConnectorTunnelIdTokenRouteHandler,
   getAccountsAccountIdWorkersAccountSettingsRouteHandler,
   putAccountsAccountIdWorkersAccountSettingsRouteHandler,
@@ -8917,6 +8939,30 @@ export const api = app
   .openapi(
     putAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute,
     putAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute,
+    getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRouteHandler,
+  )
+  .openapi(
+    postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute,
+    postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRouteHandler,
+  )
+  .openapi(
+    deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+    deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+    getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler,
+  )
+  .openapi(
+    patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+    patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRoute,
+    getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRouteHandler,
   )
   .openapi(
     getAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRoute,
@@ -16923,26 +16969,6 @@ export const api = app
   )
   .openapi(getAccountsAccountIdTunnelsRoute, getAccountsAccountIdTunnelsRouteHandler)
   .openapi(
-    getAccountsAccountIdTunnelsTunnelIdHostnamesRoute,
-    getAccountsAccountIdTunnelsTunnelIdHostnamesRouteHandler,
-  )
-  .openapi(
-    postAccountsAccountIdTunnelsTunnelIdHostnamesRoute,
-    postAccountsAccountIdTunnelsTunnelIdHostnamesRouteHandler,
-  )
-  .openapi(
-    deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
-    deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler,
-  )
-  .openapi(
-    getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
-    getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler,
-  )
-  .openapi(
-    patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
-    patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler,
-  )
-  .openapi(
     getAccountsAccountIdUrlscannerResponseResponseIdRoute,
     getAccountsAccountIdUrlscannerResponseResponseIdRouteHandler,
   )
@@ -17180,6 +17206,26 @@ export const api = app
     putAccountsAccountIdVulnScannerTargetEnvironmentsTargetEnvironmentIdRouteHandler,
   )
   .openapi(getAccountsAccountIdWaitingRoomsRoute, getAccountsAccountIdWaitingRoomsRouteHandler)
+  .openapi(
+    getAccountsAccountIdWarpTunnelIdHostnamesRoute,
+    getAccountsAccountIdWarpTunnelIdHostnamesRouteHandler,
+  )
+  .openapi(
+    postAccountsAccountIdWarpTunnelIdHostnamesRoute,
+    postAccountsAccountIdWarpTunnelIdHostnamesRouteHandler,
+  )
+  .openapi(
+    deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
+    deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
+    getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler,
+  )
+  .openapi(
+    patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
+    patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler,
+  )
   .openapi(getAccountsAccountIdWarpConnectorRoute, getAccountsAccountIdWarpConnectorRouteHandler)
   .openapi(postAccountsAccountIdWarpConnectorRoute, postAccountsAccountIdWarpConnectorRouteHandler)
   .openapi(
@@ -17213,6 +17259,26 @@ export const api = app
   .openapi(
     putAccountsAccountIdWarpConnectorTunnelIdFailoverRoute,
     putAccountsAccountIdWarpConnectorTunnelIdFailoverRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute,
+    getAccountsAccountIdWarpConnectorTunnelIdHostnamesRouteHandler,
+  )
+  .openapi(
+    postAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute,
+    postAccountsAccountIdWarpConnectorTunnelIdHostnamesRouteHandler,
+  )
+  .openapi(
+    deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
+    deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler,
+  )
+  .openapi(
+    getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
+    getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler,
+  )
+  .openapi(
+    patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
+    patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler,
   )
   .openapi(
     getAccountsAccountIdWarpConnectorTunnelIdTokenRoute,

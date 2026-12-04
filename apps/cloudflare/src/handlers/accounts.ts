@@ -264,6 +264,12 @@ import type {
   deleteAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute,
   getAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute,
   putAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute,
+  postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute,
+  deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+  patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute,
+  getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRoute,
   getAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRoute,
   postAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRoute,
   deleteAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsIdRoute,
@@ -2436,11 +2442,6 @@ import type {
   patchAccountsAccountIdTriggersScriptNameRoute,
   putAccountsAccountIdTriggersScriptNameRoute,
   getAccountsAccountIdTunnelsRoute,
-  getAccountsAccountIdTunnelsTunnelIdHostnamesRoute,
-  postAccountsAccountIdTunnelsTunnelIdHostnamesRoute,
-  deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
-  getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
-  patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute,
   getAccountsAccountIdUrlscannerResponseResponseIdRoute,
   getAccountsAccountIdUrlscannerScanRoute,
   postAccountsAccountIdUrlscannerScanRoute,
@@ -2502,6 +2503,11 @@ import type {
   patchAccountsAccountIdVulnScannerTargetEnvironmentsTargetEnvironmentIdRoute,
   putAccountsAccountIdVulnScannerTargetEnvironmentsTargetEnvironmentIdRoute,
   getAccountsAccountIdWaitingRoomsRoute,
+  getAccountsAccountIdWarpTunnelIdHostnamesRoute,
+  postAccountsAccountIdWarpTunnelIdHostnamesRoute,
+  deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
+  getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
+  patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute,
   getAccountsAccountIdWarpConnectorRoute,
   postAccountsAccountIdWarpConnectorRoute,
   deleteAccountsAccountIdWarpConnectorTunnelIdRoute,
@@ -2512,6 +2518,11 @@ import type {
   getAccountsAccountIdWarpConnectorTunnelIdConnectionsRoute,
   getAccountsAccountIdWarpConnectorTunnelIdConnectorsConnectorIdRoute,
   putAccountsAccountIdWarpConnectorTunnelIdFailoverRoute,
+  getAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute,
+  postAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute,
+  deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
+  getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
+  patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute,
   getAccountsAccountIdWarpConnectorTunnelIdTokenRoute,
   getAccountsAccountIdWorkersAccountSettingsRoute,
   putAccountsAccountIdWorkersAccountSettingsRoute,
@@ -4297,6 +4308,42 @@ export const getAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRouteHa
 
 export const putAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRouteHandler: RouteHandler<
   typeof putAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliasesIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRouteHandler: RouteHandler<
+  typeof postAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler: RouteHandler<
+  typeof deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRouteHandler: RouteHandler<
+  typeof patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -17333,36 +17380,6 @@ export const getAccountsAccountIdTunnelsRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
-export const getAccountsAccountIdTunnelsTunnelIdHostnamesRouteHandler: RouteHandler<
-  typeof getAccountsAccountIdTunnelsTunnelIdHostnamesRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const postAccountsAccountIdTunnelsTunnelIdHostnamesRouteHandler: RouteHandler<
-  typeof postAccountsAccountIdTunnelsTunnelIdHostnamesRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
-  typeof deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
-  typeof getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
-  typeof patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
 export const getAccountsAccountIdUrlscannerResponseResponseIdRouteHandler: RouteHandler<
   typeof getAccountsAccountIdUrlscannerResponseResponseIdRoute
 > = async (c) => {
@@ -17729,6 +17746,36 @@ export const getAccountsAccountIdWaitingRoomsRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
+export const getAccountsAccountIdWarpTunnelIdHostnamesRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdWarpTunnelIdHostnamesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postAccountsAccountIdWarpTunnelIdHostnamesRouteHandler: RouteHandler<
+  typeof postAccountsAccountIdWarpTunnelIdHostnamesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
+  typeof deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
+  typeof patchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const getAccountsAccountIdWarpConnectorRouteHandler: RouteHandler<
   typeof getAccountsAccountIdWarpConnectorRoute
 > = async (c) => {
@@ -17785,6 +17832,36 @@ export const getAccountsAccountIdWarpConnectorTunnelIdConnectorsConnectorIdRoute
 
 export const putAccountsAccountIdWarpConnectorTunnelIdFailoverRouteHandler: RouteHandler<
   typeof putAccountsAccountIdWarpConnectorTunnelIdFailoverRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdWarpConnectorTunnelIdHostnamesRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postAccountsAccountIdWarpConnectorTunnelIdHostnamesRouteHandler: RouteHandler<
+  typeof postAccountsAccountIdWarpConnectorTunnelIdHostnamesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
+  typeof deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
+  typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRouteHandler: RouteHandler<
+  typeof patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

@@ -16,7 +16,7 @@ type Catalogs = { catalogs: Catalog[] }
 type CreateCatalogRequest = { catalog: Catalog }
 type UpdateCatalogRequest = {
   currentEntityVersion?: number
-  properties?: { [key: string]: string }
+  properties?: { [key: string]: string } | null
   storageConfigInfo?: StorageConfigInfo
 }
 type Principal = {
@@ -28,7 +28,7 @@ type Principal = {
   entityVersion?: number
 }
 type Principals = { principals: Principal[] }
-type CreatePrincipalRequest = { principal?: Principal; credentialRotationRequired?: boolean }
+type CreatePrincipalRequest = { principal: Principal; credentialRotationRequired?: boolean }
 type PrincipalWithCredentials = {
   principal: Principal
   credentials: { clientId?: string; clientSecret?: string }
@@ -47,8 +47,8 @@ type PrincipalRole = {
   entityVersion?: number
 }
 type PrincipalRoles = { roles: PrincipalRole[] }
-type GrantPrincipalRoleRequest = { principalRole?: PrincipalRole }
-type CreatePrincipalRoleRequest = { principalRole?: PrincipalRole }
+type GrantPrincipalRoleRequest = { principalRole: PrincipalRole }
+type CreatePrincipalRoleRequest = { principalRole: PrincipalRole }
 type UpdatePrincipalRoleRequest = {
   currentEntityVersion: number
   properties: { [key: string]: string }
@@ -61,8 +61,8 @@ type CatalogRole = {
   entityVersion?: number
 }
 type CatalogRoles = { roles: CatalogRole[] }
-type GrantCatalogRoleRequest = { catalogRole?: CatalogRole }
-type CreateCatalogRoleRequest = { catalogRole?: CatalogRole }
+type GrantCatalogRoleRequest = { catalogRole: CatalogRole }
+type CreateCatalogRoleRequest = { catalogRole: CatalogRole }
 type UpdateCatalogRoleRequest = {
   currentEntityVersion: number
   properties: { [key: string]: string }
@@ -71,8 +71,8 @@ type GrantResource = {
   type: 'catalog' | 'namespace' | 'table' | 'view' | 'policy' | 'semantic-model'
 }
 type GrantResources = { grants: GrantResource[] }
-type AddGrantRequest = { grant?: GrantResource }
-type RevokeGrantRequest = { grant?: GrantResource }
+type AddGrantRequest = { grant: GrantResource }
+type RevokeGrantRequest = { grant: GrantResource }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {

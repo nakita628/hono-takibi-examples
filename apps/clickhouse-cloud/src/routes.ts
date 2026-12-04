@@ -16,14 +16,6 @@ const ClickPipeScalingSchema = z
       .max(40)
       .exactOptional()
       .openapi({ description: 'Desired number of replicas. Only for scalable pipes.' }),
-    concurrency: z
-      .int()
-      .exactOptional()
-      .openapi({
-        description:
-          'DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory.',
-        deprecated: true,
-      }),
     replicaCpuMillicores: z
       .int()
       .min(125)
@@ -532,6 +524,13 @@ const ClickPipePubSubSourceSchema = z
       .openapi({
         description:
           'Acknowledgement deadline for messages, in seconds. Must be between 10 and 600.',
+      }),
+    exactlyOnce: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview — contact support to enable this feature for your organization.',
       }),
   })
   .openapi({ required: ['format', 'projectId', 'topic', 'authentication', 'seekType'] })
@@ -2349,6 +2348,13 @@ const ClickPipePostPubSubServiceAccountSourceSchema = z
         description:
           'Acknowledgement deadline for messages, in seconds. Must be between 10 and 600.',
       }),
+    exactlyOnce: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview — contact support to enable this feature for your organization.',
+      }),
     serviceAccountKey: ServiceAccountSchema,
   })
   .openapi({
@@ -2426,6 +2432,13 @@ const ClickPipePostPubSubWorkloadIdentitySourceSchema = z
       .openapi({
         description:
           'Acknowledgement deadline for messages, in seconds. Must be between 10 and 600.',
+      }),
+    exactlyOnce: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview — contact support to enable this feature for your organization.',
       }),
   })
   .openapi({ required: ['format', 'projectId', 'topic', 'authentication', 'seekType'] })
@@ -7129,6 +7142,21 @@ const ClickStackLineBuilderChartConfigSchema = z
         description:
           'Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden.',
       }),
+    enableExemplars: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible — a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert.',
+      }),
+    exemplarTraceSourceId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted.",
+        example: '65f5e4a3b9e77c001a222222',
+      }),
   })
   .openapi({ required: ['displayType', 'sourceId', 'select'] })
   .openapi('ClickStackLineBuilderChartConfig')
@@ -7379,6 +7407,21 @@ const ClickStackBarBuilderChartConfigSchema = z
       .openapi({
         description:
           'Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden.',
+      }),
+    enableExemplars: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible — a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert.',
+      }),
+    exemplarTraceSourceId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted.",
+        example: '65f5e4a3b9e77c001a222222',
       }),
   })
   .openapi({ required: ['displayType', 'sourceId', 'select'] })
@@ -8400,6 +8443,15 @@ const ClickStackAlertResponseSchema = z
           'Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.',
         example: 3,
       }),
+    renotifyIntervalMinutes: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.',
+        example: 60,
+      }),
     displayName: z
       .string()
       .openapi({
@@ -8586,6 +8638,15 @@ const ClickStackCreateAlertRequestSchema = z
           'Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.',
         example: 3,
       }),
+    renotifyIntervalMinutes: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.',
+        example: 60,
+      }),
   })
   .openapi({ required: ['threshold', 'interval', 'thresholdType'] })
   .openapi('ClickStackCreateAlertRequest')
@@ -8730,6 +8791,15 @@ const ClickStackUpdateAlertRequestSchema = z
         description:
           'Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state.',
         example: 3,
+      }),
+    renotifyIntervalMinutes: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode.',
+        example: 60,
       }),
   })
   .openapi({ required: ['threshold', 'interval', 'thresholdType'] })
@@ -9477,6 +9547,32 @@ const ClickStackOnClickSearchSchema = z
   .openapi({ required: ['type', 'target'] })
   .openapi('ClickStackOnClickSearch')
 
+const ClickStackOnClickVariableTemplateSchema = z
+  .object({
+    kind: z
+      .literal('variableTemplate')
+      .openapi({ description: 'Filter template kind.', example: 'variableTemplate' }),
+    variableName: z
+      .string()
+      .openapi({
+        description: "The destination dashboard filter's variable name, without the `$`.",
+        example: 'tier',
+      }),
+    template: z
+      .string()
+      .openapi({
+        description:
+          'Value template rendered against the clicked row; supports row column variables in `{{column}}` form.',
+        example: '{{Tier}}',
+      }),
+  })
+  .openapi({ required: ['kind', 'variableName', 'template'] })
+  .openapi('ClickStackOnClickVariableTemplate')
+
+const ClickStackOnClickDashboardFiltersItemSchema = z
+  .xor([ClickStackOnClickFilterTemplateSchema, ClickStackOnClickVariableTemplateSchema])
+  .openapi('ClickStackOnClickDashboardFiltersItem')
+
 const ClickStackOnClickDashboardSchema = z
   .object({
     type: z
@@ -9498,10 +9594,18 @@ const ClickStackOnClickDashboardSchema = z
       .exactOptional()
       .openapi({ description: 'Language of the rendered whereTemplate.' }),
     filters: z
-      .array(ClickStackOnClickFilterTemplateSchema)
+      .array(ClickStackOnClickDashboardFiltersItemSchema)
       .exactOptional()
       .openapi({
         description: 'Optional dashboard filter templates rendered against the clicked row.',
+      }),
+    includeCurrentFilters: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "Carry the current dashboard's filter selections over to the destination. A filter set by `filters` replaces the carried-over selection for the same expression or variable.",
+        example: true,
       }),
   })
   .openapi({ required: ['type', 'target'] })
@@ -9519,7 +9623,7 @@ const ClickStackOnClickExternalSchema = z
       .string()
       .openapi({
         description:
-          'Handlebars template rendered against the clicked row; supports `{{column}}` variables. The rendered value must be an absolute http(s) URL.',
+          'Handlebars template rendered against the clicked row; supports `{{column}}` variables, plus the globals `{{__from}}` and `{{__to}}` (epoch ms), `{{__timezone}}`, `{{__url_time_range}}`, `{{__all_variables}}`, and the `{{formatDate <value> "iso"}}` helper. The rendered value must be an absolute http(s) URL.',
         example: 'https://example.com/d/abc?var-service={{ServiceName}}',
       }),
   })
@@ -12722,6 +12826,14 @@ const ClickStackSlackWebhookSchema = z
         description: 'Webhook description, shown in the UI',
         example: 'Sends critical alerts to the #incidents channel',
       }),
+    titleEmoji: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.',
+        example: false,
+      }),
     updatedAt: z.iso
       .datetime({ offset: true })
       .openapi({ description: 'Last update timestamp', example: '2025-06-15T10:30:00.000Z' }),
@@ -12753,6 +12865,14 @@ const ClickStackIncidentIOWebhookSchema = z
         description: 'Webhook description, shown in the UI',
         example: 'Routes alerts to incident.io for on-call escalation',
       }),
+    titleEmoji: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.',
+        example: false,
+      }),
     updatedAt: z.iso
       .datetime({ offset: true })
       .openapi({ description: 'Last update timestamp', example: '2025-06-15T10:30:00.000Z' }),
@@ -12783,6 +12903,14 @@ const ClickStackGenericWebhookSchema = z
       .openapi({
         description: 'Webhook description, shown in the UI',
         example: 'Forwards alert payloads to an external monitoring service',
+      }),
+    titleEmoji: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.',
+        example: false,
       }),
     body: z
       .string()
@@ -12822,6 +12950,14 @@ const ClickStackSlackAPIWebhookSchema = z
         description: 'Webhook description, shown in the UI',
         example: 'Sends alerts to #engineering channel',
       }),
+    titleEmoji: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.',
+        example: false,
+      }),
     updatedAt: z.iso
       .datetime({ offset: true })
       .openapi({ description: 'Last update timestamp', example: '2025-01-15T12:00:00.000Z' }),
@@ -12852,6 +12988,14 @@ const ClickStackPagerDutyAPIWebhookSchema = z
       .openapi({
         description: 'Webhook description, shown in the UI',
         example: 'Sends critical alerts to PagerDuty',
+      }),
+    titleEmoji: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.',
+        example: false,
       }),
     updatedAt: z.iso
       .datetime({ offset: true })
@@ -12904,6 +13048,14 @@ const ClickStackWebhookInputSchema = z
       .openapi({
         description: 'Webhook description, shown in the UI.',
         example: 'Sends critical alerts to the #incidents channel',
+      }),
+    titleEmoji: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix.',
+        example: false,
       }),
     body: z
       .string()
@@ -13782,17 +13934,17 @@ const ObservabilityUsageCostRecordSchema = z
     entityId: z
       .string()
       .exactOptional()
-      .openapi({ description: 'Unique ID of the ClickStack service.' }),
+      .openapi({ description: 'Unique ID of the ClickHouse Observability service.' }),
     entityName: z
       .string()
       .exactOptional()
-      .openapi({ description: 'Name of the ClickStack service.' }),
+      .openapi({ description: 'Name of the ClickHouse Observability service.' }),
     cloudProvider: z
       .string()
       .exactOptional()
       .openapi({
         description:
-          "Cloud provider in which the ClickStack service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values.",
+          "Cloud provider in which the ClickHouse Observability service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values.",
         example: 'aws',
       }),
     metrics: z
@@ -13829,7 +13981,7 @@ const ObservabilityUsageCostSchema = z
       .array(ObservabilityUsageCostRecordSchema)
       .exactOptional()
       .openapi({
-        description: 'List of daily, per-service observability (ClickStack) usage cost records.',
+        description: 'List of daily, per-service ClickHouse Observability usage cost records.',
       }),
   })
   .openapi({ required: [] })
@@ -14651,201 +14803,13 @@ const PgStorageSizeSchema = z
   .openapi('PgStorageSize')
 
 const PgSizeSchema = z
-  .enum([
-    'c6gd.large',
-    'c6gd.xlarge',
-    'c6gd.2xlarge',
-    'c6gd.4xlarge',
-    'c6gd.8xlarge',
-    'c6gd.16xlarge',
-    'i7i.large',
-    'i7i.xlarge',
-    'i7i.2xlarge',
-    'i7i.4xlarge',
-    'i7i.8xlarge',
-    'i7i.12xlarge',
-    'i7i.16xlarge',
-    'i7i.24xlarge',
-    'i7ie.large',
-    'i7ie.xlarge',
-    'i7ie.2xlarge',
-    'i7ie.3xlarge',
-    'i7ie.6xlarge',
-    'i7ie.12xlarge',
-    'i7ie.18xlarge',
-    'i7ie.24xlarge',
-    'i8g.large',
-    'i8g.xlarge',
-    'i8g.2xlarge',
-    'i8g.4xlarge',
-    'i8g.8xlarge',
-    'i8g.16xlarge',
-    'i8g.24xlarge',
-    'i8ge.large',
-    'i8ge.xlarge',
-    'i8ge.2xlarge',
-    'i8ge.3xlarge',
-    'i8ge.6xlarge',
-    'i8ge.12xlarge',
-    'i8ge.18xlarge',
-    'i8ge.24xlarge',
-    'm6gd.large',
-    'm6gd.xlarge',
-    'm6gd.2xlarge',
-    'm6gd.4xlarge',
-    'm6gd.8xlarge',
-    'm6gd.16xlarge',
-    'm6id.large',
-    'm6id.xlarge',
-    'm6id.2xlarge',
-    'm6id.4xlarge',
-    'm6id.8xlarge',
-    'm6id.16xlarge',
-    'm8gd.large',
-    'm8gd.xlarge',
-    'm8gd.2xlarge',
-    'm8gd.4xlarge',
-    'm8gd.8xlarge',
-    'm8gd.16xlarge',
-    'r6gd.medium',
-    'r6gd.large',
-    'r6gd.xlarge',
-    'r6gd.2xlarge',
-    'r6gd.4xlarge',
-    'r6gd.8xlarge',
-    'r6gd.12xlarge',
-    'r6gd.16xlarge',
-    'r6id.large',
-    'r6id.xlarge',
-    'r6id.2xlarge',
-    'r6id.4xlarge',
-    'r6id.8xlarge',
-    'r6id.12xlarge',
-    'r6id.16xlarge',
-    'r6id.24xlarge',
-    'r6id.32xlarge',
-    'r8gd.medium',
-    'r8gd.large',
-    'r8gd.xlarge',
-    'r8gd.2xlarge',
-    'r8gd.4xlarge',
-    'r8gd.8xlarge',
-    'r8gd.12xlarge',
-    'r8gd.16xlarge',
-    'r8gd.24xlarge',
-    'r8gd.48xlarge',
-    'c4a-highmem-lssd-4',
-    'c4a-highmem-lssd-8',
-    'c4a-highmem-lssd-16',
-    'c4a-highmem-lssd-32',
-    'c4a-highmem-lssd-48',
-    'c4a-highmem-lssd-64',
-    'c4a-highmem-lssd-72',
-    'c4a-standard-lssd-4',
-    'c4a-standard-lssd-8',
-    'c4a-standard-lssd-16',
-    'c4a-standard-lssd-32',
-    'c4a-standard-lssd-48',
-    'c4a-standard-lssd-64',
-    'c4a-standard-lssd-72',
-    'c4-highmem-lssd-4',
-    'c4-highmem-lssd-8',
-    'c4-highmem-lssd-16',
-    'c4-highmem-lssd-24',
-    'c4-highmem-lssd-32',
-    'c4-highmem-lssd-48',
-    'c4-highmem-lssd-96',
-    'c4-highmem-lssd-144',
-    'c4-highmem-lssd-192',
-    'c4-highmem-lssd-288',
-    'c4-standard-lssd-4',
-    'c4-standard-lssd-8',
-    'c4-standard-lssd-16',
-    'c4-standard-lssd-24',
-    'c4-standard-lssd-32',
-    'c4-standard-lssd-48',
-    'c4-standard-lssd-96',
-    'c4-standard-lssd-144',
-    'c4-standard-lssd-192',
-    'c4-standard-lssd-288',
-    'c4d-highmem-lssd-8',
-    'c4d-highmem-lssd-16',
-    'c4d-highmem-lssd-32',
-    'c4d-highmem-lssd-48',
-    'c4d-highmem-lssd-64',
-    'c4d-highmem-lssd-96',
-    'c4d-highmem-lssd-192',
-    'c4d-highmem-lssd-384',
-    'c4d-standard-lssd-8',
-    'c4d-standard-lssd-16',
-    'c4d-standard-lssd-32',
-    'c4d-standard-lssd-48',
-    'c4d-standard-lssd-64',
-    'c4d-standard-lssd-96',
-    'c4d-standard-lssd-192',
-    'c4d-standard-lssd-384',
-    'c3-standard-lssd-4',
-    'c3-standard-lssd-8',
-    'c3-standard-lssd-22',
-    'c3-standard-lssd-44',
-    'c3-standard-lssd-88',
-    'c3-standard-lssd-176',
-    'c3d-highmem-lssd-8',
-    'c3d-highmem-lssd-16',
-    'c3d-highmem-lssd-30',
-    'c3d-highmem-lssd-60',
-    'c3d-highmem-lssd-90',
-    'c3d-highmem-lssd-180',
-    'c3d-highmem-lssd-360',
-    'c3d-standard-lssd-8',
-    'c3d-standard-lssd-16',
-    'c3d-standard-lssd-30',
-    'c3d-standard-lssd-60',
-    'c3d-standard-lssd-90',
-    'c3d-standard-lssd-180',
-    'c3d-standard-lssd-360',
-    'z3-highmem-highlssd-8',
-    'z3-highmem-highlssd-16',
-    'z3-highmem-highlssd-22',
-    'z3-highmem-highlssd-32',
-    'z3-highmem-highlssd-44',
-    'z3-highmem-highlssd-88',
-    'z3-highmem-standardlssd-14',
-    'z3-highmem-standardlssd-22',
-    'z3-highmem-standardlssd-44',
-    'z3-highmem-standardlssd-88',
-    'z3-highmem-standardlssd-176',
-    'n2-highmem-2xlssd-4',
-    'n2-highmem-2xlssd-8',
-    'n2-highmem-2xlssd-16',
-    'n2-highmem-2xlssd-32',
-    'n2-highmem-2xlssd-48',
-    'n2-highmem-2xlssd-64',
-    'n2-highmem-2xlssd-96',
-    'n2-standard-2xlssd-4',
-    'n2-standard-2xlssd-8',
-    'n2-standard-2xlssd-16',
-    'n2-standard-2xlssd-32',
-    'n2-standard-2xlssd-48',
-    'n2-standard-2xlssd-64',
-    'n2-standard-2xlssd-96',
-    'n2-highmem-4xlssd-2',
-    'n2-highmem-4xlssd-4',
-    'n2-highmem-4xlssd-8',
-    'n2-highmem-4xlssd-16',
-    'n2-highmem-4xlssd-32',
-    'n2-highmem-4xlssd-48',
-    'n2-highmem-8xlssd-2',
-    'n2-highmem-8xlssd-4',
-    'n2-highmem-8xlssd-8',
-    'n2-highmem-8xlssd-16',
-    'n2-highmem-8xlssd-32',
-    'n2-highmem-16xlssd-2',
-    'n2-highmem-16xlssd-4',
-    'n2-highmem-16xlssd-8',
-    'n2-highmem-16xlssd-16',
-  ])
-  .openapi({ title: 'VM size', description: 'The VM size for a Postgres service.' })
+  .string()
+  .openapi({
+    title: 'VM size',
+    description:
+      "The VM size for a Postgres service. One of 'c6gd.large', 'c6gd.xlarge', 'c6gd.2xlarge', 'c6gd.4xlarge', 'c6gd.8xlarge', 'c6gd.16xlarge', 'i7i.large', 'i7i.xlarge', 'i7i.2xlarge', 'i7i.4xlarge', 'i7i.8xlarge', 'i7i.12xlarge', 'i7i.16xlarge', 'i7i.24xlarge', 'i7ie.large', 'i7ie.xlarge', 'i7ie.2xlarge', 'i7ie.3xlarge', 'i7ie.6xlarge', 'i7ie.12xlarge', 'i7ie.18xlarge', 'i7ie.24xlarge', 'i8g.large', 'i8g.xlarge', 'i8g.2xlarge', 'i8g.4xlarge', 'i8g.8xlarge', 'i8g.16xlarge', 'i8g.24xlarge', 'i8ge.large', 'i8ge.xlarge', 'i8ge.2xlarge', 'i8ge.3xlarge', 'i8ge.6xlarge', 'i8ge.12xlarge', 'i8ge.18xlarge', 'i8ge.24xlarge', 'm6gd.large', 'm6gd.xlarge', 'm6gd.2xlarge', 'm6gd.4xlarge', 'm6gd.8xlarge', 'm6gd.16xlarge', 'm6id.large', 'm6id.xlarge', 'm6id.2xlarge', 'm6id.4xlarge', 'm6id.8xlarge', 'm6id.16xlarge', 'm8gd.large', 'm8gd.xlarge', 'm8gd.2xlarge', 'm8gd.4xlarge', 'm8gd.8xlarge', 'm8gd.16xlarge', 'r6gd.medium', 'r6gd.large', 'r6gd.xlarge', 'r6gd.2xlarge', 'r6gd.4xlarge', 'r6gd.8xlarge', 'r6gd.12xlarge', 'r6gd.16xlarge', 'r6id.large', 'r6id.xlarge', 'r6id.2xlarge', 'r6id.4xlarge', 'r6id.8xlarge', 'r6id.12xlarge', 'r6id.16xlarge', 'r6id.24xlarge', 'r6id.32xlarge', 'r8gd.medium', 'r8gd.large', 'r8gd.xlarge', 'r8gd.2xlarge', 'r8gd.4xlarge', 'r8gd.8xlarge', 'r8gd.12xlarge', 'r8gd.16xlarge', 'r8gd.24xlarge', 'r8gd.48xlarge', 'c4a-highmem-lssd-4', 'c4a-highmem-lssd-8', 'c4a-highmem-lssd-16', 'c4a-highmem-lssd-32', 'c4a-highmem-lssd-48', 'c4a-highmem-lssd-64', 'c4a-highmem-lssd-72', 'c4a-standard-lssd-4', 'c4a-standard-lssd-8', 'c4a-standard-lssd-16', 'c4a-standard-lssd-32', 'c4a-standard-lssd-48', 'c4a-standard-lssd-64', 'c4a-standard-lssd-72', 'c4-highmem-lssd-4', 'c4-highmem-lssd-8', 'c4-highmem-lssd-16', 'c4-highmem-lssd-24', 'c4-highmem-lssd-32', 'c4-highmem-lssd-48', 'c4-highmem-lssd-96', 'c4-highmem-lssd-144', 'c4-highmem-lssd-192', 'c4-highmem-lssd-288', 'c4-standard-lssd-4', 'c4-standard-lssd-8', 'c4-standard-lssd-16', 'c4-standard-lssd-24', 'c4-standard-lssd-32', 'c4-standard-lssd-48', 'c4-standard-lssd-96', 'c4-standard-lssd-144', 'c4-standard-lssd-192', 'c4-standard-lssd-288', 'c4d-highmem-lssd-8', 'c4d-highmem-lssd-16', 'c4d-highmem-lssd-32', 'c4d-highmem-lssd-48', 'c4d-highmem-lssd-64', 'c4d-highmem-lssd-96', 'c4d-highmem-lssd-192', 'c4d-highmem-lssd-384', 'c4d-standard-lssd-8', 'c4d-standard-lssd-16', 'c4d-standard-lssd-32', 'c4d-standard-lssd-48', 'c4d-standard-lssd-64', 'c4d-standard-lssd-96', 'c4d-standard-lssd-192', 'c4d-standard-lssd-384', 'c3-standard-lssd-4', 'c3-standard-lssd-8', 'c3-standard-lssd-22', 'c3-standard-lssd-44', 'c3-standard-lssd-88', 'c3-standard-lssd-176', 'c3d-highmem-lssd-8', 'c3d-highmem-lssd-16', 'c3d-highmem-lssd-30', 'c3d-highmem-lssd-60', 'c3d-highmem-lssd-90', 'c3d-highmem-lssd-180', 'c3d-highmem-lssd-360', 'c3d-standard-lssd-8', 'c3d-standard-lssd-16', 'c3d-standard-lssd-30', 'c3d-standard-lssd-60', 'c3d-standard-lssd-90', 'c3d-standard-lssd-180', 'c3d-standard-lssd-360', 'z3-highmem-highlssd-8', 'z3-highmem-highlssd-16', 'z3-highmem-highlssd-22', 'z3-highmem-highlssd-32', 'z3-highmem-highlssd-44', 'z3-highmem-highlssd-88', 'z3-highmem-standardlssd-14', 'z3-highmem-standardlssd-22', 'z3-highmem-standardlssd-44', 'z3-highmem-standardlssd-88', 'z3-highmem-standardlssd-176', 'n2-highmem-2xlssd-4', 'n2-highmem-2xlssd-8', 'n2-highmem-2xlssd-16', 'n2-highmem-2xlssd-32', 'n2-highmem-2xlssd-48', 'n2-highmem-2xlssd-64', 'n2-highmem-2xlssd-96', 'n2-standard-2xlssd-4', 'n2-standard-2xlssd-8', 'n2-standard-2xlssd-16', 'n2-standard-2xlssd-32', 'n2-standard-2xlssd-48', 'n2-standard-2xlssd-64', 'n2-standard-2xlssd-96', 'n2-highmem-4xlssd-2', 'n2-highmem-4xlssd-4', 'n2-highmem-4xlssd-8', 'n2-highmem-4xlssd-16', 'n2-highmem-4xlssd-32', 'n2-highmem-4xlssd-48', 'n2-highmem-8xlssd-2', 'n2-highmem-8xlssd-4', 'n2-highmem-8xlssd-8', 'n2-highmem-8xlssd-16', 'n2-highmem-8xlssd-32', 'n2-highmem-16xlssd-2', 'n2-highmem-16xlssd-4', 'n2-highmem-16xlssd-8', 'n2-highmem-16xlssd-16', 'n2-standard-4xlssd-2', 'n2-standard-4xlssd-4', 'n2-standard-4xlssd-8', 'n2-standard-4xlssd-16', 'n2-standard-4xlssd-32', 'n2-standard-4xlssd-48'. New sizes may be added, so clients must accept unknown values.",
+    example: 'm8gd.large',
+  })
   .openapi('PgSize')
 
 const PgHaTypeSchema = z
@@ -16204,6 +16168,15 @@ const ServicePostRequestSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'Data warehouse containing this service' }),
+    dataWarehouseName: z
+      .string()
+      .min(1)
+      .max(50)
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the new data warehouse, with this service as its primary. Alphanumerical string with whitespaces up to 50 characters. Defaults to "<service name> warehouse". Must be unique in the organization (case-insensitive). Cannot be used with dataWarehouseId.',
+      }),
     backupId: z
       .uuid()
       .exactOptional()
@@ -17112,16 +17085,6 @@ const ClickPipeScalingPatchRequestSchema = z
       .max(40)
       .exactOptional()
       .openapi({ description: 'Number of replicas to scale to. Use to scale Kafka pipes.' }),
-    concurrency: z
-      .int()
-      .min(0)
-      .max(34)
-      .exactOptional()
-      .openapi({
-        description:
-          'DEPRECATED. Use the `object_storage_concurrency` pipe setting instead. Number of concurrency to scale to. Only for S3 pipes.',
-        deprecated: true,
-      }),
     replicaCpuMillicores: z
       .int()
       .min(125)
@@ -24328,7 +24291,7 @@ export const patchV1OrganizationsOrganizationIdServicesServiceIdReplicaAwareRout
     tags: ['Service'],
     summary: 'Update replica aware routing',
     description:
-      'Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.',
+      'Updates replica aware routing (sticky routing) for the service. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged.',
     operationId: 'replicaAwareRoutingUpdate',
     request: {
       params: z.object({
@@ -27266,9 +27229,9 @@ export const getV1OrganizationsOrganizationIdObservabilityUsageCostRoute = creat
   method: 'get',
   path: '/v1/organizations/{organizationId}/observabilityUsageCost',
   tags: ['Billing'],
-  summary: 'Get organization observability (ClickStack) usage costs',
+  summary: 'Get organization ClickHouse Observability usage costs',
   description:
-    '**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service observability (ClickStack) usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone.',
+    '**Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service ClickHouse Observability usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone.',
   operationId: 'observabilityUsageCostGet',
   request: {
     params: z.object({
@@ -31855,7 +31818,7 @@ export const putV1OrganizationsOrganizationIdServicesServiceIdClickstackWebhooks
     tags: ['ClickStack'],
     summary: 'ClickStack: Update Webhook',
     description:
-      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`{}`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.',
+      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `titleEmoji`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`{}`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination.',
     operationId: 'clickStackUpdateWebhook',
     request: {
       params: z.object({

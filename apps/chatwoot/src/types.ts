@@ -306,14 +306,21 @@ type AgentUpdatePayload = {
   auto_offline?: boolean
 }
 type CannedResponse = {
-  id?: number
-  account_id?: number
-  short_code?: string
-  content?: string
-  created_at?: string
-  updated_at?: string
+  id: number
+  account_id: number
+  short_code: string
+  content: string
+  created_at: string
+  updated_at: string
+  files: {
+    signed_id: string
+    filename: string
+    content_type: string
+    byte_size: number
+    file_url: string
+  }[]
 }
-type CannedResponseCreateUpdatePayload = { content?: string; short_code?: string }
+type CannedResponseCreateUpdatePayload = { content?: string; short_code?: string; files?: string[] }
 type CustomAttribute = {
   id?: number
   attribute_display_name?: string
@@ -2308,6 +2315,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 403
           }
+        | {
+            input: { param: { account_id: unknown } } & { json: CannedResponseCreateUpdatePayload }
+            output: { error: string } | { message: string; attributes: string[] }
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/api/v1/accounts/:account_id/canned_responses/:id': {
@@ -2335,6 +2348,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: BadRequestError
             outputFormat: 'json'
             status: 404
+          }
+        | {
+            input: { param: { id: unknown; account_id: unknown } } & {
+              json: CannedResponseCreateUpdatePayload
+            }
+            output: { error: string } | { message: string; attributes: string[] }
+            outputFormat: 'json'
+            status: 422
           }
       $delete:
         | {

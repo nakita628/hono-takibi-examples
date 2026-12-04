@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "generated": true,
     "config": "ffd58648d0b4a85b27ddc0a8e6d006385006801add6ba88d27ceb5b5e30a2e2e",
     "sources": {
       "https://raw.githubusercontent.com/algolia/api-clients-automation/main/specs/bundled/search.yml": {
-        "etag": "W/\"778fc5820ac388e5b059a3eb3fd22b49de84049af9d402f52aff5ebd05603d84\"",
-        "sha256": "9650324c08d20f29e94326fff4a9ff7bcd96e61fd29f4d6700ceba2ee89fa8b1"
+        "etag": "W/\"da8d1380d03ca9cdc53ceacbc046b1d5f2bb51d4f50e20a041108eb923543ef6\"",
+        "sha256": "8b4c85faf23dae8614bb7d04d4c166eba6606a69e629522537e10c8217c09cea"
       }
     },
     "typecheck": {

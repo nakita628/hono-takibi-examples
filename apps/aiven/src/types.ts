@@ -1316,37 +1316,6 @@ type OrganizationAuthDomainListResponse = {
     verification_type: 'dns' | 'http'
   }[]
 }
-type BillingGroupCreateRequestBody = {
-  account_id?: string
-  address_lines?: string[]
-  billing_address_id?: string
-  billing_contact_emails?: { email: string }[]
-  billing_currency?:
-    | 'AUD'
-    | 'CAD'
-    | 'CHF'
-    | 'DKK'
-    | 'EUR'
-    | 'GBP'
-    | 'JPY'
-    | 'NOK'
-    | 'NZD'
-    | 'SEK'
-    | 'SGD'
-    | 'USD'
-  billing_emails?: { email: string }[]
-  billing_extra_text?: string
-  billing_group_name: string
-  card_id?: string
-  city?: string
-  company?: string
-  copy_from_billing_group?: string
-  country_code?: string
-  shipping_address_id?: string
-  state?: string
-  vat_id?: string
-  zip_code?: string
-}
 type BillingGroupCreateResponse = {
   billing_group: {
     account_id: string
@@ -1557,36 +1526,6 @@ type BillingGroupGetResponse = {
   errors?: { message: string; more_info?: string; status: number }[]
   message?: string
 }
-type BillingGroupUpdateRequestBody = {
-  account_id?: string
-  address_lines?: string[]
-  billing_address_id?: string
-  billing_contact_emails?: { email: string }[]
-  billing_currency?:
-    | 'AUD'
-    | 'CAD'
-    | 'CHF'
-    | 'DKK'
-    | 'EUR'
-    | 'GBP'
-    | 'JPY'
-    | 'NOK'
-    | 'NZD'
-    | 'SEK'
-    | 'SGD'
-    | 'USD'
-  billing_emails?: { email: string }[]
-  billing_extra_text?: string
-  billing_group_name?: string
-  card_id?: string
-  city?: string
-  company?: string
-  country_code?: string
-  shipping_address_id?: string
-  state?: string
-  vat_id?: string
-  zip_code?: string
-}
 type BillingGroupUpdateResponse = {
   billing_group: {
     account_id: string
@@ -1673,6 +1612,7 @@ type BillingGroupFeeBreakdownAggregateResponse = {
       | 'btar_byoc_fee'
       | 'ccr_replication_transfer'
       | 'ccr_byoc_fee'
+      | 'network_transfer'
     period_begin: string
     period_end: string
     unit_price_usd: string
@@ -1700,6 +1640,7 @@ type BillingGroupFeeBreakdownAggregateResponse = {
         | 'btar_byoc_fee'
         | 'ccr_replication_transfer'
         | 'ccr_byoc_fee'
+        | 'network_transfer'
       period_begin: string
       period_end: string
       service_name?: string
@@ -10640,11 +10581,13 @@ type ServiceCreateResponse = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -10872,11 +10815,13 @@ type ServiceListResponse = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -11138,11 +11083,13 @@ type ServiceGetResponse = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -11388,11 +11335,13 @@ type ServiceUpdateResponse = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -11865,11 +11814,13 @@ type ServiceServiceTypeUpdateResponse = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -11918,7 +11869,6 @@ type ServiceServiceTypeUpdateResponse = {
   }
 }
 type ServiceTaskCreateRequestBody = {
-  create_searchable_snapshot?: { indices: string }
   create_user_backup?: { backup_name: string }
   dataset_import?: { dataset_name: 'pagila' }
   migration_check?: {
@@ -11930,12 +11880,7 @@ type ServiceTaskCreateRequestBody = {
     source_service_uri?: string
   }
   target_version?: string
-  task_type:
-    | 'upgrade_check'
-    | 'migration_check'
-    | 'dataset_import'
-    | 'create_user_backup'
-    | 'create_searchable_snapshot'
+  task_type: 'upgrade_check' | 'migration_check' | 'dataset_import' | 'create_user_backup'
   upgrade_check?: { async?: boolean; target_version: string }
 }
 type ServiceTaskCreateResponse = {
@@ -12204,11 +12149,13 @@ type ServiceUserCredentialsModifyResponse = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -12468,11 +12415,13 @@ type ServiceUserCredentialsResetResponse = {
       metadata: {
         end_of_life_help_article_url?: string
         end_of_life_policy_url?: string
+        expiring_cert_not_valid_after_time?: string
         service_end_of_life_time?: string
         upgrade_to_service_type?: string
         upgrade_to_version?: string
+        usernames?: string[]
       }
-      type: 'service_end_of_life' | 'service_powered_off_removal'
+      type: 'service_end_of_life' | 'service_powered_off_removal' | 'service_user_cert_expiring'
     }[]
     service_type: string
     service_type_description?: string
@@ -14355,12 +14304,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/account/:account_id/billing-group': {
-      $get: {
-        input: { param: { account_id: string } }
-        output: AccountBillingGroupListResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $get:
+        | {
+            input: { param: { account_id: string } }
+            output: AccountBillingGroupListResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
     }
   } & {
     '/account': {
@@ -14885,13 +14844,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/billing-group': {
-      $post: {
-        input: { json: BillingGroupCreateRequestBody }
-        output: BillingGroupCreateResponse
-        outputFormat: 'json'
-        status: 200
-      }
-      $get: { input: {}; output: BillingGroupListResponse; outputFormat: 'json'; status: 200 }
+      $post:
+        | { input: {}; output: BillingGroupCreateResponse; outputFormat: 'json'; status: 200 }
+        | {
+            input: {}
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
+      $get:
+        | { input: {}; output: BillingGroupListResponse; outputFormat: 'json'; status: 200 }
+        | {
+            input: {}
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
     }
   } & {
     '/billing-group/:billing_group_id/credits': {
@@ -14912,24 +14886,54 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/billing-group/:billing_group_id': {
-      $delete: {
-        input: { param: { billing_group_id: string } }
-        output: BillingGroupDeleteResponse
-        outputFormat: 'json'
-        status: 200
-      }
-      $get: {
-        input: { param: { billing_group_id: string } }
-        output: BillingGroupGetResponse
-        outputFormat: 'json'
-        status: 200
-      }
-      $put: {
-        input: { param: { billing_group_id: string } } & { json: BillingGroupUpdateRequestBody }
-        output: BillingGroupUpdateResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $delete:
+        | {
+            input: { param: { billing_group_id: string } }
+            output: BillingGroupDeleteResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { billing_group_id: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
+      $get:
+        | {
+            input: { param: { billing_group_id: string } }
+            output: BillingGroupGetResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { billing_group_id: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
+      $put:
+        | {
+            input: { param: { billing_group_id: string } }
+            output: BillingGroupUpdateResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { billing_group_id: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
     }
   } & {
     '/billing-group/:billing_group_id/events': {
@@ -15130,39 +15134,79 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/billing-group/:billing_group_id/project-assign/:project': {
-      $post: {
-        input: { param: { billing_group_id: string; project: string } }
-        output: BillingGroupProjectAssignResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $post:
+        | {
+            input: { param: { billing_group_id: string; project: string } }
+            output: BillingGroupProjectAssignResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { billing_group_id: string; project: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
     }
   } & {
     '/billing-group/:billing_group_id/projects': {
-      $get: {
-        input: { param: { billing_group_id: string } }
-        output: BillingGroupProjectListResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $get:
+        | {
+            input: { param: { billing_group_id: string } }
+            output: BillingGroupProjectListResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { billing_group_id: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
     }
   } & {
     '/billing-group/:billing_group_id/projects-assign': {
-      $post: {
-        input: { param: { billing_group_id: string } }
-        output: BillingGroupProjectsAssignResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $post:
+        | {
+            input: { param: { billing_group_id: string } }
+            output: BillingGroupProjectsAssignResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { billing_group_id: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
     }
   } & {
     '/invoices/:invoice_number': {
-      $get: {
-        input: { param: { invoice_number: string } }
-        output: InvoiceGetResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $get:
+        | {
+            input: { param: { invoice_number: string } }
+            output: InvoiceGetResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { invoice_number: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
     }
   } & {
     '/organization/:organization_id/addresses': {
@@ -18399,12 +18443,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/project/:project/credits': {
-      $post: {
-        input: { param: { project: string } }
-        output: ProjectCreditsClaimResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $post:
+        | {
+            input: { param: { project: string } }
+            output: ProjectCreditsClaimResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { project: string } }
+            output: {
+              message?: string
+              errors?: { message?: string; error_code?: 'retired_api_endpoint' }[]
+            }
+            outputFormat: 'json'
+            status: 410
+          }
       $get:
         | {
             input: { param: { project: string } }
@@ -21892,7 +21946,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $get: {
-        input: { param: { project: string } } & { query: { include_secrets?: string } }
+        input: { param: { project: string } } & {
+          query: { include_secrets?: string; view?: 'full' | 'basic' }
+        }
         output: ServiceListResponse
         outputFormat: 'json'
         status: 200

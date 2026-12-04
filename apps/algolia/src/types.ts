@@ -251,9 +251,12 @@ type AllowReRankingOnPersonalization = boolean
 type SearchParamsAllowReRanking = {
   allowReRankingOnPersonalization?: AllowReRankingOnPersonalization
 }
+type DisableNeuralSearch = boolean
+type SearchParamsDisableNeuralSearch = { disableNeuralSearch?: DisableNeuralSearch }
 type SearchParamsObject = BaseSearchParams &
   IndexSettingsAsSearchParams &
-  SearchParamsAllowReRanking
+  SearchParamsAllowReRanking &
+  SearchParamsDisableNeuralSearch
 type SearchParams = SearchParamsString | SearchParamsObject
 type ProcessingTimeMS = number
 type RedirectRuleIndexMetadata = {
@@ -554,7 +557,8 @@ type Params = {
 type ConsequenceParams = BaseSearchParamsWithoutQuery &
   IndexSettingsAsSearchParams &
   Params &
-  SearchParamsAllowReRanking
+  SearchParamsAllowReRanking &
+  SearchParamsDisableNeuralSearch
 type PromotePosition = number
 type PromoteObjectIDs = { objectIDs: ObjectID[]; position: PromotePosition }
 type PromoteObjectID = { objectID: ObjectID; position: PromotePosition }

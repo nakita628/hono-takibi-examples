@@ -834,7 +834,7 @@ export const getV2ActorsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -1254,8 +1254,25 @@ export const getV2ActorsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -4807,7 +4824,7 @@ export const postV2ActorsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -5227,8 +5244,25 @@ export const postV2ActorsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -9608,7 +9642,7 @@ export const getV2ActorsActorIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -10028,8 +10062,25 @@ export const getV2ActorsActorIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -14494,7 +14545,7 @@ export const putV2ActorsActorIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -14914,8 +14965,25 @@ export const putV2ActorsActorIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -17957,7 +18025,7 @@ export const deleteV2ActorsActorIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -18377,8 +18445,25 @@ export const deleteV2ActorsActorIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -20828,7 +20913,7 @@ export const getV2ActorsActorIdVersionsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -21248,8 +21333,25 @@ export const getV2ActorsActorIdVersionsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -23824,7 +23926,7 @@ export const postV2ActorsActorIdVersionsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -24244,8 +24346,25 @@ export const postV2ActorsActorIdVersionsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -27511,7 +27630,7 @@ export const getV2ActorsActorIdVersionsVersionNumberRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -27931,8 +28050,25 @@ export const getV2ActorsActorIdVersionsVersionNumberRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -30118,7 +30254,7 @@ export const deleteV2ActorsActorIdVersionsVersionNumberRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -30538,8 +30674,25 @@ export const deleteV2ActorsActorIdVersionsVersionNumberRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -32746,7 +32899,7 @@ export const putV2ActorsActorIdVersionsVersionNumberBuildOnPushRoute = createRou
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -33166,8 +33319,25 @@ export const putV2ActorsActorIdVersionsVersionNumberBuildOnPushRoute = createRou
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -36264,7 +36434,7 @@ export const getV2ActorsActorIdVersionsVersionNumberEnvVarsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -36684,8 +36854,25 @@ export const getV2ActorsActorIdVersionsVersionNumberEnvVarsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -38956,7 +39143,7 @@ export const postV2ActorsActorIdVersionsVersionNumberEnvVarsRoute = createRoute(
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -39376,8 +39563,25 @@ export const postV2ActorsActorIdVersionsVersionNumberEnvVarsRoute = createRoute(
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -42479,7 +42683,7 @@ export const getV2ActorsActorIdVersionsVersionNumberEnvVarsEnvVarNameRoute = cre
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -42899,8 +43103,25 @@ export const getV2ActorsActorIdVersionsVersionNumberEnvVarsEnvVarNameRoute = cre
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -45099,7 +45320,7 @@ export const deleteV2ActorsActorIdVersionsVersionNumberEnvVarsEnvVarNameRoute = 
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -45519,8 +45740,25 @@ export const deleteV2ActorsActorIdVersionsVersionNumberEnvVarsEnvVarNameRoute = 
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -48157,7 +48395,7 @@ export const getV2ActorsActorIdWebhooksRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -48577,8 +48815,25 @@ export const getV2ActorsActorIdWebhooksRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -50831,7 +51086,7 @@ export const getV2ActorsActorIdOauthConnectionsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -51251,8 +51506,25 @@ export const getV2ActorsActorIdOauthConnectionsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -53698,7 +53970,7 @@ export const getV2ActorsActorIdBuildsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -54118,8 +54390,25 @@ export const getV2ActorsActorIdBuildsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -57060,7 +57349,7 @@ export const postV2ActorsActorIdBuildsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -57480,8 +57769,25 @@ export const postV2ActorsActorIdBuildsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -61213,7 +61519,7 @@ export const getV2ActorsActorIdBuildsDefaultRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -61633,8 +61939,25 @@ export const getV2ActorsActorIdBuildsDefaultRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -64256,7 +64579,7 @@ export const getV2ActorsActorIdBuildsBuildIdOpenapiJsonRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -64676,8 +64999,25 @@ export const getV2ActorsActorIdBuildsBuildIdOpenapiJsonRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -67552,7 +67892,7 @@ export const getV2ActorsActorIdBuildsBuildIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -67972,8 +68312,25 @@ export const getV2ActorsActorIdBuildsBuildIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -70845,7 +71202,7 @@ export const postV2ActorsActorIdBuildsBuildIdAbortRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -71265,8 +71622,25 @@ export const postV2ActorsActorIdBuildsBuildIdAbortRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -73903,7 +74277,7 @@ export const getV2ActorsActorIdRunsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -74323,8 +74697,25 @@ export const getV2ActorsActorIdRunsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -78035,7 +78426,7 @@ export const postV2ActorsActorIdRunsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -78455,8 +78846,25 @@ export const postV2ActorsActorIdRunsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -82647,7 +83055,7 @@ export const getV2ActorsActorIdRunSyncRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -83067,8 +83475,25 @@ export const getV2ActorsActorIdRunSyncRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -85974,7 +86399,7 @@ export const postV2ActorsActorIdRunSyncRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -86394,8 +86819,25 @@ export const postV2ActorsActorIdRunSyncRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -90132,7 +90574,7 @@ export const getV2ActorsActorIdRunSyncGetDatasetItemsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -90552,8 +90994,25 @@ export const getV2ActorsActorIdRunSyncGetDatasetItemsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -94299,7 +94758,7 @@ export const postV2ActorsActorIdRunSyncGetDatasetItemsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -94719,8 +95178,25 @@ export const postV2ActorsActorIdRunSyncGetDatasetItemsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -97368,7 +97844,7 @@ export const postV2ActorsActorIdValidateInputRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -97788,8 +98264,25 @@ export const postV2ActorsActorIdValidateInputRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -102135,7 +102628,7 @@ export const getV2ActorsActorIdRunsLastRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -102555,8 +103048,25 @@ export const getV2ActorsActorIdRunsLastRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -105986,7 +106496,7 @@ export const getV2ActorsActorIdRunsRunIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -106406,8 +106916,25 @@ export const getV2ActorsActorIdRunsRunIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -108832,7 +109359,7 @@ export const getV2ActorTasksRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -109252,8 +109779,25 @@ export const getV2ActorTasksRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -111688,7 +112232,7 @@ export const postV2ActorTasksRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -112108,8 +112652,25 @@ export const postV2ActorTasksRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -115940,7 +116501,7 @@ export const getV2ActorTasksActorTaskIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -116360,8 +116921,25 @@ export const getV2ActorTasksActorTaskIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -119202,7 +119780,7 @@ export const putV2ActorTasksActorTaskIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -119622,8 +120200,25 @@ export const putV2ActorTasksActorTaskIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -123094,7 +123689,7 @@ export const deleteV2ActorTasksActorTaskIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -123514,8 +124109,25 @@ export const deleteV2ActorTasksActorTaskIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -125699,7 +126311,7 @@ export const getV2ActorTasksActorTaskIdInputRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -126119,8 +126731,25 @@ export const getV2ActorTasksActorTaskIdInputRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -128312,7 +128941,7 @@ export const putV2ActorTasksActorTaskIdInputRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -128732,8 +129361,25 @@ export const putV2ActorTasksActorTaskIdInputRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -132281,7 +132927,7 @@ export const getV2ActorTasksActorTaskIdWebhooksRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -132701,8 +133347,25 @@ export const getV2ActorTasksActorTaskIdWebhooksRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -135234,7 +135897,7 @@ export const getV2ActorTasksActorTaskIdRunsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -135654,8 +136317,25 @@ export const getV2ActorTasksActorTaskIdRunsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -139347,7 +140027,7 @@ export const postV2ActorTasksActorTaskIdRunsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -139767,8 +140447,25 @@ export const postV2ActorTasksActorTaskIdRunsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -143509,7 +144206,7 @@ export const getV2ActorTasksActorTaskIdRunSyncRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -143929,8 +144626,25 @@ export const getV2ActorTasksActorTaskIdRunSyncRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -146816,7 +147530,7 @@ export const postV2ActorTasksActorTaskIdRunSyncRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -147236,8 +147950,25 @@ export const postV2ActorTasksActorTaskIdRunSyncRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -151796,7 +152527,7 @@ export const getV2ActorTasksActorTaskIdRunSyncGetDatasetItemsRoute = createRoute
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -152216,8 +152947,25 @@ export const getV2ActorTasksActorTaskIdRunSyncGetDatasetItemsRoute = createRoute
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -155938,7 +156686,7 @@ export const postV2ActorTasksActorTaskIdRunSyncGetDatasetItemsRoute = createRout
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -156358,8 +157106,25 @@ export const postV2ActorTasksActorTaskIdRunSyncGetDatasetItemsRoute = createRout
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -161567,7 +162332,7 @@ export const getV2ActorTasksActorTaskIdRunsLastRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -161987,8 +162752,25 @@ export const getV2ActorTasksActorTaskIdRunsLastRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -164617,7 +165399,7 @@ export const getV2ActorRunsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -165037,8 +165819,25 @@ export const getV2ActorRunsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -168044,7 +168843,7 @@ export const getV2ActorRunsRunIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -168464,8 +169263,25 @@ export const getV2ActorRunsRunIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -172343,7 +173159,7 @@ export const putV2ActorRunsRunIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -172763,8 +173579,25 @@ export const putV2ActorRunsRunIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -175801,7 +176634,7 @@ export const deleteV2ActorRunsRunIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -176221,8 +177054,25 @@ export const deleteV2ActorRunsRunIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -178440,7 +179290,7 @@ export const postV2ActorRunsRunIdChargeRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -178860,8 +179710,25 @@ export const postV2ActorRunsRunIdChargeRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -182161,7 +183028,7 @@ export const getV2ActorBuildsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -182581,8 +183448,25 @@ export const getV2ActorBuildsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -185033,7 +185917,7 @@ export const getV2ActorBuildsBuildIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -185453,8 +186337,25 @@ export const getV2ActorBuildsBuildIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -188061,7 +188962,7 @@ export const deleteV2ActorBuildsBuildIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -188481,8 +189382,25 @@ export const deleteV2ActorBuildsBuildIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -191326,7 +192244,7 @@ export const postV2ActorBuildsBuildIdAbortRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -191746,8 +192664,25 @@ export const postV2ActorBuildsBuildIdAbortRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -193933,7 +194868,7 @@ export const getV2ActorBuildsBuildIdOpenapiJsonRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -194353,8 +195288,25 @@ export const getV2ActorBuildsBuildIdOpenapiJsonRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -196601,7 +197553,7 @@ export const getV2ActorOauthAccountsConnectionIdAccountsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -197021,8 +197973,25 @@ export const getV2ActorOauthAccountsConnectionIdAccountsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -199253,7 +200222,7 @@ export const getV2ActorOauthAccountsAccountIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -199673,8 +200642,25 @@ export const getV2ActorOauthAccountsAccountIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -202141,7 +203127,7 @@ export const getV2KeyValueStoresRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -202561,8 +203547,25 @@ export const getV2KeyValueStoresRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -204632,7 +205635,7 @@ export const postV2KeyValueStoresRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -205052,8 +206055,25 @@ export const postV2KeyValueStoresRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -207111,7 +208131,7 @@ export const getV2DatasetsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -207531,8 +208551,25 @@ export const getV2DatasetsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -209598,7 +210635,7 @@ export const postV2DatasetsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -210018,8 +211055,25 @@ export const postV2DatasetsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -212664,7 +213718,7 @@ export const getV2RequestQueuesRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -213084,8 +214138,25 @@ export const getV2RequestQueuesRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -215239,7 +216310,7 @@ export const postV2RequestQueuesRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -215659,8 +216730,25 @@ export const postV2RequestQueuesRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -217846,7 +218934,7 @@ export const getV2WebhooksRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -218266,8 +219354,25 @@ export const getV2WebhooksRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -220434,7 +221539,7 @@ export const postV2WebhooksRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -220854,8 +221959,25 @@ export const postV2WebhooksRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -224218,7 +225340,7 @@ export const getV2WebhooksWebhookIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -224638,8 +225760,25 @@ export const getV2WebhooksWebhookIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -227235,7 +228374,7 @@ export const putV2WebhooksWebhookIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -227655,8 +228794,25 @@ export const putV2WebhooksWebhookIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -230696,7 +231852,7 @@ export const deleteV2WebhooksWebhookIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -231116,8 +232272,25 @@ export const deleteV2WebhooksWebhookIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -233604,7 +234777,7 @@ export const postV2WebhooksWebhookIdTestRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -234024,8 +235197,25 @@ export const postV2WebhooksWebhookIdTestRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -236668,7 +237858,7 @@ export const getV2WebhooksWebhookIdDispatchesRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -237088,8 +238278,25 @@ export const getV2WebhooksWebhookIdDispatchesRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -239726,7 +240933,7 @@ export const getV2WebhookDispatchesRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -240146,8 +241353,25 @@ export const getV2WebhookDispatchesRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -242215,7 +243439,7 @@ export const getV2WebhookDispatchesDispatchIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -242635,8 +243859,25 @@ export const getV2WebhookDispatchesDispatchIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -245096,7 +246337,7 @@ export const getV2SchedulesRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -245516,8 +246757,25 @@ export const getV2SchedulesRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -247713,7 +248971,7 @@ export const postV2SchedulesRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -248133,8 +249391,25 @@ export const postV2SchedulesRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -251878,7 +253153,7 @@ export const getV2SchedulesScheduleIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -252298,8 +253573,25 @@ export const getV2SchedulesScheduleIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -254921,7 +256213,7 @@ export const putV2SchedulesScheduleIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -255341,8 +256633,25 @@ export const putV2SchedulesScheduleIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -258815,7 +260124,7 @@ export const deleteV2SchedulesScheduleIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -259235,8 +260544,25 @@ export const deleteV2SchedulesScheduleIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -261416,7 +262742,7 @@ export const postV2SchedulesScheduleIdInvokeRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -261836,8 +263162,25 @@ export const postV2SchedulesScheduleIdInvokeRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -264051,7 +265394,7 @@ export const getV2SchedulesScheduleIdLogRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -264471,8 +265814,25 @@ export const getV2SchedulesScheduleIdLogRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -267259,7 +268619,7 @@ export const getV2StoreRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -267679,8 +269039,25 @@ export const getV2StoreRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -270073,7 +271450,7 @@ export const getV2UsersUserIdRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -270493,8 +271870,25 @@ export const getV2UsersUserIdRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -273242,7 +274636,7 @@ export const getV2UsersMeRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -273662,8 +275056,25 @@ export const getV2UsersMeRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -275583,7 +276994,7 @@ export const getV2UsersMeUsageMonthlyRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -276003,8 +277414,25 @@ export const getV2UsersMeUsageMonthlyRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -277848,7 +279276,7 @@ export const getV2UsersMeLimitsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -278268,8 +279696,25 @@ export const getV2UsersMeLimitsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -280042,7 +281487,7 @@ export const putV2UsersMeLimitsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -280462,8 +281907,25 @@ export const putV2UsersMeLimitsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -283260,7 +284722,7 @@ export const getV2UsersUserIdUsageMonthlyRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -283680,8 +285142,25 @@ export const getV2UsersUserIdUsageMonthlyRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -285970,7 +287449,7 @@ export const getV2UsersUserIdLimitsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -286390,8 +287869,25 @@ export const getV2UsersUserIdLimitsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -288607,7 +290103,7 @@ export const putV2UsersUserIdLimitsRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -289027,8 +290523,25 @@ export const putV2UsersUserIdLimitsRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -292120,7 +293633,7 @@ export const getV2IntegrationsGitRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -292540,8 +294053,25 @@ export const getV2IntegrationsGitRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -294378,7 +295908,7 @@ export const postV2IntegrationsGitProviderIdCreateRepoRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -294798,8 +296328,25 @@ export const postV2IntegrationsGitProviderIdCreateRepoRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -297892,7 +299439,7 @@ export const postV2IntegrationsGitProviderIdRegisterDeploymentKeyRoute = createR
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -298312,8 +299859,25 @@ export const postV2IntegrationsGitProviderIdRegisterDeploymentKeyRoute = createR
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },
@@ -301365,7 +302929,7 @@ export const postV2ToolsEncodeAndSignRoute = createRoute({
       },
     },
     401: {
-      description: 'Unauthorized - authentication required or invalid token.',
+      description: 'Unauthorized - the authentication token is missing or not valid.',
       content: {
         'application/json': {
           schema: z
@@ -301785,8 +303349,25 @@ export const postV2ToolsEncodeAndSignRoute = createRoute({
                 .openapi({ title: 'ErrorDetail', required: [] }),
             })
             .openapi({ title: 'ErrorResponse', required: ['error'] }),
-          example: {
-            error: { type: 'invalid-token', message: 'Authentication token is not valid.' },
+          examples: {
+            'token-not-provided': {
+              summary: "The request doesn't include an API token.",
+              value: {
+                error: {
+                  type: 'token-not-provided',
+                  message: 'Authentication token was not provided',
+                },
+              },
+            },
+            'user-or-token-not-found': {
+              summary: "The API token isn't valid, or its user no longer exists.",
+              value: {
+                error: {
+                  type: 'user-or-token-not-found',
+                  message: 'User was not found or authentication token is not valid',
+                },
+              },
+            },
           },
         },
       },

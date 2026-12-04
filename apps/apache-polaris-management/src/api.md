@@ -293,7 +293,7 @@ Update an existing catalog
 |catalogName|path|string|true|The name of the catalog|
 |body|body|[UpdateCatalogRequest](#schemaupdatecatalogrequest)|true|The catalog details to use in the update|
 |» currentEntityVersion|body|integer|false|The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.|
-|» properties|body|object|false|none|
+|» properties|body|object \| null|false|If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.|
 |» » **additionalProperties**|body|string|false|none|
 |» storageConfigInfo|body|[StorageConfigInfo](#schemastorageconfiginfo)|false|A storage configuration used by catalogs|
 
@@ -467,7 +467,7 @@ Create a principal
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[CreatePrincipalRequest](#schemacreateprincipalrequest)|true|The principal to create|
-|» principal|body|[Principal](#schemaprincipal)|false|A Polaris principal.|
+|» principal|body|[Principal](#schemaprincipal)|true|A Polaris principal.|
 |» credentialRotationRequired|body|boolean|false|If true, the initial credentials can only be used to call rotateCredentials|
 
 > Example responses
@@ -926,7 +926,7 @@ Add a role to the principal
 |---|---|---|---|---|
 |principalName|path|string|true|The name of the target principal|
 |body|body|[GrantPrincipalRoleRequest](#schemagrantprincipalrolerequest)|true|The principal role to assign|
-|» principalRole|body|[PrincipalRole](#schemaprincipalrole)|false|none|
+|» principalRole|body|[PrincipalRole](#schemaprincipalrole)|true|none|
 
 <h3 id="assignprincipalrole-responses">Responses</h3>
 
@@ -1082,7 +1082,7 @@ Create a principal role
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[CreatePrincipalRoleRequest](#schemacreateprincipalrolerequest)|true|The principal to create|
-|» principalRole|body|[PrincipalRole](#schemaprincipalrole)|false|none|
+|» principalRole|body|[PrincipalRole](#schemaprincipalrole)|true|none|
 
 > Example responses
 
@@ -1448,7 +1448,7 @@ Assign a catalog role to a principal role
 |principalRoleName|path|string|true|The principal role name|
 |catalogName|path|string|true|The name of the catalog where the catalogRoles reside|
 |body|body|[GrantCatalogRoleRequest](#schemagrantcatalogrolerequest)|true|The principal to create|
-|» catalogRole|body|[CatalogRole](#schemacatalogrole)|false|none|
+|» catalogRole|body|[CatalogRole](#schemacatalogrole)|true|none|
 
 <h3 id="assigncatalogroletoprincipalrole-responses">Responses</h3>
 
@@ -1606,7 +1606,7 @@ Create a new role in the catalog
 |---|---|---|---|---|
 |catalogName|path|string|true|The catalog for which we are reading/updating roles|
 |body|body|[CreateCatalogRoleRequest](#schemacreatecatalogrolerequest)|false|none|
-|» catalogRole|body|[CatalogRole](#schemacatalogrole)|false|none|
+|» catalogRole|body|[CatalogRole](#schemacatalogrole)|true|none|
 
 > Example responses
 
@@ -1951,7 +1951,7 @@ Add a new grant to the catalog role
 |catalogName|path|string|true|The name of the catalog where the role will receive the grant|
 |catalogRoleName|path|string|true|The name of the role receiving the grant (must exist)|
 |body|body|[AddGrantRequest](#schemaaddgrantrequest)|false|none|
-|» grant|body|[GrantResource](#schemagrantresource)|false|none|
+|» grant|body|[GrantResource](#schemagrantresource)|true|none|
 
 <h3 id="addgranttocatalogrole-responses">Responses</h3>
 
@@ -2006,7 +2006,7 @@ Delete a specific grant from the role. This may be a subset or a superset of the
 |catalogName|path|string|true|The name of the catalog where the role will receive the grant|
 |catalogRoleName|path|string|true|The name of the role receiving the grant (must exist)|
 |body|body|[RevokeGrantRequest](#schemarevokegrantrequest)|false|none|
-|» grant|body|[GrantResource](#schemagrantresource)|false|none|
+|» grant|body|[GrantResource](#schemagrantresource)|true|none|
 
 <h3 id="revokegrantfromcatalogrole-responses">Responses</h3>
 
@@ -3006,7 +3006,7 @@ Updates to apply to a Catalog. Any fields which are required in the Catalog will
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |currentEntityVersion|integer|false|none|The version of the object onto which this update is applied; if the object changed, the update will fail and the caller should retry after fetching the latest version.|
-|properties|object|false|none|none|
+|properties|object \| null|false|none|If omitted or null, the catalog properties remain unchanged. Otherwise this map replaces the current catalog properties, so an empty map clears them.|
 |storageConfigInfo|[StorageConfigInfo](#schemastorageconfiginfo)|false|none|A storage configuration used by catalogs|
 
 <h2 id="tocS_Principals">Principals</h2>
@@ -3106,7 +3106,7 @@ A user with its client id and secret. This type is returned when a new principal
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|principal|[Principal](#schemaprincipal)|false|none|A Polaris principal.|
+|principal|[Principal](#schemaprincipal)|true|none|A Polaris principal.|
 |credentialRotationRequired|boolean|false|none|If true, the initial credentials can only be used to call rotateCredentials|
 
 <h2 id="tocS_Principal">Principal</h2>
@@ -3248,7 +3248,7 @@ Updates to apply to a Principal
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|principalRole|[PrincipalRole](#schemaprincipalrole)|false|none|none|
+|principalRole|[PrincipalRole](#schemaprincipalrole)|true|none|none|
 
 <h2 id="tocS_CreatePrincipalRoleRequest">CreatePrincipalRoleRequest</h2>
 <!-- backwards compatibility -->
@@ -3277,7 +3277,7 @@ Updates to apply to a Principal
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|principalRole|[PrincipalRole](#schemaprincipalrole)|false|none|none|
+|principalRole|[PrincipalRole](#schemaprincipalrole)|true|none|none|
 
 <h2 id="tocS_PrincipalRole">PrincipalRole</h2>
 <!-- backwards compatibility -->
@@ -3393,7 +3393,7 @@ Updates to apply to a Principal Role
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|catalogRole|[CatalogRole](#schemacatalogrole)|false|none|none|
+|catalogRole|[CatalogRole](#schemacatalogrole)|true|none|none|
 
 <h2 id="tocS_CreateCatalogRoleRequest">CreateCatalogRoleRequest</h2>
 <!-- backwards compatibility -->
@@ -3421,7 +3421,7 @@ Updates to apply to a Principal Role
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|catalogRole|[CatalogRole](#schemacatalogrole)|false|none|none|
+|catalogRole|[CatalogRole](#schemacatalogrole)|true|none|none|
 
 <h2 id="tocS_CatalogRole">CatalogRole</h2>
 <!-- backwards compatibility -->
@@ -3564,7 +3564,7 @@ Updates to apply to a Catalog Role
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|grant|[GrantResource](#schemagrantresource)|false|none|none|
+|grant|[GrantResource](#schemagrantresource)|true|none|none|
 
 <h2 id="tocS_RevokeGrantRequest">RevokeGrantRequest</h2>
 <!-- backwards compatibility -->
@@ -3585,7 +3585,7 @@ Updates to apply to a Catalog Role
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|grant|[GrantResource](#schemagrantresource)|false|none|none|
+|grant|[GrantResource](#schemagrantresource)|true|none|none|
 
 <h2 id="tocS_ViewGrant">ViewGrant</h2>
 <!-- backwards compatibility -->

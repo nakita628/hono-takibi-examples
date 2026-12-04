@@ -3060,6 +3060,90 @@ export async function deleteAccountsAccountIdAiGatewayGatewaysGatewayIdModelAlia
   )
 }
 
+export async function getAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function patchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].$patch(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsage(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].usage.$get(
+      args,
+      options,
+    ),
+  )
+}
+
 export async function getAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigs(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['provider_configs']['$get']
@@ -27737,70 +27821,6 @@ export async function getAccountsAccountIdTunnels(
   return await parseResponse(client.accounts[':account_id'].tunnels.$get(args, options))
 }
 
-export async function getAccountsAccountIdTunnelsTunnelIdHostnames(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames.$get(args, options),
-  )
-}
-
-export async function postAccountsAccountIdTunnelsTunnelIdHostnames(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames.$post(args, options),
-  )
-}
-
-export async function getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$get(
-      args,
-      options,
-    ),
-  )
-}
-
-export async function deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$delete(
-      args,
-      options,
-    ),
-  )
-}
-
-export async function patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$patch(
-      args,
-      options,
-    ),
-  )
-}
-
 export async function getAccountsAccountIdUrlscannerResponseResponseId(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['urlscanner']['response'][':response_id']['$get']
@@ -28495,6 +28515,67 @@ export async function getAccountsAccountIdWaitingRooms(
   return await parseResponse(client.accounts[':account_id'].waiting_rooms.$get(args, options))
 }
 
+export async function getAccountsAccountIdWarpTunnelIdHostnames(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp[':tunnel_id'].hostnames.$get(args, options),
+  )
+}
+
+export async function postAccountsAccountIdWarpTunnelIdHostnames(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp[':tunnel_id'].hostnames.$post(args, options),
+  )
+}
+
+export async function getAccountsAccountIdWarpTunnelIdHostnamesHostnameId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$get(args, options),
+  )
+}
+
+export async function deleteAccountsAccountIdWarpTunnelIdHostnamesHostnameId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function patchAccountsAccountIdWarpTunnelIdHostnamesHostnameId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$patch(
+      args,
+      options,
+    ),
+  )
+}
+
 export async function getAccountsAccountIdWarpConnector(
   args: InferRequestType<(typeof client.accounts)[':account_id']['warp_connector']['$get']>,
   options?: ClientRequestOptions,
@@ -28597,6 +28678,70 @@ export async function putAccountsAccountIdWarpConnectorTunnelIdFailover(
 ) {
   return await parseResponse(
     client.accounts[':account_id'].warp_connector[':tunnel_id'].failover.$put(args, options),
+  )
+}
+
+export async function getAccountsAccountIdWarpConnectorTunnelIdHostnames(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames.$get(args, options),
+  )
+}
+
+export async function postAccountsAccountIdWarpConnectorTunnelIdHostnames(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames.$post(args, options),
+  )
+}
+
+export async function getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[':hostname_id'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[':hostname_id'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function patchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[':hostname_id'].$patch(
+      args,
+      options,
+    ),
   )
 }
 
@@ -33981,8 +34126,11 @@ export async function getUserSpectrumAnalyticsZonesReport(
   return await parseResponse(client.user.spectrum_analytics.zones.report.$get(args, options))
 }
 
-export async function getUserSubscriptions(options?: ClientRequestOptions) {
-  return await parseResponse(client.user.subscriptions.$get(undefined, options))
+export async function getUserSubscriptions(
+  args: InferRequestType<typeof client.user.subscriptions.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.user.subscriptions.$get(args, options))
 }
 
 export async function postUserSubscriptions(

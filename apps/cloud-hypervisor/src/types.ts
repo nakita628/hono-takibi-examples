@@ -244,6 +244,7 @@ type PlatformConfig = {
   sev_snp?: boolean
   iommufd?: boolean
   vfio_p2p_dma?: boolean
+  vm_type?: 'Default' | 'SevSnp'
 }
 type TpmConfig = { socket: string }
 type LandlockConfig = { path: string; access: string }

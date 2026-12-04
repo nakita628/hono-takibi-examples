@@ -9087,6 +9087,89 @@ export function injectApiV2TriggersTriggerId<
   })
 }
 
+export function getApiV2TriggersTriggerIdLogsQueryKey(
+  args: InferRequestType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['api', '/api/v2/triggers/:trigger_id/logs', keyArgs] as const
+}
+
+export function getApiV2TriggersTriggerIdLogsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2TriggersTriggerIdLogsQueryKey>
+  >({
+    queryKey: getApiV2TriggersTriggerIdLogsQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.triggers[':trigger_id'].logs.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectApiV2TriggersTriggerIdLogs<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.api.v2.triggers)[':trigger_id']['logs']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2TriggersTriggerIdLogsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2TriggersTriggerIdLogsQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
+}
+
 export function getApiV2VariablesVariableKeyQueryKey(
   args: InferRequestType<(typeof client.api.v2.variables)[':variable_key']['$get']>,
 ) {

@@ -438,7 +438,8 @@ curl http://localhost/api/v1/vm.info \
       "chassis_asset_tag": "string",
       "sev_snp": false,
       "iommufd": true,
-      "vfio_p2p_dma": true
+      "vfio_p2p_dma": true,
+      "vm_type": "Default"
     },
     "tpm": {
       "socket": "string"
@@ -943,7 +944,8 @@ curl http://localhost/api/v1/vm.create \
       "chassis_asset_tag": "string",
       "sev_snp": false,
       "iommufd": true,
-      "vfio_p2p_dma": true
+      "vfio_p2p_dma": true,
+      "vm_type": "Default"
     },
     "tpm": {
       "socket": "string"
@@ -1312,7 +1314,8 @@ curl http://localhost/api/v1/vm.create \
     "chassis_asset_tag": "string",
     "sev_snp": false,
     "iommufd": true,
-    "vfio_p2p_dma": true
+    "vfio_p2p_dma": true,
+    "vm_type": "Default"
   },
   "tpm": {
     "socket": "string"
@@ -3606,7 +3609,8 @@ Virtual Machine Monitor information
       "chassis_asset_tag": "string",
       "sev_snp": false,
       "iommufd": true,
-      "vfio_p2p_dma": true
+      "vfio_p2p_dma": true,
+      "vm_type": "Default"
     },
     "tpm": {
       "socket": "string"
@@ -4228,7 +4232,8 @@ Payloads to boot in guest
     "chassis_asset_tag": "string",
     "sev_snp": false,
     "iommufd": true,
-    "vfio_p2p_dma": true
+    "vfio_p2p_dma": true,
+    "vm_type": "Default"
   },
   "tpm": {
     "socket": "string"
@@ -4550,7 +4555,8 @@ Virtual IOMMU the device is attached to.
   "chassis_asset_tag": "string",
   "sev_snp": false,
   "iommufd": true,
-  "vfio_p2p_dma": true
+  "vfio_p2p_dma": true,
+  "vm_type": "Default"
 }
 ```
 
@@ -4570,9 +4576,17 @@ Virtual IOMMU the device is attached to.
 |system_family|string|false|none|none|
 |system_sku_number|string|false|none|none|
 |chassis_asset_tag|string|false|none|none|
-|sev_snp|boolean|false|none|none|
+|sev_snp|boolean|false|none|**Deprecated.** Set vm_type to SevSnp to enable SEV-SNP.|
 |iommufd|boolean|false|none|none|
 |vfio_p2p_dma|boolean|false|none|none|
+|vm_type|string|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|vm_type|Default|
+|vm_type|SevSnp|
 
 <h2 id="tocS_MemoryZoneConfig">MemoryZoneConfig</h2>
 <!-- backwards compatibility -->

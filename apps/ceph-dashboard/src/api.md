@@ -23794,6 +23794,7 @@ curl https://localhost:8443/api/rgw/zone \
     "access_key": "string",
     "default": false,
     "master": false,
+    "realm_name": "string",
     "secret_key": "string",
     "sync_from": "",
     "sync_from_all": "",
@@ -23813,6 +23814,7 @@ curl https://localhost:8443/api/rgw/zone \
   "access_key": "string",
   "default": false,
   "master": false,
+  "realm_name": "string",
   "secret_key": "string",
   "sync_from": "",
   "sync_from_all": "",
@@ -23831,6 +23833,7 @@ curl https://localhost:8443/api/rgw/zone \
 |» access_key|body|string|false|none|
 |» default|body|boolean|false|none|
 |» master|body|boolean|false|none|
+|» realm_name|body|string|false|none|
 |» secret_key|body|string|false|none|
 |» sync_from|body|string|false|none|
 |» sync_from_all|body|string|false|none|
@@ -24061,7 +24064,8 @@ curl https://localhost:8443/api/rgw/zone/storage-class \
     "data_pool": "string",
     "placement_target": "string",
     "storage_class": "string",
-    "zone_name": "string"
+    "zone_name": "string",
+    "zonegroup_name": ""
   }'
 ```
 
@@ -24075,7 +24079,8 @@ curl https://localhost:8443/api/rgw/zone/storage-class \
   "data_pool": "string",
   "placement_target": "string",
   "storage_class": "string",
-  "zone_name": "string"
+  "zone_name": "string",
+  "zonegroup_name": ""
 }
 ```
 
@@ -24089,6 +24094,7 @@ curl https://localhost:8443/api/rgw/zone/storage-class \
 |» placement_target|body|string|true|none|
 |» storage_class|body|string|true|none|
 |» zone_name|body|string|true|none|
+|» zonegroup_name|body|string|false|none|
 
 > Example responses
 
@@ -24135,7 +24141,8 @@ curl https://localhost:8443/api/rgw/zone/storage-class \
     "data_pool": "string",
     "placement_target": "string",
     "storage_class": "string",
-    "zone_name": "string"
+    "zone_name": "string",
+    "zonegroup_name": ""
   }'
 ```
 
@@ -24149,7 +24156,8 @@ curl https://localhost:8443/api/rgw/zone/storage-class \
   "data_pool": "string",
   "placement_target": "string",
   "storage_class": "string",
-  "zone_name": "string"
+  "zone_name": "string",
+  "zonegroup_name": ""
 }
 ```
 
@@ -24163,6 +24171,7 @@ curl https://localhost:8443/api/rgw/zone/storage-class \
 |» placement_target|body|string|true|none|
 |» storage_class|body|string|true|none|
 |» zone_name|body|string|true|none|
+|» zonegroup_name|body|string|false|none|
 
 > Example responses
 
@@ -24256,6 +24265,7 @@ curl https://localhost:8443/api/rgw/zone/string \
     "master": "",
     "new_zone_name": "string",
     "placement_target": "",
+    "realm_name": "string",
     "secret_key": "",
     "storage_class": "",
     "sync_from": "",
@@ -24283,6 +24293,7 @@ curl https://localhost:8443/api/rgw/zone/string \
   "master": "",
   "new_zone_name": "string",
   "placement_target": "",
+  "realm_name": "string",
   "secret_key": "",
   "storage_class": "",
   "sync_from": "",
@@ -24310,6 +24321,7 @@ curl https://localhost:8443/api/rgw/zone/string \
 |» master|body|string|false|none|
 |» new_zone_name|body|string|true|none|
 |» placement_target|body|string|false|none|
+|» realm_name|body|string|false|none|
 |» secret_key|body|string|false|none|
 |» storage_class|body|string|false|none|
 |» sync_from|body|string|false|none|
@@ -24567,6 +24579,7 @@ curl https://localhost:8443/api/rgw/zonegroup/get_placement_target_by_placement_
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |placement_id|path|string|true|none|
+|zonegroup_name|query|string|false|none|
 
 > Example responses
 
@@ -24603,6 +24616,7 @@ curl https://localhost:8443/api/rgw/zonegroup/storage-class \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "placement_targets": [],
+    "realm_name": "string",
     "zone_group": "string"
   }'
 ```
@@ -24614,6 +24628,7 @@ curl https://localhost:8443/api/rgw/zonegroup/storage-class \
 ```json
 {
   "placement_targets": [],
+  "realm_name": "string",
   "zone_group": "string"
 }
 ```
@@ -24624,6 +24639,7 @@ curl https://localhost:8443/api/rgw/zonegroup/storage-class \
 |---|---|---|---|---|
 |body|body|object|false|none|
 |» placement_targets|body|string|false|none|
+|» realm_name|body|string|false|none|
 |» zone_group|body|string|true|none|
 
 > Example responses
@@ -24668,6 +24684,7 @@ curl https://localhost:8443/api/rgw/zonegroup/storage-class \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "placement_targets": [],
+    "realm_name": "string",
     "zone_group": "string"
   }'
 ```
@@ -24679,6 +24696,7 @@ curl https://localhost:8443/api/rgw/zonegroup/storage-class \
 ```json
 {
   "placement_targets": [],
+  "realm_name": "string",
   "zone_group": "string"
 }
 ```
@@ -24689,6 +24707,7 @@ curl https://localhost:8443/api/rgw/zonegroup/storage-class \
 |---|---|---|---|---|
 |body|body|object|false|none|
 |» placement_targets|body|string|false|none|
+|» realm_name|body|string|false|none|
 |» zone_group|body|string|true|none|
 
 > Example responses
@@ -24741,6 +24760,8 @@ curl https://localhost:8443/api/rgw/zonegroup/storage-class/string/string \
 |placement_id|path|string|true|none|
 |storage_class|path|string|true|none|
 |zone_name|query|string|false|none|
+|zonegroup_name|query|string|false|none|
+|realm_name|query|string|false|none|
 
 > Example responses
 
@@ -24789,6 +24810,7 @@ curl https://localhost:8443/api/rgw/zonegroup/string \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |zonegroup_name|path|string|true|none|
+|realm_name|query|string|false|none|
 
 > Example responses
 
@@ -24863,7 +24885,7 @@ curl https://localhost:8443/api/rgw/zonegroup/string \
 |» master|body|string|false|none|
 |» new_zonegroup_name|body|string|true|none|
 |» placement_targets|body|string|false|none|
-|» realm_name|body|string|true|none|
+|» realm_name|body|string|false|none|
 |» remove_zones|body|string|false|none|
 |» zonegroup_endpoints|body|string|false|none|
 

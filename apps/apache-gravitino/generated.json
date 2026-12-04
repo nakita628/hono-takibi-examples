@@ -6,14 +6,14 @@
     "config": "e2c12456b1583daddcf07c5b0d34aab41ae8e5a1c97c1c7971d0c70c5a07caec",
     "sources": {
       "https://raw.githubusercontent.com/apache/gravitino/main/docs/open-api/openapi.yaml": {
-        "etag": "W/\"e7a4b8e6065f3401b95a7130d92b0ec857dd6e9b21219972448e9e3cf69dfba7\"",
-        "sha256": "3c40f74365d098511b9b21a6212531ff2deee3486a77052517d54c7da95f5ca1"
+        "etag": "W/\"2e8d969978009e936be00fce3e6365d1bacefd969f81c5f36421cd015eeaa317\"",
+        "sha256": "9bb012920a3f30ab72582fb277cc3f774dec2b271f4eefd57078bdf5a8f4f3e2"
       }
     },
     "failed": {
       "hono-takibi": "0.35.24",
-      "date": "2026-12-02",
-      "error": "Error parsing https://raw.githubusercontent.com/apache/gravitino/main/docs/open-api/openapi.yaml: deficient indentation (522:11)"
+      "date": "2026-12-04",
+      "error": "Error parsing https://raw.githubusercontent.com/apache/gravitino/main/docs/open-api/openapi.yaml: deficient indentation (528:11)"
     }
   }
 }

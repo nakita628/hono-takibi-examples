@@ -8501,7 +8501,7 @@ this collection.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -12416,7 +12416,7 @@ Retrieves the details about a file.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -12891,7 +12891,7 @@ create a shared link, or lock a file.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -13545,7 +13545,7 @@ Creates a copy of a file.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -14441,7 +14441,7 @@ To fetch more items within the folder, use the
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -14557,7 +14557,7 @@ To fetch more items within the folder, use the
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -15066,7 +15066,7 @@ create shared links, update collaborations, and more.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -15182,7 +15182,7 @@ create shared links, update collaborations, and more.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -15819,7 +15819,7 @@ use the [Get a folder](https://developer.box.com/reference/get-folders-id) endpo
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -16191,7 +16191,7 @@ Creates a new empty folder within the specified parent folder.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -16307,7 +16307,7 @@ Creates a new empty folder within the specified parent folder.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -16736,7 +16736,7 @@ The original folder will not be changed.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -16852,7 +16852,7 @@ The original folder will not be changed.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -19375,9 +19375,6 @@ accept the invitation and is added to the enterprise automatically after
 14 days. Only unmanaged users can be invited this way. An unmanaged user
 is a free user whose email domain matches one of the enterprise's
 domains. Availability depends on the enterprise's plan.
-
-This method requires the "Manage An Enterprise" scope enabled for
-the application, which can be enabled within the developer console.
 
 > Body parameter
 
@@ -25558,7 +25555,7 @@ by a user, either in the last 90 days or up to the last
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -27370,7 +27367,7 @@ of the metadata, use the `fields` attribute in the query.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -27738,7 +27735,7 @@ users content or across the entire enterprise.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -28544,7 +28541,7 @@ by requesting it in the `fields` query parameter.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -29627,7 +29624,7 @@ shared folder when only given a shared link.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -29743,7 +29740,7 @@ shared folder when only given a shared link.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -30892,7 +30889,7 @@ shared web link when only given a shared link.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -37595,7 +37592,7 @@ Admins will receive an email when the operation is completed.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -37711,7 +37708,7 @@ Admins will receive an email when the operation is completed.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -38942,7 +38939,7 @@ The number of entries returned may be less than `total_count`. For example, if a
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -39667,7 +39664,7 @@ file: string
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -40000,7 +39997,7 @@ file: string
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -41132,7 +41129,7 @@ and [`Get upload session`](https://developer.box.com/reference/get-files-upload-
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -43206,7 +43203,7 @@ Creates a web link object within a folder.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -43367,7 +43364,7 @@ Retrieve information about a web link.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -43594,7 +43591,7 @@ Updates a web link object.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -50797,7 +50794,7 @@ The resource that triggered an event.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -50979,7 +50976,7 @@ parameter.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -51538,7 +51535,7 @@ The request body to update a file request.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -52484,7 +52481,7 @@ A list of files on hold for legal policy assignment.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -52600,7 +52597,7 @@ A list of files on hold for legal policy assignment.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -52903,7 +52900,7 @@ parameter.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -53019,7 +53016,7 @@ parameter.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -54413,7 +54410,7 @@ An invite for a user to an enterprise.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -54670,7 +54667,7 @@ An item represents a file, folder, or web link.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -54933,7 +54930,7 @@ their mini representation.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -55988,7 +55985,7 @@ metadata.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -56233,7 +56230,7 @@ The mini representation of a file or folder.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -57148,7 +57145,7 @@ be used for long-polling.
       "effective_access": "company",
       "effective_permission": "can_download",
       "unshared_at": "2018-04-13T13:53:23-07:00",
-      "is_password_enabled": true,
+      "is_password_enabled": false,
       "permissions": {
         "can_download": true,
         "can_preview": true,
@@ -57408,7 +57405,7 @@ A recent item accessed by a user.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -57659,7 +57656,7 @@ A recently accessed item resource. This can be a file, folder, or web link.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -58423,7 +58420,7 @@ collaborator role.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -58673,7 +58670,7 @@ An item in search results. This can be a file, folder, or web link.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -58933,7 +58930,7 @@ A list of files, folders and web links that matched the search query.
         "effective_access": "company",
         "effective_permission": "can_download",
         "unshared_at": "2018-04-13T13:53:23-07:00",
-        "is_password_enabled": true,
+        "is_password_enabled": false,
         "permissions": {
           "can_download": true,
           "can_preview": true,
@@ -59186,7 +59183,7 @@ Search result from the content search endpoint.
           "effective_access": "company",
           "effective_permission": "can_download",
           "unshared_at": "2018-04-13T13:53:23-07:00",
-          "is_password_enabled": true,
+          "is_password_enabled": false,
           "permissions": {
             "can_download": true,
             "can_preview": true,
@@ -59449,7 +59446,7 @@ query parameter has been set to `true`.
       "effective_access": "company",
       "effective_permission": "can_download",
       "unshared_at": "2018-04-13T13:53:23-07:00",
-      "is_password_enabled": true,
+      "is_password_enabled": false,
       "permissions": {
         "can_download": true,
         "can_preview": true,
@@ -59700,7 +59697,7 @@ This response format is only returned when the
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,
@@ -65397,7 +65394,7 @@ A list of webhooks.
     "effective_access": "company",
     "effective_permission": "can_download",
     "unshared_at": "2018-04-13T13:53:23-07:00",
-    "is_password_enabled": true,
+    "is_password_enabled": false,
     "permissions": {
       "can_download": true,
       "can_preview": true,

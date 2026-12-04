@@ -1317,6 +1317,11 @@ type TriggerDetailResponse = {
   asset_watchers: TriggerAssetWatcherReferenceResponse[]
 }
 type TriggerCollectionResponse = { triggers: TriggerDetailResponse[]; total_entries: number }
+type StructuredLogMessage = { timestamp?: string; event: string }
+type TaskInstancesLogResponse = {
+  content: StructuredLogMessage[] | string[]
+  continuation_token: string | null
+}
 type VariableResponse = {
   key: string
   value?: string | null
@@ -1353,11 +1358,6 @@ type BulkBodyVariableBody = {
     | BulkUpdateActionVariableBody
     | BulkDeleteActionVariableBody
   )[]
-}
-type StructuredLogMessage = { timestamp?: string; event: string }
-type TaskInstancesLogResponse = {
-  content: StructuredLogMessage[] | string[]
-  continuation_token: string | null
 }
 type ExternalLogUrlResponse = { url: string }
 type DAGTagCollectionResponse = { tags: string[]; total_entries: number }
@@ -8773,6 +8773,74 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
+          }
+    }
+  } & {
+    '/api/v2/triggers/:trigger_id/logs': {
+      $get:
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: TaskInstancesLogResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: {}
+            outputFormat: string
+            status: 200
+          }
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: HTTPExceptionResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: HTTPExceptionResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: HTTPExceptionResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: HTTPExceptionResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { trigger_id: unknown } } & {
+              query: { tail_lines?: unknown; token?: unknown }
+            } & { header: { accept?: 'application/json' | 'application/x-ndjson' | '*/*' } }
+            output: HTTPExceptionResponse
+            outputFormat: 'json'
+            status: 429
           }
     }
   } & {

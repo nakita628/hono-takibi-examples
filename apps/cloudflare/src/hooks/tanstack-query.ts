@@ -31455,6 +31455,781 @@ export function useDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdModelAliases
   )
 }
 
+export function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies',
+    args,
+  ] as const
+}
+
+export function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryKey>
+  >({
+    queryKey: getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getPostAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies',
+    'POST',
+  ] as const
+}
+
+export function getPostAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePostAccountsAccountIdAiGatewayGatewaysGatewayIdPolicies<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id',
+    args,
+  ] as const
+}
+
+export function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryKey>
+  >({
+    queryKey: getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function useAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[
+          ':id'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[':id'].$patch(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['$patch']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPatchAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/ai-gateway/gateways/:gateway_id/policies/:id/usage',
+    args,
+  ] as const
+}
+
+export function getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryKey>
+  >({
+    queryKey: getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id']['ai-gateway'].gateways[':gateway_id'].policies[
+          ':id'
+        ].usage.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function useAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsage<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsage<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['policies'][':id']['usage']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getAccountsAccountIdAiGatewayGatewaysGatewayIdPoliciesIdUsageQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsQueryKey(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['ai-gateway']['gateways'][':gateway_id']['provider_configs']['$get']
@@ -287194,604 +287969,6 @@ export function useSuspenseAccountsAccountIdTunnels<
   )
 }
 
-export function getAccountsAccountIdTunnelsTunnelIdHostnamesQueryKey(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-) {
-  return ['accounts', '/accounts/:account_id/tunnels/:tunnel_id/hostnames', args] as const
-}
-
-export function getAccountsAccountIdTunnelsTunnelIdHostnamesQueryOptions<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-          >
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return queryOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getAccountsAccountIdTunnelsTunnelIdHostnamesQueryKey>
-  >({
-    queryKey: getAccountsAccountIdTunnelsTunnelIdHostnamesQueryKey(args),
-    queryFn({ signal }) {
-      return parseResponse(
-        client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames.$get(args, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
-      )
-    },
-  })
-}
-
-export function useAccountsAccountIdTunnelsTunnelIdHostnames<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-          >
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-  options?: {
-    query?: Omit<
-      UseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getAccountsAccountIdTunnelsTunnelIdHostnamesQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useQuery(
-    {
-      ...getAccountsAccountIdTunnelsTunnelIdHostnamesQueryOptions<TData, TError>(
-        args,
-        clientOptions,
-      ),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function useSuspenseAccountsAccountIdTunnelsTunnelIdHostnames<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-          >
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-  >,
-  options?: {
-    query?: Omit<
-      UseSuspenseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$get']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getAccountsAccountIdTunnelsTunnelIdHostnamesQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useSuspenseQuery(
-    {
-      ...getAccountsAccountIdTunnelsTunnelIdHostnamesQueryOptions<TData, TError>(
-        args,
-        clientOptions,
-      ),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function getPostAccountsAccountIdTunnelsTunnelIdHostnamesMutationKey() {
-  return ['accounts', '/accounts/:account_id/tunnels/:tunnel_id/hostnames', 'POST'] as const
-}
-
-export function getPostAccountsAccountIdTunnelsTunnelIdHostnamesMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    InferRequestType<
-      (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-    >,
-    TOnMutateResult
-  >({
-    mutationKey: getPostAccountsAccountIdTunnelsTunnelIdHostnamesMutationKey(),
-    async mutationFn(
-      args: InferRequestType<
-        (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-      >,
-    ) {
-      return parseResponse(
-        client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames.$post(args, options),
-      )
-    },
-  })
-}
-
-export function usePostAccountsAccountIdTunnelsTunnelIdHostnames<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        InferRequestType<
-          (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames']['$post']
-        >,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPostAccountsAccountIdTunnelsTunnelIdHostnamesMutationOptions<
-    TError,
-    TOnMutateResult
-  >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryKey(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-) {
-  return [
-    'accounts',
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames/:hostname_id',
-    args,
-  ] as const
-}
-
-export function getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryOptions<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-          >
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return queryOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryKey>
-  >({
-    queryKey: getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryKey(args),
-    queryFn({ signal }) {
-      return parseResponse(
-        client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$get(args, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
-      )
-    },
-  })
-}
-
-export function useAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-          >
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-  options?: {
-    query?: Omit<
-      UseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useQuery(
-    {
-      ...getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryOptions<TData, TError>(
-        args,
-        clientOptions,
-      ),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function useSuspenseAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<
-            (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-          >
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: InferRequestType<
-    (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-  >,
-  options?: {
-    query?: Omit<
-      UseSuspenseQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$get']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useSuspenseQuery(
-    {
-      ...getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdQueryOptions<TData, TError>(
-        args,
-        clientOptions,
-      ),
-      ...queryOptions,
-    },
-    queryClient,
-  )
-}
-
-export function getDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationKey() {
-  return [
-    'accounts',
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames/:hostname_id',
-    'DELETE',
-  ] as const
-}
-
-export function getDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    InferRequestType<
-      (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-    >,
-    TOnMutateResult
-  >({
-    mutationKey: getDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationKey(),
-    async mutationFn(
-      args: InferRequestType<
-        (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-      >,
-    ) {
-      return parseResponse(
-        client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$delete(
-          args,
-          options,
-        ),
-      )
-    },
-  })
-}
-
-export function useDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        InferRequestType<
-          (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
-        >,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults =
-    getDeleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationOptions<
-      TError,
-      TOnMutateResult
-    >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationKey() {
-  return [
-    'accounts',
-    '/accounts/:account_id/tunnels/:tunnel_id/hostnames/:hostname_id',
-    'PATCH',
-  ] as const
-}
-
-export function getPatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    InferRequestType<
-      (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-    >,
-    TOnMutateResult
-  >({
-    mutationKey: getPatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationKey(),
-    async mutationFn(
-      args: InferRequestType<
-        (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-      >,
-    ) {
-      return parseResponse(
-        client.accounts[':account_id'].tunnels[':tunnel_id'].hostnames[':hostname_id'].$patch(
-          args,
-          options,
-        ),
-      )
-    },
-  })
-}
-
-export function usePatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameId<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<
-              Awaited<
-                ReturnType<
-                  (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-                >
-              >
-            >
-          >
-        >,
-        TError,
-        InferRequestType<
-          (typeof client.accounts)[':account_id']['tunnels'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
-        >,
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults =
-    getPatchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdMutationOptions<
-      TError,
-      TOnMutateResult
-    >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
 export function getAccountsAccountIdUrlscannerResponseResponseIdQueryKey(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['urlscanner']['response'][':response_id']['$get']
@@ -295016,6 +295193,592 @@ export function useSuspenseAccountsAccountIdWaitingRooms<
   )
 }
 
+export function getAccountsAccountIdWarpTunnelIdHostnamesQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/warp/:tunnel_id/hostnames', args] as const
+}
+
+export function getAccountsAccountIdWarpTunnelIdHostnamesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdWarpTunnelIdHostnamesQueryKey>
+  >({
+    queryKey: getAccountsAccountIdWarpTunnelIdHostnamesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id'].warp[':tunnel_id'].hostnames.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useAccountsAccountIdWarpTunnelIdHostnames<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpTunnelIdHostnamesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getAccountsAccountIdWarpTunnelIdHostnamesQueryOptions<TData, TError>(args, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseAccountsAccountIdWarpTunnelIdHostnames<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpTunnelIdHostnamesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getAccountsAccountIdWarpTunnelIdHostnamesQueryOptions<TData, TError>(args, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getPostAccountsAccountIdWarpTunnelIdHostnamesMutationKey() {
+  return ['accounts', '/accounts/:account_id/warp/:tunnel_id/hostnames', 'POST'] as const
+}
+
+export function getPostAccountsAccountIdWarpTunnelIdHostnamesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAccountsAccountIdWarpTunnelIdHostnamesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].warp[':tunnel_id'].hostnames.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostAccountsAccountIdWarpTunnelIdHostnames<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostAccountsAccountIdWarpTunnelIdHostnamesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/warp/:tunnel_id/hostnames/:hostname_id', args] as const
+}
+
+export function getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryKey>
+  >({
+    queryKey: getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useAccountsAccountIdWarpTunnelIdHostnamesHostnameId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseAccountsAccountIdWarpTunnelIdHostnamesHostnameId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getAccountsAccountIdWarpTunnelIdHostnamesHostnameIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp/:tunnel_id/hostnames/:hostname_id',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function useDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp/:tunnel_id/hostnames/:hostname_id',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].warp[':tunnel_id'].hostnames[':hostname_id'].$patch(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePatchAccountsAccountIdWarpTunnelIdHostnamesHostnameId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['warp'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchAccountsAccountIdWarpTunnelIdHostnamesHostnameIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdWarpConnectorQueryKey(
   args: InferRequestType<(typeof client.accounts)[':account_id']['warp_connector']['$get']>,
 ) {
@@ -296198,6 +296961,602 @@ export function usePutAccountsAccountIdWarpConnectorTunnelIdFailover<
     TError,
     TOnMutateResult
   >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/warp_connector/:tunnel_id/hostnames', args] as const
+}
+
+export function getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryKey>
+  >({
+    queryKey: getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useAccountsAccountIdWarpConnectorTunnelIdHostnames<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseAccountsAccountIdWarpConnectorTunnelIdHostnames<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getAccountsAccountIdWarpConnectorTunnelIdHostnamesQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getPostAccountsAccountIdWarpConnectorTunnelIdHostnamesMutationKey() {
+  return ['accounts', '/accounts/:account_id/warp_connector/:tunnel_id/hostnames', 'POST'] as const
+}
+
+export function getPostAccountsAccountIdWarpConnectorTunnelIdHostnamesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAccountsAccountIdWarpConnectorTunnelIdHostnamesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostAccountsAccountIdWarpConnectorTunnelIdHostnames<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostAccountsAccountIdWarpConnectorTunnelIdHostnamesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames/:hostname_id',
+    args,
+  ] as const
+}
+
+export function getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryKey>
+  >({
+    queryKey: getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[':hostname_id'].$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function useAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+  >,
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdQueryOptions<TData, TError>(
+        args,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames/:hostname_id',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[
+          ':hostname_id'
+        ].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/warp_connector/:tunnel_id/hostnames/:hostname_id',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].warp_connector[':tunnel_id'].hostnames[
+          ':hostname_id'
+        ].$patch(args, options),
+      )
+    },
+  })
+}
+
+export function usePatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.accounts)[':account_id']['warp_connector'][':tunnel_id']['hostnames'][':hostname_id']['$patch']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPatchAccountsAccountIdWarpConnectorTunnelIdHostnamesHostnameIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,
@@ -365719,8 +367078,10 @@ export function useSuspenseUserSpectrumAnalyticsZonesReport<
   )
 }
 
-export function getUserSubscriptionsQueryKey() {
-  return ['user', '/user/subscriptions'] as const
+export function getUserSubscriptionsQueryKey(
+  args: InferRequestType<typeof client.user.subscriptions.$get>,
+) {
+  return ['user', '/user/subscriptions', args] as const
 }
 
 export function getUserSubscriptionsQueryOptions<
@@ -365728,7 +367089,7 @@ export function getUserSubscriptionsQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.user.subscriptions.$get>>>>
   >,
   TError = DefaultError,
->(options?: ClientRequestOptions) {
+>(args: InferRequestType<typeof client.user.subscriptions.$get>, options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<
       ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.user.subscriptions.$get>>>>
@@ -365737,13 +367098,10 @@ export function getUserSubscriptionsQueryOptions<
     TData,
     ReturnType<typeof getUserSubscriptionsQueryKey>
   >({
-    queryKey: getUserSubscriptionsQueryKey(),
+    queryKey: getUserSubscriptionsQueryKey(args),
     queryFn({ signal }) {
       return parseResponse(
-        client.user.subscriptions.$get(undefined, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
+        client.user.subscriptions.$get(args, { ...options, init: { ...options?.init, signal } }),
       )
     },
   })
@@ -365755,6 +367113,7 @@ export function useUserSubscriptions<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.user.subscriptions.$get>,
   options?: {
     query?: Omit<
       UseQueryOptions<
@@ -365775,7 +367134,7 @@ export function useUserSubscriptions<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useQuery(
-    { ...getUserSubscriptionsQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    { ...getUserSubscriptionsQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
     queryClient,
   )
 }
@@ -365786,6 +367145,7 @@ export function useSuspenseUserSubscriptions<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.user.subscriptions.$get>,
   options?: {
     query?: Omit<
       UseSuspenseQueryOptions<
@@ -365806,7 +367166,7 @@ export function useSuspenseUserSubscriptions<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useSuspenseQuery(
-    { ...getUserSubscriptionsQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    { ...getUserSubscriptionsQueryOptions<TData, TError>(args, clientOptions), ...queryOptions },
     queryClient,
   )
 }
